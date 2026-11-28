@@ -955,10 +955,6 @@ on SAI Pen's screen under **Palm rejection**, before starting SAI. Each works on
 
 ## Timelapse
 
-> **Experimental.** Up to 0.4.30 the timelapse could lose frames in long drawings and mix two
-> drawings in one video; 0.4.31 fixes both. It is still new, so please save your drawings in SAI
-> as usual and don't rely on the timelapse as the only record of your work.
-
 > [!WARNING]
 > **Experimental: please don't rely on it yet.** In 0.5.0 and earlier, a second document open in
 > SAI, for example a reference picture next to your drawing, could break the timelapse: it
