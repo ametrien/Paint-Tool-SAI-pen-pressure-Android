@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The eye beside each thing that floats over SAI (on-screen keys, Exit SAI, the
+     keyboard button, each group of keys): shown. "eye" from Lucide, https://lucide.dev,
+     ISC licence, Copyright (c) 2026 Lucide Icons and Contributors (LICENSES.txt).
+     White: tinted in code, blue when shown. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:fillColor="#00000000"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M2.062,12.348a1,1 0,0 1,0,-0.696a10.75,10.75 0,0 1,19.876,0a1,1 0,0 1,0,0.696a10.75,10.75 0,0 1,-19.876,0" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:fillColor="#00000000"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M15,12a3,3 0,1 1,-6,0a3,3 0,1 1,6,0" />
+</vector>
