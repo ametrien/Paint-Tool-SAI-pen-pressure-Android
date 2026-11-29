@@ -312,7 +312,7 @@ See [SAI versions](#sai-versions).
 </details>
 
 <details>
-<summary><b>I downloaded a newer SAI, but SAI Pen still opens the old one</b></summary>
+<summary><a id="i-downloaded-a-newer-sai-but-sai-pen-still-opens-the-old-one"></a><b>I downloaded a newer SAI, but SAI Pen still opens the old one</b></summary>
 
 SAI Pen remembers the SAI it found first and doesn't look through the device again by itself.
 Unzip the new SAI (the whole folder), then on SAI Pen's screen tap **Change SAI…**: it lists
@@ -505,8 +505,10 @@ open.
 
 If three fingers don't work, **tap with four fingers** and choose **Keyboard** in the menu on the
 left. The keyboard can cover a lot of the screen, on phones most of all: since 0.5.2,
-[SAI Pen's keyboard](#sai-pens-keyboard) (the **⌨** among the on-screen keys) floats over SAI
-instead.
+[SAI Pen's keyboard](#sai-pens-keyboard) (the **⌨** among the on-screen keys, or since 0.5.5 a
+**⌨** button of its own) floats over SAI instead.
+
+The three-finger tap can be changed under **Gestures**, near the bottom of SAI Pen's screen.
 
 </details>
 
@@ -515,6 +517,7 @@ instead.
 
 **Tap the screen with two fingers at once**, quickly and without moving them (moving two fingers
 scrolls the canvas). Or press the pen's side button. The right click goes where the cursor is.
+Both can be changed under **Gestures**, near the bottom of SAI Pen's screen.
 
 </details>
 
@@ -590,14 +593,16 @@ rejection, timelapse) are on SAI Pen's screen, not here.
   turn the horizon). The tablet's own keyboard can't hold Ctrl or Alt.
 - **Since 0.4.28: [on-screen keys](#on-screen-keys-ctrl-ctrlz-ctrlt).** A small button over SAI
   opens Ctrl to hold and shortcuts like Ctrl+Z, Ctrl+T or Enter, each one tap. You choose them
-  yourself on SAI Pen's screen.
+  yourself under **On-screen keys**, near the bottom of SAI Pen's screen, or right over SAI with
+  their **⚙**. Since 0.5.5 you can also make groups of your own, such as Ctrl+Z and Ctrl+Y, that
+  float over SAI by themselves.
 - **A Bluetooth keyboard** works much better: since 0.4.24 every shortcut works, with Shift too,
   and since 0.4.27 Tab and Shift+Tab.
 
 </details>
 
 <details>
-<summary><b>Why is there lag, and how do I reduce it?</b></summary>
+<summary><a id="why-is-there-lag-and-how-do-i-reduce-it"></a><b>Why is there lag, and how do I reduce it?</b></summary>
 
 **Why.** SAI is a Windows program for PC processors, and your device has a different kind of
 processor (ARM). So SAI Pen runs it through Wine, which stands in for Windows, and Box64, which
@@ -667,7 +672,7 @@ devices ([Tested on](#tested-on)). Any pen that gives Android its pressure shoul
 </details>
 
 <details>
-<summary><b>Which device should I use so that SAI doesn't lag?</b></summary>
+<summary><a id="which-device-should-i-use-so-that-sai-doesnt-lag"></a><b>Which device should I use so that SAI doesn't lag?</b></summary>
 
 This is a rough guide, not a benchmark. It comes mostly from how SAI Pen works, plus a few
 reports from a small number of people ([Tested on](#tested-on)), so take it as a best guess.
@@ -847,8 +852,8 @@ That is the same folder you see in Android's file manager at **Documents/SAI Dra
 | Four-finger tap | the menu (keyboard, close SAI, settings) |
 | Four fingers held still for a moment | the gesture settings, right over SAI (0.4.32) |
 
-**Change what a gesture does** (since 0.4.32): **Gestures** on SAI Pen's screen, or hold four
-fingers still over SAI. The taps above, the pen's side button (touching or in the air) and its
+**Change what a gesture does** (since 0.4.32): **Gestures**, near the bottom of SAI Pen's
+screen, or hold four fingers still over SAI. The taps above, the pen's side button (touching or in the air) and its
 eraser end can each be a click, the keyboard, the on-screen keys, the menu or a key such as Ctrl+Z.
 A few more are free to set: two- and three-finger double taps, one finger held still, and a swipe
 in from the left or right edge. Only the four-finger tap and the two-finger scroll, zoom and rotate
@@ -904,7 +909,7 @@ anywhere, and tap it to open your keys:
 - **Hide** them: press and hold the small button, or hold **three fingers still** on the screen for
   a moment. The same three fingers bring them back. Since 0.5.2 the three-finger hold is a gesture
   like the others: change it under **Gestures**.
-- **Make them your own** on SAI Pen's screen, under **On-screen keys**: up to 14 buttons (12 before 0.5.3), each
+- **Make them your own** under **On-screen keys**, near the bottom of SAI Pen's screen: up to 14 buttons (12 before 0.5.3), each
   *Once* (a tap presses it once) or *Held* (a tap keeps it down until the next tap), any of Ctrl,
   Alt, Shift with a letter, a number, F1–F12, Enter, Space and more. Also the colour.
 - **Groups of your own** (0.5.5), under **On-screen keys > Separate groups of buttons**: up to 8
@@ -927,8 +932,9 @@ the bar on top, and hide it with **×**.
 
 <img src="docs/images/issues/sai-pen-keyboard.png" width="600" alt="SAI with the on-screen keys open at the top, the keyboard button lit, and SAI Pen's keyboard below: a PC layout with Esc, Tab, Shift, Ctrl, Alt, the arrows and Del">
 
-- **Open it** with the **⌨** among the on-screen keys, or put it on any gesture under **Gestures**
-  (*Show or hide SAI Pen's keyboard*).
+- **Open it** with the **⌨** among the on-screen keys, with the **⌨** as a button of its own
+  (0.5.5, under **On-screen keys**), or put it on any gesture under **Gestures** (*Show or hide
+  SAI Pen's keyboard*).
 - **A PC layout for SAI**: Esc, Tab, Ctrl, Alt, Shift, the arrows and Del. Ctrl, Alt and Shift: one
   tap for the next key, a second tap keeps it on, a third turns it off.
 - **⌫, Del and the arrows** repeat while you hold them.
@@ -982,9 +988,6 @@ Videos made before 0.4.31 stay in the folder.
   (**Ctrl+0**) and draw in it: the timelapse records that view. You get one video per view.
 - **Speed:** frames are taken between strokes. On the Galaxy Tab S6 Lite, drawing with recording
   on was about as fast as with it off.
-- The timelapse only records what SAI shows on the screen: it never reads SAI's memory or code.
-  How it works, and how that fits SAI's licence:
-  [TIMELAPSE-AND-SAI-LICENCE.md](TIMELAPSE-AND-SAI-LICENCE.md).
 - The idea comes from [art-timelapse](https://github.com/cromachina/art-timelapse) by cromachina,
   the timelapse tool for SAI on Windows and Linux (see [Licences](#licences)).
 
@@ -1288,10 +1291,8 @@ SAI is a Windows program for x86-64 processors. Wine gives it Windows, Box64 tur
 into ARM code as it runs, and Winlator's X server shows its window. The pen goes two ways at once:
 the position and the touch as a mouse through the X server, and the pressure (UDP `127.0.0.1:47800`)
 straight to our `wintab32.dll` inside SAI, which hands it to SAI the way a Wacom tablet driver
-would. The timelapse comes from the app itself: it copies SAI's canvas view out of the X server, as
-shown on the screen ([TIMELAPSE-AND-SAI-LICENCE.md](TIMELAPSE-AND-SAI-LICENCE.md)). Our
-`winhandler.exe` starts SAI and answers the app (UDP 7946/7947): windows to the front, clipboard,
-processor cores, and which of SAI's canvas views is under the pen.
+would. Our `winhandler.exe` starts SAI and answers the app (UDP 7946/7947): windows to the front,
+clipboard, processor cores, and which of SAI's canvas views is under the pen.
 
 We looked for another way to get S Pen pressure into SAI on Android and did not find one
 (November 2026): Winlator and its forks pass the S Pen as a mouse, without pressure.
