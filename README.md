@@ -335,7 +335,11 @@ A closer look, screen by screen.
 ### Drawing in SAI
 
 A full keyboard over SAI with Ctrl, Alt, Shift and the arrows. Hidden, it is one small button you can
-drag anywhere. Hold four fingers still to change gestures and keys right over SAI.
+drag anywhere. A row of your own keys, such as Ctrl+Z, Ctrl+T or Enter, sits over SAI too. Hold four
+fingers still to change gestures and keys right over SAI.
+
+<p align="center"><img src="docs/images/readme/sai-keys.webp" width="100%" alt="SAI Pen's on-screen keys over SAI, 2 to 3 times faster, in black and white: four fingers held still open the settings over SAI; on a new canvas keys such as Ctrl+A, Ctrl+T and Ctrl+D are tapped; the keys are hidden as one Keys button; the settings are opened again; the red cross closes SAI, which asks to save"><br>
+<sub>Black and white on purpose, to keep the eye on the keys and the settings. 2 to 3 times faster.</sub></p>
 
 <p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-drawing-in-sai.png" width="100%" alt="SAI Pen's keyboard over SAI, the keyboard hidden as one button, and gesture settings opened over SAI"></a><br>
 <sub>Full size: <a href="docs/images/readme/sai-keyboard.png">keyboard</a> · <a href="docs/images/readme/sai-keyboard-button.png">hidden keyboard</a> · <a href="docs/images/readme/sai-settings-over-sai.png">settings over SAI</a></sub></p>
