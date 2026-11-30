@@ -12,8 +12,10 @@ import java.util.List;
  * The keyboard tip names the first input set to the keyboard (fingers come
  * first in Input's order); none set, no tip. The on-screen keys tip names the
  * three-finger hold while it is set to the keys (Gestures.holdShowsKeys), else the
- * first input set to show or hide them. With neither tip left, the
- * four-finger hold (the gestures' settings), which cannot be changed.
+ * first input set to show or hide them. Always the four-finger hold, which
+ * opens the settings over SAI and cannot be changed, naming as well the
+ * first input set to open them (Gestures.Type.SETTINGS), if any (owner,
+ * 2026-11-30: a tip worth seeing every time, not only as a last one).
  * Always one more: gestures, on-screen keys and pen pressure can be changed
  * under Settings on SAI Pen's screen, before SAI starts. And which drive in
  * SAI is which folder (F: drawings, G: gallery, ...).
@@ -30,7 +32,8 @@ public final class LoadingTips {
         KEYS_HOLD,
         /** "input" shows or hides the on-screen keys */
         KEYS,
-        /** four fingers held still: change the gestures */
+        /** four fingers held still: the settings over SAI; "input" opens
+         *  them too, or null */
         CHANGE_GESTURES,
         /** gestures, keys and pen pressure: Settings on SAI Pen's screen */
         SETTINGS,
@@ -40,7 +43,7 @@ public final class LoadingTips {
 
     public static final class Tip {
         public final Kind kind;
-        /** the gesture the tip names, for KEYBOARD and KEYS; else null */
+        /** the gesture the tip names, for KEYBOARD, KEYS and CHANGE_GESTURES; else null */
         public final Gestures.Input input;
 
         private Tip(Kind kind, Gestures.Input input) {
@@ -73,7 +76,7 @@ public final class LoadingTips {
             Gestures.Input keys = first(actions, Gestures.Type.ON_SCREEN_KEYS);
             if (keys != null) l.add(new Tip(Kind.KEYS, keys));
         }
-        if (l.isEmpty()) l.add(new Tip(Kind.CHANGE_GESTURES, null));
+        l.add(new Tip(Kind.CHANGE_GESTURES, first(actions, Gestures.Type.SETTINGS)));
         l.add(new Tip(Kind.SETTINGS, null));
         l.add(new Tip(Kind.DRIVES, null));
         return Collections.unmodifiableList(l);

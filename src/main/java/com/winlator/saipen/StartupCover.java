@@ -159,7 +159,8 @@ public final class StartupCover {
                 return activity.getString(R.string.saipen_tip_drives);
             case CHANGE_GESTURES:
             default:
-                return activity.getString(R.string.saipen_tip_change_gestures);
+                return t.input == null ? activity.getString(R.string.saipen_tip_change_gestures)
+                    : activity.getString(R.string.saipen_tip_change_gestures_also, gestureName(activity, t.input));
         }
     }
 

@@ -27,7 +27,7 @@ public class LoadingTipsTest {
 
     @Test
     public void theStandardGesturesGiveTheTwoThreeFingerTips() {
-        assertEquals(Arrays.asList("KEYBOARD:THREE_TAP", "KEYS_HOLD", "SETTINGS", "DRIVES"),
+        assertEquals(Arrays.asList("KEYBOARD:THREE_TAP", "KEYS_HOLD", "CHANGE_GESTURES", "SETTINGS", "DRIVES"),
             names(LoadingTips.tips(standard())));
     }
 
@@ -36,7 +36,7 @@ public class LoadingTipsTest {
         Gestures.Action[] a = standard();
         set(a, Gestures.Input.THREE_TAP, Gestures.Type.NONE);
         set(a, Gestures.Input.TWO_DOUBLE_TAP, Gestures.Type.KEYBOARD);
-        assertEquals(Arrays.asList("KEYBOARD:TWO_DOUBLE_TAP", "KEYS_HOLD", "SETTINGS", "DRIVES"),
+        assertEquals(Arrays.asList("KEYBOARD:TWO_DOUBLE_TAP", "KEYS_HOLD", "CHANGE_GESTURES", "SETTINGS", "DRIVES"),
             names(LoadingTips.tips(a)));
     }
 
@@ -53,7 +53,7 @@ public class LoadingTipsTest {
     public void noKeyboardGestureNoKeyboardTip() {
         Gestures.Action[] a = standard();
         set(a, Gestures.Input.THREE_TAP, Gestures.Type.RIGHT_CLICK);
-        assertEquals(Arrays.asList("KEYS_HOLD", "SETTINGS", "DRIVES"), names(LoadingTips.tips(a)));
+        assertEquals(Arrays.asList("KEYS_HOLD", "CHANGE_GESTURES", "SETTINGS", "DRIVES"), names(LoadingTips.tips(a)));
         assertNull(LoadingTips.first(a, Gestures.Type.KEYBOARD));
     }
 
@@ -61,16 +61,24 @@ public class LoadingTipsTest {
     public void theHoldOffNamesAnotherKeysGestureIfThereIsOne() {
         Gestures.Action[] a = standard();
         set(a, Gestures.Input.THREE_HOLD, Gestures.Type.NONE);
-        assertEquals(Arrays.asList("KEYBOARD:THREE_TAP", "SETTINGS", "DRIVES"), names(LoadingTips.tips(a)));
+        assertEquals(Arrays.asList("KEYBOARD:THREE_TAP", "CHANGE_GESTURES", "SETTINGS", "DRIVES"), names(LoadingTips.tips(a)));
         set(a, Gestures.Input.LONG_PRESS, Gestures.Type.ON_SCREEN_KEYS);
-        assertEquals(Arrays.asList("KEYBOARD:THREE_TAP", "KEYS:LONG_PRESS", "SETTINGS", "DRIVES"), names(LoadingTips.tips(a)));
+        assertEquals(Arrays.asList("KEYBOARD:THREE_TAP", "KEYS:LONG_PRESS", "CHANGE_GESTURES", "SETTINGS", "DRIVES"), names(LoadingTips.tips(a)));
     }
 
     @Test
-    public void withNothingElseLeftTheFourFingerHold() {
+    public void theFourFingerHoldIsAlwaysThere() {
         Gestures.Action[] a = standard();
         set(a, Gestures.Input.THREE_TAP, Gestures.Type.NONE);
         set(a, Gestures.Input.THREE_HOLD, Gestures.Type.NONE);
         assertEquals(Arrays.asList("CHANGE_GESTURES", "SETTINGS", "DRIVES"), names(LoadingTips.tips(a)));
+    }
+
+    @Test
+    public void theFourFingerTipNamesAnotherSettingsGesture() {
+        Gestures.Action[] a = standard();
+        set(a, Gestures.Input.EDGE_LEFT, Gestures.Type.SETTINGS);
+        assertEquals(Arrays.asList("KEYBOARD:THREE_TAP", "KEYS_HOLD", "CHANGE_GESTURES:EDGE_LEFT", "SETTINGS", "DRIVES"),
+            names(LoadingTips.tips(a)));
     }
 }
