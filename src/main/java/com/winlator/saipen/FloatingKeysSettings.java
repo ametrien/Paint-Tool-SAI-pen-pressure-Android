@@ -49,7 +49,6 @@ public final class FloatingKeysSettings {
         final int dimColor = attrColor(a, R.attr.colorSecondaryText, Color.GRAY);
         body.removeAllViews();
 
-        body.addView(note(a, R.string.saipen_keys_note));
         /* a switch, not an eye: it is about the start, for everything that
          * floats over SAI at once (off: hidden until a gesture shows it);
          * the eyes below hide one thing each, now (owner, 2026-11-30) */
@@ -64,7 +63,7 @@ public final class FloatingKeysSettings {
             prefs.edit().putBoolean(FloatingKeys.PREF_ON, on).apply();
             changed.run();
         });
-        body.addView(atStart);
+        body.addView(withInfo(a, dp, dialogTheme, atStart, R.string.saipen_keys_switch, R.string.saipen_keys_switch_info));
         /* which gestures show or hide them: set under Gestures, named here */
         body.addView(note(a, gesturesLine(a, prefs)));
 
@@ -76,6 +75,7 @@ public final class FloatingKeysSettings {
                 keysGrey[0].run();
                 changed.run();
             });
+        addInfo(a, dp, dialogTheme, mainEye, R.string.saipen_keys_main_info);
         body.addView(mainEye.row);
         /* the buttons */
         body.addView(note(a, a.getString(R.string.saipen_keys_buttons_note, Shortcut.MAX)));
@@ -127,6 +127,7 @@ public final class FloatingKeysSettings {
                 kbdWidth.setAlpha(on ? 1f : DIM_ALPHA);
                 changed.run();
             });
+        addInfo(a, dp, dialogTheme, kbdEye, R.string.saipen_keys_kbd_info);
         body.addView(kbdEye.row);
         body.addView(kbdWidth);
         kbdWidth.setAlpha(kbdEye.shown ? 1f : DIM_ALPHA);
@@ -136,10 +137,11 @@ public final class FloatingKeysSettings {
                 prefs.edit().putBoolean(FloatingKeys.PREF_SET_OWN, on).apply();
                 changed.run();
             });
+        addInfo(a, dp, dialogTheme, setEye, R.string.saipen_keys_set_info);
         body.addView(setEye.row);
         /* groups of keys of their own, each floating apart (KeyGroups) */
-        body.addView(heading(a, textColor, R.string.saipen_keys_groups_title));
-        body.addView(note(a, R.string.saipen_keys_groups_note));
+        body.addView(withInfo(a, dp, dialogTheme, heading(a, textColor, R.string.saipen_keys_groups_title),
+            R.string.saipen_keys_groups_title, R.string.saipen_keys_groups_info));
         final LinearLayout groupsBox = new LinearLayout(a);
         groupsBox.setOrientation(LinearLayout.VERTICAL);
         body.addView(groupsBox);
@@ -276,6 +278,7 @@ public final class FloatingKeysSettings {
                 exitGrey[0].run();
                 changed.run();
             });
+        addInfo(a, dp, dialogTheme, exitEye, R.string.saipen_keys_exit_info);
         body.addView(exitEye.row);
         /* its size */
         final RadioGroup exitSize = new RadioGroup(a);
@@ -832,6 +835,44 @@ public final class FloatingKeysSettings {
         if (wholeRow) e.row.setOnClickListener(flip);
         e.paint();
         return e;
+    }
+
+    /**
+     * ⓘ: the longer words about a row in a small window of their own, so the
+     * settings read as short names (owner, 2026-11-30: too much text, unclear).
+     */
+    private static TextView info(Activity a, float dp, int dialogTheme, int title, int text) {
+        TextView t = new TextView(a);
+        t.setText("ⓘ");
+        t.setContentDescription(a.getString(R.string.saipen_keys_info));
+        t.setTextColor(FloatingKeys.COLORS_LIT[0]);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        t.setGravity(Gravity.CENTER);
+        TypedValue ripple = new TypedValue();
+        if (a.getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless, ripple, true))
+            t.setBackgroundResource(ripple.resourceId);
+        t.setOnClickListener(v -> new AlertDialog.Builder(a, dialogTheme)
+            .setTitle(title).setMessage(text).setPositiveButton(android.R.string.ok, null).show());
+        return t;
+    }
+
+    /** `v` with its ⓘ after it, in one row. */
+    private static LinearLayout withInfo(Activity a, float dp, int dialogTheme, View v, int title, int text) {
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(v, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        row.addView(info(a, dp, dialogTheme, title, text), new LinearLayout.LayoutParams((int) (44 * dp), (int) (44 * dp)));
+        return row;
+    }
+
+    /** The eye's row with its ⓘ just before the eye; the label is the window's title. */
+    private static void addInfo(Activity a, float dp, int dialogTheme, Eye e, int text) {
+        TextView t = info(a, dp, dialogTheme, 0, text);
+        final CharSequence title = e.label.getText();
+        t.setOnClickListener(v -> new AlertDialog.Builder(a, dialogTheme)
+            .setTitle(title).setMessage(text).setPositiveButton(android.R.string.ok, null).show());
+        e.row.addView(t, e.row.indexOfChild(e.icon), new LinearLayout.LayoutParams((int) (44 * dp), (int) (44 * dp)));
     }
 
     /** A small title over a part of the settings. */

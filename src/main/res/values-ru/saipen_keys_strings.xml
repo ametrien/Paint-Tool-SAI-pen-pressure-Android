@@ -3,11 +3,10 @@
     <string name="saipen_keys_title">Клавиши на экране</string>
     <string name="saipen_keys_value_on">Вкл.</string>
     <string name="saipen_keys_value_off">Выкл.</string>
-    <string name="saipen_keys_note">Точка поверх SAI: тап открывает кнопки, ⋮ двигает их, × закрывает.</string>
     <string name="saipen_cores_tab">Ядра</string>
     <string name="saipen_cpu_meter">Показывать, насколько заняты ядра SAI (можно перетащить)</string>
     <string name="saipen_cpu_meter_note">Отметка на полоске — предел: %1$d%% из %2$d%%, которые может занять SAI. Если SAI держится на нём %3$d секунд, SAI Pen отдаёт ему остальные ядра устройства, если может, и сообщает об этом. Если не может или SAI и тогда забит, сохраните рисунок и закройте SAI сами: он может скоро перестать отвечать. Жест клавиш прячет и показывает индикатор вместе с ними.</string>
-    <string name="saipen_keys_switch">При запуске SAI показывать всё, что ниже: точку и её кнопки, ⌨, ⚙, «Выйти из SAI» и группы. Выключено: всё скрыто, пока жест не покажет. Глаза ниже скрывают что-то одно.</string>
+    <string name="saipen_keys_switch">Показывать всё при запуске SAI</string>
     <string name="saipen_keys_gesture">Подержать три пальца на экране, чтобы показать или скрыть их</string>
     <string name="saipen_keys_none">Кнопок нет.</string>
     <string name="saipen_keys_add">+ Добавить кнопку</string>
@@ -37,7 +36,6 @@
     <string name="saipen_keys_exit_ask">Выйти?</string>
     <string name="saipen_keys_add_exit">+ Выход из SAI (два тапа)</string>
     <string name="saipen_keys_groups_title">Отдельные группы кнопок</string>
-    <string name="saipen_keys_groups_note">Каждая группа висит над SAI сама по себе, её можно перетащить за ⋮: одна кнопка, пара вроде Ctrl+Z и Ctrl+Y или больше (до 6). Они прячутся и показываются вместе с клавишами. Глазик временно скрывает группу, её кнопки и место сохраняются.</string>
     <string name="saipen_keys_group_name">Группа %1$d</string>
     <string name="saipen_keys_group_delete">Удалить группу</string>
     <string name="saipen_keys_eye_show">Скрыто над SAI: нажмите, чтобы показать</string>
@@ -51,10 +49,10 @@
     <string name="saipen_keys_group_add_keyboard">+ ⌨</string>
     <string name="saipen_keys_group_add_hold_ctrl">+ держать Ctrl</string>
     <string name="saipen_keys_kbd_width">Ширина кнопки: уже ← → шире</string>
-    <string name="saipen_keys_main_eye">Точка и её кнопки над SAI (скрыты — кнопки сохраняются; ⌨, ⚙, «Выйти из SAI» и группы ниже остаются)</string>
-    <string name="saipen_keys_set_own">⚙ Эти настройки отдельной кнопкой (одно касание открывает, можно перетащить)</string>
-    <string name="saipen_keys_kbd_own">⌨ Клавиатура SAI Pen отдельной кнопкой (одно касание открывает и закрывает, можно перетащить)</string>
-    <string name="saipen_keys_exit_own">Выход из SAI отдельной красной кнопкой (справа сверху, можно перетащить)</string>
+    <string name="saipen_keys_main_eye">Точка и её кнопки</string>
+    <string name="saipen_keys_set_own">⚙ Кнопка настроек</string>
+    <string name="saipen_keys_kbd_own">⌨ Кнопка клавиатуры</string>
+    <string name="saipen_keys_exit_own">Красная кнопка «Выйти из SAI»</string>
     <string name="saipen_keys_exit_small">Маленькая</string>
     <string name="saipen_keys_exit_medium">Средняя</string>
     <string name="saipen_keys_exit_large">Большая</string>
@@ -115,4 +113,14 @@
     <string name="saipen_ready_past_help">Могут помочь настройки ниже: вывод на экран, чёткость экрана, быстрые ядра.</string>
     <string name="saipen_power_saver_on">Включилось энергосбережение: SAI может рисовать медленнее. Его можно выключить в быстрых настройках.</string>
     <string name="saipen_power_hot">Устройство нагрелось: SAI может рисовать медленнее. Поможет перерыв или снятый чехол.</string>
+    <string name="saipen_keys_switch_info">Всё в этой части висит над SAI: точка и её кнопки, ⌨, ⚙, красная «Выйти из SAI» и группы.\n\nВключено: они на месте, когда SAI запускается. Выключено: скрыты, пока жест их не покажет.\n\nГлаза ниже скрывают что-то одно, сразу.\n\nКакой жест их показывает и скрывает, выбирается в «Жестах»: задержите четыре пальца над SAI или откройте «Жесты» на экране SAI Pen.</string>
+    <string name="saipen_keys_by_gesture">%s: показывает или скрывает их все.</string>
+    <string name="saipen_keys_by_no_gesture">Сейчас их не показывает ни один жест: выберите его в «Жестах».</string>
+    <string name="saipen_keys_main_info">Точка поверх SAI: касание открывает кнопки, ⋮ двигает их, × закрывает. Долгое нажатие на точку её скрывает.\n\nГлаз скрывает точку и её кнопки, а кнопки ниже сохраняются. ⌨, ⚙, красная «Выйти из SAI» и группы остаются.</string>
+    <string name="saipen_keys_kbd_info">Клавиатура SAI Pen отдельной кнопкой: одно касание открывает или закрывает клавиатуру, кнопку можно перетащить. Её ширина — чуть ниже.</string>
+    <string name="saipen_keys_set_info">Эти настройки отдельной кнопкой: одно касание открывает их над SAI, кнопку можно перетащить.\n\nЧетыре пальца, удержанные над SAI, тоже их открывают, а в «Жестах» это можно поручить и другому жесту.</string>
+    <string name="saipen_keys_exit_info">Выход из SAI отдельной красной кнопкой, сначала справа сверху. Два касания закрывают SAI; кнопку можно перетащить.</string>
+    <string name="saipen_keys_groups_info">Каждая группа висит над SAI сама по себе, её можно перетащить за ⋮: одна кнопка, пара вроде Ctrl+Z и Ctrl+Y или больше (до 6). Они прячутся и показываются вместе с клавишами. Глазик временно скрывает группу, её кнопки и место сохраняются.</string>
+    <string name="saipen_keys_add_bring_back">+ ⤢ Вернуть SAI на весь экран</string>
+    <string name="saipen_keys_info">Подробнее</string>
 </resources>
