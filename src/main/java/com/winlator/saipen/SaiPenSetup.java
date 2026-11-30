@@ -115,6 +115,18 @@ public final class SaiPenSetup {
         }
 
         applyLanguage(context, prefix);
+
+        /* the device's TrueType fonts and Wine's Tahoma as files of
+         * C:\windows\Fonts, for SAI's Text tool (WindowsFonts says why) */
+        try {
+            WindowsFonts.Result r = WindowsFonts.sync(new File(driveC, "windows/Fonts"),
+                new File(FontLink.SYSTEM_FONTS),
+                new File(context.getFilesDir(), "rootfs/opt/wine/share/wine/fonts/tahoma.ttf"));
+            android.util.Log.i("SaiPen", "Windows fonts: " + r);
+        }
+        catch (java.io.IOException | RuntimeException e) {
+            android.util.Log.w("SaiPen", "Windows fonts", e);
+        }
     }
 
     /**
