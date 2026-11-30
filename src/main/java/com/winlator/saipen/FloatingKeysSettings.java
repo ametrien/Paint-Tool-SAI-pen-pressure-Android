@@ -50,16 +50,21 @@ public final class FloatingKeysSettings {
         body.removeAllViews();
 
         body.addView(note(a, R.string.saipen_keys_note));
-        /* the eye: the keys shown when SAI starts, or hidden (a gesture still
-         * shows them); the same eye as Exit SAI's, the ⌨'s and each group's */
+        /* a switch, not an eye: it is about the start, for everything that
+         * floats over SAI at once (off: hidden until a gesture shows it);
+         * the eyes below hide one thing each, now (owner, 2026-11-30) */
         final Runnable[] keysGrey = new Runnable[1];
-        final Eye keysEye = eye(a, dp, textColor, dimColor, a.getString(R.string.saipen_keys_switch),
-            prefs.getBoolean(FloatingKeys.PREF_ON, FloatingKeys.ON_BY_DEFAULT), true, on -> {
-                prefs.edit().putBoolean(FloatingKeys.PREF_ON, on).apply();
-                keysGrey[0].run();
-                changed.run();
-            });
-        body.addView(keysEye.row);
+        Switch atStart = new Switch(a);
+        atStart.setText(R.string.saipen_keys_switch);
+        atStart.setTextColor(textColor);
+        atStart.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        atStart.setMinHeight((int) (44 * dp));
+        atStart.setChecked(prefs.getBoolean(FloatingKeys.PREF_ON, FloatingKeys.ON_BY_DEFAULT));
+        atStart.setOnCheckedChangeListener((CompoundButton b, boolean on) -> {
+            prefs.edit().putBoolean(FloatingKeys.PREF_ON, on).apply();
+            changed.run();
+        });
+        body.addView(atStart);
         /* which gestures show or hide them: set under Gestures, named here */
         body.addView(note(a, gesturesLine(a, prefs)));
 
@@ -99,7 +104,7 @@ public final class FloatingKeysSettings {
         body.addView(addBringBack);
         /* grey while the keys are hidden, still to be changed */
         keysGrey[0] = () -> {
-            float alpha = keysEye.shown && mainEye.shown ? 1f : DIM_ALPHA;
+            float alpha = mainEye.shown ? 1f : DIM_ALPHA;
             for (View v : new View[] {list, actions, addExit, addKeyboard, addTab, addBringBack}) v.setAlpha(alpha);
         };
         keysGrey[0].run();

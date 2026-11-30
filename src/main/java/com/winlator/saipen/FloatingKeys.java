@@ -211,6 +211,8 @@ public final class FloatingKeys {
                 && !key.equals(PREF_EXIT_X) && !key.equals(PREF_EXIT_Y)
                 && !key.equals(PREF_KBD_X) && !key.equals(PREF_KBD_Y)
                 && !key.equals(PREF_SET_X) && !key.equals(PREF_SET_Y) && !KeyGroups.isPosition(key)
+                /* about the next start only: nothing changes over SAI now */
+                && !key.equals(PREF_ON)
                 && !key.equals(Gestures.OLD_KEYS_HOLD_PREF);
             if (!keys && !key.equals(KeysOpacity.PREF) && !key.equals(ExitLook.PREF_DARK)
                 && !key.equals(ExitLook.PREF_OPACITY)) return;
