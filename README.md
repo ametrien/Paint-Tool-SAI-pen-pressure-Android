@@ -378,7 +378,9 @@ recorded while you draw, one video per drawing.
 
 ### Your drawing time
 
-Counted while SAI is in front. By day, by hour, by weekday, and a calendar of the year. Export CSV.
+Counted while SAI is in front. For all your drawing together: by day, by hour, by weekday, and a
+calendar of the year. And for each drawing on its own: which days you worked on it, and how long.
+Both export to CSV.
 
 <p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-stats.png" width="100%" alt="Drawing time by day, by hour, by weekday, and a calendar of the year"></a><br>
 <sub>Full size: <a href="docs/images/readme/stats-month.png">month</a> · <a href="docs/images/readme/stats-hours.png">hours</a> · <a href="docs/images/readme/stats-weekdays.png">weekdays</a> · <a href="docs/images/readme/stats-calendar.png">calendar</a></sub></p>
