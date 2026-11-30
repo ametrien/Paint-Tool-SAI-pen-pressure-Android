@@ -65,25 +65,37 @@ public class WindowsFontsTest {
     static final byte[] CFF = font(0x4f54544f, "CFF ", "cmap", "head");
 
     @Test
-    public void japaneseFontsOnlyWhenSaiIsInJapanese() throws Exception {
+    public void fontsForThePersonsLanguagesToo() throws Exception {
         File device = tmp.newFolder("system", "fonts");
         File fonts = tmp.newFolder("Fonts");
         write(device, "Roboto-Regular.ttf", TRUETYPE);
         /* kana up to the kanji 日 (U+65E5), no Latin letters */
         write(device, "JapaneseOnly.ttf", font(0x00010000, 0x3000, 0x9fff, "cmap", "glyf"));
 
-        WindowsFonts.Result en = WindowsFonts.sync(fonts, device, null, false);
+        WindowsFonts.Result en = WindowsFonts.sync(fonts, device, null, java.util.Arrays.asList("en", "es"));
         assertEquals(1, en.linked);
         assertFalse(new File(fonts, "JapaneseOnly.ttf").exists());
 
-        WindowsFonts.Result ja = WindowsFonts.sync(fonts, device, null, true);
+        WindowsFonts.Result ja = WindowsFonts.sync(fonts, device, null, java.util.Arrays.asList("en", "ja-JP"));
         assertEquals(1, ja.linked);                 /* Japanese added, Roboto kept */
         assertEquals(1, ja.kept);
         assertTrue(Files.isSymbolicLink(new File(fonts, "JapaneseOnly.ttf").toPath()));
 
         /* back to English: the Japanese link goes */
-        assertEquals(1, WindowsFonts.sync(fonts, device, null, false).removed);
+        assertEquals(1, WindowsFonts.sync(fonts, device, null, java.util.Arrays.asList("en", "es")).removed);
         assertFalse(Files.isSymbolicLink(new File(fonts, "JapaneseOnly.ttf").toPath()));
+    }
+
+    @Test
+    public void cyrillicOnlyForCyrillicLanguages() throws Exception {
+        File d = tmp.newFolder();
+        File cyr = write(d, "CyrillicOnly.ttf", font(0x00010000, 0x0400, 0x04ff, "cmap", "glyf"));
+        assertFalse(WindowsFonts.isTrueType(cyr, WindowsFonts.scriptsFor(java.util.Arrays.asList("en", "fr"))));
+        assertTrue(WindowsFonts.isTrueType(cyr, WindowsFonts.scriptsFor(java.util.Arrays.asList("en", "bg_BG"))));
+        /* Japanese wants kana AND kanji: a kana-only font is not enough */
+        File kana = write(d, "KanaOnly.ttf", font(0x00010000, 0x3040, 0x30ff, "cmap", "glyf"));
+        assertFalse(WindowsFonts.isTrueType(kana, WindowsFonts.scriptsFor(java.util.Arrays.asList("ja"))));
+        assertEquals(0, WindowsFonts.scriptsFor(java.util.Arrays.asList("en", "es", "vi", "xx", null)).size());
     }
 
     @Test

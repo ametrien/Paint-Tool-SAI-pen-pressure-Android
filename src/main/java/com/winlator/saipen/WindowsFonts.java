@@ -61,18 +61,20 @@ public final class WindowsFonts {
      * exists) into `fontsDir`.
      */
     public static Result sync(File fontsDir, File deviceFonts, File wineTahoma) throws IOException {
-        return sync(fontsDir, deviceFonts, wineTahoma, false);
+        return sync(fontsDir, deviceFonts, wineTahoma, java.util.Collections.<String>emptyList());
     }
 
     /**
-     * The same; `japanese` (SAI in Japanese) also takes TrueType fonts with
-     * kana and kanji. Latin fonts stay either way: Japanese text has Latin
-     * letters too. On a Galaxy Tab S6 Lite every Japanese font (Noto Sans
-     * and Serif CJK, Samsung's SEC CJK) is CFF, so none qualifies there:
-     * SAI 10.19 cannot draw Japanese with the device's fonts at all.
+     * The same, also with the fonts for the person's `languages` (codes such
+     * as "el", "ja": the device's languages, its keyboards' languages, SAI's
+     * menu language). Latin fonts stay either way: every language's text
+     * has Latin letters at times. On a Galaxy Tab S6 Lite every Japanese
+     * font (Noto Sans and Serif CJK, Samsung's SEC CJK) is CFF, so none
+     * qualifies there: SAI 10.19 cannot draw Japanese with them at all.
      */
-    public static Result sync(File fontsDir, File deviceFonts, File wineTahoma, boolean japanese)
-            throws IOException {
+    public static Result sync(File fontsDir, File deviceFonts, File wineTahoma,
+                              java.util.Collection<String> languages) throws IOException {
+        java.util.List<int[]> scripts = scriptsFor(languages);
         Result r = new Result();
         fontsDir.mkdirs();
         Set<String> wanted = new HashSet<>();
@@ -85,7 +87,7 @@ public final class WindowsFonts {
             java.util.Arrays.sort(files);
             for (File f : files) {
                 if (!f.isFile()) continue;
-                if (!isTrueType(f, japanese)) { r.skipped++; continue; }
+                if (!isTrueType(f, scripts)) { r.skipped++; continue; }
                 link(fontsDir, f.getName(), f, r, wanted);
             }
         }
@@ -151,20 +153,21 @@ public final class WindowsFonts {
      * False for anything else or unreadable.
      */
     public static boolean isTrueType(File f) {
-        return isTrueType(f, false);
+        return isTrueType(f, java.util.Collections.<int[]>emptyList());
     }
 
-    /** isTrueType(), with `japanese`: Japanese fonts (kana and kanji) count too. */
-    public static boolean isTrueType(File f, boolean japanese) {
+    /** isTrueType(), where a font with every letter of one of `scripts`
+     *  (scriptsFor()) counts too. */
+    public static boolean isTrueType(File f, java.util.List<int[]> scripts) {
         try (RandomAccessFile in = new RandomAccessFile(f, "r")) {
-            return isTrueType(in, japanese);
+            return isTrueType(in, scripts);
         }
         catch (IOException | RuntimeException e) {
             return false;
         }
     }
 
-    private static boolean isTrueType(RandomAccessFile in, boolean japanese) throws IOException {
+    private static boolean isTrueType(RandomAccessFile in, java.util.List<int[]> scripts) throws IOException {
         {
             long start = 0;
             int tag = in.readInt();
@@ -195,8 +198,62 @@ public final class WindowsFonts {
             in.seek(cmap);
             in.readFully(table);
             if (hasChar(table, 'A') && hasChar(table, 'a')) return true;
-            return japanese && hasChar(table, 0x3042) && hasChar(table, 0x65e5);   /* あ, 日 */
+            for (int[] letters : scripts) {
+                boolean all = true;
+                for (int c : letters) all &= hasChar(table, c);
+                if (all) return true;
+            }
+            return false;
         }
+    }
+
+    /**
+     * Sample letters of each language's script that a font must have to be
+     * taken for it. Languages written in Latin letters need nothing more.
+     * Old codes (iw, in, ji) as Android's Locale may still give them.
+     */
+    private static final java.util.Map<String, int[]> SCRIPT = new java.util.HashMap<>();
+    static {
+        int[] cyrillic = {0x0436, 0x044F};          /* ж я */
+        for (String l : new String[] {"ru", "uk", "be", "bg", "sr", "mk", "kk", "ky", "mn", "tg", "tt", "ba", "cv"})
+            SCRIPT.put(l, cyrillic);
+        SCRIPT.put("el", new int[] {0x03B1, 0x03C9});
+        for (String l : new String[] {"he", "iw", "yi", "ji"}) SCRIPT.put(l, new int[] {0x05D0});
+        for (String l : new String[] {"ar", "fa", "ur", "ps", "ckb", "sd", "ug"}) SCRIPT.put(l, new int[] {0x0627, 0x0628});
+        SCRIPT.put("ja", new int[] {0x3042, 0x30A2, 0x65E5});   /* あ ア 日 */
+        SCRIPT.put("zh", new int[] {0x4E2D, 0x6587});           /* 中 文 */
+        SCRIPT.put("ko", new int[] {0xD55C, 0xAE00});           /* 한 글 */
+        SCRIPT.put("th", new int[] {0x0E01});
+        SCRIPT.put("lo", new int[] {0x0E81});
+        for (String l : new String[] {"hi", "mr", "ne", "sa", "kok", "mai"}) SCRIPT.put(l, new int[] {0x0915});
+        for (String l : new String[] {"bn", "as"}) SCRIPT.put(l, new int[] {0x0995});
+        SCRIPT.put("ta", new int[] {0x0B95});
+        SCRIPT.put("te", new int[] {0x0C15});
+        SCRIPT.put("kn", new int[] {0x0C95});
+        SCRIPT.put("ml", new int[] {0x0D15});
+        SCRIPT.put("gu", new int[] {0x0A95});
+        SCRIPT.put("pa", new int[] {0x0A15});
+        SCRIPT.put("or", new int[] {0x0B15});
+        SCRIPT.put("si", new int[] {0x0D9A});
+        SCRIPT.put("my", new int[] {0x1000});
+        SCRIPT.put("km", new int[] {0x1780});
+        SCRIPT.put("ka", new int[] {0x10D0});
+        SCRIPT.put("hy", new int[] {0x0561});
+        for (String l : new String[] {"am", "ti"}) SCRIPT.put(l, new int[] {0x1200});
+        SCRIPT.put("bo", new int[] {0x0F40});
+    }
+
+    /** The sample letters for `languages` (language codes or tags such as
+     *  "el", "ja-JP", "zh_TW"); Latin-script and unknown ones give nothing. */
+    public static java.util.List<int[]> scriptsFor(java.util.Collection<String> languages) {
+        java.util.List<int[]> out = new java.util.ArrayList<>();
+        for (String tag : languages) {
+            if (tag == null) continue;
+            String lang = tag.trim().toLowerCase(Locale.ROOT).split("[-_]", 2)[0];
+            int[] letters = SCRIPT.get(lang);
+            if (letters != null && !out.contains(letters)) out.add(letters);
+        }
+        return out;
     }
 
     /** Whether a cmap table maps `c`, by any of its format 4 or 12 subtables. */

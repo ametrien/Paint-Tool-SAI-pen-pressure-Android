@@ -118,17 +118,15 @@ public final class SaiPenSetup {
 
         /* the device's TrueType fonts and Wine's Tahoma as files of
          * C:\windows\Fonts, for SAI's Text tool (WindowsFonts says why):
-         * Latin fonts, and Japanese ones too when SAI is in Japanese */
+         * Latin fonts, and those for the person's languages */
         try {
-            String lang = SaiLanguage.target(
-                androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
-                    .getString(SaiLanguage.PREF_CHOICE, null), deviceLanguage());
-            boolean japanese = SaiLanguage.JA.equals(lang);
+            java.util.Set<String> languages = personsLanguages(context);
             WindowsFonts.Result r = WindowsFonts.sync(new File(driveC, "windows/Fonts"),
                 new File(FontLink.SYSTEM_FONTS),
                 new File(context.getFilesDir(), "rootfs/opt/wine/share/wine/fonts/tahoma.ttf"),
-                japanese);
-            android.util.Log.i("SaiPen", "Windows fonts (" + lang + "): " + r);
+                languages);
+            /* the count only: which languages a person uses stays off the log (and bug reports) */
+            android.util.Log.i("SaiPen", "Windows fonts (" + languages.size() + " languages): " + r);
         }
         catch (java.io.IOException | RuntimeException e) {
             android.util.Log.w("SaiPen", "Windows fonts", e);
@@ -171,6 +169,39 @@ public final class SaiPenSetup {
         catch (java.io.IOException | RuntimeException e) {
             android.util.Log.w("SaiPen", "font links", e);
         }
+    }
+
+    /**
+     * The languages the person writes in, as language codes: every language
+     * of the device (Settings, Languages), every language of the keyboards
+     * they turned on, and SAI's menu language. Read only here, on the device;
+     * nothing is kept or sent.
+     */
+    static java.util.Set<String> personsLanguages(Context context) {
+        java.util.Set<String> out = new java.util.TreeSet<>();
+        android.os.LocaleList list = android.content.res.Resources.getSystem().getConfiguration().getLocales();
+        for (int i = 0; i < list.size(); i++) out.add(list.get(i).getLanguage());
+        try {
+            android.view.inputmethod.InputMethodManager imm = (android.view.inputmethod.InputMethodManager)
+                context.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                for (android.view.inputmethod.InputMethodInfo imi : imm.getEnabledInputMethodList()) {
+                    for (android.view.inputmethod.InputMethodSubtype st : imm.getEnabledInputMethodSubtypeList(imi, true)) {
+                        String tag = st.getLanguageTag();
+                        if (tag == null || tag.isEmpty()) tag = st.getLocale();
+                        if (tag != null && !tag.isEmpty()) out.add(tag.split("[-_]", 2)[0].toLowerCase(java.util.Locale.ROOT));
+                    }
+                }
+            }
+        }
+        catch (RuntimeException e) {
+            android.util.Log.w("SaiPen", "keyboard languages", e);
+        }
+        out.add(SaiLanguage.target(
+            androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
+                .getString(SaiLanguage.PREF_CHOICE, null), deviceLanguage()));
+        out.remove("");
+        return out;
     }
 
     /** The device's language ("ja", "en"...). */
