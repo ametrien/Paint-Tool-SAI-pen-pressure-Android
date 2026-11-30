@@ -39,7 +39,22 @@ public final class BusySai {
 
     /** STILL_FULL: SAI uses all it can even with every core: only saving
      *  and closing SAI is left (told once until BACK). */
-    public enum Step { NONE, OPEN_ALL, BACK, STILL_FULL }
+    public enum Step { NONE, OPEN_ALL, BACK, STILL_FULL, ONE_CORE }
+
+    /**
+     * One SAI thread at ONE_CORE_PERCENT of a core or more for ONE_CORE_FOR_MS
+     * while the pen is away (ONE_CORE). Why (2026-11-29, Tab S6 Lite, big
+     * canvas): one SAI thread went round at ~100% of one core, SAI as a whole
+     * stayed near half of all it could use, so the full check above never
+     * fired, and SAI stopped answering. The cause is not known; every core
+     * for SAI until it is closed and started again may keep the rest of SAI
+     * answering, slower maybe, but not frozen.
+     */
+    public static final int ONE_CORE_PERCENT = 95;
+    public static final long ONE_CORE_FOR_MS = 10_000;
+    private long oneSince = -1;
+    /** Opened for one stuck core: stays open until SAI starts again (no BACK). */
+    private boolean stuck;
 
     /** Cores' worth SAI can use at once (2 = 200%). */
     private final int cores;
@@ -111,7 +126,7 @@ public final class BusySai {
             calmSince = -1;
             return Step.OPEN_ALL;
         }
-        if (open && calmSince >= 0 && now - calmSince >= CALM_FOR_MS) {
+        if (open && !stuck && calmSince >= 0 && now - calmSince >= CALM_FOR_MS) {
             open = false;
             fullSince = -1;
             return Step.BACK;
@@ -121,6 +136,34 @@ public final class BusySai {
             return Step.STILL_FULL;
         }
         return Step.NONE;
+    }
+
+    /**
+     * Once a second, after tick(). busiest: percent of one core of SAI's
+     * busiest thread, -1 if not known; drew: the pen touched since the last
+     * tick. ONE_CORE once a session, after which every core stays SAI's.
+     */
+    public Step oneCore(long now, int busiest, boolean drew) {
+        if (stuck) return Step.NONE;
+        if (busiest < ONE_CORE_PERCENT || drew) {
+            oneSince = -1;
+            return Step.NONE;
+        }
+        if (oneSince < 0) oneSince = now;
+        if (now - oneSince < ONE_CORE_FOR_MS) return Step.NONE;
+        stuck = true;
+        if (!open) {
+            open = true;
+            openAt = now;
+            stillTold = false;
+            calmSince = -1;
+        }
+        return Step.ONE_CORE;
+    }
+
+    /** Every core given for one stuck core: until SAI starts again. */
+    public boolean isStuck() {
+        return stuck;
     }
 
     /** The red line: percent of one core from which SAI counts as full (180 with 2 cores). */

@@ -58,6 +58,8 @@ public final class SpeedSession {
     private volatile boolean penSinceTick;
     private SaiCores cores;
     private BusySai busy;
+    private BusiestThread busiest;
+    private String oneCoreWords;
     private CpuSamples samples;
     private java.util.function.Consumer<String> onBusy;
     private String busyWords;
@@ -178,10 +180,11 @@ public final class SpeedSession {
             /* told, not only done: SAI may be slower now, and saving is wise */
             s.onBusy = text -> activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
-                boolean still = text.equals(s.stillWords);
+                boolean still = text.equals(s.stillWords), one = text.equals(s.oneCoreWords);
                 try {
                     new android.app.AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                        .setTitle(still ? com.winlator.R.string.saipen_busy_still_title : com.winlator.R.string.saipen_busy_title)
+                        .setTitle(one ? com.winlator.R.string.saipen_one_core_title
+                                  : still ? com.winlator.R.string.saipen_busy_still_title : com.winlator.R.string.saipen_busy_title)
                         .setMessage(text)
                         .setPositiveButton(android.R.string.ok, null)
                         .show();
@@ -192,6 +195,10 @@ public final class SpeedSession {
             });
             s.busyWords = activity.getString(s.cores.mode() == SaiCores.Mode.OFF
                 ? com.winlator.R.string.saipen_busy_no_pin : com.winlator.R.string.saipen_busy_all_cores, s.busy.cores());
+            s.busiest = new BusiestThread(new File("/proc"), SaiProcessWatch.commOf(exeName), TICKS_PER_SECOND);
+            s.oneCoreWords = activity.getString(s.cores.mode() == SaiCores.Mode.OFF
+                ? com.winlator.R.string.saipen_one_core_no_pin : com.winlator.R.string.saipen_one_core,
+                (int) (BusySai.ONE_CORE_FOR_MS / 1000));
             s.stillWords = activity.getString(com.winlator.R.string.saipen_busy_still, (int) (BusySai.STILL_FULL_MS / 1000));
         }
         s.appCores = AppCores.create(PenInput.systemProperty(AppCores.PROP), new File("/proc/self/task"),
@@ -267,6 +274,7 @@ public final class SpeedSession {
         penSinceTick = false;
         try {
             busyTick(now, sai, all);
+            oneCoreTick(now, drew);
             cores.tick(now, drew);
             if (appCores != null) appCores.tick();
         }
@@ -309,6 +317,22 @@ public final class SpeedSession {
         }
         if (samples != null) samples.tick(now, sai, all, clock());
         CpuMeter.update(sai, busy.cores(), busy.isOpen());
+    }
+
+    /** One SAI thread stuck at a full core while the pen rests (BusySai.oneCore):
+     *  every core for SAI until it starts again, told and logged. */
+    private void oneCoreTick(long now, boolean drew) {
+        if (busy == null || busiest == null) return;
+        int top = busiest.tick(now);
+        if (busy.oneCore(now, top, drew) != BusySai.Step.ONE_CORE) return;
+        String what = "one SAI thread (" + busiest.tid() + ") at " + top + "% of a core for "
+            + BusySai.ONE_CORE_FOR_MS / 1000 + " s with the pen away";
+        log.note(now, what + (cores.mode() == SaiCores.Mode.OFF ? "" : ": every core for SAI until it starts again"));
+        if (samples != null) samples.note(clock(), now, what
+            + (cores.mode() == SaiCores.Mode.OFF ? "" : ": let onto every core until SAI starts again"));
+        Log.w(TAG, what);
+        cores.openAll();
+        if (onBusy != null) onBusy.accept(oneCoreWords);
     }
 
     private static String clock() {

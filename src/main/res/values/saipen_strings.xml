@@ -105,6 +105,11 @@
     <string name="saipen_cores_all">All of SAI</string>
     <string name="saipen_cores_off">Off</string>
     <string name="saipen_cores_drawing_what">The threads that draw get the fast cores. Menus and the rest of SAI stay as before.</string>
+    <string name="saipen_one_core_title">One part of SAI is stuck</string>
+    <string name="saipen_one_core">For %1$d seconds one part of SAI has kept a whole core busy while the pen rested, and that is how SAI froze before. So SAI Pen now lets SAI use every core of this device until you close and start SAI again. Drawing may be a little slower, but SAI should keep answering.
+
+Save your drawing now. If SAI was only saving or opening a big file, you can ignore this.</string>
+    <string name="saipen_one_core_no_pin">For %1$d seconds one part of SAI has kept a whole core busy while the pen rested, and that is how SAI froze before. Save your drawing now, and close and start SAI again if it stays slow. If SAI was only saving or opening a big file, you can ignore this.</string>
     <string name="saipen_busy_still_title">SAI may stop answering soon</string>
     <string name="saipen_busy_still">SAI has used everything it can for %1$d seconds more, and there are no other cores left to give it. Save your drawing now and close SAI, then start it again.</string>
     <string name="saipen_busy_title">SAI is using every core it has</string>

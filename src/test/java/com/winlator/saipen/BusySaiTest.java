@@ -120,4 +120,33 @@ public class BusySaiTest {
         assertEquals(180, BusySai.limitPercent(2));
         assertEquals(720, BusySai.limitPercent(8));
     }
+
+    @Test
+    public void oneStuckCoreWithThePenAwayOpensEveryCoreForGood() {
+        BusySai b = new BusySai(2, 2);
+        for (int i = 0; i < 10; i++) {
+            b.tick(i * 1000, 105);
+            assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 99, false));
+        }
+        b.tick(10_000, 105);
+        assertEquals(BusySai.Step.ONE_CORE, b.oneCore(10_000, 99, false));
+        assertTrue(b.isOpen());
+        assertTrue(b.isStuck());
+        for (int i = 11; i < 200; i++) {
+            assertEquals(BusySai.Step.NONE, b.tick(i * 1000, 5));
+            assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 99, false));
+        }
+        assertTrue(b.isOpen());
+    }
+
+    @Test
+    public void thePenOrALowerCoreStartsTheWaitAgain() {
+        BusySai b = new BusySai(2, 2);
+        for (int i = 0; i < 9; i++) b.oneCore(i * 1000, 100, false);
+        assertEquals(BusySai.Step.NONE, b.oneCore(9_000, 100, true));
+        for (int i = 10; i < 19; i++) assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 100, false));
+        assertEquals(BusySai.Step.NONE, b.oneCore(19_000, 90, false));
+        assertEquals(BusySai.Step.NONE, b.oneCore(20_000, -1, false));
+        assertFalse(b.isOpen());
+    }
 }
