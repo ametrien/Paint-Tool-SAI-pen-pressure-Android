@@ -984,14 +984,11 @@ the Lite and FE tablets), its button works with the pen held **away from the scr
 
 Samsung turns this off for every new app, so turn it on once: **Settings → Advanced features →
 S Pen → Air actions**, scroll down to **App actions**, tap **SAI Pen** under *Turned off* and turn
-its switch on. You can change what each press does in the same place.
+its switch on. You can change what each press does in the same place. Then SAI Pen is with the
+apps that are on.
 
-<img src="docs/images/air-actions-list-off.png" width="380" alt="Samsung's Air actions settings, App actions: Camera, Gallery, Samsung Browser, Voice Recorder, Samsung Notes and Clock, and under Turned off: Chrome and SAI Pen">
-<img src="docs/images/air-actions-sai-pen-on.png" width="380" alt="SAI Pen in Air actions, its switch on: Single press, Undo; Double press, Redo">
-
-Then SAI Pen is with the apps that are on:
-
-<img src="docs/images/air-actions-list-on.png" width="380" alt="Samsung's Air actions settings, App actions: Camera, Gallery, Samsung Browser, Voice Recorder, Samsung Notes, Clock and SAI Pen, all turned on">
+<p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-air-actions.png" width="100%" alt="Samsung's Air actions settings in three steps: App actions with SAI Pen under Turned off; SAI Pen's switch on, Single press Undo and Double press Redo; then SAI Pen with the apps that are on"></a><br>
+<sub>Full size: <a href="docs/images/air-actions-list-off.png">turned off</a> · <a href="docs/images/air-actions-sai-pen-on.png">SAI Pen's switch</a> · <a href="docs/images/air-actions-list-on.png">turned on</a></sub></p>
 
 Hold the pen **far enough from the screen** that the cursor no longer follows it. Near the screen
 the pen hovers, and the button does what is set under **Gestures** (a right click as standard).
