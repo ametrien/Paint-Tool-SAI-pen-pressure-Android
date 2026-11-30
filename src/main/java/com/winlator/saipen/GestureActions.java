@@ -100,6 +100,9 @@ public final class GestureActions {
             case BRING_BACK:
                 SaiPenRequests.bringBackSai();
                 break;
+            case SETTINGS:
+                GesturesOverlay.showFromGesture();
+                break;
             case KEY:
                 KeyPresses.pressOnce(xServer, KeyPresses.keys(a.keys), null);
                 break;

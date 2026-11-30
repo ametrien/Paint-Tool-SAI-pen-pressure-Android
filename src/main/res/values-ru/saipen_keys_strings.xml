@@ -51,6 +51,8 @@
     <string name="saipen_keys_group_add_keyboard">+ ⌨</string>
     <string name="saipen_keys_group_add_hold_ctrl">+ держать Ctrl</string>
     <string name="saipen_keys_kbd_width">Ширина кнопки: уже ← → шире</string>
+    <string name="saipen_keys_main_eye">Точка и её кнопки над SAI (скрыты — кнопки сохраняются; ⌨, ⚙, «Выйти из SAI» и группы ниже остаются)</string>
+    <string name="saipen_keys_set_own">⚙ Эти настройки отдельной кнопкой (одно касание открывает, можно перетащить)</string>
     <string name="saipen_keys_kbd_own">⌨ Клавиатура SAI Pen отдельной кнопкой (одно касание открывает и закрывает, можно перетащить)</string>
     <string name="saipen_keys_exit_own">Выход из SAI отдельной красной кнопкой (справа сверху, можно перетащить)</string>
     <string name="saipen_keys_exit_small">Маленькая</string>

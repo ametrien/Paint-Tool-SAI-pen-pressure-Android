@@ -67,6 +67,8 @@
     <string name="saipen_keys_group_add_hold_ctrl">+ hold Ctrl</string>
     <string name="saipen_keys_kbd_width">Its width: narrower ← → wider</string>
     <string name="saipen_keys_kbd_own">⌨ SAI Pen\'s keyboard as a button of its own (one tap shows or hides it, drag to move)</string>
+    <string name="saipen_keys_main_eye">The dot and its buttons over SAI (hidden, the buttons are kept; the ⌨, the ⚙, Exit SAI and the groups below still show)</string>
+    <string name="saipen_keys_set_own">⚙ These settings as a button of their own (one tap opens them, drag to move)</string>
     <string name="saipen_keys_exit_own">Exit SAI as its own red button (top right, drag to move)</string>
     <string name="saipen_keys_exit_small">Small</string>
     <string name="saipen_keys_exit_medium">Medium</string>

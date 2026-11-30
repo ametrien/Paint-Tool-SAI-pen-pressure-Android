@@ -88,6 +88,14 @@ public final class FloatingKeys {
      *  one tap shows or hides the keyboard, without opening the keys. */
     public static final String PREF_KBD_OWN = "saipen_keys_kbd_own";
     public static final boolean KBD_OWN_BY_DEFAULT = false;
+    /** The dot and its row hidden over SAI, its buttons kept, while the ⌨,
+     *  the ⚙ and Exit SAI of their own and the groups still float (owner,
+     *  2026-11-30: no way to hide only the keys and keep the rest). */
+    public static final String PREF_MAIN_HIDDEN = "saipen_keys_main_hidden";
+    /** SAI Pen's settings over SAI (⚙) as a button of its own: one tap opens
+     *  them, so they are there with the dot hidden. */
+    public static final String PREF_SET_OWN = "saipen_keys_set_own";
+    public static final boolean SET_OWN_BY_DEFAULT = false;
     /** Its width in dp, a slider from KBD_MIN_WIDTH to KBD_MAX_WIDTH; it is
      *  always KBD_HEIGHT tall. 44 (square) was a little small (owner, 2026-11-28). */
     public static final String PREF_KBD_WIDTH = "saipen_keys_kbd_width";
@@ -103,6 +111,9 @@ public final class FloatingKeys {
     private static final String PREF_X = "saipen_keys_x", PREF_Y = "saipen_keys_y";
     private static final String PREF_EXIT_X = "saipen_keys_exit_x", PREF_EXIT_Y = "saipen_keys_exit_y";
     private static final String PREF_KBD_X = "saipen_keys_kbd_x", PREF_KBD_Y = "saipen_keys_kbd_y";
+    private static final String PREF_SET_X = "saipen_keys_set_x", PREF_SET_Y = "saipen_keys_set_y";
+    /* where the ⚙ of its own is the first time: the right edge, under the ⌨ */
+    private static final float DEFAULT_SET_X = 1f, DEFAULT_SET_Y = 0.75f;
     /* where the ⌨ of its own is the first time: the right edge, under the dot */
     private static final float DEFAULT_KBD_X = 1f, DEFAULT_KBD_Y = 0.6f;
     /* where the red Exit SAI is the first time: top right, under SAI's own
@@ -198,7 +209,8 @@ public final class FloatingKeys {
             if (key == null) return;
             boolean keys = key.startsWith("saipen_keys_") && !key.equals(PREF_X) && !key.equals(PREF_Y)
                 && !key.equals(PREF_EXIT_X) && !key.equals(PREF_EXIT_Y)
-                && !key.equals(PREF_KBD_X) && !key.equals(PREF_KBD_Y) && !KeyGroups.isPosition(key)
+                && !key.equals(PREF_KBD_X) && !key.equals(PREF_KBD_Y)
+                && !key.equals(PREF_SET_X) && !key.equals(PREF_SET_Y) && !KeyGroups.isPosition(key)
                 && !key.equals(Gestures.OLD_KEYS_HOLD_PREF);
             if (!keys && !key.equals(KeysOpacity.PREF) && !key.equals(ExitLook.PREF_DARK)
                 && !key.equals(ExitLook.PREF_OPACITY)) return;
@@ -222,13 +234,16 @@ public final class FloatingKeys {
         final boolean byGesture = Gestures.usesOnScreenKeys(Gestures.actions(prefs.getAll()));
         final boolean ownExit = prefs.getBoolean(PREF_EXIT_OWN, EXIT_OWN_BY_DEFAULT);
         final boolean ownKbd = prefs.getBoolean(PREF_KBD_OWN, KBD_OWN_BY_DEFAULT);
+        final boolean ownSet = prefs.getBoolean(PREF_SET_OWN, SET_OWN_BY_DEFAULT);
+        /* the dot and its row hidden with their eye: their buttons kept */
+        final boolean mainShown = !buttons.isEmpty() && !prefs.getBoolean(PREF_MAIN_HIDDEN, false);
         /* groups of keys of their own (KeyGroups); an empty or hidden one shows nothing */
         final List<KeyGroups.Group> groups = KeyGroups.parse(prefs.getString(KeyGroups.PREF, null));
         boolean anyGroup = false;
         for (KeyGroups.Group g : groups) anyGroup |= g.showsOverSai();
-        if ((!onAtStart && !byGesture) || (buttons.isEmpty() && !ownExit && !ownKbd && !anyGroup)) return;
-        /* no buttons, only the red Exit SAI: the dot stays away */
-        final boolean hasKeys = !buttons.isEmpty();
+        if ((!onAtStart && !byGesture) || (!mainShown && !ownExit && !ownKbd && !ownSet && !anyGroup)) return;
+        /* no buttons, or hidden with their eye: the dot stays away */
+        final boolean hasKeys = mainShown;
         final int color = colorIndex(prefs);
         final int lit = COLORS_LIT[color];
         final int pressed = blend(lit, Color.WHITE, 0.45f);
@@ -401,6 +416,12 @@ public final class FloatingKeys {
             kbdOwn.setBackground(rounded(on ? lit : KeysOpacity.apply(COLORS_BACK[color], opacity), 10 * dp));
             kbdOwn.setTextColor(on ? Color.BLACK : TEXT);
         };
+        /* the ⚙ of its own, if switched on: the keys' colour, like the ⌨ */
+        final TextView setOwn = ownSet ? settingsButton(activity, dp,
+            activity.getString(R.string.saipen_keys_settings_over_sai)) : null;
+        final Runnable keepSetInside = () -> {
+            if (setOwn != null) keepInside(root, setOwn);
+        };
         /* the groups as built, at the end of show() */
         final List<Group> built = new ArrayList<>();
         final boolean[] shown = {onAtStart};
@@ -411,6 +432,7 @@ public final class FloatingKeys {
             panel.setVisibility(View.GONE);
             if (exitOwn != null) exitOwn.setVisibility(View.GONE);
             if (kbdOwn != null) kbdOwn.setVisibility(View.GONE);
+            if (setOwn != null) setOwn.setVisibility(View.GONE);
             for (Group g : built) {
                 g.held.releaseAll();
                 g.view.setVisibility(View.GONE);
@@ -432,6 +454,10 @@ public final class FloatingKeys {
             if (kbdOwn != null) {
                 kbdOwn.setVisibility(View.VISIBLE);
                 kbdOwn.post(keepKbdInside);
+            }
+            if (setOwn != null) {
+                setOwn.setVisibility(View.VISIBLE);
+                setOwn.post(keepSetInside);
             }
             for (Group g : built) {
                 g.view.setVisibility(View.VISIBLE);
@@ -535,6 +561,7 @@ public final class FloatingKeys {
             root.removeView(panel);
             if (exitOwn != null) root.removeView(exitOwn);
             if (kbdOwn != null) root.removeView(kbdOwn);
+            if (setOwn != null) root.removeView(setOwn);
             for (Group g : built) {
                 g.held.releaseAll();
                 root.removeView(g.view);
@@ -599,6 +626,21 @@ public final class FloatingKeys {
                 kbdOwn.setX(prefs.getFloat(PREF_KBD_X, DEFAULT_KBD_X) * Math.max(0, root.getWidth() - kbdOwn.getWidth()));
                 kbdOwn.setY(prefs.getFloat(PREF_KBD_Y, DEFAULT_KBD_Y) * Math.max(0, root.getHeight() - kbdOwn.getHeight()));
                 keepKbdInside.run();
+            });
+        }
+
+        if (setOwn != null) {
+            /* a tap opens the settings over SAI, a drag moves it, a long press does nothing */
+            setOwn.setBackground(rounded(KeysOpacity.apply(COLORS_BACK[color], opacity), 10 * dp));
+            setOwn.setOnTouchListener(dragger(activity, root, setOwn, prefs, PREF_SET_X, PREF_SET_Y,
+                keepSetInside, () -> GesturesOverlay.show(activity, GesturesOverlay.TAB_KEYS), null));
+            root.addView(setOwn, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START));
+            if (!onAtStart) setOwn.setVisibility(View.GONE);
+            setOwn.post(() -> {
+                setOwn.setX(prefs.getFloat(PREF_SET_X, DEFAULT_SET_X) * Math.max(0, root.getWidth() - setOwn.getWidth()));
+                setOwn.setY(prefs.getFloat(PREF_SET_Y, DEFAULT_SET_Y) * Math.max(0, root.getHeight() - setOwn.getHeight()));
+                keepSetInside.run();
             });
         }
 
@@ -806,6 +848,21 @@ public final class FloatingKeys {
         t.setSingleLine(true);
         t.setIncludeFontPadding(false);
         t.setWidth((int) (widthDp * dp));
+        t.setHeight((int) (KBD_HEIGHT * dp));
+        return t;
+    }
+
+    /** The ⚙ of its own: a square KBD_HEIGHT box, the keys' colour. */
+    private static TextView settingsButton(Activity activity, float dp, String label) {
+        TextView t = new TextView(activity);
+        t.setText("⚙");
+        t.setContentDescription(label);
+        t.setTextColor(TEXT);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
+        t.setGravity(Gravity.CENTER);
+        t.setSingleLine(true);
+        t.setIncludeFontPadding(false);
+        t.setWidth((int) (KBD_HEIGHT * dp));
         t.setHeight((int) (KBD_HEIGHT * dp));
         return t;
     }

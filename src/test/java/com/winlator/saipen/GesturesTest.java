@@ -62,6 +62,16 @@ public class GesturesTest {
     }
 
     @Test
+    public void everyGestureCanOpenTheSettings() {
+        for (Gestures.Input in : Gestures.Input.values()) {
+            assertTrue(in.id, Gestures.choices(in).contains(Gestures.Type.SETTINGS));
+        }
+        java.util.Map<String, Object> saved = new java.util.HashMap<>();
+        saved.put(Gestures.PREF_PREFIX + Gestures.Input.TWO_DOUBLE_TAP.id, "settings");
+        assertEquals(Gestures.Type.SETTINGS, Gestures.actions(saved)[Gestures.Input.TWO_DOUBLE_TAP.ordinal()].type);
+    }
+
+    @Test
     public void everyGestureCanBringSaiBack() {
         for (Gestures.Input in : Gestures.Input.values()) {
             assertTrue(in.id, Gestures.choices(in).contains(Gestures.Type.BRING_BACK));

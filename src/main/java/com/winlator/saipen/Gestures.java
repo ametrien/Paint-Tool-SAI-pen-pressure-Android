@@ -52,6 +52,8 @@ public final class Gestures {
         /** SAI's window back to the whole screen: minimized, made smaller or
          *  moved with its title bar (SaiPenRequests.bringBackSai) */
         BRING_BACK("sai_back"),
+        /** SAI Pen's settings over SAI (GesturesOverlay), as four fingers held still */
+        SETTINGS("settings"),
         /** a key combination (Shortcut) */
         KEY("key:");
 
@@ -103,16 +105,17 @@ public final class Gestures {
         if (in.kind == Kind.PEN_TOUCH) {
             return Collections.unmodifiableList(Arrays.asList(
                 Type.DRAW, Type.RIGHT_CLICK, Type.KEYBOARD, Type.PAD_KEYBOARD, Type.ON_SCREEN_KEYS, Type.MENU,
-                Type.BRING_BACK, Type.KEY));
+                Type.BRING_BACK, Type.SETTINGS, Type.KEY));
         }
         /* a hold is no click: the fingers are not on one point */
         if (in == Input.THREE_HOLD) {
             return Collections.unmodifiableList(Arrays.asList(
-                Type.NONE, Type.KEYBOARD, Type.PAD_KEYBOARD, Type.ON_SCREEN_KEYS, Type.MENU, Type.BRING_BACK, Type.KEY));
+                Type.NONE, Type.KEYBOARD, Type.PAD_KEYBOARD, Type.ON_SCREEN_KEYS, Type.MENU, Type.BRING_BACK,
+                Type.SETTINGS, Type.KEY));
         }
         return Collections.unmodifiableList(Arrays.asList(
             Type.NONE, Type.LEFT_CLICK, Type.RIGHT_CLICK, Type.KEYBOARD, Type.PAD_KEYBOARD, Type.ON_SCREEN_KEYS,
-            Type.MENU, Type.BRING_BACK, Type.KEY));
+            Type.MENU, Type.BRING_BACK, Type.SETTINGS, Type.KEY));
     }
 
     /** Whether a key may be held: only while a pen touch lasts. A finger

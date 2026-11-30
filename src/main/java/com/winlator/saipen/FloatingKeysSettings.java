@@ -63,6 +63,15 @@ public final class FloatingKeysSettings {
         /* which gestures show or hide them: set under Gestures, named here */
         body.addView(note(a, gesturesLine(a, prefs)));
 
+        /* the dot and its row's own eye: hidden, their buttons kept, while
+         * the ⌨, the ⚙, Exit SAI and the groups still float */
+        final Eye mainEye = eye(a, dp, textColor, dimColor, a.getString(R.string.saipen_keys_main_eye),
+            !prefs.getBoolean(FloatingKeys.PREF_MAIN_HIDDEN, false), true, on -> {
+                prefs.edit().putBoolean(FloatingKeys.PREF_MAIN_HIDDEN, !on).apply();
+                keysGrey[0].run();
+                changed.run();
+            });
+        body.addView(mainEye.row);
         /* the buttons */
         body.addView(note(a, a.getString(R.string.saipen_keys_buttons_note, Shortcut.MAX)));
         final LinearLayout list = new LinearLayout(a);
@@ -90,7 +99,7 @@ public final class FloatingKeysSettings {
         body.addView(addBringBack);
         /* grey while the keys are hidden, still to be changed */
         keysGrey[0] = () -> {
-            float alpha = keysEye.shown ? 1f : DIM_ALPHA;
+            float alpha = keysEye.shown && mainEye.shown ? 1f : DIM_ALPHA;
             for (View v : new View[] {list, actions, addExit, addKeyboard, addTab, addBringBack}) v.setAlpha(alpha);
         };
         keysGrey[0].run();
@@ -116,6 +125,13 @@ public final class FloatingKeysSettings {
         body.addView(kbdEye.row);
         body.addView(kbdWidth);
         kbdWidth.setAlpha(kbdEye.shown ? 1f : DIM_ALPHA);
+        /* the ⚙ of its own: these settings in one tap, the dot hidden or not */
+        final Eye setEye = eye(a, dp, textColor, dimColor, a.getString(R.string.saipen_keys_set_own),
+            prefs.getBoolean(FloatingKeys.PREF_SET_OWN, FloatingKeys.SET_OWN_BY_DEFAULT), true, on -> {
+                prefs.edit().putBoolean(FloatingKeys.PREF_SET_OWN, on).apply();
+                changed.run();
+            });
+        body.addView(setEye.row);
         /* groups of keys of their own, each floating apart (KeyGroups) */
         body.addView(heading(a, textColor, R.string.saipen_keys_groups_title));
         body.addView(note(a, R.string.saipen_keys_groups_note));

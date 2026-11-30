@@ -43,17 +43,30 @@ public final class GesturesOverlay {
 
     private GesturesOverlay() {}
 
+    /* SAI's activity, for a gesture set to SETTINGS; the window open now, so
+     * a second gesture does not open another over it */
+    private static java.lang.ref.WeakReference<Activity> current = new java.lang.ref.WeakReference<>(null);
+    private static Dialog open;
+
+    /** A gesture set to Gestures.Type.SETTINGS: the settings over SAI, at
+     *  Gestures, unless they are open already. */
+    static void showFromGesture() {
+        Activity a = current.get();
+        if (a == null || a.isFinishing() || (open != null && open.isShowing())) return;
+        open = show(a, TAB_GESTURES);
+    }
+
     public static void attach(Activity activity) {
         final float dp = activity.getResources().getDisplayMetrics().density;
         final Handler ui = new Handler(Looper.getMainLooper());
         final FingersHold hold = new FingersHold(24 * dp, FINGERS);
-        final Dialog[] open = new Dialog[1];
+        current = new java.lang.ref.WeakReference<>(activity);
         final Runnable check = () -> {
             if (!hold.due(SystemClock.uptimeMillis())) return;
-            if (open[0] != null && open[0].isShowing()) return;
+            if (open != null && open.isShowing()) return;
             activity.getWindow().getDecorView().performHapticFeedback(HapticFeedbackConstants.LONG_PRESS,
                 HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
-            open[0] = show(activity, TAB_GESTURES);
+            open = show(activity, TAB_GESTURES);
         };
         final FingersHold three = new FingersHold(24 * dp, FingersHold.FINGERS);
         final Runnable checkThree = () -> {
@@ -92,6 +105,8 @@ public final class GesturesOverlay {
     /** The settings in a dark window over SAI, as on SAI Pen's screen,
      *  open at `tab` (TAB_GESTURES, TAB_KEYS, TAB_CORES). */
     static Dialog show(Activity activity, int tab) {
+        /* one window at a time: a ⚙ or a gesture while it is open shows the same one */
+        if (open != null && open.isShowing()) return open;
         final float dp = activity.getResources().getDisplayMetrics().density;
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
         Dialog d = new Dialog(activity);
@@ -205,6 +220,7 @@ public final class GesturesOverlay {
             w.setLayout(Math.min((int) (560 * dp), (int) (screenW * 0.92f)), (int) (screenH * 0.85f));
         }
         d.show();
+        open = d;
         return d;
     }
 
