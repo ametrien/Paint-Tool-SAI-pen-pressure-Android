@@ -266,14 +266,21 @@ On a Mac? The same, also by me:
      opens it in SAI at once. Turn it on to see the drawing's page first, with its statistics,
      its timelapse if there is one, and **Open in SAI**.
 
+   There is more under Settings (screen sharpness, pen pressure, fast cores…), but these are the
+   ones to check on the first start.
+9. **Timelapse:** **Record a timelapse**, just above Settings, is on at first. Saving the frames
+   takes some of the device's work, so with it off SAI can feel a little quicker and more
+   responsive: try both and see. The timelapse is **experimental**: please don't rely on it, and
+   for a drawing that matters keep Android's screen recorder on as well.
+
 **Your drawings on SAI Pen's screen.** **Your drawing** shows how much you drew today, in the last
 7 days and how many days in a row, with **Statistics**. Under **Drawings**, **All drawings** lists
 everything on `F:\`: tap one for its page, with the time spent on it, the days you worked on it,
 **Statistics by day** (minutes, sessions and strokes for each day) and its
 [timelapse](#timelapse). **All timelapses** has every timelapse video, one per drawing.
 
-That's it! Also on SAI Pen's screen: [timelapse](#timelapse) recording and
-[your own brushes](#your-brushes-textures-and-presets).
+That's it! More on the [timelapse](#timelapse) and
+[your own brushes](#your-brushes-textures-and-presets) further down.
 
 <details>
 <summary><b>The first start in detail</b> (what SAI Pen asks and why)</summary>
