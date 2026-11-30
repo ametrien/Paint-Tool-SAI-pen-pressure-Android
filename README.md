@@ -15,7 +15,7 @@ pressure**, and record a **timelapse of your canvas** (experimental). Free and o
 On a Mac? The same, also by me:
 **[SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)**.
 
-![PaintTool SAI Ver.2 full screen on a Galaxy Tab S6 Lite, a pen line from thin to thick](docs/images/sai-drawing.jpg)
+<p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Drawing in SAI on the tablet: strokes with pressure, then SAI Pen's keyboard, Ctrl+U and the colour changed (3 times faster)"></p>
 
 ▶ **[Watch the demo on YouTube](https://www.youtube.com/watch?v=ykKtWa-FKVk)**:
 [0:00](https://www.youtube.com/watch?v=ykKtWa-FKVk) SAI Pen ·
@@ -181,9 +181,21 @@ On a Mac? The same, also by me:
 >
 > </details>
 
+## What is SAI Pen?
+
+**A home for PaintTool SAI Ver.2 on your Android tablet.** SAI is a Windows program. SAI Pen gives it
+a place to live on Android: it runs **your own copy of SAI** (SAI and its licence are not included,
+you bring them), hands it the **S Pen's real pressure**, and builds around it what drawing on a
+tablet needs, plus a few things SAI never had.
+
+What you install: one app (APK, about 120 MB) for Android 8 or newer on a 64-bit ARM device. Inside
+is Winlator (Wine and Box64), which runs SAI.
+
 ## Contents
 
+[What is SAI Pen?](#what-is-sai-pen) ·
 [Quick start](#first-time-quick-start) ·
+[What it can do](#what-it-can-do) ·
 [FAQ](#faq) ·
 [Where your drawings are](#where-your-drawings-are--how-drives-work) ·
 [Gestures and keyboard](#gestures-and-keyboard) ·
@@ -311,6 +323,72 @@ screen with the settings.
 <img src="docs/images/sai-pen-screen.png" width="450" alt="SAI Pen's screen: SAI is ready with the folder SAI is in, Start SAI, Look for other SAIs, Choose the SAI folder, and the switch to start SAI right away">
 
 </details>
+
+> [!TIP]
+> **Something not clear?** Many questions are already answered in the [FAQ](#faq): have a
+> look there first.
+
+## What it can do
+
+A closer look, screen by screen.
+
+### Drawing in SAI
+
+A full keyboard over SAI with Ctrl, Alt, Shift and the arrows. Hidden, it is one small button you can
+drag anywhere. Hold four fingers still to change gestures and keys right over SAI.
+
+<p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-drawing-in-sai.png" width="100%" alt="SAI Pen's keyboard over SAI, the keyboard hidden as one button, and gesture settings opened over SAI"></a><br>
+<sub>Full size: <a href="docs/images/readme/sai-keyboard.png">keyboard</a> · <a href="docs/images/readme/sai-keyboard-button.png">hidden keyboard</a> · <a href="docs/images/readme/sai-settings-over-sai.png">settings over SAI</a></sub></p>
+
+An optional meter shows how busy SAI is. If SAI stays at the mark, SAI Pen lets it use more cores.
+
+<p align="center"><img src="docs/images/readme/sai-cpu-meter.png" width="66%" alt="The meter over SAI: 55% of 200% while drawing, 4% at rest"></p>
+
+### SAI Pen's screen
+
+Your drawing time at a glance, and whether the tablet is ready: memory, battery saver, heat, storage,
+and how fast the last sessions drew, each with what helps.
+
+<p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-sai-pen-screen.png" width="100%" alt="Your drawing time on the start screen, and Good to draw with the tablet's checks"></a><br>
+<sub>Full size: <a href="docs/images/readme/start-your-drawing.png">your drawing</a> · <a href="docs/images/readme/start-good-to-draw.png">good to draw</a></sub></p>
+
+### Gestures and on-screen keys, your way
+
+Choose what each finger and pen gesture does. Up to 14 buttons of your own (Ctrl+Z, Ctrl+T, anything),
+in groups, in your colour.
+
+<p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-gestures-keys.png" width="100%" alt="Finger and pen gestures, your own on-screen buttons, and how the keys look"></a><br>
+<sub>Full size: <a href="docs/images/readme/gestures-fingers.png">finger gestures</a> · <a href="docs/images/readme/gestures-pen.png">pen gestures</a> · <a href="docs/images/readme/keys-buttons.png">buttons</a> · <a href="docs/images/readme/keys-look.png">look</a></sub></p>
+
+### Your brushes and textures
+
+See every tool, brush texture, paper and shape SAI has, before you open SAI. Try one with the pen:
+close to SAI, not exact.
+
+<p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-brushes.png" width="100%" alt="Browsing brushes and textures, and trying a texture with the pen"></a><br>
+<sub>Full size: <a href="docs/images/readme/brushes-browse.png">browse</a> · <a href="docs/images/readme/brushes-try-it.png">try it</a></sub></p>
+
+### Drawings and timelapses
+
+Every drawing gets a page: time spent, strokes, days worked on, its timelapse. A timelapse is
+recorded while you draw, one video per drawing.
+
+<p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-drawings.png" width="100%" alt="A drawing's page and all timelapses"></a><br>
+<sub>Full size: <a href="docs/images/readme/drawings-page.png">drawing page</a> · <a href="docs/images/readme/timelapses-all.png">all timelapses</a></sub></p>
+
+### Your drawing time
+
+Counted while SAI is in front. By day, by hour, by weekday, and a calendar of the year. Export CSV.
+
+<p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-stats.png" width="100%" alt="Drawing time by day, by hour, by weekday, and a calendar of the year"></a><br>
+<sub>Full size: <a href="docs/images/readme/stats-month.png">month</a> · <a href="docs/images/readme/stats-hours.png">hours</a> · <a href="docs/images/readme/stats-weekdays.png">weekdays</a> · <a href="docs/images/readme/stats-calendar.png">calendar</a></sub></p>
+
+### Settings to know
+
+Set how hard the pen has to press, SAI's language, and check the gestures.
+
+<p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-settings.png" width="100%" alt="Pen pressure, SAI's language, the gestures cheat sheet and where drawings go"></a><br>
+<sub>Full size: <a href="docs/images/readme/start-pen-pressure.png">pen pressure</a> · <a href="docs/images/readme/start-language.png">language</a> · <a href="docs/images/readme/gestures-cheat-sheet.png">cheat sheet</a> · <a href="docs/images/readme/drives-cheat-sheet.png">drives</a></sub></p>
 
 ## FAQ
 
