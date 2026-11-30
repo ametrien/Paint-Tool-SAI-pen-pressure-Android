@@ -451,12 +451,39 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_drawing_next">Next drawing</string>
     <string name="saipen_wait_for_video">The timelapse video is being made. Start SAI when it is done.</string>
     <string name="saipen_pressure_title">Pen pressure</string>
-    <string name="saipen_pressure_normal">Normal</string>
-    <string name="saipen_pressure_soft">Softer, %1$d of 10</string>
-    <string name="saipen_pressure">How hard the pen has to press for a full line. Softer: a light press already gives a strong line, so the hand tires less. A full press stays full. Applies from the next start of SAI.</string>
+    <string name="saipen_pressure_custom">Custom</string>
+    <string name="saipen_pressure">How the pen\'s pressure turns into a line in SAI. Pick a start below and try it on the pad with the pen, then fine-tune with the sliders if you like. A full press always stays full. Applies from the next start of SAI.</string>
     <string name="saipen_pressure_light">A light press gives %1$d %%, a medium one %2$d %%</string>
-    <string name="saipen_pressure_firm">Normal</string>
+    <string name="saipen_pressure_try">Draw here with the pen</string>
+    <string-array name="saipen_pressure_presets">
+        <item>Normal</item>
+        <item>Light hand</item>
+        <item>Inking</item>
+        <item>Painting</item>
+        <item>Heavy hand</item>
+    </string-array>
+    <string-array name="saipen_pressure_hints">
+        <item>the pen as it is</item>
+        <item>a full line without pressing hard, easy on the hand</item>
+        <item>the lightest touch gives the faintest line, for clean line starts</item>
+        <item>even strokes for soft blending</item>
+        <item>more control for people who press hard</item>
+    </string-array>
+    <string name="saipen_pressure_shape">Shape</string>
+    <string name="saipen_pressure_shape_normal">Normal</string>
+    <string name="saipen_pressure_shape_none">No pressure, every line full</string>
+    <string name="saipen_pressure_shape_soft">Softer, %1$s</string>
+    <string name="saipen_pressure_shape_firm">Firmer, %1$s</string>
     <string name="saipen_pressure_softest">Very soft</string>
+    <string name="saipen_pressure_firmest">Firm</string>
+    <string name="saipen_pressure_floor">Lightest touch</string>
+    <string name="saipen_pressure_floor_off">Off</string>
+    <string name="saipen_pressure_floor_value">Up to %1$d %%</string>
+    <string name="saipen_pressure_floor_note">A press up to this gives the faintest line, so a graze barely shows. The line itself never breaks.</string>
+    <string name="saipen_pressure_full">Full line at</string>
+    <string name="saipen_pressure_full_off">A full press</string>
+    <string name="saipen_pressure_full_value">%1$d %% of a full press</string>
+    <string name="saipen_pressure_full_note">From here on the line is already full, without pressing all the way.</string>
     <string name="saipen_home_tap_page">Show a drawing before opening it</string>
     <string name="saipen_home_fade">Fade from Starting SAI into SAI when it is ready</string>
     <string name="saipen_home_tap_page_note">Off: a tap on a drawing opens it in SAI at once. On: the tap shows its page first, as in All drawings, with its timelapse and Open in SAI.</string>

@@ -397,7 +397,7 @@ index 18acd68..fe7e36f 100644
 +            preferences.getBoolean(com.winlator.saipen.PalmFilter.PREF_PALM_PEN_NEAR, com.winlator.saipen.FirstRun.PALM_PEN_NEAR),
 +            preferences.getBoolean(com.winlator.saipen.PalmFilter.PREF_PALM_BIG, com.winlator.saipen.FirstRun.PALM_BIG));
 +        /* SAI Pen: how hard the pen presses for a full line (PenPressure) */
-+        com.winlator.saipen.PenPressure.setSoftness(preferences.getInt(com.winlator.saipen.PenPressure.PREF_SOFTNESS, com.winlator.saipen.FirstRun.PEN_SOFTNESS));
++        com.winlator.saipen.PenPressure.load(preferences);
 +        /* SAI Pen: testing only, an S Pen that behaves like a pen with no hover
 +         * (issue #1): adb shell setprop debug.saipen.test_no_hover 1 */
 +        touchpadView.setPenIgnoreHover("1".equals(com.winlator.saipen.PenInput.systemProperty(

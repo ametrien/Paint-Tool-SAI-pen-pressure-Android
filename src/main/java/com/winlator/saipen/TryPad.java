@@ -89,7 +89,8 @@ final class TryPad extends View {
 
     private static float pressure(MotionEvent e, int h) {
         if (e.getToolType(0) == MotionEvent.TOOL_TYPE_MOUSE) return 1f;
-        return h < 0 ? e.getPressure() : e.getHistoricalPressure(h);
+        /* through the pen feel (Pen pressure), as SAI gets it */
+        return Math.min(1f, PenPressure.apply(h < 0 ? e.getPressure() : e.getHistoricalPressure(h)));
     }
 
     @Override public boolean onTouchEvent(MotionEvent e) {

@@ -447,12 +447,39 @@
     <string name="saipen_drawing_next">Следующий рисунок</string>
     <string name="saipen_wait_for_video">Сейчас делается видео таймлапса. Запустите SAI, когда оно будет готово.</string>
     <string name="saipen_pressure_title">Нажим пера</string>
-    <string name="saipen_pressure_normal">Обычный</string>
-    <string name="saipen_pressure_soft">Мягче, %1$d из 10</string>
-    <string name="saipen_pressure">Как сильно нужно давить пером для полной линии. Мягче: уже лёгкое касание даёт насыщенную линию, рука меньше устаёт. Полный нажим остаётся полным. Действует со следующего запуска SAI.</string>
+    <string name="saipen_pressure_custom">Свой</string>
+    <string name="saipen_pressure">Как нажим пера превращается в линию в SAI. Выберите вариант ниже и попробуйте пером на поле, потом при желании подстройте ползунками. Полный нажим всегда остаётся полным. Действует со следующего запуска SAI.</string>
     <string name="saipen_pressure_light">Лёгкое касание даёт %1$d %%, среднее %2$d %%</string>
-    <string name="saipen_pressure_firm">Обычный</string>
-    <string name="saipen_pressure_softest">Очень мягкий</string>
+    <string name="saipen_pressure_try">Порисуйте здесь пером</string>
+    <string-array name="saipen_pressure_presets">
+        <item>Обычный</item>
+        <item>Лёгкая рука</item>
+        <item>Линии</item>
+        <item>Живопись</item>
+        <item>Тяжёлая рука</item>
+    </string-array>
+    <string-array name="saipen_pressure_hints">
+        <item>перо как есть</item>
+        <item>полная линия без сильного нажима, рука меньше устаёт</item>
+        <item>самое лёгкое касание даёт самую тонкую линию, для чистого начала линий</item>
+        <item>ровные мазки для мягкого смешивания</item>
+        <item>больше контроля, если давить сильно</item>
+    </string-array>
+    <string name="saipen_pressure_shape">Форма</string>
+    <string name="saipen_pressure_shape_normal">Обычная</string>
+    <string name="saipen_pressure_shape_none">Без нажима, каждая линия полная</string>
+    <string name="saipen_pressure_shape_soft">Мягче, %1$s</string>
+    <string name="saipen_pressure_shape_firm">Твёрже, %1$s</string>
+    <string name="saipen_pressure_softest">Очень мягко</string>
+    <string name="saipen_pressure_firmest">Твёрдо</string>
+    <string name="saipen_pressure_floor">Самое лёгкое касание</string>
+    <string name="saipen_pressure_floor_off">Выкл.</string>
+    <string name="saipen_pressure_floor_value">До %1$d %%</string>
+    <string name="saipen_pressure_floor_note">Нажим до этого значения даёт самую тонкую линию, так что случайное касание почти не видно. Сама линия не прерывается.</string>
+    <string name="saipen_pressure_full">Полная линия с</string>
+    <string name="saipen_pressure_full_off">Полного нажима</string>
+    <string name="saipen_pressure_full_value">%1$d %% полного нажима</string>
+    <string name="saipen_pressure_full_note">Отсюда линия уже полная, без нажима до конца.</string>
     <string name="saipen_home_tap_page">Сначала показывать рисунок</string>
     <string name="saipen_home_fade">Плавный переход из «Запуск SAI» в SAI, когда он готов</string>
     <string name="saipen_home_tap_page_note">Выключено: нажатие на рисунок сразу открывает его в SAI. Включено: сначала открывается его страница, как во «Всех рисунках», с таймлапсом и кнопкой «Открыть в SAI».</string>

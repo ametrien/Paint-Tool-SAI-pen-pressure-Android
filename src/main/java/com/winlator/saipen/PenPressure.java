@@ -1,55 +1,142 @@
 package com.winlator.saipen;
 
+import android.content.SharedPreferences;
+
 /**
- * "Pen pressure" on SAI Pen's screen: how hard the pen has to press for a
- * full line. A slider from 0 (Normal: the pen's pressure as it is) to
- * MAX_SOFTNESS (Very soft: a light press already gives a strong line).
+ * "Pen pressure" on SAI Pen's screen: the pen feel, ported from the macOS
+ * app (PressureCore.feel / PenFeelCore). Three numbers bend Android's 0..1
+ * pressure before it is sent to SAI:
  *
- * The pressure is bent by a curve, p^g with g from 1 down to MIN_EXPONENT:
- * nothing changes at no press (0) and at a full press (1), only the middle
- * rises. So a stroke still fades in and out smoothly, only with less force.
+ *   gamma   the shape. 1 is the pen as it is; below 1 softer (a light press
+ *           already gives a strong line), 0 no pressure at all (every touch
+ *           full width); above 1 firmer (lean on it for a full line).
+ *   floor   a press at or below this sends nothing, so a graze makes no dot.
+ *   fullAt  a press at or above this is already a full line.
  *
+ * Order matters, as on the Mac: the floor..fullAt window is cut out first and
+ * stretched back to 0..1, then gamma shapes it. A full press stays full.
+ *
+ * Kept as whole hundredths in the preferences (the sliders step by 0.01).
  * Read once when SAI starts (XServerDisplayActivity), like palm rejection.
  */
 public final class PenPressure {
     private PenPressure() {}
 
+    /** The old 0..10 "softer" slider (0.5.x); read once to carry it over. */
     public static final String PREF_SOFTNESS = "saipen_pen_softness";
-    /** Slider steps: 0 Normal .. 10 Very soft. */
-    public static final int MAX_SOFTNESS = 10;
-    /** The exponent at MAX_SOFTNESS: a quarter press gives about 57 %. */
-    static final float MIN_EXPONENT = 0.4f;
+    public static final String PREF_GAMMA = "saipen_pen_gamma";
+    public static final String PREF_FLOOR = "saipen_pen_floor";
+    public static final String PREF_FULL_AT = "saipen_pen_full_at";
 
-    private static volatile float exponent = 1f;
+    /** Slider ranges in hundredths, the same as the Mac's clamped(). */
+    public static final int GAMMA_MAX = 250, FLOOR_MAX = 30, FULL_AT_MIN = 50;
 
-    /** The curve's exponent for a slider step (out-of-range steps clamped). */
-    static float exponentFor(int softness) {
-        int s = clamp(softness);
-        return 1f - (1f - MIN_EXPONENT) * s / MAX_SOFTNESS;
+    /** The old slider: step 10 was exponent 0.4. */
+    static final int OLD_MAX_SOFTNESS = 10;
+    static final float OLD_MIN_EXPONENT = 0.4f;
+
+    /** One feel, in hundredths. Immutable. */
+    public static final class Feel {
+        public final int gamma, floor, fullAt;
+
+        public Feel(int gamma, int floor, int fullAt) {
+            int g = Math.max(0, Math.min(GAMMA_MAX, gamma));
+            int f = Math.max(0, Math.min(FLOOR_MAX, floor));
+            int c = Math.max(FULL_AT_MIN, Math.min(100, fullAt));
+            if (f >= c) { g = 100; f = 0; c = 100; }     // corrupt: back to Normal
+            this.gamma = g; this.floor = f; this.fullAt = c;
+        }
+
+        public boolean isNormal() { return equals(NORMAL); }
+
+        @Override public boolean equals(Object o) {
+            if (!(o instanceof Feel)) return false;
+            Feel x = (Feel) o;
+            return gamma == x.gamma && floor == x.floor && fullAt == x.fullAt;
+        }
+
+        @Override public int hashCode() { return (gamma * 31 + floor) * 131 + fullAt; }
+
+        @Override public String toString() { return gamma + "/" + floor + "/" + fullAt; }
     }
 
-    /** The step SAI's session uses from now on. */
-    public static void setSoftness(int softness) {
-        exponent = exponentFor(softness);
+    public static final Feel NORMAL = new Feel(100, 0, 100);
+
+    /** The Mac's presets, by what people do rather than by stiffness. Names
+     *  and hints are string resources, in the same order. */
+    public static final Feel[] PRESETS = {
+        NORMAL,
+        new Feel(75, 0, 85),     // Light hand
+        new Feel(120, 5, 100),   // Inking
+        new Feel(90, 2, 95),     // Painting
+        new Feel(135, 3, 100),   // Heavy hand
+    };
+
+    /** The preset this feel is, or -1 for Custom. */
+    public static int presetIndex(Feel f) {
+        for (int i = 0; i < PRESETS.length; i++) if (PRESETS[i].equals(f)) return i;
+        return -1;
     }
 
-    /** Android's pressure (0..1, a little above 1 on some pens) through the curve. */
+    private static volatile float gamma = 1f, floor = 0f, fullAt = 1f;
+
+    /** The feel SAI's session uses from now on. */
+    public static void set(Feel f) {
+        gamma = f.gamma / 100f;
+        floor = f.floor / 100f;
+        fullAt = f.fullAt / 100f;
+    }
+
+    /** The saved feel; a 0.5.x softness step carries over as its gamma. */
+    public static Feel read(SharedPreferences p) {
+        if (!p.contains(PREF_GAMMA) && p.contains(PREF_SOFTNESS))
+            return fromOldStep(p.getInt(PREF_SOFTNESS, 0));
+        return new Feel(p.getInt(PREF_GAMMA, FirstRun.PEN_GAMMA),
+                        p.getInt(PREF_FLOOR, FirstRun.PEN_FLOOR),
+                        p.getInt(PREF_FULL_AT, FirstRun.PEN_FULL_AT));
+    }
+
+    public static void write(SharedPreferences.Editor e, Feel f) {
+        e.putInt(PREF_GAMMA, f.gamma).putInt(PREF_FLOOR, f.floor).putInt(PREF_FULL_AT, f.fullAt)
+         .remove(PREF_SOFTNESS);
+    }
+
+    /** Called when SAI starts. */
+    public static void load(SharedPreferences p) {
+        set(read(p));
+    }
+
+    static Feel fromOldStep(int step) {
+        int s = Math.max(0, Math.min(OLD_MAX_SOFTNESS, step));
+        float exp = 1f - (1f - OLD_MIN_EXPONENT) * s / OLD_MAX_SOFTNESS;
+        return new Feel(Math.round(100f * exp), 0, 100);
+    }
+
+    /** Android's pressure (0..1, a little above 1 on some pens) through the feel. */
     public static float apply(float pressure) {
-        return apply(pressure, exponent);
+        return apply(pressure, gamma, floor, fullAt);
     }
 
-    static float apply(float pressure, float exp) {
+    public static float apply(float pressure, Feel f) {
+        return apply(pressure, f.gamma / 100f, f.floor / 100f, f.fullAt / 100f);
+    }
+
+    static float apply(float pressure, float g, float lo, float hi) {
         if (Float.isNaN(pressure) || pressure <= 0f) return 0f;
-        if (exp == 1f) return pressure;
-        return (float) Math.pow(pressure, exp);
+        float x = pressure;
+        if (lo > 0f || hi < 1f) {
+            if (lo >= hi) return Math.min(1f, pressure);      // corrupt: pass through
+            if (pressure <= lo) return 0f;
+            x = Math.min(1f, (pressure - lo) / (hi - lo));
+        } else if (g == 1f) {
+            return pressure;          // Normal: exactly what the pen says, even above 1
+        }
+        if (g == 1f || x >= 1f) return x;
+        return (float) Math.pow(x, Math.max(0f, g));
     }
 
-    /** What a press of `pressure` gives at slider step `softness`, in whole percent. */
-    public static int percentFor(float pressure, int softness) {
-        return Math.round(100f * Math.min(1f, apply(pressure, exponentFor(softness))));
-    }
-
-    public static int clamp(int softness) {
-        return Math.max(0, Math.min(MAX_SOFTNESS, softness));
+    /** What a press of `pressure` gives with this feel, in whole percent. */
+    public static int percentFor(float pressure, Feel f) {
+        return Math.round(100f * Math.min(1f, apply(pressure, f)));
     }
 }
