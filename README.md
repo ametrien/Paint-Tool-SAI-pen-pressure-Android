@@ -257,11 +257,26 @@ is Winlator (Wine and Box64), which runs SAI.
    first; held still, they show or hide the on-screen keys. **Four fingers** open the side menu on
    the left; held still for a moment, they open the gesture settings. All of them in
    [Gestures and keyboard](#gestures-and-keyboard).
-7. **Save your drawings on drive `F:\`.** In SAI's **Save As** window pick **`F:\`** in the drive
+7. **Settings while you draw: hold four fingers still** over SAI for a moment. This window opens
+   on top of SAI, with **Gestures**, **On-screen keys** and **Cores**, and your drawing stays as it
+   is. Four fingers always do this. You can also give the job to another gesture under Gestures,
+   or add a **⚙** button of its own under On-screen keys.
+
+   <img src="docs/images/settings-over-sai.png" width="600" alt="SAI with SAI Pen's settings open on top: the tabs Gestures, On-screen keys and Cores, and the gestures listed with what each one does, such as two-finger tap: right click, three-finger tap: the tablet's keyboard, three fingers held still: show or hide the on-screen keys">
+
+   - **Keys or the ⌨ in your way?** **Three fingers held still** hide everything the on-screen
+     keys put over SAI, and the same again brings it back. To hide only one thing, such as the
+     dot or the ⌨, use its eye under On-screen keys. Another gesture can do this instead: change
+     it under Gestures.
+   - **Holding Ctrl, Alt or Shift:** on SAI Pen's keyboard (**⌨**), one tap on Ctrl, Alt or
+     Shift holds it for the next key only. **Two taps keep it held**: it stays lit, for pen
+     strokes too, until a third tap lets it go. On the on-screen keys, a button set to **Held**
+     (such as **+ hold Ctrl**) stays down after one tap, until the next tap.
+8. **Save your drawings on drive `F:\`.** In SAI's **Save As** window pick **`F:\`** in the drive
    list. That is **Documents/SAI Drawings** on your device, and it stays there even if you uninstall
    the app. Never save straight on `C:\`. More in
    [Where your drawings are](#where-your-drawings-are--how-drives-work).
-8. **Have a look at Settings,** at the bottom of SAI Pen's screen, before you start SAI:
+9. **Have a look at Settings,** at the bottom of SAI Pen's screen, before you start SAI:
    - **Language:** SAI's menus in **English** or **Japanese**. SAI Ver.2 only comes in these two,
      on SYSTEMAX's site too.
    - **Palm rejection:** turn on the first two, **Ignore touches Android marks as a palm** and
@@ -280,10 +295,10 @@ is Winlator (Wine and Box64), which runs SAI.
 
    There is more under Settings (screen sharpness, pen pressure, fast cores…), but these are the
    ones to check on the first start.
-9. **Timelapse:** **Record a timelapse**, just above Settings, is on at first. Saving the frames
-   takes some of the device's work, so with it off SAI can feel a little quicker and more
-   responsive: try both and see. The timelapse is **experimental**: please don't rely on it, and
-   for a drawing that matters keep Android's screen recorder on as well.
+10. **Timelapse:** **Record a timelapse**, just above Settings, is on at first. Saving the frames
+    takes some of the device's work, so with it off SAI can feel a little quicker and more
+    responsive: try both and see. The timelapse is **experimental**: please don't rely on it, and
+    for a drawing that matters keep Android's screen recorder on as well.
 
 **Your drawings on SAI Pen's screen.** **Your drawing** shows how much you drew today, in the last
 7 days and how many days in a row, with **Statistics**. Under **Drawings**, **All drawings** lists
