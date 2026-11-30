@@ -16,16 +16,67 @@ public class WindowsFontsTest {
     @Rule
     public TemporaryFolder tmp = new TemporaryFolder();
 
-    /** A font header with these table tags (enough for isTrueType). */
-    static byte[] font(int version, String... tables) {
-        ByteBuffer b = ByteBuffer.allocate(12 + 16 * tables.length);
+    /** A cmap with one format 4 subtable mapping first..last (plus the 0xFFFF end segment). */
+    static byte[] cmap(int first, int last) {
+        ByteBuffer b = ByteBuffer.allocate(4 + 8 + 14 + 4 * 2 + 2 + 4 * 2 + 4 * 2);
+        b.putShort((short) 0).putShort((short) 1);
+        b.putShort((short) 3).putShort((short) 1).putInt(12);
+        b.putShort((short) 4).putShort((short) 0).putShort((short) 0);
+        b.putShort((short) 4).putShort((short) 0).putShort((short) 0).putShort((short) 0);   /* 2 segments */
+        b.putShort((short) last).putShort((short) 0xffff);                                  /* ends */
+        b.putShort((short) 0);
+        b.putShort((short) first).putShort((short) 0xffff);                                 /* starts */
+        b.putShort((short) 0).putShort((short) 1);                                          /* deltas */
+        b.putShort((short) 0).putShort((short) 0);                                          /* range offsets */
+        return b.array();
+    }
+
+    /** A font header with these table tags; its cmap (if any) maps first..last. */
+    static byte[] font(int version, int first, int last, String... tables) {
+        byte[] cmap = cmap(first, last);
+        int head = 12 + 16 * tables.length;
+        ByteBuffer b = ByteBuffer.allocate(head + cmap.length);
         b.putInt(version).putShort((short) tables.length).putShort((short) 0).putInt(0);
-        for (String t : tables) b.put(t.getBytes(java.nio.charset.StandardCharsets.US_ASCII)).putInt(0).putInt(0).putInt(0);
+        for (String t : tables) {
+            b.put(t.getBytes(java.nio.charset.StandardCharsets.US_ASCII)).putInt(0);
+            if (t.equals("cmap")) b.putInt(head).putInt(cmap.length);
+            else b.putInt(0).putInt(0);
+        }
+        b.put(cmap);
+        return b.array();
+    }
+
+    static byte[] font(int version, String... tables) {
+        return font(version, 0x20, 0x7e, tables);
+    }
+
+    /** The same font with every table offset moved by `by`. */
+    static byte[] shifted(byte[] font, int by) {
+        ByteBuffer b = ByteBuffer.wrap(font.clone());
+        int n = b.getShort(4);
+        for (int i = 0; i < n; i++) {
+            int at = 12 + 16 * i + 8;
+            if (b.getInt(at) != 0) b.putInt(at, b.getInt(at) + by);
+        }
         return b.array();
     }
 
     static final byte[] TRUETYPE = font(0x00010000, "cmap", "glyf", "head", "loca");
     static final byte[] CFF = font(0x4f54544f, "CFF ", "cmap", "head");
+
+    @Test
+    public void aFontWithoutLatinLettersIsLeftOut() throws Exception {
+        /* THE TRAP 1: Arabic, Bengali, emoji or digits only gave squares in SAI */
+        File d = tmp.newFolder();
+        assertFalse(WindowsFonts.isTrueType(write(d, "NotoNaskhArabic-Regular.ttf",
+            font(0x00010000, 0x0600, 0x06ff, "cmap", "glyf"))));
+        assertFalse(WindowsFonts.isTrueType(write(d, "AndroidClock.ttf",
+            font(0x00010000, 0x30, 0x3a, "cmap", "glyf"))));
+        /* capitals only is not enough either */
+        assertFalse(WindowsFonts.isTrueType(write(d, "CapsOnly.ttf",
+            font(0x00010000, 0x41, 0x5a, "cmap", "glyf"))));
+        assertFalse(WindowsFonts.isTrueType(write(d, "NoCmap.ttf", font(0x00010000, "glyf", "head"))));
+    }
 
     File write(File dir, String name, byte[] data) throws Exception {
         File f = new File(dir, name);
@@ -47,7 +98,7 @@ public class WindowsFontsTest {
     @Test
     public void aCollectionIsJudgedByItsFirstFont() throws Exception {
         File d = tmp.newFolder();
-        byte[] inner = TRUETYPE;
+        byte[] inner = shifted(TRUETYPE, 16);   /* a collection's offsets count from the file's start */
         ByteBuffer ttc = ByteBuffer.allocate(16 + inner.length);
         ttc.putInt(0x74746366).putInt(0x00010000).putInt(1).putInt(16).put(inner);
         assertTrue(WindowsFonts.isTrueType(write(d, "a.ttc", ttc.array())));

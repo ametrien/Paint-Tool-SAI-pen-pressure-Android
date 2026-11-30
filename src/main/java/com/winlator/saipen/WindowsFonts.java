@@ -31,6 +31,10 @@ import java.util.Set;
  *   1. Only TrueType outlines (a 'glyf' table, no 'CFF '): 10.19 cannot
  *      read CFF (Noto Sans CJK is CFF), and 11.20 throws on some fonts
  *      (issue #11). Told by the font's tables, not by the file ending.
+ *      And only fonts with Latin letters (A and a in the cmap): on a Galaxy
+ *      Tab S6 Lite 179 of the 200 TrueType fonts are for one other script
+ *      (Arabic, Bengali...), emoji or digits only, and every letter typed
+ *      with them was an empty square in SAI (tested 2026-11-30).
  *   2. Never touch a real file: a font the person put there stays, and no
  *      link is made over it. Only links pointing into the folders we link
  *      from are ours to remove.
@@ -131,10 +135,20 @@ public final class WindowsFonts {
 
     /**
      * True for a TrueType font (or collection, judged by its first font)
-     * with 'glyf' outlines and no CFF. False for anything else or unreadable.
+     * with 'glyf' outlines, no CFF, and the letters A and a (THE TRAP 1).
+     * False for anything else or unreadable.
      */
     public static boolean isTrueType(File f) {
         try (RandomAccessFile in = new RandomAccessFile(f, "r")) {
+            return isTrueType(in);
+        }
+        catch (IOException | RuntimeException e) {
+            return false;
+        }
+    }
+
+    private static boolean isTrueType(RandomAccessFile in) throws IOException {
+        {
             long start = 0;
             int tag = in.readInt();
             if (tag == 0x74746366) {                /* "ttcf": its first font */
@@ -147,16 +161,53 @@ public final class WindowsFonts {
             int n = in.readUnsignedShort();
             if (n <= 0 || n > 200) return false;
             boolean glyf = false;
+            long cmap = -1, cmapLength = 0;
             for (int i = 0; i < n; i++) {
                 in.seek(start + 12 + 16L * i);
                 int t = in.readInt();
                 if (t == 0x676c7966) glyf = true;                       /* "glyf" */
                 if (t == 0x43464620 || t == 0x43464632) return false;   /* "CFF ", "CFF2" */
+                if (t == 0x636d6170) {                                  /* "cmap" */
+                    in.readInt();                                       /* checksum */
+                    cmap = in.readInt() & 0xffffffffL;
+                    cmapLength = in.readInt() & 0xffffffffL;
+                }
             }
-            return glyf;
+            if (!glyf || cmap < 0 || cmapLength < 4 || cmapLength > 8 << 20) return false;
+            byte[] table = new byte[(int) cmapLength];
+            in.seek(cmap);
+            in.readFully(table);
+            return hasChar(table, 'A') && hasChar(table, 'a');
         }
-        catch (IOException | RuntimeException e) {
-            return false;
+    }
+
+    /** Whether a cmap table maps `c`, by any of its format 4 or 12 subtables. */
+    static boolean hasChar(byte[] cmap, int c) {
+        java.nio.ByteBuffer b = java.nio.ByteBuffer.wrap(cmap);
+        int count = b.getShort(2) & 0xffff;
+        for (int i = 0; i < count; i++) {
+            int at = b.getInt(4 + 8 * i + 4);
+            if (at < 0 || at + 4 > cmap.length) continue;
+            int format = b.getShort(at) & 0xffff;
+            if (format == 4) {
+                int segs = (b.getShort(at + 6) & 0xffff) / 2;
+                int ends = at + 14, starts = ends + 2 * segs + 2;
+                if (starts + 2 * segs > cmap.length) continue;
+                for (int s = 0; s < segs; s++) {
+                    int end = b.getShort(ends + 2 * s) & 0xffff;
+                    int first = b.getShort(starts + 2 * s) & 0xffff;
+                    if (first <= c && c <= end && first != 0xffff) return true;
+                }
+            }
+            else if (format == 12) {
+                long groups = b.getInt(at + 12) & 0xffffffffL;
+                for (long g = 0; g < groups && at + 16 + 12 * (g + 1) <= cmap.length; g++) {
+                    long first = b.getInt((int) (at + 16 + 12 * g)) & 0xffffffffL;
+                    long end = b.getInt((int) (at + 20 + 12 * g)) & 0xffffffffL;
+                    if (first <= c && c <= end) return true;
+                }
+            }
         }
+        return false;
     }
 }
