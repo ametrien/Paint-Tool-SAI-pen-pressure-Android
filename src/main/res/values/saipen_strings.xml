@@ -451,18 +451,20 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_drawing_next">Next drawing</string>
     <string name="saipen_wait_for_video">The timelapse video is being made. Start SAI when it is done.</string>
     <string name="saipen_pressure_title">Pen pressure</string>
+    <string name="saipen_pressure_reset_ok">Reset</string>
+    <string name="saipen_pressure_reset_q">Set pen pressure back to Normal? Softness goes back to Normal, Light grazes to Off and Full line at to a full press.</string>
+    <string name="saipen_pressure_reset">Back to default</string>
     <string name="saipen_pressure_shape_note">Softness above in finer steps. It can also go firmer: then you have to press harder for a full line.</string>
     <string name="saipen_pressure_none">No pressure</string>
     <string name="saipen_pressure_more">More: presets and fine tuning</string>
     <string name="saipen_pressure_clear">Clear</string>
-    <string name="saipen_pressure_fades">Lines on the pad fade after a moment.</string>
     <string name="saipen_pressure_soft">Softer, %1$d of 10</string>
     <string name="saipen_pressure_normal">Normal</string>
     <string name="saipen_pressure_soft_title">Softness</string>
     <string name="saipen_pressure_custom">Custom</string>
     <string name="saipen_pressure">How hard the pen has to press for a full line. Softer: a light press already gives a strong line, so the hand tires less. A full press stays full. Applies from the next start of SAI.</string>
     <string name="saipen_pressure_light">A light press gives %1$d %%, a medium one %2$d %%</string>
-    <string name="saipen_pressure_try">Draw here with the pen</string>
+    <string name="saipen_pressure_try">Draw here with the pen · lines fade</string>
     <string-array name="saipen_pressure_presets">
         <item>Normal</item>
         <item>Light hand</item>

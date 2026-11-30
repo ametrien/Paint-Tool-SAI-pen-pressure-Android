@@ -1384,7 +1384,14 @@ public class SaiLauncherActivity extends AppCompatActivity {
         full.setMax(100);
         pad.setHint(getString(R.string.saipen_pressure_try));
         pad.setOnPressure(curve::setLive);
-        findViewById(R.id.SaiPenPressureClear).setOnClickListener(v -> pad.clear());
+        View clear = findViewById(R.id.SaiPenPressureClear), reset = findViewById(R.id.SaiPenPressureReset);
+        clear.setOnClickListener(v -> pad.clear());
+        pad.setOnEmpty(empty -> dim(clear, empty));
+        /* the long words behind (i), so the sliders stand on their own (owner) */
+        findViewById(R.id.SaiPenPressureSoftInfo).setOnClickListener(v -> rowInfo(R.string.saipen_pressure_soft_title, R.string.saipen_pressure));
+        findViewById(R.id.SaiPenPressureShapeInfo).setOnClickListener(v -> rowInfo(R.string.saipen_pressure_shape, R.string.saipen_pressure_shape_note));
+        findViewById(R.id.SaiPenPressureFloorInfo).setOnClickListener(v -> rowInfo(R.string.saipen_pressure_floor, R.string.saipen_pressure_floor_note));
+        findViewById(R.id.SaiPenPressureFullInfo).setOnClickListener(v -> rowInfo(R.string.saipen_pressure_full, R.string.saipen_pressure_full_note));
 
         int hintColor = what.getCurrentTextColor();
         RadioButton[] buttons = new RadioButton[PenPressure.PRESETS.length];
@@ -1423,6 +1430,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 PenPressure.percentFor(0.25f, f), PenPressure.percentFor(0.5f, f)));
             curve.setFeel(f);
             pad.setFeel(f);
+            dim(reset, f.isNormal());
             /* the brush browser's Try it pad draws through it too */
             PenPressure.set(f);
         };
@@ -1468,7 +1476,21 @@ public class SaiLauncherActivity extends AppCompatActivity {
         floor.setOnSeekBarChangeListener(fine);
         full.setOnSeekBarChangeListener(fine);
 
+        /* Back to default: as on a fresh install, after a question, so one
+           wrong tap does not lose a feel set up by hand */
+        reset.setOnClickListener(v -> new AlertDialog.Builder(this, DIALOG_THEME)
+            .setMessage(R.string.saipen_pressure_reset_q)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.saipen_pressure_reset_ok, (d, w) -> pick.accept(PenPressure.NORMAL))
+            .show());
+
         show.accept(now[0]);
+    }
+
+    /** A button with nothing to do: grey, and taps do nothing. */
+    private static void dim(View b, boolean off) {
+        b.setEnabled(!off);
+        b.setAlpha(off ? 0.4f : 1f);
     }
 
     /** "1 of 3 on" next to Palm rejection, so it shows without opening the row. */

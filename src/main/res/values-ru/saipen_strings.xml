@@ -447,18 +447,20 @@
     <string name="saipen_drawing_next">Следующий рисунок</string>
     <string name="saipen_wait_for_video">Сейчас делается видео таймлапса. Запустите SAI, когда оно будет готово.</string>
     <string name="saipen_pressure_title">Нажим пера</string>
+    <string name="saipen_pressure_reset_ok">Вернуть</string>
+    <string name="saipen_pressure_reset_q">Вернуть нажим пера к обычному? Мягкость станет «Обычный», лёгкие касания выключатся, полная линия будет с полного нажима.</string>
+    <string name="saipen_pressure_reset">Вернуть по умолчанию</string>
     <string name="saipen_pressure_shape_note">То же, что «Мягкость» выше, но точнее. Можно сделать и твёрже: тогда для полной линии нужно давить сильнее.</string>
     <string name="saipen_pressure_none">Без нажима</string>
     <string name="saipen_pressure_more">Ещё: готовые варианты и точная настройка</string>
     <string name="saipen_pressure_clear">Очистить</string>
-    <string name="saipen_pressure_fades">Линии на поле исчезают через мгновение.</string>
     <string name="saipen_pressure_soft">Мягче, %1$d из 10</string>
     <string name="saipen_pressure_normal">Обычный</string>
     <string name="saipen_pressure_soft_title">Мягкость</string>
     <string name="saipen_pressure_custom">Свой</string>
     <string name="saipen_pressure">Как сильно нужно давить пером для полной линии. Мягче: уже лёгкое касание даёт насыщенную линию, рука меньше устаёт. Полный нажим остаётся полным. Действует со следующего запуска SAI.</string>
     <string name="saipen_pressure_light">Лёгкое касание даёт %1$d %%, среднее %2$d %%</string>
-    <string name="saipen_pressure_try">Порисуйте здесь пером</string>
+    <string name="saipen_pressure_try">Порисуйте здесь пером · линии исчезают</string>
     <string-array name="saipen_pressure_presets">
         <item>Обычный</item>
         <item>Лёгкая рука</item>

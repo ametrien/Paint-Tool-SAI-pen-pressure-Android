@@ -20,7 +20,8 @@ import java.util.function.Consumer;
  *
  * Only the pen (and a mouse) draws; a finger scrolls the page as before.
  * A finished stroke stays 1 s, then fades in 1 s (the owner found 2 + 2 s
- * too slow to tell they go); Clear under the pad wipes it at once.
+ * too slow to tell they go); Clear under the pad wipes it at once, and is
+ * grey while there is nothing to wipe.
  */
 public final class PenFeelPad extends View {
     private static final long HOLD_MS = 1000, FADE_MS = 1000;
@@ -34,6 +35,8 @@ public final class PenFeelPad extends View {
     private final List<Stroke> strokes = new ArrayList<>();
     private Stroke current;
     private Consumer<Float> onPressure = p -> {};
+    private Consumer<Boolean> onEmpty = e -> {};
+    private boolean empty = true;
     private final Paint ink = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint hint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float dp;
@@ -56,7 +59,22 @@ public final class PenFeelPad extends View {
         strokes.clear();
         current = null;
         onPressure.accept(0f);
+        tellEmpty();
         invalidate();
+    }
+
+    /** Told true when the pad gets empty (cleared, or the last line faded)
+     *  and false when a line starts: Clear is grey while there is nothing. */
+    void setOnEmpty(Consumer<Boolean> c) {
+        onEmpty = c;
+        c.accept(empty);
+    }
+
+    private void tellEmpty() {
+        boolean now = strokes.isEmpty();
+        if (now == empty) return;
+        empty = now;
+        onEmpty.accept(now);
     }
     void setHint(String s) { hintText = s; invalidate(); }
     /** The pen's own pressure as it draws, 0 when it lifts (for the curve's dot). */
@@ -87,6 +105,7 @@ public final class PenFeelPad extends View {
                 getParent().requestDisallowInterceptTouchEvent(true);
                 current = new Stroke();
                 strokes.add(current);
+                tellEmpty();
                 add(e.getX(), e.getY(), pressure(e, -1));
                 onPressure.accept(pressure(e, -1));
                 invalidate();
@@ -119,7 +138,7 @@ public final class PenFeelPad extends View {
 
     @Override protected void onDraw(Canvas c) {
         long now = SystemClock.uptimeMillis();
-        strokes.removeIf(s -> alpha(s, now) <= 0f);
+        if (strokes.removeIf(s -> alpha(s, now) <= 0f)) post(this::tellEmpty);
         if (strokes.isEmpty()) {
             c.drawText(hintText, getWidth() / 2f, getHeight() / 2f + hint.getTextSize() / 3, hint);
             return;
