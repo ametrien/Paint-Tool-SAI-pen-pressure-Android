@@ -242,15 +242,38 @@ On a Mac? The same, also by me:
 
 6. **Finger taps:** **two fingers** tapped together give a **right click** (so does the pen's side
    button). **Three fingers** open the keyboard, to type a file name or a canvas size: tap the box
-   first. **Four fingers** open the side menu on the left; held still for a moment, they open the
-   gesture settings, to change what each gesture does.
+   first; held still, they show or hide the on-screen keys. **Four fingers** open the side menu on
+   the left; held still for a moment, they open the gesture settings. All of them in
+   [Gestures and keyboard](#gestures-and-keyboard).
 7. **Save your drawings on drive `F:\`.** In SAI's **Save As** window pick **`F:\`** in the drive
    list. That is **Documents/SAI Drawings** on your device, and it stays there even if you uninstall
    the app. Never save straight on `C:\`. More in
    [Where your drawings are](#where-your-drawings-are--how-drives-work).
+8. **Have a look at Settings,** at the bottom of SAI Pen's screen, before you start SAI:
+   - **Language:** SAI's menus in **English** or **Japanese**. SAI itself only comes in these two,
+     on SYSTEMAX's site too.
+   - **Palm rejection:** turn on the first two, **Ignore touches Android marks as a palm** and
+     **Ignore large touches, like the side of a hand**. Leave the third off unless those two are not
+     enough: it gets in the way of zooming right after a stroke. More in
+     [Palm rejection](#palm-rejection).
+   - **On-screen keys:** a small **Ctrl** button over SAI that opens Ctrl+Z, Ctrl+Y, Ctrl+T and
+     more, for drawing without a keyboard. Switch them on or off, put in the shortcuts you use,
+     make separate groups of buttons, add the **⌨** for SAI Pen's own keyboard and a red **Exit
+     SAI** button. Try things out and keep what you need: see
+     [On-screen keys](#on-screen-keys-ctrl-ctrlz-ctrlt).
+   - **Gestures:** the standard ones are above; change what each one does.
+   - **Start screen > Show a drawing before opening it:** off at first, so a tap on a drawing
+     opens it in SAI at once. Turn it on to see the drawing's page first, with its statistics,
+     its timelapse if there is one, and **Open in SAI**.
 
-That's it! Optional: [palm rejection](#palm-rejection), [timelapse](#timelapse) and
-[your own brushes](#your-brushes-textures-and-presets) are on SAI Pen's screen.
+**Your drawings on SAI Pen's screen.** **Your drawing** shows how much you drew today, in the last
+7 days and how many days in a row, with **Statistics**. Under **Drawings**, **All drawings** lists
+everything on `F:\`: tap one for its page, with the time spent on it, the days you worked on it,
+**Statistics by day** (minutes, sessions and strokes for each day) and its
+[timelapse](#timelapse). **All timelapses** has every timelapse video, one per drawing.
+
+That's it! Also on SAI Pen's screen: [timelapse](#timelapse) recording and
+[your own brushes](#your-brushes-textures-and-presets).
 
 <details>
 <summary><b>The first start in detail</b> (what SAI Pen asks and why)</summary>
