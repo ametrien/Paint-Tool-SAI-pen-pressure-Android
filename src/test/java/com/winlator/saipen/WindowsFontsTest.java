@@ -65,6 +65,28 @@ public class WindowsFontsTest {
     static final byte[] CFF = font(0x4f54544f, "CFF ", "cmap", "head");
 
     @Test
+    public void japaneseFontsOnlyWhenSaiIsInJapanese() throws Exception {
+        File device = tmp.newFolder("system", "fonts");
+        File fonts = tmp.newFolder("Fonts");
+        write(device, "Roboto-Regular.ttf", TRUETYPE);
+        /* kana up to the kanji 日 (U+65E5), no Latin letters */
+        write(device, "JapaneseOnly.ttf", font(0x00010000, 0x3000, 0x9fff, "cmap", "glyf"));
+
+        WindowsFonts.Result en = WindowsFonts.sync(fonts, device, null, false);
+        assertEquals(1, en.linked);
+        assertFalse(new File(fonts, "JapaneseOnly.ttf").exists());
+
+        WindowsFonts.Result ja = WindowsFonts.sync(fonts, device, null, true);
+        assertEquals(1, ja.linked);                 /* Japanese added, Roboto kept */
+        assertEquals(1, ja.kept);
+        assertTrue(Files.isSymbolicLink(new File(fonts, "JapaneseOnly.ttf").toPath()));
+
+        /* back to English: the Japanese link goes */
+        assertEquals(1, WindowsFonts.sync(fonts, device, null, false).removed);
+        assertFalse(Files.isSymbolicLink(new File(fonts, "JapaneseOnly.ttf").toPath()));
+    }
+
+    @Test
     public void aFontWithoutLatinLettersIsLeftOut() throws Exception {
         /* THE TRAP 1: Arabic, Bengali, emoji or digits only gave squares in SAI */
         File d = tmp.newFolder();

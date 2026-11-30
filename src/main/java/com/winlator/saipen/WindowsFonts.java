@@ -61,6 +61,18 @@ public final class WindowsFonts {
      * exists) into `fontsDir`.
      */
     public static Result sync(File fontsDir, File deviceFonts, File wineTahoma) throws IOException {
+        return sync(fontsDir, deviceFonts, wineTahoma, false);
+    }
+
+    /**
+     * The same; `japanese` (SAI in Japanese) also takes TrueType fonts with
+     * kana and kanji. Latin fonts stay either way: Japanese text has Latin
+     * letters too. On a Galaxy Tab S6 Lite every Japanese font (Noto Sans
+     * and Serif CJK, Samsung's SEC CJK) is CFF, so none qualifies there:
+     * SAI 10.19 cannot draw Japanese with the device's fonts at all.
+     */
+    public static Result sync(File fontsDir, File deviceFonts, File wineTahoma, boolean japanese)
+            throws IOException {
         Result r = new Result();
         fontsDir.mkdirs();
         Set<String> wanted = new HashSet<>();
@@ -73,7 +85,7 @@ public final class WindowsFonts {
             java.util.Arrays.sort(files);
             for (File f : files) {
                 if (!f.isFile()) continue;
-                if (!isTrueType(f)) { r.skipped++; continue; }
+                if (!isTrueType(f, japanese)) { r.skipped++; continue; }
                 link(fontsDir, f.getName(), f, r, wanted);
             }
         }
@@ -139,15 +151,20 @@ public final class WindowsFonts {
      * False for anything else or unreadable.
      */
     public static boolean isTrueType(File f) {
+        return isTrueType(f, false);
+    }
+
+    /** isTrueType(), with `japanese`: Japanese fonts (kana and kanji) count too. */
+    public static boolean isTrueType(File f, boolean japanese) {
         try (RandomAccessFile in = new RandomAccessFile(f, "r")) {
-            return isTrueType(in);
+            return isTrueType(in, japanese);
         }
         catch (IOException | RuntimeException e) {
             return false;
         }
     }
 
-    private static boolean isTrueType(RandomAccessFile in) throws IOException {
+    private static boolean isTrueType(RandomAccessFile in, boolean japanese) throws IOException {
         {
             long start = 0;
             int tag = in.readInt();
@@ -177,7 +194,8 @@ public final class WindowsFonts {
             byte[] table = new byte[(int) cmapLength];
             in.seek(cmap);
             in.readFully(table);
-            return hasChar(table, 'A') && hasChar(table, 'a');
+            if (hasChar(table, 'A') && hasChar(table, 'a')) return true;
+            return japanese && hasChar(table, 0x3042) && hasChar(table, 0x65e5);   /* あ, 日 */
         }
     }
 
