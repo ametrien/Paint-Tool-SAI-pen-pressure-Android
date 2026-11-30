@@ -107,9 +107,38 @@ public final class PenPressure {
     }
 
     static Feel fromOldStep(int step) {
-        int s = Math.max(0, Math.min(OLD_MAX_SOFTNESS, step));
-        float exp = 1f - (1f - OLD_MIN_EXPONENT) * s / OLD_MAX_SOFTNESS;
-        return new Feel(Math.round(100f * exp), 0, 100);
+        return new Feel(gammaForStep(step), 0, 100);
+    }
+
+    // --- the Softness slider, first in the row, as before 0.5.6 (owner) ---
+    // Steps 0..10 are shapes 1.00 down to 0.40, 0.06 apart: the same curves
+    // the old slider gave. It moves the shape only; floor and full stay.
+
+    public static final int MAX_SOFTNESS = OLD_MAX_SOFTNESS;
+
+    /** The shape, in hundredths, for a Softness step (out of range clamped). */
+    public static int gammaForStep(int step) {
+        int s = Math.max(0, Math.min(MAX_SOFTNESS, step));
+        return Math.round(100f * (1f - (1f - OLD_MIN_EXPONENT) * s / MAX_SOFTNESS));
+    }
+
+    /** Where the Softness slider stands for this shape: the nearest step;
+     *  a firmer shape stands at Normal. */
+    public static int softnessStep(Feel f) {
+        int best = 0;
+        for (int s = 1; s <= MAX_SOFTNESS; s++)
+            if (Math.abs(gammaForStep(s) - f.gamma) < Math.abs(gammaForStep(best) - f.gamma)) best = s;
+        return best;
+    }
+
+    /** The feel is only a Softness step: nothing from More is in it. */
+    public static boolean onlySoftness(Feel f) {
+        return f.floor == 0 && f.fullAt == 100 && gammaForStep(softnessStep(f)) == f.gamma;
+    }
+
+    /** This feel with the shape of a Softness step. */
+    public static Feel withSoftness(Feel f, int step) {
+        return new Feel(gammaForStep(step), f.floor, f.fullAt);
     }
 
     /** Android's pressure (0..1, a little above 1 on some pens) through the feel. */

@@ -160,6 +160,40 @@ public class PenPressureTest {
         assertEquals(57, PenPressure.percentFor(0.25f, PenPressure.fromOldStep(10)));
     }
 
+    // --- the Softness slider, first in the row as before ------------------
+
+    @Test
+    public void softnessStepsAreTheOldCurves() {
+        for (int s = 0; s <= PenPressure.MAX_SOFTNESS; s++) {
+            assertEquals(100 - 6 * s, PenPressure.gammaForStep(s));
+            PenPressure.Feel f = PenPressure.withSoftness(PenPressure.NORMAL, s);
+            assertEquals(s, PenPressure.softnessStep(f));
+            assertTrue(PenPressure.onlySoftness(f));
+        }
+    }
+
+    @Test
+    public void softnessStandsAtTheNearestStepAndFirmerAtNormal() {
+        assertEquals(4, PenPressure.softnessStep(new PenPressure.Feel(75, 0, 85)));   // Light hand
+        assertEquals(0, PenPressure.softnessStep(new PenPressure.Feel(135, 3, 100))); // Heavy hand
+        assertEquals(PenPressure.MAX_SOFTNESS, PenPressure.softnessStep(new PenPressure.Feel(0, 0, 100)));
+    }
+
+    @Test
+    public void moreSettingsAreNotOnlySoftness() {
+        assertFalse(PenPressure.onlySoftness(new PenPressure.Feel(75, 0, 100)));  // between steps
+        assertFalse(PenPressure.onlySoftness(new PenPressure.Feel(70, 5, 100)));  // light grazes
+        assertFalse(PenPressure.onlySoftness(new PenPressure.Feel(70, 0, 90)));   // full line at
+        assertFalse(PenPressure.onlySoftness(new PenPressure.Feel(120, 0, 100))); // firmer
+    }
+
+    /* Moving Softness changes the shape only: what More set stays. */
+    @Test
+    public void softnessKeepsLightGrazesAndFullLine() {
+        PenPressure.Feel f = PenPressure.withSoftness(new PenPressure.Feel(120, 5, 90), 3);
+        assertEquals(new PenPressure.Feel(82, 5, 90), f);
+    }
+
     @Test
     public void percentShownUnderTheSliders() {
         assertEquals(25, PenPressure.percentFor(0.25f, PenPressure.NORMAL));

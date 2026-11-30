@@ -19,11 +19,11 @@ import java.util.function.Consumer;
  * than read off a number. NOT SAI's brush: only the width follows.
  *
  * Only the pen (and a mouse) draws; a finger scrolls the page as before.
- * A finished stroke stays 2 s, then fades in 2 s, so there is nothing to
- * press to clear it.
+ * A finished stroke stays 1 s, then fades in 1 s (the owner found 2 + 2 s
+ * too slow to tell they go); Clear under the pad wipes it at once.
  */
 public final class PenFeelPad extends View {
-    private static final long HOLD_MS = 2000, FADE_MS = 2000;
+    private static final long HOLD_MS = 1000, FADE_MS = 1000;
 
     private static final class Stroke {
         final List<float[]> pts = new ArrayList<>();   // x, y, width
@@ -51,6 +51,13 @@ public final class PenFeelPad extends View {
     }
 
     void setFeel(PenPressure.Feel f) { feel = f; }
+    /** Wipe the pad; a stroke still being drawn goes too. */
+    void clear() {
+        strokes.clear();
+        current = null;
+        onPressure.accept(0f);
+        invalidate();
+    }
     void setHint(String s) { hintText = s; invalidate(); }
     /** The pen's own pressure as it draws, 0 when it lifts (for the curve's dot). */
     void setOnPressure(Consumer<Float> c) { onPressure = c; }

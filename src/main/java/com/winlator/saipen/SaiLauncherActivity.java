@@ -1354,12 +1354,13 @@ public class SaiLauncherActivity extends AppCompatActivity {
         gesturesChanged.run();
     }
 
-    /** "Pen pressure": the pen feel (PenPressure, as in the Mac app). The
-     *  presets, the curve beside a pad to try it on with the pen, and three
-     *  sliders: the shape, the lightest touch and where the line is full.
-     *  Picking a preset moves the sliders; moving a slider picks the preset
-     *  it now is, or none (Custom, next to the row's title). */
+    /** "Pen pressure": the pen feel (PenPressure, as in the Mac app). On top
+     *  the Softness slider as before (Normal .. Very soft, 10 steps), the
+     *  curve beside a pad to try it on with the pen, and Clear. Under More:
+     *  the presets and the fine sliders (shape, light grazes, full line at).
+     *  Every control shows the one feel: moving any of them moves the rest. */
     private void setUpPenPressure() {
+        android.widget.SeekBar soft = findViewById(R.id.SaiPenPressureSoft);
         android.widget.SeekBar shape = findViewById(R.id.SaiPenPressureShape);
         android.widget.SeekBar floor = findViewById(R.id.SaiPenPressureFloor);
         android.widget.SeekBar full = findViewById(R.id.SaiPenPressureFull);
@@ -1368,36 +1369,52 @@ public class SaiLauncherActivity extends AppCompatActivity {
         PenFeelPad pad = findViewById(R.id.SaiPenPressurePad);
         TextView value = findViewById(R.id.SaiPenPressureValue);
         TextView what = findViewById(R.id.SaiPenPressureWhat);
+        TextView softValue = findViewById(R.id.SaiPenPressureSoftValue);
         TextView shapeValue = findViewById(R.id.SaiPenPressureShapeValue);
         TextView floorValue = findViewById(R.id.SaiPenPressureFloorValue);
         TextView fullValue = findViewById(R.id.SaiPenPressureFullValue);
         String[] names = getResources().getStringArray(R.array.saipen_pressure_presets);
         String[] hints = getResources().getStringArray(R.array.saipen_pressure_hints);
+        fold(R.id.SaiPenPressureMoreRow, R.id.SaiPenPressureMoreBody, R.id.SaiPenPressureMoreArrow);
 
+        soft.setMax(PenPressure.MAX_SOFTNESS);
         shape.setMax(PenPressure.GAMMA_MAX);
         floor.setMax(PenPressure.FLOOR_MAX);
         full.setMin(PenPressure.FULL_AT_MIN);
         full.setMax(100);
         pad.setHint(getString(R.string.saipen_pressure_try));
         pad.setOnPressure(curve::setLive);
+        findViewById(R.id.SaiPenPressureClear).setOnClickListener(v -> pad.clear());
 
         int hintColor = what.getCurrentTextColor();
         RadioButton[] buttons = new RadioButton[PenPressure.PRESETS.length];
         boolean[] syncing = {false};
+        PenPressure.Feel[] now = {PenPressure.read(prefs)};
         java.util.function.Consumer<PenPressure.Feel> show = f -> {
+            now[0] = f;
+            int step = PenPressure.softnessStep(f), at = PenPressure.presetIndex(f);
             syncing[0] = true;
+            soft.setProgress(step);
             shape.setProgress(f.gamma);
             floor.setProgress(f.floor);
             full.setProgress(f.fullAt);
-            int at = PenPressure.presetIndex(f);
             if (at < 0) presets.clearCheck();
             else buttons[at].setChecked(true);
             syncing[0] = false;
-            value.setText(at < 0 ? getString(R.string.saipen_pressure_custom) : names[at]);
+
             String g = String.format(java.util.Locale.ROOT, "%.2f", f.gamma / 100f);
-            shapeValue.setText(f.gamma == 0 ? getString(R.string.saipen_pressure_shape_none)
+            String shapeText = f.gamma == 0 ? getString(R.string.saipen_pressure_shape_none)
                 : f.gamma == 100 ? getString(R.string.saipen_pressure_shape_normal)
-                : getString(f.gamma < 100 ? R.string.saipen_pressure_shape_soft : R.string.saipen_pressure_shape_firm, g));
+                : getString(f.gamma < 100 ? R.string.saipen_pressure_shape_soft : R.string.saipen_pressure_shape_firm, g);
+            boolean onStep = PenPressure.gammaForStep(step) == f.gamma;
+            String stepText = step == 0 ? getString(R.string.saipen_pressure_normal)
+                : getString(R.string.saipen_pressure_soft, step);
+            softValue.setText(onStep ? stepText : shapeText);
+            shapeValue.setText(shapeText);
+            /* next to the row's title: the Softness step while that is all
+               there is, else the preset, else Custom */
+            value.setText(PenPressure.onlySoftness(f) ? stepText
+                : at >= 0 ? names[at] : getString(R.string.saipen_pressure_custom));
             floorValue.setText(f.floor == 0 ? getString(R.string.saipen_pressure_floor_off)
                 : getString(R.string.saipen_pressure_floor_value, f.floor));
             fullValue.setText(f.fullAt == 100 ? getString(R.string.saipen_pressure_full_off)
@@ -1433,18 +1450,25 @@ public class SaiLauncherActivity extends AppCompatActivity {
             });
         }
 
-        android.widget.SeekBar.OnSeekBarChangeListener moved = new android.widget.SeekBar.OnSeekBarChangeListener() {
+        soft.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(android.widget.SeekBar s, int v, boolean user) {
+                if (user && !syncing[0]) pick.accept(PenPressure.withSoftness(now[0], v));
+            }
+            @Override public void onStartTrackingTouch(android.widget.SeekBar s) {}
+            @Override public void onStopTrackingTouch(android.widget.SeekBar s) {}
+        });
+        android.widget.SeekBar.OnSeekBarChangeListener fine = new android.widget.SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(android.widget.SeekBar s, int v, boolean user) {
                 if (user && !syncing[0]) pick.accept(new PenPressure.Feel(shape.getProgress(), floor.getProgress(), full.getProgress()));
             }
             @Override public void onStartTrackingTouch(android.widget.SeekBar s) {}
             @Override public void onStopTrackingTouch(android.widget.SeekBar s) {}
         };
-        shape.setOnSeekBarChangeListener(moved);
-        floor.setOnSeekBarChangeListener(moved);
-        full.setOnSeekBarChangeListener(moved);
+        shape.setOnSeekBarChangeListener(fine);
+        floor.setOnSeekBarChangeListener(fine);
+        full.setOnSeekBarChangeListener(fine);
 
-        show.accept(PenPressure.read(prefs));
+        show.accept(now[0]);
     }
 
     /** "1 of 3 on" next to Palm rejection, so it shows without opening the row. */

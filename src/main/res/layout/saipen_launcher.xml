@@ -704,9 +704,10 @@
 
             <View style="@style/SaiPenDivider" />
 
-            <!-- the pen feel (PenPressure, from the Mac app): presets, the
-                 curve beside a pad to try it on, then the three sliders.
-                 Right after the language: it matters most for drawing (owner) -->
+            <!-- the pen feel (PenPressure, from the Mac app). Right after the
+                 language: it matters most for drawing (owner). On top the
+                 Softness slider as it was before, then the curve beside a pad
+                 to try it on; the presets and the fine sliders under More -->
             <LinearLayout android:id="@+id/SaiPenPressureRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
                 <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_pressure_title" />
                 <TextView android:id="@+id/SaiPenPressureValue" style="@style/SaiPenRowValue" />
@@ -726,12 +727,43 @@
                     android:layout_marginTop="0dp"
                     android:text="@string/saipen_pressure" />
 
-                <RadioGroup
-                    android:id="@+id/SaiPenPressurePresets"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:orientation="vertical" />
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+                    <TextView
+                        style="@style/SaiPenBody"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="0dp"
+                        android:text="@string/saipen_pressure_soft_title" />
+                    <TextView android:id="@+id/SaiPenPressureSoftValue" style="@style/SaiPenRowValue" />
+                </LinearLayout>
+                <SeekBar
+                    android:id="@+id/SaiPenPressureSoft"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp" />
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+                    <TextView
+                        style="@style/SaiPenNote"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="0dp"
+                        android:text="@string/saipen_pressure_normal" />
+                    <TextView
+                        style="@style/SaiPenNote"
+                        android:layout_width="wrap_content"
+                        android:layout_marginTop="0dp"
+                        android:text="@string/saipen_pressure_softest" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/SaiPenPressureWhat"
+                    style="@style/SaiPenNote" />
 
                 <!-- the curve, and a pad to try it on with the pen -->
                 <LinearLayout
@@ -753,90 +785,129 @@
                         android:background="@drawable/saipen_tile" />
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/SaiPenPressureWhat"
-                    style="@style/SaiPenNote" />
-
-                <!-- the shape: softer to the left, firmer to the right -->
+                <!-- under the pad: that lines fade, and Clear -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:orientation="horizontal">
-                    <TextView
-                        style="@style/SaiPenBody"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginTop="0dp"
-                        android:text="@string/saipen_pressure_shape" />
-                    <TextView android:id="@+id/SaiPenPressureShapeValue" style="@style/SaiPenRowValue" />
-                </LinearLayout>
-                <SeekBar
-                    android:id="@+id/SaiPenPressureShape"
-                    android:layout_width="match_parent"
-                    android:layout_height="40dp" />
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SaiPenNote"
                         android:layout_width="0dp"
                         android:layout_weight="1"
-                        android:layout_marginTop="0dp"
-                        android:text="@string/saipen_pressure_softest" />
+                        android:text="@string/saipen_pressure_fades" />
+                    <Button
+                        android:id="@+id/SaiPenPressureClear"
+                        style="@style/SaiPenButton"
+                        android:layout_marginEnd="0dp"
+                        android:layout_marginTop="6dp"
+                        android:text="@string/saipen_pressure_clear" />
+                </LinearLayout>
+
+                <!-- More: the presets and the fine sliders, folded -->
+                <LinearLayout
+                    android:id="@+id/SaiPenPressureMoreRow"
+                    style="@style/SaiPenRow"
+                    android:layout_marginTop="8dp"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <TextView style="@style/SaiPenRowTitle" android:textSize="14sp" android:text="@string/saipen_pressure_more" />
+                    <TextView android:id="@+id/SaiPenPressureMoreArrow" style="@style/SaiPenArrow" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/SaiPenPressureMoreBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <RadioGroup
+                        android:id="@+id/SaiPenPressurePresets"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+                        <TextView
+                            style="@style/SaiPenBody"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_marginTop="0dp"
+                            android:text="@string/saipen_pressure_shape" />
+                        <TextView android:id="@+id/SaiPenPressureShapeValue" style="@style/SaiPenRowValue" />
+                    </LinearLayout>
+                    <SeekBar
+                        android:id="@+id/SaiPenPressureShape"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <TextView
+                            style="@style/SaiPenNote"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_marginTop="0dp"
+                            android:text="@string/saipen_pressure_none" />
+                        <TextView
+                            style="@style/SaiPenNote"
+                            android:layout_width="wrap_content"
+                            android:layout_marginTop="0dp"
+                            android:text="@string/saipen_pressure_firmest" />
+                    </LinearLayout>
                     <TextView
                         style="@style/SaiPenNote"
-                        android:layout_width="wrap_content"
                         android:layout_marginTop="0dp"
-                        android:text="@string/saipen_pressure_firmest" />
-                </LinearLayout>
-
-                <!-- the lightest touch: up to this, the faintest line -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:orientation="horizontal">
+                        android:text="@string/saipen_pressure_shape_note" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+                        <TextView
+                            style="@style/SaiPenBody"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_marginTop="0dp"
+                            android:text="@string/saipen_pressure_floor" />
+                        <TextView android:id="@+id/SaiPenPressureFloorValue" style="@style/SaiPenRowValue" />
+                    </LinearLayout>
+                    <SeekBar
+                        android:id="@+id/SaiPenPressureFloor"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp" />
                     <TextView
-                        style="@style/SaiPenBody"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
+                        style="@style/SaiPenNote"
                         android:layout_marginTop="0dp"
-                        android:text="@string/saipen_pressure_floor" />
-                    <TextView android:id="@+id/SaiPenPressureFloorValue" style="@style/SaiPenRowValue" />
-                </LinearLayout>
-                <SeekBar
-                    android:id="@+id/SaiPenPressureFloor"
-                    android:layout_width="match_parent"
-                    android:layout_height="40dp" />
-                <TextView
-                    style="@style/SaiPenNote"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/saipen_pressure_floor_note" />
-
-                <!-- a full line already at less than a full press -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:orientation="horizontal">
+                        android:text="@string/saipen_pressure_floor_note" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+                        <TextView
+                            style="@style/SaiPenBody"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_marginTop="0dp"
+                            android:text="@string/saipen_pressure_full" />
+                        <TextView android:id="@+id/SaiPenPressureFullValue" style="@style/SaiPenRowValue" />
+                    </LinearLayout>
+                    <SeekBar
+                        android:id="@+id/SaiPenPressureFull"
+                        android:layout_width="match_parent"
+                        android:layout_height="40dp" />
                     <TextView
-                        style="@style/SaiPenBody"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
+                        style="@style/SaiPenNote"
                         android:layout_marginTop="0dp"
-                        android:text="@string/saipen_pressure_full" />
-                    <TextView android:id="@+id/SaiPenPressureFullValue" style="@style/SaiPenRowValue" />
+                        android:text="@string/saipen_pressure_full_note" />
                 </LinearLayout>
-                <SeekBar
-                    android:id="@+id/SaiPenPressureFull"
-                    android:layout_width="match_parent"
-                    android:layout_height="40dp" />
-                <TextView
-                    style="@style/SaiPenNote"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/saipen_pressure_full_note" />
             </LinearLayout>
 
             <View style="@style/SaiPenDivider" />
