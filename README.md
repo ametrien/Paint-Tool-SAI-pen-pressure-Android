@@ -1352,7 +1352,7 @@ SAI Pen is a changed version of **[Winlator](https://github.com/brunodev85/winla
 Wine and the Box64 emulator. SAI's pen pressure comes from our own `wintab32.dll` inside SAI, the
 same as in the [Mac version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix).
 
-SAI Pen was developed with AI assistance (Claude) by a full-time software engineer, who designed
+SAI Pen was developed with AI assistance (Copilot, Claude) by a full-time software engineer, who designed
 it, reviewed the code and tested every release on real tablets.
 
 <details>
