@@ -250,7 +250,7 @@ On a Mac? The same, also by me:
    the app. Never save straight on `C:\`. More in
    [Where your drawings are](#where-your-drawings-are--how-drives-work).
 8. **Have a look at Settings,** at the bottom of SAI Pen's screen, before you start SAI:
-   - **Language:** SAI's menus in **English** or **Japanese**. SAI itself only comes in these two,
+   - **Language:** SAI's menus in **English** or **Japanese**. SAI Ver.2 only comes in these two,
      on SYSTEMAX's site too.
    - **Palm rejection:** turn on the first two, **Ignore touches Android marks as a palm** and
      **Ignore large touches, like the side of a hand**. Leave the third off unless those two are not
