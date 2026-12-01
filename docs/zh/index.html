@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAI Pen for Android：在安卓平板上使用 PaintTool SAI，支持 S Pen 压感</title>
+<meta name="description" content="在安卓平板或手机上运行 PaintTool SAI Ver.2，支持 S Pen 真实压感、手势、屏幕按键与画布延时摄影。免费、开源。非官方爱好者项目。">
+<link rel="canonical" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/">
+<link rel="alternate" hreflang="en" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/">
+<link rel="alternate" hreflang="ru" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ru/">
+<link rel="alternate" hreflang="zh-Hans" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/">
+<link rel="alternate" hreflang="x-default" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="SAI Pen for Android：支持 S Pen 压感的 PaintTool SAI">
+<meta property="og:description" content="在您的安卓平板上使用 PaintTool SAI Ver.2，支持真实笔压、手势与延时摄影。免费、开源。">
+<meta property="og:url" content="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/">
+<meta property="og:image" content="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/images/readme/section-drawing-in-sai.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="name" href="./">SAI Pen</a>
+  <nav class="langs"><a href="../" hreflang="en" lang="en">English</a><a href="../ru/" hreflang="ru" lang="ru">Русский</a><b>中文</b></nav>
+</header>
+
+<div class="hero">
+  <h1>在安卓平板上使用 PaintTool SAI，支持真实笔压</h1>
+  <p class="lead">SAI Pen 在安卓平板或手机上运行<b>您自己的 PaintTool SAI Ver.2</b>，将 <b>S Pen 的真实笔压</b>传递给它，
+  并补充了在平板上绘画所需的各项功能。免费、开源。</p>
+  <div class="buttons">
+    <a class="btn main" href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest">下载应用（.apk）</a>
+    <a class="btn" href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.zh-CN.md">GitHub 上的中文说明</a>
+  </div>
+  <p class="small">在发布页面中仅需下载 <code>SAI-Pen-&lt;版本&gt;.apk</code>。适用于 Android 8 及以上版本、64 位 ARM 设备。</p>
+</div>
+
+<figure>
+  <img src="../images/readme/sai-drawing.webp" width="1088" height="710" alt="在平板上用 SAI 作画：带压感的笔触，随后打开 SAI Pen 的键盘、按下 Ctrl+U 并更换颜色（3 倍速）">
+  <figcaption>在平板上用 SAI 作画（3 倍速）。</figcaption>
+</figure>
+
+<div class="note">
+  <p><b>非官方爱好者项目。</b>SAI Pen 与 SYSTEMAX（SAI 的开发商）及三星均无关联。这是一个人出于对 SAI 的喜爱而制作的项目，
+  难免存在问题，在部分设备上也可能出现延迟。如 SYSTEMAX 提出要求，我会第一时间下架本项目。</p>
+  <p>本项目不包含 SAI 本体及其授权，需要您自备。</p>
+</div>
+
+<section>
+<h2>快速上手</h2>
+<ol class="steps">
+  <li>从<a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest">最新发布</a><b>仅下载 <code>.apk</code> 文件</b>并安装。<code>sources.tar</code> 和 “Source code” 无需下载。</li>
+  <li><b>从 <a href="https://www.systemax.jp/en/sai/devdept.html">SYSTEMAX 官网</a>下载 SAI Ver.2：</b>选择 <b>64bit</b> 版本、<b>2026 年的版本</b>（更早的版本没有压感）。将 zip 文件留在“下载”文件夹中即可。</li>
+  <li><b>打开 SAI Pen，</b>允许访问文件，等待首次设置完成，然后点按 <b>Start SAI</b>。</li>
+  <li><b>为这台设备生成授权证书：</b>使用您已有的 SAI 授权，在 SYSTEMAX 官网免费生成，<a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.zh-CN.md#sai-授权">详细步骤</a>。没有证书时 SAI 可以运行，但无法保存。</li>
+</ol>
+</section>
+
+<section>
+<h2>主要功能</h2>
+
+<h3>SAI 上方的键盘与自定义按键</h3>
+<p>含 Ctrl、Alt、Shift 及方向键的完整键盘，可收起为一个小按钮。最多 14 个自定义按键，例如 Ctrl+Z 或 Ctrl+T。
+四指按住不动，即可直接在 SAI 上方设置手势与按键。</p>
+<figure><img src="../images/readme/sai-keys.webp" loading="lazy" width="1088" height="710" alt="SAI 上方的 SAI Pen 屏幕按键：用四指打开设置，在新画布上点按 Ctrl+A、Ctrl+T 与 Ctrl+D"></figure>
+<figure><img src="../images/readme/section-drawing-in-sai.png" loading="lazy" width="1828" height="1689" alt="SAI 上方的 SAI Pen 键盘、收起为一个按钮的键盘，以及在 SAI 上方打开的手势设置"></figure>
+
+<h3>随心设定的手势</h3>
+<p>手指与笔的每个手势都可自行设定：双指轻点为右键，三指打开键盘等。蓝牙 S Pen 可隔空按侧键撤销与重做。</p>
+<figure><img src="../images/readme/section-gestures-keys.png" loading="lazy" width="1828" height="838" alt="手指与笔的手势、自定义屏幕按键及其外观"></figure>
+
+<h3>您的笔刷与纹理</h3>
+<p>预览 SAI 的全部工具、笔刷纹理、纸张与形状，并用笔试画。电脑上的设置可通过一个 zip 文件一次性导入。</p>
+<figure><img src="../images/readme/section-brushes.png" loading="lazy" width="1828" height="588" alt="浏览笔刷与纹理，并用笔试画纹理"></figure>
+
+<h3>作品与延时摄影</h3>
+<p>每幅作品都有专属页面：用时、笔画数、绘制日期，以及绘画时自动录制的延时视频（实验性功能）。</p>
+<figure><img src="../images/readme/section-drawings.png" loading="lazy" width="1428" height="1130" alt="作品页面与全部延时视频"></figure>
+
+<h3>绘画时间统计</h3>
+<p>按日、按小时、按星期及全年日历查看，并可导出 CSV。</p>
+<figure><img src="../images/readme/section-stats.png" loading="lazy" width="1828" height="1026" alt="按日、按小时、按星期的绘画时间，以及全年日历"></figure>
+
+<h3>平板是否准备就绪</h3>
+<p>首页显示您的绘画时间，以及平板是否适合绘画：内存、省电模式、温度与存储空间，并给出改善建议。</p>
+<figure><img src="../images/readme/section-sai-pen-screen.png" loading="lazy" width="1828" height="777" alt="首页上的绘画时间与平板检查"></figure>
+</section>
+
+<section>
+<h2>设备与触控笔</h2>
+<ul class="plain">
+  <li><b>专为三星 S Pen 设计：</b>Galaxy Tab S、Tab S FE、Tab S Lite 系列平板，Galaxy S Ultra（S22 Ultra 及更新机型）与 Galaxy Note 系列手机。</li>
+  <li><b>其他主动式触控笔同样可用</b>，前提是它能将压感传递给 Android。用户已在小米、联想、华为、绘王、友基、Wacom 与 XP-Pen 的平板上使用过：<a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.zh-CN.md#设备与触控笔">已测试设备</a>。</li>
+  <li><b>被动式触控笔</b>（橡胶头、导电布头或透明圆盘头）无法使用：Android 会将其视为手指，无法获取压感。</li>
+</ul>
+</section>
+
+<section>
+<h2>有疑问？</h2>
+<p>大部分问题可在 <a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android#faq">FAQ</a>（英文）中找到答案：
+安装、授权、延迟与速度、触控笔、作品与文件。也可以在
+<a href="https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/i_made_sai_2_work_on_android_with_pen_pressure/">Reddit 帖子</a>下留言，最好使用英文。</p>
+<p>使用 Mac？我也做了 macOS 版：<a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix">SAI Pen Pressure for macOS</a>。
+另有 <a href="https://www.youtube.com/watch?v=ykKtWa-FKVk">YouTube 演示视频</a>（英文）。</p>
+</section>
+
+<footer>
+  <p>SAI Pen 免费、开源：<a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android">GitHub 上的源代码</a>，
+  采用 GPL-3.0 并附有署名条款（<a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/LICENSE">LICENSE</a>）。</p>
+  <p>PaintTool SAI 是 SYSTEMAX 的商业软件，不包含在本项目中。SAI Pen 为非官方爱好者项目，与 SYSTEMAX 及三星均无关联。</p>
+</footer>
+
+</div>
+</body>
+</html>
