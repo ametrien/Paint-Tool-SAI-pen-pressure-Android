@@ -34,4 +34,22 @@ public class SaiClosingTest {
         assertTrue(c.onSaiWindowBack());
         assertFalse(c.covered());
     }
+
+    @Test
+    public void onlySaisMainWindowCounts() {
+        assertTrue(SaiClosing.isSaiMainWindow("PaintTool SAI Ver.2 (64bit)", 0));
+        /* the bug: No on SAI's "quit?" dialog, which has SAI's name and an owner */
+        assertFalse(SaiClosing.isSaiMainWindow("PaintTool SAI Ver.2 (64bit)", 0x1200005));
+        assertFalse(SaiClosing.isSaiMainWindow("PaintTool SAI", 42));
+        assertFalse(SaiClosing.isSaiMainWindow("Wine Desktop", 0));
+        assertFalse(SaiClosing.isSaiMainWindow(null, 0));
+    }
+
+    @Test
+    public void noOnSaisQuitDialogLeavesNoCover() {
+        /* what SaiSession does with the unmaps when No is tapped: the dialog goes, SAI stays */
+        SaiClosing c = new SaiClosing();
+        if (SaiClosing.isSaiMainWindow("PaintTool SAI", 0x1200005)) c.onSaiWindowGone(1000);
+        assertFalse(c.covered());
+    }
 }

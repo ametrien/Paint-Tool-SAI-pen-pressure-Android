@@ -69,7 +69,8 @@ public final class SaiSession {
         xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
             @Override
             public void onUnmapWindow(Window window) {
-                if (window.isDesktopWindow() || !SaiStartup.isSaiTitle(window.getName())) return;
+                /* not SAI's own dialogs: No on its "quit?" one must leave SAI as it was */
+                if (window.isDesktopWindow() || !SaiClosing.isSaiMainWindow(window.getName(), window.getTransientFor())) return;
                 if (closing.onSaiWindowGone(SystemClock.uptimeMillis())) {
                     Log.i(TAG, "SAI's window went: closing cover up");
                     activity.runOnUiThread(showCover);
