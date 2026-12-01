@@ -65,127 +65,6 @@ On a Mac? The same, also by me:
 >
 > </details>
 
-> 🌱 **A hobby project by one person (me!).** Questions and problems:
-> [Reporting a problem](#reporting-a-problem).
->
-> <details>
-> <summary>What's new, 0.4.19 to 0.5.6</summary>
->
-> Made in my free time, together with the
-> [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
-> first release on Reddit, these came thanks to your comments and reports. Thank you, everyone!
->
-> - **0.4.19:** palm rejection switches, two-finger rotation of the canvas.
-> - **0.4.20:** no more full-size dot at the start of a stroke with pens that have no hover.
-> - **0.4.21, 0.4.22:** SAI's brushes, textures and presets in the device's Documents, and adding
->   brush packs and textures on SAI Pen's screen.
-> - **0.4.23, 0.4.26:** drawings go to Documents/SAI Drawings, drive F: in SAI's save dialog,
->   and they show up right away in the Files app.
-> - **0.4.24, 0.4.27:** Bluetooth keyboards work in SAI, also Tab and Shift+Tab.
-> - **0.4.25, 0.4.27:** drawing statistics, with their own window and a CSV file.
-> - **0.4.27:** SAI stays open when you switch apps, a sharper screen, a redesigned SAI Pen screen.
-> - **0.4.28:** on-screen keys for SAI without a keyboard (Ctrl, Ctrl+Z, Enter and your own).
-> - **0.4.29:** less lag: the front buffer and one frame per refresh of the display
->   (Settings, *Screen drawing*); a check of whether the device is ready to draw; the 32-bit SAI
->   is recognised; *Change SAI…* lists every SAI on the device.
-> - **0.4.30:** the new button window of the on-screen keys can be read; *Screen drawing* is
->   *Standard* by default, the front buffer is yours to try.
-> - **0.4.31:** the timelapse keeps the whole drawing: no more lost frames in long sessions, and
->   a new SAI start no longer mixes into an older video. One video per drawing, every session of
->   it in order, in the new *My timelapses* window.
-> - **0.4.32:** choose what each finger and pen gesture does (*Gestures* on SAI Pen's screen, or
->   hold four fingers still over SAI), for example a two-finger tap to undo.
-> - **0.4.33:** SAI in Japanese (日本語) or English, by default as the device, and Japanese,
->   Chinese and Korean text instead of boxes (*Language* on SAI Pen's screen). SAI opens full
->   screen every time.
-> - **0.4.34:** bring all your settings from a PC in one go, and browse SAI's brushes, textures,
->   shapes and tool sets with previews (*Brushes and textures* on SAI Pen's screen). *About SAI
->   Pen*: your gestures as set and where drawings go. Discard a timelapse without a video. SAI
->   uses less of the processor, and a warning when battery saver or heat slows it down.
-> - **0.4.35:** less lag: SAI sees only as many processors as the device has fast cores, so every
->   piece of a stroke runs on a fast one (*Processors SAI sees* on SAI Pen's screen, with the
->   device's cores drawn as bars).
-> - **0.4.36:** a Bluetooth S Pen (Galaxy S24 Ultra and older Ultras, most Tab S6 to S10) undoes
->   with one press of its button away from the screen and redoes with two, through Samsung's
->   [Air actions](#bluetooth-s-pen-undo-and-redo-from-the-air).
-> - **0.4.37:** [choose which brushes and textures SAI lists](#choose-which-ones-sai-lists), so a
->   big collection doesn't make its lists thousands long; brush samples follow pen pressure (a
->   line, an S-curve or a heart), and *Try it* draws with a tool right on its page.
-> - **0.4.38:** better [palm rejection](#palm-rejection): no stray lines from the palm to the pen,
->   and a palm resting on the glass no longer picks colours or leaves dots; a two-finger tap no
->   longer leaves a dot; steadier two-finger zoom, scroll and turn. *Processors SAI sees* shows
->   each core's strength (the fastest is 100%).
-> - **0.5.0:** your recent drawings on SAI Pen's screen; *All drawings* to search, sort, swipe
->   through, share and delete them, with their timelapses; time spent on each drawing. The
->   timelapse is made while you draw, has no stripes from fills or the eraser, and finds its
->   drawing by how it looks even after a rename. A *Pen pressure* slider for a lighter touch.
->   SD cards and USB drives as H: and on in SAI. *Try it* draws a line, S-curve or heart with
->   every brush, texture and shape. A red *Exit SAI* key, and less processor use while idle.
-> - **0.5.1:** the timelapse records the drawing you are drawing on, also with a reference picture
->   open as a second document, and knows each drawing by its file: open it again and the new
->   session joins its timelapse. Statistics by day for each drawing, with *Export CSV*. Every
->   brush, texture and shape previews with a line, S-curve or heart. Loading tips follow your
->   gestures. The timelapse is still experimental: ⚠ by its name.
-> - **0.5.2:** SAI Pen's screen says why SAI closed when it didn't close by itself, and what
->   helps. *Report a problem* gathers the device and settings for you to copy, never the
->   licence. A drawing's time follows its file through *Save As*, a rename or a move, and a
->   wrong timelapse can be unlinked by hand. Ctrl+C and Ctrl+V among the first on-screen keys,
->   up to 12 keys. New loading tips: where Settings is and which drive in SAI is which folder.
->   [SAI Pen's keyboard](#sai-pens-keyboard) floats over SAI in the keys' colour, with ⌨ among
->   the first keys. ⚙ on the keys opens their settings right over SAI, with Cancel and Done. The
->   three-finger hold is a gesture you can change.
-> - **0.5.3:** a swipe in the recent apps and SAI crashing are told as such, and *Report a
->   problem* lists the last crashes. Minimizing SAI no longer crashes SAI Pen: SAI comes right
->   back, and **⤢ Bring SAI back** puts its window to the whole screen again. Tab among the first
->   on-screen keys, up to 14, in the order you drag them to. *All timelapses* under *All
->   drawings*.
-> - **0.5.4:** when SAI uses every core it may use for 10 seconds (180% on a device where it
->   uses 2), SAI Pen lets it onto all the cores so it can still answer, and says so: save and
->   restart SAI. A [meter over SAI](#using-sai) shows how busy its cores are, in a Cores tab of
->   the settings over SAI. *Report a problem* lists SAI's processor use a few times per session.
->   *All timelapses* opens at once and fills in as it reads.
-> - **0.5.5:** [groups of on-screen keys](#on-screen-keys-ctrl-ctrlz-ctrlt) of your own, each
->   floating over SAI by itself (Tab alone, Ctrl+Z and Ctrl+Y, Ctrl+C and Ctrl+V…), and the **⌨**
->   as a button of its own; an eye in the keys' settings shows or hides each of them. *Starting
->   SAI* waits until SAI has really finished loading, then fades into SAI. With the front buffer,
->   far less of the brush circle is left behind on slower graphics chips.
-> - **0.5.6:** *Pen pressure*, right under *Language*: presets, a curve and a pad to try your pen
->   on, with *Softness* first as before. An eye for the keys' dot alone, a ⚙ of their own that
->   opens SAI Pen's settings over SAI, and *Open SAI Pen's settings* on any gesture. SAI's Text
->   tool can use the tablet's fonts. After an update, a short *What's new* (again with a tap on
->   the version at the bottom of SAI Pen's screen).
->
-> </details>
-
-> [!TIP]
-> **Less lag since 0.4.35: by default, SAI sees only the fast processor cores.** SAI splits each
-> stroke into one piece per processor it sees. By default SAI Pen now shows SAI as many as the
-> device has fast cores (at least 2), so every piece can run on a fast one. On a Galaxy Tab S6
-> Lite, SAI needed about 30% less of the processor for the same strokes, and the slowest strokes
-> caught up with the pen sooner. On a Galaxy Tab S9 FE+, a user said the brushes that used to lag
-> work much better since then. Nothing changes in how SAI looks or draws.
->
-> You can change it under **Settings > Processors SAI sees** on SAI Pen's screen, which shows the
-> device's cores (green fast, yellow slower): another number, or **All** for every core, as before.
->
-> <details>
-> <summary>SAI's own setting, and SAI Pen 0.4.34 or older</summary>
->
-> SAI has the same setting itself: **Other > Options > Environment**, *CPU Cores Assignment* **C**
-> and *Number of CPU Cores Used*. Use one or the other: with SAI Pen 0.4.35 or newer, leave SAI's
-> own setting on **A** (its default).
->
-> With 0.4.34 or older, set it in SAI: choose **C**, set the number of **fast** cores your device
-> has (at least 2; search the web for your processor and "cores", the Galaxy Tab S6 Lite has 2),
-> press **OK** and restart SAI. Keep **Drawing** under *Settings > Fast processor cores* on SAI
-> Pen's screen.
->
-> <img src="docs/images/sai-pen-fast-cores-drawing.png" width="450" alt="SAI Pen's screen: Fast processor cores, with Drawing chosen out of Drawing, All of SAI and Off">
->
-> <img src="docs/images/sai-cpu-cores-c2.png" width="600" alt="SAI's Options, Environment: CPU Cores Assignment set to C, decrease the number of CPU cores used, with 2 of 8 cores">
->
-> </details>
-
 ## What is SAI Pen?
 
 **A home for PaintTool SAI Ver.2 on your Android tablet.** SAI is a Windows program. SAI Pen gives it
@@ -347,6 +226,127 @@ screen with the settings.
 > [!TIP]
 > **Something not clear?** Many questions are already answered in the [FAQ](#faq): have a
 > look there first.
+
+> [!TIP]
+> **Less lag since 0.4.35: by default, SAI sees only the fast processor cores.** SAI splits each
+> stroke into one piece per processor it sees. By default SAI Pen now shows SAI as many as the
+> device has fast cores (at least 2), so every piece can run on a fast one. On a Galaxy Tab S6
+> Lite, SAI needed about 30% less of the processor for the same strokes, and the slowest strokes
+> caught up with the pen sooner. On a Galaxy Tab S9 FE+, a user said the brushes that used to lag
+> work much better since then. Nothing changes in how SAI looks or draws.
+>
+> You can change it under **Settings > Processors SAI sees** on SAI Pen's screen, which shows the
+> device's cores (green fast, yellow slower): another number, or **All** for every core, as before.
+>
+> <details>
+> <summary>SAI's own setting, and SAI Pen 0.4.34 or older</summary>
+>
+> SAI has the same setting itself: **Other > Options > Environment**, *CPU Cores Assignment* **C**
+> and *Number of CPU Cores Used*. Use one or the other: with SAI Pen 0.4.35 or newer, leave SAI's
+> own setting on **A** (its default).
+>
+> With 0.4.34 or older, set it in SAI: choose **C**, set the number of **fast** cores your device
+> has (at least 2; search the web for your processor and "cores", the Galaxy Tab S6 Lite has 2),
+> press **OK** and restart SAI. Keep **Drawing** under *Settings > Fast processor cores* on SAI
+> Pen's screen.
+>
+> <img src="docs/images/sai-pen-fast-cores-drawing.png" width="450" alt="SAI Pen's screen: Fast processor cores, with Drawing chosen out of Drawing, All of SAI and Off">
+>
+> <img src="docs/images/sai-cpu-cores-c2.png" width="600" alt="SAI's Options, Environment: CPU Cores Assignment set to C, decrease the number of CPU cores used, with 2 of 8 cores">
+>
+> </details>
+
+> 🌱 **A hobby project by one person (me!).** Questions and problems:
+> [Reporting a problem](#reporting-a-problem).
+>
+> <details>
+> <summary>What's new, 0.4.19 to 0.5.6</summary>
+>
+> Made in my free time, together with the
+> [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
+> first release on Reddit, these came thanks to your comments and reports. Thank you, everyone!
+>
+> - **0.4.19:** palm rejection switches, two-finger rotation of the canvas.
+> - **0.4.20:** no more full-size dot at the start of a stroke with pens that have no hover.
+> - **0.4.21, 0.4.22:** SAI's brushes, textures and presets in the device's Documents, and adding
+>   brush packs and textures on SAI Pen's screen.
+> - **0.4.23, 0.4.26:** drawings go to Documents/SAI Drawings, drive F: in SAI's save dialog,
+>   and they show up right away in the Files app.
+> - **0.4.24, 0.4.27:** Bluetooth keyboards work in SAI, also Tab and Shift+Tab.
+> - **0.4.25, 0.4.27:** drawing statistics, with their own window and a CSV file.
+> - **0.4.27:** SAI stays open when you switch apps, a sharper screen, a redesigned SAI Pen screen.
+> - **0.4.28:** on-screen keys for SAI without a keyboard (Ctrl, Ctrl+Z, Enter and your own).
+> - **0.4.29:** less lag: the front buffer and one frame per refresh of the display
+>   (Settings, *Screen drawing*); a check of whether the device is ready to draw; the 32-bit SAI
+>   is recognised; *Change SAI…* lists every SAI on the device.
+> - **0.4.30:** the new button window of the on-screen keys can be read; *Screen drawing* is
+>   *Standard* by default, the front buffer is yours to try.
+> - **0.4.31:** the timelapse keeps the whole drawing: no more lost frames in long sessions, and
+>   a new SAI start no longer mixes into an older video. One video per drawing, every session of
+>   it in order, in the new *My timelapses* window.
+> - **0.4.32:** choose what each finger and pen gesture does (*Gestures* on SAI Pen's screen, or
+>   hold four fingers still over SAI), for example a two-finger tap to undo.
+> - **0.4.33:** SAI in Japanese (日本語) or English, by default as the device, and Japanese,
+>   Chinese and Korean text instead of boxes (*Language* on SAI Pen's screen). SAI opens full
+>   screen every time.
+> - **0.4.34:** bring all your settings from a PC in one go, and browse SAI's brushes, textures,
+>   shapes and tool sets with previews (*Brushes and textures* on SAI Pen's screen). *About SAI
+>   Pen*: your gestures as set and where drawings go. Discard a timelapse without a video. SAI
+>   uses less of the processor, and a warning when battery saver or heat slows it down.
+> - **0.4.35:** less lag: SAI sees only as many processors as the device has fast cores, so every
+>   piece of a stroke runs on a fast one (*Processors SAI sees* on SAI Pen's screen, with the
+>   device's cores drawn as bars).
+> - **0.4.36:** a Bluetooth S Pen (Galaxy S24 Ultra and older Ultras, most Tab S6 to S10) undoes
+>   with one press of its button away from the screen and redoes with two, through Samsung's
+>   [Air actions](#bluetooth-s-pen-undo-and-redo-from-the-air).
+> - **0.4.37:** [choose which brushes and textures SAI lists](#choose-which-ones-sai-lists), so a
+>   big collection doesn't make its lists thousands long; brush samples follow pen pressure (a
+>   line, an S-curve or a heart), and *Try it* draws with a tool right on its page.
+> - **0.4.38:** better [palm rejection](#palm-rejection): no stray lines from the palm to the pen,
+>   and a palm resting on the glass no longer picks colours or leaves dots; a two-finger tap no
+>   longer leaves a dot; steadier two-finger zoom, scroll and turn. *Processors SAI sees* shows
+>   each core's strength (the fastest is 100%).
+> - **0.5.0:** your recent drawings on SAI Pen's screen; *All drawings* to search, sort, swipe
+>   through, share and delete them, with their timelapses; time spent on each drawing. The
+>   timelapse is made while you draw, has no stripes from fills or the eraser, and finds its
+>   drawing by how it looks even after a rename. A *Pen pressure* slider for a lighter touch.
+>   SD cards and USB drives as H: and on in SAI. *Try it* draws a line, S-curve or heart with
+>   every brush, texture and shape. A red *Exit SAI* key, and less processor use while idle.
+> - **0.5.1:** the timelapse records the drawing you are drawing on, also with a reference picture
+>   open as a second document, and knows each drawing by its file: open it again and the new
+>   session joins its timelapse. Statistics by day for each drawing, with *Export CSV*. Every
+>   brush, texture and shape previews with a line, S-curve or heart. Loading tips follow your
+>   gestures. The timelapse is still experimental: ⚠ by its name.
+> - **0.5.2:** SAI Pen's screen says why SAI closed when it didn't close by itself, and what
+>   helps. *Report a problem* gathers the device and settings for you to copy, never the
+>   licence. A drawing's time follows its file through *Save As*, a rename or a move, and a
+>   wrong timelapse can be unlinked by hand. Ctrl+C and Ctrl+V among the first on-screen keys,
+>   up to 12 keys. New loading tips: where Settings is and which drive in SAI is which folder.
+>   [SAI Pen's keyboard](#sai-pens-keyboard) floats over SAI in the keys' colour, with ⌨ among
+>   the first keys. ⚙ on the keys opens their settings right over SAI, with Cancel and Done. The
+>   three-finger hold is a gesture you can change.
+> - **0.5.3:** a swipe in the recent apps and SAI crashing are told as such, and *Report a
+>   problem* lists the last crashes. Minimizing SAI no longer crashes SAI Pen: SAI comes right
+>   back, and **⤢ Bring SAI back** puts its window to the whole screen again. Tab among the first
+>   on-screen keys, up to 14, in the order you drag them to. *All timelapses* under *All
+>   drawings*.
+> - **0.5.4:** when SAI uses every core it may use for 10 seconds (180% on a device where it
+>   uses 2), SAI Pen lets it onto all the cores so it can still answer, and says so: save and
+>   restart SAI. A [meter over SAI](#using-sai) shows how busy its cores are, in a Cores tab of
+>   the settings over SAI. *Report a problem* lists SAI's processor use a few times per session.
+>   *All timelapses* opens at once and fills in as it reads.
+> - **0.5.5:** [groups of on-screen keys](#on-screen-keys-ctrl-ctrlz-ctrlt) of your own, each
+>   floating over SAI by itself (Tab alone, Ctrl+Z and Ctrl+Y, Ctrl+C and Ctrl+V…), and the **⌨**
+>   as a button of its own; an eye in the keys' settings shows or hides each of them. *Starting
+>   SAI* waits until SAI has really finished loading, then fades into SAI. With the front buffer,
+>   far less of the brush circle is left behind on slower graphics chips.
+> - **0.5.6:** *Pen pressure*, right under *Language*: presets, a curve and a pad to try your pen
+>   on, with *Softness* first as before. An eye for the keys' dot alone, a ⚙ of their own that
+>   opens SAI Pen's settings over SAI, and *Open SAI Pen's settings* on any gesture. SAI's Text
+>   tool can use the tablet's fonts. After an update, a short *What's new* (again with a tap on
+>   the version at the bottom of SAI Pen's screen).
+>
+> </details>
 
 ## What it can do
 
