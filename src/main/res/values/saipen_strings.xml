@@ -526,7 +526,10 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
 
     <!-- What's new (WhatsNew): opens once after an update. FOR EACH RELEASE
          replace the lines of saipen_whats_new with that release's (here and
-         in values-ru); an empty array shows nothing. -->
+         in values-ru); an empty array shows nothing. A picture under a
+         line: saipen_whats_new_pictures, item N = under line N (@null for
+         none; fewer items than lines is fine). Pictures go in
+         drawable-nodpi, EXIF stripped, private-guard checked. -->
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cAbout SAI Pen\u201d at the bottom of this screen.</string>
     <string-array name="saipen_whats_new">
@@ -537,4 +540,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
         <item>On-screen keys settings: short names for each row, the longer words behind an ⓘ.</item>
         <item>SAI\'s Text tool can use the tablet\'s fonts: Latin fonts always, and fonts for the languages of your tablet and of SAI\'s menus.</item>
     </string-array>
+    <array name="saipen_whats_new_pictures">
+        <item>@drawable/saipen_whats_new_pen_pressure</item>
+    </array>
 </resources>

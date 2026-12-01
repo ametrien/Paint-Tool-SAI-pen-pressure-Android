@@ -276,6 +276,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
         TextView tvVersion = findViewById(R.id.SaiPenVersion);
         if (tvVersion != null) {
+            tvVersion.setOnClickListener(v -> WhatsNewDialog.show(this, prefs));
             try {
                 String versionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
                 tvVersion.setText(getString(R.string.saipen_version, versionName));

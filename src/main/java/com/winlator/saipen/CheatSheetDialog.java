@@ -228,6 +228,24 @@ public final class CheatSheetDialog {
             return t;
         }
 
+        /** A screenshot under a line, at most 300 dp tall, in a rounded frame. */
+        void picture(int res) {
+            android.widget.ImageView v = new android.widget.ImageView(a);
+            v.setImageResource(res);
+            v.setAdjustViewBounds(true);
+            v.setMaxHeight((int) (300 * dp));
+            v.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+            v.setClipToOutline(true);
+            GradientDrawable frame = new GradientDrawable();
+            frame.setCornerRadius(10 * dp);
+            v.setBackground(frame);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.gravity = Gravity.CENTER_HORIZONTAL;
+            lp.setMargins(0, (int) (4 * dp), 0, (int) (10 * dp));
+            body.addView(v, lp);
+        }
+
         void note(String s) {
             TextView t = text(0, 14, dimColor);
             t.setText(s);
