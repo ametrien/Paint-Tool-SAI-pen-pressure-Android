@@ -13,12 +13,25 @@ package com.winlator.saipen;
  * its window anew). If SAI's window comes back, or SAI still runs
  * GIVE_UP_MS later, the cover comes down again.
  *
+ * ONLY SAI'S MAIN WINDOW (isSaiMainWindow). SAI's own dialogs carry its
+ * name in their title too, its "quit?" one among them: tapping No there
+ * unmapped the dialog, that looked like SAI's window going, and the cover
+ * hid a SAI that stayed open until GIVE_UP_MS was over (the owner,
+ * 2026-12-01). Wine marks a window owned by another (a dialog) with
+ * WM_TRANSIENT_FOR; SAI's main window has no owner.
+ *
  * Plain milliseconds of a monotonic clock; no Android, the JVM tests drive it.
  */
 public final class SaiClosing {
     public static final long GIVE_UP_MS = 5000;
 
     private long since = -1;
+
+    /** SAI's main window, not one of its dialogs: its title, and no window
+     *  it belongs to (X's WM_TRANSIENT_FOR, 0 when there is none). */
+    public static boolean isSaiMainWindow(String title, int transientFor) {
+        return transientFor == 0 && SaiStartup.isSaiTitle(title);
+    }
 
     /** SAI's main window was unmapped. True: put the cover up now. */
     public synchronized boolean onSaiWindowGone(long now) {
