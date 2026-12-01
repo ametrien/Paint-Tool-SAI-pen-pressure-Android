@@ -296,9 +296,13 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
         /* the cheat sheet by itself the first time this screen opens (not
          * when SAI starts right away: then the screen is not seen) */
-        if (savedInstanceState == null && !autoLaunch
-                && !prefs.getBoolean(CheatSheet.PREF_CHEAT_SHEET_SEEN, FirstRun.CHEAT_SHEET_SEEN))
-            CheatSheetDialog.show(this, prefs);
+        if (savedInstanceState == null && !autoLaunch) {
+            boolean cheatSheetSeen = prefs.getBoolean(CheatSheet.PREF_CHEAT_SHEET_SEEN, FirstRun.CHEAT_SHEET_SEEN);
+            if (!cheatSheetSeen) CheatSheetDialog.show(this, prefs);
+            /* after an update, What's new (a new install has just had the
+             * cheat sheet and only notes this version as seen) */
+            WhatsNewDialog.showIfUpdated(this, prefs, cheatSheetSeen);
+        }
         if (savedInstanceState == null) {
             SaiEnded.catchAppErrors(getFilesDir());
             SaiEndedNotice.showIfPending(this, prefs, DIALOG_THEME, this::showBugReport);

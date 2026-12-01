@@ -24,6 +24,9 @@ import com.winlator.R;
  * The cheat sheet (CheatSheet): one page to read, in the dark style of the
  * gestures' settings. Every gesture as it is set now, where drawings go,
  * what is good to know, and how to keep SAI from lagging.
+ *
+ * Build is also the frame of the other sheets in this style (WhatsNewDialog):
+ * open() takes the title, what goes in the body and what happens on close.
  */
 public final class CheatSheetDialog {
     private CheatSheetDialog() {}
@@ -33,7 +36,7 @@ public final class CheatSheetDialog {
         new Build(a, prefs).show();
     }
 
-    private static final class Build {
+    static final class Build {
         final Activity a;
         final SharedPreferences prefs;
         final float dp;
@@ -54,6 +57,13 @@ public final class CheatSheetDialog {
         }
 
         void show() {
+            open(a.getString(R.string.saipen_cheat_title), this::fill,
+                () -> prefs.edit().putBoolean(CheatSheet.PREF_CHEAT_SHEET_SEEN, true).apply());
+        }
+
+        /** A sheet in this style: the title, the body filled by fill (with
+         *  heading, row, bullet, note) and onClosed when it is closed. */
+        void open(String titleText, Runnable fill, Runnable onClosed) {
             Dialog d = new Dialog(a);
             d.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
@@ -66,7 +76,8 @@ public final class CheatSheetDialog {
             bg.setCornerRadius(16 * dp);
             box.setBackground(bg);
 
-            TextView title = text(R.string.saipen_cheat_title, 20, textColor);
+            TextView title = text(0, 20, textColor);
+            title.setText(titleText);
             box.addView(title);
 
             ScrollView scroll = new ScrollView(a);
@@ -74,7 +85,7 @@ public final class CheatSheetDialog {
             body.setOrientation(LinearLayout.VERTICAL);
             scroll.addView(body);
             box.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-            fill();
+            fill.run();
 
             TextView done = text(R.string.saipen_cheat_done, 16, accent);
             done.setGravity(Gravity.CENTER_VERTICAL | Gravity.END);
@@ -84,7 +95,7 @@ public final class CheatSheetDialog {
                 ViewGroup.LayoutParams.WRAP_CONTENT));
 
             d.setContentView(box);
-            d.setOnDismissListener(x -> prefs.edit().putBoolean(CheatSheet.PREF_CHEAT_SHEET_SEEN, true).apply());
+            d.setOnDismissListener(x -> onClosed.run());
             Window w = d.getWindow();
             if (w != null) {
                 w.setBackgroundDrawableResource(android.R.color.transparent);
@@ -187,12 +198,17 @@ public final class CheatSheetDialog {
         }
 
         TextView bullet(int res) {
+            return bullet(a.getString(res));
+        }
+
+        TextView bullet(String s) {
             LinearLayout l = new LinearLayout(a);
             l.setPadding(0, (int) (3 * dp), 0, (int) (3 * dp));
             TextView dot = text(0, 15, dimColor);
             dot.setText("•");
             dot.setPadding(0, 0, (int) (10 * dp), 0);
-            TextView t = text(res, 15, textColor);
+            TextView t = text(0, 15, textColor);
+            t.setText(s);
             t.setLineSpacing(0, 1.1f);
             l.addView(dot);
             l.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));

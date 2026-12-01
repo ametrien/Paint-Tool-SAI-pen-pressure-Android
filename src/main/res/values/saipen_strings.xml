@@ -523,4 +523,18 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_report_intro">Paste this with your report (on Reddit or GitHub): the device, SAI Pen\'s and SAI\'s settings and how fast SAI drew. No licence, System ID or file names are in it, and nothing is sent: it is only copied.</string>
     <string name="saipen_report_copy">Copy</string>
     <string name="saipen_report_copied">Copied. Paste it into your report.</string>
+
+    <!-- What's new (WhatsNew): opens once after an update. FOR EACH RELEASE
+         replace the lines of saipen_whats_new with that release's (here and
+         in values-ru); an empty array shows nothing. -->
+    <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
+    <string name="saipen_whats_new_cheat">Every gesture and more: \u201cAbout SAI Pen\u201d at the bottom of this screen.</string>
+    <string-array name="saipen_whats_new">
+        <item>Pen pressure, right under Language: presets, a curve and a pad to try your pen on. Softness is first, as before; the finer sliders are under More.</item>
+        <item>On-screen keys: an eye hides the dot and its buttons alone (the ⌨, Exit SAI and groups keep floating), and a ⚙ of their own opens SAI Pen\'s settings over SAI.</item>
+        <item>\u201cOpen SAI Pen\'s settings\u201d can be set on any gesture. Four fingers held still still opens them, even mid-drawing.</item>
+        <item>\u201cShow them all when SAI starts\u201d is a switch again, for everything over SAI.</item>
+        <item>On-screen keys settings: short names for each row, the longer words behind an ⓘ.</item>
+        <item>SAI\'s Text tool can use the tablet\'s fonts: Latin fonts always, and fonts for the languages of your tablet and of SAI\'s menus.</item>
+    </string-array>
 </resources>
