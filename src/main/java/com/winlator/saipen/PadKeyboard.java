@@ -66,6 +66,7 @@ public final class PadKeyboard {
         root = r;
         xServer = x;
         panel = null;
+        hiddenForClosing = false;
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(a);
         restyle = (p, key) -> {
             if (!FloatingKeys.PREF_COLOR.equals(key) && !KeysOpacity.PREF.equals(key)) return;
@@ -102,6 +103,22 @@ public final class PadKeyboard {
         if (releaseAll != null) releaseAll.run();
         if (panel != null) panel.setVisibility(View.GONE);
         FloatingKeys.repaint();
+    }
+
+    /* shown when SAI started closing, so shown again if SAI stays */
+    private static boolean hiddenForClosing;
+
+    /** SAI is closing (SaiSession's closing cover): the keyboard goes at once. */
+    public static void hideForClosing() {
+        hiddenForClosing = isShown();
+        if (hiddenForClosing) hide();
+    }
+
+    /** SAI did not close after all: the keyboard back if it was up. */
+    public static void showAfterClosing() {
+        if (!hiddenForClosing) return;
+        hiddenForClosing = false;
+        show();
     }
 
     private static void remove() {
