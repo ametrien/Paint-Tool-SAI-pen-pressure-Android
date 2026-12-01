@@ -8,9 +8,9 @@ Run **PaintTool SAI Ver.2** on a Samsung tablet or phone with the **S Pen**, wit
 pressure**, and record a **timelapse of your canvas** (experimental). Free and open source.
 
 > [!IMPORTANT]
-> **After 0.5.5 I'm taking a break.** For a while there will probably be no replies on Reddit and no new
-> releases. SAI Pen keeps working as it is: [0.5.5](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest)
-> is the latest version.
+> **I'm taking a break.** For a while there will probably be no replies on Reddit and no new
+> releases. SAI Pen keeps working as it is: the
+> [latest version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest).
 
 On a Mac? The same, also by me:
 **[SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)**.
@@ -69,7 +69,7 @@ On a Mac? The same, also by me:
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.5.5</summary>
+> <summary>What's new, 0.4.19 to 0.5.6</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -149,6 +149,11 @@ On a Mac? The same, also by me:
 >   as a button of its own; an eye in the keys' settings shows or hides each of them. *Starting
 >   SAI* waits until SAI has really finished loading, then fades into SAI. With the front buffer,
 >   far less of the brush circle is left behind on slower graphics chips.
+> - **0.5.6:** *Pen pressure*, right under *Language*: presets, a curve and a pad to try your pen
+>   on, with *Softness* first as before. An eye for the keys' dot alone, a ⚙ of their own that
+>   opens SAI Pen's settings over SAI, and *Open SAI Pen's settings* on any gesture. SAI's Text
+>   tool can use the tablet's fonts. After an update, a short *What's new* (again with a tap on
+>   the version at the bottom of SAI Pen's screen).
 >
 > </details>
 
