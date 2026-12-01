@@ -419,6 +419,8 @@
     <string name="saipen_drawing_share">Поделиться рисунком</string>
     <string name="saipen_drawing_share_picture">Поделиться превью</string>
     <string name="saipen_drawing_share_failed">Не получилось поделиться: %1$s</string>
+    <string name="saipen_drawing_share_timelapse">Поделиться таймлапсом</string>
+    <string name="saipen_drawing_share_no_timelapse">У этого таймлапса пока нет видео. Оно появится, когда вы снова откроете SAI.</string>
     <plurals name="saipen_n_selected">
         <item quantity="one">Выбран %d</item>
         <item quantity="few">Выбрано %d</item>
