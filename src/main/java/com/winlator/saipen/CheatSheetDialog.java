@@ -12,6 +12,7 @@ import android.text.Html;
 import android.text.method.LinkMovementMethod;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.LinearLayout;
@@ -67,7 +68,18 @@ public final class CheatSheetDialog {
             Dialog d = new Dialog(a);
             d.requestWindowFeature(Window.FEATURE_NO_TITLE);
 
-            LinearLayout box = new LinearLayout(a);
+            /* as tall as its text, at most 88% of the screen: a short sheet
+             * (What's new) no longer stands in an empty dark box, a long one
+             * (the cheat sheet) scrolls as before */
+            final int maxH = (int) (a.getResources().getDisplayMetrics().heightPixels * 0.88f);
+            LinearLayout box = new LinearLayout(a) {
+                @Override
+                protected void onMeasure(int widthSpec, int heightSpec) {
+                    int h = View.MeasureSpec.getSize(heightSpec);
+                    if (View.MeasureSpec.getMode(heightSpec) == View.MeasureSpec.UNSPECIFIED || h > maxH) h = maxH;
+                    super.onMeasure(widthSpec, View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.AT_MOST));
+                }
+            };
             box.setOrientation(LinearLayout.VERTICAL);
             int pad = (int) (20 * dp);
             box.setPadding(pad, (int) (16 * dp), pad, (int) (4 * dp));
@@ -84,7 +96,8 @@ public final class CheatSheetDialog {
             body = new LinearLayout(a);
             body.setOrientation(LinearLayout.VERTICAL);
             scroll.addView(body);
-            box.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+            box.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 1));
             fill.run();
 
             TextView done = text(R.string.saipen_cheat_done, 16, accent);
@@ -100,8 +113,7 @@ public final class CheatSheetDialog {
             if (w != null) {
                 w.setBackgroundDrawableResource(android.R.color.transparent);
                 int screenW = a.getResources().getDisplayMetrics().widthPixels;
-                int screenH = a.getResources().getDisplayMetrics().heightPixels;
-                w.setLayout(Math.min((int) (600 * dp), (int) (screenW * 0.94f)), (int) (screenH * 0.88f));
+                w.setLayout(Math.min((int) (600 * dp), (int) (screenW * 0.94f)), ViewGroup.LayoutParams.WRAP_CONTENT);
             }
             d.show();
         }
