@@ -20,12 +20,27 @@ package com.winlator.saipen;
  * 2026-12-01). Wine marks a window owned by another (a dialog) with
  * WM_TRANSIENT_FOR; SAI's main window has no owner.
  *
+ * NO FLICKER ON THE WAY OUT (the owner, 2026-12-01: grey, then black with
+ * the on-screen keys, then grey again, then SAI Pen's screen). Two things
+ * took the cover down in the middle of a real exit:
+ *  - a SAI window (its "PaintTool SAI" titled dialog or a short-lived window
+ *    of SAI's own) shown for a moment while SAI ends. "Back" now counts only
+ *    once a SAI window has stayed BACK_STAY_MS; one that goes again sooner
+ *    leaves the cover up.
+ *  - SAI taking longer than 5 s to end after its window went (a big canvas
+ *    under emulation). GIVE_UP_MS is now 15 s.
+ * And SAI's own Save dialog closing (its title is SAI's too) no longer puts
+ * the cover up while SAI's main window is still on the screen (Cancel).
+ *
  * Plain milliseconds of a monotonic clock; no Android, the JVM tests drive it.
  */
 public final class SaiClosing {
-    public static final long GIVE_UP_MS = 5000;
+    public static final long GIVE_UP_MS = 15000;
+    /** How long a SAI window must stay on the screen to count as SAI back. */
+    public static final long BACK_STAY_MS = 700;
 
     private long since = -1;
+    private long backSince = -1;
 
     /** SAI's main window, not one of its dialogs: its title, and no window
      *  it belongs to (X's WM_TRANSIENT_FOR, 0 when there is none). */
@@ -33,17 +48,43 @@ public final class SaiClosing {
         return transientFor == 0 && SaiStartup.isSaiTitle(title);
     }
 
-    /** SAI's main window was unmapped. True: put the cover up now. */
-    public synchronized boolean onSaiWindowGone(long now) {
-        if (since >= 0) return false;
+    /**
+     * A SAI window was unmapped. `otherSaiShown`: another SAI window is still
+     * on the screen (SAI's main window, when its own dialog goes). True: put
+     * the cover up now.
+     */
+    public synchronized boolean onSaiWindowGone(long now, boolean otherSaiShown) {
+        if (since >= 0) {
+            /* came back for a moment only: still closing */
+            if (!otherSaiShown) backSince = -1;
+            return false;
+        }
+        if (otherSaiShown) return false;
         since = now;
+        backSince = -1;
         return true;
     }
 
-    /** A SAI window was mapped. True: take the cover down, SAI is back. */
-    public synchronized boolean onSaiWindowBack() {
-        if (since < 0) return false;
+    /** SAI's main window was unmapped, nothing else of SAI's on the screen. */
+    public synchronized boolean onSaiWindowGone(long now) {
+        return onSaiWindowGone(now, false);
+    }
+
+    /**
+     * A SAI window was mapped. Nothing changes yet: stillBack() tells, once
+     * BACK_STAY_MS have passed, whether it stayed.
+     */
+    public synchronized void onSaiWindowBack(long now) {
+        if (since < 0 || backSince >= 0) return;
+        backSince = now;
+    }
+
+    /** A look a while after a SAI window was mapped. True: SAI is back for
+     *  good, take the cover down. */
+    public synchronized boolean stillBack(long now) {
+        if (since < 0 || backSince < 0 || now - backSince < BACK_STAY_MS) return false;
         since = -1;
+        backSince = -1;
         return true;
     }
 
@@ -52,6 +93,7 @@ public final class SaiClosing {
     public synchronized boolean giveUp(boolean saiRunning, long now) {
         if (since < 0 || !saiRunning || now - since < GIVE_UP_MS) return false;
         since = -1;
+        backSince = -1;
         return true;
     }
 

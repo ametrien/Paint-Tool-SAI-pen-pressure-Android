@@ -34,6 +34,29 @@ public final class SaiSession {
 
     private SaiSession() {}
 
+    /* this session's closing cover, for an exit from the menu */
+    private static Runnable coverUp;
+
+    /** A frame for the closing cover to show before Wine is stopped. */
+    private static final long COVER_FIRST_MS = 120;
+
+    /**
+     * The menu's Exit and "SAI Pen: licence and settings": the closing
+     * cover up and the on-screen keys away first, then `exit` (Winlator's,
+     * which stops Wine on this thread and restarts the app). Without it the
+     * screen froze on SAI, then black, with the keys still there. On the UI
+     * thread.
+     */
+    public static void exitCovered(Runnable exit) {
+        Runnable up = coverUp;
+        if (up == null) {
+            exit.run();
+            return;
+        }
+        up.run();
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(exit, COVER_FIRST_MS);
+    }
+
     /** How often the process list is read. Cheap: the app sees only its
      *  own few dozen processes. */
     private static final long POLL_MS = 250;
@@ -59,19 +82,37 @@ public final class SaiSession {
             cover[0].setElevation(64 * activity.getResources().getDisplayMetrics().density);
             root.addView(cover[0], new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            /* the on-screen keys and keyboard go at once, not only behind the
+             * cover: nothing of them is left to show on the way out */
+            FloatingKeys.hideForClosing();
+            PadKeyboard.hideForClosing();
         };
         final Runnable hideCover = () -> {
             if (cover[0] == null) return;
             root.removeView(cover[0]);
             cover[0] = null;
+            /* SAI is back after all: the keys as they were */
+            FloatingKeys.showAfterClosing();
+            PadKeyboard.showAfterClosing();
+        };
+        coverUp = showCover;
+        final Runnable checkBack = () -> {
+            if (closing.stillBack(SystemClock.uptimeMillis())) {
+                Log.i(TAG, "SAI's window stayed back: closing cover down");
+                hideCover.run();
+            }
         };
 
         xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
             @Override
             public void onUnmapWindow(Window window) {
-                /* not SAI's own dialogs: No on its "quit?" one must leave SAI as it was */
-                if (window.isDesktopWindow() || !SaiClosing.isSaiMainWindow(window.getName(), window.getTransientFor())) return;
-                if (closing.onSaiWindowGone(SystemClock.uptimeMillis())) {
+                if (window.isDesktopWindow() || !SaiStartup.isSaiTitle(window.getName())) return;
+                /* not SAI's own dialogs: No on its "quit?" one must leave SAI as it was.
+                 * Once the cover is up, any SAI window going counts (exit flicker). */
+                if (!closing.covered() && !SaiClosing.isSaiMainWindow(window.getName(), window.getTransientFor())) return;
+                /* SAI's own Save dialog going (Cancel) leaves SAI's main window up */
+                boolean other = anySaiWindowShown(xServer.windowManager.rootWindow, window);
+                if (closing.onSaiWindowGone(SystemClock.uptimeMillis(), other)) {
                     Log.i(TAG, "SAI's window went: closing cover up");
                     activity.runOnUiThread(showCover);
                 }
@@ -85,9 +126,11 @@ public final class SaiSession {
             @Override
             public void onMapWindow(Window window) {
                 if (window.isDesktopWindow() || !SaiStartup.isSaiTitle(window.getName())) return;
-                if (closing.onSaiWindowBack()) {
-                    Log.i(TAG, "SAI's window is back: closing cover down");
-                    activity.runOnUiThread(hideCover);
+                /* only a window that stays: one SAI shows for a moment while
+                 * it ends would take the cover down, black with the keys */
+                if (closing.covered()) {
+                    closing.onSaiWindowBack(SystemClock.uptimeMillis());
+                    root.postDelayed(checkBack, SaiClosing.BACK_STAY_MS + 50);
                 }
             }
         });
@@ -171,6 +214,10 @@ public final class SaiSession {
                 Log.i(TAG, "SAI still runs " + SaiClosing.GIVE_UP_MS + " ms after its window went: closing cover down");
                 activity.runOnUiThread(hideCover);
             }
+            if (closing.stillBack(now)) {
+                Log.i(TAG, "SAI's window stayed back: closing cover down");
+                activity.runOnUiThread(hideCover);
+            }
             if (!watch.onPoll(running, now)) return;
             thread.shutdown();
             if (observer != null) {
@@ -213,6 +260,18 @@ public final class SaiSession {
                 root.postDelayed(exitSession, wasUp ? 100 : 400);
             });
         }, 2000, POLL_MS, TimeUnit.MILLISECONDS);
+    }
+
+    /** Is a SAI window other than `gone` still on the screen? On the X
+     *  server's thread, in its window callback. */
+    static boolean anySaiWindowShown(Window w, Window gone) {
+        if (w == null) return false;
+        for (Window c : w.getChildren()) {
+            if (c == gone || !c.attributes.isMapped()) continue;
+            if (!c.isDesktopWindow() && SaiStartup.isSaiTitle(c.getName())) return true;
+            if (anySaiWindowShown(c, gone)) return true;
+        }
+        return false;
     }
 
     private static LinearLayout closingCover(Activity activity) {

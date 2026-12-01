@@ -171,6 +171,22 @@ public final class FloatingKeys {
         if (toggle != null) toggle.run();
     }
 
+    /* hides the keys while SAI closes, and brings them back if SAI does not
+     * close after all (SaiSession's closing cover); null when there are none */
+    private static Runnable hideClosing, showClosing;
+    private static boolean hiddenForClosing;
+
+    /** SAI is closing (its window went): the keys go at once, so none is
+     *  left on the screen on the way out. */
+    public static void hideForClosing() {
+        if (hideClosing != null) hideClosing.run();
+    }
+
+    /** SAI did not close after all: the keys back as they were. */
+    public static void showAfterClosing() {
+        if (showClosing != null) showClosing.run();
+    }
+
     /* what show() put over SAI, to take it away before building again */
     private static Runnable teardown;
     /* how the keys were when they were taken away: open or the dot, and
@@ -471,6 +487,17 @@ public final class FloatingKeys {
             else unhide.run();
         };
         toggle = flip;
+        hiddenForClosing = false;
+        hideClosing = () -> {
+            if (!shown[0]) return;
+            hide.run();
+            hiddenForClosing = true;
+        };
+        showClosing = () -> {
+            if (!hiddenForClosing) return;
+            hiddenForClosing = false;
+            unhide.run();
+        };
         /* Exit SAI's second tap, in the row or on its own: no key left down
          * under SAI's own Save dialog, the buttons out of its way */
         final Runnable closeSai = () -> {
@@ -551,6 +578,8 @@ public final class FloatingKeys {
             @Override public void onViewDetachedFromWindow(View v) {
                 held.releaseAll();
                 if (toggle == flip) toggle = null;
+                hideClosing = null;
+                showClosing = null;
                 if (repaint == paintAll) repaint = null;
             }
         });
