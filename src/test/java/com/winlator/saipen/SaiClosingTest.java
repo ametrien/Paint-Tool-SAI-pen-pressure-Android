@@ -84,7 +84,7 @@ public class SaiClosingTest {
         /* a big canvas under emulation: SAI's process lives on for a while */
         SaiClosing c = new SaiClosing();
         c.onSaiWindowGone(1000);
-        assertFalse(c.giveUp(true, 1000 + 10000));
+        assertFalse(c.giveUp(true, 1000 + 15000));
         assertTrue(c.covered());
     }
 }

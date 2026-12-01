@@ -28,14 +28,14 @@ package com.winlator.saipen;
  *    once a SAI window has stayed BACK_STAY_MS; one that goes again sooner
  *    leaves the cover up.
  *  - SAI taking longer than 5 s to end after its window went (a big canvas
- *    under emulation). GIVE_UP_MS is now 15 s.
+ *    under emulation; 6.5 to 7 s on the tablet, 2026-12-01). GIVE_UP_MS is now 20 s.
  * And SAI's own Save dialog closing (its title is SAI's too) no longer puts
  * the cover up while SAI's main window is still on the screen (Cancel).
  *
  * Plain milliseconds of a monotonic clock; no Android, the JVM tests drive it.
  */
 public final class SaiClosing {
-    public static final long GIVE_UP_MS = 15000;
+    public static final long GIVE_UP_MS = 20000;
     /** How long a SAI window must stay on the screen to count as SAI back. */
     public static final long BACK_STAY_MS = 700;
 
