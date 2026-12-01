@@ -1044,6 +1044,12 @@ final class DrawingsDialog {
         String kind = DrawingFormats.of(e.file);
         if (kind.equals("sai") || kind.equals("tga")) sharePic.setVisibility(View.GONE);
         info.addView(shares, lp(-1, -2, 0, 0, 0, 0));
+        /* only a drawing with a timelapse has this one (TimelapseShare) */
+        if (video != null) {
+            TextView shareVideo = pill(activity.getString(R.string.saipen_drawing_share_timelapse), SURFACE, TEXT);
+            shareVideo.setOnClickListener(v -> shareTimelapse(e, video, shareFile, sharePic, shareVideo));
+            info.addView(shareVideo, lp(-1, -2, 0, 8, 0, 0));
+        }
     }
 
     /** The timelapse: its last frame, playing in place under a hovering
@@ -1463,6 +1469,87 @@ final class DrawingsDialog {
             }
             catch (IOException | RuntimeException x) {
                 Log.w(TAG, "drawings: share", x);
+                activity.runOnUiThread(() -> {
+                    done.run();
+                    failed(x);
+                });
+            }
+        });
+        if (!queued) done.run();
+    }
+
+    /** Shares the drawing's timelapse video(s), copied inside the app like
+     *  the drawing. No video yet but its sessions are there: joined again
+     *  first, the buttons dimmed meanwhile. Nothing to share: says so. */
+    private void shareTimelapse(Entry e, Drawing video, View... buttons) {
+        if (sharing) return;
+        sharing = true;
+        for (View b : buttons) b.setAlpha(0.5f);
+        Runnable done = () -> {
+            sharing = false;
+            for (View b : buttons) b.setAlpha(1f);
+        };
+        boolean queued = run(io, () -> {
+            try {
+                /* the newest record: sessions may have been filed since the window opened */
+                Drawing d = null;
+                try { d = TimelapseShelf.load().drawing(video.id); }
+                catch (RuntimeException x) { Log.w(TAG, "drawings: no timelapse list for Share", x); }
+                if (d == null) d = video;
+                Drawing dd = d;
+                int runs = DrawingLibrary.sizeRuns(dd).size();
+                java.util.function.IntPredicate there = i -> TimelapseShelf.joined(dd, i).isFile();
+                boolean pieces = false;
+                for (DrawingLibrary.Piece p : dd.pieces) pieces |= TimelapseShelf.pieceFile(dd, p).isFile();
+                if (TimelapseShare.needsJoin(runs, there, pieces)) {
+                    Log.i(TAG, "drawings: joining the timelapse of \"" + dd.title + "\" again before sharing it");
+                    TimelapseShelf.rebuild(dd);
+                }
+                List<Integer> ready = TimelapseShare.ready(runs, there);
+                if (ready.isEmpty()) {
+                    activity.runOnUiThread(() -> {
+                        done.run();
+                        if (!closed) Toast.makeText(activity, R.string.saipen_drawing_share_no_timelapse, Toast.LENGTH_LONG).show();
+                    });
+                    return;
+                }
+                clearShared();
+                File dir = new File(activity.getFilesDir(), SHARE_DIR);
+                if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("no folder for sharing");
+                ArrayList<Uri> uris = new ArrayList<>();
+                String first = null;
+                for (int n = 0; n < ready.size(); n++) {
+                    File out = new File(dir, TimelapseShare.name(e.title, n, ready.size()));
+                    Files.copy(TimelapseShelf.joined(dd, ready.get(n)).toPath(), out.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                    uris.add(FileProvider.getUriForFile(activity, activity.getPackageName() + ".FileProvider", out));
+                    if (first == null) first = out.getName();
+                }
+                Intent send;
+                if (uris.size() == 1) {
+                    send = new Intent(Intent.ACTION_SEND);
+                    send.putExtra(Intent.EXTRA_STREAM, uris.get(0));
+                }
+                else {
+                    send = new Intent(Intent.ACTION_SEND_MULTIPLE);
+                    send.putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris);
+                }
+                send.setType(TimelapseShare.TYPE);
+                send.putExtra(Intent.EXTRA_TITLE, first);
+                send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                String title = first;
+                activity.runOnUiThread(() -> {
+                    done.run();
+                    if (closed) return;
+                    try {
+                        activity.startActivity(Intent.createChooser(send, title));
+                    }
+                    catch (RuntimeException x) {
+                        failed(x);
+                    }
+                });
+            }
+            catch (IOException | RuntimeException x) {
+                Log.w(TAG, "drawings: share timelapse", x);
                 activity.runOnUiThread(() -> {
                     done.run();
                     failed(x);

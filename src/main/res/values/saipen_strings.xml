@@ -429,6 +429,8 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_drawing_share">Share the drawing</string>
     <string name="saipen_drawing_share_picture">Share the preview</string>
     <string name="saipen_drawing_share_failed">Could not share it: %1$s</string>
+    <string name="saipen_drawing_share_timelapse">Share the timelapse</string>
+    <string name="saipen_drawing_share_no_timelapse">This timelapse has no video yet. It is made when you open SAI next time.</string>
     <plurals name="saipen_n_selected">
         <item quantity="one">%d selected</item>
         <item quantity="other">%d selected</item>
