@@ -7,6 +7,8 @@
 Run **PaintTool SAI Ver.2** on a Samsung tablet or phone with the **S Pen**, with **real pen
 pressure**, and record a **timelapse of your canvas** (experimental). Free and open source.
 
+<p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Drawing in SAI on the tablet: strokes with pressure, then SAI Pen's keyboard, Ctrl+U and the colour changed (3 times faster)"></p>
+
 > [!IMPORTANT]
 > **I'm taking a break.** For a while there will probably be no replies on Reddit and no new
 > releases. SAI Pen keeps working as it is: the
@@ -14,8 +16,6 @@ pressure**, and record a **timelapse of your canvas** (experimental). Free and o
 
 On a Mac? The same, also by me:
 **[SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)**.
-
-<p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Drawing in SAI on the tablet: strokes with pressure, then SAI Pen's keyboard, Ctrl+U and the colour changed (3 times faster)"></p>
 
 ▶ **[Watch the demo on YouTube](https://www.youtube.com/watch?v=ykKtWa-FKVk)**:
 [0:00](https://www.youtube.com/watch?v=ykKtWa-FKVk) SAI Pen ·
