@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SAI Pen for Android：在安卓平板上使用 PaintTool SAI，支持 S Pen 压感</title>
-<meta name="description" content="在安卓平板或手机上运行 PaintTool SAI Ver.2，支持 S Pen 真实压感、手势、屏幕按键与画布延时摄影。免费、开源。非官方爱好者项目。">
+<title>PaintTool SAI 安卓版：SAI Pen，在安卓平板上使用 SAI 2，支持 S Pen 压感（免费 APK）</title>
+<meta name="description" content="如何在安卓上使用 PaintTool SAI：SAI Pen 可在安卓平板和手机上运行 SAI Ver.2，支持 S Pen 真实压感、手势与延时摄影。免费 APK，开源。非官方爱好者项目。">
 <link rel="canonical" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/">
 <link rel="alternate" hreflang="en" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/">
 <link rel="alternate" hreflang="ru" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ru/">
@@ -17,6 +17,84 @@
 <meta property="og:url" content="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/">
 <meta property="og:image" content="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/images/readme/section-drawing-in-sai.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SAI Pen for Android",
+  "url": "https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/",
+  "description": "如何在安卓上使用 PaintTool SAI：SAI Pen 可在安卓平板和手机上运行 SAI Ver.2，支持 S Pen 真实压感、手势与延时摄影。免费 APK，开源。非官方爱好者项目。",
+  "inLanguage": "zh-Hans",
+  "operatingSystem": "Android 8.0 or newer (64-bit ARM)",
+  "applicationCategory": "DesignApplication",
+  "softwareRequirements": "Your own licence for PaintTool SAI Ver.2 by SYSTEMAX",
+  "downloadUrl": "https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest",
+  "isAccessibleForFree": true,
+  "license": "https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/LICENSE",
+  "image": "https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/images/readme/section-drawing-in-sai.png",
+  "author": {
+   "@type": "Person",
+   "name": "ametrien",
+   "url": "https://github.com/ametrien"
+  },
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "USD"
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "zh-Hans",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "PaintTool SAI 有安卓版吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "SYSTEMAX 只推出了 Windows 版 SAI。SAI Pen 通过 Winlator（Wine 与 Box64）在安卓平板或手机上运行 Windows 版 SAI Ver.2，并支持真实笔压。这是一个非官方的爱好者项目。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "SAI Pen 免费吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "是的，SAI Pen 免费且开源。本项目不包含 SAI 本体：您需要自己从 SYSTEMAX 购买的 SAI 授权，并用它免费为设备生成证书。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "小米、联想、华为等非三星平板可以用吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "本项目专为三星 S Pen 设计，但只要触控笔能将压感传递给 Android，其他主动式触控笔同样可用。用户已在小米、联想、华为、绘王、友基、Wacom 与 XP-Pen 的平板上使用过。被动式触控笔无法使用。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "会卡顿吗？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "取决于设备：平板性能越强，SAI 运行越流畅。减少延迟的方法请参阅 GitHub 上的 FAQ。"
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "在哪里下载 SAI Pen 的 APK？",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "仅在 GitHub 的发布页面。其他网站提供的“PaintTool SAI APK”与本项目无关。"
+    }
+   }
+  ]
+ }
+]
+</script>
 <link rel="stylesheet" href="../site.css">
 </head>
 <body>
@@ -99,6 +177,20 @@
 </section>
 
 <section>
+<h2>常见问题</h2>
+<h3>PaintTool SAI 有安卓版吗？</h3>
+<p>SYSTEMAX 只推出了 Windows 版 SAI。SAI Pen 通过 Winlator（Wine 与 Box64）在安卓平板或手机上运行 Windows 版 SAI Ver.2，并支持真实笔压。这是一个非官方的爱好者项目。</p>
+<h3>SAI Pen 免费吗？</h3>
+<p>是的，SAI Pen 免费且开源。本项目不包含 SAI 本体：您需要自己从 SYSTEMAX 购买的 SAI 授权，并用它免费为设备生成证书。</p>
+<h3>小米、联想、华为等非三星平板可以用吗？</h3>
+<p>本项目专为三星 S Pen 设计，但只要触控笔能将压感传递给 Android，其他主动式触控笔同样可用。用户已在小米、联想、华为、绘王、友基、Wacom 与 XP-Pen 的平板上使用过。被动式触控笔无法使用。</p>
+<h3>会卡顿吗？</h3>
+<p>取决于设备：平板性能越强，SAI 运行越流畅。减少延迟的方法请参阅 GitHub 上的 FAQ。</p>
+<h3>在哪里下载 SAI Pen 的 APK？</h3>
+<p>仅在 GitHub 的发布页面。其他网站提供的“PaintTool SAI APK”与本项目无关。</p>
+</section>
+
+<section>
 <h2>有疑问？</h2>
 <p>大部分问题可在 <a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android#faq">FAQ</a>（英文）中找到答案：
 安装、授权、延迟与速度、触控笔、作品与文件。也可以在
@@ -111,6 +203,7 @@
   <p>SAI Pen 免费、开源：<a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android">GitHub 上的源代码</a>，
   采用 GPL-3.0 并附有署名条款（<a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/LICENSE">LICENSE</a>）。</p>
   <p>PaintTool SAI 是 SYSTEMAX 的商业软件，不包含在本项目中。SAI Pen 为非官方爱好者项目，与 SYSTEMAX 及三星均无关联。</p>
+  <p>作者：<a href="https://github.com/ametrien">ametrien</a>。</p>
 </footer>
 
 </div>
