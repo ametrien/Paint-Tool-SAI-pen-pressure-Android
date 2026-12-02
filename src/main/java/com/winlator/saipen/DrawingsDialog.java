@@ -1061,10 +1061,6 @@ final class DrawingsDialog {
             info.addView(byDay, lp(-1, -2, 0, 0, 0, 12));
         }
 
-        /* the .png (or .jpg ...) saved next to it, with its own Share */
-        List<File> saved = picturesOf.get(e.file);
-        if (saved != null && !saved.isEmpty()) info.addView(picturesBlock(e, saved), lp(-1, -2, 0, 0, 0, 12));
-
         Drawing video = videoOf.get(e.file);
         if (video != null) info.addView(timelapseBlock(e, video), lp(-1, -2, 0, 0, 0, 12));
         else if (!videosAll.isEmpty()) {
@@ -1073,6 +1069,11 @@ final class DrawingsDialog {
             link.setOnClickListener(v -> pickTimelapse(e));
             info.addView(link, lp(-1, -2, 0, 0, 0, 12));
         }
+
+        /* the .png (or .jpg ...) saved next to it, with its own Share,
+           under the timelapse */
+        List<File> saved = picturesOf.get(e.file);
+        if (saved != null && !saved.isEmpty()) info.addView(picturesBlock(e, saved), lp(-1, -2, 0, 0, 0, 12));
 
         TextView openIt = pill(activity.getString(R.string.saipen_drawing_open), ACCENT, Color.WHITE);
         /* the window stays, saying so, until SAI is really on its way: the
