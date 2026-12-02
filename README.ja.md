@@ -6,8 +6,9 @@
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 
 **PaintTool SAI Ver.2** を Android で。Samsung S Pen などのペンを備えた Samsung の Android タブレットや
-スマートフォン向けのアプリで、**本物の筆圧**を SAI に伝えます。実験的な**キャンバスのタイムラプス**
-機能も付いています。無料・オープンソースです。
+スマートフォン向けのアプリで、**本物の筆圧**を SAI に伝えます。**タッチジェスチャー**にも対応しており、
+2本指でピンチするとズーム、動かすとスクロール、ひねるとキャンバスを回転できます。実験的な
+**キャンバスのタイムラプス**機能も付いています。無料・オープンソースです。
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="タブレット上の SAI で描画：筆圧のあるストローク、SAI Pen のキーボード、Ctrl+U と色の変更（3倍速）"></p>
 

@@ -6,7 +6,8 @@
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 
 **PaintTool SAI Ver.2** Android 版：一款适用于配备绘画触控笔（例如三星 S Pen）的三星 Android 平板或手机的
-应用，可将**真实的笔压**传递给 SAI，并附带实验性的**画布延时摄影**功能。免费、开源。
+应用，可将**真实的笔压**传递给 SAI，并支持**触控手势**：双指捏合可缩放，双指拖动可平移画布，双指转动
+可旋转画布。另附带实验性的**画布延时摄影**功能。免费、开源。
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="在平板上用 SAI 作画：带压感的笔触，随后打开 SAI Pen 的键盘、按下 Ctrl+U 并更换颜色（3 倍速）"></p>
 

@@ -7,7 +7,9 @@
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 
 Run **PaintTool SAI Ver.2** on a Samsung tablet or phone with the **S Pen**, with **real pen
-pressure**, and record a **timelapse of your canvas** (experimental). Free and open source.
+pressure** and **touch gestures**: pinch to zoom, two fingers to move and rotate the canvas, taps for
+right click and the keyboard. Record a **timelapse of your canvas** too (experimental). Free and
+open source.
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Drawing in SAI on the tablet: strokes with pressure, then SAI Pen's keyboard, Ctrl+U and the colour changed (3 times faster)"></p>
 
@@ -133,7 +135,14 @@ is Winlator (Wine and Box64), which runs SAI.
 
    </details>
 
-6. **Finger taps:** **two fingers** tapped together give a **right click** (so does the pen's side
+6. **Finger gestures:** move around the canvas the way you would in any drawing app:
+   - **Pinch** with two fingers to **zoom** in and out.
+   - **Move two fingers** to **scroll** the canvas in any direction.
+   - **Turn two fingers** to **rotate** the canvas.
+
+   <img src="docs/images/readme/sai-gestures.webp" width="100%" alt="Two fingers on SAI's canvas on the tablet: pinching to zoom in and out, turning to rotate the canvas, then moving it left, right, up and down">
+
+   **Two fingers** tapped together give a **right click** (so does the pen's side
    button). **Three fingers** open the keyboard, to type a file name or a canvas size: tap the box
    first; held still, they show or hide the on-screen keys. **Four fingers** open the side menu on
    the left; held still for a moment, they open the gesture settings. All of them in
