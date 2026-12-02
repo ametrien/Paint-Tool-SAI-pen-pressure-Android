@@ -419,6 +419,17 @@
     <string name="saipen_drawing_share">Поделиться рисунком</string>
     <string name="saipen_drawing_share_picture">Поделиться превью</string>
     <string name="saipen_drawing_share_failed">Не получилось поделиться: %1$s</string>
+    <plurals name="saipen_drawing_pictures">
+        <item quantity="one">Сохранён картинкой</item>
+        <item quantity="few">Сохранён картинками</item>
+        <item quantity="many">Сохранён картинками</item>
+        <item quantity="other">Сохранён картинками</item>
+    </plurals>
+    <string name="saipen_drawing_picture_older">Сохранена раньше последнего изменения рисунка</string>
+    <string name="saipen_drawing_picture_shown">Вверху: %1$s - картинка, сохранённая рядом с рисунком.</string>
+    <string name="saipen_drawing_share_as">Поделиться как %1$s</string>
+    <string name="saipen_drawing_share_saved">Поделиться картинкой…</string>
+    <string name="saipen_drawing_share_which">Какой картинкой?</string>
     <string name="saipen_drawing_share_timelapse">Поделиться таймлапсом</string>
     <string name="saipen_drawing_share_no_timelapse">У этого таймлапса пока нет видео. Оно появится, когда вы снова откроете SAI.</string>
     <plurals name="saipen_n_selected">

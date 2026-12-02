@@ -121,6 +121,8 @@ final class DrawingsDialog {
     private Map<File, Drawing> videoOf = new HashMap<>();
     /** Time on each drawing (CanvasTime) by its key (DrawingDays.key), read with the list. */
     private Map<String, CanvasTime.Canvas> spentOf = new HashMap<>();
+    /** The flat pictures saved next to each drawing (ExportedImages): on its page, off the cards. */
+    private Map<File, List<File>> picturesOf = Collections.emptyMap();
     private Map<String, DrawingDays.Summary> summaryOf = new HashMap<>();
     /** What the artist decided by hand (DrawingLinks), read with the list. */
     private DrawingLinks links = new DrawingLinks();
@@ -206,7 +208,7 @@ final class DrawingsDialog {
         catch (RuntimeException e) { Log.w(TAG, "drawings: no timelapse list", e); return; }
         List<Entry> f = all;
         DrawingLinks l = links;
-        Map<File, Drawing> v = match(f, videos, l);
+        Map<File, Drawing> v = match(ExportedImages.cards(f, picturesOf, Collections.emptySet()), videos, l);
         List<DrawingIndex.Lost> gone = lostOf(fileKeys, v, videos, spentOf, l);
         List<Drawing> withVideo = withVideo(videos);
         activity.runOnUiThread(() -> {
@@ -372,8 +374,11 @@ final class DrawingsDialog {
                 Log.w(TAG, "drawings: no timelapse list", e);
                 videos = Collections.emptyList();
             }
+            Map<File, List<File>> pics = picturesNextTo(found);
             DrawingLinks l = DrawingLinks.load(new File(activity.getFilesDir(), DrawingLinks.FILE));
-            Map<File, Drawing> v = match(found, videos, l);
+            /* a picture saved next to its drawing looks just like it: it must
+               not take the drawing's timelapse by look */
+            Map<File, Drawing> v = match(ExportedImages.cards(found, pics, Collections.emptySet()), videos, l);
             List<Entry> f = found;
             Map<String, CanvasTime.Canvas> spent;
             try {
@@ -383,6 +388,8 @@ final class DrawingsDialog {
                 Log.w(TAG, "drawings: no time per drawing", e);
                 spent = new HashMap<>();
             }
+            /* a .png's time (SAI's title named it after the export) is the drawing's */
+            spent = ExportedImages.foldTime(spent, pics, file -> key(DrawingIndex.entry(file, root)));
             Map<String, CanvasTime.Canvas> sp = spent;
             Map<String, DrawingDays.Summary> sums = DrawingDays.summaries(spent, java.time.ZoneId.systemDefault());
             List<DrawingIndex.Lost> gone = lostOf(keys, v, videos, sp, l);
@@ -396,11 +403,12 @@ final class DrawingsDialog {
                 spentOf = sp;
                 summaryOf = sums;
                 links = l;
+                picturesOf = pics;
                 lost = gone;
                 videosAll = withVideo;
                 if (lostOpen) { showLost(); return; }
                 if (was != null) {
-                    list = DrawingIndex.view(all, query, folder, sort, reversed, hiddenFormats());
+                    list = DrawingIndex.view(cards(), query, folder, sort, reversed, hiddenFormats());
                     for (Entry e : f) if (e.file.equals(was.file)) { showDrawing(e, 0); return; }
                 }
                 showCards();
@@ -409,6 +417,39 @@ final class DrawingsDialog {
                 if (first != null) for (Entry e : f) if (e.file.equals(first)) { showDrawing(e, 0); break; }
             });
         });
+    }
+
+    /** Each drawing's exported pictures: its folder listed once (a .webp
+     *  is no drawing, so not among `found`). On `io`. */
+    private static Map<File, List<File>> picturesNextTo(List<Entry> found) {
+        try {
+            List<File> sources = new ArrayList<>();
+            Set<File> dirs = new HashSet<>();
+            for (Entry e : found) {
+                if (!ExportedImages.isSource(e.file)) continue;
+                sources.add(e.file);
+                File d = e.file.getParentFile();
+                if (d != null) dirs.add(d);
+            }
+            List<File> near = new ArrayList<>();
+            for (File d : dirs) {
+                File[] l = d.listFiles();
+                if (l != null) for (File f : l) if (ExportedImages.isImage(f) && f.isFile() && f.length() > 0) near.add(f);
+            }
+            Map<File, List<File>> out = ExportedImages.pair(sources, near);
+            if (!out.isEmpty()) Log.i(TAG, "drawings: " + out.size() + " drawing(s) have a picture saved next to them");
+            return out;
+        }
+        catch (RuntimeException x) {
+            Log.w(TAG, "drawings: pictures next to the drawings", x);
+            return Collections.emptyMap();
+        }
+    }
+
+    /** What the cards are made of: every drawing but the pictures that
+     *  belong to a drawing (ExportedImages.cards). */
+    private List<Entry> cards() {
+        return ExportedImages.cards(all, picturesOf, hiddenFormats());
     }
 
     private void loading() {
@@ -674,7 +715,7 @@ final class DrawingsDialog {
 
     /** The cards for the search, the order and the folder now chosen. */
     private void refill() {
-        list = DrawingIndex.view(all, query, folder, sort, reversed, hiddenFormats());
+        list = DrawingIndex.view(cards(), query, folder, sort, reversed, hiddenFormats());
         /* only what can be seen stays selected: Delete never takes a hidden one */
         Set<File> visible = new HashSet<>();
         for (Entry e : list) visible.add(e.file);
@@ -877,6 +918,8 @@ final class DrawingsDialog {
     /* ---- one drawing's page ---- */
 
     private ImageView pagePicture;
+    /* what the picture at the top is: SAI's small preview, or a saved picture */
+    private TextView pageNote;
 
     /** The next (+1) or previous (-1) drawing of the cards, in place of this
      *  one; Back still goes to the cards, scrolled to where it ended. */
@@ -969,6 +1012,7 @@ final class DrawingsDialog {
 
         TextView note = text(12, false, TEXT3);
         note.setText(R.string.saipen_drawing_preview_note);
+        pageNote = note;
         info.addView(note, lp(-1, -2, 0, 0, 0, 10));
 
         LinearLayout facts = column();
@@ -1010,6 +1054,10 @@ final class DrawingsDialog {
             info.addView(byDay, lp(-1, -2, 0, 0, 0, 12));
         }
 
+        /* the .png (or .jpg ...) saved next to it, with its own Share */
+        List<File> saved = picturesOf.get(e.file);
+        if (saved != null && !saved.isEmpty()) info.addView(picturesBlock(e, saved), lp(-1, -2, 0, 0, 0, 12));
+
         Drawing video = videoOf.get(e.file);
         if (video != null) info.addView(timelapseBlock(e, video), lp(-1, -2, 0, 0, 0, 12));
         else if (!videosAll.isEmpty()) {
@@ -1050,6 +1098,86 @@ final class DrawingsDialog {
             shareVideo.setOnClickListener(v -> shareTimelapse(e, video, shareFile, sharePic, shareVideo));
             info.addView(shareVideo, lp(-1, -2, 0, 8, 0, 0));
         }
+    }
+
+    /** The pictures saved next to the drawing (ExportedImages): each small,
+     *  with its name, size and date; a tap shows it in place of SAI's small
+     *  preview, sharper. One Share under them: the picture itself when
+     *  there is one, a choice when there are more. */
+    private View picturesBlock(Entry e, List<File> saved) {
+        LinearLayout box = column();
+        box.setBackground(round(SURFACE, 14));
+        box.setPadding(dp(10), dp(10), dp(10), dp(10));
+        TextView t = text(14, true, TEXT);
+        t.setText(activity.getResources().getQuantityString(R.plurals.saipen_drawing_pictures, saved.size()));
+        box.addView(t, lp(-1, -2, 4, 0, 4, 8));
+        for (File pic : saved) {
+            LinearLayout row = new LinearLayout(activity);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            ImageView still = new ImageView(activity);
+            still.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            still.setBackground(round(0xFF24282C, 10));
+            still.setClipToOutline(true);
+            still.setContentDescription(pic.getName());
+            row.addView(still, lp(dp(72), dp(72), 0, 0, 10, 0));
+            LinearLayout words = column();
+            TextView name = text(14, false, TEXT);
+            name.setText(pic.getName());
+            name.setSingleLine();
+            name.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+            words.addView(name);
+            TextView line = text(12, false, TEXT3);
+            line.setText(Formatter.formatShortFileSize(activity, pic.length()) + " · "
+                         + DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(new Date(pic.lastModified())));
+            words.addView(line);
+            if (ExportedImages.older(pic.lastModified(), e.modified)) {
+                TextView old = text(12, false, WARN);
+                old.setText(R.string.saipen_drawing_picture_older);
+                words.addView(old);
+            }
+            row.addView(words, new LinearLayout.LayoutParams(0, -2, 1f));
+            row.setOnClickListener(v -> showPicture(e, pic));
+            box.addView(row, lp(-1, -2, 0, 0, 0, 8));
+            loadSaved(pic, dp(72), b -> still.setImageBitmap(b));
+        }
+        String kind = ExportedImages.kind(saved.get(0)).toUpperCase(java.util.Locale.ROOT);
+        TextView share = pill(saved.size() == 1 ? activity.getString(R.string.saipen_drawing_share_as, kind)
+                              : activity.getString(R.string.saipen_drawing_share_saved), ACCENT, Color.WHITE);
+        share.setOnClickListener(v -> {
+            if (saved.size() == 1) { sharePicture(saved.get(0), share); return; }
+            String[] names = new String[saved.size()];
+            for (int i = 0; i < names.length; i++) names[i] = saved.get(i).getName();
+            new AlertDialog.Builder(activity)
+                .setTitle(R.string.saipen_drawing_share_which)
+                .setItems(names, (d, w) -> sharePicture(saved.get(w), share))
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
+        });
+        box.addView(share, lp(-1, -2, 0, 4, 0, 0));
+        return box;
+    }
+
+    /** A saved picture in place of SAI's small preview at the top of the page. */
+    private void showPicture(Entry e, File pic) {
+        if (pagePicture == null) return;
+        ImageView into = pagePicture;
+        int px = Math.max(into.getWidth(), into.getHeight());
+        loadSaved(pic, Math.max(dp(240), Math.min(px, 2048)), b -> {
+            if (shown == e && pagePicture == into) into.setImageBitmap(b);
+        });
+        if (pageNote != null) pageNote.setText(activity.getString(R.string.saipen_drawing_picture_shown, pic.getName()));
+    }
+
+    /** Decodes a saved picture off the UI thread (any kind BitmapFactory
+     *  reads: .webp and .gif too), then hands it over on the UI thread. */
+    private void loadSaved(File pic, int px, java.util.function.Consumer<Bitmap> then) {
+        run(thumbs, () -> {
+            Bitmap b = null;
+            try { if (!closed) b = decodeSampled(pic, px); }
+            catch (RuntimeException | OutOfMemoryError x) { Log.w(TAG, "drawings: reading " + pic.getName(), x); }
+            Bitmap got = b;
+            if (got != null) activity.runOnUiThread(() -> { if (!closed) then.accept(got); });
+        });
     }
 
     /** The timelapse: its last frame, playing in place under a hovering
@@ -1450,25 +1578,60 @@ final class DrawingsDialog {
                     out = new File(dir, e.file.getName());
                     Files.copy(e.file.toPath(), out.toPath(), StandardCopyOption.REPLACE_EXISTING);
                 }
-                Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".FileProvider", out);
-                Intent send = new Intent(Intent.ACTION_SEND);
-                send.setType(type);
-                send.putExtra(Intent.EXTRA_STREAM, uri);
-                send.putExtra(Intent.EXTRA_TITLE, out.getName());
-                send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                activity.runOnUiThread(() -> {
-                    done.run();
-                    if (closed) return;
-                    try {
-                        activity.startActivity(Intent.createChooser(send, out.getName()));
-                    }
-                    catch (RuntimeException x) {
-                        failed(x);
-                    }
-                });
+                openShareSheet(out, type, done);
             }
             catch (IOException | RuntimeException x) {
                 Log.w(TAG, "drawings: share", x);
+                activity.runOnUiThread(() -> {
+                    done.run();
+                    failed(x);
+                });
+            }
+        });
+        if (!queued) done.run();
+    }
+
+    /** Android's share sheet for one file already copied inside the app. */
+    private void openShareSheet(File out, String type, Runnable done) {
+        Uri uri = FileProvider.getUriForFile(activity, activity.getPackageName() + ".FileProvider", out);
+        Intent send = new Intent(Intent.ACTION_SEND);
+        send.setType(type);
+        send.putExtra(Intent.EXTRA_STREAM, uri);
+        send.putExtra(Intent.EXTRA_TITLE, out.getName());
+        send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        activity.runOnUiThread(() -> {
+            done.run();
+            if (closed) return;
+            try {
+                activity.startActivity(Intent.createChooser(send, out.getName()));
+            }
+            catch (RuntimeException x) {
+                failed(x);
+            }
+        });
+    }
+
+    /** Shares a picture saved next to a drawing (ExportedImages) as it is:
+     *  the same name, its own kind. Copied inside the app like the drawing. */
+    private void sharePicture(File pic, View... buttons) {
+        if (sharing) return;
+        sharing = true;
+        for (View b : buttons) b.setAlpha(0.5f);
+        Runnable done = () -> {
+            sharing = false;
+            for (View b : buttons) b.setAlpha(1f);
+        };
+        boolean queued = run(io, () -> {
+            try {
+                clearShared();
+                File dir = new File(activity.getFilesDir(), SHARE_DIR);
+                if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("no folder for sharing");
+                File out = new File(dir, pic.getName());
+                Files.copy(pic.toPath(), out.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                openShareSheet(out, ExportedImages.mime(pic), done);
+            }
+            catch (IOException | RuntimeException x) {
+                Log.w(TAG, "drawings: share picture", x);
                 activity.runOnUiThread(() -> {
                     done.run();
                     failed(x);
