@@ -257,7 +257,7 @@ screen with the settings.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.5.6</summary>
+> <summary>What's new, 0.4.19 to 0.5.7</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -342,6 +342,10 @@ screen with the settings.
 >   opens SAI Pen's settings over SAI, and *Open SAI Pen's settings* on any gesture. SAI's Text
 >   tool can use the tablet's fonts. After an update, a short *What's new* (again with a tap on
 >   the version at the bottom of SAI Pen's screen).
+> - **0.5.7:** A drawing's page shows the picture saved next to it (name.png by name.sai2) and
+>   shares it or the timelapse. Time per drawing also counts drawings on other drives. If one part
+>   of SAI keeps a core busy while the pen rests (how SAI froze before), SAI gets every core and
+>   keeps answering. No black screen after screen off and on, or when leaving SAI.
 >
 > </details>
 
