@@ -272,6 +272,9 @@ public class CanvasTimeTest {
         assertEquals("/storage/emulated/0/Documents/SAI Drawings", d.get('F'));
         assertEquals("/storage/emulated/0/Download/art/x.sai2", CanvasTime.pathOf("D:/art/x.sai2", d));
         assertNull("no such drive now", CanvasTime.pathOf("H:/x.sai2", d));
+        assertEquals("/storage/emulated/0/Documents/SAI Drawings/comics/x.sai2", CanvasTime.fileOf("comics/x.sai2", d));
+        assertEquals("/storage/emulated/0/Download/art/x.sai2", CanvasTime.fileOf("D:/art/x.sai2", d));
+        assertNull(CanvasTime.fileOf(":NewCanvas1", d));
         assertTrue(CanvasTime.drives(null).isEmpty());
     }
 
@@ -426,6 +429,7 @@ public class CanvasTimeTest {
         t.titleChanged(":NewCanvas9", "G:/Pictures/Telegram/s.sai2", 100_000);
         assertEquals(2, t.get(":NewCanvas9").strokes);
         files.put("G:/Pictures/Telegram/s.sai2", 101_000L);
+        t.settle();                                           // SpeedSession's tick: off the pen's path
         t.penDown(20); t.penUp(21, "G:/Pictures/Telegram/s.sai2", 110_000);
         assertNull(t.get(":NewCanvas9"));
         assertEquals(3, t.get("G:/Pictures/Telegram/s.sai2").strokes);
@@ -478,5 +482,82 @@ public class CanvasTimeTest {
         t.titleChanged("art.sai2", "D:/art.sai2", 60_500);
         assertEquals(1, t.get("art.sai2").strokes);
         assertEquals(1, t.get("D:/art.sai2").strokes);
+    }
+
+    /* ---- review, 2026-12-02: what must NOT move ---- */
+
+    @Test
+    public void aPhotoSavedAMomentAgoAndOpenedTakesNothing() {
+        java.util.Map<String, Long> files = new java.util.HashMap<>();
+        files.put("G:/Pictures/Telegram/IMG_2.jpg", 899_000L);   // saved from Telegram just now
+        CanvasTime t = new CanvasTime();
+        t.seeFiles(times(files));
+        t.penDown(0); t.penUp(10, ":NewCanvas3", 1000);
+        t.titleChanged(":NewCanvas3", "G:/Pictures/Telegram/IMG_2.jpg", 900_000);
+        t.settle();
+        assertEquals(1, t.get(":NewCanvas3").strokes);
+        assertNull(t.get("G:/Pictures/Telegram/IMG_2.jpg"));
+        assertNull(t.savedAs("NewCanvas3", 0));
+    }
+
+    @Test
+    public void aDrawingOpenedFromAnotherDriveThenSavedTakesNothing() {
+        java.util.Map<String, Long> files = new java.util.HashMap<>();
+        files.put("G:/art/old.sai2", 5_000L);                // there long before
+        CanvasTime t = new CanvasTime();
+        t.seeFiles(times(files));
+        t.penDown(0); t.penUp(10, ":NewCanvas3", 1000);
+        t.titleChanged(":NewCanvas3", "G:/art/old.sai2", 900_000);
+        t.settle();
+        files.put("G:/art/old.sai2", 905_000L);              // Ctrl+S on it a moment later
+        t.settle();
+        assertEquals(1, t.get(":NewCanvas3").strokes);
+        assertNull(t.get("G:/art/old.sai2"));
+    }
+
+    @Test
+    public void anFDrawingOpenedAfterOneOnAnotherDriveTakesNothingOnCtrlS() {
+        java.util.Map<String, Long> files = new java.util.HashMap<>();
+        files.put("comics/page.sai2", 5_000L);               // an F: drawing from before
+        CanvasTime t = new CanvasTime();
+        t.seeFiles(times(files));
+        t.penDown(0); t.penUp(10, "G:/art/x.sai2", 1000);
+        t.titleChanged("G:/art/x.sai2", "comics/page.sai2", 900_000);
+        t.fileSaved("comics/page.sai2", 905_000);           // Ctrl+S on the F: one
+        assertEquals(1, t.get("G:/art/x.sai2").strokes);
+        assertNull(t.get("comics/page.sai2"));
+    }
+
+    @Test
+    public void aSaveAsOntoANewFFileStillMovesTheTime() {
+        java.util.Map<String, Long> files = new java.util.HashMap<>();
+        CanvasTime t = new CanvasTime();
+        t.seeFiles(times(files));
+        t.penDown(0); t.penUp(10, "G:/art/x.sai2", 1000);
+        files.put("x.sai2", 899_500L);                       // written just before the title changed
+        t.titleChanged("G:/art/x.sai2", "x.sai2", 900_000);
+        t.fileSaved("x.sai2", 900_100);
+        assertNull(t.get("G:/art/x.sai2"));
+        assertEquals(1, t.get("x.sai2").strokes);
+    }
+
+    @Test
+    public void aDeletedFileDoesNotJoinAnOlderFDrawingOfTheSameName() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "G:/Download/NewCanvas1.sai2", 100_000);
+        /* F: NewCanvas1.sai2 was made long before the G: one was drawn on */
+        t.follow(files("NewCanvas1.sai2", 7L, 50_000L), null, gone("G:/Download/NewCanvas1.sai2"));
+        assertEquals(1, t.get("G:/Download/NewCanvas1.sai2").strokes);
+        assertNull(t.get("NewCanvas1.sai2"));
+        /* noted on G: with its time of change; an F: file older than that is another one too */
+        CanvasTime u = new CanvasTime();
+        u.penDown(0); u.penUp(10, "G:/Download/x.sai2", 100_000);
+        u.follow(files(), null, files("G:/Download/x.sai2", 5L, 120_000L));
+        u.follow(files("x.sai2", 9L, 110_000L), null, gone("G:/Download/x.sai2"));
+        assertEquals(1, u.get("G:/Download/x.sai2").strokes);
+        /* moved: the F: file has that time of change or a newer one */
+        u.follow(files("x.sai2", 9L, 130_000L), null, gone("G:/Download/x.sai2"));
+        assertNull(u.get("G:/Download/x.sai2"));
+        assertEquals(1, u.get("x.sai2").strokes);
     }
 }

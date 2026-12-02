@@ -51,7 +51,11 @@ public final class BusySai {
      * answering, slower maybe, but not frozen.
      */
     public static final int ONE_CORE_PERCENT = 95;
-    public static final long ONE_CORE_FOR_MS = 10_000;
+    /* 30 s, not 10: saving or opening a big canvas, or a long filter, keeps
+     * one thread at a full core for 10 s and more, and that is no freeze
+     * (the 2026-11-29 freeze went on for minutes). A file SAI writes under
+     * SAI Drawings starts the wait again too (SpeedSession). */
+    public static final long ONE_CORE_FOR_MS = 30_000;
     private long oneSince = -1;
     /** Opened for one stuck core: stays open until SAI starts again (no BACK). */
     private boolean stuck;

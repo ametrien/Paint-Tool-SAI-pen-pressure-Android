@@ -71,6 +71,11 @@ public final class CanvasTime {
     public static final String FILE = "canvas-time.txt";
     static final String HEADER = "# SAI Pen time per drawing: key, strokes, seconds, first and last stroke (ms)";
     static final long MERGE_MS = 15_000;
+    /** A Save As writes the file just before SAI's title names it. A file
+     *  changed longer than this before was there already: opened, not saved. */
+    static final long SAVE_LEAD_MS = 5_000;
+    /** Times of change on some storage are only kept to 2 s (FAT). */
+    static final long CLOCK_SLACK_MS = 2_000;
     /** Preference: Winlator's drives setting SAI was last started with
      *  (drives), for finding files on other drives. */
     public static final String PREF_DRIVES = "saipen_sai_drives";
@@ -153,6 +158,10 @@ public final class CanvasTime {
     private String switchFrom, switchTo, savedName;
     private long switchAt = -1, savedAt = -1;
 
+    /* compiled once: key() runs on every pen up */
+    private static final java.util.regex.Pattern WINDOWS_PATH = java.util.regex.Pattern.compile("^([A-Za-z]):\\\\(.*)$");
+    private static final java.util.regex.Pattern DRIVE = java.util.regex.Pattern.compile("\\(([A-Za-z]):\\)");
+
     /** The drawing SAI's title names, or null if it names none. */
     public static String key(String title) {
         if (title == null) return null;
@@ -161,11 +170,11 @@ public final class CanvasTime {
         String rest = title.substring(dash + 3).trim();
         if (rest.endsWith("(*)")) rest = rest.substring(0, rest.length() - 3).trim();
         if (rest.isEmpty()) return null;
-        java.util.regex.Matcher win = java.util.regex.Pattern.compile("^([A-Za-z]):\\\\(.*)$").matcher(rest);
+        java.util.regex.Matcher win = WINDOWS_PATH.matcher(rest);
         if (win.matches()) return fromWindowsPath(win.group(1).charAt(0), win.group(2));
         int drive = rest.indexOf("(F:)");
         if (drive < 0) {
-            java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\(([A-Za-z]):\\)").matcher(rest);
+            java.util.regex.Matcher m = DRIVE.matcher(rest);
             if (!m.find()) return ":" + rest;
             /* another drive: "D:/art/x.sai2", kept apart from SAI Drawings */
             String path = pathAfter(rest, m.end());
@@ -207,25 +216,48 @@ public final class CanvasTime {
     }
 
     /** A title change onto another drive waits for that file to be written:
-     *  its time of change, read now, settles it (mergeIfSaved). */
+     *  its time of change, read now, settles it (mergeIfSaved). A file
+     *  changed well before the title named it was opened, not saved: nothing
+     *  moves, and nothing waits for it any more (a later Ctrl+S on it is
+     *  no Save As either). */
     private void lookOutside() {
         if (fileTimes == null || switchAt < 0 || !isOutside(switchTo)) return;
-        long m;
-        try {
-            m = fileTimes.applyAsLong(switchTo);
-        }
-        catch (RuntimeException e) {
+        long m = fileTime(switchTo);
+        if (m <= 0) return;
+        if (m < switchAt - SAVE_LEAD_MS || m > switchAt + MERGE_MS) {
+            switchAt = -1;
             return;
         }
-        if (m <= 0) return;
         savedName = switchTo;
         savedAt = m;
         mergeIfSaved();
     }
 
-    /** SAI is closing: a save onto another drive waiting to be seen, now. */
+    /** The time of change of a key's file as SAI Pen sees it (ms), 0 if
+     *  none or not known. */
+    private long fileTime(String key) {
+        if (fileTimes == null || key == null) return 0;
+        try {
+            return fileTimes.applyAsLong(key);
+        }
+        catch (RuntimeException e) {
+            return 0;
+        }
+    }
+
+    /** A save onto another drive waiting to be seen: looked for now. Once a
+     *  second while SAI runs (SpeedSession's tick, off the pen's path), and
+     *  when SAI closes. */
     public synchronized void settle() {
         lookOutside();
+    }
+
+    /** A picture kind (.png, .jpg ...): a reference photo opened in SAI, or
+     *  an export. Never a drawing's time moves onto one from another drive. */
+    static boolean isPicture(String key) {
+        if (key == null) return false;
+        int dot = key.lastIndexOf('.');
+        return dot > 0 && ExportedImages.KINDS.contains(key.substring(dot + 1).toLowerCase(Locale.ROOT));
     }
 
     /** The folders and file after the drive in SAI's title, "/" between. */
@@ -279,6 +311,16 @@ public final class CanvasTime {
         return (root.endsWith("/") ? root : root + "/") + key.substring(3);
     }
 
+    /** Where a key's file is on the device, F: keys ("comics/x.sai2") and
+     *  other drives' alike; null for an unsaved canvas or a drive not known. */
+    public static String fileOf(String key, Map<Character, String> drives) {
+        if (key == null || key.startsWith(":")) return null;
+        if (isOutside(key)) return pathOf(key, drives);
+        String root = drives.get('F');
+        if (root == null || root.isEmpty()) return null;
+        return (root.endsWith("/") ? root : root + "/") + key;
+    }
+
     /** The keys of drawings on other drives that have time. */
     public synchronized java.util.Set<String> outsideKeys() {
         java.util.Set<String> out = new java.util.TreeSet<>();
@@ -293,7 +335,6 @@ public final class CanvasTime {
     /** Ends a stroke on `key` (null: no drawing known, nothing counted).
      *  t in seconds on a steady clock, wallMs the time of day. */
     public synchronized void penUp(double t, String key, long wallMs) {
-        lookOutside();
         if (downAt < 0) return;
         double start = downAt;
         downAt = -1;
@@ -358,8 +399,10 @@ public final class CanvasTime {
             outsideSwitch = false;
             mergeIfSaved();
         }
-        else if (from != null && isOutside(to) && !from.equals(to) && fresh) {
-            /* saved on another drive: seen by the file's time of change */
+        else if (from != null && isOutside(to) && !from.equals(to) && fresh && !isPicture(to)) {
+            /* saved on another drive: seen by the file's time of change. Not
+               onto a picture: a photo opened as a reference may have been
+               saved there a moment ago (from Telegram, say) */
             switchFrom = from;
             switchTo = to;
             switchAt = nowMs;
@@ -367,8 +410,10 @@ public final class CanvasTime {
             outsideSwitch = isOutside(from);
             lookOutside();
         }
-        else if (isOutside(from) && to != null && !to.startsWith(":") && !isOutside(to) && fresh) {
-            /* Save As from another drive onto F:: the time comes along */
+        else if (isOutside(from) && to != null && !to.startsWith(":") && !isOutside(to) && fresh
+                 && !openedNotSaved(to, nowMs)) {
+            /* Save As from another drive onto F:: the time comes along (it
+               MOVES, so an F: drawing that was only opened must not take it) */
             switchFrom = from;
             switchTo = to;
             switchAt = nowMs;
@@ -385,6 +430,14 @@ public final class CanvasTime {
             outsideSwitch = false;
             mergeIfSaved();
         }
+    }
+
+    /** The F: file `key` was there, unchanged, well before SAI's title named
+     *  it: an existing drawing opened, so a Ctrl+S on it soon after is no Save
+     *  As. False when not known (no file seen, or no way to look). */
+    private boolean openedNotSaved(String key, long nowMs) {
+        long m = fileTime(key);
+        return m > 0 && m < nowMs - SAVE_LEAD_MS;
     }
 
     /** A file was written under SAI Drawings: `path` relative to it, "/" between folders. */
@@ -533,9 +586,18 @@ public final class CanvasTime {
                 hit = null;
                 hits = 0;
                 String name = nameOf(k).toLowerCase(Locale.ROOT);
+                /* a moved file keeps its time of change or gets a newer one;
+                   an F: file older than that (or than the gone drawing's first
+                   stroke) was there before: another drawing of the same name,
+                   and the gone one was deleted, not moved */
+                long notBefore = (m != null ? m[1] : c.first) - CLOCK_SLACK_MS;
                 if (goneNames.get(name) == 1) {
-                    for (String f : files.keySet()) {
-                        if (nameOf(f).toLowerCase(Locale.ROOT).equals(name)) { hit = f; hits++; }
+                    for (Map.Entry<String, long[]> f : files.entrySet()) {
+                        long[] v = f.getValue();
+                        if (!nameOf(f.getKey()).toLowerCase(Locale.ROOT).equals(name)) continue;
+                        if (v != null && v.length >= 2 && v[1] > 0 && v[1] < notBefore) continue;
+                        hit = f.getKey();
+                        hits++;
                     }
                 }
             }

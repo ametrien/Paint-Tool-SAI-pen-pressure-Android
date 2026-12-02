@@ -56,6 +56,9 @@ public final class SpeedSession {
     public static volatile FramePacer pacer;
     /** The pen touched since the last tick (SaiCores counts only drawing time). */
     private volatile boolean penSinceTick;
+    /** SAI wrote a file under SAI Drawings since the last tick: a busy thread
+     *  was saving, not stuck (oneCoreTick). */
+    private volatile boolean savedSinceTick;
     private SaiCores cores;
     private BusySai busy;
     private BusiestThread busiest;
@@ -149,7 +152,7 @@ public final class SpeedSession {
                 androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity)
                     .getString(CanvasTime.PREF_DRIVES, null));
             s.canvas.seeFiles(key -> {
-                String path = CanvasTime.pathOf(key, drives);
+                String path = CanvasTime.fileOf(key, drives);
                 if (path == null) return 0;
                 File f = new File(path);
                 return f.isFile() ? f.lastModified() : 0;
@@ -274,12 +277,24 @@ public final class SpeedSession {
         penSinceTick = false;
         try {
             busyTick(now, sai, all);
-            oneCoreTick(now, drew);
+            boolean saved = savedSinceTick;
+            savedSinceTick = false;
+            oneCoreTick(now, drew || saved);
             cores.tick(now, drew);
             if (appCores != null) appCores.tick();
         }
         catch (RuntimeException e) {
             header("cores: " + e);
+        }
+        /* a Save As onto another drive is seen here, off the pen's path */
+        CanvasTime ct = canvas;
+        if (ct != null) {
+            try {
+                ct.settle();
+            }
+            catch (RuntimeException e) {
+                Log.w(TAG, "time per drawing: looking for a save", e);
+            }
         }
         flush();
         if (++ticksSinceSave >= SAVE_EVERY) {
@@ -320,7 +335,8 @@ public final class SpeedSession {
     }
 
     /** One SAI thread stuck at a full core while the pen rests (BusySai.oneCore):
-     *  every core for SAI until it starts again, told and logged. */
+     *  every core for SAI until it starts again, told and logged. `drew`: the
+     *  pen touched, or SAI just saved a file (a long save is busy, not stuck). */
     private void oneCoreTick(long now, boolean drew) {
         if (busy == null || busiest == null) return;
         int top = busiest.tick(now);
@@ -358,6 +374,7 @@ public final class SpeedSession {
      *  relative to it. A new canvas saved under a name keeps its time. */
     public static void fileSaved(String path) {
         SpeedSession s = current;
+        if (s != null) s.savedSinceTick = true;
         CanvasTime ct = s == null ? null : s.canvas;
         if (ct != null) ct.fileSaved(path, System.currentTimeMillis());
     }

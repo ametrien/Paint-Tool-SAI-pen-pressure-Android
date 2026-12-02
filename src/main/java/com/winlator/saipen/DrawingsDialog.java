@@ -389,7 +389,14 @@ final class DrawingsDialog {
                 spent = new HashMap<>();
             }
             /* a .png's time (SAI's title named it after the export) is the drawing's */
-            spent = ExportedImages.foldTime(spent, pics, file -> key(DrawingIndex.entry(file, root)));
+            Map<String, CanvasTime.Canvas> raw = spent;
+            java.util.function.Function<File, String> keyOf = file -> key(DrawingIndex.entry(file, root));
+            spent = new java.util.TreeMap<>(ExportedImages.foldTime(raw, pics, keyOf));
+            /* and its own too, under its own key: its card shows it when the
+               drawing's kind is hidden (only then is the picture a card). Its
+               file is there, so it is never listed as lost */
+            for (Map.Entry<String, CanvasTime.Canvas> p : ExportedImages.pictureTime(raw, pics, keyOf).entrySet())
+                spent.putIfAbsent(p.getKey(), p.getValue());
             Map<String, CanvasTime.Canvas> sp = spent;
             Map<String, DrawingDays.Summary> sums = DrawingDays.summaries(spent, java.time.ZoneId.systemDefault());
             List<DrawingIndex.Lost> gone = lostOf(keys, v, videos, sp, l);

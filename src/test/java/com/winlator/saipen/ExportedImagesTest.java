@@ -227,4 +227,19 @@ public class ExportedImagesTest {
         assertEquals(3, out.get("a.sai2").strokes);
         assertNull(out.get("a.png"));
     }
+
+    @Test
+    public void aPictureKeepsItsOwnTimeForItsCard() {
+        /* .sai2 hidden in All drawings: the .png is a card again, with its time */
+        List<File> all = files("Cats/a.sai2", "Cats/a.png", "b.png");
+        Map<File, List<File>> pics = ExportedImages.pair(all, all);
+        Map<String, CanvasTime.Canvas> spent = new java.util.TreeMap<>();
+        spent.put("Cats/a.png", canvas(0, 0, sitting(1000, 3000, 12, 70)));
+        spent.put("Cats/a.png (!)", canvas(0, 0, sitting(8000, 9000, 1, 5)));
+        spent.put("b.png", canvas(0, 0, sitting(1, 2, 1, 1)));
+        Map<String, CanvasTime.Canvas> own = ExportedImages.pictureTime(spent, pics,
+            x -> DrawingDays.key(DrawingIndex.entry(x, ROOT).folder, x.getName()));
+        assertEquals(new HashSet<>(Arrays.asList("Cats/a.png")), own.keySet());
+        assertEquals(13, own.get("Cats/a.png").strokes);
+    }
 }

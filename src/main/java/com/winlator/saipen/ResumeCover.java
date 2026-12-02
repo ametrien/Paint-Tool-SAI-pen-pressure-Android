@@ -70,21 +70,33 @@ public final class ResumeCover {
 
     /** Activity.onPause(), before the GL view's onPause(): the picture up. */
     public void onPause() {
+        /* read[0]: the picture; gaveUp[0]: onPause stopped waiting, so a
+         * picture read after that is thrown away at once (under `lock`) */
+        final Object lock = new Object();
         final Bitmap[] read = {null};
+        final boolean[] gaveUp = {false};
         final CountDownLatch done = new CountDownLatch(1);
         view.queueEvent(() -> {
+            Bitmap b = null;
             try {
                 GLRenderer.Frame f = renderer.readFrame();
                 if (f != null) {
+                    /* turned in place: no second full-screen array */
                     int[] argb = glToArgb(f.pixels, f.width, f.height);
-                    read[0] = Bitmap.createBitmap(argb, f.width, f.height, Bitmap.Config.ARGB_8888);
-                    read[0].setHasAlpha(false);
+                    b = Bitmap.createBitmap(argb, f.width, f.height, Bitmap.Config.ARGB_8888);
+                    b.setHasAlpha(false);
                 }
             }
             catch (Throwable t) {
                 Log.w(TAG, "resume cover: the picture could not be read", t);
             }
             finally {
+                synchronized (lock) {
+                    if (gaveUp[0]) {
+                        if (b != null) b.recycle();
+                    }
+                    else read[0] = b;
+                }
                 done.countDown();
             }
         });
@@ -96,7 +108,13 @@ public final class ResumeCover {
         catch (InterruptedException e) {
             inTime = false;
         }
-        Bitmap b = inTime ? read[0] : null;
+        Bitmap b;
+        synchronized (lock) {
+            /* ready just after the wait ran out: still used */
+            b = read[0];
+            if (b == null && !inTime) gaveUp[0] = true;
+        }
+        inTime = inTime || b != null;
         if (state.onPause(b != null)) {
             if (b != null) {
                 Bitmap old = bitmap;
@@ -149,18 +167,23 @@ public final class ResumeCover {
      * glReadPixels' RGBA bytes, read as little-endian ints (R in the low
      * byte), rows from the bottom up: to Android's ARGB ints, rows from the
      * top down, every pixel opaque (the GL frame's alpha is whatever the X
-     * windows held, often 0: SAI would be see-through).
+     * windows held, often 0: SAI would be see-through). In place: `gl` is
+     * turned and returned (a full screen is ~10 MB; no second copy).
      */
     static int[] glToArgb(int[] gl, int width, int height) {
-        int[] out = new int[width * height];
-        for (int y = 0; y < height; y++) {
-            int from = (height - 1 - y) * width, to = y * width;
+        for (int y = 0; y < (height + 1) / 2; y++) {
+            int top = y * width, bottom = (height - 1 - y) * width;
             for (int x = 0; x < width; x++) {
-                int v = gl[from + x];
-                out[to + x] = 0xFF000000 | ((v & 0xFF) << 16) | (v & 0xFF00) | ((v >>> 16) & 0xFF);
+                int a = gl[top + x], b = gl[bottom + x];
+                gl[top + x] = argb(b);
+                if (top != bottom) gl[bottom + x] = argb(a);
             }
         }
-        return out;
+        return gl;
+    }
+
+    private static int argb(int v) {
+        return 0xFF000000 | ((v & 0xFF) << 16) | (v & 0xFF00) | ((v >>> 16) & 0xFF);
     }
 
     /**

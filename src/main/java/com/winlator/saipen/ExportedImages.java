@@ -204,6 +204,30 @@ public final class ExportedImages {
     }
 
     /**
+     * Each picture's own time, under its own key (its " (!)" key added in):
+     * for its card when its drawing's kind is hidden and the picture shows
+     * as a card of its own (cards). Pictures with no time are left out.
+     */
+    public static Map<String, CanvasTime.Canvas> pictureTime(Map<String, CanvasTime.Canvas> spent,
+                                                             Map<File, List<File>> pictures,
+                                                             java.util.function.Function<File, String> keyOf) {
+        Map<String, CanvasTime.Canvas> out = new java.util.TreeMap<>();
+        for (List<File> pics : pictures.values()) {
+            for (File pic : pics) {
+                String key = keyOf.apply(pic);
+                List<CanvasTime.Canvas> its = new ArrayList<>();
+                for (String k : timeKeys(key)) {
+                    CanvasTime.Canvas c = spent.get(k);
+                    if (c != null) its.add(c);
+                }
+                CanvasTime.Canvas t = mergedTime(null, its);
+                if (t != null) out.put(key, t);
+            }
+        }
+        return out;
+    }
+
+    /**
      * `spent` (CanvasTime's keys) as All drawings shows it: each drawing
      * with a picture gets the picture's time too (mergedTime), and the
      * picture's keys go, so the time is not shown twice nor listed as lost.

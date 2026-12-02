@@ -124,15 +124,16 @@ public class BusySaiTest {
     @Test
     public void oneStuckCoreWithThePenAwayOpensEveryCoreForGood() {
         BusySai b = new BusySai(2, 2);
-        for (int i = 0; i < 10; i++) {
+        int n = (int) (BusySai.ONE_CORE_FOR_MS / 1000);
+        for (int i = 0; i < n; i++) {
             b.tick(i * 1000, 105);
             assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 99, false));
         }
-        b.tick(10_000, 105);
-        assertEquals(BusySai.Step.ONE_CORE, b.oneCore(10_000, 99, false));
+        b.tick(n * 1000, 105);
+        assertEquals(BusySai.Step.ONE_CORE, b.oneCore(n * 1000, 99, false));
         assertTrue(b.isOpen());
         assertTrue(b.isStuck());
-        for (int i = 11; i < 200; i++) {
+        for (int i = n + 1; i < 300; i++) {
             assertEquals(BusySai.Step.NONE, b.tick(i * 1000, 5));
             assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 99, false));
         }
@@ -142,11 +143,21 @@ public class BusySaiTest {
     @Test
     public void thePenOrALowerCoreStartsTheWaitAgain() {
         BusySai b = new BusySai(2, 2);
-        for (int i = 0; i < 9; i++) b.oneCore(i * 1000, 100, false);
-        assertEquals(BusySai.Step.NONE, b.oneCore(9_000, 100, true));
-        for (int i = 10; i < 19; i++) assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 100, false));
-        assertEquals(BusySai.Step.NONE, b.oneCore(19_000, 90, false));
-        assertEquals(BusySai.Step.NONE, b.oneCore(20_000, -1, false));
+        int n = (int) (BusySai.ONE_CORE_FOR_MS / 1000);
+        /* the pen, or a file SAI saved (SpeedSession passes it as `drew`) */
+        for (int i = 0; i < n - 1; i++) b.oneCore(i * 1000, 100, false);
+        assertEquals(BusySai.Step.NONE, b.oneCore((n - 1) * 1000, 100, true));
+        for (int i = n; i < 2 * n - 1; i++) assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 100, false));
+        assertEquals(BusySai.Step.NONE, b.oneCore((2 * n - 1) * 1000, 90, false));
+        assertEquals(BusySai.Step.NONE, b.oneCore(2 * n * 1000, -1, false));
         assertFalse(b.isOpen());
+    }
+
+    @Test
+    public void aLongSaveIsNoStuckCore() {
+        /* ten seconds and more at a full core while SAI saves a big canvas */
+        BusySai b = new BusySai(2, 2);
+        for (int i = 0; i <= 25; i++) assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 100, false));
+        assertFalse(b.isStuck());
     }
 }
