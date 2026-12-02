@@ -1341,7 +1341,7 @@ how it went.
 ## Tested on
 
 - **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
-- **Huion:** Kamvas Slate 11 (slow lines wobble because of the tablet's own pen, not SAI)
+- **Huion:** Kamvas Pad 12, Kamvas Slate 11 (slow lines wobble because of the tablet's own pen, not SAI)
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab Plus Gen 2
 - **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE+, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
@@ -1349,12 +1349,13 @@ how it went.
 - **Xiaomi:** Pad 7 Pro, Pad 6
 - **XP-Pen:** Magic Note Pad
 
-SAI draws with pressure on all of them (19 models, sorted by company below).
+SAI draws with pressure on all of them (20 models, sorted by company below).
 
 | Device and pen | Android | SAI build | Result | Reports |
 |---|---|---|---|---|
 | Huawei MatePad 11.5 PaperMatte |  |  | everything works | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxnbcop9ngk/) |
 | Huawei MatePad 11.5 S, Magic Pen Pro (as reported) |  |  | works flawlessly. Asked for a switch so fingers don't draw | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19t5ko27l3dpd/) |
+| Huion Kamvas Pad 12, Huion pen |  |  | works solidly so far, pen pressure works perfectly. A new tablet with no reports yet, so the user took a chance on it, and it just worked | [1](https://x.com/rin5sao2/status/2126494673028124926) |
 | Huion Kamvas Slate 11 |  |  | works, with some input lag. SAI Pen found the downloaded SAI by itself, and the user's own brushes were added fine. Slow lines wobble a lot: the user says this is the tablet itself and its pen, not SAI | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4pkpibg3cz/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tfkrglkouf6/) |
 | Lenovo Legion Tab Gen 3, Lenovo Precision Pen 2 (active) |  |  | works, no issues so far. The same licence works on both Lenovo tablets; the PC's texture files were easy to add | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | Lenovo Yoga Tab Plus Gen 2, Lenovo Precision Pen 3 (active) |  |  | works, no issues so far (same user as the Legion Tab Gen 3) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |

@@ -104,7 +104,7 @@ System ID。您只需使用已有的授权为设备另行生成一个证书，�
 - **小米（Xiaomi）：** Pad 6（Xiaomi Smart Pen 第二代）、Pad 7 Pro（Xiaomi Focus Pen）
 - **联想（Lenovo）：** Legion Tab Gen 3（Lenovo Precision Pen 2）、Yoga Tab Plus Gen 2（Lenovo Precision Pen 3）
 - **华为（Huawei）：** MatePad 11.5 PaperMatte、MatePad 11.5 S
-- **绘王（Huion）：** Kamvas Slate 11
+- **绘王（Huion）：** Kamvas Pad 12、Kamvas Slate 11
 - **友基（Ugee）：** UT2、Triopad UT3
 - **Wacom：** MovinkPad 14
 - **XP-Pen：** Magic Note Pad

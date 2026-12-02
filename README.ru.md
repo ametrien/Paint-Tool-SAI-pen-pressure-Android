@@ -117,7 +117,7 @@ System ID, а у SAI на устройстве свой. Нужен новый �
 - **Xiaomi:** Pad 6 (Xiaomi Smart Pen 2nd gen), Pad 7 Pro (Xiaomi Focus Pen)
 - **Lenovo:** Legion Tab Gen 3 (Lenovo Precision Pen 2), Yoga Tab Plus Gen 2 (Lenovo Precision Pen 3)
 - **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
-- **Huion:** Kamvas Slate 11
+- **Huion:** Kamvas Pad 12, Kamvas Slate 11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **XP-Pen:** Magic Note Pad
