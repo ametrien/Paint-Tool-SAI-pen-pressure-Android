@@ -46,6 +46,7 @@ public final class TextInputConnection extends BaseInputConnection {
             | EditorInfo.IME_ACTION_NONE;
         out.initialSelStart = 0;
         out.initialSelEnd = 0;
+        Log.i(TAG, "keyboard: a text field over SAI");
         return new TextInputConnection(view);
     }
 

@@ -275,7 +275,7 @@ index 3bb2d01..02d6a4f 100644
              cbEnableBackgroundWakelock.setVisibility(isChecked ? View.VISIBLE : View.GONE);
              if (!isChecked) cbEnableBackgroundWakelock.setChecked(false);
 diff --git a/app/src/main/java/com/winlator/XServerDisplayActivity.java b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-index 18acd68..c00fa8f 100644
+index 18acd68..f49f1ac 100644
 --- a/app/src/main/java/com/winlator/XServerDisplayActivity.java
 +++ b/app/src/main/java/com/winlator/XServerDisplayActivity.java
 @@ -115,6 +115,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
@@ -356,6 +356,15 @@ index 18acd68..c00fa8f 100644
          winHandler.stop();
          if (environment != null) environment.stopEnvironmentComponents();
          ForegroundService.stopSession(this);
+@@ -362,7 +390,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+         final GLRenderer renderer = xServerView.getRenderer();
+         switch (item.getItemId()) {
+             case R.id.menu_item_keyboard:
+-                AppUtils.showKeyboard(this);
++                showTabletKeyboard();
+                 drawerLayout.closeDrawers();
+                 break;
+             case R.id.menu_item_input_controls:
 @@ -417,7 +445,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                  showTouchpadHelpDialog();
                  break;
@@ -435,7 +444,7 @@ index 18acd68..c00fa8f 100644
          touchpadView.setFourFingersTapCallback(() -> {
              if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
          });
-@@ -629,6 +690,24 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -629,6 +690,34 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          if (MainActivity.DEBUG_MODE) rootView.addView(AppUtils.createDebugMsgTextView(this));
          AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
@@ -449,18 +458,28 @@ index 18acd68..c00fa8f 100644
 +        }
 +        /* SAI Pen: three fingers bring up the tablet's keyboard, to type a
 +         * file name in SAI (the menu's Keyboard item is a long way round) */
-+        touchpadView.setThreeFingersTapCallback(() -> AppUtils.showKeyboard(this));
++        touchpadView.setThreeFingersTapCallback(() -> showTabletKeyboard());
 +        /* SAI Pen: what each finger and pen gesture does, as set on SAI
 +         * Pen's screen (Gestures, issue #10); the defaults are the above */
 +        touchpadView.setGestures(new com.winlator.saipen.GestureActions(xServer, preferences,
-+            () -> AppUtils.showKeyboard(this),
++            () -> showTabletKeyboard(),
 +            () -> {
 +                if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
 +            }));
++    }
++
++    /* SAI Pen: the keyboard talks to the view that has the focus, so the
++     * touchpad (over SAI) takes it first: its TextInputConnection hands
++     * whole words to SAI. Without a focused view Android falls back to
++     * single keys, and Japanese and other keyboards cannot send words. */
++    private void showTabletKeyboard() {
++        touchpadView.setFocusableInTouchMode(true);
++        touchpadView.requestFocus();
++        AppUtils.showKeyboard(this);
      }
  
      private void showInputControlsDialog() {
-@@ -797,6 +876,21 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -797,6 +886,21 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
      @Override
      public boolean dispatchKeyEvent(KeyEvent event) {
@@ -482,7 +501,7 @@ index 18acd68..c00fa8f 100644
          return (!inputControlsView.onKeyEvent(event) && !winHandler.onKeyEvent(event) && xServer.keyboard.onKeyEvent(event)) ||
                 (!ExternalController.isGameController(event.getDevice()) && super.dispatchKeyEvent(event));
      }
-@@ -972,6 +1066,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -972,6 +1076,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                      execPath = null;
                  }
              }
@@ -1055,26 +1074,8 @@ index 0940581..888c6ad 100644
  
          sessionActive.set(false);
          isSessionInBackground = false;
-diff --git a/app/src/main/java/com/winlator/widget/InputControlsView.java b/app/src/main/java/com/winlator/widget/InputControlsView.java
-index c9e7090..176f5b1 100755
---- a/app/src/main/java/com/winlator/widget/InputControlsView.java
-+++ b/app/src/main/java/com/winlator/widget/InputControlsView.java
-@@ -418,6 +418,13 @@ public class InputControlsView extends View {
-         return true;
-     }
- 
-+    /* SAI Pen: the tablet's keyboard sees a text field here, so Japanese
-+     * and other keyboards can hand over whole words (saipen.TextInputConnection) */
-+    @Override
-+    public android.view.inputmethod.InputConnection onCreateInputConnection(android.view.inputmethod.EditorInfo outAttrs) {
-+        return com.winlator.saipen.TextInputConnection.create(this, outAttrs);
-+    }
-+
-     public boolean onKeyEvent(KeyEvent event) {
-         if (profile != null && event.getRepeatCount() == 0) {
-             ExternalController controller = profile.getController(event.getDeviceId());
 diff --git a/app/src/main/java/com/winlator/widget/TouchpadView.java b/app/src/main/java/com/winlator/widget/TouchpadView.java
-index 89dd3fe..1649c6b 100644
+index 89dd3fe..0727154 100644
 --- a/app/src/main/java/com/winlator/widget/TouchpadView.java
 +++ b/app/src/main/java/com/winlator/widget/TouchpadView.java
 @@ -2,8 +2,12 @@ package com.winlator.widget;
@@ -1115,7 +1116,7 @@ index 89dd3fe..1649c6b 100644
  import com.winlator.xserver.XServer;
  
  public class TouchpadView extends View implements View.OnCapturedPointerListener {
-@@ -39,7 +58,64 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -39,7 +58,72 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private boolean scrolling = false;
      private final XServer xServer;
      private Runnable fourFingersTapCallback;
@@ -1177,10 +1178,18 @@ index 89dd3fe..1649c6b 100644
 +            if (zoomPacer.busy()) postDelayed(this, 20);
 +        }
 +    };
++
++    /* SAI Pen: the tablet's keyboard sees a text field here, so Japanese
++     * and other keyboards can hand over whole words (saipen.TextInputConnection).
++     * This view, as it lies over SAI; the input controls view is hidden. */
++    @Override
++    public android.view.inputmethod.InputConnection onCreateInputConnection(android.view.inputmethod.EditorInfo outAttrs) {
++        return com.winlator.saipen.TextInputConnection.create(this, outAttrs);
++    }
  
      public TouchpadView(Context context, XServer xServer, boolean capturePointerOnExternalMouse) {
          super(context);
-@@ -51,6 +127,106 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -51,6 +135,106 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          setFocusableInTouchMode(capturePointerOnExternalMouse);
          updateXform(AppUtils.getScreenWidth(), AppUtils.getScreenHeight(), xServer.screenInfo.width, xServer.screenInfo.height);
  
@@ -1287,7 +1296,7 @@ index 89dd3fe..1649c6b 100644
          if (capturePointerOnExternalMouse) {
              setOnCapturedPointerListener(this);
              setOnClickListener(view -> {
-@@ -73,6 +249,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -73,6 +257,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      protected void onSizeChanged(int w, int h, int oldw, int oldh) {
          super.onSizeChanged(w, h, oldw, oldh);
          updateXform(w, h, xServer.screenInfo.width, xServer.screenInfo.height);
@@ -1295,7 +1304,7 @@ index 89dd3fe..1649c6b 100644
      }
  
      private void updateXform(int outerWidth, int outerHeight, int innerWidth, int innerHeight) {
-@@ -87,6 +264,14 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -87,6 +272,14 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          else XForm.makeScale(xform, invAspect, invAspect);
      }
  
@@ -1310,7 +1319,7 @@ index 89dd3fe..1649c6b 100644
      private class Finger {
          private int x;
          private int y;
-@@ -97,7 +282,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -97,7 +290,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          private final long touchTime;
  
          public Finger(float x, float y) {
@@ -1319,7 +1328,7 @@ index 89dd3fe..1649c6b 100644
              this.x = this.startX = this.lastX = (int)transformedPoint[0];
              this.y = this.startY = this.lastY = (int)transformedPoint[1];
              touchTime = System.currentTimeMillis();
-@@ -106,7 +291,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -106,7 +299,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          public void update(float x, float y) {
              lastX = this.x;
              lastY = this.y;
@@ -1328,7 +1337,7 @@ index 89dd3fe..1649c6b 100644
              this.x = (int)transformedPoint[0];
              this.y = (int)transformedPoint[1];
          }
-@@ -127,34 +312,161 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -127,34 +320,161 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
              return Mathf.roundPoint(dy);
          }
  
@@ -1492,7 +1501,7 @@ index 89dd3fe..1649c6b 100644
                      if (isEnabled()) xServer.injectPointerMove((int)transformedPoint[0], (int)transformedPoint[1]);
                  }
                  else {
-@@ -192,23 +504,278 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -192,23 +512,278 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return true;
      }
  
@@ -1774,7 +1783,7 @@ index 89dd3fe..1649c6b 100644
                      fourFingersTapCallback.run();
                  }
                  break;
-@@ -224,29 +791,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -224,29 +799,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
  
          Finger finger2 = numFingers == 2 ? findSecondFinger(finger1) : null;
          if (finger2 != null) {
@@ -1810,7 +1819,7 @@ index 89dd3fe..1649c6b 100644
          }
  
          if (!scrolling && numFingers <= 2 && !skipPointerMove) {
-@@ -295,19 +845,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -295,19 +853,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          if (isEnabled() && pointerButtonLeftEnabled && !xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT)) {
              xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
              fingerPointerButtonLeft = finger;
@@ -1843,7 +1852,7 @@ index 89dd3fe..1649c6b 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
                  fingerPointerButtonLeft = null;
              }, 30);
-@@ -317,6 +880,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -317,6 +888,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private void releasePointerButtonRight(final Finger finger) {
          if (isEnabled() && pointerButtonRightEnabled && finger == fingerPointerButtonRight && xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_RIGHT)) {
              postDelayed(() -> {
@@ -1853,7 +1862,7 @@ index 89dd3fe..1649c6b 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_RIGHT);
                  fingerPointerButtonRight = null;
              }, 30);
-@@ -343,6 +909,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -343,6 +917,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          this.pointerButtonRightEnabled = pointerButtonRightEnabled;
      }
  
@@ -1864,7 +1873,7 @@ index 89dd3fe..1649c6b 100644
      public void setFourFingersTapCallback(Runnable fourFingersTapCallback) {
          this.fourFingersTapCallback = fourFingersTapCallback;
      }
-@@ -356,6 +926,25 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -356,6 +934,25 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      }
  
      public boolean onExternalMouseEvent(MotionEvent event) {
@@ -1890,7 +1899,7 @@ index 89dd3fe..1649c6b 100644
          boolean handled = false;
          if (isEnabled() && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
              int actionButton = event.getActionButton();
-@@ -379,7 +968,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -379,7 +976,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                      handled = true;
                      break;
                  case MotionEvent.ACTION_HOVER_MOVE:
