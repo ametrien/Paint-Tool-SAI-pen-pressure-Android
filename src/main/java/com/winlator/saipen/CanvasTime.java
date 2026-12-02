@@ -37,9 +37,19 @@ import java.util.TreeMap;
  * Drawings on another drive (2026-12-02, the owner: a drawing saved outside
  * F:, drawn on, then moved to F: lost all its time): SAI's title names the
  * drive, "My Computer / Download (D:) / art / x.sai2", kept under the
- * drive and path, "D:/art/x.sai2" (isOutside). All drawings shows only F:,
+ * drive and path, "D:/art/x.sai2" (isOutside). SAI's title names such a
+ * file as a Windows path too, "G:\\Pictures\\x.sai2" (the owner's
+ * canvas-time.txt, 2026-12-02: SAI Pen before this kept those under
+ * ":G:\\Pictures\\x.sai2", as if unsaved; parse turns them into
+ * "G:/Pictures/x.sai2"). All drawings shows only F:,
  * so such time has no card of its own and is never listed as lost; it waits
  * for the file to come to F:, and then joins it:
+ * - A new canvas (or a picture opened in SAI) saved on another drive: the
+ *   title turns to a name not seen before in this SAI start, and that
+ *   file's time of change (seeFiles: nothing watches other drives) is
+ *   within MERGE_MS of it. The time moves, as for a save onto F:; a
+ *   picture opened as a reference keeps its old time of change and takes
+ *   nothing. From an F: drawing, the history is copied, as for F: to F:.
  * - Save As from SAI onto F:: the title turns from the other drive to a
  *   name not in SAI's title before in this SAI start, and that file is
  *   written within MERGE_MS. The time MOVES (not copied, as between two F:
@@ -61,6 +71,9 @@ public final class CanvasTime {
     public static final String FILE = "canvas-time.txt";
     static final String HEADER = "# SAI Pen time per drawing: key, strokes, seconds, first and last stroke (ms)";
     static final long MERGE_MS = 15_000;
+    /** Preference: Winlator's drives setting SAI was last started with
+     *  (drives), for finding files on other drives. */
+    public static final String PREF_DRIVES = "saipen_sai_drives";
 
     public static final class Canvas {
         public int strokes;
@@ -109,8 +122,11 @@ public final class CanvasTime {
     private final java.util.Set<String> seenKeys = new java.util.HashSet<>();
     /** The pending title change is a Save As of a saved drawing: copy, not move. */
     private boolean copySwitch;
-    /** The pending title change is a Save As from another drive onto F:. */
+    /** The pending title change is a Save As from another drive: no Rename. */
     private boolean outsideSwitch;
+    /** The time of change of an other-drive key's file (ms; 0 if none or
+     *  not known), as SAI Pen sees the drive: how a save there is noticed. */
+    private java.util.function.ToLongFunction<String> fileTimes;
 
     /** A new canvas SAI saved under a name: "NewCanvas1" became "hand.sai2"
      *  at `atMs`. The timelapse packer (TimelapseVideo) files a session of
@@ -145,6 +161,8 @@ public final class CanvasTime {
         String rest = title.substring(dash + 3).trim();
         if (rest.endsWith("(*)")) rest = rest.substring(0, rest.length() - 3).trim();
         if (rest.isEmpty()) return null;
+        java.util.regex.Matcher win = java.util.regex.Pattern.compile("^([A-Za-z]):\\\\(.*)$").matcher(rest);
+        if (win.matches()) return fromWindowsPath(win.group(1).charAt(0), win.group(2));
         int drive = rest.indexOf("(F:)");
         if (drive < 0) {
             java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\(([A-Za-z]):\\)").matcher(rest);
@@ -154,6 +172,60 @@ public final class CanvasTime {
             return path == null ? null : Character.toUpperCase(m.group(1).charAt(0)) + ":/" + path;
         }
         return pathAfter(rest, drive + 4);
+    }
+
+    /** "G:\\Pictures\\x.sai2" as a key: "G:/Pictures/x.sai2", or "x.sai2" on F:. */
+    private static String fromWindowsPath(char letter, String rest) {
+        StringBuilder path = new StringBuilder();
+        for (String part : rest.split("[\\\\/]")) {
+            String p = part.trim();
+            if (p.isEmpty()) continue;
+            if (path.length() > 0) path.append('/');
+            path.append(p);
+        }
+        if (path.length() == 0) return null;
+        char d = Character.toUpperCase(letter);
+        return d == 'F' ? path.toString() : d + ":/" + path;
+    }
+
+    /** A key as an older SAI Pen wrote it: ":G:\\Pictures\\x.sai2" (a file on
+     *  another drive taken for an unsaved canvas) to "G:/Pictures/x.sai2". */
+    static String upgradeKey(String key) {
+        if (key.length() > 4 && key.charAt(0) == ':' && key.charAt(2) == ':' && key.charAt(3) == '\\'
+            && Character.isLetter(key.charAt(1))) {
+            String k = fromWindowsPath(key.charAt(1), key.substring(4));
+            if (k != null) return k;
+        }
+        return key;
+    }
+
+    /** How SAI Pen sees other drives' files: key to time of change (ms), 0
+     *  when there is none or the drive is not known. */
+    public synchronized void seeFiles(java.util.function.ToLongFunction<String> times) {
+        fileTimes = times;
+        lookOutside();
+    }
+
+    /** A title change onto another drive waits for that file to be written:
+     *  its time of change, read now, settles it (mergeIfSaved). */
+    private void lookOutside() {
+        if (fileTimes == null || switchAt < 0 || !isOutside(switchTo)) return;
+        long m;
+        try {
+            m = fileTimes.applyAsLong(switchTo);
+        }
+        catch (RuntimeException e) {
+            return;
+        }
+        if (m <= 0) return;
+        savedName = switchTo;
+        savedAt = m;
+        mergeIfSaved();
+    }
+
+    /** SAI is closing: a save onto another drive waiting to be seen, now. */
+    public synchronized void settle() {
+        lookOutside();
     }
 
     /** The folders and file after the drive in SAI's title, "/" between. */
@@ -221,6 +293,7 @@ public final class CanvasTime {
     /** Ends a stroke on `key` (null: no drawing known, nothing counted).
      *  t in seconds on a steady clock, wallMs the time of day. */
     public synchronized void penUp(double t, String key, long wallMs) {
+        lookOutside();
         if (downAt < 0) return;
         double start = downAt;
         downAt = -1;
@@ -277,13 +350,22 @@ public final class CanvasTime {
         if (from != null && to != null && !from.equals(to)) switchAt = -1;
         if (from != null) seenKeys.add(from);
         if (to != null) seenKeys.add(to);
-        if (from != null && from.startsWith(":") && to != null && !to.startsWith(":")) {
+        if (from != null && from.startsWith(":") && to != null && !to.startsWith(":") && !isOutside(to)) {
             switchFrom = from;
             switchTo = to;
             switchAt = nowMs;
             copySwitch = false;
             outsideSwitch = false;
             mergeIfSaved();
+        }
+        else if (from != null && isOutside(to) && !from.equals(to) && fresh) {
+            /* saved on another drive: seen by the file's time of change */
+            switchFrom = from;
+            switchTo = to;
+            switchAt = nowMs;
+            copySwitch = !from.startsWith(":") && !isOutside(from);
+            outsideSwitch = isOutside(from);
+            lookOutside();
         }
         else if (isOutside(from) && to != null && !to.startsWith(":") && !isOutside(to) && fresh) {
             /* Save As from another drive onto F:: the time comes along */
@@ -538,7 +620,7 @@ public final class CanvasTime {
                         s.end = Long.parseLong(f[3]);
                         s.strokes = Integer.parseInt(f[4]);
                         s.seconds = Double.parseDouble(f[5]);
-                        canvases.computeIfAbsent(f[1], k -> new Canvas()).sessions.add(s);
+                        canvases.computeIfAbsent(upgradeKey(f[1]), k -> new Canvas()).sessions.add(s);
                     }
                     catch (NumberFormatException ignored) {
                     }
@@ -548,7 +630,7 @@ public final class CanvasTime {
             if (f[0].equals("@file")) {
                 if (f.length >= 4) {
                     try {
-                        marks.put(f[1], new long[] {Long.parseLong(f[2]), Long.parseLong(f[3])});
+                        marks.put(upgradeKey(f[1]), new long[] {Long.parseLong(f[2]), Long.parseLong(f[3])});
                     }
                     catch (NumberFormatException ignored) {
                     }
@@ -567,11 +649,13 @@ public final class CanvasTime {
             }
             if (f.length < 5) continue;
             try {
-                Canvas c = canvases.computeIfAbsent(f[0], k -> new Canvas());
-                c.strokes = Integer.parseInt(f[1]);
-                c.seconds = Double.parseDouble(f[2]);
-                c.first = Long.parseLong(f[3]);
-                c.last = Long.parseLong(f[4]);
+                /* two lines may be one drawing now (upgradeKey): they add up */
+                Canvas row = new Canvas();
+                row.strokes = Integer.parseInt(f[1]);
+                row.seconds = Double.parseDouble(f[2]);
+                row.first = Long.parseLong(f[3]);
+                row.last = Long.parseLong(f[4]);
+                canvases.computeIfAbsent(upgradeKey(f[0]), k -> new Canvas()).add(row);
             }
             catch (NumberFormatException ignored) {
             }

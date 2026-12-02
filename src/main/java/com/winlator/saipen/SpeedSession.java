@@ -140,6 +140,19 @@ public final class SpeedSession {
         s.stats = DrawingStats.load(s.statsFile);
         s.canvasFile = new File(activity.getFilesDir(), CanvasTime.FILE);
         s.canvas = CanvasTime.load(s.canvasFile);
+        {
+            /* a drawing saved on another drive is noticed by its file's
+               time of change, through the drive letters SAI runs with */
+            java.util.Map<Character, String> drives = CanvasTime.drives(
+                androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity)
+                    .getString(CanvasTime.PREF_DRIVES, null));
+            s.canvas.seeFiles(key -> {
+                String path = CanvasTime.pathOf(key, drives);
+                if (path == null) return 0;
+                File f = new File(path);
+                return f.isFile() ? f.lastModified() : 0;
+            });
+        }
         s.cores = new SaiCores(new File("/proc"), SaiProcessWatch.commOf(exeName),
                                FastCores.find(new File("/sys/devices/system/cpu")),
                                SaiCores.readMode(activity.getFilesDir()), SaiCores::taskset, s::header);
@@ -484,7 +497,10 @@ public final class SpeedSession {
         s.log.finish(SystemClock.uptimeMillis());
         if (s.samples != null && s.busy != null)
             s.samples.finish(SystemClock.uptimeMillis(), clock(), s.busy.fullMs(), s.busy.longestFullMs());
-        if (s.canvas != null) s.canvas.cancel();
+        if (s.canvas != null) {
+            s.canvas.settle();
+            s.canvas.cancel();
+        }
         if (s.stats != null) s.stats.cancel();
         s.saveStats();
         if (s.file != null) {

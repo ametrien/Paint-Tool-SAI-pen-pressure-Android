@@ -2368,8 +2368,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
      *  Drawings/...) moves onto its F: key at once, into `moved`. */
     private java.util.Map<String, long[]> outsideFiles(CanvasTime ct, File folder, java.util.Map<String, String> moved) {
         java.util.Map<String, long[]> out = new java.util.HashMap<>();
+        String setting = prefs.getString(CanvasTime.PREF_DRIVES, null);
         Container c = container;
-        java.util.Map<Character, String> drives = CanvasTime.drives(c == null ? null : c.getDrives());
+        if (setting == null && c != null) setting = c.getDrives();
+        java.util.Map<Character, String> drives = CanvasTime.drives(setting);
         if (drives.isEmpty()) return out;
         for (String key : ct.outsideKeys()) {
             String path = CanvasTime.pathOf(key, drives);
@@ -2632,6 +2634,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         Log.i(TAG, "drives: " + removable.size() + " SD card(s) or USB drive(s) as H: on " + removable);
         container.setDrives(SaiLocator.drives(saiDir.getPath(), AppUtils.DIRECTORY_DOWNLOADS, storage.getPath(),
             SaiPenSetup.drawingsFolder().getPath(), gallery.getPath(), removable));
+        /* where SAI's drive letters lead, for time on drawings saved outside F: (CanvasTime) */
+        prefs.edit().putString(CanvasTime.PREF_DRIVES, container.getDrives()).apply();
         container.setScreenSize(wineScreenSize());
         /* No Microsoft components: SAI draws with GDI and needs none of the
          * DirectX parts, Visual C++ runtimes or Windows Media decoder, and

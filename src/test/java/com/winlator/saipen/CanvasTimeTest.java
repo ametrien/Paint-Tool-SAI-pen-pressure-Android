@@ -20,6 +20,11 @@ public class CanvasTimeTest {
         assertEquals("C:/x.sai2", CanvasTime.key(SAI + " - My Computer / (C:) / x.sai2"));
         assertEquals("D:/art/x y.sai2", CanvasTime.key(SAI + " - My Computer / Download (D:) / art / x y.sai2 (*)"));
         assertNull("a drive and no file", CanvasTime.key(SAI + " - My Computer / Download (D:)"));
+        /* the form the owner's SAI showed (2026-12-02) */
+        assertEquals("G:/Pictures/Telegram/sessstace.sai2",
+                     CanvasTime.key(SAI + " - G:\\Pictures\\Telegram\\sessstace.sai2 (*)"));
+        assertEquals("comics/x.sai2", CanvasTime.key(SAI + " - F:\\comics\\x.sai2"));
+        assertNull(CanvasTime.key(SAI + " - G:\\"));
         assertNull(CanvasTime.key("Open"));
         assertNull(CanvasTime.key(null));
     }
@@ -381,5 +386,97 @@ public class CanvasTimeTest {
         t.follow(files("y.sai2", 5000L, 777L));
         assertEquals(1, t.get("D:/x.sai2").strokes);
         assertNull(t.get("y.sai2"));
+    }
+
+    /* ---- the owner's chain (2026-12-02): new canvas, saved on G:, then onto F: ---- */
+
+    static java.util.function.ToLongFunction<String> times(java.util.Map<String, Long> m) {
+        return k -> m.getOrDefault(k, 0L);
+    }
+
+    @Test
+    public void oldUnsavedLookingKeysOfOtherDrivesAreUpgraded() {
+        CanvasTime t = new CanvasTime();
+        t.parse(CanvasTime.HEADER + "\n"
+            + ":G:\\Pictures\\x.sai2\t3\t30\t1000\t2000\n"
+            + "G:/Pictures/x.sai2\t2\t20\t500\t3000\n"
+            + ":NewCanvas1\t1\t5\t10\t10\n"
+            + "@session\t:G:\\Pictures\\x.sai2\t1000\t2000\t3\t30\n"
+            + "@file\t:G:\\Pictures\\x.sai2\t5\t6\n");
+        CanvasTime.Canvas c = t.get("G:/Pictures/x.sai2");
+        assertEquals(5, c.strokes);
+        assertEquals(50.0, c.seconds, 0.01);
+        assertEquals(500, c.first);
+        assertEquals(3000, c.last);
+        assertEquals(1, c.sessions.size());
+        assertNull(t.get(":G:\\Pictures\\x.sai2"));
+        assertEquals(1, t.get(":NewCanvas1").strokes);
+        assertTrue(t.serialize().contains("@file\tG:/Pictures/x.sai2\t5\t6\n"));
+    }
+
+    @Test
+    public void aNewCanvasSavedOnAnotherDriveThenOntoFKeepsEverything() {
+        java.util.Map<String, Long> files = new java.util.HashMap<>();
+        CanvasTime t = new CanvasTime();
+        t.seeFiles(times(files));
+        t.titleChanged(null, ":NewCanvas9", 1);
+        t.penDown(0); t.penUp(10, ":NewCanvas9", 1000);
+        t.penDown(11); t.penUp(12, ":NewCanvas9", 2000);
+        /* Save As onto G:: the title changes, then the file is written */
+        t.titleChanged(":NewCanvas9", "G:/Pictures/Telegram/s.sai2", 100_000);
+        assertEquals(2, t.get(":NewCanvas9").strokes);
+        files.put("G:/Pictures/Telegram/s.sai2", 101_000L);
+        t.penDown(20); t.penUp(21, "G:/Pictures/Telegram/s.sai2", 110_000);
+        assertNull(t.get(":NewCanvas9"));
+        assertEquals(3, t.get("G:/Pictures/Telegram/s.sai2").strokes);
+        assertEquals("s.sai2", t.savedAs("NewCanvas9", 0));
+        /* then Save As onto F: */
+        t.titleChanged("G:/Pictures/Telegram/s.sai2", "s.sai2", 200_000);
+        t.fileSaved("s.sai2", 200_500);
+        assertNull(t.get("G:/Pictures/Telegram/s.sai2"));
+        assertEquals(3, t.get("s.sai2").strokes);
+    }
+
+    @Test
+    public void aSaveOnAnotherDriveIsSeenWhenSaiCloses() {
+        java.util.Map<String, Long> files = new java.util.HashMap<>();
+        CanvasTime t = new CanvasTime();
+        t.seeFiles(times(files));
+        t.penDown(0); t.penUp(10, ":NewCanvas1", 1000);
+        t.titleChanged(":NewCanvas1", "D:/x.sai2", 50_000);
+        files.put("D:/x.sai2", 49_000L);                     // written just before the title changed
+        t.settle();
+        assertEquals(1, t.get("D:/x.sai2").strokes);
+    }
+
+    @Test
+    public void aPictureOpenedAsAReferenceTakesNothing() {
+        java.util.Map<String, Long> files = new java.util.HashMap<>();
+        files.put("G:/DCIM/IMG_1.jpg", 5_000L);              // taken long before
+        CanvasTime t = new CanvasTime();
+        t.seeFiles(times(files));
+        t.penDown(0); t.penUp(10, ":NewCanvas1", 1000);
+        t.titleChanged(":NewCanvas1", "G:/DCIM/IMG_1.jpg", 900_000);
+        t.penDown(20); t.penUp(21, "G:/DCIM/IMG_1.jpg", 901_000);
+        t.settle();
+        assertEquals(1, t.get(":NewCanvas1").strokes);
+        assertEquals(1, t.get("G:/DCIM/IMG_1.jpg").strokes);
+        /* drawn on the picture, then saved as a drawing onto F:: it comes along */
+        t.titleChanged("G:/DCIM/IMG_1.jpg", "redraw.sai2", 950_000);
+        t.fileSaved("redraw.sai2", 951_000);
+        assertEquals(1, t.get("redraw.sai2").strokes);
+        assertNull(t.get("G:/DCIM/IMG_1.jpg"));
+    }
+
+    @Test
+    public void anFDrawingSavedOnAnotherDriveIsCopied() {
+        java.util.Map<String, Long> files = new java.util.HashMap<>();
+        CanvasTime t = new CanvasTime();
+        t.seeFiles(times(files));
+        t.penDown(0); t.penUp(10, "art.sai2", 1000);
+        files.put("D:/art.sai2", 60_000L);
+        t.titleChanged("art.sai2", "D:/art.sai2", 60_500);
+        assertEquals(1, t.get("art.sai2").strokes);
+        assertEquals(1, t.get("D:/art.sai2").strokes);
     }
 }
