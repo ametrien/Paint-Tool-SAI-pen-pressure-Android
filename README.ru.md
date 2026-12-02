@@ -1,6 +1,6 @@
 # SAI Pen для Android: PaintTool SAI с нажимом S Pen
 
-[English](README.md) · **Русский** · [中文](README.zh-CN.md)
+[English](README.md) · **Русский** · [中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 [![release](https://img.shields.io/github/v/release/ametrien/Paint-Tool-SAI-pen-pressure-Android?include_prereleases&sort=semver)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest)
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
