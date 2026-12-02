@@ -137,7 +137,7 @@ SAI は Windows 用のソフトです。SAI Pen は、SAI が Android で暮ら�
 
 ユーザーの皆さんが、以下のような端末で SAI Pen を試してくださっています：
 
-- **Samsung：** Galaxy Tab S6 Lite、Galaxy Tab S8、Galaxy Tab S8 Ultra、Galaxy Tab S9 FE+、
+- **Samsung：** Galaxy Tab S6 Lite、Galaxy Tab S8、Galaxy Tab S8 Ultra、Galaxy Tab S9 FE、Galaxy Tab S9 FE+、
   Galaxy Tab S11、Galaxy S24 Ultra、Galaxy S25 Ultra、Galaxy S26 Ultra
 - **Xiaomi：** Pad 6（Xiaomi Smart Pen 第2世代）、Pad 7 Pro（Xiaomi Focus Pen）
 - **Lenovo：** Legion Tab Gen 3（Lenovo Precision Pen 2）、Yoga Tab Plus Gen 2（Lenovo Precision Pen 3）

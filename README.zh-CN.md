@@ -99,7 +99,7 @@ System ID。您只需使用已有的授权为设备另行生成一个证书，�
 
 用户已在以下设备上测试过 SAI Pen：
 
-- **三星（Samsung）：** Galaxy Tab S6 Lite、Galaxy Tab S8、Galaxy Tab S8 Ultra、Galaxy Tab S9 FE+、
+- **三星（Samsung）：** Galaxy Tab S6 Lite、Galaxy Tab S8、Galaxy Tab S8 Ultra、Galaxy Tab S9 FE、Galaxy Tab S9 FE+、
   Galaxy Tab S11、Galaxy S24 Ultra、Galaxy S25 Ultra、Galaxy S26 Ultra
 - **小米（Xiaomi）：** Pad 6（Xiaomi Smart Pen 第二代）、Pad 7 Pro（Xiaomi Focus Pen）
 - **联想（Lenovo）：** Legion Tab Gen 3（Lenovo Precision Pen 2）、Yoga Tab Plus Gen 2（Lenovo Precision Pen 3）

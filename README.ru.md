@@ -112,7 +112,7 @@ System ID, а у SAI на устройстве свой. Нужен новый �
 
 Пользователи проверили SAI Pen на таких устройствах, как:
 
-- **Samsung:** Galaxy Tab S6 Lite, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy Tab S9 FE+,
+- **Samsung:** Galaxy Tab S6 Lite, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+,
   Galaxy Tab S11, Galaxy S24 Ultra, Galaxy S25 Ultra, Galaxy S26 Ultra
 - **Xiaomi:** Pad 6 (Xiaomi Smart Pen 2nd gen), Pad 7 Pro (Xiaomi Focus Pen)
 - **Lenovo:** Legion Tab Gen 3 (Lenovo Precision Pen 2), Yoga Tab Plus Gen 2 (Lenovo Precision Pen 3)
