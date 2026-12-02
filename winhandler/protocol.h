@@ -37,8 +37,16 @@ enum {
     WH_PROGRAM_EXIT = 102,
     /* app -> us: Bring SAI back (on-screen keys, gestures): SAI's window to
      * the whole screen whatever was done to it (wh_bring_back_step) */
-    WH_BRING_BACK_SAI = 103
+    WH_BRING_BACK_SAI = 103,
+    /* app -> us: text the tablet's keyboard has finished (Japanese, Chinese,
+     * accents...), typed into SAI as Unicode characters (wh_read_text) */
+    WH_TYPE_TEXT = 104
 };
+
+/* TYPE_TEXT: int n, then n UTF-16LE units. The app's 256-byte buffer holds
+ * at most this many after the code and the count; longer text comes in
+ * several requests (SaiPenRequests.typeText splits it). */
+#define WH_TEXT_MAX ((WH_REQUEST_MAX - 1 - 4) / 2)
 
 /* ---- reading a request -------------------------------------------------- */
 
@@ -123,6 +131,16 @@ static inline int wh_read_mouse(struct wh_reader *r, struct wh_mouse *m)
     m->wheel = wh_read_i16(r);
     m->feedback = wh_read_u8(r) == 1;
     return len == 10 && r->pos <= r->len;
+}
+
+/* TYPE_TEXT: the units into out (room for WH_TEXT_MAX); how many, or -1 if
+ * the count is out of range or runs past the datagram */
+static inline int wh_read_text(struct wh_reader *r, uint16_t out[WH_TEXT_MAX])
+{
+    int32_t n = wh_read_i32(r);
+    if (r->pos > r->len || n < 0 || n > WH_TEXT_MAX || !wh_has(r, 2 * n)) { r->pos = r->len + 1; return -1; }
+    for (int i = 0; i < n; i++) out[i] = (uint16_t)wh_read_i16(r);
+    return n;
 }
 
 /* ---- packing an answer ------------------------------------------------- */

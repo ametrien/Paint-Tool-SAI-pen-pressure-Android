@@ -13,6 +13,8 @@ public final class SaiPenRequests {
     static final byte RESTORE_SAI = 101;
     /** protocol.h WH_BRING_BACK_SAI */
     static final byte BRING_BACK_SAI = 103;
+    /** protocol.h WH_TYPE_TEXT */
+    static final byte TYPE_TEXT = 104;
     /** WinHandler.CLIENT_PORT: winhandler.exe listens here */
     private static final int CLIENT_PORT = 7946;
 
@@ -50,6 +52,25 @@ public final class SaiPenRequests {
     public static void bringBackSai() {
         WinHandler h = current.get();
         if (h != null) bringBackSai(h);
+    }
+
+    /**
+     * Types text into SAI as Unicode characters (Japanese and other text the
+     * tablet's keyboard has finished: saipen.TextInputConnection). In pieces
+     * that fit one request, in order: winhandler.exe types each as it comes.
+     */
+    public static void typeText(String text) {
+        WinHandler h = current.get();
+        if (h == null || !h.initReceived || text == null) return;
+        for (String piece : com.winlator.saipen.TypedText.pieces(text, com.winlator.saipen.TypedText.MAX_UNITS)) {
+            h.addAction(() -> {
+                h.sendData.rewind();
+                h.sendData.put(TYPE_TEXT);
+                h.sendData.putInt(piece.length());
+                for (int i = 0; i < piece.length(); i++) h.sendData.putShort((short) piece.charAt(i));
+                h.sendPacket(CLIENT_PORT);
+            });
+        }
     }
 
     /** This SAI session's: set when the session starts (SaiSession). */

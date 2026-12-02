@@ -243,6 +243,43 @@ static void test_close_sai(void)
     CHECK(wh_close_step(1, 0, 0) == WH_CLOSE_NOTHING, "disabled with no dialog to show: nothing");
 }
 
+static void test_type_text(void)
+{
+    /* SaiPenRequests.typeText: byte 104, int n, n UTF-16LE units */
+    CHECK(WH_TYPE_TEXT == 104, "TYPE_TEXT is 104, as SaiPenRequests.TYPE_TEXT");
+    CHECK(WH_TEXT_MAX == 125, "at most 125 units fit the 256-byte buffer");
+    uint16_t out[WH_TEXT_MAX];
+
+    struct req q; r_start(&q, WH_TYPE_TEXT);
+    const uint16_t kanji[] = { 0x65E5, 0x672C, 0xD83C, 0xDFA8 };   /* 日本 and an emoji, a surrogate pair */
+    r_i32(&q, 4); for (int i = 0; i < 4; i++) r_i16(&q, kanji[i]);
+    struct wh_reader r = reader(&q);
+    int n = wh_read_text(&r, out);
+    CHECK(n == 4 && out[0] == 0x65E5 && out[1] == 0x672C && out[2] == 0xD83C && out[3] == 0xDFA8,
+          "TYPE_TEXT: kanji and a surrogate pair read back unit by unit");
+
+    r_start(&q, WH_TYPE_TEXT); r_i32(&q, WH_TEXT_MAX);
+    for (int i = 0; i < WH_TEXT_MAX; i++) r_i16(&q, 0x3042);
+    r = reader(&q);
+    CHECK(wh_read_text(&r, out) == WH_TEXT_MAX && out[WH_TEXT_MAX - 1] == 0x3042, "TYPE_TEXT: a full request of 125 units");
+
+    r_start(&q, WH_TYPE_TEXT); r_i32(&q, WH_TEXT_MAX + 1);
+    r = reader(&q);
+    CHECK(wh_read_text(&r, out) == -1, "TYPE_TEXT: more than fits is refused");
+
+    r_start(&q, WH_TYPE_TEXT); r_i32(&q, -3);
+    r = reader(&q);
+    CHECK(wh_read_text(&r, out) == -1, "TYPE_TEXT: a negative count is refused");
+
+    r_start(&q, WH_TYPE_TEXT); r_i32(&q, 3); r_i16(&q, 0x41);
+    struct wh_reader shortr = { q.d, q.pos, 1 };
+    CHECK(wh_read_text(&shortr, out) == -1, "TYPE_TEXT: a count past the datagram's end is refused");
+
+    r_start(&q, WH_TYPE_TEXT); r_i32(&q, 0);
+    r = reader(&q);
+    CHECK(wh_read_text(&r, out) == 0, "TYPE_TEXT: empty text is nothing to type");
+}
+
 static void test_program_exit(void)
 {
     unsigned char out[WH_PROGRAM_EXIT_SIZE];
@@ -272,6 +309,7 @@ int main(void)
     test_close_sai();
     test_restore_sai();
     test_program_exit();
+    test_type_text();
     printf("%d winhandler protocol case(s), %d failure(s)\n", cases, failures);
     return failures ? 1 : 0;
 }
