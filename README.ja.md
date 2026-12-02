@@ -60,12 +60,16 @@ SAI は Windows 用のソフトです。SAI Pen は、SAI が Android で暮ら�
    - **64bit** 版をお選びください（ファイル名が `64bit-en.zip` で終わるもの）。
    - **2026年のビルド**が必要です。**Alpha.2026.10.19** と **Preview.2026.07.02b** で動作を確認しています。
      それより古いビルドでは筆圧が効きません。
-   - **日本語で使う場合は Alpha.2026.11.20 以降**をお使いください。このビルドでは日本語のメニューも
-     テキストツールの文字も正しく表示されます。**Alpha.2026.10.19 では日本語が □□ のように表示されます**
-     （メニューもテキストも）。
+   - **SAI のメニューを日本語で表示するには**、SAI Pen の **Settings > Language > Font for Japanese text** を
+     **Noto Sans CJK JP** などにしてください（最初からそうなっています）。**Off** にすると、SAI のメニューや
+     パネルの日本語が □□ になります。どの SAI のバージョンでも同じです。
 
-     <img src="docs/images/readme/sai-japanese-10-19-vs-11-20.png" width="100%" alt="左：SAI Alpha.2026.10.19 ではメニューやパネルの日本語が □□ になる。右：Alpha.2026.11.20 ではファイル、編集、キャンバス、表示倍率などが正しく表示される">
+     <img src="docs/images/readme/sai-japanese-font-off-vs-on.png" width="100%" alt="左：Font for Japanese text が Off のとき、SAI のメニューやパネルの日本語が □□ になる。右：Noto Sans CJK JP のとき、ファイル、編集、キャンバス、表示倍率などが正しく表示される（どちらも SAI Alpha.2026.11.20）">
 
+     <img src="docs/images/readme/sai-japanese-font-setting.png" width="520" alt="SAI Pen の設定 Font for Japanese text：Noto Sans CJK JP が選ばれている。ほかに Noto Serif CJK JP、Samsung (SEC CJK JP)、Off がある">
+
+   - **テキストツールで日本語を表示するには** **Alpha.2026.11.20 以降**が必要です（それより前のビルドでは
+     □□ になります）。テキストツールのフォント一覧で **Noto Sans CJK JP** などの日本語フォントを選んでください。
    - zip ファイルは「ダウンロード」フォルダーに置いたままで大丈夫です。SAI Pen が自動で見つけて展開します。
 3. **SAI Pen を開きます。** ファイルへのアクセスを許可し、初回の準備（数分ほど、最初の一度だけ）が
    終わるのを待ってから、**Start SAI** をタップしてください。
