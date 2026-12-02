@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 5a2f248..1cede7e 100644
+index 5a2f248..e696182 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -5,14 +5,45 @@ android {
@@ -275,19 +275,21 @@ index 3bb2d01..02d6a4f 100644
              cbEnableBackgroundWakelock.setVisibility(isChecked ? View.VISIBLE : View.GONE);
              if (!isChecked) cbEnableBackgroundWakelock.setChecked(false);
 diff --git a/app/src/main/java/com/winlator/XServerDisplayActivity.java b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-index 18acd68..fe7e36f 100644
+index 18acd68..c00fa8f 100644
 --- a/app/src/main/java/com/winlator/XServerDisplayActivity.java
 +++ b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-@@ -115,6 +115,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -115,6 +115,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
      private FrameRating frameRating;
      private Runnable editInputControlsCallback;
      private Shortcut shortcut;
 +    /* SAI Pen: exit() ran (closed on purpose), onDestroy() came without it */
 +    private volatile boolean exiting, destroying;
++    /* SAI Pen: SAI's last picture while the GL view is away (ResumeCover) */
++    private com.winlator.saipen.ResumeCover resumeCover;
      private String[] graphicsDriver = {GraphicsDrivers.DEFAULT_VULKAN_DRIVER, GraphicsDrivers.DEFAULT_OPENGL_DRIVER};
      private String audioDriver = Container.DEFAULT_AUDIO_DRIVER;
      private String dxwrapper = Container.DEFAULT_DXWRAPPER;
-@@ -141,6 +143,12 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -141,6 +145,12 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
      public void onCreate(Bundle savedInstanceState) {
          AppUtils.setActivityTheme(this);
          super.onCreate(savedInstanceState);
@@ -300,7 +302,7 @@ index 18acd68..fe7e36f 100644
          AppUtils.hideSystemUI(this);
          AppUtils.keepScreenOn(this);
          setContentView(R.layout.xserver_display_activity);
-@@ -224,13 +232,19 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -224,13 +234,19 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                  if (intent.hasExtra("exec_path")) win32AppWorkarounds.applyStartupWorkarounds(FileUtils.getName(intent.getStringExtra("exec_path")));
              }
  
@@ -321,7 +323,25 @@ index 18acd68..fe7e36f 100644
  
          inputControlsManager = new InputControlsManager(this);
          xServer = new XServer(this, screenInfo);
-@@ -341,6 +355,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -318,6 +334,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+         super.onResume();
+         if (environment != null) {
+             xServerView.onResume();
++            if (resumeCover != null) resumeCover.onResume();   /* SAI Pen: SAI's picture down once drawn again */
+             environment.onResume();
+         }
+         ForegroundService.onResumeSession(this);
+@@ -329,6 +346,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+         super.onPause();
+         if (environment != null && !isInPictureInPictureMode()) {
+             environment.onPause();
++            /* SAI Pen: SAI's last picture up before the GL view stops: no black
++             * screen with only the keys when the app comes back (ResumeCover) */
++            if (resumeCover != null) resumeCover.onPause();
+             xServerView.onPause();
+         }
+     }
+@@ -341,6 +361,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
      @Override
      protected void onDestroy() {
@@ -336,22 +356,23 @@ index 18acd68..fe7e36f 100644
          winHandler.stop();
          if (environment != null) environment.stopEnvironmentComponents();
          ForegroundService.stopSession(this);
-@@ -419,6 +441,13 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -417,7 +445,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+                 showTouchpadHelpDialog();
+                 break;
              case R.id.menu_item_exit:
 -                exit();
 +                /* SAI Pen: the closing cover up and the keys away first (SaiSession) */
 +                com.winlator.saipen.SaiSession.exitCovered(this::exit);
-                 break;
++                break;
 +            case R.id.menu_item_saipen:
 +                /* SAI Pen's screen (licence, SAI folder, sharpness) is the
 +                 * launcher, which shows after a session ends */
 +                ContentDialog.confirm(this, R.string.saipen_menu_confirm,
 +                    () -> com.winlator.saipen.SaiSession.exitCovered(this::exit));
-+                break;
+                 break;
          }
          return true;
-     }
-@@ -428,6 +457,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -428,6 +463,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
      }
  
      private void exit() {
@@ -362,7 +383,7 @@ index 18acd68..fe7e36f 100644
          winHandler.stop();
          if (environment != null) environment.stopEnvironmentComponents();
  
-@@ -438,7 +471,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -438,7 +477,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
              options.startPath = FileUtils.getDirname(intent.getStringExtra("exec_path"));
              AppUtils.restartApplication(this, options);
          }
@@ -378,7 +399,7 @@ index 18acd68..fe7e36f 100644
          ForegroundService.stopSession(this);
      }
  
-@@ -508,6 +548,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -508,6 +554,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          GuestProgramLauncherComponent guestProgramLauncherComponent = new GuestProgramLauncherComponent();
  
          if (container != null) {
@@ -387,7 +408,13 @@ index 18acd68..fe7e36f 100644
              if (container.getHUDMode() == FrameRating.Mode.FULL.ordinal()) envVars.put("X11_WND_GPU_INFO", "1");
  
              String desktopName = shortcut != null || getIntent().hasExtra("exec_path") ? "nogui" : "shell";
-@@ -595,7 +637,19 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -590,12 +638,25 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+ 
+         xServer.setRenderer(renderer);
+         rootView.addView(xServerView);
++        resumeCover = com.winlator.saipen.ResumeCover.attach(xServerView);   /* SAI Pen */
+ 
+         globalCursorSpeed = preferences.getFloat("cursor_speed", 1.0f);
          capturePointerOnExternalMouse = preferences.getBoolean("capture_pointer_on_external_mouse", true);
          touchpadView = new TouchpadView(this, xServer, capturePointerOnExternalMouse);
          touchpadView.setSensitivity(globalCursorSpeed);
@@ -408,7 +435,7 @@ index 18acd68..fe7e36f 100644
          touchpadView.setFourFingersTapCallback(() -> {
              if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
          });
-@@ -629,6 +683,24 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -629,6 +690,24 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          if (MainActivity.DEBUG_MODE) rootView.addView(AppUtils.createDebugMsgTextView(this));
          AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
@@ -433,7 +460,7 @@ index 18acd68..fe7e36f 100644
      }
  
      private void showInputControlsDialog() {
-@@ -797,6 +869,21 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -797,6 +876,21 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
      @Override
      public boolean dispatchKeyEvent(KeyEvent event) {
@@ -455,7 +482,7 @@ index 18acd68..fe7e36f 100644
          return (!inputControlsView.onKeyEvent(event) && !winHandler.onKeyEvent(event) && xServer.keyboard.onKeyEvent(event)) ||
                 (!ExternalController.isGameController(event.getDevice()) && super.dispatchKeyEvent(event));
      }
-@@ -972,6 +1059,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -972,6 +1066,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                      execPath = null;
                  }
              }
@@ -530,7 +557,7 @@ index b503fc0..8700402 100644
          }
          else intent = new Intent(Intent.ACTION_VIEW, Uri.parse(path));
 diff --git a/app/src/main/java/com/winlator/renderer/GLRenderer.java b/app/src/main/java/com/winlator/renderer/GLRenderer.java
-index b144c9f..e3881d2 100644
+index b144c9f..4b68637 100644
 --- a/app/src/main/java/com/winlator/renderer/GLRenderer.java
 +++ b/app/src/main/java/com/winlator/renderer/GLRenderer.java
 @@ -59,6 +59,8 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
@@ -567,13 +594,61 @@ index b144c9f..e3881d2 100644
          if (toggleFullscreen) {
              fullscreen = !fullscreen;
              toggleFullscreen = false;
-@@ -117,9 +126,138 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -117,9 +126,186 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
              effectComposer.render();
          }
          else drawFrame();
 +        long frameEnd = android.os.SystemClock.uptimeMillis();
 +        com.winlator.saipen.SpeedSession.frame(frameStart, frameEnd);
 +        com.winlator.saipen.SpeedSession.beforeSwap(frameStart, frameEnd);
++        /* SAI Pen: a frame drawn after the app came back (ResumeCover) */
++        Runnable after = afterNextFrame;
++        if (after != null) {
++            afterNextFrame = null;
++            after.run();
++        }
++    }
++
++    /* SAI Pen: SAI's picture for ResumeCover, and the note that the view drew again */
++    private volatile Runnable afterNextFrame;
++
++    /** SAI Pen: `r` runs on the GL thread once the next frame is drawn (ResumeCover). */
++    public void afterNextFrame(Runnable r) {
++        afterNextFrame = r;
++    }
++
++    /** SAI Pen: a frame read back, RGBA bytes as little-endian ints, rows from the bottom. */
++    public static final class Frame {
++        public final int[] pixels;
++        public final int width, height;
++
++        Frame(int[] pixels, int width, int height) {
++            this.pixels = pixels;
++            this.width = width;
++            this.height = height;
++        }
++    }
++
++    /** SAI Pen: the picture on the screen now, for ResumeCover; on the GL
++     *  thread. Null without a surface (or with Winlator's screen effects). */
++    public Frame readFrame() {
++        int w = surfaceWidth, h = surfaceHeight;
++        if (w <= 0 || h <= 0 || effectComposer.hasEffects()) return null;
++        if (EGL14.eglGetCurrentSurface(EGL14.EGL_DRAW) == EGL14.EGL_NO_SURFACE) return null;
++        boolean offscreen = com.winlator.saipen.FrontBuffer.offscreen();
++        /* front buffer: the offscreen frame holds what is on the glass, whole;
++         * else the back buffer is drawn again (nothing swapped, nothing shown) */
++        if (!offscreen || offscreenFbo == 0 || offscreenW != w || offscreenH != h) drawFrame();
++        while (GLES20.glGetError() != GLES20.GL_NO_ERROR) {}   /* only this read's errors below */
++        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, offscreen ? offscreenFbo : 0);
++        ByteBuffer buf = ByteBuffer.allocateDirect(w * h * 4).order(ByteOrder.LITTLE_ENDIAN);
++        GLES20.glPixelStorei(GLES20.GL_PACK_ALIGNMENT, 4);
++        GLES20.glReadPixels(0, 0, w, h, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, buf);
++        GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, 0);
++        if (GLES20.glGetError() != GLES20.GL_NO_ERROR) return null;
++        int[] pixels = new int[w * h];
++        buf.asIntBuffer().get(pixels);
++        return new Frame(pixels, w, h);
 +    }
 +
 +    /* SAI Pen: with the front buffer the frame is drawn here, then copied
@@ -706,7 +781,7 @@ index b144c9f..e3881d2 100644
          if (viewportNeedsUpdate) {
              if (fullscreen) {
                  GLES20.glViewport(0, 0, surfaceWidth, surfaceHeight);
-@@ -128,7 +266,8 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -128,7 +314,8 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
              viewportNeedsUpdate = false;
          }
  
@@ -716,7 +791,7 @@ index b144c9f..e3881d2 100644
  
          float pointerX = 0;
          float pointerY = 0;
-@@ -138,7 +277,12 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -138,7 +325,12 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
              pointerX = Mathf.clamp(xServer.pointer.getX() * magnifierZoom - xServer.screenInfo.width * 0.5f, 0, xServer.screenInfo.width * Math.abs(1.0f - magnifierZoom));
          }
  
@@ -730,7 +805,7 @@ index b144c9f..e3881d2 100644
              float scaleY = magnifierZoom != 1.0f ? Math.abs(1.0f - magnifierZoom) : 0.5f;
              float offsetY = xServer.screenInfo.height * (screenOffsetYRelativeToCursor ? 0.25f : 0.5f);
              pointerY = Mathf.clamp(xServer.pointer.getY() * magnifierZoom - offsetY, 0, xServer.screenInfo.height * scaleY);
-@@ -146,8 +290,42 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -146,8 +338,42 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
          XForm.makeTransform(tmpXForm2, -pointerX, -pointerY, magnifierZoom, magnifierZoom, 0);
  
@@ -773,7 +848,7 @@ index b144c9f..e3881d2 100644
      }
  
      @Override
-@@ -195,7 +373,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -195,7 +421,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      private void renderCursorDrawable(Drawable drawable, int x, int y) {
          synchronized (drawable.renderLock) {
              Texture texture = drawable.getTexture();
@@ -782,7 +857,7 @@ index b144c9f..e3881d2 100644
  
              XForm.set(tmpXForm1, x, y, drawable.width * cursorScale, drawable.height * cursorScale);
              XForm.multiply(tmpXForm1, tmpXForm1, tmpXForm2);
-@@ -215,7 +393,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -215,7 +441,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      private void renderWindowDrawable(Drawable drawable, int x, int y, boolean transparent, FullscreenTransformation fullscreenTransformation) {
          synchronized (drawable.renderLock) {
              Texture texture = drawable.getTexture();
@@ -791,7 +866,7 @@ index b144c9f..e3881d2 100644
  
              if (fullscreenTransformation != null) {
                  XForm.set(tmpXForm1, fullscreenTransformation.x, fullscreenTransformation.y, fullscreenTransformation.width, fullscreenTransformation.height);
-@@ -257,6 +435,11 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -257,6 +483,11 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
          quadVertices.bind(cursorMaterial.programId);
  
          try (XLock lock = xServer.lock(XServer.Lockable.DRAWABLE_MANAGER)) {
@@ -803,7 +878,7 @@ index b144c9f..e3881d2 100644
              Window pointWindow = xServer.inputDeviceManager.getPointWindow();
              Cursor cursor = pointWindow != null ? pointWindow.attributes.getCursor() : null;
              short x = xServer.pointer.getClampedX();
-@@ -285,6 +468,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -285,6 +516,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      }
  
      private void updateScene() {
@@ -811,7 +886,7 @@ index b144c9f..e3881d2 100644
          try (XLock lock = xServer.lock(XServer.Lockable.WINDOW_MANAGER, XServer.Lockable.DRAWABLE_MANAGER)) {
              renderableWindows.clear();
              collectRenderableWindows(xServer.windowManager.rootWindow, xServer.windowManager.rootWindow.getX(), xServer.windowManager.rootWindow.getY());
-@@ -339,6 +523,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -339,6 +571,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      }
  
      private void updateWindowPosition(Window window) {
@@ -819,7 +894,7 @@ index b144c9f..e3881d2 100644
          for (RenderableWindow renderableWindow : renderableWindows) {
              if (renderableWindow.content == window.getContent()) {
                  renderableWindow.rootX = window.getRootX();
-@@ -350,6 +535,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -350,6 +583,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setCursorVisible(boolean cursorVisible) {
          this.cursorVisible = cursorVisible;
@@ -827,7 +902,7 @@ index b144c9f..e3881d2 100644
          xServerView.requestRender();
      }
  
-@@ -363,6 +549,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -363,6 +597,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setCursorScale(float cursorScale) {
          this.cursorScale = cursorScale;
@@ -835,7 +910,7 @@ index b144c9f..e3881d2 100644
      }
  
      public int getCursorColor() {
-@@ -372,14 +559,24 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -372,14 +607,24 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      public void setCursorColor(int cursorColor) {
          this.cursorBackColor = cursorColor;
          this.cursorForeColor = ColorUtils.calculateLuminance(cursorColor) < 0.5f ? 0xffffff : 0x000000;
@@ -860,7 +935,7 @@ index b144c9f..e3881d2 100644
          xServerView.requestRender();
      }
  
-@@ -389,6 +586,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -389,6 +634,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setForceWindowsFullscreen(boolean forceWindowsFullscreen) {
          this.forceWindowsFullscreen = forceWindowsFullscreen;
@@ -868,7 +943,7 @@ index b144c9f..e3881d2 100644
      }
  
      public boolean isFullscreen() {
-@@ -401,6 +599,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -401,6 +647,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setMagnifierZoom(float magnifierZoom) {
          this.magnifierZoom = magnifierZoom;
