@@ -2343,7 +2343,9 @@ public class SaiLauncherActivity extends AppCompatActivity {
             File file = new File(getFilesDir(), CanvasTime.FILE);
             CanvasTime ct = CanvasTime.load(file);
             java.util.Map<String, String> moved = new java.util.HashMap<>();
-            if (ct.follow(now, moved) && !ct.saveIfChanged(file)) Log.w(TAG, "start screen: time per drawing not saved");
+            java.util.Map<String, long[]> outside = outsideFiles(ct, folder, moved);
+            if ((ct.follow(now, moved, outside) || !moved.isEmpty()) && !ct.saveIfChanged(file))
+                Log.w(TAG, "start screen: time per drawing not saved");
             if (!moved.isEmpty()) {
                 /* what was decided by hand for a drawing goes along with it */
                 File linksFile = new File(getFilesDir(), DrawingLinks.FILE);
@@ -2358,6 +2360,37 @@ public class SaiLauncherActivity extends AppCompatActivity {
         catch (RuntimeException e) {
             Log.w(TAG, "start screen: following renamed drawings", e);
         }
+    }
+
+    /** Drawings SAI had open on another drive (CanvasTime.isOutside): is
+     *  each file still there, by the drive letters SAI last ran with. One
+     *  that is SAI Drawings itself under another letter (E:/Documents/SAI
+     *  Drawings/...) moves onto its F: key at once, into `moved`. */
+    private java.util.Map<String, long[]> outsideFiles(CanvasTime ct, File folder, java.util.Map<String, String> moved) {
+        java.util.Map<String, long[]> out = new java.util.HashMap<>();
+        Container c = container;
+        java.util.Map<Character, String> drives = CanvasTime.drives(c == null ? null : c.getDrives());
+        if (drives.isEmpty()) return out;
+        for (String key : ct.outsideKeys()) {
+            String path = CanvasTime.pathOf(key, drives);
+            if (path == null) continue;
+            File f = new File(path);
+            String inside = drawingKey(folder, f);
+            if (inside == null) {
+                /* through a link (G:) or a second path to the same place */
+                try {
+                    inside = drawingKey(folder.getCanonicalFile(), f.getCanonicalFile());
+                }
+                catch (java.io.IOException | RuntimeException ignored) {
+                }
+            }
+            if (inside != null) {
+                if (ct.move(key, inside)) moved.put(key, inside);
+                continue;
+            }
+            out.put(key, f.isFile() ? new long[] {f.length(), f.lastModified()} : new long[0]);
+        }
+        return out;
     }
 
     static String drawingKey(File drawingsFolder, File drawing) {

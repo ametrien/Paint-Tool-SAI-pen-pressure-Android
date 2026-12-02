@@ -17,7 +17,9 @@ public class CanvasTimeTest {
         assertEquals("comics/page 1/a b.sai2", CanvasTime.key(SAI + " - My Computer / (F:) / comics / page 1 / a b.sai2 (*)"));
         assertEquals(":NewCanvas1", CanvasTime.key(SAI + " - NewCanvas1 (*)"));
         assertNull(CanvasTime.key(SAI));
-        assertNull(CanvasTime.key(SAI + " - My Computer / (C:) / x.sai2"));
+        assertEquals("C:/x.sai2", CanvasTime.key(SAI + " - My Computer / (C:) / x.sai2"));
+        assertEquals("D:/art/x y.sai2", CanvasTime.key(SAI + " - My Computer / Download (D:) / art / x y.sai2 (*)"));
+        assertNull("a drive and no file", CanvasTime.key(SAI + " - My Computer / Download (D:)"));
         assertNull(CanvasTime.key("Open"));
         assertNull(CanvasTime.key(null));
     }
@@ -235,5 +237,149 @@ public class CanvasTimeTest {
         assertEquals(1, back.get("new.sai2").strokes);
         for (String line : text.split("\n"))
             if (line.startsWith("@file")) assertEquals("shorter than a drawing's line", 4, line.split("\t").length);
+    }
+
+    /* ---- drawings on another drive (2026-12-02) ---- */
+
+    @Test
+    public void otherDrivesAreKeptApartFromF() {
+        assertTrue(CanvasTime.isOutside("D:/art/x.sai2"));
+        assertFalse(CanvasTime.isOutside("x.sai2"));
+        assertFalse(CanvasTime.isOutside(":NewCanvas1"));
+        assertFalse(CanvasTime.isOutside("D:/"));
+        assertFalse(CanvasTime.isOutside(null));
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "D:/x.sai2", 1000);
+        assertEquals(1, t.get("D:/x.sai2").strokes);
+        assertEquals(java.util.Collections.singleton("D:/x.sai2"), t.outsideKeys());
+        /* survives a save and load */
+        CanvasTime back = new CanvasTime();
+        back.parse(t.serialize());
+        assertEquals(1, back.get("D:/x.sai2").strokes);
+    }
+
+    @Test
+    public void winlatorsDrivesAndWhereAKeyIs() {
+        java.util.Map<Character, String> d = CanvasTime.drives(
+            "S:/data/saiD:/storage/emulated/0/DownloadE:/storage/emulated/0F:/storage/emulated/0/Documents/SAI Drawings");
+        assertEquals("/storage/emulated/0/Download", d.get('D'));
+        assertEquals("/storage/emulated/0", d.get('E'));
+        assertEquals("/storage/emulated/0/Documents/SAI Drawings", d.get('F'));
+        assertEquals("/storage/emulated/0/Download/art/x.sai2", CanvasTime.pathOf("D:/art/x.sai2", d));
+        assertNull("no such drive now", CanvasTime.pathOf("H:/x.sai2", d));
+        assertTrue(CanvasTime.drives(null).isEmpty());
+    }
+
+    @Test
+    public void saveAsFromAnotherDriveOntoFMovesTheTime() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "D:/x.sai2", 1000);
+        t.titleChanged("D:/x.sai2", "x.sai2", 50_000);
+        t.fileSaved("x.sai2", 51_000);
+        assertNull("moved, not copied: shown nowhere else", t.get("D:/x.sai2"));
+        assertEquals(1, t.get("x.sai2").strokes);
+        assertNull("not a new canvas named: nothing for the timelapse", t.savedAs("D:/x.sai2", 0));
+        /* the next stroke goes on in the same sitting, on the F: file */
+        t.penDown(12); t.penUp(13, "x.sai2", 2000);
+        assertEquals(2, t.get("x.sai2").strokes);
+        assertEquals(13.0, t.get("x.sai2").seconds, 0.01);
+    }
+
+    @Test
+    public void switchingToAnFTabThatWasOpenMovesNothing() {
+        CanvasTime t = new CanvasTime();
+        t.titleChanged(null, "x.sai2", 1);
+        t.titleChanged("x.sai2", "D:/x.sai2", 2);
+        t.penDown(0); t.penUp(10, "D:/x.sai2", 1000);
+        t.titleChanged("D:/x.sai2", "x.sai2", 50_000);
+        t.fileSaved("x.sai2", 51_000);                         // Ctrl+S on the F: one
+        assertEquals(1, t.get("D:/x.sai2").strokes);
+        assertNull(t.get("x.sai2"));
+    }
+
+    static java.util.Map<String, long[]> gone(String... keys) {
+        java.util.Map<String, long[]> m = new java.util.HashMap<>();
+        for (String k : keys) m.put(k, new long[0]);
+        return m;
+    }
+
+    @Test
+    public void movedInAFileManagerBySizeAndTime() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "D:/x.sai2", 1000);
+        /* noted while still there */
+        assertTrue(t.follow(files("a.sai2", 1L, 2L), null, files("D:/x.sai2", 5000L, 777L)));
+        java.util.Map<String, String> moved = new java.util.HashMap<>();
+        /* now gone; on F: under another name, same size and time */
+        assertTrue(t.follow(files("a.sai2", 1L, 2L, "comics/renamed.sai2", 5000L, 777L), moved, gone("D:/x.sai2")));
+        assertNull(t.get("D:/x.sai2"));
+        assertEquals(1, t.get("comics/renamed.sai2").strokes);
+        assertEquals("comics/renamed.sai2", moved.get("D:/x.sai2"));
+        assertFalse(t.serialize().contains("D:/x.sai2"));
+    }
+
+    @Test
+    public void movedInAFileManagerByName() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "D:/art/redraw.sai2", 1000);
+        /* never noted (the drive was not known), or the time of change moved */
+        t.follow(files("comics/Redraw.sai2", 4000L, 9L, "b.sai2", 1L, 2L), null, gone("D:/art/redraw.sai2"));
+        assertNull(t.get("D:/art/redraw.sai2"));
+        assertEquals(1, t.get("comics/Redraw.sai2").strokes);
+    }
+
+    @Test
+    public void movedThenDrawnOnBeforeTheStartScreenSawIt() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "D:/x.sai2", 1000);
+        t.penDown(100); t.penUp(101, "x.sai2", 9000);         // drawn on F: after the move
+        t.follow(files("x.sai2", 5L, 6L), null, gone("D:/x.sai2"));
+        assertNull(t.get("D:/x.sai2"));
+        CanvasTime.Canvas c = t.get("x.sai2");
+        assertEquals(2, c.strokes);
+        assertEquals(1000, c.first);
+        assertEquals(9000, c.last);
+    }
+
+    @Test
+    public void aMoveIsOnlyFollowedWhenItIsSure() {
+        CanvasTime t = new CanvasTime();
+        /* still there: copied to F:, both are drawings of their own */
+        t.penDown(0); t.penUp(10, "D:/kept.sai2", 1000);
+        t.follow(files("kept.sai2", 1L, 2L), null, files("D:/kept.sai2", 5L, 6L));
+        assertEquals(1, t.get("D:/kept.sai2").strokes);
+        assertNull(t.get("kept.sai2"));
+        /* the drive not known now (a card taken out): left alone */
+        t.penDown(20); t.penUp(21, "H:/card.sai2", 1000);
+        t.follow(files("card.sai2", 1L, 2L), null, gone());
+        assertEquals(1, t.get("H:/card.sai2").strokes);
+        /* two F: files of that name: nobody guesses */
+        t.penDown(30); t.penUp(31, "D:/twin.sai2", 1000);
+        t.follow(files("a/twin.sai2", 1L, 2L, "b/twin.sai2", 3L, 4L), null, gone("D:/twin.sai2"));
+        assertEquals(1, t.get("D:/twin.sai2").strokes);
+        /* two gone drawings of one name, one F: file: which one? */
+        t.penDown(40); t.penUp(41, "D:/pair.sai2", 1000);
+        t.penDown(50); t.penUp(51, "E:/pair.sai2", 1000);
+        t.follow(files("pair.sai2", 1L, 2L), null, gone("D:/pair.sai2", "E:/pair.sai2"));
+        assertEquals(1, t.get("D:/pair.sai2").strokes);
+        assertEquals(1, t.get("E:/pair.sai2").strokes);
+        assertNull(t.get("pair.sai2"));
+        /* an F: drawing of that name with a past of its own: another drawing */
+        t.penDown(60); t.penUp(61, "old.sai2", 500);
+        t.penDown(70); t.penUp(71, "D:/old.sai2", 3000);
+        t.follow(files("old.sai2", 1L, 2L), null, gone("D:/old.sai2"));
+        assertEquals(1, t.get("D:/old.sai2").strokes);
+        assertEquals(1, t.get("old.sai2").strokes);
+    }
+
+    @Test
+    public void otherDrivesAreNotFollowedAsFRenames() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "D:/x.sai2", 1000);
+        t.follow(files(), null, files("D:/x.sai2", 5000L, 777L));
+        /* the old follow, without other drives: a size-and-time twin on F: takes nothing */
+        t.follow(files("y.sai2", 5000L, 777L));
+        assertEquals(1, t.get("D:/x.sai2").strokes);
+        assertNull(t.get("y.sai2"));
     }
 }

@@ -213,7 +213,8 @@ public final class DrawingIndex {
         for (java.util.Map.Entry<String, CanvasTime.Canvas> e : time.entrySet()) {
             String k = e.getKey();
             CanvasTime.Canvas c = e.getValue();
-            if (k.startsWith(":") || c == null || c.strokes <= 0 || fileKeys.contains(k)) continue;
+            /* an unsaved canvas, or one on another drive: not lost, never on F: */
+            if (k.startsWith(":") || CanvasTime.isOutside(k) || c == null || c.strokes <= 0 || fileKeys.contains(k)) continue;
             int slash = k.lastIndexOf('/');
             Lost l = new Lost(slash < 0 ? k : k.substring(slash + 1));
             l.timeKey = k;

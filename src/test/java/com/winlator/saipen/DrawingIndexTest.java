@@ -176,4 +176,18 @@ public class DrawingIndexTest {
         Drawing empty = new Drawing("e", "fox", "fox");
         assertNull(DrawingIndex.timelapseFor(fox, Arrays.asList(empty)));
     }
+
+    @Test
+    public void timeOnAnotherDriveIsNotLost() {
+        java.util.Map<String, CanvasTime.Canvas> time = new java.util.HashMap<>();
+        for (String k : new String[] {"D:/away.sai2", ":NewCanvas1", "gone.sai2", "here.sai2"}) {
+            CanvasTime.Canvas c = new CanvasTime.Canvas();
+            c.strokes = 3;
+            time.put(k, c);
+        }
+        List<DrawingIndex.Lost> lost = DrawingIndex.lost(
+            new java.util.HashSet<>(Arrays.asList("here.sai2")), time, new ArrayList<>());
+        assertEquals(1, lost.size());
+        assertEquals("gone.sai2", lost.get(0).timeKey);
+    }
 }

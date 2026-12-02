@@ -17,7 +17,7 @@ import java.util.TreeMap;
  * open canvas: "PaintTool SAI Ver.2 (64bit) ... - My Computer /  (F:) /
  * comics / page.sai2 (*)". Drive F: is Documents/SAI Drawings, so the key is
  * "comics/page.sai2". A canvas never saved (or on another drive) has only its
- * name in the title; it is kept under ":" + the name ("/NewCanvas1"), and its
+ * name in the title; it is kept under ":" + the name (":NewCanvas1"), and its
  * time moves to the file when SAI saves it under a new name: the title turns
  * from that name to a file within MERGE_MS of the file being written. A tab
  * switch changes the title too but writes no file, so it moves nothing.
@@ -33,6 +33,27 @@ import java.util.TreeMap;
  *   size and its time of change. follow() is given the files under SAI
  *   Drawings now; a drawing whose file is gone moves to the one file with no
  *   time of its own that has exactly the size and time its file last had.
+ *
+ * Drawings on another drive (2026-12-02, the owner: a drawing saved outside
+ * F:, drawn on, then moved to F: lost all its time): SAI's title names the
+ * drive, "My Computer / Download (D:) / art / x.sai2", kept under the
+ * drive and path, "D:/art/x.sai2" (isOutside). All drawings shows only F:,
+ * so such time has no card of its own and is never listed as lost; it waits
+ * for the file to come to F:, and then joins it:
+ * - Save As from SAI onto F:: the title turns from the other drive to a
+ *   name not in SAI's title before in this SAI start, and that file is
+ *   written within MERGE_MS. The time MOVES (not copied, as between two F:
+ *   files): it is shown nowhere else, and a second Save As of the same
+ *   file later would add the same strokes twice.
+ * - Moved in a file manager, with SAI closed: follow() is told, for each
+ *   drive that can be found, whether the file is still there (and its size
+ *   and time of change). A file that is gone moves to the F: file with the
+ *   size and time it last had; failing that, to the only F: file of the
+ *   same name. One that is still there was copied, not moved: it keeps its
+ *   time. See follow for the cases it leaves alone.
+ * - The same file through another drive letter (E: is the whole storage,
+ *   so E:/Documents/SAI Drawings/x.sai2 is F:/x.sai2): the start screen
+ *   moves its time onto the F: key (move).
  *
  * No Android types: the JVM tests run it as it is.
  */
@@ -88,6 +109,8 @@ public final class CanvasTime {
     private final java.util.Set<String> seenKeys = new java.util.HashSet<>();
     /** The pending title change is a Save As of a saved drawing: copy, not move. */
     private boolean copySwitch;
+    /** The pending title change is a Save As from another drive onto F:. */
+    private boolean outsideSwitch;
 
     /** A new canvas SAI saved under a name: "NewCanvas1" became "hand.sai2"
      *  at `atMs`. The timelapse packer (TimelapseVideo) files a session of
@@ -124,17 +147,71 @@ public final class CanvasTime {
         if (rest.isEmpty()) return null;
         int drive = rest.indexOf("(F:)");
         if (drive < 0) {
-            if (rest.contains(":)")) return null;           /* another drive: not under SAI Drawings */
-            return ":" + rest;
+            java.util.regex.Matcher m = java.util.regex.Pattern.compile("\\(([A-Za-z]):\\)").matcher(rest);
+            if (!m.find()) return ":" + rest;
+            /* another drive: "D:/art/x.sai2", kept apart from SAI Drawings */
+            String path = pathAfter(rest, m.end());
+            return path == null ? null : Character.toUpperCase(m.group(1).charAt(0)) + ":/" + path;
         }
+        return pathAfter(rest, drive + 4);
+    }
+
+    /** The folders and file after the drive in SAI's title, "/" between. */
+    private static String pathAfter(String rest, int from) {
         StringBuilder path = new StringBuilder();
-        for (String part : rest.substring(drive + 4).split("/")) {
+        for (String part : rest.substring(from).split("/")) {
             String p = part.trim();
             if (p.isEmpty()) continue;
             if (path.length() > 0) path.append('/');
             path.append(p);
         }
         return path.length() == 0 ? null : path.toString();
+    }
+
+    /** A key of a drawing on another drive than F: ("D:/art/x.sai2"). A
+     *  key under SAI Drawings never has a colon (Windows allows none in a
+     *  name), and an unsaved canvas's starts with one. */
+    public static boolean isOutside(String key) {
+        return key != null && key.length() > 3 && key.charAt(1) == ':' && key.charAt(2) == '/'
+            && Character.isLetter(key.charAt(0));
+    }
+
+    /** The file's name alone, its drive and folders left out. */
+    static String nameOf(String key) {
+        int slash = key.lastIndexOf('/');
+        return slash < 0 ? key : key.substring(slash + 1);
+    }
+
+    /** Winlator's drives setting ("S:/a/sD:/dlF:/x", Container.drivesIterator
+     *  reads it the same way) as letter to folder. */
+    public static Map<Character, String> drives(String setting) {
+        Map<Character, String> out = new TreeMap<>();
+        if (setting == null) return out;
+        int colon = setting.indexOf(':');
+        while (colon > 0) {
+            int next = setting.indexOf(':', colon + 1);
+            String path = setting.substring(colon + 1, next > 0 ? next - 1 : setting.length());
+            out.put(Character.toUpperCase(setting.charAt(colon - 1)), path);
+            colon = next;
+        }
+        return out;
+    }
+
+    /** Where an other-drive key's file is on the device ("D:/art/x.sai2"
+     *  to ".../Download/art/x.sai2"), or null when the drive is not known
+     *  now (an SD card taken out, say). */
+    public static String pathOf(String key, Map<Character, String> drives) {
+        if (!isOutside(key)) return null;
+        String root = drives.get(Character.toUpperCase(key.charAt(0)));
+        if (root == null || root.isEmpty()) return null;
+        return (root.endsWith("/") ? root : root + "/") + key.substring(3);
+    }
+
+    /** The keys of drawings on other drives that have time. */
+    public synchronized java.util.Set<String> outsideKeys() {
+        java.util.Set<String> out = new java.util.TreeSet<>();
+        for (String k : canvases.keySet()) if (isOutside(k)) out.add(k);
+        return out;
     }
 
     public synchronized void penDown(double t) {
@@ -205,14 +282,25 @@ public final class CanvasTime {
             switchTo = to;
             switchAt = nowMs;
             copySwitch = false;
+            outsideSwitch = false;
             mergeIfSaved();
         }
-        else if (from != null && !from.startsWith(":") && to != null && !to.startsWith(":")
-                 && !from.equals(to) && fresh) {
+        else if (isOutside(from) && to != null && !to.startsWith(":") && !isOutside(to) && fresh) {
+            /* Save As from another drive onto F:: the time comes along */
+            switchFrom = from;
+            switchTo = to;
+            switchAt = nowMs;
+            copySwitch = false;
+            outsideSwitch = true;
+            mergeIfSaved();
+        }
+        else if (from != null && !from.startsWith(":") && !isOutside(from) && to != null && !to.startsWith(":")
+                 && !isOutside(to) && !from.equals(to) && fresh) {
             switchFrom = from;
             switchTo = to;
             switchAt = nowMs;
             copySwitch = true;
+            outsideSwitch = false;
             mergeIfSaved();
         }
     }
@@ -243,8 +331,14 @@ public final class CanvasTime {
         }
         Canvas from = canvases.remove(switchFrom);
         if (from != null) canvases.computeIfAbsent(switchTo, k -> new Canvas()).add(from);
-        renames.add(new Rename(switchFrom.substring(1), switchTo, savedAt));
-        while (renames.size() > KEEP_RENAMES) renames.remove(0);
+        if (outsideSwitch) {
+            marks.remove(switchFrom);
+        }
+        else {
+            /* a new canvas named: its timelapse frames may say the old name */
+            renames.add(new Rename(switchFrom.substring(1), switchTo, savedAt));
+            while (renames.size() > KEEP_RENAMES) renames.remove(0);
+        }
         dirty = true;
         if (switchFrom.equals(lastKey)) lastKey = switchTo;
         switchAt = savedAt = -1;
@@ -273,14 +367,34 @@ public final class CanvasTime {
      * running count would write over the move). True if anything changed.
      */
     public synchronized boolean follow(Map<String, long[]> files) {
-        return follow(files, null);
+        return follow(files, null, null);
     }
 
     /** As above; each move made goes into `moved` (old key to new), if given. */
     public synchronized boolean follow(Map<String, long[]> files, Map<String, String> moved) {
-        boolean changed = false;
+        return follow(files, moved, null);
+    }
+
+    /**
+     * As above, and drawings on other drives: `outside` has each such key
+     * whose drive is known now, with its file's {size, time of change}, or
+     * an empty array when the file is not there any more. A key left out
+     * (its drive unknown: a card taken out) is left alone, as is one whose
+     * file is still there: a copy on F: is another drawing from then on.
+     * A file that is gone joins (followOutside):
+     * - the one F: file with exactly the size and time it last had, or else
+     * - the one F: file with the same name (a move to another storage can
+     *   change the time of change), and only when no other gone drawing
+     *   has that name too;
+     * and, either way, only when the F: file has no time of its own from
+     * before the last stroke on the gone one (drawn on after the move is
+     * fine; a drawing with a past of its own is another one of that name).
+     */
+    public synchronized boolean follow(Map<String, long[]> files, Map<String, String> moved,
+                                       Map<String, long[]> outside) {
+        boolean changed = outside != null && followOutside(files, moved, outside);
         for (String k : new java.util.ArrayList<>(canvases.keySet())) {
-            if (k.startsWith(":") || files.containsKey(k)) continue;
+            if (k.startsWith(":") || isOutside(k) || files.containsKey(k)) continue;
             long[] m = marks.get(k);
             if (m == null) continue;
             String hit = null;
@@ -298,7 +412,7 @@ public final class CanvasTime {
             changed = true;
         }
         for (String k : canvases.keySet()) {
-            long[] v = files.get(k);
+            long[] v = isOutside(k) ? (outside == null ? null : outside.get(k)) : files.get(k);
             if (v == null || v.length < 2) continue;
             long[] m = marks.get(k);
             if (m == null || m[0] != v[0] || m[1] != v[1]) {
@@ -308,6 +422,51 @@ public final class CanvasTime {
         }
         if (marks.keySet().retainAll(canvases.keySet())) changed = true;
         if (changed) dirty = true;
+        return changed;
+    }
+
+    private boolean followOutside(Map<String, long[]> files, Map<String, String> moved,
+                                  Map<String, long[]> outside) {
+        java.util.List<String> gone = new java.util.ArrayList<>();
+        Map<String, Integer> goneNames = new java.util.HashMap<>();
+        for (String k : canvases.keySet()) {
+            long[] v = outside.get(k);
+            if (!isOutside(k) || v == null || v.length >= 2) continue;
+            gone.add(k);
+            goneNames.merge(nameOf(k).toLowerCase(Locale.ROOT), 1, Integer::sum);
+        }
+        boolean changed = false;
+        for (String k : gone) {
+            Canvas c = canvases.get(k);
+            long[] m = marks.get(k);
+            String hit = null;
+            int hits = 0;
+            if (m != null) {
+                for (Map.Entry<String, long[]> f : files.entrySet()) {
+                    long[] v = f.getValue();
+                    if (v != null && v.length >= 2 && v[0] == m[0] && v[1] == m[1]) { hit = f.getKey(); hits++; }
+                }
+            }
+            if (hits != 1) {
+                hit = null;
+                hits = 0;
+                String name = nameOf(k).toLowerCase(Locale.ROOT);
+                if (goneNames.get(name) == 1) {
+                    for (String f : files.keySet()) {
+                        if (nameOf(f).toLowerCase(Locale.ROOT).equals(name)) { hit = f; hits++; }
+                    }
+                }
+            }
+            if (hits != 1) continue;
+            Canvas there = canvases.get(hit);
+            if (there != null && there.first > 0 && there.first < c.last) continue;
+            if (there == null) canvases.put(hit, canvases.remove(k));
+            else there.add(canvases.remove(k));
+            marks.remove(k);
+            if (k.equals(lastKey)) lastKey = hit;
+            if (moved != null) moved.put(k, hit);
+            changed = true;
+        }
         return changed;
     }
 
