@@ -84,6 +84,7 @@
     <string name="saipen_video_done">Сохранено в «Документы/SAI Drawings/Timelapses»:\n%1$s</string>
     <string name="saipen_video_failed">Видео не получилось: %1$s</string>
     <string name="saipen_video_skipped">Без видео, ничего не нарисовано: %1$s</string>
+    <string name="saipen_video_skipped_unnamed">Без видео, ничего не нарисовано.</string>
     <string name="saipen_frame_when">Новый кадр:</string>
     <string name="saipen_frame_every_stroke">после каждого штриха</string>
     <string name="saipen_tl_space_auto">Место для кадров во время рисования: Авто, сколько помещается, сейчас %1$s (четверть от %2$s свободных)</string>
@@ -522,11 +523,9 @@
     <string name="saipen_whats_new_title">Что нового в SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Все жесты и многое другое: «О SAI Pen» внизу этого экрана.</string>
     <string-array name="saipen_whats_new">
-        <item>На странице рисунка видна картинка, сохранённая рядом с ним (name.png у name.sai2), с кнопкой «Поделиться».</item>
-        <item>Таймлапсом можно поделиться прямо со страницы рисунка.</item>
-        <item>Время рисования считается и для рисунков на других дисках (G: и других) и переходит за ними, когда их сохраняют на F:.</item>
-        <item>Если одна часть SAI 30 секунд держит целое ядро, пока перо лежит (так SAI зависал раньше), SAI Pen отдаёт SAI все ядра и говорит об этом, чтобы SAI не завис. Увидишь сообщение - сохрани рисунок.</item>
-        <item>Нет чёрного экрана после выключения и включения экрана и при выходе из SAI.</item>
-        <item>«Нет» в окне выхода SAI больше не закрывает экран заглушкой.</item>
+        <item>Японский, китайский и корейский с клавиатуры планшета (касание тремя пальцами): выберите слово в строке клавиатуры, и оно появится в SAI - в инструменте «Текст» или в имени файла.</item>
+        <item>Слово появляется в SAI, когда его выбираешь. Пока печатаешь, оно видно только в строке клавиатуры.</item>
+        <item>Для японского в инструменте «Текст» нужна SAI Alpha.2026.11.20 или новее и японский шрифт из его списка, например Noto Sans CJK JP.</item>
+        <item>Японские меню SAI показывают квадратики, если в Settings, Language пункт Font for Japanese text выключен (Off). С Noto Sans CJK JP (стоит сначала) всё видно.</item>
     </string-array>
 </resources>

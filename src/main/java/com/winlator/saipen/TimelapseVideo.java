@@ -81,6 +81,22 @@ public final class TimelapseVideo {
     }
 
     /** What makeAll did. */
+    /**
+     * Drawing names for a message, comma-separated. A name with '?' in it is
+     * left out: the DLL writes each character outside plain ASCII (a Japanese
+     * name such as 新規キャンバス1) as '?', and Windows file names cannot
+     * hold '?', so such a name is always a garbled one. "" when none is left.
+     */
+    public static String shownNames(List<String> names) {
+        StringBuilder b = new StringBuilder();
+        if (names == null) return "";
+        for (String n : names) {
+            if (n == null || n.isEmpty() || n.indexOf('?') >= 0) continue;
+            b.append(b.length() > 0 ? ", " : "").append(n);
+        }
+        return b.toString();
+    }
+
     public static final class Made {
         /** The drawings' videos made or joined again. */
         public final List<File> videos = new ArrayList<>();

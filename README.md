@@ -284,7 +284,7 @@ screen with the settings.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.5.7</summary>
+> <summary>What's new, 0.4.19 to 0.5.8</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -373,6 +373,9 @@ screen with the settings.
 >   shares it or the timelapse. Time per drawing also counts drawings on other drives. If one part
 >   of SAI keeps a core busy while the pen rests (how SAI froze before), SAI gets every core and
 >   keeps answering. No black screen after screen off and on, or when leaving SAI.
+> - **0.5.8:** Japanese, Chinese and Korean from the tablet's keyboard: the word you pick in the
+>   keyboard's bar is typed into SAI (the Text tool, file names). Japanese in the Text tool needs
+>   SAI Alpha.2026.11.20 or newer and a Japanese font from its list.
 >
 > </details>
 

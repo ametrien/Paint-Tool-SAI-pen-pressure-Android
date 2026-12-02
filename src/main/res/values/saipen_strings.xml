@@ -79,6 +79,7 @@
     <string name="saipen_video_done">Saved in Documents/SAI Drawings/Timelapses:\n%1$s</string>
     <string name="saipen_video_failed">The video did not work out: %1$s</string>
     <string name="saipen_video_skipped">No video, nothing was drawn: %1$s</string>
+    <string name="saipen_video_skipped_unnamed">No video, nothing was drawn.</string>
     <string name="saipen_frame_when">A new frame:</string>
     <string name="saipen_frame_every_stroke">after every stroke</string>
     <string name="saipen_tl_space_auto">Room for frames while drawing: Auto, the most that fits, %1$s now (a quarter of the %2$s free)</string>
@@ -549,12 +550,10 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cAbout SAI Pen\u201d at the bottom of this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Your drawing\'s page shows the picture you saved next to it (name.png by name.sai2), with Share.</item>
-        <item>Share the timelapse straight from a drawing\'s page.</item>
-        <item>Time per drawing also counts drawings on other drives (G: and others) and follows them when you save them to F:.</item>
-        <item>If one part of SAI keeps a whole core busy for 30 s while the pen rests (the way SAI froze before), SAI Pen lets SAI use every core and tells you, so SAI keeps answering. Save your drawing when you see it.</item>
-        <item>No black screen after turning the screen off and on, or on the way out of SAI.</item>
-        <item>Answering No on SAI\'s quit dialog no longer covers the screen.</item>
+        <item>Type Japanese, Chinese or Korean with the tablet\'s keyboard (three-finger tap): pick the word in the keyboard\'s bar and it appears in SAI, in the Text tool or a file name.</item>
+        <item>The word shows in SAI when you pick it. While you type, it is only in the keyboard\'s bar.</item>
+        <item>Japanese in SAI\'s Text tool needs SAI Alpha.2026.11.20 or newer and a Japanese font from its list, such as Noto Sans CJK JP.</item>
+        <item>SAI\'s Japanese menus show boxes if Settings, Language, Font for Japanese text is Off. Noto Sans CJK JP (the standard) shows them.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
 </resources>

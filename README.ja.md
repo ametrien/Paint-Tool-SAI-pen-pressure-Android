@@ -68,8 +68,20 @@ SAI は Windows 用のソフトです。SAI Pen は、SAI が Android で暮ら�
 
      <img src="docs/images/readme/sai-japanese-font-setting.png" width="520" alt="SAI Pen の設定 Font for Japanese text：Noto Sans CJK JP が選ばれている。ほかに Noto Serif CJK JP、Samsung (SEC CJK JP)、Off がある">
 
-   - **テキストツールで日本語を表示するには** **Alpha.2026.11.20 以降**が必要です（それより前のビルドでは
-     □□ になります）。テキストツールのフォント一覧で **Noto Sans CJK JP** などの日本語フォントを選んでください。
+   - **テキストツールで日本語を書くには** **SAI Alpha.2026.11.20 以降**と **SAI Pen 0.5.8 以降**が必要です。
+     Alpha.2026.11.20 で SAI の作者が CFF フォント（Noto Sans CJK JP などの形式）に対応しました。
+     **先に**テキストツールのフォント一覧で **Noto Sans CJK JP** などの日本語フォントを選んでください。
+     日本語に対応していないフォントのままだと、文字が □□ になったり、正しく表示されなかったりします。
+   - **入力のしかた：** 3本指で短くタップするとタブレットのキーボードが開きます。日本語キーボードで入力し、
+     キーボードの候補バーで単語を選ぶと、その単語が SAI に入力されます（入力中の文字は候補バーにだけ
+     表示されます）。テキストツールのほか、ファイル名などにも使えます。
+
+     <img src="docs/images/readme/sai-japanese-typing.webp" width="100%" alt="タブレットの日本語キーボードで nihongo と入力し、候補バーで「日本語」を選ぶと、SAI のテキストツールに日本語が入力される">
+
+     <img src="docs/images/readme/sai-japanese-text-tool.png" width="100%" alt="SAI Alpha.2026.11.20 のテキストツール：フォント一覧で Noto Sans CJK JP を選ぶと、キャンバスに「日本語」が正しく表示される">
+
+     <img src="docs/images/readme/sai-japanese-file-name.webp" width="100%" alt="SAI の「キャンバスを保存」で、ファイル名に rakugaki と入力して「落書き」を選び、保存する">
+
    - zip ファイルは「ダウンロード」フォルダーに置いたままで大丈夫です。SAI Pen が自動で見つけて展開します。
 3. **SAI Pen を開きます。** ファイルへのアクセスを許可し、初回の準備（数分ほど、最初の一度だけ）が
    終わるのを待ってから、**Start SAI** をタップしてください。

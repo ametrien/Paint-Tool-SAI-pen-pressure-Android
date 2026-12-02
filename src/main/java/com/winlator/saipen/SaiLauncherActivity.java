@@ -892,9 +892,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 if (paths.length > 0) android.media.MediaScannerConnection.scanFile(this, paths, null, null);
                 message = paths.length > 0 ? getString(R.string.saipen_video_done, names) : "";
                 if (!result.skipped.isEmpty()) {
-                    StringBuilder skipped = new StringBuilder();
-                    for (String s : result.skipped) skipped.append(skipped.length() > 0 ? ", " : "").append(s);
-                    message += (message.isEmpty() ? "" : "\n\n") + getString(R.string.saipen_video_skipped, skipped);
+                    String skipped = TimelapseVideo.shownNames(result.skipped);
+                    message += (message.isEmpty() ? "" : "\n\n") + (skipped.isEmpty()
+                        ? getString(R.string.saipen_video_skipped_unnamed)
+                        : getString(R.string.saipen_video_skipped, skipped));
                 }
                 library = result.library;
                 if (library != null) question = library.questionAbout(result.filed);
