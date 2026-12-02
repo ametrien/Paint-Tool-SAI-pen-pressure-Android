@@ -1,6 +1,6 @@
 # SAI Pen for Android: PaintTool SAI with S Pen pressure
 
-**English** · [Русский](README.ru.md) · [中文](README.zh-CN.md)
+**English** · [Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md)
 
 [![release](https://img.shields.io/github/v/release/ametrien/Paint-Tool-SAI-pen-pressure-Android?include_prereleases&sort=semver)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/ametrien/Paint-Tool-SAI-pen-pressure-Android/total)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases)
@@ -170,6 +170,24 @@ is Winlator (Wine and Box64), which runs SAI.
      SAI** button. Try things out and keep what you need: see
      [On-screen keys](#on-screen-keys-ctrl-ctrlz-ctrlt).
    - **Gestures:** the standard ones are above; change what each one does.
+   - **Pen pressure:** set how your pen feels. **Softness** bends the pressure curve (you see it
+     drawn next to a small pad to try the pen on), and **More: presets and fine tuning** has
+     ready-made feels (**Normal**, **Light hand**, **Inking**, **Painting**, **Heavy hand**) and
+     sliders for the curve's shape, the lightest touches and how hard a full line is.
+
+     <img src="docs/images/readme/start-pen-curve.png" width="420" alt="SAI Pen's Pen pressure settings: the Softness slider, the pressure curve next to a pad to try the pen on, the presets Normal, Light hand, Inking, Painting and Heavy hand, and the sliders Shape, Light grazes and Full line at">
+
+   - **Feels slow?** Two settings help the most:
+     - **Cores SAI sees:** pick the one marked **(recommended)**, this device's fast cores.
+     - **Screen drawing:** pick **Front buffer**. The ink comes sooner. I use it myself. Some bits
+       of the picture can stay on the screen for a moment, but not while drawing: mostly when you
+       drag something or scroll through a list, and it doesn't bother me. If it bothers you, go
+       back to **Standard**.
+
+     Leave **Fast cores** as it is. Both changes take effect the next time SAI starts.
+
+     <img src="docs/images/readme/start-speed.png" width="100%" alt="SAI Pen's settings Screen drawing, set to Front buffer, and Cores SAI sees, set to 2, this device's fast cores (recommended), with a bar for each of the device's 8 cores">
+
    - **Start screen > Show a drawing before opening it:** off at first, so a tap on a drawing
      opens it in SAI at once. Turn it on to see the drawing's page first, with its statistics,
      its timelapse if there is one, and **Open in SAI**.
