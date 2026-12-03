@@ -3,7 +3,9 @@ https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix
 commit 19c7a97 (2026-12-03, branch timelapse-unicode-names), folder wintab-src/
 (the canvas name in the timelapse frames is UTF-8: a Japanese, Korean or
 Greek name is no longer written as ????; on top of 3b074a0, which this file
-was built from before). That branch is local only and not on GitHub yet.
+was built from before). That branch is not on GitHub yet: its wintab-src/ folder
+is in SAI-Pen-0.6.0-sources.tar, attached to the 0.6.0 release, as
+SAI-Pen-0.6.0-sources/wintab-src/.
 
 The DLL is an x86-64 Windows DLL. It runs inside Wine in the app and reads pen
 samples on UDP 127.0.0.1:47800.

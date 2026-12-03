@@ -16,6 +16,9 @@ open source.
 On a Mac? The same, also by me:
 **[SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)**.
 
+A software engineer & artist. If you'd like to support me, feel free to
+**[buy me a matcha 🍵](https://ko-fi.com/ametrien)** on Ko-fi!
+
 ▶ **[Watch the demo on YouTube](https://www.youtube.com/watch?v=ykKtWa-FKVk)**:
 [0:00](https://www.youtube.com/watch?v=ykKtWa-FKVk) SAI Pen ·
 [1:44](https://www.youtube.com/watch?v=ykKtWa-FKVk&t=104s) starting PaintTool SAI Ver.2 ·
@@ -284,7 +287,7 @@ screen with the settings.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.5.8</summary>
+> <summary>What's new, 0.4.19 to 0.6.0</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -376,6 +379,11 @@ screen with the settings.
 > - **0.5.8:** Japanese, Chinese and Korean from the tablet's keyboard: the word you pick in the
 >   keyboard's bar is typed into SAI (the Text tool, file names). Japanese in the Text tool needs
 >   SAI Alpha.2026.11.20 or newer and a Japanese font from its list.
+> - **0.6.0:** A new start screen: Start beside your newest drawings, and twelve buttons that each
+>   open one page (Drawings, Brushes, Timelapse, Stats, Pen, Speed, Keys…). Previews of the newest
+>   timelapses, brushes and textures, a week's bars on Stats. Timelapses keep Japanese and other
+>   names. A 🌐 key on SAI Pen's keyboard opens the tablet's keyboard. Fingers count again 0.5 s
+>   after the pen leaves (was 1.5 s).
 >
 > </details>
 
@@ -446,11 +454,6 @@ Set how hard the pen has to press, SAI's language, and check the gestures.
 
 <p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-settings.png" width="100%" alt="Pen pressure, SAI's language, the gestures cheat sheet and where drawings go"></a><br>
 <sub>Full size: <a href="docs/images/readme/start-pen-pressure.png">pen pressure</a> · <a href="docs/images/readme/start-language.png">language</a> · <a href="docs/images/readme/gestures-cheat-sheet.png">cheat sheet</a> · <a href="docs/images/readme/drives-cheat-sheet.png">drives</a></sub></p>
-
-> [!IMPORTANT]
-> **I'm taking a break.** For a while there will probably be no replies on Reddit and no new
-> releases. SAI Pen keeps working as it is: the
-> [latest version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest).
 
 ## FAQ
 

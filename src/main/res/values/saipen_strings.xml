@@ -550,10 +550,14 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Type Japanese, Chinese or Korean with the tablet\'s keyboard (three-finger tap): pick the word in the keyboard\'s bar and it appears in SAI, in the Text tool or a file name.</item>
-        <item>The word shows in SAI when you pick it. While you type, it is only in the keyboard\'s bar.</item>
-        <item>Japanese in SAI\'s Text tool needs SAI Alpha.2026.11.20 or newer and a Japanese font from its list, such as Noto Sans CJK JP.</item>
-        <item>SAI\'s Japanese menus show boxes if Settings, Language, Font for Japanese text is Off. Noto Sans CJK JP (the standard) shows them.</item>
+        <item>A new start screen: Start beside your newest drawings, and twelve buttons that each open one page.</item>
+        <item>Drawings: your newest drawings, All drawings, and which drive letter in SAI is which folder (SD cards, and why not C:).</item>
+        <item>Previews of the newest timelapses on Timelapse, the newest brushes and textures on Brushes, and the last 7 days on Stats.</item>
+        <item>A tap on a drawing opens its page first (More, to open it in SAI at once).</item>
+        <item>Timelapses of new drawings keep Japanese and other names.</item>
+        <item>A 🌐 key on SAI Pen\'s keyboard opens the tablet\'s keyboard: switch its language there. Hold it for the list of keyboards.</item>
+        <item>Fingers count again 0.5 s after the pen leaves the screen (was 1.5 s).</item>
+        <item>Moved: pen buttons to Pen; front buffer and sharpness to Speed; the cores meter to Keys. The long notes are behind (i).</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->
