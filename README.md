@@ -19,10 +19,11 @@ On a Mac? The same, also by me:
 A software engineer & artist. If you'd like to support me, feel free to
 **[buy me a matcha 🍵](https://ko-fi.com/ametrien)** on Ko-fi!
 
-▶ **[Watch the demo on YouTube](https://www.youtube.com/watch?v=ykKtWa-FKVk)**:
-[0:00](https://www.youtube.com/watch?v=ykKtWa-FKVk) SAI Pen ·
-[1:44](https://www.youtube.com/watch?v=ykKtWa-FKVk&t=104s) starting PaintTool SAI Ver.2 ·
-[2:24](https://www.youtube.com/watch?v=ykKtWa-FKVk&t=144s) a new canvas
+▶ **[Watch the demo on YouTube](https://www.youtube.com/watch?v=5Gq2pFAc1_M)**:
+[0:00](https://www.youtube.com/watch?v=5Gq2pFAc1_M) SAI Pen ·
+[1:41](https://www.youtube.com/watch?v=5Gq2pFAc1_M&t=101s) starting PaintTool SAI Ver.2 ·
+[2:12](https://www.youtube.com/watch?v=5Gq2pFAc1_M&t=132s) some gestures ·
+[2:32](https://www.youtube.com/watch?v=5Gq2pFAc1_M&t=152s) a new canvas
 
 > [!NOTE]
 > **A fan project, with respect to SYSTEMAX.** If SYSTEMAX ever asks, I'll gladly take it down.
