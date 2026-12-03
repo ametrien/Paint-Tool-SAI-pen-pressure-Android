@@ -1361,7 +1361,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         homeSwitch(R.id.SaiPenHomeTimelapses, PREF_HOME_TIMELAPSES, false);
         /* a tap on a drawing: straight into SAI (default) or its page first */
         android.widget.CompoundButton look = findViewById(R.id.SaiPenHomeTapPage);
-        look.setChecked(prefs.getBoolean(PREF_HOME_TAP_PAGE, false));
+        look.setChecked(prefs.getBoolean(PREF_HOME_TAP_PAGE, HOME_TAP_PAGE_BY_DEFAULT));
         look.setOnCheckedChangeListener((v, on) -> prefs.edit().putBoolean(PREF_HOME_TAP_PAGE, on).apply());
         /* Starting SAI's grey fading into SAI when it is ready (StartupCover), on by default */
         android.widget.CompoundButton fade = findViewById(R.id.SaiPenHomeFade);
@@ -2226,6 +2226,9 @@ public class SaiLauncherActivity extends AppCompatActivity {
     static final String PREF_HOME_TIMELAPSES = "home_show_timelapses";
     /** A tap on a start-screen drawing shows its page (as in All drawings) instead of opening SAI. */
     static final String PREF_HOME_TAP_PAGE = "home_tap_shows_page";
+    /* a tap on a drawing shows its page first (owner, 2026-12-03): one tap
+       less into SAI was easy to hit by accident; the page has Open in SAI */
+    static final boolean HOME_TAP_PAGE_BY_DEFAULT = true;
 
     /** Fills the Drawings card's rows of thumbnails: the newest drawings (a
      *  tap opens one in SAI), and, when turned on, the reference pictures
@@ -2344,7 +2347,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     /** A start-screen drawing tapped: into SAI, or its page when the artist chose so. */
     private void tapDrawing(File f) {
-        if (prefs.getBoolean(PREF_HOME_TAP_PAGE, false)) DrawingsDialog.showDrawing(this, thumbs, f);
+        if (prefs.getBoolean(PREF_HOME_TAP_PAGE, HOME_TAP_PAGE_BY_DEFAULT)) DrawingsDialog.showDrawing(this, thumbs, f);
         else openDrawing(f, null);
     }
 
