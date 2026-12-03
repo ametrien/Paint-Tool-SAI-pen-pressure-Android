@@ -536,7 +536,6 @@
     <string name="saipen_tile_pen">Перо</string>
     <string name="saipen_tile_palm">Ладонь</string>
     <string name="saipen_tile_speed">Скорость</string>
-    <string name="saipen_tile_screen">Экран</string>
     <string name="saipen_tile_keys">Клавиши</string>
     <string name="saipen_tile_gestures">Жесты</string>
     <string name="saipen_tile_language">Язык</string>
@@ -556,4 +555,6 @@
     <string name="saipen_support">Поддержать разработчика</string>
     <string name="saipen_support_sub">SAI Pen бесплатный, его делает один человек. Если нравится, можно поддержать на Ko-fi.</string>
     <string name="saipen_pad_input_hint">Открыта клавиатура планшета. Язык меняется на ней самой: кнопкой с глобусом или свайпом по пробелу. Android не даёт приложениям менять его.</string>
+    <string name="saipen_tile_drawings">Рисунки</string>
+    <string name="saipen_all_drawings_sub">Поиск, сортировка, время и таймлапс каждого</string>
 </resources>

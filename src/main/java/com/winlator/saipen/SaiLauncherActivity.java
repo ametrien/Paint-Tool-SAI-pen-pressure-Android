@@ -242,6 +242,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 .setPositiveButton(android.R.string.ok, null).show();
         });
         findViewById(R.id.SaiPenAllDrawings).setOnClickListener(v -> openAllDrawings());
+        findViewById(R.id.SaiPenPageAllDrawings).setOnClickListener(v -> openAllDrawings());
         android.widget.CompoundButton autostart = findViewById(R.id.SaiPenAutostart);
         autostart.setChecked(prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART));
         autostart.setOnCheckedChangeListener((b, on) -> prefs.edit().putBoolean(PREF_AUTOSTART, on).apply());
@@ -2321,6 +2322,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
             /* one picture that can't be read must not keep the whole row away */
             for (File f : files) pictures.add(safeThumbnail(f, px));
             for (File f : refFiles) refPictures.add(safeThumbnail(f, px));
+            /* the Drawings page's row: always the newest, even with the start screen's row off */
+            List<File> pageFiles = wantDrawings ? files : first(own);
+            List<android.graphics.Bitmap> pagePictures = wantDrawings ? pictures : new ArrayList<>();
+            if (!wantDrawings) for (File f : pageFiles) pagePictures.add(safeThumbnail(f, px));
             /* the time on each, for the line under its picture (DrawingDays) */
             List<DrawingDays.Summary> spent = new ArrayList<>();
             try {
@@ -2366,6 +2371,11 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 for (DrawingDays.Summary d : spent) details.add(d == null ? "" : recentLine(d));
                 fillRow(R.id.SaiPenRecentScroll, R.id.SaiPenRecent, 0, titles, pictures, taps, R.string.saipen_recent_open, null,
                         details.size() == titles.size() ? details : null);
+                List<String> pageTitles = new ArrayList<>();
+                List<Runnable> pageTaps = new ArrayList<>();
+                for (File f : pageFiles) { pageTitles.add(RecentDrawings.title(f)); pageTaps.add(() -> tapDrawing(f)); }
+                fillRow(R.id.SaiPenDrawingsPageScroll, R.id.SaiPenDrawingsPage, 0, pageTitles, pagePictures, pageTaps,
+                        R.string.saipen_recent_open, null, null);
                 fillRow(R.id.SaiPenRefsScroll, R.id.SaiPenRefs, R.id.SaiPenRefsLabel, refTitles, refPictures, refTaps,
                         R.string.saipen_recent_open, null, null);
                 fillRow(R.id.SaiPenTlScroll, R.id.SaiPenTl, R.id.SaiPenTlLabel, videoTitles, stills, videoTaps, 0, videoFiles, null);
