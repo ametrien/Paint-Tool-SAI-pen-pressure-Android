@@ -22,7 +22,7 @@
 macOS で SAI v2 をお使いですか？同じようなプロジェクトも作っています：
 **[SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)**。
 
-▶ **[YouTube のデモ動画](https://www.youtube.com/watch?v=ykKtWa-FKVk)**（英語）。
+▶ **[YouTube のデモ動画](https://www.youtube.com/watch?v=5Gq2pFAc1_M)**（英語）。
 
 > [!WARNING]
 > **非公式であり、動作の保証はありません。** SAI Pen は SYSTEMAX（SAI の開発元）および Samsung とは
