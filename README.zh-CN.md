@@ -11,6 +11,8 @@
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="在平板上用 SAI 作画：带压感的笔触，随后打开 SAI Pen 的键盘、按下 Ctrl+U 并更换颜色（3 倍速）"></p>
 
+<p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="SAI Pen 的开始界面：Good to draw 和十二个按钮（Drawings、Brushes、Timelapse、Stats、Licence、Pen、Palm、Speed、Keys、Gestures、Language、More）"></p>
+
 > [!NOTE]
 > 本页为中文简要版（译文）。包括常见问题在内的完整说明目前仅有英文版：[README](README.md)。
 > 如有出入，请以英文版为准。SAI Pen 的界面暂时只有英文，因此下文中的按钮名称均保留英文原文。

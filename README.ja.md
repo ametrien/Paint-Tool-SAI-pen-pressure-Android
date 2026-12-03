@@ -12,6 +12,8 @@
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="タブレット上の SAI で描画：筆圧のあるストローク、SAI Pen のキーボード、Ctrl+U と色の変更（3倍速）"></p>
 
+<p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="SAI Pen のスタート画面：Good to draw と 12 個のボタン（Drawings、Brushes、Timelapse、Stats、Licence、Pen、Palm、Speed、Keys、Gestures、Language、More）"></p>
+
 > [!NOTE]
 > このページは日本語の簡易版（翻訳）です。よくある質問を含む詳しい説明は、現在英語版のみとなります：
 > [README](README.md)。内容に違いがある場合は、英語版が正しいものとしてお読みください。

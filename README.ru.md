@@ -12,6 +12,8 @@
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Рисование в SAI на планшете: штрихи с нажимом, затем клавиатура SAI Pen, Ctrl+U и смена цвета (ускорено в 3 раза)"></p>
 
+<p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="Главный экран SAI Pen: Good to draw и двенадцать кнопок (Drawings, Brushes, Timelapse, Stats, Licence, Pen, Palm, Speed, Keys, Gestures, Language, More)"></p>
+
 > [!NOTE]
 > Это короткая версия на русском. Полная, с ответами на частые вопросы и всеми подробностями,
 > есть только на английском: [README](README.md). Если что-то расходится с английской
