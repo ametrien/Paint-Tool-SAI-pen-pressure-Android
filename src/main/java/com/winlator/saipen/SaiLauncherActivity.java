@@ -350,6 +350,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         showStats();
         showReadiness();
         showRecent();
+        showTimelapseRow();
         /* back from SAI: go on making the browser's previews */
         File settings = SaiPenSetup.settingsFolder();
         if (container != null && BrushImport.hasSaiSettings(settings)) BrowseThumbs.get(this).start(settings, false);
@@ -2321,6 +2322,91 @@ public class SaiLauncherActivity extends AppCompatActivity {
         });
     }
 
+    /** The Timelapse page's row: the newest timelapses, whatever the start
+     *  screen shows, so the page has something to look at first. */
+    private void showTimelapseRow() {
+        int px = (int) (RECENT_H_DP * getResources().getDisplayMetrics().density);
+        thumbs.execute(() -> {
+            List<DrawingLibrary.Drawing> videos = new ArrayList<>();
+            List<android.graphics.Bitmap> stills = new ArrayList<>();
+            try {
+                for (DrawingLibrary.Drawing d : TimelapseShelf.load().newestFirst()) {
+                    if (videos.size() >= RecentDrawings.MAX) break;
+                    if (d.pieces.isEmpty() || !TimelapseShelf.joined(d, 0).isFile()) continue;
+                    videos.add(d);
+                    File still = TimelapseShelf.still(d);
+                    stills.add(still.isFile() ? pictureFile(still, px) : null);
+                }
+            }
+            catch (Throwable e) {
+                Log.w(TAG, "timelapse page: no timelapse list", e);
+                while (stills.size() < videos.size()) stills.add(null);
+            }
+            ui.post(() -> {
+                if (isDestroyed()) return;
+                List<String> titles = new ArrayList<>();
+                List<Runnable> taps = new ArrayList<>();
+                List<File> files = new ArrayList<>();
+                for (DrawingLibrary.Drawing d : videos) {
+                    titles.add(d.title.isEmpty() ? d.folder : d.title);
+                    taps.add(() -> TimelapsesDialog.play(this, d));
+                    files.add(TimelapseShelf.joined(d, 0));
+                }
+                fillRow(R.id.SaiPenTlPageScroll, R.id.SaiPenTlPage, 0, titles, stills, taps, 0, files, null);
+            });
+        });
+    }
+
+    /** The Brushes page's row: the newest brush and paper textures, brush and
+     *  scatter shapes in SAI (by file time), with Browse's samples; a tap
+     *  opens Browse. `settings` null: SAI's folder is not there, no row. */
+    private void showNewestBrushes(File settings) {
+        android.widget.HorizontalScrollView scroll = findViewById(R.id.SaiPenNewestBrushesScroll);
+        LinearLayout row = findViewById(R.id.SaiPenNewestBrushes);
+        if (settings == null) {
+            scroll.setVisibility(View.GONE);
+            return;
+        }
+        worker.execute(() -> {
+            List<Object[]> all = new ArrayList<>();
+            for (int k = 0; k < SettingsContents.TOOLS; k++)
+                for (File f : SettingsContents.pictures(settings, k)) all.add(new Object[] {k, f});
+            all.sort((a, b) -> Long.compare(((File) b[1]).lastModified(), ((File) a[1]).lastModified()));
+            List<Object[]> newest = BrowseIndex.first(all, 10);
+            ui.post(() -> {
+                if (isDestroyed()) return;
+                row.removeAllViews();
+                scroll.setVisibility(newest.isEmpty() ? View.GONE : View.VISIBLE);
+                BrowseThumbs bt = BrowseThumbs.get(this);
+                float dp = getResources().getDisplayMetrics().density;
+                int size = (int) (72 * dp);
+                for (Object[] e : newest) {
+                    int kind = (Integer) e[0];
+                    File f = (File) e[1];
+                    LinearLayout item = new LinearLayout(this);
+                    item.setOrientation(LinearLayout.VERTICAL);
+                    item.setBackgroundResource(R.drawable.saipen_row);
+                    int p = (int) (4 * dp);
+                    item.setPadding(p, p, p, p);
+                    item.setOnClickListener(v -> openBrowser(BrowseDialog.ALL));
+                    android.widget.ImageView img = new android.widget.ImageView(this);
+                    img.setScaleType(android.widget.ImageView.ScaleType.FIT_CENTER);
+                    img.setBackground(rounded(0xFFF4F2EC, 10 * dp));
+                    img.setClipToOutline(true);
+                    item.addView(img, new LinearLayout.LayoutParams(size, size));
+                    bt.load(bt.picture(kind, f), img);
+                    TextView name = new TextView(this, null, 0, R.style.SaiPenNote);
+                    name.setText(SettingsContents.bareName(f));
+                    name.setMaxLines(1);
+                    name.setEllipsize(android.text.TextUtils.TruncateAt.END);
+                    item.setContentDescription(SettingsContents.bareName(f));
+                    item.addView(name, new LinearLayout.LayoutParams(size, LinearLayout.LayoutParams.WRAP_CONTENT));
+                    row.addView(item);
+                }
+            });
+        });
+    }
+
     /** The newest RecentDrawings.MAX of `files`. */
     private static List<File> first(List<File> files) {
         return new ArrayList<>(files.subList(0, Math.min(files.size(), RecentDrawings.MAX)));
@@ -2787,6 +2873,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 }
                 findViewById(R.id.SaiPenBrushesCard).setVisibility(View.VISIBLE);
                 if (pages != null) pages.cardsChanged();
+                showNewestBrushes(n != null ? settings : null);
                 brushesActions.setVisibility(View.VISIBLE);
                 btnOpenBrushes.setVisibility(
                     folderIntent().resolveActivity(getPackageManager()) != null ? View.VISIBLE : View.GONE);

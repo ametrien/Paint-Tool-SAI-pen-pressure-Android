@@ -565,6 +565,22 @@
                                     android:src="@drawable/ic_saipen_info" />
                             </LinearLayout>
 
+                            <!-- the newest brushes and textures in SAI, as pictures: a
+                                 tap opens Browse (SaiLauncherActivity.showNewestBrushes) -->
+                            <HorizontalScrollView
+                                android:id="@+id/SaiPenNewestBrushesScroll"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:scrollbars="none"
+                                android:visibility="gone">
+                                <LinearLayout
+                                    android:id="@+id/SaiPenNewestBrushes"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal" />
+                            </HorizontalScrollView>
+
                             <TextView
                                 android:id="@+id/SaiPenBrushes"
                                 style="@style/SaiPenBody"
@@ -719,6 +735,22 @@
                                     android:contentDescription="@string/saipen_timelapse_experimental_short"
                                     android:src="@drawable/ic_saipen_warn" />
                             </LinearLayout>
+
+                            <!-- the newest timelapses, as on the start screen: a tap plays one
+                                 (SaiLauncherActivity.showTimelapseRow) -->
+                            <HorizontalScrollView
+                                android:id="@+id/SaiPenTlPageScroll"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="8dp"
+                                android:scrollbars="none"
+                                android:visibility="gone">
+                                <LinearLayout
+                                    android:id="@+id/SaiPenTlPage"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal" />
+                            </HorizontalScrollView>
 
                             <Switch
                                 android:id="@+id/SaiPenTimelapse"
