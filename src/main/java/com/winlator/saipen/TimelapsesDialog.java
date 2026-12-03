@@ -327,7 +327,7 @@ final class TimelapsesDialog {
         stills.add(new LazyStill(card, still, TimelapseShelf.still(d)));
 
         TextView name = text(15, true, TEXT);
-        name.setText(d.title.isEmpty() ? d.folder : d.title);
+        name.setText(activity.timelapseName(d));
         name.setSingleLine();
         name.setEllipsize(TextUtils.TruncateAt.END);
         card.addView(name);
@@ -355,7 +355,7 @@ final class TimelapsesDialog {
         Drawing other = q == null ? null : lib.drawing(q.candidateId);
         if (other != null) {
             TextView ask = text(12, true, ACCENT);
-            ask.setText(activity.getString(R.string.saipen_continues_card, other.title.isEmpty() ? other.folder : other.title));
+            ask.setText(activity.getString(R.string.saipen_continues_card, activity.timelapseName(other)));
             ask.setOnClickListener(v -> activity.askContinues(lib, q, this::reload));
             card.addView(ask, lp(-1, -2, 0, 6, 0, 0));
         }

@@ -552,4 +552,5 @@
     <string name="saipen_ready_colors">Каждый кусочек полоски - одна проверка: память, батарея, работа в фоне, температура, место, чёткость экрана и последние сессии.\n\nСиний: хорошо.\nСерый: могло бы быть лучше, SAI всё равно работает. Нажмите на карточку, чтобы увидеть, что поможет.\nКрасный: SAI может тормозить.\nТёмный: пока неизвестно.</string>
     <string name="saipen_buy_licence">Купить лицензию SAI</string>
     <string name="saipen_buy_licence_sub">На сайте SYSTEMAX, создателей SAI</string>
+    <string name="saipen_tl_unnamed">Рисунок без названия</string>
 </resources>

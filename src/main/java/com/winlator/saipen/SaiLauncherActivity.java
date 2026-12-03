@@ -1059,7 +1059,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                                android.graphics.Bitmap ended, android.graphics.Bitmap began, Runnable after) {
         if (isFinishing()) return;
         float dp = getResources().getDisplayMetrics().density;
-        String name = to.title.isEmpty() ? to.folder : to.title;
+        String name = timelapseName(to);
         String when = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM)
             .format(new java.util.Date(DrawingLibrary.lastDrawn(to)));
         android.widget.LinearLayout box = new android.widget.LinearLayout(this);
@@ -2344,6 +2344,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                     while (stills.size() < videos.size()) stills.add(null);
                 }
             }
+            DrawingLinks links = DrawingLinks.load(new File(getFilesDir(), DrawingLinks.FILE));
             ui.post(() -> {
                 if (round != recentRound || isDestroyed()) return;
                 List<String> titles = new ArrayList<>(), refTitles = new ArrayList<>(), videoTitles = new ArrayList<>();
@@ -2351,7 +2352,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 for (File f : files) { titles.add(RecentDrawings.title(f)); taps.add(() -> tapDrawing(f)); }
                 for (File f : refFiles) { refTitles.add(RecentDrawings.title(f)); refTaps.add(() -> tapDrawing(f)); }
                 for (DrawingLibrary.Drawing d : videos) {
-                    videoTitles.add(d.title.isEmpty() ? d.folder : d.title);
+                    videoTitles.add(timelapseName(d, links));
                     videoTaps.add(() -> TimelapsesDialog.play(this, d));
                 }
                 List<File> videoFiles = new ArrayList<>();
@@ -2374,6 +2375,16 @@ public class SaiLauncherActivity extends AppCompatActivity {
         });
     }
 
+    /** A timelapse's name with no "????" from the DLL (TimelapseNames). */
+    String timelapseName(DrawingLibrary.Drawing d) {
+        return timelapseName(d, DrawingLinks.load(new File(getFilesDir(), DrawingLinks.FILE)));
+    }
+
+    String timelapseName(DrawingLibrary.Drawing d, DrawingLinks links) {
+        return TimelapseNames.shown(d.title, d.folder, links == null ? null : links.fileOf(d.id),
+                                    getString(R.string.saipen_tl_unnamed));
+    }
+
     /** The Timelapse page's row: the newest timelapses, whatever the start
      *  screen shows, so the page has something to look at first. */
     private void showTimelapseRow() {
@@ -2394,13 +2405,14 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 Log.w(TAG, "timelapse page: no timelapse list", e);
                 while (stills.size() < videos.size()) stills.add(null);
             }
+            DrawingLinks links = DrawingLinks.load(new File(getFilesDir(), DrawingLinks.FILE));
             ui.post(() -> {
                 if (isDestroyed()) return;
                 List<String> titles = new ArrayList<>();
                 List<Runnable> taps = new ArrayList<>();
                 List<File> files = new ArrayList<>();
                 for (DrawingLibrary.Drawing d : videos) {
-                    titles.add(d.title.isEmpty() ? d.folder : d.title);
+                    titles.add(timelapseName(d, links));
                     taps.add(() -> TimelapsesDialog.play(this, d));
                     files.add(TimelapseShelf.joined(d, 0));
                 }

@@ -1452,7 +1452,7 @@ final class DrawingsDialog {
         for (int i = 0; i < labels.length; i++) {
             Drawing d = order.get(i);
             int n = d.pieces.size();
-            labels[i] = (d.title == null || d.title.isEmpty() ? d.folder : d.title) + "  ·  "
+            labels[i] = activity.timelapseName(d) + "  ·  "
                         + activity.getResources().getQuantityString(R.plurals.saipen_sessions, n, n) + "  ·  "
                         + shortDay(DrawingLibrary.lastDrawn(d))
                         + (i >= free ? "  ·  " + activity.getString(R.string.saipen_tl_has_drawing) : "");
