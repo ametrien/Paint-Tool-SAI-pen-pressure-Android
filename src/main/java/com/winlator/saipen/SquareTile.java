@@ -10,7 +10,8 @@ import android.widget.FrameLayout;
  * A start-screen button's square: as wide as its column lets it, but never
  * more than 120 dp lying sideways (140 dp standing), and as tall as it is
  * wide. The light icon square inside is 58 % of the side, the drawing in it
- * keeps about a quarter of that as a margin. Same sizes as
+ * keeps about a quarter of that as a margin. A badge after the icon (days
+ * in a row on Stats) sits where its layout_gravity says. Same sizes as
  * design/menu-tiles/prototype.html.
  */
 public class SquareTile extends FrameLayout {
@@ -35,8 +36,14 @@ public class SquareTile extends FrameLayout {
         int icon = Math.round(side * ICON);
         int pad = Math.round(icon * ICON_PADDING);
         int exact = MeasureSpec.makeMeasureSpec(icon, MeasureSpec.EXACTLY);
+        /* the first child is the icon; any other (the Stats badge) keeps its own size */
+        int fit = MeasureSpec.makeMeasureSpec(side, MeasureSpec.AT_MOST);
         for (int i = 0; i < getChildCount(); i++) {
             View child = getChildAt(i);
+            if (i > 0) {
+                child.measure(fit, fit);
+                continue;
+            }
             if (child.getPaddingLeft() != pad || child.getPaddingTop() != pad) child.setPadding(pad, pad, pad, pad);
             child.measure(exact, exact);
         }

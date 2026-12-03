@@ -767,6 +767,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 ((TextView) findViewById(R.id.SaiPenStatWeek)).setText(tile(week));
                 ((TextView) findViewById(R.id.SaiPenStatStreak)).setText(streak == 0 ? "—"
                     : getResources().getQuantityString(R.plurals.saipen_days, streak, streak));
+                /* the same days in a row, as a flame on the Stats button */
+                TextView badge = findViewById(R.id.SaiPenTileStreak);
+                badge.setText(String.valueOf(streak));
+                badge.setVisibility(streak > 0 ? View.VISIBLE : View.GONE);
             });
         });
     }

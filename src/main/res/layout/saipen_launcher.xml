@@ -334,6 +334,25 @@
             <LinearLayout android:id="@+id/SaiPenTileStats" style="@style/SaiPenHomeTile">
                 <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
                     <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_stats" />
+                    <!-- days in a row, gone while there are none (showStats) -->
+                    <TextView
+                        android:id="@+id/SaiPenTileStreak"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|end"
+                        android:layout_margin="6dp"
+                        android:background="@drawable/saipen_pill"
+                        android:drawableStart="@drawable/ic_saipen_flame"
+                        android:drawablePadding="3dp"
+                        android:gravity="center_vertical"
+                        android:paddingStart="6dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="2dp"
+                        android:paddingBottom="2dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:textColor="#ffb74d"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
                 </com.winlator.saipen.SquareTile>
                 <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_stats" />
             </LinearLayout>
