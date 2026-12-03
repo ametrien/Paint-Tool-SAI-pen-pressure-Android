@@ -604,7 +604,15 @@
 
                                 <View style="@style/SaiPenDivider" />
                                 <LinearLayout android:id="@+id/SaiPenPcSettings" style="@style/SaiPenActionRow">
-                                    <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_pc_settings" />
+                                    <LinearLayout style="@style/SaiPenRowPicture">
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_pc" />
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_saipen_pic_arrow" />
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_tablet" />
+                                    </LinearLayout>
+                                    <LinearLayout style="@style/SaiPenRowText">
+                                        <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_pc_settings" />
+                                        <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_pc_settings_sub" />
+                                    </LinearLayout>
                                     <ImageView
                                         android:id="@+id/SaiPenPcSettingsInfo"
                                         android:layout_width="36dp"
@@ -620,7 +628,15 @@
 
                                 <View style="@style/SaiPenDivider" />
                                 <LinearLayout android:id="@+id/SaiPenAddBrushes" style="@style/SaiPenActionRow">
-                                    <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_add_pack" />
+                                    <LinearLayout style="@style/SaiPenRowPicture">
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_box" />
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_saipen_pic_plus" />
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_tablet" />
+                                    </LinearLayout>
+                                    <LinearLayout style="@style/SaiPenRowText">
+                                        <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_add_pack" />
+                                        <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_add_pack_sub" />
+                                    </LinearLayout>
                                     <ImageView
                                         android:id="@+id/SaiPenAddBrushesInfo"
                                         android:layout_width="36dp"

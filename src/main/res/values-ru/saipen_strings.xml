@@ -544,4 +544,6 @@
     <string name="saipen_page_back">Назад</string>
     <string name="saipen_map_gallery">Галерея: фото, скриншоты</string>
     <string name="saipen_map_download">Загрузки</string>
+    <string name="saipen_pc_settings_sub">Заменяет всё, сохраняет копию</string>
+    <string name="saipen_add_pack_sub">Добавляет, ничего не заменяет</string>
 </resources>

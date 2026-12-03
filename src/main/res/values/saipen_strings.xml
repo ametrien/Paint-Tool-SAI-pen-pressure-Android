@@ -572,4 +572,6 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_page_back">Back</string>
     <string name="saipen_map_gallery">Gallery: photos, screenshots</string>
     <string name="saipen_map_download">Download</string>
+    <string name="saipen_pc_settings_sub">Replaces everything, keeps a backup</string>
+    <string name="saipen_add_pack_sub">Adds, nothing is replaced</string>
 </resources>
