@@ -18,6 +18,10 @@ public class TimelapseNamesTest {
         assertEquals("u", TimelapseNames.shown("", "", null, "u"));
     }
 
+    @Test public void aGarbledTitleNeverTakesTheFolder() {
+        assertEquals("u", TimelapseNames.shown("????????1", "1 2026-12-03 12-40", null, "u"));
+    }
+
     @Test public void anEmptyTitleTakesTheFolder() {
         assertEquals("NewCanvas1", TimelapseNames.shown("", "NewCanvas1", null, "u"));
     }
