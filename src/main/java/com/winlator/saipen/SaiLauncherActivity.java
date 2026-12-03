@@ -257,6 +257,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         infoButton(R.id.SaiPenBufferRow, R.string.saipen_buffer, R.id.SaiPenBufferWhat);
         infoButton(R.id.SaiPenSharpnessRow, R.string.saipen_sharpness_title, R.id.SaiPenSharpnessWhat);
         findViewById(R.id.SaiPenProcessorsWhat).setVisibility(View.GONE);
+        infoButton(R.id.SaiPenDrivesHead, R.string.saipen_drives_info_title, R.id.SaiPenMapMore);
         android.widget.CompoundButton timelapse = findViewById(R.id.SaiPenTimelapse);
         timelapse.setChecked(prefs.getBoolean(PREF_TIMELAPSE, FirstRun.TIMELAPSE));
         setUpTimelapsePause(timelapse);

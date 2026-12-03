@@ -554,9 +554,19 @@
                             </LinearLayout>
                         </LinearLayout>
                         <LinearLayout style="@style/SaiPenCard">
-                            <TextView
-                                style="@style/SaiPenLabel"
-                                android:text="@string/saipen_section_drawings" />
+                            <!-- the label and an (i) with the long note on drives (owner) -->
+                            <LinearLayout
+                                android:id="@+id/SaiPenDrivesHead"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+                                <TextView
+                                    style="@style/SaiPenLabel"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/saipen_section_drawings" />
+                            </LinearLayout>
                             <TextView
                                 style="@style/SaiPenBody"
                                 android:text="@string/saipen_drawings_short" />
@@ -617,6 +627,7 @@
                                 <TextView style="@style/SaiPenBody" android:layout_width="0dp" android:layout_weight="1" android:layout_marginTop="0dp" android:layout_marginStart="8dp" android:textColor="#FFB74D" android:text="@string/saipen_map_c" />
                             </LinearLayout>
                             <TextView
+                                android:id="@+id/SaiPenMapMore"
                                 style="@style/SaiPenNote"
                                 android:text="@string/saipen_map_more" />
                             <View style="@style/SaiPenDivider" android:layout_marginTop="10dp" />
