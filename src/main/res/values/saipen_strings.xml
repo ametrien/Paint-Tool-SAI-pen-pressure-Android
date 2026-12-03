@@ -578,4 +578,6 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_page_brushes_title">Brushes and PC settings</string>
     <string name="saipen_ready_colors_title">What the colours mean</string>
     <string name="saipen_ready_colors">Each piece of the bar is one check: memory, battery, running in the background, temperature, storage, screen sharpness and your last sessions.\n\nBlue: good.\nGrey: could be better, SAI still works. Tap the card to see what would help.\nRed: SAI may lag.\nDark: not known yet.</string>
+    <string name="saipen_buy_licence">Buy a SAI licence</string>
+    <string name="saipen_buy_licence_sub">On SYSTEMAX\'s site, the makers of SAI</string>
 </resources>

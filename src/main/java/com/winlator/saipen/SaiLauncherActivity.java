@@ -102,6 +102,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private static final String TAG = "SaiPen";
     static final int DIALOG_THEME = android.R.style.Theme_DeviceDefault_Light_Dialog_Alert;
     private static final String SAI_SITE = "https://www.systemax.jp/en/sai/devdept.html";
+    /** SAI's English page at SYSTEMAX, where the licence is bought. */
+    private static final String SAI_BUY = "https://www.systemax.jp/en/sai/";
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -200,6 +202,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         btnLicence = findViewById(R.id.SaiPenAddLicence);
         btnLicenceTitle = findViewById(R.id.SaiPenAddLicenceTitle);
         btnLicence.setOnClickListener(v -> askAboutLicence());
+        findViewById(R.id.SaiPenBuyLicence).setOnClickListener(v ->
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(SAI_BUY))));
         tvBrushes = findViewById(R.id.SaiPenBrushes);
         btnStats = findViewById(R.id.SaiPenOpenStats);
         btnStats.setOnClickListener(v -> openStats());
@@ -2890,6 +2894,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         tvLicence.setVisibility(View.VISIBLE);
         tvLicenceHint.setVisibility(installed.isEmpty() ? View.VISIBLE : View.GONE);
         btnLicenceTitle.setText(installed.isEmpty() ? R.string.saipen_add_licence : R.string.saipen_change_licence);
+        findViewById(R.id.SaiPenBuyLicenceBox).setVisibility(installed.isEmpty() ? View.VISIBLE : View.GONE);
         btnLicence.setVisibility(View.VISIBLE);
         refreshBrushes();
     }

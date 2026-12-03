@@ -942,7 +942,22 @@
                                     <TextView style="@style/SaiPenArrow" />
                                 </LinearLayout>
 
-                                <View style="@style/SaiPenDivider" />
+                                <!-- no licence yet: where to buy one (SYSTEMAX's SAI page) -->
+                                <LinearLayout
+                                    android:id="@+id/SaiPenBuyLicenceBox"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:visibility="gone">
+                                    <View style="@style/SaiPenDivider" />
+                                    <LinearLayout android:id="@+id/SaiPenBuyLicence" style="@style/SaiPenActionRow">
+                                        <LinearLayout style="@style/SaiPenRowText">
+                                            <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_buy_licence" />
+                                            <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_buy_licence_sub" />
+                                        </LinearLayout>
+                                        <TextView style="@style/SaiPenArrow" />
+                                    </LinearLayout>
+                                </LinearLayout>
                             </LinearLayout>
                         </LinearLayout>
                 </LinearLayout>
