@@ -585,4 +585,8 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_pad_input_hint">The tablet\'s keyboard is open. Switch its language there: with its globe key, or by swiping the space bar. Android lets no app switch it.</string>
     <string name="saipen_tile_drawings">Drawings</string>
     <string name="saipen_all_drawings_sub">Search, sort, see the time and the timelapse of each</string>
+    <string name="saipen_cpu_meter_title">SAI\'s cores</string>
+    <string name="saipen_map_cards">SD cards and USB drives: open from them, save to F:</string>
+    <string name="saipen_map_c">Only inside the app: don\'t save here</string>
+    <string name="saipen_map_more">SD cards and USB drives get H:, I: and on, each one plugged in when SAI starts. SAI can open drawings from them, but on most tablets Android doesn\'t let it save there: save to F: and copy the file over afterwards.\n\nC: lives inside SAI Pen. Your file manager can\'t see it, the start screen and All drawings don\'t show what is there, and uninstalling SAI Pen deletes it. SAI\'s Save As starts on C:, so it is easy to save there by mistake: when SAI closes, drawings in C:\\users\\xuser and its Desktop, Documents and Pictures are copied to F: (Documents/SAI Drawings). Drawings anywhere else on C: are not.</string>
 </resources>

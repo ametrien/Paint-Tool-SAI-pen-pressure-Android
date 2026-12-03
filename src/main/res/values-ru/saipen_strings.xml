@@ -557,4 +557,8 @@
     <string name="saipen_pad_input_hint">Открыта клавиатура планшета. Язык меняется на ней самой: кнопкой с глобусом или свайпом по пробелу. Android не даёт приложениям менять его.</string>
     <string name="saipen_tile_drawings">Рисунки</string>
     <string name="saipen_all_drawings_sub">Поиск, сортировка, время и таймлапс каждого</string>
+    <string name="saipen_cpu_meter_title">Ядра SAI</string>
+    <string name="saipen_map_cards">SD-карты и USB-накопители: открывать с них, сохранять на F:</string>
+    <string name="saipen_map_c">Только внутри приложения: сюда не сохраняйте</string>
+    <string name="saipen_map_more">SD-карты и USB-накопители получают буквы H:, I: и дальше, каждый, что подключён при запуске SAI. SAI может открывать с них рисунки, но на большинстве планшетов Android не даёт туда сохранять: сохраните на F: и потом скопируйте файл.\n\nC: находится внутри SAI Pen. Файловый менеджер его не видит, главный экран и «Все рисунки» не показывают, что там лежит, а удаление SAI Pen стирает его. «Сохранить как» в SAI открывается на C:, поэтому туда легко сохранить по ошибке: когда SAI закрывается, рисунки из C:\\users\\xuser и его папок Desktop, Documents и Pictures копируются на F: (Documents/SAI Drawings). Рисунки из других мест на C: - нет.</string>
 </resources>

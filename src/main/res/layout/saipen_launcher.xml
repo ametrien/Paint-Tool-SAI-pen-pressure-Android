@@ -594,6 +594,31 @@
                                 <ImageView style="@style/SaiPenDriveIcon" android:src="@drawable/ic_saipen_download" />
                                 <TextView style="@style/SaiPenBody" android:layout_marginTop="0dp" android:layout_marginStart="8dp" android:text="@string/saipen_map_download" />
                             </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+                                <TextView style="@style/SaiPenDriveChip" android:text="H:…" />
+                                <ImageView style="@style/SaiPenDriveIcon" android:src="@drawable/ic_saipen_swap" />
+                                <ImageView style="@style/SaiPenDriveIcon" android:src="@drawable/ic_saipen_sdcard" />
+                                <TextView style="@style/SaiPenBody" android:layout_width="0dp" android:layout_weight="1" android:layout_marginTop="0dp" android:layout_marginStart="8dp" android:text="@string/saipen_map_cards" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+                                <TextView style="@style/SaiPenDriveChip" android:text="C:" />
+                                <ImageView style="@style/SaiPenDriveIcon" android:src="@drawable/ic_saipen_swap" />
+                                <ImageView style="@style/SaiPenDriveIcon" android:src="@drawable/ic_saipen_warn" />
+                                <TextView style="@style/SaiPenBody" android:layout_width="0dp" android:layout_weight="1" android:layout_marginTop="0dp" android:layout_marginStart="8dp" android:textColor="#FFB74D" android:text="@string/saipen_map_c" />
+                            </LinearLayout>
+                            <TextView
+                                style="@style/SaiPenNote"
+                                android:text="@string/saipen_map_more" />
                             <View style="@style/SaiPenDivider" android:layout_marginTop="10dp" />
                             <LinearLayout android:id="@+id/SaiPenOpenDrawings" style="@style/SaiPenActionRow">
                                 <LinearLayout style="@style/SaiPenRowText">
@@ -1391,12 +1416,6 @@
                                     android:text="@string/saipen_speed_log"
                                     android:textColor="?attr/colorPrimaryText" />
 
-                                <!-- SAI's processor use over SAI (CpuMeterSettings, also a tab over SAI) -->
-                                <LinearLayout
-                                    android:id="@+id/SaiPenCpuMeterBody"
-                                    android:layout_width="match_parent"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="vertical" />
                             </LinearLayout>
 
                         </LinearLayout>
@@ -1524,6 +1543,19 @@
                                 android:orientation="vertical"
                                 android:paddingBottom="8dp" />
 
+                        </LinearLayout>
+                        <!-- SAI's processor use over SAI (CpuMeterSettings, the Cores tab over SAI):
+                             here beside the keys, as it floats over SAI like them (owner, 2026-12-03) -->
+                        <LinearLayout style="@style/SaiPenCard">
+                            <LinearLayout style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_cpu_meter_title" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:id="@+id/SaiPenCpuMeterBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp" />
                         </LinearLayout>
                 </LinearLayout>
                 <LinearLayout android:id="@+id/SaiPenPageGestures" style="@style/SaiPenPage">
@@ -1697,6 +1729,7 @@
                                 <TextView
                                     android:id="@+id/SaiPenGestures"
                                     style="@style/SaiPenNote"
+                                    android:visibility="gone"
                                     android:layout_marginTop="0dp"
                                     android:background="@drawable/saipen_row"
                                     android:padding="8dp"
