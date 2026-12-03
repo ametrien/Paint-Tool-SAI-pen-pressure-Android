@@ -54,8 +54,8 @@ public class PalmFilterTest {
     @Test
     public void fingersStayBlockedForAWhileAfterThePen() {
         assertTrue(PalmFilter.penNear(10_000, 10_000, false));
-        assertTrue(PalmFilter.penNear(11_499, 10_000, false));
-        assertFalse(PalmFilter.penNear(11_500, 10_000, false));
+        assertTrue(PalmFilter.penNear(10_499, 10_000, false));
+        assertFalse(PalmFilter.penNear(10_500, 10_000, false));
         assertFalse(PalmFilter.penNear(60_000, 10_000, false));
     }
 

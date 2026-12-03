@@ -52,7 +52,7 @@ public final class PalmFilter {
     public static final String PREF_PALM_BIG = "saipen_palm_big";
 
     /** Fingers stay ignored this long after the pen's last event. */
-    public static final long PEN_QUIET_MS = 1500;
+    public static final long PEN_QUIET_MS = 500;   /* 1.5 s felt too long (owner, 2026-12-03) */
 
     /** A contact wider than this is a palm: a fingertip is about 7-12 mm. */
     public static final float BIG_CONTACT_MM = 20f;
