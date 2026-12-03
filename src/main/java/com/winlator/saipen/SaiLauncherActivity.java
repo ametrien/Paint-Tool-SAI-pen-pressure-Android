@@ -777,14 +777,14 @@ public class SaiLauncherActivity extends AppCompatActivity {
             DrawingStats.Day day = DrawingStats.lastDays(days, today, 1);
             DrawingStats.Day week = DrawingStats.lastDays(days, today, 7);
             int streak = DrawingStats.streak(days, today);
-            double[] week = new double[7];
+            double[] perDay = new double[7];
             for (int i = 0; i < 7; i++) {
                 DrawingStats.Day d = days.get(today.minusDays(6 - i).toString());
-                week[i] = d == null ? 0 : d.activeSeconds;
+                perDay[i] = d == null ? 0 : d.activeSeconds;
             }
             ui.post(() -> {
                 if (isFinishing()) return;
-                showWeekBars(week, today);
+                showWeekBars(perDay, today);
                 ((TextView) findViewById(R.id.SaiPenStatToday)).setText(tile(day));
                 ((TextView) findViewById(R.id.SaiPenStatWeek)).setText(tile(week));
                 ((TextView) findViewById(R.id.SaiPenStatStreak)).setText(streak == 0 ? "—"
