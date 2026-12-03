@@ -777,8 +777,14 @@ public class SaiLauncherActivity extends AppCompatActivity {
             DrawingStats.Day day = DrawingStats.lastDays(days, today, 1);
             DrawingStats.Day week = DrawingStats.lastDays(days, today, 7);
             int streak = DrawingStats.streak(days, today);
+            double[] week = new double[7];
+            for (int i = 0; i < 7; i++) {
+                DrawingStats.Day d = days.get(today.minusDays(6 - i).toString());
+                week[i] = d == null ? 0 : d.activeSeconds;
+            }
             ui.post(() -> {
                 if (isFinishing()) return;
+                showWeekBars(week, today);
                 ((TextView) findViewById(R.id.SaiPenStatToday)).setText(tile(day));
                 ((TextView) findViewById(R.id.SaiPenStatWeek)).setText(tile(week));
                 ((TextView) findViewById(R.id.SaiPenStatStreak)).setText(streak == 0 ? "—"
@@ -789,6 +795,48 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 badge.setVisibility(streak > 0 ? View.VISIBLE : View.GONE);
             });
         });
+    }
+
+    /** Seven bars, minutes drawn a day, the oldest on the left and today on
+     *  the right in the accent blue; a day without drawing is a flat stub. */
+    private void showWeekBars(double[] seconds, java.time.LocalDate today) {
+        LinearLayout bars = findViewById(R.id.SaiPenWeekBars);
+        if (bars == null) return;
+        bars.removeAllViews();
+        float dp = getResources().getDisplayMetrics().density;
+        double max = 0;
+        for (double s : seconds) max = Math.max(max, s);
+        java.util.Locale loc = java.util.Locale.getDefault();
+        int secondary = 0xFF9AA3AD;
+        for (int i = 0; i < seconds.length; i++) {
+            java.time.LocalDate day = today.minusDays(seconds.length - 1 - i);
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.setGravity(android.view.Gravity.BOTTOM | android.view.Gravity.CENTER_HORIZONTAL);
+            TextView minutes = new TextView(this);
+            minutes.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11);
+            minutes.setTextColor(secondary);
+            minutes.setGravity(android.view.Gravity.CENTER);
+            minutes.setText(seconds[i] < 60 ? "" : String.valueOf(Math.round(seconds[i] / 60)));
+            col.addView(minutes);
+            View bar = new View(this);
+            boolean drew = seconds[i] > 0;
+            int h = drew ? (int) Math.max(4 * dp, 64 * dp * seconds[i] / max) : (int) (3 * dp);
+            bar.setBackground(rounded(drew ? 0xFF0288D1 : 0xFF3A4047, 4 * dp));
+            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams((int) (18 * dp), h);
+            bp.topMargin = (int) (2 * dp);
+            col.addView(bar, bp);
+            TextView name = new TextView(this);
+            name.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11);
+            name.setTextColor(i == seconds.length - 1 ? 0xFFECEFF2 : secondary);
+            name.setGravity(android.view.Gravity.CENTER);
+            name.setText(day.getDayOfWeek().getDisplayName(java.time.format.TextStyle.SHORT, loc));
+            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            np.topMargin = (int) (4 * dp);
+            col.addView(name, np);
+            col.setContentDescription(name.getText() + ": " + (drew ? duration(seconds[i]) : "-"));
+            bars.addView(col, new LinearLayout.LayoutParams(0, (int) (100 * dp), 1));
+        }
     }
 
     /** A tile's time: short enough for a third of a phone's width. */

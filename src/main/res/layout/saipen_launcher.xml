@@ -872,6 +872,14 @@
                                 </LinearLayout>
                             </LinearLayout>
 
+                            <!-- the last 7 days as bars, today on the right (showStats) -->
+                            <LinearLayout
+                                android:id="@+id/SaiPenWeekBars"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="14dp"
+                                android:orientation="horizontal" />
+
                             <View style="@style/SaiPenDivider" android:layout_marginTop="12dp" />
 
                             <LinearLayout
