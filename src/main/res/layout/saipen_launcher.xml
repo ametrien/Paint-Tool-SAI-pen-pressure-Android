@@ -1488,6 +1488,7 @@
                                 android:paddingBottom="8dp">
 
                                 <TextView
+                                    android:id="@+id/SaiPenSharpnessWhat"
                                     style="@style/SaiPenNote"
                                     android:layout_marginTop="0dp"
                                     android:text="@string/saipen_sharpness" />

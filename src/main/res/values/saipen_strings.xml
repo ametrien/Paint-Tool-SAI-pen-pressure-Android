@@ -94,7 +94,7 @@
     <string name="saipen_palm_pen_near_warn">This one can get in the way of two-finger gestures (zoom, move, rotate): while the pen is near, fingers are not noticed at all. Turn it on only if the other two did not help.</string>
     <string name="saipen_speed_log">Keep speed logs, to compare the choices</string>
     <string name="saipen_buffer">Screen drawing</string>
-    <string name="saipen_buffer_warn">With a front buffer, bits of the picture can stay on the screen (for example the brush circle while the pen hovers), more often on slower devices. If you see them, choose Standard.</string>
+    <string name="saipen_buffer_warn">Front buffer is noticeably faster, but artifacts can appear: usually when dragging and dropping, scrolling or resizing, not so much while drawing. If they bother you, choose Standard.</string>
     <string name="saipen_buffer_front">Front buffer</string>
     <string name="saipen_buffer_standard">Standard</string>
     <string name="saipen_buffer_drawing">Front buffer while drawing</string>

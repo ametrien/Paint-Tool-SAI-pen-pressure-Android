@@ -251,6 +251,12 @@ public class SaiLauncherActivity extends AppCompatActivity {
         setUpFastCores();
         setUpProcessors();
         setUpScreenBuffer();
+        /* Speed: the long texts behind an (i) each (owner, 2026-12-03);
+           Processors has its own (i), its text goes in there */
+        infoButton(R.id.SaiPenCoresRow, R.string.saipen_cores, R.id.SaiPenFastCoresWhat);
+        infoButton(R.id.SaiPenBufferRow, R.string.saipen_buffer, R.id.SaiPenBufferWhat);
+        infoButton(R.id.SaiPenSharpnessRow, R.string.saipen_sharpness_title, R.id.SaiPenSharpnessWhat);
+        findViewById(R.id.SaiPenProcessorsWhat).setVisibility(View.GONE);
         android.widget.CompoundButton timelapse = findViewById(R.id.SaiPenTimelapse);
         timelapse.setChecked(prefs.getBoolean(PREF_TIMELAPSE, FirstRun.TIMELAPSE));
         setUpTimelapsePause(timelapse);
@@ -1767,13 +1773,29 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     /** (i) beside "Cores SAI sees": why, and that SAI has the same
      *  setting itself: one or the other, not both. */
+    /** An (i) at the end of a page's head row: the note under the choices
+     *  goes away and the (i) shows it, as it reads at the time of the tap. */
+    private void infoButton(int rowId, int title, int whatId) {
+        TextView what = findViewById(whatId);
+        what.setVisibility(View.GONE);
+        float dp = getResources().getDisplayMetrics().density;
+        android.widget.ImageView info = new android.widget.ImageView(this);
+        info.setImageResource(R.drawable.ic_saipen_info);
+        info.setBackgroundResource(R.drawable.saipen_row);
+        info.setPadding((int) (6 * dp), (int) (6 * dp), (int) (6 * dp), (int) (6 * dp));
+        info.setContentDescription(getString(title));
+        info.setOnClickListener(v -> new AlertDialog.Builder(this, DIALOG_THEME).setTitle(title)
+            .setMessage(what.getText()).setPositiveButton(android.R.string.ok, null).show());
+        ((android.view.ViewGroup) findViewById(rowId)).addView(info, new LinearLayout.LayoutParams((int) (36 * dp), (int) (36 * dp)));
+    }
+
     private void processorsInfo() {
         int fast = cpuCores().fast.length, total = totalCores();
         String device = SaiProcessors.suggested(fast, total) == SaiProcessors.ALL && fast == 0
             ? getString(R.string.saipen_processors_info_device_none)
             : getString(R.string.saipen_processors_info_device, fast, total - fast);
         new AlertDialog.Builder(this, DIALOG_THEME).setTitle(R.string.saipen_processors_info_title)
-            .setMessage(getString(R.string.saipen_processors_info_text, device))
+            .setMessage(getString(R.string.saipen_processors_what) + "\n\n" + getString(R.string.saipen_processors_info_text, device))
             .setPositiveButton(android.R.string.ok, null).show();
     }
 
