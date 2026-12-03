@@ -289,7 +289,7 @@ screen with the settings.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.6.0</summary>
+> <summary>What's new, 0.4.19 to 0.6.1</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -386,6 +386,9 @@ screen with the settings.
 >   timelapses, brushes and textures, a week's bars on Stats. Timelapses keep Japanese and other
 >   names. A 🌐 key on SAI Pen's keyboard opens the tablet's keyboard. Fingers count again 0.5 s
 >   after the pen leaves (was 1.5 s).
+> - **0.6.1:** Typing from the tablet's keyboard shows in SAI letter by letter again, in every
+>   language (Japanese words too, as you build them). The day names under the Stats bars are no
+>   longer cut off with a bigger font.
 >
 > </details>
 
