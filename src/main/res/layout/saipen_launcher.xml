@@ -652,7 +652,7 @@
                                 <View style="@style/SaiPenDivider" />
                                 <LinearLayout android:id="@+id/SaiPenAddBrushes" style="@style/SaiPenActionRow">
                                     <LinearLayout style="@style/SaiPenRowPicture">
-                                        <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_box" />
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_brush" />
                                         <ImageView style="@style/SaiPenRowPictureIcon" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_saipen_pic_plus" />
                                         <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_tablet" />
                                     </LinearLayout>
