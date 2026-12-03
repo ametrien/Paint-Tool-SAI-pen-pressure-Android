@@ -210,6 +210,9 @@ public class SaiLauncherActivity extends AppCompatActivity {
         findViewById(R.id.SaiPenAddBrushesInfo).setOnClickListener(v -> rowInfo(R.string.saipen_add_pack, R.string.saipen_add_pack_short));
         findViewById(R.id.SaiPenLicenceInfo).setOnClickListener(v -> licenceInfo());
         /* the timelapse is experimental: the yellow triangle says so, just the text */
+        findViewById(R.id.SaiPenReadyInfo).setOnClickListener(v ->
+            new AlertDialog.Builder(this, DIALOG_THEME).setTitle(R.string.saipen_ready_colors_title)
+                .setMessage(R.string.saipen_ready_colors).setPositiveButton(android.R.string.ok, null).show());
         findViewById(R.id.SaiPenTimelapseWarn).setOnClickListener(v ->
             new AlertDialog.Builder(this, DIALOG_THEME).setMessage(R.string.saipen_timelapse_experimental)
                 .setPositiveButton(android.R.string.ok, null).show());

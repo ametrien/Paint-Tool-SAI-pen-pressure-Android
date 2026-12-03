@@ -305,6 +305,18 @@
                         android:layout_marginTop="2dp" />
                 </LinearLayout>
 
+                <!-- what the colours of the bar mean -->
+                <ImageView
+                    android:id="@+id/SaiPenReadyInfo"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:padding="6dp"
+                    android:background="@drawable/saipen_row"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:contentDescription="@string/saipen_ready_colors_title"
+                    android:src="@drawable/ic_saipen_info" />
+
                 <TextView
                     android:id="@+id/SaiPenReadyArrow"
                     style="@style/SaiPenArrow" />
