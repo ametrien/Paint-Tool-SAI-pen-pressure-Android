@@ -7,7 +7,7 @@
     <string name="saipen_incomplete">Found sai2.exe, but not the files next to it (sai2.ini and the init folder). Put the whole SAI folder on the device.</string>
     <string name="saipen_not_found">SAI was not found. Download it from the SAI site and put the folder in Downloads.</string>
     <string name="saipen_zip_found">Found a SAI archive. Unpack it to start SAI.</string>
-    <string name="saipen_not_here">There is no SAI in this folder.\n\nBrushes and settings from a PC are not added here: once SAI is found, use Brushes and textures further down.</string>
+    <string name="saipen_not_here">There is no SAI in this folder.\n\nBrushes and settings from a PC are not added here: once SAI is found, tap Brushes on the start screen.</string>
     <string name="saipen_no_path">This folder cannot be used. Choose a folder in the device storage.</string>
     <string name="saipen_need_storage">SAI Pen needs access to files to find SAI.</string>
     <string name="saipen_container_failed">Could not prepare Wine.</string>
@@ -556,4 +556,18 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
         <item>SAI\'s Japanese menus show boxes if Settings, Language, Font for Japanese text is Off. Noto Sans CJK JP (the standard) shows them.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
+    <!-- the start screen's twelve buttons and their pages -->
+    <string name="saipen_tile_brushes">Brushes</string>
+    <string name="saipen_tile_timelapse">Timelapse</string>
+    <string name="saipen_tile_stats">Stats</string>
+    <string name="saipen_tile_licence">Licence</string>
+    <string name="saipen_tile_pen">Pen</string>
+    <string name="saipen_tile_palm">Palm</string>
+    <string name="saipen_tile_speed">Speed</string>
+    <string name="saipen_tile_screen">Screen</string>
+    <string name="saipen_tile_keys">Keys</string>
+    <string name="saipen_tile_gestures">Gestures</string>
+    <string name="saipen_tile_language">Language</string>
+    <string name="saipen_tile_more">More</string>
+    <string name="saipen_page_back">Back</string>
 </resources>

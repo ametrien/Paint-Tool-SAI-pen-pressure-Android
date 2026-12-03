@@ -2,4 +2,6 @@
 <resources>
     <!-- the Mac icon's tile: NSColor(calibratedWhite: 0.97) -->
     <color name="ic_saipen_background">#F7F7F7</color>
+    <!-- the screen's own colour: a page's panel -->
+    <color name="saipen_screen">#1b1e21</color>
 </resources>

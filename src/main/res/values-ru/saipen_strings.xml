@@ -7,7 +7,7 @@
     <string name="saipen_incomplete">Нашёлся sai2.exe, но без файлов рядом (sai2.ini и папки init). Положи на устройство всю папку SAI.</string>
     <string name="saipen_not_found">SAI не найдена. Скачай её с сайта SAI и положи папку в «Загрузки».</string>
     <string name="saipen_zip_found">Нашёлся архив SAI. Распакуй его, чтобы запустить SAI.</string>
-    <string name="saipen_not_here">В этой папке нет SAI.\n\nКисти и настройки с компьютера добавляются не здесь: когда SAI найден, используйте «Кисти и текстуры» ниже.</string>
+    <string name="saipen_not_here">В этой папке нет SAI.\n\nКисти и настройки с компьютера добавляются не здесь: когда SAI найден, нажмите «Кисти» на главном экране.</string>
     <string name="saipen_no_path">Эту папку не открыть. Выбери папку в памяти устройства.</string>
     <string name="saipen_need_storage">Без доступа к файлам SAI Pen не найдёт SAI.</string>
     <string name="saipen_container_failed">Не получилось подготовить Wine.</string>
@@ -528,4 +528,18 @@
         <item>Для японского в инструменте «Текст» нужна SAI Alpha.2026.11.20 или новее и японский шрифт из его списка, например Noto Sans CJK JP.</item>
         <item>Японские меню SAI показывают квадратики, если в Settings, Language пункт Font for Japanese text выключен (Off). С Noto Sans CJK JP (стоит сначала) всё видно.</item>
     </string-array>
+    <!-- the start screen's twelve buttons and their pages -->
+    <string name="saipen_tile_brushes">Кисти</string>
+    <string name="saipen_tile_timelapse">Таймлапс</string>
+    <string name="saipen_tile_stats">Статистика</string>
+    <string name="saipen_tile_licence">Лицензия</string>
+    <string name="saipen_tile_pen">Перо</string>
+    <string name="saipen_tile_palm">Ладонь</string>
+    <string name="saipen_tile_speed">Скорость</string>
+    <string name="saipen_tile_screen">Экран</string>
+    <string name="saipen_tile_keys">Клавиши</string>
+    <string name="saipen_tile_gestures">Жесты</string>
+    <string name="saipen_tile_language">Язык</string>
+    <string name="saipen_tile_more">Ещё</string>
+    <string name="saipen_page_back">Назад</string>
 </resources>

@@ -158,6 +158,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private View btnOpenBrushes;
     private View brushesActions;
     private View btnStats;
+    private SaiPenPages pages;
     private String statsCsv;
 
     @Override
@@ -284,16 +285,11 @@ public class SaiLauncherActivity extends AppCompatActivity {
             catch (Exception ignored) {}
         }
 
-        fold(R.id.SaiPenLanguageRow, R.id.SaiPenLanguageBody, R.id.SaiPenLanguageArrow);
-        fold(R.id.SaiPenSharpnessRow, R.id.SaiPenSharpnessBody, R.id.SaiPenSharpnessArrow);
-        fold(R.id.SaiPenCoresRow, R.id.SaiPenCoresBody, R.id.SaiPenCoresArrow);
-        fold(R.id.SaiPenProcessorsRow, R.id.SaiPenProcessorsBody, R.id.SaiPenProcessorsArrow);
-        fold(R.id.SaiPenBufferRow, R.id.SaiPenBufferBody, R.id.SaiPenBufferArrow);
-        fold(R.id.SaiPenPressureRow, R.id.SaiPenPressureBody, R.id.SaiPenPressureArrow);
-        fold(R.id.SaiPenPalmRow, R.id.SaiPenPalmBody, R.id.SaiPenPalmArrow);
-        fold(R.id.SaiPenHomeRow, R.id.SaiPenHomeBody, R.id.SaiPenHomeArrow);
-        fold(R.id.SaiPenKeysRow, R.id.SaiPenKeysBody, R.id.SaiPenKeysArrow);
-        fold(R.id.SaiPenGesturesRow, R.id.SaiPenGesturesBody, R.id.SaiPenGesturesArrow);
+        /* the twelve buttons and their pages: every setting above is
+           already set up, the pages only show them (SaiPenPages) */
+        pages = new SaiPenPages(this);
+        pages.arrange();
+        pages.restore(savedInstanceState);
 
         /* the cheat sheet by itself the first time this screen opens (not
          * when SAI starts right away: then the screen is not seen) */
@@ -321,6 +317,13 @@ public class SaiLauncherActivity extends AppCompatActivity {
             body.setVisibility(open ? View.VISIBLE : View.GONE);
             arrow.animate().rotation(open ? 90 : 0).setDuration(150).start();
         });
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        /* a turn of the tablet makes the screen again: keep the open page */
+        if (pages != null) pages.save(out);
     }
 
     @Override
