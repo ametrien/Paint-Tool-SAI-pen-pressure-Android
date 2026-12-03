@@ -169,7 +169,7 @@ public class SaiPenPages {
         dp.setMarginStart(wide ? px(16) : 0);
         drawingsBox.setLayoutParams(dp);
         ViewGroup.LayoutParams stp = start.getLayoutParams();
-        stp.height = px(wide ? 112 : 56);
+        stp.height = px(wide ? 72 : 56);
         start.setLayoutParams(stp);
 
         /* the page: a panel on the right lying sideways, the whole screen standing */
