@@ -104,6 +104,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private static final String SAI_SITE = "https://www.systemax.jp/en/sai/devdept.html";
     /** SAI's English page at SYSTEMAX, where the licence is bought. */
     private static final String SAI_BUY = "https://www.systemax.jp/en/sai/";
+    private static final String SUPPORT = "https://ko-fi.com/ametrien";
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler ui = new Handler(Looper.getMainLooper());
@@ -204,6 +205,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         btnLicence.setOnClickListener(v -> askAboutLicence());
         findViewById(R.id.SaiPenBuyLicence).setOnClickListener(v ->
             startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(SAI_BUY))));
+        findViewById(R.id.SaiPenSupport).setOnClickListener(v ->
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(SUPPORT))));
         tvBrushes = findViewById(R.id.SaiPenBrushes);
         btnStats = findViewById(R.id.SaiPenOpenStats);
         btnStats.setOnClickListener(v -> openStats());
@@ -913,6 +916,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                     runOnUiThread(() -> {
                         makingVideo = false;
                         showVideoButton();
+                        showTimelapseRow();
                     });
                 });
             })
@@ -986,6 +990,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 makingVideo = false;
                 showVideoButton();
                 showRecent();
+                showTimelapseRow();
                 if (isFinishing()) return;
                 if (auto) {
                     if (!text.isEmpty()) Toast.makeText(this, text, Toast.LENGTH_LONG).show();

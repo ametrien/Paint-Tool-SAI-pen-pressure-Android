@@ -1654,6 +1654,15 @@
                                 android:background="@drawable/saipen_row"
                                 android:padding="8dp"
                                 android:text="@string/saipen_report" />
+                            <!-- one developer, free: a link to Ko-fi (owner, 2026-12-03) -->
+                            <View style="@style/SaiPenDivider" android:layout_marginTop="16dp" />
+                            <LinearLayout android:id="@+id/SaiPenSupport" style="@style/SaiPenActionRow">
+                                <LinearLayout style="@style/SaiPenRowText">
+                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_support" />
+                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_support_sub" />
+                                </LinearLayout>
+                                <TextView style="@style/SaiPenArrow" />
+                            </LinearLayout>
                             <!-- ===== the small print ===== -->
                             <LinearLayout
                                 android:layout_width="wrap_content"

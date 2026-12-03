@@ -581,4 +581,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_buy_licence">Buy a SAI licence</string>
     <string name="saipen_buy_licence_sub">On SYSTEMAX\'s site, the makers of SAI</string>
     <string name="saipen_tl_unnamed">Untitled drawing</string>
+    <string name="saipen_support">Support the developer</string>
+    <string name="saipen_support_sub">SAI Pen is free and made by one person. If you like it, you can support it on Ko-fi.</string>
+    <string name="saipen_pad_input_hint">The tablet\'s keyboard is open. Switch its language there: with its globe key, or by swiping the space bar. Android lets no app switch it.</string>
 </resources>

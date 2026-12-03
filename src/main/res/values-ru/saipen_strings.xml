@@ -553,4 +553,7 @@
     <string name="saipen_buy_licence">Купить лицензию SAI</string>
     <string name="saipen_buy_licence_sub">На сайте SYSTEMAX, создателей SAI</string>
     <string name="saipen_tl_unnamed">Рисунок без названия</string>
+    <string name="saipen_support">Поддержать разработчика</string>
+    <string name="saipen_support_sub">SAI Pen бесплатный, его делает один человек. Если нравится, можно поддержать на Ko-fi.</string>
+    <string name="saipen_pad_input_hint">Открыта клавиатура планшета. Язык меняется на ней самой: кнопкой с глобусом или свайпом по пробелу. Android не даёт приложениям менять его.</string>
 </resources>

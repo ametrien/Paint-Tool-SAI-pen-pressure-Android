@@ -219,7 +219,12 @@ public final class PadKeyboard {
                 keys.add(k);
                 if (k.kind == PadKeyboardLayout.Kind.INPUT) {
                     v.setContentDescription(a.getString(R.string.saipen_pad_input));
-                    v.setOnClickListener(x -> tabletKeyboard(a));
+                    v.setOnClickListener(x -> {
+                        tabletKeyboard(a);
+                        /* Android lets no app switch the keyboard's language:
+                           say where it is switched (owner expected a switch) */
+                        android.widget.Toast.makeText(a, R.string.saipen_pad_input_hint, android.widget.Toast.LENGTH_LONG).show();
+                    });
                     v.setOnLongClickListener(x -> {
                         android.view.inputmethod.InputMethodManager imm =
                             (android.view.inputmethod.InputMethodManager) a.getSystemService(Activity.INPUT_METHOD_SERVICE);
