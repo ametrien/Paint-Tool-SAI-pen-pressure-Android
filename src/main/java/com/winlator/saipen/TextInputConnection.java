@@ -19,17 +19,22 @@ import com.winlator.winhandler.SaiPenRequests;
  * send single keys, so Latin letters arrived but a Japanese (or Chinese,
  * Korean...) keyboard had no way to hand over the word it builds from
  * kana and converts to kanji. Now the keyboard sees a text field: it builds
- * the word in its own bar and, when the person picks it, commits it here,
- * and TypedText sends it on to SAI.
+ * the word and commits it here, and TypedText sends it on to SAI.
  *
- * Nothing is kept: the field always looks empty to the keyboard, so
- * Backspace and Enter come as keys, as before.
+ * The word being built goes into SAI at once, letter by letter, and is
+ * corrected with Backspace as the keyboard changes it (kana turned into
+ * kanji, a word the keyboard autocorrects). Holding it back until the word
+ * was finished left SAI's text box empty while typing, English included:
+ * most keyboards build English words this way too.
+ *
+ * The field looks empty to the keyboard, so Backspace and Enter outside a
+ * word come as keys, as before.
  */
 public final class TextInputConnection extends BaseInputConnection {
     private static final String TAG = "SaiPen";
     private final View view;
-    /** the word the keyboard is building: not sent until it is committed */
-    private CharSequence composing = "";
+    /** the word the keyboard is building, as it already stands in SAI */
+    private String shown = "";
 
     private TextInputConnection(View view) {
         super(view, false);
@@ -52,23 +57,28 @@ public final class TextInputConnection extends BaseInputConnection {
 
     @Override
     public boolean commitText(CharSequence text, int newCursorPosition) {
-        composing = "";
-        send(text);
+        showInSai(text);
+        shown = "";
         return true;
     }
 
     @Override
     public boolean setComposingText(CharSequence text, int newCursorPosition) {
-        composing = text == null ? "" : text;
+        showInSai(text);
         return true;
     }
 
     @Override
     public boolean finishComposingText() {
-        CharSequence c = composing;
-        composing = "";
-        if (c.length() > 0) send(c);
+        /* the word is already in SAI: it just stays */
+        shown = "";
         return true;
+    }
+
+    @Override
+    public void closeConnection() {
+        shown = "";
+        super.closeConnection();
     }
 
     @Override
@@ -92,6 +102,15 @@ public final class TextInputConnection extends BaseInputConnection {
     @Override
     public CharSequence getTextAfterCursor(int length, int flags) {
         return "";
+    }
+
+    /** SAI's text from shown to text: Backspace back to where they differ, then the rest. */
+    private void showInSai(CharSequence text) {
+        String target = text == null ? "" : text.toString();
+        int back = TypedText.backspaces(shown, target);
+        for (int i = 0; i < back; i++) tap(KeyEvent.KEYCODE_DEL);
+        send(TypedText.added(shown, target));
+        shown = target;
     }
 
     private void send(CharSequence text) {

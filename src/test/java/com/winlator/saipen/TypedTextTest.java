@@ -66,4 +66,39 @@ public class TypedTextTest {
         assertTrue(TypedText.pieces("", 125).isEmpty());
         assertTrue(TypedText.pieces(null, 125).isEmpty());
     }
+
+    @Test
+    public void aWordGrowsLetterByLetter() {
+        assertEquals(0, TypedText.backspaces("", "h"));
+        assertEquals("h", TypedText.added("", "h"));
+        assertEquals(0, TypedText.backspaces("hel", "hell"));
+        assertEquals("l", TypedText.added("hel", "hell"));
+    }
+
+    @Test
+    public void theKeyboardChangesTheWord() {
+        /* Backspace while building a word */
+        assertEquals(1, TypedText.backspaces("hell", "hel"));
+        assertEquals("", TypedText.added("hell", "hel"));
+        /* autocorrect */
+        assertEquals(2, TypedText.backspaces("teh", "the"));
+        assertEquals("he", TypedText.added("teh", "the"));
+        /* kana turned into kanji */
+        assertEquals(3, TypedText.backspaces("かんじ", "漢字"));
+        assertEquals("漢字", TypedText.added("かんじ", "漢字"));
+        /* the same word again: nothing to do */
+        assertEquals(0, TypedText.backspaces("漢字", "漢字"));
+        assertEquals("", TypedText.added("漢字", "漢字"));
+        /* the word thrown away */
+        assertEquals(3, TypedText.backspaces("abc", ""));
+        assertEquals(0, TypedText.backspaces(null, null));
+    }
+
+    @Test
+    public void anEmojiIsOneBackspace() {
+        assertEquals(1, TypedText.backspaces("a🎨", "a"));
+        /* two emoji sharing their first half: the whole second one goes */
+        assertEquals(1, TypedText.backspaces("🎨", "🌐"));
+        assertEquals("🌐", TypedText.added("🎨", "🌐"));
+    }
 }

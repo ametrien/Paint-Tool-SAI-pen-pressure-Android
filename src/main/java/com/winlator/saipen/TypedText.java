@@ -31,6 +31,31 @@ public final class TypedText {
     }
 
     /**
+     * Backspaces that take what is already in SAI (shown) back to where it
+     * and target first differ. Counted in characters, not UTF-16 units: one
+     * Backspace removes an emoji or a rare kanji whole.
+     */
+    public static int backspaces(String shown, String target) {
+        shown = shown == null ? "" : shown;
+        int same = sharedPrefix(shown, target == null ? "" : target);
+        return shown.codePointCount(same, shown.length());
+    }
+
+    /** What to type after those backspaces, so SAI shows target. */
+    public static String added(String shown, String target) {
+        target = target == null ? "" : target;
+        return target.substring(sharedPrefix(shown == null ? "" : shown, target));
+    }
+
+    /** UTF-16 units both start with, never ending inside a surrogate pair. */
+    private static int sharedPrefix(String a, String b) {
+        int n = Math.min(a.length(), b.length()), i = 0;
+        while (i < n && a.charAt(i) == b.charAt(i)) i++;
+        if (i > 0 && Character.isHighSurrogate(a.charAt(i - 1))) i--;
+        return i;
+    }
+
+    /**
      * The text in pieces of at most max UTF-16 units, never splitting a
      * surrogate pair (an emoji, a rare kanji) between two pieces.
      */
