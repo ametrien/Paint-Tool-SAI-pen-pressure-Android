@@ -2752,6 +2752,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                                         SaiLocator.maskedLicenceName(installed.get(0).getName())));
         }
         findViewById(R.id.SaiPenLicenceCard).setVisibility(View.VISIBLE);
+        if (pages != null) pages.cardsChanged();
         tvLicence.setVisibility(View.VISIBLE);
         tvLicenceHint.setVisibility(installed.isEmpty() ? View.VISIBLE : View.GONE);
         btnLicenceTitle.setText(installed.isEmpty() ? R.string.saipen_add_licence : R.string.saipen_change_licence);
@@ -2785,6 +2786,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                     }
                 }
                 findViewById(R.id.SaiPenBrushesCard).setVisibility(View.VISIBLE);
+                if (pages != null) pages.cardsChanged();
                 brushesActions.setVisibility(View.VISIBLE);
                 btnOpenBrushes.setVisibility(
                     folderIntent().resolveActivity(getPackageManager()) != null ? View.VISIBLE : View.GONE);

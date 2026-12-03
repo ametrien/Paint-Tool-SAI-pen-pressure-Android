@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.util.AttributeSet;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 
 /**
@@ -41,7 +42,9 @@ public class SquareTile extends FrameLayout {
         for (int i = 0; i < getChildCount(); i++) {
             View child = getChildAt(i);
             if (i > 0) {
-                child.measure(fit, fit);
+                /* its own size from the layout (a 14 dp dot, a wrap_content badge) */
+                ViewGroup.LayoutParams lp = child.getLayoutParams();
+                child.measure(getChildMeasureSpec(fit, 0, lp.width), getChildMeasureSpec(fit, 0, lp.height));
                 continue;
             }
             if (child.getPaddingLeft() != pad || child.getPaddingTop() != pad) child.setPadding(pad, pad, pad, pad);

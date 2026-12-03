@@ -110,6 +110,14 @@ public class SaiPenPages {
         });
     }
 
+    /** The Brushes or Licence card was just shown or hidden: the screen
+     *  says so itself, a change inside a hidden page may not reach the
+     *  layout listener above. */
+    public void cardsChanged() {
+        if (laidOut && (visible(brushesCard) != shownBrushes || visible(licenceCard) != shownLicence))
+            layOutTiles();
+    }
+
     private static boolean visible(View v) {
         return v != null && v.getVisibility() == View.VISIBLE;
     }
