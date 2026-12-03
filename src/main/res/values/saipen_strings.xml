@@ -38,7 +38,7 @@
     <string name="saipen_menu_hint">Menu: tap with four fingers, or the back gesture.</string>
     <string name="saipen_menu_hint_keyboard">Keyboard: %1$s.</string>
     <string name="saipen_gestures">Gestures</string>
-    <string name="saipen_gestures_text">These are the standard gestures; change them under Gestures on this screen, or hold four fingers still over SAI. Every gesture as it is set now: About SAI Pen at the bottom of this screen.\n\nPen: draws, with pressure. The pen\'s side button held while touching: right click.\n\nOne finger: puts the cursor under it; a short tap clicks.\n\nTwo fingers: move them to scroll the canvas, spread or pinch them to zoom, turn them to rotate the canvas. A short tap: right click.\n\nThree fingers, a short tap: the keyboard, to type a file name. Held still for a moment: show or hide the on-screen keys.\n\nFour fingers, a short tap, or the back gesture from the screen edge: the menu, with the keyboard, \"SAI Pen: licence and settings\" and Exit. Held still for a moment: the gesture settings, right over SAI.\n\nClosing SAI with its cross brings you back to this screen.</string>
+    <string name="saipen_gestures_text">These are the standard gestures; change them under Gestures on this screen, or hold four fingers still over SAI. Every gesture as it is set now: More, About SAI Pen, on this screen.\n\nPen: draws, with pressure. The pen\'s side button held while touching: right click.\n\nOne finger: puts the cursor under it; a short tap clicks.\n\nTwo fingers: move them to scroll the canvas, spread or pinch them to zoom, turn them to rotate the canvas. A short tap: right click.\n\nThree fingers, a short tap: the keyboard, to type a file name. Held still for a moment: show or hide the on-screen keys.\n\nFour fingers, a short tap, or the back gesture from the screen edge: the menu, with the keyboard, \"SAI Pen: licence and settings\" and Exit. Held still for a moment: the gesture settings, right over SAI.\n\nClosing SAI with its cross brings you back to this screen.</string>
     <string name="saipen_closing">SAI closed. Back to SAI Pen</string>
     <string name="saipen_licence_q_title">SAI licence</string>
     <string name="saipen_licence_q_text">Without a licence SAI works as a trial: it does not save or open files.\n\nSAI Pen can look for the licence file (named sai….slc) in Downloads and in SAI\'s folder. It reads only that file and copies it into SAI\'s own folder inside this app; nothing is sent anywhere. Or choose the file yourself.</string>
@@ -61,7 +61,7 @@
     <string name="saipen_tip_keys_any">Tip: to show or hide the on-screen keys: %1$s.</string>
     <string name="saipen_tip_change_gestures">Did you know? Hold four fingers still over SAI, even in the middle of a drawing, to open SAI Pen\'s settings: what each gesture does, the on-screen keys and their buttons. Under Gestures you can also give another gesture this job.</string>
     <string name="saipen_tip_change_gestures_also">Did you know? Hold four fingers still over SAI, even in the middle of a drawing, to open SAI Pen\'s settings: what each gesture does, the on-screen keys and their buttons. Right now %1$s opens them too.</string>
-    <string name="saipen_tip_settings">Did you know? Gestures, on-screen keys and pen pressure can be changed under Settings at the bottom of SAI Pen\'s screen, before you start SAI.</string>
+    <string name="saipen_tip_settings">Did you know? Gestures, on-screen keys and pen pressure can be changed with the buttons on SAI Pen\'s screen (Gestures, Keys, Pen), before you start SAI.</string>
     <string name="saipen_tip_drives">Did you know? In SAI, F: is your drawings, G: the gallery, D: Download, E: the whole device, H:, I:, … SD cards and USB drives (usually open only). Don\'t save to C:.</string>
     <string name="saipen_starting_wine">SAI is starting, %1$d s</string>
     <string name="saipen_starting_wine_first">SAI is starting, %1$d s. The first start takes longer.</string>
@@ -526,8 +526,8 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_ended_low_memory">Android closed SAI Pen to free memory for other apps, while SAI was open.</string>
     <string name="saipen_ended_background">Android ended SAI while SAI Pen was in the background, after you switched to another app.</string>
     <string name="saipen_ended_swiped">SAI Pen was swiped away in the recent apps (or stopped in Settings) while SAI was open. Next time close SAI with its own red ✕ or File > Exit.</string>
-    <string name="saipen_ended_sai_crashed">SAI itself stopped with an error while it was open (error code %1$s). Sorry! If it happens again, please tell me: Report a problem, at the bottom of this screen, shows what to send.</string>
-    <string name="saipen_ended_crashed">SAI Pen stopped with an error while SAI was open. Sorry! If it happens again, please tell me: Report a problem, at the bottom of this screen, shows what to send.</string>
+    <string name="saipen_ended_sai_crashed">SAI itself stopped with an error while it was open (error code %1$s). Sorry! If it happens again, please tell me: More, Report a problem, on this screen, shows what to send.</string>
+    <string name="saipen_ended_crashed">SAI Pen stopped with an error while SAI was open. Sorry! If it happens again, please tell me: More, Report a problem, on this screen, shows what to send.</string>
     <string name="saipen_ended_updated">A new SAI Pen was installed while SAI was open, and installing closes SAI at once. Next time, save your drawing and close SAI before you update.</string>
     <string name="saipen_ended_restarted">The device was turned off or restarted while SAI was open.</string>
     <string name="saipen_ended_unknown">SAI Pen was closed while SAI was open, most likely by Android to free memory.</string>
@@ -548,7 +548,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
          none; fewer items than lines is fine). Pictures go in
          drawable-nodpi, EXIF stripped, private-guard checked. -->
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
-    <string name="saipen_whats_new_cheat">Every gesture and more: \u201cAbout SAI Pen\u201d at the bottom of this screen.</string>
+    <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
         <item>Type Japanese, Chinese or Korean with the tablet\'s keyboard (three-finger tap): pick the word in the keyboard\'s bar and it appears in SAI, in the Text tool or a file name.</item>
         <item>The word shows in SAI when you pick it. While you type, it is only in the keyboard\'s bar.</item>
@@ -570,4 +570,6 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_tile_language">Language</string>
     <string name="saipen_tile_more">More</string>
     <string name="saipen_page_back">Back</string>
+    <string name="saipen_map_gallery">Gallery: photos, screenshots</string>
+    <string name="saipen_map_download">Download</string>
 </resources>

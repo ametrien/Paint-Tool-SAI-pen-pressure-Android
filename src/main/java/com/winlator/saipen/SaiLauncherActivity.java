@@ -309,6 +309,18 @@ public class SaiLauncherActivity extends AppCompatActivity {
         startup();
     }
 
+    /** "Start SAI" with a white pencil before it, centred with the words. */
+    private CharSequence startLabel() {
+        android.graphics.drawable.Drawable pencil = getDrawable(R.drawable.ic_saipen_start);
+        if (pencil == null) return getString(R.string.saipen_start);
+        pencil.setBounds(0, 0, pencil.getIntrinsicWidth(), pencil.getIntrinsicHeight());
+        android.text.SpannableString label = new android.text.SpannableString("  " + getString(R.string.saipen_start));
+        int align = android.os.Build.VERSION.SDK_INT >= 29 ? android.text.style.ImageSpan.ALIGN_CENTER
+                                                            : android.text.style.ImageSpan.ALIGN_BASELINE;
+        label.setSpan(new android.text.style.ImageSpan(pencil, align), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return label;
+    }
+
     /** A settings row that opens or closes what is under it; the arrow turns down when open. */
     private void fold(int rowId, int bodyId, int arrowId) {
         View body = findViewById(bodyId), arrow = findViewById(arrowId);
@@ -396,6 +408,16 @@ public class SaiLauncherActivity extends AppCompatActivity {
         in.bySharpness = history.bySharpness;
         in.pastMs = history.recentMs;
         List<DeviceReadiness.Check> checks = DeviceReadiness.checks(in);
+
+        /* a yellow dot on the button whose page has the setting that may help */
+        boolean sharpHelps = false, pastHelps = false;
+        for (DeviceReadiness.Check c : checks) {
+            boolean helps = c.level == DeviceReadiness.Level.BETTER || c.level == DeviceReadiness.Level.LAG;
+            if (c.kind == DeviceReadiness.Kind.SHARPNESS) sharpHelps = helps;
+            if (c.kind == DeviceReadiness.Kind.PAST) pastHelps = helps;
+        }
+        findViewById(R.id.SaiPenTileScreenDot).setVisibility(sharpHelps || pastHelps ? View.VISIBLE : View.GONE);
+        findViewById(R.id.SaiPenTileSpeedDot).setVisibility(pastHelps ? View.VISIBLE : View.GONE);
 
         DeviceReadiness.Level overall = DeviceReadiness.overall(checks);
         int n = DeviceReadiness.toImprove(checks);
@@ -1922,7 +1944,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         progress.setVisibility(View.GONE);
         /* a 32-bit SAI: the big button changes SAI instead of starting it */
         btnStart.setVisibility(saiDir != null ? View.VISIBLE : View.GONE);
-        btnStart.setText(is32 ? R.string.saipen_change_sai : R.string.saipen_start);
+        btnStart.setText(is32 ? getString(R.string.saipen_change_sai) : startLabel());
         btnUnzip.setVisibility(zip != null ? View.VISIBLE : View.GONE);
         btnSite.setVisibility(saiDir == null && zip == null ? View.VISIBLE : View.GONE);
         btnSearch.setVisibility(saiDir == null && zip == null ? View.VISIBLE : View.GONE);

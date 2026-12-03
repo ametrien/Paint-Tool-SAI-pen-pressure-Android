@@ -181,6 +181,31 @@
         <item name="android:scaleType">fitCenter</item>
         <item name="android:contentDescription">@null</item>
     </style>
+    <!-- a drive letter as SAI shows it, in the "which letter is which folder" picture -->
+    <style name="SaiPenDriveChip">
+        <item name="android:layout_width">40dp</item>
+        <item name="android:layout_height">28dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:background">@drawable/saipen_tile</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">?attr/colorPrimaryText</item>
+    </style>
+    <style name="SaiPenDriveIcon">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:layout_marginStart">8dp</item>
+        <item name="android:contentDescription">@null</item>
+    </style>
+    <style name="SaiPenHomeTileDot">
+        <item name="android:layout_width">14dp</item>
+        <item name="android:layout_height">14dp</item>
+        <item name="android:layout_gravity">top|end</item>
+        <item name="android:layout_margin">8dp</item>
+        <item name="android:background">@drawable/saipen_dot</item>
+        <item name="android:visibility">gone</item>
+    </style>
     <style name="SaiPenHomeTileLabel">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
