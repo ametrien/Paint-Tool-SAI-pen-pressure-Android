@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- a small badge on a start-screen button -->
+<!-- a small badge on a start-screen button: the light of the icon squares -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#1b1e21" />
+    <solid android:color="#f7f7f7" />
     <corners android:radius="20dp" />
-    <stroke android:width="1dp" android:color="#14ffffff" />
+    <stroke android:width="2dp" android:color="#2d3238" />
 </shape>
