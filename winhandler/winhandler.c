@@ -40,7 +40,8 @@
  *     CLOSE_SAI 100          nothing more: SAI Pen's own, closes SAI the way
  *                            its red cross does (close_sai below)
  *     TYPE_TEXT 104          int n, n UTF-16LE units: typed as Unicode
- *                            characters (type_text below)
+ *                            characters (type_text below); 0x08 is a
+ *                            Backspace key press
  *
  *   us -> app
  *     INIT 1                 nothing more; until it comes the app sends nothing
@@ -555,8 +556,15 @@ static void type_text(const uint16_t *text, int n)
         for (int up = 0; up < 2; up++) {
             INPUT *k = &in[2 * i + up];
             k->type = INPUT_KEYBOARD;
-            k->ki.wScan = text[i];
-            k->ki.dwFlags = KEYEVENTF_UNICODE | (up ? KEYEVENTF_KEYUP : 0);
+            if (text[i] == WH_TEXT_BACKSPACE) {
+                /* the Backspace key itself, in line with the characters
+                 * around it: the keyboard's word corrected in place */
+                k->ki.wVk = VK_BACK;
+                k->ki.dwFlags = up ? KEYEVENTF_KEYUP : 0;
+            } else {
+                k->ki.wScan = text[i];
+                k->ki.dwFlags = KEYEVENTF_UNICODE | (up ? KEYEVENTF_KEYUP : 0);
+            }
         }
     }
     SendInput((UINT)(2 * n), in, sizeof(INPUT));

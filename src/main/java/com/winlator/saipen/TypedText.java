@@ -17,6 +17,8 @@ import java.util.List;
 public final class TypedText {
     /** protocol.h WH_TEXT_MAX: UTF-16 units in one TYPE_TEXT request */
     public static final int MAX_UNITS = 125;
+    /** protocol.h WH_TEXT_BACKSPACE: in typed text, a Backspace key press */
+    public static final char BACKSPACE = '\b';
 
     private TypedText() {}
 
@@ -45,6 +47,28 @@ public final class TypedText {
     public static String added(String shown, String target) {
         target = target == null ? "" : target;
         return target.substring(sharedPrefix(shown == null ? "" : shown, target));
+    }
+
+    /**
+     * True while the word is plain keys before and after (English): it goes
+     * as key presses. Otherwise (kana, kanji, the romaji on the way to them)
+     * the change goes as one piece of typed text, Backspaces first
+     * (asTyping), because key presses and typed text reach SAI by different
+     * ways and a Backspace sent as a key came after the kana typed after it.
+     */
+    public static boolean keysWillDo(String shown, String target) {
+        return plain(shown) && plain(target);
+    }
+
+    /** The change from shown to target as typed text: Backspaces, then what is added. */
+    public static String asTyping(String shown, String target) {
+        StringBuilder b = new StringBuilder();
+        for (int i = backspaces(shown, target); i > 0; i--) b.append(BACKSPACE);
+        return b.append(added(shown, target)).toString();
+    }
+
+    private static boolean plain(String s) {
+        return s == null || s.isEmpty() || asKeys(s);
     }
 
     /** UTF-16 units both start with, never ending inside a surrogate pair. */

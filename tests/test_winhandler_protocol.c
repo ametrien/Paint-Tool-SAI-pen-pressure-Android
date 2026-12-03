@@ -245,6 +245,7 @@ static void test_close_sai(void)
 
 static void test_type_text(void)
 {
+    CHECK(WH_TEXT_BACKSPACE == 0x08, "TYPE_TEXT: 0x08 is a Backspace, as TypedText.BACKSPACE");
     /* SaiPenRequests.typeText: byte 104, int n, n UTF-16LE units */
     CHECK(WH_TYPE_TEXT == 104, "TYPE_TEXT is 104, as SaiPenRequests.TYPE_TEXT");
     CHECK(WH_TEXT_MAX == 125, "at most 125 units fit the 256-byte buffer");

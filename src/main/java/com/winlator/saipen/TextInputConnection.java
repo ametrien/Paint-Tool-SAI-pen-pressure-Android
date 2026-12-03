@@ -107,9 +107,20 @@ public final class TextInputConnection extends BaseInputConnection {
     /** SAI's text from shown to text: Backspace back to where they differ, then the rest. */
     private void showInSai(CharSequence text) {
         String target = text == null ? "" : text.toString();
-        int back = TypedText.backspaces(shown, target);
-        for (int i = 0; i < back; i++) tap(KeyEvent.KEYCODE_DEL);
-        send(TypedText.added(shown, target));
+        if (TypedText.keysWillDo(shown, target)) {
+            int back = TypedText.backspaces(shown, target);
+            for (int i = 0; i < back; i++) tap(KeyEvent.KEYCODE_DEL);
+            send(TypedText.added(shown, target));
+        } else {
+            /* Backspaces and characters in one piece, so they reach SAI in
+             * order: a Backspace as a key arrived after the kana typed
+             * after it, and deleted the kana instead of the romaji letter */
+            String typing = TypedText.asTyping(shown, target);
+            if (!typing.isEmpty()) {
+                Log.i(TAG, "keyboard word as characters: " + typing.length() + " unit(s)");
+                SaiPenRequests.typeText(typing);
+            }
+        }
         shown = target;
     }
 

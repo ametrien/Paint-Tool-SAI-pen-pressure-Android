@@ -101,4 +101,26 @@ public class TypedTextTest {
         assertEquals(1, TypedText.backspaces("🎨", "🌐"));
         assertEquals("🌐", TypedText.added("🎨", "🌐"));
     }
+
+    @Test
+    public void englishWordsStayKeys() {
+        assertTrue(TypedText.keysWillDo("", "h"));
+        assertTrue(TypedText.keysWillDo("teh", "the"));
+        assertTrue(TypedText.keysWillDo(null, "word "));
+    }
+
+    @Test
+    public void japaneseGoesAsOnePieceWithItsBackspaces() {
+        /* romaji turning into kana: n, then に */
+        assertFalse(TypedText.keysWillDo("n", "に"));
+        assertEquals("\bに", TypedText.asTyping("n", "に"));
+        /* にほn to にほん: only the n goes */
+        assertEquals("\bん", TypedText.asTyping("にほn", "にほん"));
+        /* a romaji letter after kana goes as a character too, not a key */
+        assertFalse(TypedText.keysWillDo("に", "にh"));
+        assertEquals("h", TypedText.asTyping("に", "にh"));
+        /* the picked suggestion replaces the kana */
+        assertEquals("\b\b\b\b日本語", TypedText.asTyping("にほんご", "日本語"));
+        assertEquals("", TypedText.asTyping("日本語", "日本語"));
+    }
 }

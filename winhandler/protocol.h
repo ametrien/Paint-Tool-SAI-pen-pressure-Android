@@ -47,6 +47,9 @@ enum {
  * at most this many after the code and the count; longer text comes in
  * several requests (SaiPenRequests.typeText splits it). */
 #define WH_TEXT_MAX ((WH_REQUEST_MAX - 1 - 4) / 2)
+/* a TYPE_TEXT unit that is a Backspace key press, not a character
+ * (TypedText.BACKSPACE): the keyboard's word corrected in order */
+#define WH_TEXT_BACKSPACE 0x08
 
 /* ---- reading a request -------------------------------------------------- */
 
