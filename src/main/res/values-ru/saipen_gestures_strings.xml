@@ -11,7 +11,7 @@
     </plurals>
     <string name="saipen_gestures_note">Выберите, что делает в SAI каждый жест пальцами и пером. Касание четырьмя пальцами всегда открывает меню, а двумя пальцами холст всегда прокручивается, масштабируется и поворачивается.</string>
     <string name="saipen_gestures_fingers">Пальцы</string>
-    <string name="saipen_gestures_pen">Перо</string>
+    <string name="saipen_gestures_pen">Кнопки пера</string>
     <string name="saipen_gestures_reset">Вернуть стандартные</string>
     <string name="saipen_gestures_edge_note">Свайпы от края работают в середине каждой стороны: остальное Android оставляет для своего жеста «Назад».</string>
     <string name="saipen_gestures_air_note">Кнопка в воздухе: если вместо этого открывается меню пера самого планшета, выключите его в настройках пера.</string>

@@ -9,7 +9,7 @@
     </plurals>
     <string name="saipen_gestures_note">Choose what each finger and pen gesture does in SAI. A four-finger tap always opens the menu, and two fingers always scroll, zoom and rotate the canvas.</string>
     <string name="saipen_gestures_fingers">Fingers</string>
-    <string name="saipen_gestures_pen">Pen</string>
+    <string name="saipen_gestures_pen">Pen buttons</string>
     <string name="saipen_gestures_reset">Back to standard</string>
     <string name="saipen_gestures_edge_note">Swipes from the edge work in the middle of each side: Android keeps the rest for its Back gesture.</string>
     <string name="saipen_gestures_air_note">The button in the air: if your tablet opens its own pen menu instead, turn that off in the tablet\'s pen settings.</string>
