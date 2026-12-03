@@ -818,6 +818,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         LinearLayout bars = findViewById(R.id.SaiPenWeekBars);
         if (bars == null) return;
         bars.removeAllViews();
+        bars.setBaselineAligned(false);
         float dp = getResources().getDisplayMetrics().density;
         double max = 0;
         for (double s : seconds) max = Math.max(max, s);
@@ -850,7 +851,11 @@ public class SaiLauncherActivity extends AppCompatActivity {
             np.topMargin = (int) (4 * dp);
             col.addView(name, np);
             col.setContentDescription(name.getText() + ": " + (drew ? duration(seconds[i]) : "-"));
-            bars.addView(col, new LinearLayout.LayoutParams(0, (int) (100 * dp), 1));
+            /* as tall as its own text needs: a fixed height cut the day's
+             *  name under the tallest bar when the device font is bigger */
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1);
+            cp.gravity = android.view.Gravity.BOTTOM;
+            bars.addView(col, cp);
         }
     }
 
