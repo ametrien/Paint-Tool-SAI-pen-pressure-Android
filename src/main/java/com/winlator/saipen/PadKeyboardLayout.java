@@ -27,7 +27,10 @@ public final class PadKeyboardLayout {
         KEY,
         /** pressed again and again while held: Backspace, Delete, arrows */
         REPEAT,
-        SHIFT, CTRL, ALT
+        SHIFT, CTRL, ALT,
+        /** not a key in SAI: the tablet's own keyboard, for typing in any
+         *  language (a tap), or Android's keyboard picker (a long press) */
+        INPUT
     }
 
     public static final class Key {
@@ -109,7 +112,8 @@ public final class PadKeyboardLayout {
         r = new ArrayList<>();
         r.add(new Key("Ctrl", "Ctrl", "KEY_CTRL_L", 1.5f, Kind.CTRL));
         r.add(new Key("Alt", "Alt", "KEY_ALT_L", 1.5f, Kind.ALT));
-        r.add(new Key("", "", "KEY_SPACE", 7f, Kind.KEY));
+        r.add(new Key("\uD83C\uDF10", "\uD83C\uDF10", null, 1f, Kind.INPUT));
+        r.add(new Key("", "", "KEY_SPACE", 6f, Kind.KEY));
         r.add(new Key("←", "←", "KEY_LEFT", 1f, Kind.REPEAT));
         r.add(new Key("↑", "↑", "KEY_UP", 1f, Kind.REPEAT));
         r.add(new Key("↓", "↓", "KEY_DOWN", 1f, Kind.REPEAT));

@@ -33,7 +33,8 @@ public class PadKeyboardLayoutTest {
     @Test
     public void everyKeyIsAnXKey() {
         for (List<PadKeyboardLayout.Key> row : PadKeyboardLayout.ROWS) {
-            for (PadKeyboardLayout.Key k : row) assertTrue(k.xKey, XKEYCODES.contains(k.xKey));
+            for (PadKeyboardLayout.Key k : row)
+                if (k.kind != PadKeyboardLayout.Kind.INPUT) assertTrue(k.xKey, XKEYCODES.contains(k.xKey));
         }
     }
 

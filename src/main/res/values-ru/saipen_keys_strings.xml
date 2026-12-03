@@ -123,4 +123,5 @@
     <string name="saipen_keys_groups_info">Каждая группа висит над SAI сама по себе, её можно перетащить за ⋮: одна кнопка, пара вроде Ctrl+Z и Ctrl+Y или больше (до 6). Они прячутся и показываются вместе с клавишами. Глазик временно скрывает группу, её кнопки и место сохраняются.</string>
     <string name="saipen_keys_add_bring_back">+ ⤢ Вернуть SAI на весь экран</string>
     <string name="saipen_keys_info">Подробнее</string>
+    <string name="saipen_pad_input">Клавиатура планшета, для любого языка; удерживайте для списка клавиатур</string>
 </resources>

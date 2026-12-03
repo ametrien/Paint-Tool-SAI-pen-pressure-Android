@@ -18,6 +18,7 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import com.winlator.R;
 import com.winlator.xserver.XKeycode;
 import com.winlator.xserver.XServer;
 
@@ -216,7 +217,17 @@ public final class PadKeyboard {
                 line.addView(v, lp);
                 views.add(v);
                 keys.add(k);
-                v.setOnTouchListener(keyTouch(ui, k, v, mods, paint, dp, lit));
+                if (k.kind == PadKeyboardLayout.Kind.INPUT) {
+                    v.setContentDescription(a.getString(R.string.saipen_pad_input));
+                    v.setOnClickListener(x -> tabletKeyboard(a));
+                    v.setOnLongClickListener(x -> {
+                        android.view.inputmethod.InputMethodManager imm =
+                            (android.view.inputmethod.InputMethodManager) a.getSystemService(Activity.INPUT_METHOD_SERVICE);
+                        if (imm != null) imm.showInputMethodPicker();
+                        return true;
+                    });
+                }
+                else v.setOnTouchListener(keyTouch(ui, k, v, mods, paint, dp, lit));
             }
             box.addView(line, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -244,6 +255,32 @@ public final class PadKeyboard {
             box.setY(prefs.getFloat(PREF_Y, DEFAULT_Y) * Math.max(0, root.getHeight() - box.getHeight()));
             keepInside(box);
         });
+    }
+
+    /** The tablet's own keyboard over SAI, as the three-finger tap opens it:
+     *  the touchpad takes the focus first, so whole words (Japanese too)
+     *  reach SAI through its TextInputConnection. Its language is switched
+     *  with that keyboard's own key; Android lets no app switch it. */
+    private static void tabletKeyboard(Activity a) {
+        View pad = find(a.getWindow().getDecorView(), com.winlator.widget.TouchpadView.class);
+        if (pad != null) {
+            pad.setFocusableInTouchMode(true);
+            pad.requestFocus();
+        }
+        if (a instanceof androidx.appcompat.app.AppCompatActivity)
+            com.winlator.core.AppUtils.showKeyboard((androidx.appcompat.app.AppCompatActivity) a);
+    }
+
+    private static View find(View v, Class<?> type) {
+        if (type.isInstance(v)) return v;
+        if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) {
+                View got = find(g.getChildAt(i), type);
+                if (got != null) return got;
+            }
+        }
+        return null;
     }
 
     /** One key: down in X while touched (repeating if it repeats); a modifier steps on a tap. */

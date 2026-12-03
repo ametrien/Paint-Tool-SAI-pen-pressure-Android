@@ -136,4 +136,5 @@
     <string name="saipen_keys_exit_info">Exit SAI as a red button of its own, top right at first. Two taps close SAI; a drag moves the button.</string>
     <string name="saipen_keys_groups_info">Each group floats over SAI on its own, dragged by its ⋮: one button, a pair such as Ctrl+Z and Ctrl+Y, or more (up to 6). They show and hide with the keys. The eye hides a group for now and keeps its buttons and its place.</string>
     <string name="saipen_keys_info">More about it</string>
+    <string name="saipen_pad_input">The tablet\'s keyboard, for any language; hold for the keyboard list</string>
 </resources>
