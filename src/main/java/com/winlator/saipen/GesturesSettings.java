@@ -58,18 +58,36 @@ public final class GesturesSettings {
                 }));
             }
             body.addView(note(a, a.getString(R.string.saipen_gestures_edge_note)));
-            penBody.addView(heading(a, textColor, R.string.saipen_gestures_pen));
+            /* the heading with an (i): the notes about the button in the air
+               and a Bluetooth S Pen's Air actions live behind it, not under the rows */
+            LinearLayout penHead = new LinearLayout(a);
+            penHead.setOrientation(LinearLayout.HORIZONTAL);
+            penHead.setGravity(Gravity.BOTTOM);
+            penHead.addView(heading(a, textColor, R.string.saipen_gestures_pen),
+                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+            ImageView info = new ImageView(a);
+            info.setImageResource(R.drawable.ic_saipen_info);
+            int ip = (int) (6 * dp);
+            info.setPadding(ip, ip, ip, ip);
+            info.setBackgroundResource(R.drawable.saipen_row);
+            info.setContentDescription(a.getString(R.string.saipen_gestures_pen));
+            info.setOnClickListener(v -> {
+                String text = a.getString(R.string.saipen_gestures_air_note);
+                if ("samsung".equalsIgnoreCase(android.os.Build.MANUFACTURER))
+                    text += "\n\n" + a.getString(R.string.saipen_gestures_bluetooth_note);
+                new AlertDialog.Builder(a, dialogTheme).setTitle(R.string.saipen_gestures_pen)
+                    .setMessage(text).setPositiveButton(android.R.string.ok, null).show();
+            });
+            penHead.addView(info, new LinearLayout.LayoutParams((int) (36 * dp), (int) (36 * dp)));
+            penBody.addView(penHead);
             for (Gestures.Input in : Gestures.penInputs()) {
                 penBody.addView(row(a, dp, textColor, prefs, dialogTheme, in, () -> {
                     fill[0].run();
                     changed.run();
                 }));
             }
-            penBody.addView(note(a, a.getString(R.string.saipen_gestures_air_note)));
-            /* a Bluetooth S Pen's button away from the screen: Samsung's Air
-             * actions, set in Samsung's settings (AirActionKeys) */
-            if ("samsung".equalsIgnoreCase(android.os.Build.MANUFACTURER))
-                penBody.addView(note(a, a.getString(R.string.saipen_gestures_bluetooth_note)));
+            /* a Bluetooth S Pen's button away from the screen (Samsung's Air
+             * actions, AirActionKeys): explained behind the (i) above */
             TextView reset = link(a, dp, a.getString(R.string.saipen_gestures_reset));
             reset.setOnClickListener(v -> {
                 SharedPreferences.Editor e = prefs.edit();
