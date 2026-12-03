@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SAI Pen: the app's only screen (SaiLauncherActivity).
-     Start SAI on top, then one card per topic, the rarely changed settings
-     folded into rows that open on a tap. Every id the activity reads is
-     the same as in the one long column before. -->
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+     The start screen is Start, the newest drawings, the readiness bar and
+     twelve square buttons (SaiPenPages); each button opens its page over the
+     start screen: a panel on the right when the tablet lies sideways, the whole
+     screen when it stands. Every setting is the same view with the same id as
+     in the one long column before: only where it sits has changed. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/SaiPenRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+<ScrollView
+    android:id="@+id/SaiPenHomeScroll"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true">
@@ -12,7 +20,6 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-    <!-- at most 640 dp wide on a wide screen, so the cards don't stretch -->
     <com.winlator.saipen.MaxWidthLinearLayout
         android:id="@+id/SaiPenContent"
         android:layout_width="match_parent"
@@ -21,8 +28,8 @@
         android:orientation="vertical"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingTop="24dp"
-        android:paddingBottom="16dp">
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp">
 
         <!-- ===== who we are, and Start ===== -->
         <LinearLayout
@@ -50,6 +57,12 @@
                     android:textColor="?attr/colorPrimaryText"
                     android:textSize="24sp"
                     android:textStyle="bold" />
+
+                <!-- the version, a tap shows What's new again -->
+                <TextView
+                    android:id="@+id/SaiPenVersion"
+                    style="@style/SaiPenNote"
+                                        android:layout_marginTop="0dp" />
             </LinearLayout>
         </LinearLayout>
 
@@ -71,6 +84,171 @@
         <TextView
             android:id="@+id/SaiPenPath"
             style="@style/SaiPenNote" />
+
+        <!-- Start beside the drawings when the tablet lies sideways, above
+             them when it stands (SaiPenPages.arrange) -->
+        <LinearLayout
+            android:id="@+id/SaiPenTop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/SaiPenStartBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/SaiPenStart"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginTop="14dp"
+                    android:background="@drawable/saipen_button_primary"
+                    android:stateListAnimator="@null"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/saipen_start"
+                    android:textAllCaps="false"
+                    android:textColor="#ffffff"
+                    android:textSize="18sp"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/SaiPenUnzip"
+                    style="@style/SaiPenButton"
+                    android:layout_width="match_parent"
+                    android:layout_marginEnd="0dp"
+                    android:text="@string/saipen_unzip"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/SaiPenSite"
+                    style="@style/SaiPenButton"
+                    android:layout_width="match_parent"
+                    android:layout_marginEnd="0dp"
+                    android:text="@string/saipen_site"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/SaiPenSearch"
+                    style="@style/SaiPenButton"
+                    android:layout_width="match_parent"
+                    android:layout_marginEnd="0dp"
+                    android:text="@string/saipen_find_on_device"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/SaiPenChoose"
+                    style="@style/SaiPenButton"
+                    android:layout_width="match_parent"
+                    android:layout_marginEnd="0dp"
+                    android:background="@drawable/saipen_row"
+                    android:text="@string/saipen_choose"
+                    android:textColor="?attr/colorSecondaryText" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/SaiPenDrawingsBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical">
+
+                <!-- (i): which drive letter is what in SAI, cards and USB drives too -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/SaiPenLabel"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:text="@string/saipen_section_drawings" />
+
+                    <ImageView
+                        android:id="@+id/SaiPenDrivesInfo"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:padding="6dp"
+                        android:background="@drawable/saipen_row"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="@string/saipen_drives_info_title"
+                        android:src="@drawable/ic_saipen_info" />
+                    <!-- every drawing, with search and sorting (DrawingsDialog) -->
+                    <LinearLayout android:id="@+id/SaiPenAllDrawings" style="@style/SaiPenActionRow"
+                        android:layout_width="wrap_content" android:minHeight="40dp"
+                        android:paddingStart="8dp" android:paddingEnd="4dp">
+                        <TextView style="@style/SaiPenRowValue" android:textColor="?attr/colorPrimaryText" android:text="@string/saipen_all_drawings" />
+                        <TextView android:id="@+id/SaiPenAllDrawingsValue" style="@style/SaiPenRowValue" android:layout_marginStart="6dp" />
+                        <TextView style="@style/SaiPenArrow" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- the newest drawings, filled in by SaiLauncherActivity.showRecent -->
+                <HorizontalScrollView
+                    android:id="@+id/SaiPenRecentScroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:scrollbars="none"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/SaiPenRecent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <!-- reference pictures and timelapses: each its own row, off until
+                     turned on under Settings, Start screen (showRecent) -->
+                <TextView
+                    android:id="@+id/SaiPenRefsLabel"
+                    style="@style/SaiPenNote"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/saipen_home_references"
+                    android:visibility="gone" />
+                <HorizontalScrollView
+                    android:id="@+id/SaiPenRefsScroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:scrollbars="none"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/SaiPenRefs"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+
+                <TextView
+                    android:id="@+id/SaiPenTlLabel"
+                    style="@style/SaiPenNote"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/saipen_home_timelapses"
+                    android:visibility="gone" />
+                <HorizontalScrollView
+                    android:id="@+id/SaiPenTlScroll"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:scrollbars="none"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/SaiPenTl"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </HorizontalScrollView>
+            </LinearLayout>
+        </LinearLayout>
 
         <!-- is the device ready to draw (DeviceReadiness): a summary, a bar
              with one piece per check, and every check folded under it -->
@@ -133,1217 +311,1253 @@
                 android:visibility="gone" />
         </LinearLayout>
 
-        <Button
-            android:id="@+id/SaiPenStart"
+        <!-- the twelve buttons, put in rows of 6, 4 or 3 by SaiPenPages.arrange -->
+        <LinearLayout
+            android:id="@+id/SaiPenTiles"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
             android:layout_marginTop="14dp"
-            android:background="@drawable/saipen_button_primary"
-            android:stateListAnimator="@null"
-            android:fontFamily="sans-serif-medium"
-            android:text="@string/saipen_start"
-            android:textAllCaps="false"
-            android:textColor="#ffffff"
-            android:textSize="18sp"
-            android:visibility="gone" />
+            android:orientation="vertical">
 
-        <Button
-            android:id="@+id/SaiPenUnzip"
-            style="@style/SaiPenButton"
-            android:layout_width="match_parent"
-            android:layout_marginEnd="0dp"
-            android:text="@string/saipen_unzip"
-            android:visibility="gone" />
-
-        <Button
-            android:id="@+id/SaiPenSite"
-            style="@style/SaiPenButton"
-            android:layout_width="match_parent"
-            android:layout_marginEnd="0dp"
-            android:text="@string/saipen_site"
-            android:visibility="gone" />
-
-        <Button
-            android:id="@+id/SaiPenSearch"
-            style="@style/SaiPenButton"
-            android:layout_width="match_parent"
-            android:layout_marginEnd="0dp"
-            android:text="@string/saipen_find_on_device"
-            android:visibility="gone" />
-
-        <Button
-            android:id="@+id/SaiPenChoose"
-            style="@style/SaiPenButton"
-            android:layout_width="match_parent"
-            android:layout_marginEnd="0dp"
-            android:background="@drawable/saipen_row"
-            android:text="@string/saipen_choose"
-            android:textColor="?attr/colorSecondaryText" />
-
-        <Switch
-            android:id="@+id/SaiPenAutostart"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:minHeight="48dp"
-            android:text="@string/saipen_autostart"
-            android:textColor="?attr/colorPrimaryText"
-            android:textSize="14sp" />
-
-        <!-- ===== your drawing ===== -->
-        <LinearLayout style="@style/SaiPenCard">
-
-            <TextView
-                style="@style/SaiPenLabel"
-                android:text="@string/saipen_section_drawing" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="horizontal">
-
-                <LinearLayout style="@style/SaiPenTile">
-                    <TextView style="@style/SaiPenNote" android:layout_marginTop="0dp" android:text="@string/saipen_stat_today" />
-                    <TextView android:id="@+id/SaiPenStatToday" style="@style/SaiPenTileValue" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SaiPenTile" android:layout_marginStart="8dp">
-                    <TextView style="@style/SaiPenNote" android:layout_marginTop="0dp" android:text="@string/saipen_stat_week" />
-                    <TextView android:id="@+id/SaiPenStatWeek" style="@style/SaiPenTileValue" />
-                </LinearLayout>
-
-                <LinearLayout style="@style/SaiPenTile" android:layout_marginStart="8dp">
-                    <TextView style="@style/SaiPenNote" android:layout_marginTop="0dp" android:text="@string/saipen_stat_streak" />
-                    <TextView android:id="@+id/SaiPenStatStreak" style="@style/SaiPenTileValue" />
-                </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTileBrushes" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_brushes" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_brushes" />
             </LinearLayout>
-
-            <View style="@style/SaiPenDivider" android:layout_marginTop="12dp" />
-
-            <LinearLayout
-                android:id="@+id/SaiPenOpenStats"
-                style="@style/SaiPenActionRow">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_open_stats" />
-                <TextView style="@style/SaiPenArrow" />
+            <LinearLayout android:id="@+id/SaiPenTileTimelapse" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_timelapse" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_timelapse" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTileStats" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_stats" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_stats" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTileLicence" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_licence" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_licence" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTilePen" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_pen" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_pen" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTilePalm" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_palm" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_palm" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTileSpeed" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_speed" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_speed" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTileScreen" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_screen" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_screen" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTileKeys" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_keys" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_keys" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTileGestures" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_gestures" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_gestures" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTileLanguage" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_language" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_language" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTileMore" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_more" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_more" />
             </LinearLayout>
         </LinearLayout>
-
-        <!-- ===== drawings ===== -->
-        <LinearLayout style="@style/SaiPenCard">
-
-            <TextView
-                style="@style/SaiPenLabel"
-                android:text="@string/saipen_section_drawings" />
-
-            <!-- (i): which drive letter is what in SAI, cards and USB drives too -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    style="@style/SaiPenBody"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:text="@string/saipen_drawings_short" />
-
-                <ImageView
-                    android:id="@+id/SaiPenDrivesInfo"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:padding="6dp"
-                    android:background="@drawable/saipen_row"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="@string/saipen_drives_info_title"
-                    android:src="@drawable/ic_saipen_info" />
-            </LinearLayout>
-
-            <!-- the newest drawings, filled in by SaiLauncherActivity.showRecent -->
-            <HorizontalScrollView
-                android:id="@+id/SaiPenRecentScroll"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:scrollbars="none"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:id="@+id/SaiPenRecent"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal" />
-            </HorizontalScrollView>
-
-            <!-- reference pictures and timelapses: each its own row, off until
-                 turned on under Settings, Start screen (showRecent) -->
-            <TextView
-                android:id="@+id/SaiPenRefsLabel"
-                style="@style/SaiPenNote"
-                android:layout_marginTop="12dp"
-                android:text="@string/saipen_home_references"
-                android:visibility="gone" />
-            <HorizontalScrollView
-                android:id="@+id/SaiPenRefsScroll"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:scrollbars="none"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:id="@+id/SaiPenRefs"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal" />
-            </HorizontalScrollView>
-
-            <TextView
-                android:id="@+id/SaiPenTlLabel"
-                style="@style/SaiPenNote"
-                android:layout_marginTop="12dp"
-                android:text="@string/saipen_home_timelapses"
-                android:visibility="gone" />
-            <HorizontalScrollView
-                android:id="@+id/SaiPenTlScroll"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:scrollbars="none"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:id="@+id/SaiPenTl"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal" />
-            </HorizontalScrollView>
-
-            <!-- every drawing, with search and sorting (DrawingsDialog) -->
-            <View style="@style/SaiPenDivider" android:layout_marginTop="12dp" />
-            <LinearLayout android:id="@+id/SaiPenAllDrawings" style="@style/SaiPenActionRow">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_all_drawings" />
-                <TextView android:id="@+id/SaiPenAllDrawingsValue" style="@style/SaiPenRowValue" />
-                <TextView style="@style/SaiPenArrow" />
-            </LinearLayout>
-            <!-- every drawing's timelapse, selected and deleted as All drawings (TimelapsesDialog) -->
-            <View style="@style/SaiPenDivider" />
-            <LinearLayout android:id="@+id/SaiPenOpenTimelapses" style="@style/SaiPenActionRow">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_all_timelapses" />
-                <TextView style="@style/SaiPenArrow" />
-            </LinearLayout>
-            <View style="@style/SaiPenDivider" />
-            <LinearLayout android:id="@+id/SaiPenOpenDrawings" style="@style/SaiPenActionRow">
-                <LinearLayout style="@style/SaiPenRowText">
-                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_open_folder" />
-                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_drawings_folder_sub" />
-                </LinearLayout>
-                <TextView style="@style/SaiPenArrow" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- ===== brushes and textures: shown once SAI's settings are found =====
-             Two actions, not one button for both: "Add brushes or textures"
-             also took a PC's whole settings, and nobody could tell (a user
-             on Reddit, 2026-11-24). What the folder is hides behind (i). -->
-        <LinearLayout
-            android:id="@+id/SaiPenBrushesCard"
-            style="@style/SaiPenCard"
-            android:visibility="gone">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    style="@style/SaiPenLabel"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:text="@string/saipen_section_brushes" />
-
-                <ImageView
-                    android:id="@+id/SaiPenBrushesInfo"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:layout_marginEnd="-6dp"
-                    android:padding="6dp"
-                    android:background="@drawable/saipen_row"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="@string/saipen_brushes_info_title"
-                    android:src="@drawable/ic_saipen_info" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/SaiPenBrushes"
-                style="@style/SaiPenBody"
-                android:visibility="gone" />
-
-            <!-- what SAI has, kind by kind: a tap shows them (SettingsContents) -->
-            <LinearLayout
-                android:id="@+id/SaiPenKinds"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal"
-                android:visibility="gone">
-
-                <LinearLayout android:id="@+id/SaiPenKind0" style="@style/SaiPenKindTile">
-                    <TextView android:id="@+id/SaiPenKind0Count" style="@style/SaiPenTileValue" android:layout_marginTop="0dp" />
-                    <TextView style="@style/SaiPenKindLabel" android:text="@string/saipen_kind_brush_textures" />
-                </LinearLayout>
-                <LinearLayout android:id="@+id/SaiPenKind1" style="@style/SaiPenKindTile" android:layout_marginStart="6dp">
-                    <TextView android:id="@+id/SaiPenKind1Count" style="@style/SaiPenTileValue" android:layout_marginTop="0dp" />
-                    <TextView style="@style/SaiPenKindLabel" android:text="@string/saipen_kind_paper_textures" />
-                </LinearLayout>
-                <LinearLayout android:id="@+id/SaiPenKind2" style="@style/SaiPenKindTile" android:layout_marginStart="6dp">
-                    <TextView android:id="@+id/SaiPenKind2Count" style="@style/SaiPenTileValue" android:layout_marginTop="0dp" />
-                    <TextView style="@style/SaiPenKindLabel" android:text="@string/saipen_kind_brush_shapes" />
-                </LinearLayout>
-                <LinearLayout android:id="@+id/SaiPenKind3" style="@style/SaiPenKindTile" android:layout_marginStart="6dp">
-                    <TextView android:id="@+id/SaiPenKind3Count" style="@style/SaiPenTileValue" android:layout_marginTop="0dp" />
-                    <TextView style="@style/SaiPenKindLabel" android:text="@string/saipen_kind_scatter" />
-                </LinearLayout>
-                <LinearLayout android:id="@+id/SaiPenKind4" style="@style/SaiPenKindTile" android:layout_marginStart="6dp">
-                    <TextView android:id="@+id/SaiPenKind4Count" style="@style/SaiPenTileValue" android:layout_marginTop="0dp" />
-                    <TextView style="@style/SaiPenKindLabel" android:text="@string/saipen_kind_tools" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- one list of rows, like Statistics and All timelapses: Browse all
-                 (BrowseDialog), a PC's settings, add pictures, the folder -->
-            <LinearLayout
-                android:id="@+id/SaiPenBrushesActions"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:id="@+id/SaiPenBrowseAll"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:visibility="gone">
-                    <View style="@style/SaiPenDivider" />
-                    <LinearLayout android:id="@+id/SaiPenBrowseAllRow" style="@style/SaiPenActionRow">
-                        <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_browse_all" />
-                        <TextView style="@style/SaiPenArrow" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <View style="@style/SaiPenDivider" />
-                <LinearLayout android:id="@+id/SaiPenPcSettings" style="@style/SaiPenActionRow">
-                    <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_pc_settings" />
-                    <ImageView
-                        android:id="@+id/SaiPenPcSettingsInfo"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:padding="6dp"
-                        android:background="@drawable/saipen_row"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:contentDescription="@string/saipen_pc_settings"
-                        android:src="@drawable/ic_saipen_info" />
-                    <TextView style="@style/SaiPenArrow" />
-                </LinearLayout>
-
-                <View style="@style/SaiPenDivider" />
-                <LinearLayout android:id="@+id/SaiPenAddBrushes" style="@style/SaiPenActionRow">
-                    <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_add_pack" />
-                    <ImageView
-                        android:id="@+id/SaiPenAddBrushesInfo"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:padding="6dp"
-                        android:background="@drawable/saipen_row"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:contentDescription="@string/saipen_add_pack"
-                        android:src="@drawable/ic_saipen_info" />
-                    <TextView style="@style/SaiPenArrow" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/SaiPenOpenBrushes"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:visibility="gone">
-                    <View style="@style/SaiPenDivider" />
-                    <LinearLayout android:id="@+id/SaiPenOpenBrushesRow" style="@style/SaiPenActionRow">
-                        <LinearLayout style="@style/SaiPenRowText">
-                            <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_open_folder" />
-                            <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_brushes_folder_sub" />
-                        </LinearLayout>
-                        <TextView style="@style/SaiPenArrow" />
-                    </LinearLayout>
-                </LinearLayout>
-            </LinearLayout>
-        </LinearLayout>
-
-        <!-- ===== licence and timelapse ===== -->
-        <LinearLayout style="@style/SaiPenCard">
-
-            <LinearLayout
-                android:id="@+id/SaiPenLicenceCard"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="12dp"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        style="@style/SaiPenLabel"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:text="@string/saipen_section_licence" />
-
-                    <ImageView
-                        android:id="@+id/SaiPenLicenceInfo"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:layout_marginEnd="-6dp"
-                        android:padding="6dp"
-                        android:background="@drawable/saipen_row"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:contentDescription="@string/saipen_licence_info_title"
-                        android:src="@drawable/ic_saipen_info" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/SaiPenLicenceStatus"
-                    style="@style/SaiPenBody"
-                    android:visibility="gone" />
-
-                <TextView
-                    android:id="@+id/SaiPenLicenceHint"
-                    style="@style/SaiPenNote"
-                    android:text="@string/saipen_licence_hint"
-                    android:visibility="gone" />
-
-                <View style="@style/SaiPenDivider" android:layout_marginTop="10dp" />
-                <LinearLayout android:id="@+id/SaiPenAddLicence" style="@style/SaiPenActionRow" android:visibility="gone">
-                    <TextView android:id="@+id/SaiPenAddLicenceTitle" style="@style/SaiPenRowTitle" android:text="@string/saipen_add_licence" />
-                    <TextView style="@style/SaiPenArrow" />
-                </LinearLayout>
-
-                <View style="@style/SaiPenDivider" />
-            </LinearLayout>
-
-            <!-- the timelapse is experimental (owner, 2026-11-27): a yellow
-                 triangle where the other sections have their (i); a tap says so -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    style="@style/SaiPenLabel"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:text="@string/saipen_section_timelapse" />
-
-                <ImageView
-                    android:id="@+id/SaiPenTimelapseWarn"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:layout_marginEnd="-6dp"
-                    android:padding="6dp"
-                    android:background="@drawable/saipen_row"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="@string/saipen_timelapse_experimental_short"
-                    android:src="@drawable/ic_saipen_warn" />
-            </LinearLayout>
-
-            <Switch
-                android:id="@+id/SaiPenTimelapse"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:text="@string/saipen_timelapse"
-                android:textColor="?attr/colorPrimaryText"
-                android:textSize="15sp" />
-
-            <TextView
-                style="@style/SaiPenNote"
-                android:layout_marginTop="0dp"
-                android:text="@string/saipen_timelapse_note" />
-
-            <LinearLayout
-                android:id="@+id/SaiPenTimelapsePauseBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <TextView
-                    style="@style/SaiPenNote"
-                    android:text="@string/saipen_frame_when" />
-
-                <RadioGroup
-                    android:id="@+id/SaiPenTimelapsePause"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-
-                <!-- room for frames: 2 GB up, Auto at the right end (TimelapseBudget); (i) says how it is worked out -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/SaiPenTlSpaceLabel"
-                        style="@style/SaiPenNote"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginTop="0dp" />
-
-                    <ImageView
-                        android:id="@+id/SaiPenTlSpaceInfo"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
-                        android:padding="6dp"
-                        android:background="@drawable/saipen_row"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:contentDescription="@string/saipen_tl_space_info_title"
-                        android:src="@drawable/ic_saipen_info" />
-                </LinearLayout>
-
-                <SeekBar
-                    android:id="@+id/SaiPenTlSpace"
-                    android:layout_width="match_parent"
-                    android:layout_height="40dp" />
-
-                <TextView
-                    android:id="@+id/SaiPenTlSpaceWarn"
-                    style="@style/SaiPenNote"
-                    android:layout_marginTop="0dp"
-                    android:textColor="#FFB74D"
-                    android:visibility="gone" />
-            </LinearLayout>
-
-            <Button
-                android:id="@+id/SaiPenMakeVideo"
-                style="@style/SaiPenButton"
-                android:visibility="gone" />
-
-            <Button
-                android:id="@+id/SaiPenDiscardFrames"
-                style="@style/SaiPenButton"
-                android:text="@string/saipen_discard_frames"
-                android:visibility="gone" />
-
-        </LinearLayout>
-
-        <!-- ===== settings: folded, the value on the right ===== -->
-        <LinearLayout style="@style/SaiPenCard" android:paddingBottom="6dp">
-
-            <TextView
-                style="@style/SaiPenLabel"
-                android:layout_marginBottom="4dp"
-                android:text="@string/saipen_section_settings" />
-
-            <!-- sharpness -->
-            <!-- SAI's menu language and the font for Japanese text (SaiLanguage, FontLink) -->
-            <LinearLayout android:id="@+id/SaiPenLanguageRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_language_title" />
-                <TextView android:id="@+id/SaiPenLanguageValue" style="@style/SaiPenRowValue" />
-                <TextView android:id="@+id/SaiPenLanguageArrow" style="@style/SaiPenArrow" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/SaiPenLanguageBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:visibility="gone">
-
-                <TextView
-                    style="@style/SaiPenNote"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/saipen_language" />
-
-                <RadioGroup
-                    android:id="@+id/SaiPenLanguage"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-
-                <TextView
-                    style="@style/SaiPenNote"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/saipen_font" />
-
-                <RadioGroup
-                    android:id="@+id/SaiPenFont"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-            </LinearLayout>
-
-            <View style="@style/SaiPenDivider" />
-
-            <!-- the pen feel (PenPressure, from the Mac app). Right after the
-                 language: it matters most for drawing (owner). On top the
-                 Softness slider as it was before, then the curve beside a pad
-                 to try it on; the presets and the fine sliders under More -->
-            <LinearLayout android:id="@+id/SaiPenPressureRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_pressure_title" />
-                <TextView android:id="@+id/SaiPenPressureValue" style="@style/SaiPenRowValue" />
-                <TextView android:id="@+id/SaiPenPressureArrow" style="@style/SaiPenArrow" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/SaiPenPressureBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:visibility="gone">
-
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:orientation="horizontal">
-                    <TextView
-                        style="@style/SaiPenBody"
-                        android:layout_marginTop="0dp"
-                        android:text="@string/saipen_pressure_soft_title" />
-                    <ImageView
-                        android:id="@+id/SaiPenPressureSoftInfo"
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:padding="6dp"
-                        android:background="@drawable/saipen_row"
-                        android:clickable="true"
-                        android:focusable="true"
-                        android:contentDescription="@string/saipen_pressure_soft_title"
-                        android:src="@drawable/ic_saipen_info" />
-                    <View
-                        android:layout_width="0dp"
-                        android:layout_height="1dp"
-                        android:layout_weight="1" />
-                    <TextView android:id="@+id/SaiPenPressureSoftValue" style="@style/SaiPenRowValue" />
-                </LinearLayout>
-                <SeekBar
-                    android:id="@+id/SaiPenPressureSoft"
-                    android:layout_width="match_parent"
-                    android:layout_height="40dp" />
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <TextView
-                        style="@style/SaiPenNote"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginTop="0dp"
-                        android:text="@string/saipen_pressure_normal" />
-                    <TextView
-                        style="@style/SaiPenNote"
-                        android:layout_width="wrap_content"
-                        android:layout_marginTop="0dp"
-                        android:text="@string/saipen_pressure_softest" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/SaiPenPressureWhat"
-                    style="@style/SaiPenNote" />
-
-                <!-- the curve, and a pad to try it on with the pen -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="130dp"
-                    android:layout_marginTop="10dp"
-                    android:orientation="horizontal">
-                    <com.winlator.saipen.PenFeelCurve
-                        android:id="@+id/SaiPenPressureCurve"
-                        android:layout_width="130dp"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/saipen_tile" />
-                    <com.winlator.saipen.PenFeelPad
-                        android:id="@+id/SaiPenPressurePad"
-                        android:layout_width="0dp"
-                        android:layout_height="match_parent"
-                        android:layout_weight="1"
-                        android:layout_marginStart="10dp"
-                        android:background="@drawable/saipen_tile" />
-                </LinearLayout>
-
-                <!-- under the pad: Clear, grey while the pad is empty -->
-                <Button
-                    android:id="@+id/SaiPenPressureClear"
-                    style="@style/SaiPenButton"
-                    android:layout_gravity="end"
-                    android:layout_marginEnd="0dp"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/saipen_pressure_clear" />
-
-                <!-- More: the presets and the fine sliders, folded -->
-                <LinearLayout
-                    android:id="@+id/SaiPenPressureMoreRow"
-                    style="@style/SaiPenRow"
-                    android:layout_marginTop="8dp"
-                    android:clickable="true"
-                    android:focusable="true">
-                    <TextView style="@style/SaiPenRowTitle" android:textSize="14sp" android:text="@string/saipen_pressure_more" />
-                    <TextView android:id="@+id/SaiPenPressureMoreArrow" style="@style/SaiPenArrow" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/SaiPenPressureMoreBody"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:visibility="gone">
-
-                    <RadioGroup
-                        android:id="@+id/SaiPenPressurePresets"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:orientation="horizontal">
-                        <TextView
-                            style="@style/SaiPenBody"
-                            android:layout_marginTop="0dp"
-                            android:text="@string/saipen_pressure_shape" />
-                        <ImageView
-                            android:id="@+id/SaiPenPressureShapeInfo"
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:padding="6dp"
-                            android:background="@drawable/saipen_row"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:contentDescription="@string/saipen_pressure_shape"
-                            android:src="@drawable/ic_saipen_info" />
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="1dp"
-                            android:layout_weight="1" />
-                        <TextView android:id="@+id/SaiPenPressureShapeValue" style="@style/SaiPenRowValue" />
-                    </LinearLayout>
-                    <SeekBar
-                        android:id="@+id/SaiPenPressureShape"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp" />
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal">
-                        <TextView
-                            style="@style/SaiPenNote"
-                            android:layout_width="0dp"
-                            android:layout_weight="1"
-                            android:layout_marginTop="0dp"
-                            android:text="@string/saipen_pressure_none" />
-                        <TextView
-                            style="@style/SaiPenNote"
-                            android:layout_width="wrap_content"
-                            android:layout_marginTop="0dp"
-                            android:text="@string/saipen_pressure_firmest" />
-                    </LinearLayout>
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:orientation="horizontal">
-                        <TextView
-                            style="@style/SaiPenBody"
-                            android:layout_marginTop="0dp"
-                            android:text="@string/saipen_pressure_floor" />
-                        <ImageView
-                            android:id="@+id/SaiPenPressureFloorInfo"
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:padding="6dp"
-                            android:background="@drawable/saipen_row"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:contentDescription="@string/saipen_pressure_floor"
-                            android:src="@drawable/ic_saipen_info" />
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="1dp"
-                            android:layout_weight="1" />
-                        <TextView android:id="@+id/SaiPenPressureFloorValue" style="@style/SaiPenRowValue" />
-                    </LinearLayout>
-                    <SeekBar
-                        android:id="@+id/SaiPenPressureFloor"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp" />
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:orientation="horizontal">
-                        <TextView
-                            style="@style/SaiPenBody"
-                            android:layout_marginTop="0dp"
-                            android:text="@string/saipen_pressure_full" />
-                        <ImageView
-                            android:id="@+id/SaiPenPressureFullInfo"
-                            android:layout_width="32dp"
-                            android:layout_height="32dp"
-                            android:padding="6dp"
-                            android:background="@drawable/saipen_row"
-                            android:clickable="true"
-                            android:focusable="true"
-                            android:contentDescription="@string/saipen_pressure_full"
-                            android:src="@drawable/ic_saipen_info" />
-                        <View
-                            android:layout_width="0dp"
-                            android:layout_height="1dp"
-                            android:layout_weight="1" />
-                        <TextView android:id="@+id/SaiPenPressureFullValue" style="@style/SaiPenRowValue" />
-                    </LinearLayout>
-                    <SeekBar
-                        android:id="@+id/SaiPenPressureFull"
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp" />
-                </LinearLayout>
-
-                <!-- everything as on a fresh install (Normal), after a question;
-                     grey while it already is -->
-                <Button
-                    android:id="@+id/SaiPenPressureReset"
-                    style="@style/SaiPenButton"
-                    android:text="@string/saipen_pressure_reset" />
-            </LinearLayout>
-
-            <View style="@style/SaiPenDivider" />
-
-            <LinearLayout android:id="@+id/SaiPenSharpnessRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_sharpness_title" />
-                <TextView android:id="@+id/SaiPenSharpnessValue" style="@style/SaiPenRowValue" />
-                <TextView android:id="@+id/SaiPenSharpnessArrow" style="@style/SaiPenArrow" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/SaiPenSharpnessBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:visibility="gone">
-
-                <TextView
-                    style="@style/SaiPenNote"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/saipen_sharpness" />
-
-                <HorizontalScrollView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:scrollbars="none">
-
-                    <RadioGroup
-                        android:id="@+id/SaiPenSharpness"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:orientation="horizontal" />
-                </HorizontalScrollView>
-            </LinearLayout>
-
-            <View style="@style/SaiPenDivider" />
-
-            <!-- screen drawing: front buffer or standard (FrontBuffer) -->
-            <LinearLayout android:id="@+id/SaiPenBufferRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_buffer" />
-                <TextView android:id="@+id/SaiPenBufferValue" style="@style/SaiPenRowValue" />
-                <TextView android:id="@+id/SaiPenBufferArrow" style="@style/SaiPenArrow" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/SaiPenBufferBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:visibility="gone">
-
-                <RadioGroup
-                    android:id="@+id/SaiPenBuffer"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-
-                <!-- yellow, while a front buffer choice is picked -->
-                <TextView
-                    android:id="@+id/SaiPenBufferWarn"
-                    style="@style/SaiPenNote"
-                    android:textColor="#FFB74D"
-                    android:text="@string/saipen_buffer_warn"
-                    android:visibility="gone" />
-
-                <TextView
-                    android:id="@+id/SaiPenBufferWhat"
-                    style="@style/SaiPenNote" />
-            </LinearLayout>
-
-            <View style="@style/SaiPenDivider" />
-
-            <!-- fast cores -->
-            <LinearLayout android:id="@+id/SaiPenCoresRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_cores" />
-                <TextView android:id="@+id/SaiPenCoresValue" style="@style/SaiPenRowValue" />
-                <TextView android:id="@+id/SaiPenCoresArrow" style="@style/SaiPenArrow" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/SaiPenCoresBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:visibility="gone">
-
-                <RadioGroup
-                    android:id="@+id/SaiPenFastCores"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal" />
-
-                <TextView
-                    android:id="@+id/SaiPenFastCoresWhat"
-                    style="@style/SaiPenNote" />
-
-                <LinearLayout
-                    android:id="@+id/SaiPenFastCoresPast"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:orientation="vertical"
-                    android:visibility="gone">
-
-                    <TextView
-                        style="@style/SaiPenNote"
-                        android:layout_marginTop="0dp"
-                        android:text="@string/saipen_cores_past" />
-
-                    <TableLayout
-                        android:id="@+id/SaiPenFastCoresTable"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp" />
-                </LinearLayout>
-
-                <!-- the speed logs are what fills the table above -->
-                <Switch
-                    android:id="@+id/SaiPenSpeedLog"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:minHeight="44dp"
-                    android:text="@string/saipen_speed_log"
-                    android:textColor="?attr/colorPrimaryText" />
-
-                <!-- SAI's processor use over SAI (CpuMeterSettings, also a tab over SAI) -->
-                <LinearLayout
-                    android:id="@+id/SaiPenCpuMeterBody"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-            </LinearLayout>
-
-            <View style="@style/SaiPenDivider" />
-
-            <!-- how many processors SAI sees (SaiProcessors) -->
-            <LinearLayout android:id="@+id/SaiPenProcessorsRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_processors" />
-                <TextView android:id="@+id/SaiPenProcessorsValue" style="@style/SaiPenRowValue" />
-                <ImageView
-                    android:id="@+id/SaiPenProcessorsInfo"
-                    android:layout_width="36dp"
-                    android:layout_height="36dp"
-                    android:padding="6dp"
-                    android:background="@drawable/saipen_row"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:contentDescription="@string/saipen_processors_info_title"
-                    android:src="@drawable/ic_saipen_info" />
-                <TextView android:id="@+id/SaiPenProcessorsArrow" style="@style/SaiPenArrow" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/SaiPenProcessorsBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:visibility="gone">
-
-                <RadioGroup
-                    android:id="@+id/SaiPenProcessors"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-
-                <TextView
-                    android:id="@+id/SaiPenProcessorsWhat"
-                    style="@style/SaiPenNote" />
-            </LinearLayout>
-
-            <View style="@style/SaiPenDivider" />
-
-            <!-- palm rejection -->
-            <LinearLayout android:id="@+id/SaiPenPalmRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_palm_title" />
-                <TextView android:id="@+id/SaiPenPalmValue" style="@style/SaiPenRowValue" />
-                <TextView android:id="@+id/SaiPenPalmArrow" style="@style/SaiPenArrow" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/SaiPenPalmBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:visibility="gone">
-
-                <TextView
-                    style="@style/SaiPenNote"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/saipen_palm" />
-
-                <Switch
-                    android:id="@+id/SaiPenPalmAndroid"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="44dp"
-                    android:text="@string/saipen_palm_android"
-                    android:textColor="?attr/colorPrimaryText" />
-
-                <Switch
-                    android:id="@+id/SaiPenPalmBig"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="44dp"
-                    android:text="@string/saipen_palm_big"
-                    android:textColor="?attr/colorPrimaryText" />
-
-                <!-- last on purpose: it can get in the way of two-finger gestures -->
-                <Switch
-                    android:id="@+id/SaiPenPalmPenNear"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="44dp"
-                    android:text="@string/saipen_palm_pen_near"
-                    android:textColor="?attr/colorPrimaryText" />
-
-                <TextView
-                    android:id="@+id/SaiPenPalmPenNearWarn"
-                    style="@style/SaiPenNote"
-                    android:layout_marginTop="0dp"
-                    android:textColor="#FFB74D"
-                    android:text="@string/saipen_palm_pen_near_warn"
-                    android:visibility="gone" />
-            </LinearLayout>
-
-            <View style="@style/SaiPenDivider" />
-
-            <!-- on-screen keys over SAI (FloatingKeys), filled by FloatingKeysSettings -->
-            <LinearLayout android:id="@+id/SaiPenKeysRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_keys_title" />
-                <TextView android:id="@+id/SaiPenKeysValue" style="@style/SaiPenRowValue" />
-                <TextView android:id="@+id/SaiPenKeysArrow" style="@style/SaiPenArrow" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/SaiPenKeysBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:visibility="gone" />
-
-            <View style="@style/SaiPenDivider" />
-
-            <!-- what each finger and pen gesture does (Gestures), filled by GesturesSettings -->
-            <LinearLayout android:id="@+id/SaiPenGesturesRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_gestures_title" />
-                <TextView android:id="@+id/SaiPenGesturesValue" style="@style/SaiPenRowValue" />
-                <TextView android:id="@+id/SaiPenGesturesArrow" style="@style/SaiPenArrow" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/SaiPenGesturesBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:visibility="gone" />
-
-            <View style="@style/SaiPenDivider" />
-
-            <!-- which rows of pictures the Drawings card shows -->
-            <LinearLayout android:id="@+id/SaiPenHomeRow" style="@style/SaiPenRow" android:clickable="true" android:focusable="true">
-                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_home_title" />
-                <TextView android:id="@+id/SaiPenHomeValue" style="@style/SaiPenRowValue" />
-                <TextView android:id="@+id/SaiPenHomeArrow" style="@style/SaiPenArrow" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/SaiPenHomeBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingBottom="8dp"
-                android:visibility="gone">
-
-                <Switch
-                    android:id="@+id/SaiPenHomeDrawings"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="44dp"
-                    android:text="@string/saipen_home_drawings"
-                    android:textColor="?attr/colorPrimaryText" />
-
-                <Switch
-                    android:id="@+id/SaiPenHomeRefs"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="44dp"
-                    android:text="@string/saipen_home_references_switch"
-                    android:textColor="?attr/colorPrimaryText" />
-
-                <Switch
-                    android:id="@+id/SaiPenHomeTimelapses"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="44dp"
-                    android:text="@string/saipen_home_timelapses_switch"
-                    android:textColor="?attr/colorPrimaryText" />
-
-                <Switch
-                    android:id="@+id/SaiPenHomeTapPage"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="44dp"
-                    android:text="@string/saipen_home_tap_page"
-                    android:textColor="?attr/colorPrimaryText" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/saipen_home_tap_page_note"
-                    android:textColor="?attr/colorSecondaryText"
-                    android:textSize="13sp" />
-
-                <Switch
-                    android:id="@+id/SaiPenHomeFade"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:minHeight="44dp"
-                    android:text="@string/saipen_home_fade"
-                    android:textColor="?attr/colorPrimaryText" />
-            </LinearLayout>
-
-        </LinearLayout>
-
-        <!-- the cheat sheet again (CheatSheetDialog): it opens by itself
-             only the first time this screen opens -->
-        <TextView
-            android:id="@+id/SaiPenCheatSheet"
-            style="@style/SaiPenNote"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/saipen_row"
-            android:padding="8dp"
-            android:text="@string/saipen_cheat_link" />
-
-        <!-- what to send with a bug report (BugReport) -->
-        <TextView
-            android:id="@+id/SaiPenReport"
-            style="@style/SaiPenNote"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="4dp"
-            android:background="@drawable/saipen_row"
-            android:padding="8dp"
-            android:text="@string/saipen_report" />
-
-        <!-- ===== the small print ===== -->
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/SaiPenGestures"
-                style="@style/SaiPenNote"
-                android:layout_marginTop="0dp"
-                android:background="@drawable/saipen_row"
-                android:padding="8dp"
-                android:text="@string/saipen_gestures" />
-
-            <TextView
-                android:id="@+id/SaiPenAbout"
-                style="@style/SaiPenNote"
-                android:layout_marginTop="0dp"
-                android:background="@drawable/saipen_row"
-                android:padding="8dp"
-                android:text="@string/saipen_about" />
-
-            <TextView
-                android:id="@+id/SaiPenLicences"
-                style="@style/SaiPenNote"
-                android:layout_marginTop="0dp"
-                android:background="@drawable/saipen_row"
-                android:padding="8dp"
-                android:text="@string/saipen_licences" />
-
-            <TextView
-                android:id="@+id/SaiPenSettings"
-                style="@style/SaiPenNote"
-                android:layout_marginTop="0dp"
-                android:background="@drawable/saipen_row"
-                android:padding="8dp"
-                android:text="@string/saipen_settings" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/SaiPenCredits"
-            style="@style/SaiPenNote"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="8dp"
-            android:gravity="center" />
-
-        <TextView
-            android:id="@+id/SaiPenVersion"
-            style="@style/SaiPenNote"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="6dp" />
     </com.winlator.saipen.MaxWidthLinearLayout>
     </FrameLayout>
 </ScrollView>
+
+<!-- ===== a page over the start screen ===== -->
+<FrameLayout
+    android:id="@+id/SaiPenPageHost"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:visibility="gone">
+
+    <View
+        android:id="@+id/SaiPenScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
+        android:clickable="true" />
+
+    <LinearLayout
+        android:id="@+id/SaiPenPanel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:background="@color/saipen_screen"
+        android:clickable="true"
+        android:elevation="8dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="12dp"
+            android:paddingEnd="16dp">
+
+            <ImageView
+                android:id="@+id/SaiPenPageBack"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:padding="12dp"
+                android:background="@drawable/saipen_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/saipen_page_back"
+                android:src="@drawable/ic_saipen_back" />
+
+            <ImageView
+                android:id="@+id/SaiPenPageIcon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="8dp"
+                android:padding="9dp"
+                android:background="@drawable/saipen_tile_inner"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/SaiPenPageTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="12dp"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:textColor="?attr/colorPrimaryText"
+                android:textSize="20sp" />
+        </LinearLayout>
+
+        <View style="@style/SaiPenDivider" />
+
+        <ScrollView
+            android:id="@+id/SaiPenPageScroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+        <com.winlator.saipen.MaxWidthLinearLayout
+            android:id="@+id/SaiPenPages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="24dp">
+
+                <LinearLayout android:id="@+id/SaiPenPageBrushes" style="@style/SaiPenPage">
+                        <!-- ===== brushes and textures: shown once SAI's settings are found =====
+                             Two actions, not one button for both: "Add brushes or textures"
+                             also took a PC's whole settings, and nobody could tell (a user
+                             on Reddit, 2026-11-24). What the folder is hides behind (i). -->
+                        <LinearLayout
+                            android:id="@+id/SaiPenBrushesCard"
+                            style="@style/SaiPenCard"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    style="@style/SaiPenLabel"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/saipen_section_brushes" />
+
+                                <ImageView
+                                    android:id="@+id/SaiPenBrushesInfo"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:layout_marginEnd="-6dp"
+                                    android:padding="6dp"
+                                    android:background="@drawable/saipen_row"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:contentDescription="@string/saipen_brushes_info_title"
+                                    android:src="@drawable/ic_saipen_info" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/SaiPenBrushes"
+                                style="@style/SaiPenBody"
+                                android:visibility="gone" />
+
+                            <!-- what SAI has, kind by kind: a tap shows them (SettingsContents) -->
+                            <LinearLayout
+                                android:id="@+id/SaiPenKinds"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:baselineAligned="false"
+                                android:orientation="horizontal"
+                                android:visibility="gone">
+
+                                <LinearLayout android:id="@+id/SaiPenKind0" style="@style/SaiPenKindTile">
+                                    <TextView android:id="@+id/SaiPenKind0Count" style="@style/SaiPenTileValue" android:layout_marginTop="0dp" />
+                                    <TextView style="@style/SaiPenKindLabel" android:text="@string/saipen_kind_brush_textures" />
+                                </LinearLayout>
+                                <LinearLayout android:id="@+id/SaiPenKind1" style="@style/SaiPenKindTile" android:layout_marginStart="6dp">
+                                    <TextView android:id="@+id/SaiPenKind1Count" style="@style/SaiPenTileValue" android:layout_marginTop="0dp" />
+                                    <TextView style="@style/SaiPenKindLabel" android:text="@string/saipen_kind_paper_textures" />
+                                </LinearLayout>
+                                <LinearLayout android:id="@+id/SaiPenKind2" style="@style/SaiPenKindTile" android:layout_marginStart="6dp">
+                                    <TextView android:id="@+id/SaiPenKind2Count" style="@style/SaiPenTileValue" android:layout_marginTop="0dp" />
+                                    <TextView style="@style/SaiPenKindLabel" android:text="@string/saipen_kind_brush_shapes" />
+                                </LinearLayout>
+                                <LinearLayout android:id="@+id/SaiPenKind3" style="@style/SaiPenKindTile" android:layout_marginStart="6dp">
+                                    <TextView android:id="@+id/SaiPenKind3Count" style="@style/SaiPenTileValue" android:layout_marginTop="0dp" />
+                                    <TextView style="@style/SaiPenKindLabel" android:text="@string/saipen_kind_scatter" />
+                                </LinearLayout>
+                                <LinearLayout android:id="@+id/SaiPenKind4" style="@style/SaiPenKindTile" android:layout_marginStart="6dp">
+                                    <TextView android:id="@+id/SaiPenKind4Count" style="@style/SaiPenTileValue" android:layout_marginTop="0dp" />
+                                    <TextView style="@style/SaiPenKindLabel" android:text="@string/saipen_kind_tools" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <!-- one list of rows, like Statistics and All timelapses: Browse all
+                                 (BrowseDialog), a PC's settings, add pictures, the folder -->
+                            <LinearLayout
+                                android:id="@+id/SaiPenBrushesActions"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:orientation="vertical"
+                                android:visibility="gone">
+
+                                <LinearLayout
+                                    android:id="@+id/SaiPenBrowseAll"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:visibility="gone">
+                                    <View style="@style/SaiPenDivider" />
+                                    <LinearLayout android:id="@+id/SaiPenBrowseAllRow" style="@style/SaiPenActionRow">
+                                        <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_browse_all" />
+                                        <TextView style="@style/SaiPenArrow" />
+                                    </LinearLayout>
+                                </LinearLayout>
+
+                                <View style="@style/SaiPenDivider" />
+                                <LinearLayout android:id="@+id/SaiPenPcSettings" style="@style/SaiPenActionRow">
+                                    <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_pc_settings" />
+                                    <ImageView
+                                        android:id="@+id/SaiPenPcSettingsInfo"
+                                        android:layout_width="36dp"
+                                        android:layout_height="36dp"
+                                        android:padding="6dp"
+                                        android:background="@drawable/saipen_row"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:contentDescription="@string/saipen_pc_settings"
+                                        android:src="@drawable/ic_saipen_info" />
+                                    <TextView style="@style/SaiPenArrow" />
+                                </LinearLayout>
+
+                                <View style="@style/SaiPenDivider" />
+                                <LinearLayout android:id="@+id/SaiPenAddBrushes" style="@style/SaiPenActionRow">
+                                    <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_add_pack" />
+                                    <ImageView
+                                        android:id="@+id/SaiPenAddBrushesInfo"
+                                        android:layout_width="36dp"
+                                        android:layout_height="36dp"
+                                        android:padding="6dp"
+                                        android:background="@drawable/saipen_row"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:contentDescription="@string/saipen_add_pack"
+                                        android:src="@drawable/ic_saipen_info" />
+                                    <TextView style="@style/SaiPenArrow" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/SaiPenOpenBrushes"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:visibility="gone">
+                                    <View style="@style/SaiPenDivider" />
+                                    <LinearLayout android:id="@+id/SaiPenOpenBrushesRow" style="@style/SaiPenActionRow">
+                                        <LinearLayout style="@style/SaiPenRowText">
+                                            <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_open_folder" />
+                                            <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_brushes_folder_sub" />
+                                        </LinearLayout>
+                                        <TextView style="@style/SaiPenArrow" />
+                                    </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPageTimelapse" style="@style/SaiPenPage">
+                        <LinearLayout style="@style/SaiPenCard">
+                            <!-- the timelapse is experimental (owner, 2026-11-27): a yellow
+                                 triangle where the other sections have their (i); a tap says so -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    style="@style/SaiPenLabel"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/saipen_section_timelapse" />
+
+                                <ImageView
+                                    android:id="@+id/SaiPenTimelapseWarn"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:layout_marginEnd="-6dp"
+                                    android:padding="6dp"
+                                    android:background="@drawable/saipen_row"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:contentDescription="@string/saipen_timelapse_experimental_short"
+                                    android:src="@drawable/ic_saipen_warn" />
+                            </LinearLayout>
+
+                            <Switch
+                                android:id="@+id/SaiPenTimelapse"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="48dp"
+                                android:text="@string/saipen_timelapse"
+                                android:textColor="?attr/colorPrimaryText"
+                                android:textSize="15sp" />
+
+                            <TextView
+                                style="@style/SaiPenNote"
+                                android:layout_marginTop="0dp"
+                                android:text="@string/saipen_timelapse_note" />
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenTimelapsePauseBox"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:visibility="gone">
+
+                                <TextView
+                                    style="@style/SaiPenNote"
+                                    android:text="@string/saipen_frame_when" />
+
+                                <RadioGroup
+                                    android:id="@+id/SaiPenTimelapsePause"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical" />
+
+                                <!-- room for frames: 2 GB up, Auto at the right end (TimelapseBudget); (i) says how it is worked out -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:id="@+id/SaiPenTlSpaceLabel"
+                                        style="@style/SaiPenNote"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginTop="0dp" />
+
+                                    <ImageView
+                                        android:id="@+id/SaiPenTlSpaceInfo"
+                                        android:layout_width="36dp"
+                                        android:layout_height="36dp"
+                                        android:padding="6dp"
+                                        android:background="@drawable/saipen_row"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:contentDescription="@string/saipen_tl_space_info_title"
+                                        android:src="@drawable/ic_saipen_info" />
+                                </LinearLayout>
+
+                                <SeekBar
+                                    android:id="@+id/SaiPenTlSpace"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40dp" />
+
+                                <TextView
+                                    android:id="@+id/SaiPenTlSpaceWarn"
+                                    style="@style/SaiPenNote"
+                                    android:layout_marginTop="0dp"
+                                    android:textColor="#FFB74D"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                            <Button
+                                android:id="@+id/SaiPenMakeVideo"
+                                style="@style/SaiPenButton"
+                                android:visibility="gone" />
+
+                            <Button
+                                android:id="@+id/SaiPenDiscardFrames"
+                                style="@style/SaiPenButton"
+                                android:text="@string/saipen_discard_frames"
+                                android:visibility="gone" />
+
+                            <!-- every drawing's timelapse, selected and deleted as All drawings (TimelapsesDialog) -->
+                            <View style="@style/SaiPenDivider" android:layout_marginTop="10dp" />
+                            <LinearLayout android:id="@+id/SaiPenOpenTimelapses" style="@style/SaiPenActionRow">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_all_timelapses" />
+                                <TextView style="@style/SaiPenArrow" />
+                            </LinearLayout>
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPageStats" style="@style/SaiPenPage">
+                        <!-- ===== your drawing ===== -->
+                        <LinearLayout style="@style/SaiPenCard">
+
+                            <TextView
+                                style="@style/SaiPenLabel"
+                                android:text="@string/saipen_section_drawing" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:orientation="horizontal">
+
+                                <LinearLayout style="@style/SaiPenTile">
+                                    <TextView style="@style/SaiPenNote" android:layout_marginTop="0dp" android:text="@string/saipen_stat_today" />
+                                    <TextView android:id="@+id/SaiPenStatToday" style="@style/SaiPenTileValue" />
+                                </LinearLayout>
+
+                                <LinearLayout style="@style/SaiPenTile" android:layout_marginStart="8dp">
+                                    <TextView style="@style/SaiPenNote" android:layout_marginTop="0dp" android:text="@string/saipen_stat_week" />
+                                    <TextView android:id="@+id/SaiPenStatWeek" style="@style/SaiPenTileValue" />
+                                </LinearLayout>
+
+                                <LinearLayout style="@style/SaiPenTile" android:layout_marginStart="8dp">
+                                    <TextView style="@style/SaiPenNote" android:layout_marginTop="0dp" android:text="@string/saipen_stat_streak" />
+                                    <TextView android:id="@+id/SaiPenStatStreak" style="@style/SaiPenTileValue" />
+                                </LinearLayout>
+                            </LinearLayout>
+
+                            <View style="@style/SaiPenDivider" android:layout_marginTop="12dp" />
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenOpenStats"
+                                style="@style/SaiPenActionRow">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_open_stats" />
+                                <TextView style="@style/SaiPenArrow" />
+                            </LinearLayout>
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPageLicence" style="@style/SaiPenPage">
+                        <LinearLayout style="@style/SaiPenCard">
+                            <LinearLayout
+                                android:id="@+id/SaiPenLicenceCard"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="12dp"
+                                android:orientation="vertical"
+                                android:visibility="gone">
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        style="@style/SaiPenLabel"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:text="@string/saipen_section_licence" />
+
+                                    <ImageView
+                                        android:id="@+id/SaiPenLicenceInfo"
+                                        android:layout_width="36dp"
+                                        android:layout_height="36dp"
+                                        android:layout_marginEnd="-6dp"
+                                        android:padding="6dp"
+                                        android:background="@drawable/saipen_row"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:contentDescription="@string/saipen_licence_info_title"
+                                        android:src="@drawable/ic_saipen_info" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/SaiPenLicenceStatus"
+                                    style="@style/SaiPenBody"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/SaiPenLicenceHint"
+                                    style="@style/SaiPenNote"
+                                    android:text="@string/saipen_licence_hint"
+                                    android:visibility="gone" />
+
+                                <View style="@style/SaiPenDivider" android:layout_marginTop="10dp" />
+                                <LinearLayout android:id="@+id/SaiPenAddLicence" style="@style/SaiPenActionRow" android:visibility="gone">
+                                    <TextView android:id="@+id/SaiPenAddLicenceTitle" style="@style/SaiPenRowTitle" android:text="@string/saipen_add_licence" />
+                                    <TextView style="@style/SaiPenArrow" />
+                                </LinearLayout>
+
+                                <View style="@style/SaiPenDivider" />
+                            </LinearLayout>
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPagePen" style="@style/SaiPenPage">
+                        <LinearLayout style="@style/SaiPenCard">
+
+                            <!-- the pen feel (PenPressure, from the Mac app). Right after the
+                                 language: it matters most for drawing (owner). On top the
+                                 Softness slider as it was before, then the curve beside a pad
+                                 to try it on; the presets and the fine sliders under More -->
+                            <LinearLayout android:id="@+id/SaiPenPressureRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_pressure_title" />
+                                <TextView android:id="@+id/SaiPenPressureValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenPressureBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp">
+
+
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="12dp"
+                                    android:orientation="horizontal">
+                                    <TextView
+                                        style="@style/SaiPenBody"
+                                        android:layout_marginTop="0dp"
+                                        android:text="@string/saipen_pressure_soft_title" />
+                                    <ImageView
+                                        android:id="@+id/SaiPenPressureSoftInfo"
+                                        android:layout_width="32dp"
+                                        android:layout_height="32dp"
+                                        android:padding="6dp"
+                                        android:background="@drawable/saipen_row"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:contentDescription="@string/saipen_pressure_soft_title"
+                                        android:src="@drawable/ic_saipen_info" />
+                                    <View
+                                        android:layout_width="0dp"
+                                        android:layout_height="1dp"
+                                        android:layout_weight="1" />
+                                    <TextView android:id="@+id/SaiPenPressureSoftValue" style="@style/SaiPenRowValue" />
+                                </LinearLayout>
+                                <SeekBar
+                                    android:id="@+id/SaiPenPressureSoft"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="40dp" />
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+                                    <TextView
+                                        style="@style/SaiPenNote"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="1"
+                                        android:layout_marginTop="0dp"
+                                        android:text="@string/saipen_pressure_normal" />
+                                    <TextView
+                                        style="@style/SaiPenNote"
+                                        android:layout_width="wrap_content"
+                                        android:layout_marginTop="0dp"
+                                        android:text="@string/saipen_pressure_softest" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:id="@+id/SaiPenPressureWhat"
+                                    style="@style/SaiPenNote" />
+
+                                <!-- the curve, and a pad to try it on with the pen -->
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="130dp"
+                                    android:layout_marginTop="10dp"
+                                    android:orientation="horizontal">
+                                    <com.winlator.saipen.PenFeelCurve
+                                        android:id="@+id/SaiPenPressureCurve"
+                                        android:layout_width="130dp"
+                                        android:layout_height="match_parent"
+                                        android:background="@drawable/saipen_tile" />
+                                    <com.winlator.saipen.PenFeelPad
+                                        android:id="@+id/SaiPenPressurePad"
+                                        android:layout_width="0dp"
+                                        android:layout_height="match_parent"
+                                        android:layout_weight="1"
+                                        android:layout_marginStart="10dp"
+                                        android:background="@drawable/saipen_tile" />
+                                </LinearLayout>
+
+                                <!-- under the pad: Clear, grey while the pad is empty -->
+                                <Button
+                                    android:id="@+id/SaiPenPressureClear"
+                                    style="@style/SaiPenButton"
+                                    android:layout_gravity="end"
+                                    android:layout_marginEnd="0dp"
+                                    android:layout_marginTop="6dp"
+                                    android:text="@string/saipen_pressure_clear" />
+
+                                <!-- More: the presets and the fine sliders, folded -->
+                                <LinearLayout
+                                    android:id="@+id/SaiPenPressureMoreRow"
+                                    style="@style/SaiPenRow"
+                                    android:layout_marginTop="8dp"
+                                    android:clickable="true"
+                                    android:focusable="true">
+                                    <TextView style="@style/SaiPenRowTitle" android:textSize="14sp" android:text="@string/saipen_pressure_more" />
+                                    <TextView android:id="@+id/SaiPenPressureMoreArrow" style="@style/SaiPenArrow" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/SaiPenPressureMoreBody"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:visibility="gone">
+
+                                    <RadioGroup
+                                        android:id="@+id/SaiPenPressurePresets"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="vertical" />
+
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="12dp"
+                                        android:orientation="horizontal">
+                                        <TextView
+                                            style="@style/SaiPenBody"
+                                            android:layout_marginTop="0dp"
+                                            android:text="@string/saipen_pressure_shape" />
+                                        <ImageView
+                                            android:id="@+id/SaiPenPressureShapeInfo"
+                                            android:layout_width="32dp"
+                                            android:layout_height="32dp"
+                                            android:padding="6dp"
+                                            android:background="@drawable/saipen_row"
+                                            android:clickable="true"
+                                            android:focusable="true"
+                                            android:contentDescription="@string/saipen_pressure_shape"
+                                            android:src="@drawable/ic_saipen_info" />
+                                        <View
+                                            android:layout_width="0dp"
+                                            android:layout_height="1dp"
+                                            android:layout_weight="1" />
+                                        <TextView android:id="@+id/SaiPenPressureShapeValue" style="@style/SaiPenRowValue" />
+                                    </LinearLayout>
+                                    <SeekBar
+                                        android:id="@+id/SaiPenPressureShape"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="40dp" />
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="horizontal">
+                                        <TextView
+                                            style="@style/SaiPenNote"
+                                            android:layout_width="0dp"
+                                            android:layout_weight="1"
+                                            android:layout_marginTop="0dp"
+                                            android:text="@string/saipen_pressure_none" />
+                                        <TextView
+                                            style="@style/SaiPenNote"
+                                            android:layout_width="wrap_content"
+                                            android:layout_marginTop="0dp"
+                                            android:text="@string/saipen_pressure_firmest" />
+                                    </LinearLayout>
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="12dp"
+                                        android:orientation="horizontal">
+                                        <TextView
+                                            style="@style/SaiPenBody"
+                                            android:layout_marginTop="0dp"
+                                            android:text="@string/saipen_pressure_floor" />
+                                        <ImageView
+                                            android:id="@+id/SaiPenPressureFloorInfo"
+                                            android:layout_width="32dp"
+                                            android:layout_height="32dp"
+                                            android:padding="6dp"
+                                            android:background="@drawable/saipen_row"
+                                            android:clickable="true"
+                                            android:focusable="true"
+                                            android:contentDescription="@string/saipen_pressure_floor"
+                                            android:src="@drawable/ic_saipen_info" />
+                                        <View
+                                            android:layout_width="0dp"
+                                            android:layout_height="1dp"
+                                            android:layout_weight="1" />
+                                        <TextView android:id="@+id/SaiPenPressureFloorValue" style="@style/SaiPenRowValue" />
+                                    </LinearLayout>
+                                    <SeekBar
+                                        android:id="@+id/SaiPenPressureFloor"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="40dp" />
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="12dp"
+                                        android:orientation="horizontal">
+                                        <TextView
+                                            style="@style/SaiPenBody"
+                                            android:layout_marginTop="0dp"
+                                            android:text="@string/saipen_pressure_full" />
+                                        <ImageView
+                                            android:id="@+id/SaiPenPressureFullInfo"
+                                            android:layout_width="32dp"
+                                            android:layout_height="32dp"
+                                            android:padding="6dp"
+                                            android:background="@drawable/saipen_row"
+                                            android:clickable="true"
+                                            android:focusable="true"
+                                            android:contentDescription="@string/saipen_pressure_full"
+                                            android:src="@drawable/ic_saipen_info" />
+                                        <View
+                                            android:layout_width="0dp"
+                                            android:layout_height="1dp"
+                                            android:layout_weight="1" />
+                                        <TextView android:id="@+id/SaiPenPressureFullValue" style="@style/SaiPenRowValue" />
+                                    </LinearLayout>
+                                    <SeekBar
+                                        android:id="@+id/SaiPenPressureFull"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="40dp" />
+                                </LinearLayout>
+
+                                <!-- everything as on a fresh install (Normal), after a question;
+                                     grey while it already is -->
+                                <Button
+                                    android:id="@+id/SaiPenPressureReset"
+                                    style="@style/SaiPenButton"
+                                    android:text="@string/saipen_pressure_reset" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPagePalm" style="@style/SaiPenPage">
+                        <LinearLayout style="@style/SaiPenCard">
+
+                            <!-- palm rejection -->
+                            <LinearLayout android:id="@+id/SaiPenPalmRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_palm_title" />
+                                <TextView android:id="@+id/SaiPenPalmValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenPalmBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp">
+
+                                <TextView
+                                    style="@style/SaiPenNote"
+                                    android:layout_marginTop="0dp"
+                                    android:text="@string/saipen_palm" />
+
+                                <Switch
+                                    android:id="@+id/SaiPenPalmAndroid"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="44dp"
+                                    android:text="@string/saipen_palm_android"
+                                    android:textColor="?attr/colorPrimaryText" />
+
+                                <Switch
+                                    android:id="@+id/SaiPenPalmBig"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="44dp"
+                                    android:text="@string/saipen_palm_big"
+                                    android:textColor="?attr/colorPrimaryText" />
+
+                                <!-- last on purpose: it can get in the way of two-finger gestures -->
+                                <Switch
+                                    android:id="@+id/SaiPenPalmPenNear"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="44dp"
+                                    android:text="@string/saipen_palm_pen_near"
+                                    android:textColor="?attr/colorPrimaryText" />
+
+                                <TextView
+                                    android:id="@+id/SaiPenPalmPenNearWarn"
+                                    style="@style/SaiPenNote"
+                                    android:layout_marginTop="0dp"
+                                    android:textColor="#FFB74D"
+                                    android:text="@string/saipen_palm_pen_near_warn"
+                                    android:visibility="gone" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPageSpeed" style="@style/SaiPenPage">
+                        <LinearLayout style="@style/SaiPenCard">
+
+                            <!-- fast cores -->
+                            <LinearLayout android:id="@+id/SaiPenCoresRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_cores" />
+                                <TextView android:id="@+id/SaiPenCoresValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenCoresBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp">
+
+                                <RadioGroup
+                                    android:id="@+id/SaiPenFastCores"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal" />
+
+                                <TextView
+                                    android:id="@+id/SaiPenFastCoresWhat"
+                                    style="@style/SaiPenNote" />
+
+                                <LinearLayout
+                                    android:id="@+id/SaiPenFastCoresPast"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="10dp"
+                                    android:orientation="vertical"
+                                    android:visibility="gone">
+
+                                    <TextView
+                                        style="@style/SaiPenNote"
+                                        android:layout_marginTop="0dp"
+                                        android:text="@string/saipen_cores_past" />
+
+                                    <TableLayout
+                                        android:id="@+id/SaiPenFastCoresTable"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginTop="4dp" />
+                                </LinearLayout>
+
+                                <!-- the speed logs are what fills the table above -->
+                                <Switch
+                                    android:id="@+id/SaiPenSpeedLog"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:minHeight="44dp"
+                                    android:text="@string/saipen_speed_log"
+                                    android:textColor="?attr/colorPrimaryText" />
+
+                                <!-- SAI's processor use over SAI (CpuMeterSettings, also a tab over SAI) -->
+                                <LinearLayout
+                                    android:id="@+id/SaiPenCpuMeterBody"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                        <LinearLayout style="@style/SaiPenCard">
+
+                            <!-- how many processors SAI sees (SaiProcessors) -->
+                            <LinearLayout android:id="@+id/SaiPenProcessorsRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_processors" />
+                                <TextView android:id="@+id/SaiPenProcessorsValue" style="@style/SaiPenRowValue" />
+                                <ImageView
+                                    android:id="@+id/SaiPenProcessorsInfo"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:padding="6dp"
+                                    android:background="@drawable/saipen_row"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:contentDescription="@string/saipen_processors_info_title"
+                                    android:src="@drawable/ic_saipen_info" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenProcessorsBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp">
+
+                                <RadioGroup
+                                    android:id="@+id/SaiPenProcessors"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical" />
+
+                                <TextView
+                                    android:id="@+id/SaiPenProcessorsWhat"
+                                    style="@style/SaiPenNote" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPageScreen" style="@style/SaiPenPage">
+                        <LinearLayout style="@style/SaiPenCard">
+
+                            <LinearLayout android:id="@+id/SaiPenSharpnessRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_sharpness_title" />
+                                <TextView android:id="@+id/SaiPenSharpnessValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenSharpnessBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp">
+
+                                <TextView
+                                    style="@style/SaiPenNote"
+                                    android:layout_marginTop="0dp"
+                                    android:text="@string/saipen_sharpness" />
+
+                                <HorizontalScrollView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:scrollbars="none">
+
+                                    <RadioGroup
+                                        android:id="@+id/SaiPenSharpness"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="horizontal" />
+                                </HorizontalScrollView>
+                            </LinearLayout>
+
+                        </LinearLayout>
+                        <LinearLayout style="@style/SaiPenCard">
+
+                            <!-- screen drawing: front buffer or standard (FrontBuffer) -->
+                            <LinearLayout android:id="@+id/SaiPenBufferRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_buffer" />
+                                <TextView android:id="@+id/SaiPenBufferValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenBufferBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp">
+
+                                <RadioGroup
+                                    android:id="@+id/SaiPenBuffer"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical" />
+
+                                <!-- yellow, while a front buffer choice is picked -->
+                                <TextView
+                                    android:id="@+id/SaiPenBufferWarn"
+                                    style="@style/SaiPenNote"
+                                    android:textColor="#FFB74D"
+                                    android:text="@string/saipen_buffer_warn"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/SaiPenBufferWhat"
+                                    style="@style/SaiPenNote" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPageKeys" style="@style/SaiPenPage">
+                        <LinearLayout style="@style/SaiPenCard">
+
+                            <!-- on-screen keys over SAI (FloatingKeys), filled by FloatingKeysSettings -->
+                            <LinearLayout android:id="@+id/SaiPenKeysRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_keys_title" />
+                                <TextView android:id="@+id/SaiPenKeysValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenKeysBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp" />
+
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPageGestures" style="@style/SaiPenPage">
+                        <LinearLayout style="@style/SaiPenCard">
+
+                            <!-- what each finger and pen gesture does (Gestures), filled by GesturesSettings -->
+                            <LinearLayout android:id="@+id/SaiPenGesturesRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_gestures_title" />
+                                <TextView android:id="@+id/SaiPenGesturesValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenGesturesBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp" />
+
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPageLanguage" style="@style/SaiPenPage">
+                        <LinearLayout style="@style/SaiPenCard">
+
+
+                            <!-- sharpness -->
+                            <!-- SAI's menu language and the font for Japanese text (SaiLanguage, FontLink) -->
+                            <LinearLayout android:id="@+id/SaiPenLanguageRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_language_title" />
+                                <TextView android:id="@+id/SaiPenLanguageValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenLanguageBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp">
+
+                                <TextView
+                                    style="@style/SaiPenNote"
+                                    android:layout_marginTop="0dp"
+                                    android:text="@string/saipen_language" />
+
+                                <RadioGroup
+                                    android:id="@+id/SaiPenLanguage"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical" />
+
+                                <TextView
+                                    style="@style/SaiPenNote"
+                                    android:layout_marginTop="8dp"
+                                    android:text="@string/saipen_font" />
+
+                                <RadioGroup
+                                    android:id="@+id/SaiPenFont"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPageMore" style="@style/SaiPenPage">
+                        <LinearLayout style="@style/SaiPenCard">
+                            <!-- SAI right away, and what the start screen shows -->
+                            <Switch
+                                android:id="@+id/SaiPenAutostart"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:minHeight="48dp"
+                                android:text="@string/saipen_autostart"
+                                android:textColor="?attr/colorPrimaryText"
+                                android:textSize="14sp" />
+
+                            <!-- which rows of pictures the Drawings card shows -->
+                            <LinearLayout android:id="@+id/SaiPenHomeRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_home_title" />
+                                <TextView android:id="@+id/SaiPenHomeValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenHomeBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp">
+
+                                <Switch
+                                    android:id="@+id/SaiPenHomeDrawings"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="44dp"
+                                    android:text="@string/saipen_home_drawings"
+                                    android:textColor="?attr/colorPrimaryText" />
+
+                                <Switch
+                                    android:id="@+id/SaiPenHomeRefs"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="44dp"
+                                    android:text="@string/saipen_home_references_switch"
+                                    android:textColor="?attr/colorPrimaryText" />
+
+                                <Switch
+                                    android:id="@+id/SaiPenHomeTimelapses"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="44dp"
+                                    android:text="@string/saipen_home_timelapses_switch"
+                                    android:textColor="?attr/colorPrimaryText" />
+
+                                <Switch
+                                    android:id="@+id/SaiPenHomeTapPage"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="44dp"
+                                    android:text="@string/saipen_home_tap_page"
+                                    android:textColor="?attr/colorPrimaryText" />
+
+                                <TextView
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/saipen_home_tap_page_note"
+                                    android:textColor="?attr/colorSecondaryText"
+                                    android:textSize="13sp" />
+
+                                <Switch
+                                    android:id="@+id/SaiPenHomeFade"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:minHeight="44dp"
+                                    android:text="@string/saipen_home_fade"
+                                    android:textColor="?attr/colorPrimaryText" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                        <LinearLayout style="@style/SaiPenCard">
+                            <TextView
+                                style="@style/SaiPenLabel"
+                                android:text="@string/saipen_section_drawings" />
+                            <TextView
+                                style="@style/SaiPenBody"
+                                android:text="@string/saipen_drawings_short" />
+                            <View style="@style/SaiPenDivider" android:layout_marginTop="10dp" />
+                            <LinearLayout android:id="@+id/SaiPenOpenDrawings" style="@style/SaiPenActionRow">
+                                <LinearLayout style="@style/SaiPenRowText">
+                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_open_folder" />
+                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_drawings_folder_sub" />
+                                </LinearLayout>
+                                <TextView style="@style/SaiPenArrow" />
+                            </LinearLayout>
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+                            <!-- the cheat sheet again (CheatSheetDialog): it opens by itself
+                                 only the first time this screen opens -->
+                            <TextView
+                                android:id="@+id/SaiPenCheatSheet"
+                                style="@style/SaiPenNote"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_marginTop="16dp"
+                                android:background="@drawable/saipen_row"
+                                android:padding="8dp"
+                                android:text="@string/saipen_cheat_link" />
+                            <!-- what to send with a bug report (BugReport) -->
+                            <TextView
+                                android:id="@+id/SaiPenReport"
+                                style="@style/SaiPenNote"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_marginTop="4dp"
+                                android:background="@drawable/saipen_row"
+                                android:padding="8dp"
+                                android:text="@string/saipen_report" />
+                            <!-- ===== the small print ===== -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_marginTop="16dp"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:id="@+id/SaiPenGestures"
+                                    style="@style/SaiPenNote"
+                                    android:layout_marginTop="0dp"
+                                    android:background="@drawable/saipen_row"
+                                    android:padding="8dp"
+                                    android:text="@string/saipen_gestures" />
+
+                                <TextView
+                                    android:id="@+id/SaiPenAbout"
+                                    style="@style/SaiPenNote"
+                                    android:layout_marginTop="0dp"
+                                    android:background="@drawable/saipen_row"
+                                    android:padding="8dp"
+                                    android:text="@string/saipen_about" />
+
+                                <TextView
+                                    android:id="@+id/SaiPenLicences"
+                                    style="@style/SaiPenNote"
+                                    android:layout_marginTop="0dp"
+                                    android:background="@drawable/saipen_row"
+                                    android:padding="8dp"
+                                    android:text="@string/saipen_licences" />
+
+                                <TextView
+                                    android:id="@+id/SaiPenSettings"
+                                    style="@style/SaiPenNote"
+                                    android:layout_marginTop="0dp"
+                                    android:background="@drawable/saipen_row"
+                                    android:padding="8dp"
+                                    android:text="@string/saipen_settings" />
+                            </LinearLayout>
+                            <TextView
+                                android:id="@+id/SaiPenCredits"
+                                style="@style/SaiPenNote"
+                                android:layout_gravity="center_horizontal"
+                                android:layout_marginTop="8dp"
+                                android:gravity="center" />
+                        </LinearLayout>
+                </LinearLayout>
+        </com.winlator.saipen.MaxWidthLinearLayout>
+        </FrameLayout>
+        </ScrollView>
+    </LinearLayout>
+</FrameLayout>
+</FrameLayout>
