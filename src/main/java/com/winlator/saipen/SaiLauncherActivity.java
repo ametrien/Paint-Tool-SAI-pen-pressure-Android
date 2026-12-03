@@ -1375,7 +1375,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         /* what each finger and pen gesture does (GesturesSettings, issue #10) */
         TextView gesturesValue = findViewById(R.id.SaiPenGesturesValue);
         Runnable gesturesChanged = () -> gesturesValue.setText(GesturesSettings.summary(this, prefs));
-        GesturesSettings.build(this, findViewById(R.id.SaiPenGesturesBody), prefs, DIALOG_THEME, gesturesChanged);
+        GesturesSettings.build(this, findViewById(R.id.SaiPenGesturesBody), findViewById(R.id.SaiPenPenButtonsBody),
+            prefs, DIALOG_THEME, gesturesChanged);
         gesturesChanged.run();
     }
 
@@ -1934,6 +1935,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         progress.setVisibility(View.GONE);
         /* a 32-bit SAI: the big button changes SAI instead of starting it */
         btnStart.setVisibility(saiDir != null ? View.VISIBLE : View.GONE);
+        findViewById(R.id.SaiPenAutostart).setVisibility(saiDir != null && !is32 ? View.VISIBLE : View.GONE);
         btnStart.setText(is32 ? getString(R.string.saipen_change_sai) : startLabel());
         btnUnzip.setVisibility(zip != null ? View.VISIBLE : View.GONE);
         btnSite.setVisibility(saiDir == null && zip == null ? View.VISIBLE : View.GONE);
@@ -2307,6 +2309,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
                       + videos.size() + " timelapse(s)" + (wantTimelapses ? "" : " (row off)"));
                 ((TextView) findViewById(R.id.SaiPenAllDrawingsValue))
                     .setText(own.isEmpty() ? "" : String.valueOf(own.size()));
+                /* no pictures: Start goes full width instead of beside an empty space */
+                if (pages != null) pages.arrangeTop();
             });
         });
     }
@@ -3169,6 +3173,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         tvStatus.setText(textId);
         progress.setVisibility(View.VISIBLE);
         btnStart.setVisibility(View.GONE);
+        findViewById(R.id.SaiPenAutostart).setVisibility(View.GONE);
         btnUnzip.setVisibility(View.GONE);
         btnSite.setVisibility(View.GONE);
         btnSearch.setEnabled(false);

@@ -163,22 +163,7 @@ public class SaiPenPages {
         ((MaxWidthLinearLayout) activity.findViewById(R.id.SaiPenContent))
             .setMaxDp(wide ? HOME_MAX_DP_WIDE : MaxWidthLinearLayout.MAX_DP);
 
-        LinearLayout top = activity.findViewById(R.id.SaiPenTop);
-        View startBox = activity.findViewById(R.id.SaiPenStartBox);
-        View drawingsBox = activity.findViewById(R.id.SaiPenDrawingsBox);
-        View start = activity.findViewById(R.id.SaiPenStart);
-        top.setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams sp = (LinearLayout.LayoutParams) startBox.getLayoutParams();
-        sp.width = wide ? px(260) : ViewGroup.LayoutParams.MATCH_PARENT;
-        startBox.setLayoutParams(sp);
-        LinearLayout.LayoutParams dp = (LinearLayout.LayoutParams) drawingsBox.getLayoutParams();
-        dp.width = wide ? 0 : ViewGroup.LayoutParams.MATCH_PARENT;
-        dp.weight = wide ? 1 : 0;
-        dp.setMarginStart(wide ? px(16) : 0);
-        drawingsBox.setLayoutParams(dp);
-        ViewGroup.LayoutParams stp = start.getLayoutParams();
-        stp.height = px(wide ? 72 : 56);
-        start.setLayoutParams(stp);
+        arrangeTop();
 
         /* the page: a panel on the right lying sideways, the whole screen standing */
         FrameLayout.LayoutParams pp = (FrameLayout.LayoutParams) panel.getLayoutParams();
@@ -189,6 +174,39 @@ public class SaiPenPages {
         scrim.setVisibility(wide ? View.VISIBLE : View.GONE);
 
         layOutTiles();
+    }
+
+    /** Start beside the drawings when the tablet lies sideways and there
+     *  are pictures to show, centred on them; otherwise Start across the
+     *  whole width above them (standing, or every picture row turned off). */
+    public void arrangeTop() {
+        Configuration c = activity.getResources().getConfiguration();
+        boolean beside = wide(c) && hasPictures();
+        LinearLayout top = activity.findViewById(R.id.SaiPenTop);
+        View startBox = activity.findViewById(R.id.SaiPenStartBox);
+        View drawingsBox = activity.findViewById(R.id.SaiPenDrawingsBox);
+        View start = activity.findViewById(R.id.SaiPenStart);
+        top.setOrientation(beside ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        top.setGravity(beside ? Gravity.CENTER_VERTICAL : Gravity.NO_GRAVITY);
+        LinearLayout.LayoutParams sp = (LinearLayout.LayoutParams) startBox.getLayoutParams();
+        sp.width = beside ? px(260) : ViewGroup.LayoutParams.MATCH_PARENT;
+        startBox.setLayoutParams(sp);
+        LinearLayout.LayoutParams dp = (LinearLayout.LayoutParams) drawingsBox.getLayoutParams();
+        dp.width = beside ? 0 : ViewGroup.LayoutParams.MATCH_PARENT;
+        dp.weight = beside ? 1 : 0;
+        dp.setMarginStart(beside ? px(24) : 0);
+        dp.topMargin = beside ? 0 : px(12);
+        drawingsBox.setLayoutParams(dp);
+        LinearLayout.LayoutParams stp = (LinearLayout.LayoutParams) start.getLayoutParams();
+        stp.height = px(beside ? 72 : 60);
+        stp.topMargin = beside ? 0 : px(14);
+        start.setLayoutParams(stp);
+    }
+
+    private boolean hasPictures() {
+        return visible(activity.findViewById(R.id.SaiPenRecentScroll))
+            || visible(activity.findViewById(R.id.SaiPenRefsScroll))
+            || visible(activity.findViewById(R.id.SaiPenTlScroll));
     }
 
     private void layOutTiles() {

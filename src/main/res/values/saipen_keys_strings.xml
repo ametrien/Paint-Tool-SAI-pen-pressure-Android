@@ -121,7 +121,7 @@
     <string name="saipen_ready_heat_help">Let the device cool down, or take it out of its case.</string>
     <string name="saipen_ready_storage_help">Saving and the timelapse may fail. Free up some space.</string>
     <string name="saipen_ready_sharp_help">On this device %1$d drew faster: %2$d ms against %3$d ms. It is under Screen, Screen sharpness.</string>
-    <string name="saipen_ready_past_help">These may help: Screen (screen drawing, sharpness) and Speed (fast processor cores).</string>
+    <string name="saipen_ready_past_help">These may help: Speed (screen drawing, fast processor cores) and Screen (sharpness).</string>
     <string name="saipen_power_saver_on">Battery saver came on: SAI may draw slower. You can turn it off in the quick settings.</string>
     <string name="saipen_power_hot">The device is hot: SAI may draw slower. A break or taking off the case helps.</string>
     <string name="saipen_ready_background_name">In the background</string>

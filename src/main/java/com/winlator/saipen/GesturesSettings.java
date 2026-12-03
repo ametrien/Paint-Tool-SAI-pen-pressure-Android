@@ -34,11 +34,19 @@ public final class GesturesSettings {
     /** Fills `body`; `changed` runs after every change (for the summary). */
     public static void build(Activity a, LinearLayout body, SharedPreferences prefs, int dialogTheme,
                              Runnable changed) {
+        build(a, body, body, prefs, dialogTheme, changed);
+    }
+
+    /** As above, with the pen's part in `penBody` (the Pen page) instead of
+     *  under the fingers; a reset on either side refills both. */
+    public static void build(Activity a, LinearLayout body, LinearLayout penBody, SharedPreferences prefs,
+                             int dialogTheme, Runnable changed) {
         final float dp = a.getResources().getDisplayMetrics().density;
         final int textColor = attrColor(a, R.attr.colorPrimaryText, Color.WHITE);
         final Runnable[] fill = new Runnable[1];
         fill[0] = () -> {
             body.removeAllViews();
+            if (penBody != body) penBody.removeAllViews();
             body.addView(note(a, a.getString(R.string.saipen_gestures_note)));
             body.addView(note(a, a.getString(R.string.saipen_gestures_hold_note)));
             body.addView(heading(a, textColor, R.string.saipen_gestures_fingers));
@@ -49,18 +57,18 @@ public final class GesturesSettings {
                 }));
             }
             body.addView(note(a, a.getString(R.string.saipen_gestures_edge_note)));
-            body.addView(heading(a, textColor, R.string.saipen_gestures_pen));
+            penBody.addView(heading(a, textColor, R.string.saipen_gestures_pen));
             for (Gestures.Input in : Gestures.penInputs()) {
-                body.addView(row(a, dp, textColor, prefs, dialogTheme, in, () -> {
+                penBody.addView(row(a, dp, textColor, prefs, dialogTheme, in, () -> {
                     fill[0].run();
                     changed.run();
                 }));
             }
-            body.addView(note(a, a.getString(R.string.saipen_gestures_air_note)));
+            penBody.addView(note(a, a.getString(R.string.saipen_gestures_air_note)));
             /* a Bluetooth S Pen's button away from the screen: Samsung's Air
              * actions, set in Samsung's settings (AirActionKeys) */
             if ("samsung".equalsIgnoreCase(android.os.Build.MANUFACTURER))
-                body.addView(note(a, a.getString(R.string.saipen_gestures_bluetooth_note)));
+                penBody.addView(note(a, a.getString(R.string.saipen_gestures_bluetooth_note)));
             TextView reset = link(a, dp, a.getString(R.string.saipen_gestures_reset));
             reset.setOnClickListener(v -> {
                 SharedPreferences.Editor e = prefs.edit();

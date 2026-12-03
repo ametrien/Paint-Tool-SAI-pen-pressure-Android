@@ -110,7 +110,7 @@
                     android:fontFamily="sans-serif-medium"
                     android:text="@string/saipen_start"
                     android:textAllCaps="false"
-                    android:textColor="#1b1e22"
+                    android:textColor="#ffffff"
                     android:textSize="18sp"
                     android:visibility="gone" />
 
@@ -147,6 +147,20 @@
                     android:background="@drawable/saipen_button_tile"
                     android:text="@string/saipen_choose"
                     android:textColor="?attr/colorPrimaryText" />
+
+                <!-- SAI right away next time: it belongs to Start, so it sits
+                     under it (shown with Start, SaiLauncherActivity.showSai) -->
+                <Switch
+                    android:id="@+id/SaiPenAutostart"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:minHeight="44dp"
+                    android:paddingStart="4dp"
+                    android:text="@string/saipen_autostart_short"
+                    android:textColor="?attr/colorSecondaryText"
+                    android:textSize="14sp"
+                    android:visibility="gone" />
             </LinearLayout>
 
             <LinearLayout
@@ -351,7 +365,7 @@
                         android:paddingTop="2dp"
                         android:paddingBottom="2dp"
                         android:fontFamily="sans-serif-medium"
-                        android:textColor="#1b1e22"
+                        android:textColor="#ffffff"
                         android:textSize="12sp"
                         android:visibility="gone" />
                 </com.winlator.saipen.SquareTile>
@@ -1117,6 +1131,11 @@
                             </LinearLayout>
 
                         </LinearLayout>
+                        <!-- the pen's buttons, eraser and hover button (GesturesSettings
+                             fills it: the same settings the Gestures page had) -->
+                        <LinearLayout
+                            android:id="@+id/SaiPenPenButtonsBody"
+                            style="@style/SaiPenCard" />
                 </LinearLayout>
                 <LinearLayout android:id="@+id/SaiPenPagePalm" style="@style/SaiPenPage">
                         <LinearLayout style="@style/SaiPenCard">
@@ -1242,6 +1261,42 @@
                         </LinearLayout>
                         <LinearLayout style="@style/SaiPenCard">
 
+                            <!-- screen drawing: front buffer or standard (FrontBuffer); here and not
+                                 under Screen, as it is there to cut the lag -->
+                            <LinearLayout android:id="@+id/SaiPenBufferRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_buffer" />
+                                <TextView android:id="@+id/SaiPenBufferValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenBufferBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp">
+
+                                <RadioGroup
+                                    android:id="@+id/SaiPenBuffer"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical" />
+
+                                <!-- yellow, while a front buffer choice is picked -->
+                                <TextView
+                                    android:id="@+id/SaiPenBufferWarn"
+                                    style="@style/SaiPenNote"
+                                    android:textColor="#FFB74D"
+                                    android:text="@string/saipen_buffer_warn"
+                                    android:visibility="gone" />
+
+                                <TextView
+                                    android:id="@+id/SaiPenBufferWhat"
+                                    style="@style/SaiPenNote" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                        <LinearLayout style="@style/SaiPenCard">
+
                             <!-- how many processors SAI sees (SaiProcessors) -->
                             <LinearLayout android:id="@+id/SaiPenProcessorsRow" style="@style/SaiPenPageHead">
                                 <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_processors" />
@@ -1309,41 +1364,6 @@
                                         android:layout_height="wrap_content"
                                         android:orientation="horizontal" />
                                 </HorizontalScrollView>
-                            </LinearLayout>
-
-                        </LinearLayout>
-                        <LinearLayout style="@style/SaiPenCard">
-
-                            <!-- screen drawing: front buffer or standard (FrontBuffer) -->
-                            <LinearLayout android:id="@+id/SaiPenBufferRow" style="@style/SaiPenPageHead">
-                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_buffer" />
-                                <TextView android:id="@+id/SaiPenBufferValue" style="@style/SaiPenRowValue" />
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:id="@+id/SaiPenBufferBody"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:paddingBottom="8dp">
-
-                                <RadioGroup
-                                    android:id="@+id/SaiPenBuffer"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="vertical" />
-
-                                <!-- yellow, while a front buffer choice is picked -->
-                                <TextView
-                                    android:id="@+id/SaiPenBufferWarn"
-                                    style="@style/SaiPenNote"
-                                    android:textColor="#FFB74D"
-                                    android:text="@string/saipen_buffer_warn"
-                                    android:visibility="gone" />
-
-                                <TextView
-                                    android:id="@+id/SaiPenBufferWhat"
-                                    style="@style/SaiPenNote" />
                             </LinearLayout>
 
                         </LinearLayout>
@@ -1429,17 +1449,7 @@
                 </LinearLayout>
                 <LinearLayout android:id="@+id/SaiPenPageMore" style="@style/SaiPenPage">
                         <LinearLayout style="@style/SaiPenCard">
-                            <!-- SAI right away, and what the start screen shows -->
-                            <Switch
-                                android:id="@+id/SaiPenAutostart"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="6dp"
-                                android:minHeight="48dp"
-                                android:text="@string/saipen_autostart"
-                                android:textColor="?attr/colorPrimaryText"
-                                android:textSize="14sp" />
-
+                            <!-- what the start screen shows -->
                             <!-- which rows of pictures the Drawings card shows -->
                             <LinearLayout android:id="@+id/SaiPenHomeRow" style="@style/SaiPenPageHead">
                                 <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_home_title" />

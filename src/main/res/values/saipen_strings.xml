@@ -38,7 +38,7 @@
     <string name="saipen_menu_hint">Menu: tap with four fingers, or the back gesture.</string>
     <string name="saipen_menu_hint_keyboard">Keyboard: %1$s.</string>
     <string name="saipen_gestures">Gestures</string>
-    <string name="saipen_gestures_text">These are the standard gestures; change them under Gestures on this screen, or hold four fingers still over SAI. Every gesture as it is set now: More, About SAI Pen, on this screen.\n\nPen: draws, with pressure. The pen\'s side button held while touching: right click.\n\nOne finger: puts the cursor under it; a short tap clicks.\n\nTwo fingers: move them to scroll the canvas, spread or pinch them to zoom, turn them to rotate the canvas. A short tap: right click.\n\nThree fingers, a short tap: the keyboard, to type a file name. Held still for a moment: show or hide the on-screen keys.\n\nFour fingers, a short tap, or the back gesture from the screen edge: the menu, with the keyboard, \"SAI Pen: licence and settings\" and Exit. Held still for a moment: the gesture settings, right over SAI.\n\nClosing SAI with its cross brings you back to this screen.</string>
+    <string name="saipen_gestures_text">These are the standard gestures; change them under Gestures (the pen\'s buttons under Pen) on this screen, or hold four fingers still over SAI. Every gesture as it is set now: More, About SAI Pen, on this screen.\n\nPen: draws, with pressure. The pen\'s side button held while touching: right click.\n\nOne finger: puts the cursor under it; a short tap clicks.\n\nTwo fingers: move them to scroll the canvas, spread or pinch them to zoom, turn them to rotate the canvas. A short tap: right click.\n\nThree fingers, a short tap: the keyboard, to type a file name. Held still for a moment: show or hide the on-screen keys.\n\nFour fingers, a short tap, or the back gesture from the screen edge: the menu, with the keyboard, \"SAI Pen: licence and settings\" and Exit. Held still for a moment: the gesture settings, right over SAI.\n\nClosing SAI with its cross brings you back to this screen.</string>
     <string name="saipen_closing">SAI closed. Back to SAI Pen</string>
     <string name="saipen_licence_q_title">SAI licence</string>
     <string name="saipen_licence_q_text">Without a licence SAI works as a trial: it does not save or open files.\n\nSAI Pen can look for the licence file (named sai….slc) in Downloads and in SAI\'s folder. It reads only that file and copies it into SAI\'s own folder inside this app; nothing is sent anywhere. Or choose the file yourself.</string>
@@ -574,4 +574,5 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_map_download">Download</string>
     <string name="saipen_pc_settings_sub">Replaces everything, keeps a backup</string>
     <string name="saipen_add_pack_sub">Adds, nothing is replaced</string>
+    <string name="saipen_autostart_short">Open SAI right away next time</string>
 </resources>
