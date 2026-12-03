@@ -15,7 +15,7 @@
     <string name="saipen_gestures_reset">Вернуть стандартные</string>
     <string name="saipen_gestures_edge_note">Свайпы от края работают в середине каждой стороны: остальное Android оставляет для своего жеста «Назад».</string>
     <string name="saipen_gestures_air_note">Кнопка в воздухе: если вместо этого открывается меню пера самого планшета, выключите его в настройках пера.</string>
-    <string name="saipen_gestures_bluetooth_note">S Pen с Bluetooth (у которого в настройках S Pen есть Air actions, например у Galaxy S24 Ultra): если держать перо дальше от экрана, где курсор за ним уже не ходит, одно нажатие кнопки отменяет, а два повторяют. Включите SAI Pen в Настройках: Дополнительные функции, S Pen, Air actions, раздел «Действия в приложениях». Samsung выключает его по умолчанию. Рядом с экраном кнопка делает то, что выбрано выше.</string>
+    <string name="saipen_gestures_bluetooth_note">Только для S Pen с Bluetooth и Air actions (они есть в настройках S Pen у Samsung, например у пера Galaxy S24 Ultra). Если держать перо дальше от экрана, где курсор за ним уже не ходит, одно нажатие кнопки отменяет, а два повторяют. Включите SAI Pen в Настройках: Дополнительные функции, S Pen, Air actions, раздел «Действия в приложениях». Samsung выключает его по умолчанию. Рядом с экраном кнопка делает то, что выбрано на этой странице.</string>
     <string name="saipen_gesture_two_tap">Касание двумя пальцами</string>
     <string name="saipen_gesture_two_double_tap">Двойное касание двумя пальцами</string>
     <string name="saipen_gesture_three_tap">Касание тремя пальцами</string>
