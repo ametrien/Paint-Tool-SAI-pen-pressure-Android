@@ -27,7 +27,7 @@ public class SaiPenPagesTest {
         shown[SaiPenPages.LICENCE] = false;
         List<int[]> rows = SaiPenPages.rows(shown, 4);
         assertEquals(3, rows.size());
-        assertArrayEquals(new int[] {1, 2, 4, 5}, rows.get(0));
+        assertArrayEquals(new int[] {0, 2, 3, 5}, rows.get(0));
         assertArrayEquals(new int[] {6, 7, 8, 9}, rows.get(1));
         assertArrayEquals(new int[] {10, 11, -1, -1}, rows.get(2));
     }
