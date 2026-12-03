@@ -6,7 +6,7 @@ import org.junit.Test;
 
 public class TimelapseNamesTest {
     @Test public void aGoodTitleStays() {
-        assertEquals("ichiban", TimelapseNames.shown("ichiban", "f", "x/y.sai2", "u"));
+        assertEquals("sketch", TimelapseNames.shown("sketch", "f", "x/y.sai2", "u"));
     }
 
     @Test public void questionMarksGiveWayToTheLinkedFile() {
