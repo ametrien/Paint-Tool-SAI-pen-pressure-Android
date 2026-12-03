@@ -212,14 +212,6 @@
         <item name="android:layout_marginEnd">4dp</item>
         <item name="android:contentDescription">@null</item>
     </style>
-    <style name="SaiPenHomeTileDot">
-        <item name="android:layout_width">14dp</item>
-        <item name="android:layout_height">14dp</item>
-        <item name="android:layout_gravity">top|end</item>
-        <item name="android:layout_margin">8dp</item>
-        <item name="android:background">@drawable/saipen_dot</item>
-        <item name="android:visibility">gone</item>
-    </style>
     <style name="SaiPenHomeTileLabel">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>

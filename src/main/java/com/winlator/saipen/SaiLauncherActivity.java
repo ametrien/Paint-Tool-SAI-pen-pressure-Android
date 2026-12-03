@@ -409,16 +409,6 @@ public class SaiLauncherActivity extends AppCompatActivity {
         in.pastMs = history.recentMs;
         List<DeviceReadiness.Check> checks = DeviceReadiness.checks(in);
 
-        /* a yellow dot on the button whose page has the setting that may help */
-        boolean sharpHelps = false, pastHelps = false;
-        for (DeviceReadiness.Check c : checks) {
-            boolean helps = c.level == DeviceReadiness.Level.BETTER || c.level == DeviceReadiness.Level.LAG;
-            if (c.kind == DeviceReadiness.Kind.SHARPNESS) sharpHelps = helps;
-            if (c.kind == DeviceReadiness.Kind.PAST) pastHelps = helps;
-        }
-        findViewById(R.id.SaiPenTileScreenDot).setVisibility(sharpHelps || pastHelps ? View.VISIBLE : View.GONE);
-        findViewById(R.id.SaiPenTileSpeedDot).setVisibility(pastHelps ? View.VISIBLE : View.GONE);
-
         DeviceReadiness.Level overall = DeviceReadiness.overall(checks);
         int n = DeviceReadiness.toImprove(checks);
         TextView title = findViewById(R.id.SaiPenReadyTitle), sub = findViewById(R.id.SaiPenReadySub);

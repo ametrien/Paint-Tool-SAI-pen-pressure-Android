@@ -378,16 +378,12 @@
             <LinearLayout android:id="@+id/SaiPenTileSpeed" style="@style/SaiPenHomeTile">
                 <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
                     <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_speed" />
-                    <!-- the readiness bar says a setting here may help (showReadiness) -->
-                    <View android:id="@+id/SaiPenTileSpeedDot" style="@style/SaiPenHomeTileDot" />
                 </com.winlator.saipen.SquareTile>
                 <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_speed" />
             </LinearLayout>
             <LinearLayout android:id="@+id/SaiPenTileScreen" style="@style/SaiPenHomeTile">
                 <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
                     <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_screen" />
-                    <!-- the readiness bar says a setting here may help (showReadiness) -->
-                    <View android:id="@+id/SaiPenTileScreenDot" style="@style/SaiPenHomeTileDot" />
                 </com.winlator.saipen.SquareTile>
                 <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_screen" />
             </LinearLayout>
