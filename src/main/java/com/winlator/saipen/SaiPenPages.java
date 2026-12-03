@@ -248,7 +248,7 @@ public class SaiPenPages {
         if (page < 0 || page >= pages.length) return;
         open = page;
         for (int i = 0; i < pages.length; i++) pages[i].setVisibility(i == page ? View.VISIBLE : View.GONE);
-        pageTitle.setText(LABELS[page]);
+        pageTitle.setText(page == BRUSHES ? R.string.saipen_page_brushes_title : LABELS[page]);
         pageIcon.setImageResource(ICONS[page]);
         pageScroll.scrollTo(0, 0);
         host.setVisibility(View.VISIBLE);

@@ -547,4 +547,5 @@
     <string name="saipen_pc_settings_sub">Заменяет всё, сохраняет копию</string>
     <string name="saipen_add_pack_sub">Добавляет, ничего не заменяет</string>
     <string name="saipen_autostart_short">В следующий раз сразу открывать SAI</string>
+    <string name="saipen_page_brushes_title">Кисти и настройки с ПК</string>
 </resources>

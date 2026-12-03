@@ -455,8 +455,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     private static int levelColor(DeviceReadiness.Level level) {
         switch (level) {
-            case OK: return 0xFF4CAF50;
-            case BETTER: return 0xFFFFB74D;
+            case OK: return 0xFF0288D1;      /* the accent blue: all is well */
+            case BETTER: return 0xFF9AA3AD;  /* a quiet grey: could be better, no alarm */
             case LAG: return 0xFFE57373;
             default: return 0xFF4A5058;
         }
@@ -1663,7 +1663,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                                                                         android.view.Gravity.BOTTOM);
             bar.setLayoutParams(blp);
             boolean isFast = !f.hasFast() || fast.contains(f.cores[i]);
-            bar.setBackground(rounded(isFast ? 0xFF4CAF50 : 0xFFFFB74D, 3 * dp));
+            bar.setBackground(rounded(isFast ? 0xFF0288D1 : 0xFF9AA3AD, 3 * dp));
             well.addView(bar);
             col.addView(well);
 

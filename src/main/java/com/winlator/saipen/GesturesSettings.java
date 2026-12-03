@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -109,7 +110,39 @@ public final class GesturesSettings {
             row.setBackgroundResource(ripple.resourceId);
         }
         row.setOnClickListener(v -> pick(a, prefs, dialogTheme, in, changed));
-        return row;
+        int icon = penIcon(in);
+        if (icon == 0) return row;
+        /* the pen's rows: a picture of what the pen does, in the light
+           square of the start screen's buttons */
+        LinearLayout line = new LinearLayout(a);
+        line.setOrientation(LinearLayout.HORIZONTAL);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView pic = new ImageView(a);
+        pic.setImageResource(icon);
+        pic.setBackgroundResource(R.drawable.saipen_tile_inner);
+        int pad = (int) (8 * dp);
+        pic.setPadding(pad, pad, pad, pad);
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams((int) (40 * dp), (int) (40 * dp));
+        pp.setMarginEnd((int) (12 * dp));
+        line.addView(pic, pp);
+        row.setBackground(null);
+        row.setClickable(false);
+        line.addView(row, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        line.setClickable(true);
+        line.setFocusable(true);
+        if (a.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true))
+            line.setBackgroundResource(ripple.resourceId);
+        line.setOnClickListener(v -> pick(a, prefs, dialogTheme, in, changed));
+        return line;
+    }
+
+    private static int penIcon(Gestures.Input in) {
+        switch (in) {
+            case PEN_BUTTON: return R.drawable.ic_saipen_pen_button;
+            case PEN_ERASER: return R.drawable.ic_saipen_pen_eraser;
+            case PEN_HOVER_BUTTON: return R.drawable.ic_saipen_pen_hover;
+            default: return 0;
+        }
     }
 
     /** The choices for one gesture; "A key…" goes on to the key picker. */
