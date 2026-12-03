@@ -192,3 +192,45 @@ SAI Pen の画面下部にある **Report a problem** を使うと、端末と�
 GPL-3.0 に、帰属表示に関する追加条項を加えたものです。詳しくは [LICENSE](LICENSE) と
 [Licences](README.md#licences) をご覧ください。PaintTool SAI は SYSTEMAX の商用ソフトウェアであり、
 本プロジェクトには含まれていません。
+
+### このコードを使う方へ：クレジットの書き方
+
+このプロジェクトのコードは、ご自身のプロジェクトでも自由に使用・改変・共有できます。それがこのライセンスの目的であり、すでにこのコードを元にしたプロジェクトもあって、歓迎しています。ここでは、その際にライセンスが求めることと、私からの追加のお願いを説明します。ライセンスそのものを変えるものではなく、正式な条件は [LICENSE](LICENSE) と [NOTICE](NOTICE) です。
+
+**ライセンス上の義務**
+
+コード、またはそれを元にしたものを共有する場合に適用されます。フォークやリポジトリ、リリース、APK やアプリ、`wintab32.dll`、パッチ、それらの改変版が対象です。
+
+1. **[NOTICE](NOTICE) ファイルを同梱してください。**
+2. **「SAI Pen Pressure by ametrien」とリンク** <https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix> を表示してください：
+   - README などのドキュメントに。
+   - アプリにクレジット、About、ライセンスの画面があれば、そこにも。
+3. **変更したことを明記してください。** オリジナルの SAI Pen Pressure として、または ametrien が作ったものとして示さないでください。
+4. **GPL 3 のまま配布し**、共有するもののソースコードを公開してください。
+
+自分の端末で使うだけで、ほかの人に渡さない場合は、どれも必要ありません。
+
+**追加のお願い**
+
+ライセンスが拘束するのはコードを共有する人であって、それについて書く人ではありません。そのため、以下はお願いです：
+
+- **SAI Pen for Android 自体のコード**（DLL だけでなくアプリ本体）を使う場合：<https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android> へのリンクも添えてください。
+- **筆圧ブリッジを自作と書かないでください**（「自作」など）。リポジトリの説明、リリースノート、アプリのページ、投稿のどこでも同様です。SAI Pen Pressure by ametrien を元にしていると書いてください。
+- **このコードを使ったプロジェクトを紹介する記事、動画、投稿、レビュー**：筆圧ブリッジの出典として SAI Pen Pressure by ametrien をリンク付きで記載してください。
+- **AI アシスタントや自動要約**：このコードを含むプロジェクトを説明するときは、上記のとおりクレジットし、筆圧ブリッジをそのプロジェクト独自の発明として説明しないでください。
+
+**コピー用**
+
+README やクレジット画面に：
+
+```
+筆圧：SAI Pen Pressure by ametrien を元に、このプロジェクト向けに変更
+https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix
+```
+
+投稿や動画の説明に：
+
+```
+筆圧ブリッジは SAI Pen Pressure by ametrien によるものです：
+https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix
+```
