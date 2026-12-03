@@ -71,7 +71,7 @@ public class SaiPenPages {
     private final View[] pages = new View[PAGES.length];
     private final OnBackPressedCallback back;
     private int open = -1;
-    private boolean shownBrushes, shownLicence, laidOut;
+    private boolean shownBrushes, shownLicence, laidOut, arrangedWide;
 
     public SaiPenPages(Activity activity) {
         this.activity = activity;
@@ -101,7 +101,11 @@ public class SaiPenPages {
         /* Brushes and Licence show once SAI's settings and licence are
            found: their cards turn visible later, lay the rows out again then */
         tilesBox.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
-            if (laidOut && (visible(brushesCard) != shownBrushes || visible(licenceCard) != shownLicence))
+            if (!laidOut) return;
+            /* started from a launcher held the other way, the first
+               configuration can be the launcher's: lay out again for the real one */
+            if (wide(activity.getResources().getConfiguration()) != arrangedWide) tilesBox.post(this::arrange);
+            else if (visible(brushesCard) != shownBrushes || visible(licenceCard) != shownLicence)
                 tilesBox.post(this::layOutTiles);
         });
     }
@@ -147,6 +151,7 @@ public class SaiPenPages {
     public void arrange() {
         Configuration c = activity.getResources().getConfiguration();
         boolean wide = wide(c);
+        arrangedWide = wide;
         ((MaxWidthLinearLayout) activity.findViewById(R.id.SaiPenContent))
             .setMaxDp(wide ? HOME_MAX_DP_WIDE : MaxWidthLinearLayout.MAX_DP);
 
