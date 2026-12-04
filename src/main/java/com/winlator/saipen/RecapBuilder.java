@@ -190,17 +190,31 @@ public final class RecapBuilder {
         for (Map.Entry<String, Double> e : sums.entrySet()) r.bars.add(new Recap.Bar(e.getKey(), e.getValue()));
     }
 
+    /** One drawing's numbers inside the range, for the top list and the awards. */
+    private static final class Worked {
+        final Recap.Top top;
+        final int inARow;
+        final double longestSitting;
+
+        Worked(Recap.Top top, int inARow, double longestSitting) {
+            this.top = top;
+            this.inARow = inARow;
+            this.longestSitting = longestSitting;
+        }
+    }
+
     private static void drawings(Recap r, Sources s) {
         List<Recap.Top> all = new ArrayList<>();
+        List<Worked> worked = new ArrayList<>();
         LocalDate since = firstSitting(s);
         for (Map.Entry<String, CanvasTime.Canvas> e : s.canvases.entrySet()) {
             String key = e.getKey();
             /* an unsaved canvas (":NewCanvas1") has no file to show */
             if (key == null || key.startsWith(":")) continue;
             Map<String, DrawingStats.Day> days = DrawingDays.days(e.getValue(), s.zone);
-            double seconds = 0;
-            int strokes = 0, n = 0;
-            LocalDate firstOfIt = null;
+            double seconds = 0, sitting = 0;
+            int strokes = 0, n = 0, run = 0, bestRun = 0;
+            LocalDate firstOfIt = null, lastDrawn = null;
             for (Map.Entry<String, DrawingStats.Day> d : days.entrySet()) {
                 LocalDate day = parse(d.getKey());
                 if (day == null) continue;
@@ -208,16 +222,60 @@ public final class RecapBuilder {
                 if (day.isBefore(r.from) || day.isAfter(r.to)) continue;
                 seconds += d.getValue().activeSeconds;
                 strokes += d.getValue().strokes;
-                if (d.getValue().strokes > 0) n++;
+                sitting = Math.max(sitting, d.getValue().longestSession);
+                if (d.getValue().strokes > 0) {
+                    n++;
+                    /* the days come in order (a TreeMap of "2027-11-05" keys) */
+                    run = lastDrawn != null && lastDrawn.plusDays(1).equals(day) ? run + 1 : 1;
+                    bestRun = Math.max(bestRun, run);
+                    lastDrawn = day;
+                }
             }
             if (firstOfIt != null && !firstOfIt.isBefore(r.from) && !firstOfIt.isAfter(r.to)) r.newDrawings++;
             if (strokes <= 0) continue;
             r.drawingsWorkedOn++;
-            all.add(new Recap.Top(key, name(key), seconds, strokes, n));
+            Recap.Top top = new Recap.Top(key, name(key), seconds, strokes, n);
+            all.add(top);
+            worked.add(new Worked(top, bestRun, sitting));
         }
+        awards(r, worked);
         all.sort((a, b) -> Double.compare(b.seconds, a.seconds));
         for (int i = 0; i < Math.min(5, all.size()); i++) r.top.add(all.get(i));
         if (since != null && r.from.isBefore(since)) r.perDrawingSince = since;
+    }
+
+    /**
+     * Which drawing won what: the most days worked on, the most days in a
+     * row, the most strokes, the longest single sitting. Only with two or
+     * more drawings, and only when it says something (2 days or more for
+     * the days; a sitting of 10 minutes or more). A tie goes to the drawing
+     * with more time.
+     */
+    static void awards(Recap r, List<Worked> worked) {
+        if (worked.size() < 2) return;
+        for (Recap.AwardKind kind : Recap.AwardKind.values()) {
+            Worked best = null;
+            double bestValue = 0;
+            for (Worked w : worked) {
+                double v = value(kind, w);
+                if (best == null || v > bestValue || (v == bestValue && w.top.seconds > best.top.seconds)) {
+                    best = w;
+                    bestValue = v;
+                }
+            }
+            double least = kind == Recap.AwardKind.LONGEST_SITTING ? 600 : kind == Recap.AwardKind.MOST_STROKES ? 1 : 2;
+            if (best != null && bestValue >= least)
+                r.awards.add(new Recap.Award(kind, best.top.key, best.top.name, bestValue));
+        }
+    }
+
+    private static double value(Recap.AwardKind kind, Worked w) {
+        switch (kind) {
+            case MOST_DAYS: return w.top.days;
+            case IN_A_ROW: return w.inARow;
+            case MOST_STROKES: return w.top.strokes;
+            default: return w.longestSitting;
+        }
     }
 
     /** The first day of any sitting on a drawing (time per drawing is kept since 0.5.0). */

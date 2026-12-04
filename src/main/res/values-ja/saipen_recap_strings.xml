@@ -24,6 +24,11 @@
     <string name="saipen_recap_top_year">今年の1枚</string>
     <string name="saipen_recap_top_other">いちばん時間をかけた絵</string>
     <string name="saipen_recap_since">絵ごとの時間は%1$sから記録されています。</string>
+    <string name="saipen_recap_awards">絵のアワード</string>
+    <string name="saipen_recap_award_days">📅 いちばん多くの日に描いた絵</string>
+    <string name="saipen_recap_award_row">🔥 いちばん長く毎日描いた絵</string>
+    <string name="saipen_recap_award_strokes">✏️ ストロークがいちばん多い絵</string>
+    <string name="saipen_recap_award_sitting">⏳ いちばん長く続けて描いた絵</string>
     <string name="saipen_recap_best_day">いちばん描いた日</string>
     <string name="saipen_recap_more_than_before">前の月より%1$s多く描きました</string>
     <string name="saipen_recap_month_before">前の月：%1$s</string>

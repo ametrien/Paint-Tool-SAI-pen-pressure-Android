@@ -30,6 +30,11 @@
     <string name="saipen_recap_top_year">Рисунок года</string>
     <string name="saipen_recap_top_other">Больше всего времени</string>
     <string name="saipen_recap_since">Время по рисункам известно с %1$s.</string>
+    <string name="saipen_recap_awards">Награды рисункам</string>
+    <string name="saipen_recap_award_days">📅 Больше всего дней работы</string>
+    <string name="saipen_recap_award_row">🔥 Больше всего дней подряд</string>
+    <string name="saipen_recap_award_strokes">✏️ Больше всего штрихов</string>
+    <string name="saipen_recap_award_sitting">⏳ Самый долгий подход</string>
     <string name="saipen_recap_best_day">Лучший день</string>
     <string name="saipen_recap_more_than_before">На %1$s больше, чем месяцем раньше</string>
     <string name="saipen_recap_month_before">Месяцем раньше: %1$s</string>

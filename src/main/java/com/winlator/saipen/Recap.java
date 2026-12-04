@@ -58,6 +58,23 @@ public final class Recap {
         }
     }
 
+    /** The drawing awards (RecapBuilder.awards): which drawing won what. */
+    public enum AwardKind { MOST_DAYS, IN_A_ROW, MOST_STROKES, LONGEST_SITTING }
+
+    public static final class Award {
+        public final AwardKind kind;
+        public final String key, name;
+        /** Days for MOST_DAYS and IN_A_ROW, strokes, or seconds for LONGEST_SITTING. */
+        public final double value;
+
+        public Award(AwardKind kind, String key, String name, double value) {
+            this.kind = kind;
+            this.key = key;
+            this.name = name;
+            this.value = value;
+        }
+    }
+
     public Kind kind = Kind.CUSTOM;
     /** The days it covers, both included. */
     public LocalDate from, to;
@@ -84,6 +101,8 @@ public final class Recap {
     /** The drawings with the most time in the range, most first, at most 5. */
     public final List<Top> top = new ArrayList<>();
     public int drawingsWorkedOn, newDrawings;
+    /** At most one per AwardKind, in AwardKind's order; none with one drawing. */
+    public final List<Award> awards = new ArrayList<>();
     /** Time per drawing is known only from this day on (0.5.0); null when
      *  the range starts after it. */
     public LocalDate perDrawingSince;
@@ -156,6 +175,14 @@ public final class Recap {
             p.setProperty("top." + i + ".strokes", String.valueOf(t.strokes));
             p.setProperty("top." + i + ".days", String.valueOf(t.days));
         }
+        p.setProperty("awards", String.valueOf(awards.size()));
+        for (int i = 0; i < awards.size(); i++) {
+            Award w = awards.get(i);
+            p.setProperty("award." + i + ".kind", w.kind.name());
+            p.setProperty("award." + i + ".key", w.key);
+            p.setProperty("award." + i + ".name", w.name);
+            p.setProperty("award." + i + ".value", String.valueOf(w.value));
+        }
         p.setProperty("drawingsWorkedOn", String.valueOf(drawingsWorkedOn));
         p.setProperty("newDrawings", String.valueOf(newDrawings));
         put(p, "perDrawingSince", perDrawingSince);
@@ -208,6 +235,10 @@ public final class Recap {
             for (int i = 0; i < top; i++)
                 c.top.add(new Top(p.getProperty("top." + i + ".key", ""), p.getProperty("top." + i + ".name", ""),
                     dbl(p, "top." + i + ".seconds"), (int) lng(p, "top." + i + ".strokes"), (int) lng(p, "top." + i + ".days")));
+            int awards = (int) lng(p, "awards");
+            for (int i = 0; i < awards; i++)
+                c.awards.add(new Award(AwardKind.valueOf(p.getProperty("award." + i + ".kind")), p.getProperty("award." + i + ".key", ""),
+                    p.getProperty("award." + i + ".name", ""), dbl(p, "award." + i + ".value")));
             c.drawingsWorkedOn = (int) lng(p, "drawingsWorkedOn");
             c.newDrawings = (int) lng(p, "newDrawings");
             c.perDrawingSince = date(p, "perDrawingSince");

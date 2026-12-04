@@ -31,6 +31,11 @@
     <string name="saipen_recap_top_year">The drawing of the year</string>
     <string name="saipen_recap_top_other">The most time went to</string>
     <string name="saipen_recap_since">Time per drawing is known since %1$s.</string>
+    <string name="saipen_recap_awards">Drawing awards</string>
+    <string name="saipen_recap_award_days">📅 Most days worked on</string>
+    <string name="saipen_recap_award_row">🔥 Most days in a row</string>
+    <string name="saipen_recap_award_strokes">✏️ Most strokes</string>
+    <string name="saipen_recap_award_sitting">⏳ Longest sitting</string>
     <string name="saipen_recap_best_day">Your best day</string>
     <string name="saipen_recap_more_than_before">%1$s more than the month before</string>
     <string name="saipen_recap_month_before">The month before: %1$s</string>

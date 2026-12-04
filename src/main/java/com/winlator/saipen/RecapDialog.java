@@ -155,6 +155,7 @@ final class RecapDialog {
         cards.add(this::strokesCard);
         if (!r.isShort() && r.streak >= 2) cards.add(this::streakCard);
         if (!r.top.isEmpty()) cards.add(this::topCard);
+        if (!r.awards.isEmpty()) cards.add(this::awardsCard);
         if (r.isShort() && r.bestDay != null) cards.add(this::bestDayCard);
         if (!r.isShort() && r.when != null) cards.add(this::whenCard);
         if (!r.isShort() && r.bars.size() >= 2) cards.add(this::barsCard);
@@ -222,6 +223,56 @@ final class RecapDialog {
         c.addView(name, mt(14));
         c.addView(sub(duration(a, t.seconds) + " · " + a.getResources().getQuantityString(R.plurals.saipen_recap_on_days, t.days, t.days)));
         if (r.perDrawingSince != null) c.addView(note(a.getString(R.string.saipen_recap_since, date(r.perDrawingSince))), mt(12));
+        return c;
+    }
+
+    /** Which drawing won what: most days, most days in a row, most strokes, longest sitting. */
+    private View awardsCard() {
+        LinearLayout c = column();
+        c.addView(label(a.getString(R.string.saipen_recap_awards)));
+        for (int i = 0; i < r.awards.size(); i++) {
+            Recap.Award w = r.awards.get(i);
+            int title;
+            String value;
+            int n = (int) Math.round(w.value);
+            switch (w.kind) {
+                case MOST_DAYS:
+                    title = R.string.saipen_recap_award_days;
+                    value = a.getResources().getQuantityString(R.plurals.saipen_days, n, n);
+                    break;
+                case IN_A_ROW:
+                    title = R.string.saipen_recap_award_row;
+                    value = a.getResources().getQuantityString(R.plurals.saipen_days, n, n);
+                    break;
+                case MOST_STROKES:
+                    title = R.string.saipen_recap_award_strokes;
+                    value = num(n);
+                    break;
+                default:
+                    title = R.string.saipen_recap_award_sitting;
+                    value = duration(a, w.value);
+                    break;
+            }
+            LinearLayout row = new LinearLayout(a);
+            row.setOrientation(LinearLayout.VERTICAL);
+            row.setBackground(round(SURFACE, 12));
+            row.setPadding(dp(16), dp(10), dp(16), dp(12));
+            TextView what = text(a.getString(title), 12, true, ACCENT_LIGHT);
+            what.setAllCaps(true);
+            what.setLetterSpacing(.08f);
+            what.setGravity(Gravity.START);
+            row.addView(what, new LinearLayout.LayoutParams(-1, -2));
+            LinearLayout line = new LinearLayout(a);
+            line.setGravity(Gravity.CENTER_VERTICAL);
+            TextView name = text(w.name, 18, true, TEXT);
+            name.setMaxLines(1);
+            name.setEllipsize(TextUtils.TruncateAt.END);
+            name.setGravity(Gravity.START);
+            line.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+            line.addView(text(value, 15, false, TEXT2));
+            row.addView(line, new LinearLayout.LayoutParams(-1, -2));
+            c.addView(row, full(i == 0 ? 16 : 8));
+        }
         return c;
     }
 

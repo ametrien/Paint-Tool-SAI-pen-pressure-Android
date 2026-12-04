@@ -208,6 +208,57 @@ public class RecapBuilderTest {
     }
 
     @Test
+    public void drawingAwards() {
+        RecapBuilder.Sources s = sources(new TreeMap<>());
+        Map<String, CanvasTime.Canvas> canvases = new HashMap<>();
+        /* "long": the most time, in one 50-minute sitting on one day */
+        canvases.put("long.sai2", canvas(LocalDate.of(2027, 11, 20), 10, 100, 3000));
+        /* "often": four days, three of them in a row, the most strokes */
+        CanvasTime.Canvas often = canvas(LocalDate.of(2027, 11, 1), 10, 200, 300);
+        add(often, LocalDate.of(2027, 11, 2), 10, 200, 300);
+        add(often, LocalDate.of(2027, 11, 3), 10, 200, 300);
+        add(often, LocalDate.of(2027, 11, 9), 10, 200, 300);
+        add(often, LocalDate.of(2027, 10, 31), 10, 900, 300);   /* October: not counted */
+        canvases.put("often.sai2", often);
+        s.canvases = canvases;
+        Recap r = RecapBuilder.month(s, YearMonth.of(2027, 11));
+        assertEquals("long", r.top.get(0).name);
+        assertEquals(4, r.awards.size());
+        assertEquals(Recap.AwardKind.MOST_DAYS, r.awards.get(0).kind);
+        assertEquals("often", r.awards.get(0).name);
+        assertEquals(4, r.awards.get(0).value, 0);
+        assertEquals(Recap.AwardKind.IN_A_ROW, r.awards.get(1).kind);
+        assertEquals("often", r.awards.get(1).name);
+        assertEquals(3, r.awards.get(1).value, 0);
+        assertEquals(Recap.AwardKind.MOST_STROKES, r.awards.get(2).kind);
+        assertEquals(800, r.awards.get(2).value, 0);
+        assertEquals(Recap.AwardKind.LONGEST_SITTING, r.awards.get(3).kind);
+        assertEquals("long", r.awards.get(3).name);
+        assertEquals(3000, r.awards.get(3).value, 0.01);
+
+        Recap back = Recap.read(r.write());
+        assertEquals(4, back.awards.size());
+        assertEquals("often", back.awards.get(1).name);
+        assertEquals(Recap.AwardKind.LONGEST_SITTING, back.awards.get(3).kind);
+    }
+
+    @Test
+    public void noAwardsForOneDrawingOrNothingToSay() {
+        RecapBuilder.Sources s = sources(new TreeMap<>());
+        Map<String, CanvasTime.Canvas> canvases = new HashMap<>();
+        canvases.put("only.sai2", canvas(LocalDate.of(2027, 11, 20), 10, 100, 3000));
+        s.canvases = canvases;
+        assertTrue(RecapBuilder.month(s, YearMonth.of(2027, 11)).awards.isEmpty());
+        /* two drawings, one day each, short sittings: only the strokes say something */
+        canvases.put("other.sai2", canvas(LocalDate.of(2027, 11, 21), 10, 5, 120));
+        canvases.put("only.sai2", canvas(LocalDate.of(2027, 11, 20), 10, 100, 300));
+        Recap r = RecapBuilder.month(s, YearMonth.of(2027, 11));
+        assertEquals(1, r.awards.size());
+        assertEquals(Recap.AwardKind.MOST_STROKES, r.awards.get(0).kind);
+        assertEquals("only", r.awards.get(0).name);
+    }
+
+    @Test
     public void atMostFiveTopDrawings() {
         RecapBuilder.Sources s = sources(new TreeMap<>());
         Map<String, CanvasTime.Canvas> canvases = new HashMap<>();
