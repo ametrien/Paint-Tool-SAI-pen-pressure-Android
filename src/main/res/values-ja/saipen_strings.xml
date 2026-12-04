@@ -489,10 +489,10 @@
     <string name="saipen_recovery_title">SAI の復元データ</string>
     <string name="saipen_recovery_value">%1$d · %2$d MB</string>
     <string name="saipen_recovery_none">なし</string>
-    <string name="saipen_recovery_what">描いている間、SAI は作業のコピーを保存し、クラッシュ後や SAI が自分で閉じなかったときに Recover Work で保存していない作品を戻せるようにしています。このコピーはたまっていき、SAI は閉じるたびにすべてを確認するため、閉じるのが遅くなることがあります。消去すると速く閉じられますが、その中の保存していない作業は戻せなくなります。保存済みの作品とタイムラプスには影響しません。</string>
+    <string name="saipen_recovery_what">描いている間、SAI は作業のコピーを保存しています。作品を保存していなくても、そのコピーはここに残っていて、クラッシュ後や SAI が自分で閉じなかったときに SAI の Recover Work で戻せます。このコピーはたまっていき、SAI は閉じるたびにすべてを確認するため、閉じるのが遅くなることがあります。消去すると速く閉じられますが、その中の保存していない作業は戻せなくなります。削除されるのは復元データだけです。作品、タイムラプス、ブラシ、SAI の設定には影響しません。</string>
     <string name="saipen_recovery_clear">復元データを消去…</string>
     <string name="saipen_recovery_ask_title">SAI の復元データを消去しますか？</string>
-    <string name="saipen_recovery_ask">復元フォルダ %1$d 個（%2$d MB）を削除します。SAI は速く閉じるようになりますが、どの作品でも保存していない作業は SAI の Recover Work で戻せなくなります。\n\n保存済みの作品とタイムラプスには影響しません。</string>
+    <string name="saipen_recovery_ask">復元フォルダ %1$d 個（%2$d MB）を削除します。SAI は速く閉じるようになりますが、どの作品でも保存していない作業は SAI の Recover Work で戻せなくなります。\n\n削除されるのは復元データだけです。作品、タイムラプス、ブラシ、SAI の設定には影響しません。</string>
     <string name="saipen_recovery_ask_go">続ける</string>
     <string name="saipen_recovery_sure_title">本当によろしいですか？</string>
     <string name="saipen_recovery_sure">SAI の復元データにある保存していない作業は完全に失われます。元に戻せません。</string>
