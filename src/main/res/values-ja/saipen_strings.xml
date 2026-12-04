@@ -284,7 +284,7 @@
         <item quantity="other">%d フレーム</item>
     </plurals>
     <string name="saipen_language_title">言語</string>
-    <string name="saipen_language">SAI のメニューの言語。SAI は英語と日本語のみです。次に SAI を起動したときから有効です。</string>
+    <string name="saipen_language">SAI 自体の中の言葉：メニューやウィンドウ。SAI は英語と日本語のみです。次に SAI を起動したときから有効です。</string>
     <string name="saipen_language_device">デバイスと同じ（%1$s）</string>
     <string name="saipen_font">日本語・中国語・韓国語の文字（レイヤー名、ファイル名、日本語のメニュー）のフォント。Android に入っているフォントを使い、何もダウンロードしません。SAI のテキストツールは独自のフォントを使います。</string>
     <string name="saipen_font_off">オフ（Wine のフォント、四角で表示されます）</string>
@@ -550,4 +550,12 @@
     <string name="saipen_map_cards">SD カードと USB ドライブ：そこから開き、F: に保存</string>
     <string name="saipen_map_c">アプリ内部のみ：ここには保存しない</string>
     <string name="saipen_map_more">SD カードと USB ドライブには H:、I: 以降が割り当てられ、SAI の起動時に接続されているものが対象です。SAI はそこから絵を開けますが、ほとんどのタブレットでは Android がそこへの保存を許可しません。F: に保存して、あとでファイルをコピーしてください。\n\nC: は SAI Pen の内部にあります。ファイルマネージャーからは見えず、スタート画面や「すべての絵」にも中身は表示されず、SAI Pen をアンインストールすると消えます。SAI の「名前を付けて保存」は C: から始まるので、うっかりそこに保存しがちです。SAI を閉じたとき、C:\\users\\xuser とその Desktop、Documents、Pictures にある絵は F:（Documents/SAI Drawings）にコピーされます。C: の他の場所にある絵はコピーされません。</string>
+
+    <!-- 言語ページ：SAI Pen 自身の言葉 (AppLanguage) と SAI のメニューを分けて表示 -->
+    <string name="saipen_lang_app_label">SAI Pen · このアプリ</string>
+    <string name="saipen_lang_app_title">SAI Pen の言語</string>
+    <string name="saipen_lang_app_note">SAI Pen 自身の言葉：この画面と、SAI の上に出るキー、設定、メッセージ。SAI 自体のメニューは下で設定します。</string>
+    <string name="saipen_lang_app_android">Android の 設定 › アプリ › SAI Pen › 言語 と同じ設定です。</string>
+    <string name="saipen_lang_sai_label">SAI · お絵描きソフト</string>
+    <string name="saipen_lang_sai_title">SAI の言語</string>
 </resources>

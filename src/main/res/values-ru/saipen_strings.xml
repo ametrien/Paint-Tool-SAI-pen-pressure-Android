@@ -280,7 +280,7 @@
         <item quantity="other">%d кадра</item>
     </plurals>
     <string name="saipen_language_title">Язык</string>
-    <string name="saipen_language">Меню SAI. В SAI есть только английский и японский. Сработает при следующем запуске SAI.</string>
+    <string name="saipen_language">Слова внутри самого SAI: его меню и окна. В SAI есть только английский и японский. Применится при следующем запуске SAI.</string>
     <string name="saipen_language_device">Как на устройстве (%1$s)</string>
     <string name="saipen_font">Шрифт для японского, китайского и корейского текста (названия слоёв, файлов, японское меню). Шрифты, которые есть в Android, ничего не скачивается. Инструмент «Текст» в SAI берёт свои шрифты.</string>
     <string name="saipen_font_off">Выкл. (как у Wine, квадратики)</string>
@@ -640,4 +640,12 @@
     <string name="saipen_report_intro">Вставьте это в своё сообщение (на Reddit или GitHub): устройство, настройки SAI Pen и SAI и то, как быстро рисовал SAI. Лицензии, System ID и названий файлов здесь нет, и ничего не отправляется: текст только копируется.</string>
     <string name="saipen_report_copy">Копировать</string>
     <string name="saipen_report_copied">Скопировано. Вставьте это в своё сообщение.</string>
+
+    <!-- страница «Язык»: слова самого SAI Pen (AppLanguage) и меню SAI, отдельно -->
+    <string name="saipen_lang_app_label">SAI Pen · это приложение</string>
+    <string name="saipen_lang_app_title">Язык SAI Pen</string>
+    <string name="saipen_lang_app_note">Слова самого SAI Pen: этот экран, а также его клавиши, настройки и подсказки поверх SAI. Меню самого SAI настраиваются ниже.</string>
+    <string name="saipen_lang_app_android">Это тот же выбор, что в Android: Настройки › Приложения › SAI Pen › Язык.</string>
+    <string name="saipen_lang_sai_label">SAI · программа для рисования</string>
+    <string name="saipen_lang_sai_title">Язык SAI</string>
 </resources>

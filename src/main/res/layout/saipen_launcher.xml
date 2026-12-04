@@ -1588,13 +1588,36 @@
                         </LinearLayout>
                 </LinearLayout>
                 <LinearLayout android:id="@+id/SaiPenPageLanguage" style="@style/SaiPenPage">
+                        <!-- two languages, kept apart so nobody mixes them up:
+                             SAI Pen's own words (AppLanguage), then SAI's menus (SaiLanguage) -->
                         <LinearLayout style="@style/SaiPenCard">
+                            <TextView style="@style/SaiPenLabel" android:text="@string/saipen_lang_app_label" />
+                            <LinearLayout style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_lang_app_title" />
+                                <TextView android:id="@+id/SaiPenAppLanguageValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+                            <TextView
+                                style="@style/SaiPenNote"
+                                android:layout_marginTop="0dp"
+                                android:text="@string/saipen_lang_app_note" />
+                            <RadioGroup
+                                android:id="@+id/SaiPenAppLanguage"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical" />
+                            <TextView
+                                android:id="@+id/SaiPenAppLanguageAndroid"
+                                style="@style/SaiPenNote"
+                                android:layout_marginTop="6dp"
+                                android:paddingBottom="8dp"
+                                android:text="@string/saipen_lang_app_android" />
+                        </LinearLayout>
 
-
-                            <!-- sharpness -->
+                        <LinearLayout style="@style/SaiPenCard">
                             <!-- SAI's menu language and the font for Japanese text (SaiLanguage, FontLink) -->
+                            <TextView style="@style/SaiPenLabel" android:text="@string/saipen_lang_sai_label" />
                             <LinearLayout android:id="@+id/SaiPenLanguageRow" style="@style/SaiPenPageHead">
-                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_language_title" />
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_lang_sai_title" />
                                 <TextView android:id="@+id/SaiPenLanguageValue" style="@style/SaiPenRowValue" />
                             </LinearLayout>
 

@@ -304,7 +304,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
         <item quantity="other">%d frames</item>
     </plurals>
     <string name="saipen_language_title">Language</string>
-    <string name="saipen_language">SAI\'s menus. SAI has only English and Japanese. Applies the next time SAI starts.</string>
+    <string name="saipen_language">The words inside SAI itself: its menus and windows. SAI has only English and Japanese. Applies the next time SAI starts.</string>
     <string name="saipen_language_device">As the device (%1$s)</string>
     <string name="saipen_font">Font for Japanese, Chinese and Korean text (layer names, file names, Japanese menus). Fonts that come with Android, nothing is downloaded. SAI\'s Text tool uses its own fonts.</string>
     <string name="saipen_font_off">Off (Wine\'s own, shows boxes)</string>
@@ -587,4 +587,12 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_map_cards">SD cards and USB drives: open from them, save to F:</string>
     <string name="saipen_map_c">Only inside the app: don\'t save here</string>
     <string name="saipen_map_more">SD cards and USB drives get H:, I: and on, each one plugged in when SAI starts. SAI can open drawings from them, but on most tablets Android doesn\'t let it save there: save to F: and copy the file over afterwards.\n\nC: lives inside SAI Pen. Your file manager can\'t see it, the start screen and All drawings don\'t show what is there, and uninstalling SAI Pen deletes it. SAI\'s Save As starts on C:, so it is easy to save there by mistake: when SAI closes, drawings in C:\\users\\xuser and its Desktop, Documents and Pictures are copied to F: (Documents/SAI Drawings). Drawings anywhere else on C: are not.</string>
+
+    <!-- the Language page: SAI Pen's own words (AppLanguage) and SAI's menus, kept apart -->
+    <string name="saipen_lang_app_label">SAI Pen · this app</string>
+    <string name="saipen_lang_app_title">SAI Pen\'s language</string>
+    <string name="saipen_lang_app_note">The words of SAI Pen itself: this screen, and its keys, settings and notes over SAI. SAI\'s own menus are set below.</string>
+    <string name="saipen_lang_app_android">The same choice as Android\'s Settings › Apps › SAI Pen › Language.</string>
+    <string name="saipen_lang_sai_label">SAI · the drawing program</string>
+    <string name="saipen_lang_sai_title">SAI\'s language</string>
 </resources>

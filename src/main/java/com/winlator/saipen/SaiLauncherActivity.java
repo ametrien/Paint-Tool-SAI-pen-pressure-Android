@@ -168,6 +168,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         AppUtils.setActivityTheme(this);
         super.onCreate(savedInstanceState);
+        AppLanguage.applyOld(this);
 
         Intent intent = getIntent();
         boolean afterSettings = intent.hasExtra("selected_menu_item_id");
@@ -1240,9 +1241,12 @@ public class SaiLauncherActivity extends AppCompatActivity {
         return SaiLocator.defaultScreenHeight(shortSide);
     }
 
-    /** Language: SAI's menus (SaiLanguage) and the font for Japanese text
-     *  (FontLink). Saved here, put into SAI before it starts (SaiPenSetup). */
+    /** Language: SAI Pen's own words (AppLanguage) first, then SAI's menus
+     *  (SaiLanguage) and the font for Japanese text (FontLink), saved here
+     *  and put into SAI before it starts (SaiPenSetup). */
     private void setUpLanguage() {
+        setUpAppLanguage();
+
         TextView value = findViewById(R.id.SaiPenLanguageValue);
         Runnable show = () -> {
             String lang = SaiLanguage.target(prefs.getString(SaiLanguage.PREF_CHOICE, null), SaiPenSetup.deviceLanguage());
@@ -1285,6 +1289,28 @@ public class SaiLauncherActivity extends AppCompatActivity {
             if (o[0].equals(font)) b.setChecked(true);
             b.setOnCheckedChangeListener((v, checked) -> {
                 if (checked) prefs.edit().putString(FontLink.PREF_FONT, o[0]).apply();
+            });
+        }
+    }
+
+    /** SAI Pen's language: the device's, or one SAI Pen has. On Android 13+
+     *  the same choice as Android's own per-app language setting. */
+    private void setUpAppLanguage() {
+        String current = AppLanguage.chosen(this);
+        ((TextView) findViewById(R.id.SaiPenAppLanguageValue)).setText(
+            AppLanguage.nameOf(current.isEmpty() ? AppLanguage.forDevice() : current));
+        findViewById(R.id.SaiPenAppLanguageAndroid).setVisibility(
+            android.os.Build.VERSION.SDK_INT >= 33 ? View.VISIBLE : View.GONE);
+        RadioGroup group = findViewById(R.id.SaiPenAppLanguage);
+        for (String tag : AppLanguage.CHOICES) {
+            RadioButton b = new RadioButton(this);
+            b.setText(tag.isEmpty() ? getString(R.string.saipen_language_device, AppLanguage.nameOf(AppLanguage.forDevice()))
+                                    : AppLanguage.nameOf(tag));
+            b.setId(View.generateViewId());
+            group.addView(b);
+            if (tag.equals(current)) b.setChecked(true);
+            b.setOnCheckedChangeListener((v, checked) -> {
+                if (checked && !tag.equals(AppLanguage.chosen(this))) AppLanguage.choose(this, tag);
             });
         }
     }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SAI Pen's languages, for Android 13's own per-app language setting
+     (Settings > Apps > SAI Pen > Language; AndroidManifest localeConfig).
+     The same list as AppLanguage.CHOICES: add a language to both. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="ru" />
+    <locale android:name="ja" />
+</locale-config>
