@@ -9,6 +9,8 @@
     <string name="saipen_gestures_note">指とペンのジェスチャーで SAI に何をさせるか選べます。4本指タップは常にメニューを開き、2本指は常にキャンバスのスクロール・拡大縮小・回転です。</string>
     <string name="saipen_gestures_fingers">指</string>
     <string name="saipen_gestures_pen">ペンのボタン</string>
+    <string name="saipen_gestures_wheel">マウスホイール</string>
+    <string name="saipen_gestures_wheel_note">USB または Bluetooth のマウス用です。「SAI のまま」では、ホイールは Windows と同じようにそのまま SAI に届きます。キャンバスの上では拡大縮小、パネルの上ではスクロールになり、X-Mouse Button Control などのツールも PC と同じように使えます。</string>
     <string name="saipen_gestures_reset">標準に戻す</string>
     <string name="saipen_gestures_edge_note">端からのスワイプは各辺の中央部分で使えます。それ以外は Android の「戻る」ジェスチャー用です。</string>
     <string name="saipen_gestures_air_note">空中でのボタン：タブレット独自のペンメニューが開く場合は、タブレットのペン設定でそれをオフにしてください。</string>
@@ -25,6 +27,14 @@
     <string name="saipen_gesture_pen_button">ボタンを押しながらペンで触れる</string>
     <string name="saipen_gesture_pen_eraser">ペンの消しゴム側</string>
     <string name="saipen_gesture_pen_hover_button">空中でペンのボタンを押す</string>
+    <string name="saipen_gesture_wheel_up">ホイールを上に</string>
+    <string name="saipen_gesture_wheel_down">ホイールを下に</string>
+    <string name="saipen_gesture_ctrl_wheel_up">Ctrl + ホイールを上に</string>
+    <string name="saipen_gesture_ctrl_wheel_down">Ctrl + ホイールを下に</string>
+    <string name="saipen_gesture_shift_wheel_up">Shift + ホイールを上に</string>
+    <string name="saipen_gesture_shift_wheel_down">Shift + ホイールを下に</string>
+    <string name="saipen_gesture_alt_wheel_up">Alt + ホイールを上に</string>
+    <string name="saipen_gesture_alt_wheel_down">Alt + ホイールを下に</string>
     <!-- 動作 -->
     <string name="saipen_action_none">なし</string>
     <string name="saipen_action_draw">描く</string>
@@ -37,6 +47,9 @@
     <string name="saipen_action_keys">画面上のキーを表示／非表示</string>
     <string name="saipen_action_menu">メニュー</string>
     <string name="saipen_action_key">キー…</string>
+    <string name="saipen_action_sai_wheel">SAI のまま</string>
+    <string name="saipen_action_zoom">カーソル位置で拡大・縮小</string>
+    <string name="saipen_action_move_canvas">キャンバスを動かす</string>
     <!-- リストのキー動作: "Ctrl+Z"、"E、描画中は押したまま" -->
     <string name="saipen_action_key_held">%s、描画中は押したまま</string>
     <string name="saipen_action_pick_title">動作</string>

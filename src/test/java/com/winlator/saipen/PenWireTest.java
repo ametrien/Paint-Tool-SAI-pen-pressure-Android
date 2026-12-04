@@ -17,6 +17,15 @@ import org.junit.Test;
 public class PenWireTest {
 
     @Test
+    public void scrollLineIsWhatTheDllReads() {
+        /* wintab_core.h wtc_parse_control: "S <dx> <dy>", wheel units, up and right positive */
+        assertEquals("S 0 120", PenWire.scrollLine(0, PenWire.NOTCH));
+        assertEquals("S -120 0", PenWire.scrollLine(-PenWire.NOTCH, 0));
+        assertEquals("no move is no line", null, PenWire.scrollLine(0, 0));
+        assertEquals("clamped to the DLL's 64 notches", "S 7680 -7680", PenWire.scrollLine(99999, -99999));
+    }
+
+    @Test
     public void lineHasTheMacHelpersTenFields() {
         /* PressureCore.wireLine: "seq p x y w h ev tx n evok" */
         assertEquals("7 512 800 640 15360 8640 123 456 0 1",

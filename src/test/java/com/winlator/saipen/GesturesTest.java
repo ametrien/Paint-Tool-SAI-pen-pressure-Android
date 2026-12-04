@@ -64,6 +64,7 @@ public class GesturesTest {
     @Test
     public void everyGestureCanOpenTheSettings() {
         for (Gestures.Input in : Gestures.Input.values()) {
+            if (in.kind == Gestures.Kind.WHEEL) continue;   /* a notch toggles nothing: wheelOffersItsOwnChoices */
             assertTrue(in.id, Gestures.choices(in).contains(Gestures.Type.SETTINGS));
         }
         java.util.Map<String, Object> saved = new java.util.HashMap<>();
@@ -74,6 +75,7 @@ public class GesturesTest {
     @Test
     public void everyGestureCanBringSaiBack() {
         for (Gestures.Input in : Gestures.Input.values()) {
+            if (in.kind == Gestures.Kind.WHEEL) continue;   /* a notch toggles nothing: wheelOffersItsOwnChoices */
             assertTrue(in.id, Gestures.choices(in).contains(Gestures.Type.BRING_BACK));
         }
         java.util.Map<String, Object> saved = new java.util.HashMap<>();
@@ -86,6 +88,7 @@ public class GesturesTest {
     @Test
     public void everyGestureCanOpenSaiPensKeyboard() {
         for (Gestures.Input in : Gestures.Input.values()) {
+            if (in.kind == Gestures.Kind.WHEEL) continue;   /* a notch toggles nothing: wheelOffersItsOwnChoices */
             assertTrue(in.id, Gestures.choices(in).contains(Gestures.Type.PAD_KEYBOARD));
         }
     }
@@ -170,8 +173,61 @@ public class GesturesTest {
     @Test
     public void everyInputIsInOneSectionAndTheFourFingerTapInNone() {
         assertEquals(Gestures.Input.values().length,
-            Gestures.fingerInputs().size() + Gestures.penInputs().size());
+            Gestures.fingerInputs().size() + Gestures.penInputs().size() + Gestures.wheelInputs().size());
+        assertEquals(8, Gestures.wheelInputs().size());
+        for (Gestures.Input in : Gestures.wheelInputs()) {
+            assertFalse(in.id, Gestures.fingerInputs().contains(in));
+            assertFalse(in.id, Gestures.penInputs().contains(in));
+        }
         assertTrue(Gestures.penInputs().contains(Gestures.Input.PEN_HOVER_BUTTON));
         for (Gestures.Input in : Gestures.Input.values()) assertFalse(in.id.contains("four"));
+    }
+
+    @Test
+    public void theWheelGoesToSaiAsItIsByDefault() {
+        Gestures.Action[] all = Gestures.actions(new HashMap<>());
+        for (Gestures.Input in : Gestures.wheelInputs()) {
+            assertEquals(in.id, Gestures.Type.SAI_WHEEL, all[in.ordinal()].type);
+        }
+        assertEquals("nothing counts as changed", 0, Gestures.changed(all));
+    }
+
+    @Test
+    public void wheelOffersItsOwnChoices() {
+        for (Gestures.Input in : Gestures.wheelInputs()) {
+            assertEquals(in.id, java.util.Arrays.asList(Gestures.Type.SAI_WHEEL, Gestures.Type.ZOOM,
+                Gestures.Type.MOVE_CANVAS, Gestures.Type.NONE, Gestures.Type.KEY), Gestures.choices(in));
+            assertFalse("a notch holds no key", Gestures.canHold(in));
+        }
+        /* and the wheel's choices are not offered to the fingers or the pen */
+        for (Gestures.Input in : Gestures.Input.values()) {
+            if (in.kind == Gestures.Kind.WHEEL) continue;
+            assertFalse(in.id, Gestures.choices(in).contains(Gestures.Type.SAI_WHEEL));
+            assertFalse(in.id, Gestures.choices(in).contains(Gestures.Type.ZOOM));
+            assertFalse(in.id, Gestures.choices(in).contains(Gestures.Type.MOVE_CANVAS));
+        }
+    }
+
+    @Test
+    public void wheelSettingsAreSavedAndReadBack() {
+        Map<String, Object> saved = new HashMap<>();
+        saved.put(Gestures.Input.CTRL_WHEEL_UP.pref(), "key:]");
+        saved.put(Gestures.Input.CTRL_WHEEL_DOWN.pref(), "key:[");
+        saved.put(Gestures.Input.WHEEL_UP.pref(), "move_canvas");
+        saved.put(Gestures.Input.ALT_WHEEL_DOWN.pref(), "zoom");
+        saved.put(Gestures.Input.SHIFT_WHEEL_UP.pref(), "right");        /* not offered: the default */
+        saved.put(Gestures.Input.SHIFT_WHEEL_DOWN.pref(), "key:hold E");  /* held: pressed once */
+        Gestures.Action[] all = Gestures.actions(saved);
+        assertEquals("key:]", all[Gestures.Input.CTRL_WHEEL_UP.ordinal()].toString());
+        assertEquals("key:[", all[Gestures.Input.CTRL_WHEEL_DOWN.ordinal()].toString());
+        assertEquals(Gestures.Type.MOVE_CANVAS, all[Gestures.Input.WHEEL_UP.ordinal()].type);
+        assertEquals(Gestures.Type.ZOOM, all[Gestures.Input.ALT_WHEEL_DOWN.ordinal()].type);
+        assertEquals(Gestures.Type.SAI_WHEEL, all[Gestures.Input.SHIFT_WHEEL_UP.ordinal()].type);
+        assertEquals(Gestures.Type.KEY, all[Gestures.Input.SHIFT_WHEEL_DOWN.ordinal()].type);
+        assertFalse(all[Gestures.Input.SHIFT_WHEEL_DOWN.ordinal()].keys.held);
+        assertEquals(5, Gestures.changed(all));
+        assertEquals("sai_wheel", Gestures.Action.of(Gestures.Type.SAI_WHEEL).toString());
+        assertEquals("move_canvas", Gestures.Action.of(Gestures.Type.MOVE_CANVAS).toString());
+        assertEquals("zoom", Gestures.Action.of(Gestures.Type.ZOOM).toString());
     }
 }

@@ -40,6 +40,12 @@ public final class KeyPresses {
         if (was == 1) xServer.injectKeyRelease(k);
     }
 
+    /** Whether SAI Pen holds this key down now (a held on-screen key). */
+    public static boolean isDown(XKeycode k) {
+        Integer n = DOWN.get(k);
+        return n != null && n > 0;
+    }
+
     /** The X keys of a Shortcut, modifiers first. */
     public static List<XKeycode> keys(Shortcut s) {
         List<XKeycode> l = new ArrayList<>();

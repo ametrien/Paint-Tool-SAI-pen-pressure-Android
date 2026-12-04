@@ -125,4 +125,22 @@ public final class PenWire {
         int s = Math.max(-ZOOM_MAX_STEPS, Math.min(ZOOM_MAX_STEPS, steps));
         return "Z " + s;
     }
+
+    /** One wheel notch in the DLL's units (WHEEL_DELTA). */
+    public static final int NOTCH = 120;
+    /** The largest move per axis the DLL takes in one line (WTC_SCROLL_MAX). */
+    public static final int SCROLL_MAX = 64 * NOTCH;
+
+    /**
+     * The control line that moves SAI's canvas: "S <dx> <dy>", in wheel
+     * units, dy > 0 up, dx > 0 right. The DLL turns it into SAI's Scroll View
+     * keys, as it did with every wheel before (wintab_core.h). Null for no
+     * move, which the DLL refuses; larger than SCROLL_MAX is clamped.
+     */
+    public static String scrollLine(int dx, int dy) {
+        if (dx == 0 && dy == 0) return null;
+        int x = Math.max(-SCROLL_MAX, Math.min(SCROLL_MAX, dx));
+        int y = Math.max(-SCROLL_MAX, Math.min(SCROLL_MAX, dy));
+        return "S " + x + " " + y;
+    }
 }

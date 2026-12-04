@@ -17,7 +17,8 @@ import java.util.List;
 
 /**
  * The "Gestures" part of SAI Pen's settings (issue #10): for each finger
- * and pen gesture (Gestures.Input), what it does. A row per gesture with
+ * and pen gesture and each turn of a mouse's wheel (Gestures.Input), what
+ * it does. A row per gesture with
  * its action; a tap on the row offers the choices, "A key…" the key picker
  * of the on-screen keys. Built in code into an empty container of the
  * launcher's layout. Read again each time SAI starts (GestureActions).
@@ -88,6 +89,15 @@ public final class GesturesSettings {
             }
             /* a Bluetooth S Pen's button away from the screen (Samsung's Air
              * actions, AirActionKeys): explained behind the (i) above */
+            /* a mouse's wheel, alone or with Ctrl, Shift or Alt (MouseWheel) */
+            body.addView(heading(a, textColor, R.string.saipen_gestures_wheel));
+            body.addView(note(a, a.getString(R.string.saipen_gestures_wheel_note)));
+            for (Gestures.Input in : Gestures.wheelInputs()) {
+                body.addView(row(a, dp, textColor, prefs, dialogTheme, in, () -> {
+                    fill[0].run();
+                    changed.run();
+                }));
+            }
             TextView reset = link(a, dp, a.getString(R.string.saipen_gestures_reset));
             reset.setOnClickListener(v -> {
                 SharedPreferences.Editor e = prefs.edit();
@@ -231,6 +241,9 @@ public final class GesturesSettings {
             case MENU: return a.getString(R.string.saipen_action_menu);
             case BRING_BACK: return a.getString(R.string.saipen_action_bring_back);
             case SETTINGS: return a.getString(R.string.saipen_action_settings);
+            case SAI_WHEEL: return a.getString(R.string.saipen_action_sai_wheel);
+            case ZOOM: return a.getString(R.string.saipen_action_zoom);
+            case MOVE_CANVAS: return a.getString(R.string.saipen_action_move_canvas);
             case KEY: return a.getString(R.string.saipen_action_key);
             case NONE:
             default: return a.getString(R.string.saipen_action_none);
@@ -249,6 +262,14 @@ public final class GesturesSettings {
             case EDGE_RIGHT: return R.string.saipen_gesture_edge_right;
             case PEN_BUTTON: return R.string.saipen_gesture_pen_button;
             case PEN_ERASER: return R.string.saipen_gesture_pen_eraser;
+            case WHEEL_UP: return R.string.saipen_gesture_wheel_up;
+            case WHEEL_DOWN: return R.string.saipen_gesture_wheel_down;
+            case CTRL_WHEEL_UP: return R.string.saipen_gesture_ctrl_wheel_up;
+            case CTRL_WHEEL_DOWN: return R.string.saipen_gesture_ctrl_wheel_down;
+            case SHIFT_WHEEL_UP: return R.string.saipen_gesture_shift_wheel_up;
+            case SHIFT_WHEEL_DOWN: return R.string.saipen_gesture_shift_wheel_down;
+            case ALT_WHEEL_UP: return R.string.saipen_gesture_alt_wheel_up;
+            case ALT_WHEEL_DOWN: return R.string.saipen_gesture_alt_wheel_down;
             case PEN_HOVER_BUTTON:
             default: return R.string.saipen_gesture_pen_hover_button;
         }

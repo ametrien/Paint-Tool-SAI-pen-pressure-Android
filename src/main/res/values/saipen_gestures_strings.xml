@@ -10,6 +10,8 @@
     <string name="saipen_gestures_note">Choose what each finger and pen gesture does in SAI. A four-finger tap always opens the menu, and two fingers always scroll, zoom and rotate the canvas.</string>
     <string name="saipen_gestures_fingers">Fingers</string>
     <string name="saipen_gestures_pen">Pen buttons</string>
+    <string name="saipen_gestures_wheel">Mouse wheel</string>
+    <string name="saipen_gestures_wheel_note">For a mouse by USB or Bluetooth. As in SAI: the wheel reaches SAI unchanged, as on Windows, so it zooms over the canvas and scrolls the panels, and a program like X-Mouse Button Control works as on a PC.</string>
     <string name="saipen_gestures_reset">Back to standard</string>
     <string name="saipen_gestures_edge_note">Swipes from the edge work in the middle of each side: Android keeps the rest for its Back gesture.</string>
     <string name="saipen_gestures_air_note">The button in the air: if your tablet opens its own pen menu instead, turn that off in the tablet\'s pen settings.</string>
@@ -26,6 +28,14 @@
     <string name="saipen_gesture_pen_button">Pen touches with its button held</string>
     <string name="saipen_gesture_pen_eraser">Pen\'s eraser end</string>
     <string name="saipen_gesture_pen_hover_button">Pen\'s button pressed in the air</string>
+    <string name="saipen_gesture_wheel_up">Wheel up</string>
+    <string name="saipen_gesture_wheel_down">Wheel down</string>
+    <string name="saipen_gesture_ctrl_wheel_up">Ctrl + wheel up</string>
+    <string name="saipen_gesture_ctrl_wheel_down">Ctrl + wheel down</string>
+    <string name="saipen_gesture_shift_wheel_up">Shift + wheel up</string>
+    <string name="saipen_gesture_shift_wheel_down">Shift + wheel down</string>
+    <string name="saipen_gesture_alt_wheel_up">Alt + wheel up</string>
+    <string name="saipen_gesture_alt_wheel_down">Alt + wheel down</string>
     <!-- the actions -->
     <string name="saipen_action_none">Nothing</string>
     <string name="saipen_action_draw">Draw</string>
@@ -38,6 +48,9 @@
     <string name="saipen_action_keys">Show or hide the on-screen keys</string>
     <string name="saipen_action_menu">Menu</string>
     <string name="saipen_action_key">A key…</string>
+    <string name="saipen_action_sai_wheel">As in SAI</string>
+    <string name="saipen_action_zoom">Zoom in or out under the cursor</string>
+    <string name="saipen_action_move_canvas">Move the canvas</string>
     <!-- a key action in the list: "Ctrl+Z", "E, held" -->
     <string name="saipen_action_key_held">%s, held while drawing</string>
     <string name="saipen_action_pick_title">What it does</string>

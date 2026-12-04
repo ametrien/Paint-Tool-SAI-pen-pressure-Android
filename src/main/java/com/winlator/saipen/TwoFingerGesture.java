@@ -9,10 +9,12 @@ package com.winlator.saipen;
  * other" = a left-button drag. Here a gesture is one of two kinds, decided
  * by what happens first:
  *
- * - SCROLL (the fingers moved together by SCROLL_START_PX first): X wheel
- *   buttons, both axes: 4/5 vertical, 6/7 horizontal (Wine makes 6/7 into
- *   WM_MOUSEHWHEEL). Our wintab32.dll turns every wheel inside SAI into
- *   SAI's own Scroll View arrow keys (issue #24 on the Mac).
+ * - SCROLL (the fingers moved together by SCROLL_START_PX first): one
+ *   wheel notch per SCROLL_PX_PER_CLICK, both axes, sent to our wintab32.dll
+ *   as "S <dx> <dy>" lines (notchMove); the DLL presses SAI's own Scroll View
+ *   arrow keys (issue #24 on the Mac). Up to 0.6.2 these were X wheel
+ *   buttons, which the DLL rewrote inside SAI; that also caught a real
+ *   mouse's wheel, which now goes to SAI untouched (MouseWheel).
  * - ZOOM (the spread changed by ZOOM_START_RATIO first): SAI's own zoom,
  *   through the DLL's "Z <steps>" line at the point where the pinch began.
  *   SAI zooms only its canvas, in fixed steps, and redraws after each.
@@ -46,6 +48,18 @@ package com.winlator.saipen;
 public final class TwoFingerGesture {
     /* X pointer buttons (com.winlator.xserver.Pointer.Button codes) */
     public static final int WHEEL_UP = 4, WHEEL_DOWN = 5, WHEEL_LEFT = 6, WHEEL_RIGHT = 7;
+
+    /** One notch of `button` as the DLL's move {dx, dy} (PenWire.scrollLine):
+     *  up and right are positive, as a wheel counts them in Windows. */
+    public static int[] notchMove(int button) {
+        switch (button) {
+            case WHEEL_UP: return new int[] {0, PenWire.NOTCH};
+            case WHEEL_DOWN: return new int[] {0, -PenWire.NOTCH};
+            case WHEEL_LEFT: return new int[] {-PenWire.NOTCH, 0};
+            case WHEEL_RIGHT: return new int[] {PenWire.NOTCH, 0};
+            default: return new int[] {0, 0};
+        }
+    }
 
     /** X screen pixels of finger travel per wheel click. Winlator's own
      *  vertical two-finger scroll used 100. */

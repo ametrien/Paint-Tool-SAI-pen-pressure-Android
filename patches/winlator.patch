@@ -1078,7 +1078,7 @@ index 0940581..888c6ad 100644
          sessionActive.set(false);
          isSessionInBackground = false;
 diff --git a/app/src/main/java/com/winlator/widget/TouchpadView.java b/app/src/main/java/com/winlator/widget/TouchpadView.java
-index 89dd3fe..0727154 100644
+index 89dd3fe..dc39a36 100644
 --- a/app/src/main/java/com/winlator/widget/TouchpadView.java
 +++ b/app/src/main/java/com/winlator/widget/TouchpadView.java
 @@ -2,8 +2,12 @@ package com.winlator.widget;
@@ -1119,7 +1119,7 @@ index 89dd3fe..0727154 100644
  import com.winlator.xserver.XServer;
  
  public class TouchpadView extends View implements View.OnCapturedPointerListener {
-@@ -39,7 +58,72 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -39,7 +58,74 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private boolean scrolling = false;
      private final XServer xServer;
      private Runnable fourFingersTapCallback;
@@ -1167,6 +1167,8 @@ index 89dd3fe..0727154 100644
 +    private final PenInput penInput;
 +    /* SAI Pen: two fingers scroll the canvas both ways and pinch-zoom */
 +    private final TwoFingerGesture twoFingers;
++    /** SAI Pen: a mouse's wheel, as set under Gestures */
++    private final com.winlator.saipen.MouseWheelRun mouseWheel;
 +    /* SAI Pen: zoom steps go to SAI as fast as it redraws them */
 +    private final ZoomPacer zoomPacer = new ZoomPacer();
 +    private final Runnable zoomTick = new Runnable() {
@@ -1192,7 +1194,7 @@ index 89dd3fe..0727154 100644
  
      public TouchpadView(Context context, XServer xServer, boolean capturePointerOnExternalMouse) {
          super(context);
-@@ -51,6 +135,106 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -51,6 +137,105 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          setFocusableInTouchMode(capturePointerOnExternalMouse);
          updateXform(AppUtils.getScreenWidth(), AppUtils.getScreenHeight(), xServer.screenInfo.width, xServer.screenInfo.height);
  
@@ -1233,6 +1235,7 @@ index 89dd3fe..0727154 100644
 +        }, PenWire.PMAX,
 +           xServer.screenInfo.width, xServer.screenInfo.height);
 +
++        mouseWheel = new com.winlator.saipen.MouseWheelRun(xServer, line -> penSender.sendControl(line));
 +        twoFingers = new TwoFingerGesture(new TwoFingerGesture.Sink() {
 +            @Override
 +            public void moveCursor(int x, int y) {
@@ -1240,14 +1243,12 @@ index 89dd3fe..0727154 100644
 +                                          Math.max(0, Math.min(y, xServer.screenInfo.height - 1)));
 +            }
 +
++            /* one notch of the canvas moving, through the DLL: a wheel would
++             * go to SAI as a mouse's wheel does now (MouseWheel) */
 +            @Override
 +            public void wheel(int button) {
-+                Pointer.Button b = button == TwoFingerGesture.WHEEL_UP ? Pointer.Button.BUTTON_SCROLL_UP
-+                    : button == TwoFingerGesture.WHEEL_DOWN ? Pointer.Button.BUTTON_SCROLL_DOWN
-+                    : button == TwoFingerGesture.WHEEL_LEFT ? Pointer.Button.BUTTON_SCROLL_CLICK_LEFT
-+                    : Pointer.Button.BUTTON_SCROLL_CLICK_RIGHT;
-+                xServer.injectPointerButtonPress(b);
-+                xServer.injectPointerButtonRelease(b);
++                int[] d = TwoFingerGesture.notchMove(button);
++                penSender.sendControl(PenWire.scrollLine(d[0], d[1]));
 +            }
 +
 +            @Override
@@ -1299,7 +1300,7 @@ index 89dd3fe..0727154 100644
          if (capturePointerOnExternalMouse) {
              setOnCapturedPointerListener(this);
              setOnClickListener(view -> {
-@@ -73,6 +257,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -73,6 +258,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      protected void onSizeChanged(int w, int h, int oldw, int oldh) {
          super.onSizeChanged(w, h, oldw, oldh);
          updateXform(w, h, xServer.screenInfo.width, xServer.screenInfo.height);
@@ -1307,7 +1308,7 @@ index 89dd3fe..0727154 100644
      }
  
      private void updateXform(int outerWidth, int outerHeight, int innerWidth, int innerHeight) {
-@@ -87,6 +272,14 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -87,6 +273,14 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          else XForm.makeScale(xform, invAspect, invAspect);
      }
  
@@ -1322,7 +1323,7 @@ index 89dd3fe..0727154 100644
      private class Finger {
          private int x;
          private int y;
-@@ -97,7 +290,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -97,7 +291,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          private final long touchTime;
  
          public Finger(float x, float y) {
@@ -1331,7 +1332,7 @@ index 89dd3fe..0727154 100644
              this.x = this.startX = this.lastX = (int)transformedPoint[0];
              this.y = this.startY = this.lastY = (int)transformedPoint[1];
              touchTime = System.currentTimeMillis();
-@@ -106,7 +299,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -106,7 +300,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          public void update(float x, float y) {
              lastX = this.x;
              lastY = this.y;
@@ -1340,7 +1341,7 @@ index 89dd3fe..0727154 100644
              this.x = (int)transformedPoint[0];
              this.y = (int)transformedPoint[1];
          }
-@@ -127,34 +320,161 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -127,34 +321,161 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
              return Mathf.roundPoint(dy);
          }
  
@@ -1504,7 +1505,7 @@ index 89dd3fe..0727154 100644
                      if (isEnabled()) xServer.injectPointerMove((int)transformedPoint[0], (int)transformedPoint[1]);
                  }
                  else {
-@@ -192,23 +512,278 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -192,23 +513,278 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return true;
      }
  
@@ -1786,7 +1787,7 @@ index 89dd3fe..0727154 100644
                      fourFingersTapCallback.run();
                  }
                  break;
-@@ -224,29 +799,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -224,29 +800,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
  
          Finger finger2 = numFingers == 2 ? findSecondFinger(finger1) : null;
          if (finger2 != null) {
@@ -1822,7 +1823,7 @@ index 89dd3fe..0727154 100644
          }
  
          if (!scrolling && numFingers <= 2 && !skipPointerMove) {
-@@ -295,19 +853,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -295,19 +854,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          if (isEnabled() && pointerButtonLeftEnabled && !xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT)) {
              xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
              fingerPointerButtonLeft = finger;
@@ -1855,7 +1856,7 @@ index 89dd3fe..0727154 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
                  fingerPointerButtonLeft = null;
              }, 30);
-@@ -317,6 +888,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -317,6 +889,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private void releasePointerButtonRight(final Finger finger) {
          if (isEnabled() && pointerButtonRightEnabled && finger == fingerPointerButtonRight && xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_RIGHT)) {
              postDelayed(() -> {
@@ -1865,7 +1866,7 @@ index 89dd3fe..0727154 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_RIGHT);
                  fingerPointerButtonRight = null;
              }, 30);
-@@ -343,6 +917,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -343,6 +918,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          this.pointerButtonRightEnabled = pointerButtonRightEnabled;
      }
  
@@ -1876,7 +1877,7 @@ index 89dd3fe..0727154 100644
      public void setFourFingersTapCallback(Runnable fourFingersTapCallback) {
          this.fourFingersTapCallback = fourFingersTapCallback;
      }
-@@ -356,6 +934,25 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -356,6 +935,25 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      }
  
      public boolean onExternalMouseEvent(MotionEvent event) {
@@ -1902,7 +1903,7 @@ index 89dd3fe..0727154 100644
          boolean handled = false;
          if (isEnabled() && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
              int actionButton = event.getActionButton();
-@@ -379,7 +976,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -379,20 +977,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                      handled = true;
                      break;
                  case MotionEvent.ACTION_HOVER_MOVE:
@@ -1911,6 +1912,22 @@ index 89dd3fe..0727154 100644
                      xServer.injectPointerMove((int)transformedPoint[0], (int)transformedPoint[1]);
                      handled = true;
                      break;
+                 case MotionEvent.ACTION_SCROLL:
+                     float scrollY = event.getAxisValue(MotionEvent.AXIS_VSCROLL);
+-                    if (scrollY <= -1.0f) {
+-                        xServer.injectPointerButtonPress(Pointer.Button.BUTTON_SCROLL_DOWN);
+-                        xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_SCROLL_DOWN);
+-                    }
+-                    else if (scrollY >= 1.0f) {
+-                        xServer.injectPointerButtonPress(Pointer.Button.BUTTON_SCROLL_UP);
+-                        xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_SCROLL_UP);
+-                    }
++                    /* SAI Pen: as set under Gestures, to SAI as it is by default */
++                    if (scrollY <= -1.0f) mouseWheel.notch(false);
++                    else if (scrollY >= 1.0f) mouseWheel.notch(true);
+                     handled = true;
+                     break;
+             }
 diff --git a/app/src/main/java/com/winlator/widget/XServerView.java b/app/src/main/java/com/winlator/widget/XServerView.java
 index b651bc1..b7be9b7 100644
 --- a/app/src/main/java/com/winlator/widget/XServerView.java
@@ -2133,7 +2150,7 @@ index 2680054..f59c1b5 100644
              texture.setNeedsUpdate(true);
              if (onDrawListener != null) onDrawListener.run();
 diff --git a/app/src/main/java/com/winlator/xserver/Keyboard.java b/app/src/main/java/com/winlator/xserver/Keyboard.java
-index 3039610..4005804 100644
+index 3039610..a90ee53 100644
 --- a/app/src/main/java/com/winlator/xserver/Keyboard.java
 +++ b/app/src/main/java/com/winlator/xserver/Keyboard.java
 @@ -21,6 +21,8 @@ public class Keyboard {
@@ -2157,8 +2174,13 @@ index 3039610..4005804 100644
  
          int action = event.getAction();
          if (action == KeyEvent.ACTION_DOWN || action == KeyEvent.ACTION_UP) {
-@@ -106,13 +111,24 @@ public class Keyboard {
+@@ -104,15 +109,29 @@ public class Keyboard {
+             if (keyCode < 0 || keyCode >= keycodeMap.length) return false; // Ignore unmapped key codes
+             XKeycode xKeycode = keycodeMap[keyCode];
              if (xKeycode == null) return false;
++            /* SAI Pen: a modifier held on the keyboard stays held after a
++             * wheel notch's keys (MouseWheelRun) */
++            if (isModifier(xKeycode.id)) com.winlator.saipen.MouseWheelRun.hardwareKey(xKeycode.id, action == KeyEvent.ACTION_DOWN);
  
              if (action == KeyEvent.ACTION_DOWN) {
 +                /* SAI Pen: a shortcut whose Ctrl is only in the meta state (the
