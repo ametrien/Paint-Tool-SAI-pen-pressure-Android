@@ -20,8 +20,9 @@ public class CloseFadeTest {
     }
 
     @Test
-    public void theCoverIsUpQuicklyOverTheBlack() {
-        assertTrue(CloseFade.COVER_IN_MS <= 300);
+    public void theWaitForTheDrawingsHasAnEnd() {
+        assertTrue(CloseFade.HOME_WAIT_MAX_MS > CloseFade.HOME_DELAY_MS);
+        assertTrue(CloseFade.HOME_WAIT_MAX_MS <= 3000);
     }
 
     @Test

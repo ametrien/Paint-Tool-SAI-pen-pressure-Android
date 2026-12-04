@@ -162,6 +162,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private View brushesActions;
     private View btnStats;
     private SaiPenPages pages;
+    /** Fades the closing cover into this screen, once (CloseFade); null when there is none. */
+    private Runnable homeFade;
     private String statsCsv;
 
     @Override
@@ -197,8 +199,17 @@ public class SaiLauncherActivity extends AppCompatActivity {
             cover.setElevation(64 * getResources().getDisplayMetrics().density);
             content.addView(cover, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-            content.post(() -> content.postDelayed(() -> StartupCover.fadeAway(content, cover),
-                                                   CloseFade.HOME_DELAY_MS));
+            /* once the drawings row is in (see the start screen's list below),
+             * or after HOME_WAIT_MAX_MS whatever happens */
+            final boolean[] fading = {false};
+            homeFade = () -> {
+                if (fading[0]) return;
+                fading[0] = true;
+                homeFade = null;
+                content.postDelayed(() -> StartupCover.fadeAway(content, cover), CloseFade.HOME_DELAY_MS);
+            };
+            final Runnable fade = homeFade;
+            content.postDelayed(fade, CloseFade.HOME_WAIT_MAX_MS);
         }
         tvStatus = findViewById(R.id.SaiPenStatus);
         tvSaiPath = findViewById(R.id.SaiPenPath);
@@ -2503,6 +2514,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
                     .setText(own.isEmpty() ? "" : String.valueOf(own.size()));
                 /* no pictures: Start goes full width instead of beside an empty space */
                 if (pages != null) pages.arrangeTop();
+                /* the screen in its place: the closing cover may fade now (CloseFade) */
+                if (homeFade != null) homeFade.run();
             });
         });
     }

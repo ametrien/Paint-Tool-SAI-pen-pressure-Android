@@ -82,12 +82,6 @@ public final class SaiSession {
             cover[0].setElevation(64 * activity.getResources().getDisplayMetrics().density);
             root.addView(cover[0], new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            /* fading up over the black, unless the closing fade is off (CloseFade) */
-            if (androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity)
-                    .getBoolean(CloseFade.PREF, CloseFade.BY_DEFAULT)) {
-                cover[0].setAlpha(0f);
-                cover[0].animate().alpha(1f).setDuration(CloseFade.COVER_IN_MS).start();
-            }
             /* the on-screen keys and keyboard go at once, not only behind the
              * cover: nothing of them is left to show on the way out */
             FloatingKeys.hideForClosing();
