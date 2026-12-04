@@ -45,6 +45,16 @@ public final class Gestures {
 
     public static final String PREF_PREFIX = "saipen_gesture_";
 
+    /** The pinch's zoom the other way round: for someone who ticked SAI's
+     *  "reverse the wheel's zoom" option, which SAI applies to the pinch as
+     *  well, since the pinch reaches SAI as wheel turns (the DLL's Z line). */
+    public static final String PINCH_REVERSE_PREF = "saipen_pinch_reverse";
+
+    /** A pinch's zoom steps (+ in), turned round when the switch is on. */
+    public static int pinchSteps(int steps, boolean reverse) {
+        return reverse ? -steps : steps;
+    }
+
     /** What an input can do. */
     public enum Type {
         /** nothing at all */

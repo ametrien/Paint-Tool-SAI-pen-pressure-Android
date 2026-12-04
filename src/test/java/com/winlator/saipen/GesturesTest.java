@@ -282,4 +282,12 @@ public class GesturesTest {
         assertTrue(all[Gestures.Input.PEN_BUTTON2.ordinal()].keys.held);
         assertEquals("key:Ctrl+Z", all[Gestures.Input.PEN_HOVER_BUTTON2.ordinal()].toString());
     }
+
+    @Test
+    public void pinchTurnsRoundOnlyWhenAsked() {
+        assertEquals(3, Gestures.pinchSteps(3, false));
+        assertEquals(-3, Gestures.pinchSteps(3, true));
+        assertEquals(2, Gestures.pinchSteps(-2, true));
+        assertEquals(0, Gestures.pinchSteps(0, true));
+    }
 }

@@ -39,15 +39,30 @@ public final class GestureActions {
         return current;
     }
 
+    /* the pinch's zoom turned round (Gestures.PINCH_REVERSE_PREF) */
+    private volatile boolean pinchReverse;
+
+    /** A pinch's zoom steps as they should go to SAI (TouchpadView). */
+    public static int pinchSteps(int steps) {
+        GestureActions g = current;
+        return Gestures.pinchSteps(steps, g != null && g.pinchReverse);
+    }
+
     /** keyboard: shows the tablet's keyboard; menu: opens Winlator's menu. */
     public GestureActions(XServer xServer, SharedPreferences prefs, Runnable keyboard, Runnable menu) {
         this.xServer = xServer;
         this.actions = Gestures.actions(prefs.getAll());
+        this.pinchReverse = prefs.getBoolean(Gestures.PINCH_REVERSE_PREF, false);
         this.keyboard = keyboard;
         this.menu = menu;
         /* changed over SAI (GesturesOverlay): in use at once, no restart */
         reload = (p, key) -> {
+            if (Gestures.PINCH_REVERSE_PREF.equals(key)) {
+                pinchReverse = p.getBoolean(key, false);
+                return;
+            }
             if (key != null && !key.startsWith(Gestures.PREF_PREFIX)) return;
+            pinchReverse = p.getBoolean(Gestures.PINCH_REVERSE_PREF, false);
             actions = Gestures.actions(p.getAll());
             if (onChanged != null) onChanged.run();
         };

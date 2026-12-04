@@ -1430,7 +1430,7 @@ index 89dd3fe..5c0deb4 100644
 +    /** SAI Pen: one group of zoom steps to SAI, through the DLL */
 +    private void sendZoom(int steps) {
 +        Log.i("SaiPen", "zoom " + steps + " sent");
-+        penSender.sendControl(PenWire.zoomLine(steps));
++        penSender.sendControl(PenWire.zoomLine(com.winlator.saipen.GestureActions.pinchSteps(steps)));
 +    }
 +
 +    @Override

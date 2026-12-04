@@ -16,6 +16,8 @@
     <string name="saipen_gestures_reset">標準に戻す</string>
     <string name="saipen_gestures_reset_all">すべてのジェスチャーを標準に戻す</string>
     <string name="saipen_gestures_more_devices">その他のデバイス</string>
+    <string name="saipen_gestures_pinch_reverse">ピンチの拡大縮小を逆にする</string>
+    <string name="saipen_gestures_pinch_reverse_note">SAI で「マウスホイールでのビューの拡大と縮小の向きを逆にする」をオンにしている場合はオンにしてください。SAI はピンチも逆にしてしまいます。</string>
     <string name="saipen_gestures_edge_note">端からのスワイプは各辺の中央部分で使えます。それ以外は Android の「戻る」ジェスチャー用です。</string>
     <string name="saipen_gestures_air_note">空中でのボタン：タブレット独自のペンメニューが開く場合は、タブレットのペン設定でそれをオフにしてください。</string>
     <string name="saipen_gestures_bluetooth_note">Bluetooth とエアアクションに対応した S ペンのみ（Samsung の S ペン設定に表示されます。例えば Galaxy S24 Ultra のペンは対応しています）。カーソルが追従しないくらい画面から離して、ボタンを1回押すと元に戻す、2回押すとやり直しです。設定 → 便利な機能 → S ペン → エアアクション →「アプリのアクション」で SAI Pen をオンにしてください（Samsung の初期設定ではオフです）。画面の近くでは、ボタンはこのページで選んだ動作をします。</string>
