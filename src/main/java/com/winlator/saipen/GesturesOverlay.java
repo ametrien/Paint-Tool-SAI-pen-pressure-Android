@@ -28,8 +28,9 @@ import com.winlator.R;
  * hold is no tap, so the menu does not open as well. Changes are in use at
  * once (GestureActions listens to the preferences).
  *
- * Three tabs: Gestures, the On-screen keys (FloatingKeysSettings), and Cores,
- * the processor meter (CpuMeterSettings). The ⚙ on the keys' panel opens
+ * Four tabs: Gestures, the On-screen keys (FloatingKeysSettings), Cores,
+ * the processor meter (CpuMeterSettings), and Palm, palm rejection
+ * (PalmSettings), to try it while drawing. The ⚙ on the keys' panel opens
  * the keys' tab straight away. The keys are built again
  * with each change (FloatingKeys.attach listens), so they change while the
  * window is open.
@@ -39,7 +40,7 @@ import com.winlator.R;
  */
 public final class GesturesOverlay {
     public static final int FINGERS = 4;
-    public static final int TAB_GESTURES = 0, TAB_KEYS = 1, TAB_CORES = 2;
+    public static final int TAB_GESTURES = 0, TAB_KEYS = 1, TAB_CORES = 2, TAB_PALM = 3;
 
     private GesturesOverlay() {}
 
@@ -103,7 +104,7 @@ public final class GesturesOverlay {
     }
 
     /** The settings in a dark window over SAI, as on SAI Pen's screen,
-     *  open at `tab` (TAB_GESTURES, TAB_KEYS, TAB_CORES). */
+     *  open at `tab` (TAB_GESTURES, TAB_KEYS, TAB_CORES, TAB_PALM). */
     static Dialog show(Activity activity, int tab) {
         /* one window at a time: a ⚙ or a gesture while it is open shows the same one */
         if (open != null && open.isShowing()) return open;
@@ -128,7 +129,7 @@ public final class GesturesOverlay {
         tabs.setOrientation(LinearLayout.HORIZONTAL);
         final TextView[] tabViews = {
             tab(activity, dp, R.string.saipen_gestures_title), tab(activity, dp, R.string.saipen_keys_title),
-            tab(activity, dp, R.string.saipen_cores_tab)};
+            tab(activity, dp, R.string.saipen_cores_tab), tab(activity, dp, R.string.saipen_palm_tab)};
         for (TextView t : tabViews) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -161,6 +162,8 @@ public final class GesturesOverlay {
                 FloatingKeysSettings.build(activity, body, prefs, SaiLauncherActivity.DIALOG_THEME, () -> {});
             } else if (chosen[0] == TAB_CORES) {
                 CpuMeterSettings.build(activity, body, prefs, () -> {});
+            } else if (chosen[0] == TAB_PALM) {
+                PalmSettings.build(activity, body, prefs, () -> {});
             } else {
                 GesturesSettings.build(activity, body, prefs, SaiLauncherActivity.DIALOG_THEME, () -> {});
             }

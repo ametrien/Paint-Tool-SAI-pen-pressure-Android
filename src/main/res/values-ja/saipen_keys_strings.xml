@@ -5,6 +5,7 @@
     <string name="saipen_keys_value_on">オン</string>
     <string name="saipen_keys_value_off">オフ</string>
     <string name="saipen_cores_tab">コア</string>
+    <string name="saipen_palm_tab">パーム</string>
     <string name="saipen_cpu_meter">SAI のコアの使用率を表示（好きな場所にドラッグできます）</string>
     <string name="saipen_cpu_meter_note">バーの印が上限で、SAI が使える %2$d%% のうち %1$d%% です。SAI が %3$d 秒間そこに張り付いたままだと、SAI Pen は可能ならデバイスの他のコアも使わせ、そのことを表示します。それができない場合や、それでも SAI が上限のままなら、絵を保存して自分で SAI を閉じてください。まもなく応答しなくなるかもしれません。キーのジェスチャーで、メーターもキーと一緒に表示／非表示になります。</string>
     <string name="saipen_keys_switch">SAI の起動時にすべて表示</string>

@@ -1508,7 +1508,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         TextView value = findViewById(R.id.SaiPenPalmPenQuietValue);
         bar.setMax(PalmFilter.PEN_QUIET_STEPS);
         java.util.function.IntConsumer show = step ->
-            value.setText(getString(R.string.saipen_palm_pen_quiet_value, seconds(PalmFilter.quietStepToMs(step))));
+            value.setText(PalmSettings.quietText(this, PalmFilter.quietStepToMs(step)));
         int saved = prefs.getInt(PalmFilter.PREF_PALM_PEN_QUIET_MS, (int) PalmFilter.PEN_QUIET_MS);
         bar.setProgress(PalmFilter.quietMsToStep(saved));
         show.accept(bar.getProgress());
@@ -1520,13 +1520,6 @@ public class SaiLauncherActivity extends AppCompatActivity {
             @Override public void onStartTrackingTouch(android.widget.SeekBar s) {}
             @Override public void onStopTrackingTouch(android.widget.SeekBar s) {}
         });
-    }
-
-    /** 50 ms as "0.05", 500 as "0.5", with this language's decimal mark. */
-    private String seconds(long ms) {
-        java.text.DecimalFormat f = new java.text.DecimalFormat("0.0#",
-            java.text.DecimalFormatSymbols.getInstance(getResources().getConfiguration().getLocales().get(0)));
-        return f.format(ms / 1000.0);
     }
 
     private void setUpPenPressure() {

@@ -276,7 +276,7 @@ index 3bb2d01..02d6a4f 100644
              cbEnableBackgroundWakelock.setVisibility(isChecked ? View.VISIBLE : View.GONE);
              if (!isChecked) cbEnableBackgroundWakelock.setChecked(false);
 diff --git a/app/src/main/java/com/winlator/XServerDisplayActivity.java b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-index 18acd68..ed26aff 100644
+index 18acd68..bfb4f73 100644
 --- a/app/src/main/java/com/winlator/XServerDisplayActivity.java
 +++ b/app/src/main/java/com/winlator/XServerDisplayActivity.java
 @@ -115,6 +115,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
@@ -290,7 +290,16 @@ index 18acd68..ed26aff 100644
      private String[] graphicsDriver = {GraphicsDrivers.DEFAULT_VULKAN_DRIVER, GraphicsDrivers.DEFAULT_OPENGL_DRIVER};
      private String audioDriver = Container.DEFAULT_AUDIO_DRIVER;
      private String dxwrapper = Container.DEFAULT_DXWRAPPER;
-@@ -141,6 +145,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -128,6 +132,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+     private EnvVars overrideEnvVars;
+     private ClipboardManager clipboardManager;
+     private SharedPreferences preferences;
++    /* SAI Pen: kept, SharedPreferences holds its listeners weakly */
++    private SharedPreferences.OnSharedPreferenceChangeListener palmPrefsListener;
+     private final WinHandler winHandler = new WinHandler(this);
+     private float globalCursorSpeed = 1.0f;
+     private boolean capturePointerOnExternalMouse = true;
+@@ -141,6 +147,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
      public void onCreate(Bundle savedInstanceState) {
          AppUtils.setActivityTheme(this);
          super.onCreate(savedInstanceState);
@@ -305,7 +314,7 @@ index 18acd68..ed26aff 100644
          AppUtils.hideSystemUI(this);
          AppUtils.keepScreenOn(this);
          setContentView(R.layout.xserver_display_activity);
-@@ -224,13 +236,19 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -224,13 +238,19 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                  if (intent.hasExtra("exec_path")) win32AppWorkarounds.applyStartupWorkarounds(FileUtils.getName(intent.getStringExtra("exec_path")));
              }
  
@@ -326,7 +335,7 @@ index 18acd68..ed26aff 100644
  
          inputControlsManager = new InputControlsManager(this);
          xServer = new XServer(this, screenInfo);
-@@ -318,6 +336,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -318,6 +338,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          super.onResume();
          if (environment != null) {
              xServerView.onResume();
@@ -334,7 +343,7 @@ index 18acd68..ed26aff 100644
              environment.onResume();
          }
          ForegroundService.onResumeSession(this);
-@@ -329,6 +348,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -329,6 +350,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          super.onPause();
          if (environment != null && !isInPictureInPictureMode()) {
              environment.onPause();
@@ -344,10 +353,11 @@ index 18acd68..ed26aff 100644
              xServerView.onPause();
          }
      }
-@@ -341,6 +363,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -341,6 +365,15 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
      @Override
      protected void onDestroy() {
++        if (palmPrefsListener != null) preferences.unregisterOnSharedPreferenceChangeListener(palmPrefsListener);   /* SAI Pen */
 +        /* SAI Pen: not after exit(): SAI Pen was swiped away in the recent
 +         * apps (or Android ended it). Stopping Wine below ends SAI, and its
 +         * termination callback must not pass that off as closed on purpose
@@ -359,7 +369,7 @@ index 18acd68..ed26aff 100644
          winHandler.stop();
          if (environment != null) environment.stopEnvironmentComponents();
          ForegroundService.stopSession(this);
-@@ -362,7 +392,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -362,7 +395,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          final GLRenderer renderer = xServerView.getRenderer();
          switch (item.getItemId()) {
              case R.id.menu_item_keyboard:
@@ -368,7 +378,7 @@ index 18acd68..ed26aff 100644
                  drawerLayout.closeDrawers();
                  break;
              case R.id.menu_item_input_controls:
-@@ -417,7 +447,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -417,17 +450,39 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                  showTouchpadHelpDialog();
                  break;
              case R.id.menu_item_exit:
@@ -384,7 +394,21 @@ index 18acd68..ed26aff 100644
                  break;
          }
          return true;
-@@ -428,6 +465,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+     }
+ 
++    /* SAI Pen: palm rejection from the preferences (PalmFilter): the three
++     * switches and how long after the pen fingers stay ignored (a slider) */
++    private void applyPalmRejection() {
++        touchpadView.setPalmRejection(
++            preferences.getBoolean(com.winlator.saipen.PalmFilter.PREF_PALM_ANDROID, com.winlator.saipen.FirstRun.PALM_ANDROID),
++            preferences.getBoolean(com.winlator.saipen.PalmFilter.PREF_PALM_PEN_NEAR, com.winlator.saipen.FirstRun.PALM_PEN_NEAR),
++            preferences.getBoolean(com.winlator.saipen.PalmFilter.PREF_PALM_BIG, com.winlator.saipen.FirstRun.PALM_BIG));
++        touchpadView.setPalmPenQuietMs(com.winlator.saipen.PalmFilter.penQuietMs(
++            preferences.getInt(com.winlator.saipen.PalmFilter.PREF_PALM_PEN_QUIET_MS, (int) com.winlator.saipen.PalmFilter.PEN_QUIET_MS)));
++    }
++
+     public SharedPreferences getPreferences() {
+         return preferences;
      }
  
      private void exit() {
@@ -395,7 +419,7 @@ index 18acd68..ed26aff 100644
          winHandler.stop();
          if (environment != null) environment.stopEnvironmentComponents();
  
-@@ -438,7 +479,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -438,7 +493,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
              options.startPath = FileUtils.getDirname(intent.getStringExtra("exec_path"));
              AppUtils.restartApplication(this, options);
          }
@@ -411,7 +435,7 @@ index 18acd68..ed26aff 100644
          ForegroundService.stopSession(this);
      }
  
-@@ -508,6 +556,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -508,6 +570,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          GuestProgramLauncherComponent guestProgramLauncherComponent = new GuestProgramLauncherComponent();
  
          if (container != null) {
@@ -420,7 +444,7 @@ index 18acd68..ed26aff 100644
              if (container.getHUDMode() == FrameRating.Mode.FULL.ordinal()) envVars.put("X11_WND_GPU_INFO", "1");
  
              String desktopName = shortcut != null || getIntent().hasExtra("exec_path") ? "nogui" : "shell";
-@@ -590,12 +640,28 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -590,12 +654,27 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          xServer.setRenderer(renderer);
          rootView.addView(xServerView);
@@ -433,14 +457,13 @@ index 18acd68..ed26aff 100644
 -        touchpadView.setMoveCursorToTouchpoint(preferences.getBoolean("move_cursor_to_touchpoint", false));
 +        /* SAI Pen: a finger puts the cursor under itself, by default */
 +        touchpadView.setMoveCursorToTouchpoint(preferences.getBoolean("move_cursor_to_touchpoint", true));
-+        /* SAI Pen: palm rejection, each check on its own switch, all off by default */
-+        touchpadView.setPalmRejection(
-+            preferences.getBoolean(com.winlator.saipen.PalmFilter.PREF_PALM_ANDROID, com.winlator.saipen.FirstRun.PALM_ANDROID),
-+            preferences.getBoolean(com.winlator.saipen.PalmFilter.PREF_PALM_PEN_NEAR, com.winlator.saipen.FirstRun.PALM_PEN_NEAR),
-+            preferences.getBoolean(com.winlator.saipen.PalmFilter.PREF_PALM_BIG, com.winlator.saipen.FirstRun.PALM_BIG));
-+        /* SAI Pen: and how long after the pen fingers stay ignored (a slider) */
-+        touchpadView.setPalmPenQuietMs(com.winlator.saipen.PalmFilter.penQuietMs(
-+            preferences.getInt(com.winlator.saipen.PalmFilter.PREF_PALM_PEN_QUIET_MS, (int) com.winlator.saipen.PalmFilter.PEN_QUIET_MS)));
++        /* SAI Pen: palm rejection, each check on its own switch, all off by
++         * default; changed over SAI (GesturesOverlay, Palm) it is in use at once */
++        applyPalmRejection();
++        palmPrefsListener = (p, key) -> {
++            if (key == null || key.startsWith("saipen_palm_")) applyPalmRejection();
++        };
++        preferences.registerOnSharedPreferenceChangeListener(palmPrefsListener);
 +        /* SAI Pen: how hard the pen presses for a full line (PenPressure) */
 +        com.winlator.saipen.PenPressure.load(preferences);
 +        /* SAI Pen: testing only, an S Pen that behaves like a pen with no hover
@@ -450,7 +473,7 @@ index 18acd68..ed26aff 100644
          touchpadView.setFourFingersTapCallback(() -> {
              if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
          });
-@@ -629,6 +695,34 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -629,6 +708,34 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          if (MainActivity.DEBUG_MODE) rootView.addView(AppUtils.createDebugMsgTextView(this));
          AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
@@ -485,7 +508,7 @@ index 18acd68..ed26aff 100644
      }
  
      private void showInputControlsDialog() {
-@@ -797,6 +891,21 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -797,6 +904,21 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
      @Override
      public boolean dispatchKeyEvent(KeyEvent event) {
@@ -507,7 +530,7 @@ index 18acd68..ed26aff 100644
          return (!inputControlsView.onKeyEvent(event) && !winHandler.onKeyEvent(event) && xServer.keyboard.onKeyEvent(event)) ||
                 (!ExternalController.isGameController(event.getDevice()) && super.dispatchKeyEvent(event));
      }
-@@ -972,6 +1081,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -972,6 +1094,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                      execPath = null;
                  }
              }
