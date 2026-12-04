@@ -631,6 +631,35 @@ index b503fc0..8700402 100644
              intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
          }
          else intent = new Intent(Intent.ACTION_VIEW, Uri.parse(path));
+diff --git a/app/src/main/java/com/winlator/core/LocaleHelper.java b/app/src/main/java/com/winlator/core/LocaleHelper.java
+index 014c54c..68f0bf4 100644
+--- a/app/src/main/java/com/winlator/core/LocaleHelper.java
++++ b/app/src/main/java/com/winlator/core/LocaleHelper.java
+@@ -23,18 +23,13 @@ public class LocaleHelper {
+         return 0;
+     }
+ 
++    /* SAI Pen: every screen follows SAI Pen's own language (AppLanguage:
++     * Android's per-app language, or SAI Pen's choice on Android 12 and
++     * older). Winlator's choice, saved as lc_index (English by default)
++     * whenever its settings are saved, put SAI's screen back into English:
++     * the loading cover, its tips, "SAI closed". */
+     public static Context setSystemLocale(Context context) {
+-        SharedPreferences preferences = PreferenceManager.getDefaultSharedPreferences(context);
+-        int index = preferences.getInt("lc_index", -1);
+-
+-        if (index < 0 || index >= supportedLocales.length) return context;
+-        Locale locale = new Locale(supportedLocales[index].substring(0, 2));
+-        Locale.setDefault(locale);
+-
+-        Configuration configuration = context.getResources().getConfiguration();
+-        configuration.setLocale(locale);
+-        configuration.setLayoutDirection(locale);
+-        return context.createConfigurationContext(configuration);
++        return context;
+     }
+ 
+     public static void setEnvVars(EnvVars envVars) {
 diff --git a/app/src/main/java/com/winlator/renderer/GLRenderer.java b/app/src/main/java/com/winlator/renderer/GLRenderer.java
 index b144c9f..4b68637 100644
 --- a/app/src/main/java/com/winlator/renderer/GLRenderer.java
