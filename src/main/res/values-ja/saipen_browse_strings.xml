@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ブラシブラウザ (BrowseDialog)：画像の「試す」、色、スクラッチパッド -->
+<resources>
+    <string name="saipen_try_it">試す</string>
+    <string name="saipen_try_clear">消去</string>
+    <string name="saipen_try_small">小</string>
+    <string name="saipen_try_medium">中</string>
+    <string name="saipen_try_large">大</string>
+    <string name="saipen_try_brush_texture">ペンで描いてみてください：このテクスチャを通して丸ブラシで塗ります。SAI と同じく、テクスチャは紙の上に固定され、重ねて塗るとゆっくり埋まっていきます。筆圧でサイズが変わります。SAI に近いですが、完全に同じではありません。</string>
+    <string name="saipen_try_paper_texture">ペンで描いてみてください：この用紙テクスチャを持つレイヤーに、100% の倍率で塗ります。SAI と同じく、質感は塗った部分にだけ現れて何もない紙には出ず、上から塗り重ねても埋まりません。左側の部分は最初から塗ってあります。SAI に近いですが、完全に同じではありません。</string>
+    <string name="saipen_try_brshape">ペンで描いてみてください：この形状が初期値（間隔、サイズと角度のゆらぎ、散布、濃度）でストロークに沿ってスタンプされます。筆圧でサイズが変わります。SAI のブラシエンジンは独自の方法でスタンプを混ぜるので、近いですが完全に同じではありません。</string>
+    <string name="saipen_try_bristle">ペンで描いてみてください：この毛先がストロークに沿って引きずられ、向きも一緒に変わります。筆圧でサイズが変わります。SAI では毛先はブラシツールの一部で、他の設定と組み合わされるので、近いですが完全に同じではありません。</string>
+    <string name="saipen_try_blotmap">ペンで描いてみてください：このにじみを内側に持つ丸い先端が、ストロークに合わせて回ります。筆圧でサイズが変わります。SAI ではにじみはブラシツールの一部で、他の設定と組み合わされるので、近いですが完全に同じではありません。</string>
+    <string name="saipen_try_scatter">ペンで描いてみてください：これらの形が初期値（間隔、散布、数、サイズ、角度と色のゆらぎ）でストロークに沿って散らばります。ペンの傾きは読み取らないので、ここでは「ペンの向き」はストロークの向きに従います。SAI に近いですが、完全に同じではありません。</string>
+    <string name="saipen_sample_paper_texture">紙全体に見える用紙の質感です。SAI ではこのテクスチャを持つレイヤーの塗った部分に現れます。下で試してみてください。</string>
+
+    <string name="saipen_colours_intro">これは SAI の設定フォルダにある SAI 自身の色ファイルです。描いている間に SAI が自分で書き込み、起動時に読み込みます。SAI Pen は表示するだけです。このページから SAI に何かが入ることはなく、ここで変更されることもありません。</string>
+    <string name="saipen_colours_recent_about">最後に使った色、新しい順：SAI のカラーパネルにある履歴の列です。SAI が自動で追加します（ファイル colhis.saichis）。</string>
+    <string name="saipen_colours_swatches_about">SAI のスウォッチパネルに保存している色（swatch フォルダ）。SAI で保存し、PC から設定を持ってくると一緒に入ります。</string>
+    <string name="saipen_colours_swatch_empty">%1$s · 空：SAI がこのセットを作りましたが、まだ色が保存されていません。</string>
+    <string name="saipen_colours_swatch_n">%1$s · %2$d 色</string>
+    <string name="saipen_colours_no_edit">ここでスウォッチを作ったり変えたりすることはまだできません。これまで空のセットしか見ておらず、SAI が保存した色をどう書くのか分からないため、推測で作ったファイルは SAI のスウォッチパネルを壊すかもしれません。SAI のスウォッチパネルに色をいくつか保存すると、このページに表示されます。</string>
+    <string name="saipen_colours_swatch_guess">セットの色の読み方は推測です（まだ中身のあるセットを見たことがありません）。おかしく見える場合は、SAI 自身のパネルが正しいです。</string>
+
+    <string name="saipen_scratch_title">スクラッチパッド</string>
+    <string name="saipen_scratch_about">SAI のスクラッチパッドは、SAI の Scratch Pad パネルにある小さな紙で、絵の横で色やブラシを試すためのものです。そこに描いたものは、SAI を閉じたあともこのファイルに残ります。タップすると表示できる内容を見られます。</string>
+    <string name="saipen_scratch_none">まだありません。SAI が最初の起動時に作ります。</string>
+    <string name="saipen_scratch_empty">まだ何も描かれていません。SAI のスクラッチパッドに描くと、ここに保存されます。</string>
+    <string name="saipen_scratch_drawn">何か描かれていますが、ここでは表示できません。普通の絵と違ってスクラッチパッドには小さなプレビュー画像がなく、レイヤーは SAI 独自の形式（中身は不明）で保存されています。見るには SAI を開いてください。</string>
+    <string name="saipen_scratch_unreadable">このファイルは SAI Pen が知っている形になっていないので、何も表示できません。SAI 自身は読み込めます。</string>
+    <string name="saipen_scratch_layers">レイヤー</string>
+    <string name="saipen_scratch_file">ファイル</string>
+    <string name="saipen_scratch_changed">更新</string>
+    <string name="saipen_scratch_state">内容</string>
+    <string name="saipen_scratch_state_empty">なし</string>
+    <string name="saipen_scratch_state_drawn">絵</string>
+    <string name="saipen_scratch_state_unknown">不明</string>
+
+    <!-- ブラシとテクスチャのブラウザ (BrowseDialog) -->
+    <string name="saipen_bd_title">ブラシとテクスチャ</string>
+    <string name="saipen_bd_reading">SAI の設定フォルダを読み込み中…</string>
+    <string name="saipen_bd_chip_all">すべて</string>
+    <string name="saipen_bd_chip_tools">ツール</string>
+    <string name="saipen_bd_chip_brush_textures">ブラシテクスチャ</string>
+    <string name="saipen_bd_chip_paper">用紙</string>
+    <string name="saipen_bd_chip_brush_shapes">ブラシ形状</string>
+    <string name="saipen_bd_chip_scatter">散布</string>
+    <string name="saipen_bd_chip_colours">色</string>
+    <string name="saipen_bd_chip_settings">設定</string>
+    <string name="saipen_bd_search_all">ツール、テクスチャ、形状を検索</string>
+    <string name="saipen_bd_search_tools">ツールを検索</string>
+    <string name="saipen_bd_search_brush_textures">ブラシテクスチャを検索</string>
+    <string name="saipen_bd_search_paper">用紙を検索</string>
+    <string name="saipen_bd_search_brush_shapes">ブラシ形状を検索</string>
+    <string name="saipen_bd_search_scatter">散布の形を検索</string>
+    <string name="saipen_bd_brush_texture">ブラシテクスチャ</string>
+    <string name="saipen_bd_paper_texture">用紙テクスチャ</string>
+    <string name="saipen_bd_brush_shape">ブラシ形状</string>
+    <string name="saipen_bd_scatter_shape">散布の形</string>
+    <string name="saipen_bd_paper_textures">用紙テクスチャ</string>
+    <string name="saipen_bd_scatter_shapes">散布の形</string>
+    <string name="saipen_bd_none_yet">まだありません。</string>
+    <string name="saipen_bd_nothing_called">「%1$s」という名前のものはありません。</string>
+    <string name="saipen_bd_tool_size">サイズ %1$s</string>
+    <string name="saipen_bd_no_recent_colours">最近使った色はまだありません。</string>
+    <string name="saipen_bd_settings_row">ツールセット、環境設定、バックアップ</string>
+    <string name="saipen_bd_settings_row_sub">SAI の設定フォルダのすべてのファイルも</string>
+    <string name="saipen_bd_see_all">すべて見る ›</string>
+    <string name="saipen_bd_no_tools">まだツールがありません。PC から設定を持ってくると入ります。</string>
+    <plurals name="saipen_bd_tools_n">
+        <item quantity="other">ツール %d 個</item>
+    </plurals>
+    <string name="saipen_bd_tools_note">サンプルは SAI の描き方に近いですが、完全に同じではありません。ツールの作成や変更は SAI 本体で行います。</string>
+    <string name="saipen_bd_nothing_hidden">隠しているものはありません。「選択」をタップして、SAI に表示させないものを選んでください。</string>
+    <string name="saipen_bd_in_sai_n">SAI 内 · %,d</string>
+    <string name="saipen_bd_hidden_n">非表示 · %,d</string>
+    <string name="saipen_bd_select">選択</string>
+    <string name="saipen_bd_done">完了</string>
+    <string name="saipen_bd_none">なし</string>
+    <string name="saipen_bd_hide">SAI から隠す</string>
+    <string name="saipen_bd_show">SAI に表示</string>
+    <string name="saipen_bd_tap_to_pick">タップで選択</string>
+    <string name="saipen_bd_picked">%,d 個選択中</string>
+    <string name="saipen_bd_used_title">ツールがこの中のものを使っています</string>
+    <plurals name="saipen_bd_used_text">
+        <item quantity="other">%1$d 個のツールが選んだものを使っています：%2$s。\n\n隠すと SAI はそれを見つけられず、再び表示するまでそのツールはそれなしで描くかもしれません。</item>
+    </plurals>
+    <string name="saipen_bd_hide_anyway">それでも隠す</string>
+    <string name="saipen_bd_hiding">隠しています…</string>
+    <string name="saipen_bd_showing">表示しています…</string>
+    <string name="saipen_bd_hidden_done">SAI から隠しました：%,d。SAI の一覧は次の起動時に変わります。</string>
+    <string name="saipen_bd_shown_done">SAI に戻しました：%,d。次に SAI を起動すると表示されます。</string>
+    <string name="saipen_bd_stayed_in">同じ名前のものがすでに隠されているため、SAI に残しました：%1$s</string>
+    <string name="saipen_bd_stayed_hidden">SAI に同じ名前のものがあるため、非表示のままにしました：%1$s</string>
+    <string name="saipen_bd_not_moved">移動できませんでした：%1$s</string>
+    <string name="saipen_bd_recent_colours">最近使った色</string>
+    <string name="saipen_bd_swatches">スウォッチ</string>
+    <string name="saipen_bd_settings_intro">このデバイスの SAI の設定フォルダ（Documents/%1$s）にあるすべてのもの。PC から設定を持ってくると、すべて一緒に入ります。</string>
+    <string name="saipen_bd_your_tools">あなたのツール</string>
+    <string name="saipen_bd_none_yet_short">まだありません</string>
+    <plurals name="saipen_bd_more_sets">
+        <item quantity="other">、ほか %d セット</item>
+    </plurals>
+    <string name="saipen_bd_tool_sets">ツールセット</string>
+    <string name="saipen_bd_starting_values_row">テクスチャと形状の初期値</string>
+    <plurals name="saipen_bd_with_ini">
+        <item quantity="other">%d 枚の画像に付いています（NAME.ini）</item>
+    </plurals>
+    <string name="saipen_bd_your_colours">あなたの色</string>
+    <plurals name="saipen_bd_colours_n">
+        <item quantity="other">%d 色</item>
+    </plurals>
+    <string name="saipen_bd_empty">空</string>
+    <string name="saipen_bd_how_sai">SAI の動作と見た目</string>
+    <string name="saipen_bd_prefs">SAI の環境設定</string>
+    <string name="saipen_bd_prefs_sub">ショートカットキー、キャンバスサイズ、オプション。SAI はこれを暗号化して保存している（settings2.ssd）ため、ここには表示できません</string>
+    <string name="saipen_bd_prefs_sub_changed">ショートカットキー、キャンバスサイズ、オプション。SAI はこれを暗号化して保存している（settings2.ssd）ため、ここには表示できません。更新：%1$s</string>
+    <string name="saipen_bd_window_colours">ウィンドウの色</string>
+    <string name="saipen_bd_window_colours_sub">SAI の白またはダークの見た目。SAI で変更します：Window > Window Color Scheme</string>
+    <string name="saipen_bd_safety">予備のコピー</string>
+    <string name="saipen_bd_sai_backups">SAI 自身のバックアップ</string>
+    <plurals name="saipen_bd_sai_backups_sub">
+        <item quantity="other">SAI が bak フォルダに残す古いコピー · %d か所</item>
+    </plurals>
+    <string name="saipen_bd_sai_backups_about">SAI は一覧を保存するとき、ここに古いコピーを残します。</string>
+    <string name="saipen_bd_before_imports">取り込み前</string>
+    <string name="saipen_bd_before_imports_none">まだありません。PC から設定を持ってくると作られます</string>
+    <string name="saipen_bd_before_imports_sub">SAI Pen が SAIv2 に保存 · %1$d</string>
+    <string name="saipen_bd_before_imports_about">PC から取り込むたびに、その前の設定を設定フォルダの隣に残しています。</string>
+    <string name="saipen_bd_backups_text">%1$s SAI Pen は表示するだけで、ここから元に戻すことはありません。</string>
+    <string name="saipen_bd_every_file_button">フォルダ内のすべてのファイルを表示</string>
+    <string name="saipen_bd_starting_values">初期値</string>
+    <plurals name="saipen_bd_files_n">
+        <item quantity="other">%d ファイル</item>
+    </plurals>
+    <string name="saipen_bd_every_file">すべてのファイル</string>
+    <string name="saipen_bd_listing">一覧を作成中…</string>
+    <plurals name="saipen_bd_files_total">
+        <item quantity="other">%1$,d ファイル、合計 %2$s。</item>
+    </plurals>
+    <string name="saipen_bd_where">%1$,d / %2$,d · スワイプで次へ</string>
+    <string name="saipen_bd_tool_kind">ツール · %1$s</string>
+    <string name="saipen_bd_tool_kind_linked">ツール · %1$s（%2$s と同じツール）</string>
+    <string name="saipen_bd_sample_stroke">弱い→強い→弱いの筆圧で描いたサンプルのストローク：SAI の描き方に近いですが、完全に同じではありません。</string>
+    <string name="saipen_bd_fact_size">サイズ</string>
+    <string name="saipen_bd_fact_density">濃度</string>
+    <string name="saipen_bd_fact_hardness">硬さ</string>
+    <string name="saipen_bd_fact_texture">テクスチャ</string>
+    <string name="saipen_bd_fact_kind">種類</string>
+    <string name="saipen_bd_plain">通常の円形</string>
+    <string name="saipen_bd_not_brush">ブラシではありません（%1$s）。サンプルは描けません。</string>
+    <string name="saipen_bd_kind_hidden">%1$s · SAI から非表示</string>
+    <string name="saipen_bd_sample_brush_texture">このテクスチャを通して塗ったストローク：SAI に近いですが、完全に同じではありません。</string>
+    <string name="saipen_bd_sample_stamped">初期値でストロークに沿ってスタンプしたもの：SAI に近いですが、完全に同じではありません。</string>
+    <string name="saipen_bd_picture_itself">画像そのもの</string>
+    <string name="saipen_bd_starting_none">なし：選んだときは SAI 自身の初期値が使われます。</string>
+    <string name="saipen_bd_try_tool">ペンで描いてみてください：筆圧はこのツールの設定どおり、サイズもこのツールのままです。SAI に近いですが、完全に同じではありません。</string>
+    <string name="saipen_bd_it_uses">使っているもの</string>
+    <string name="saipen_bd_used_by">使っているツール</string>
+    <string name="saipen_bd_shape_line">直線</string>
+    <string name="saipen_bd_shape_s_curve">S字</string>
+    <string name="saipen_bd_shape_heart">ハート</string>
+
+    <!-- 統計ウィンドウ (StatisticsDialog) -->
+    <string name="saipen_st_title">統計</string>
+    <string name="saipen_st_intro">SAI が前面にある間を数えます。録画しているかどうかは関係ありません。</string>
+    <string name="saipen_st_intro_drawing">この絵だけ：SAI Pen 0.5.0 以降、SAI がこの絵を表示していた時間を数えています。</string>
+    <string name="saipen_st_week">週</string>
+    <string name="saipen_st_month">月</string>
+    <string name="saipen_st_year">年</string>
+    <string name="saipen_st_all_time">全期間</string>
+    <string name="saipen_st_total">合計</string>
+    <string name="saipen_st_days_drawn">描いた日数</string>
+    <string name="saipen_st_average_day">1日の平均</string>
+    <string name="saipen_st_streak">連続</string>
+    <string name="saipen_st_last_drawn">最後に描いた日</string>
+    <string name="saipen_st_days">日別</string>
+    <string name="saipen_st_hours">時間帯</string>
+    <string name="saipen_st_weekdays">曜日</string>
+    <string name="saipen_st_calendar">カレンダー</string>
+    <string name="saipen_st_note">短い中断も描いている時間に数えます。1分を超える中断は休憩です。</string>
+    <string name="saipen_st_export">CSV に書き出す…</string>
+    <string name="saipen_st_n_of">%1$d / %2$d</string>
+    <string name="saipen_st_no_strokes">まだストロークがありません</string>
+    <string name="saipen_st_days_with_drawing">描いた日</string>
+    <string name="saipen_st_including_off">休みの日も含む</string>
+    <plurals name="saipen_st_days_n">
+        <item quantity="other">%d 日</item>
+    </plurals>
+    <string name="saipen_st_current_run">現在の連続記録</string>
+    <string name="saipen_st_with_work">この絵を描いた日</string>
+    <string name="saipen_st_on_a_day">描いた日あたり</string>
+    <string name="saipen_st_today">今日</string>
+    <plurals name="saipen_st_days_ago">
+        <item quantity="other">%d 日前</item>
+    </plurals>
+    <string name="saipen_st_earlier_suffix"> · 日ごとの記録を始める前の %1$s</string>
+    <string name="saipen_st_nothing">まだ何も数えていません。SAI で描くとここに表示されます。</string>
+    <string name="saipen_st_earlier">以前：%1$s（日ごとの記録を始める前）。</string>
+    <string name="saipen_st_all_footer">全期間：%1$s · %2$s · %3$s から%4$s</string>
+    <plurals name="saipen_st_strokes">
+        <item quantity="other">%,d ストローク</item>
+    </plurals>
+    <string name="saipen_st_by_hour">時間帯別</string>
+    <string name="saipen_st_by_weekday">曜日別の平均</string>
+    <string name="saipen_st_by_day">日ごとの描画時間</string>
+    <string name="saipen_st_time">描画時間</string>
+    <string name="saipen_st_none_in_period">この期間に描いた記録はありません</string>
+    <string name="saipen_st_today_axis">今日</string>
+    <string name="saipen_st_every_day_of">%1$d 年の毎日</string>
+    <string name="saipen_st_legend_none">なし</string>
+</resources>

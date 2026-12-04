@@ -5,7 +5,7 @@
     <string name="saipen_keys_value_off">Выкл.</string>
     <string name="saipen_cores_tab">Ядра</string>
     <string name="saipen_cpu_meter">Показывать, насколько заняты ядра SAI (можно перетащить)</string>
-    <string name="saipen_cpu_meter_note">Отметка на полоске — предел: %1$d%% из %2$d%%, которые может занять SAI. Если SAI держится на нём %3$d секунд, SAI Pen отдаёт ему остальные ядра устройства, если может, и сообщает об этом. Если не может или SAI и тогда забит, сохраните рисунок и закройте SAI сами: он может скоро перестать отвечать. Жест клавиш прячет и показывает индикатор вместе с ними.</string>
+    <string name="saipen_cpu_meter_note">Отметка на полоске - предел: %1$d%% из %2$d%%, которые может занять SAI. Если SAI держится на нём %3$d секунд, SAI Pen отдаёт ему остальные ядра устройства, если может, и сообщает об этом. Если не может или SAI и тогда забит, сохраните рисунок и закройте SAI сами: он может скоро перестать отвечать. Жест клавиш прячет и показывает индикатор вместе с ними.</string>
     <string name="saipen_keys_switch">Показывать всё при запуске SAI</string>
     <string name="saipen_keys_gesture">Подержать три пальца на экране, чтобы показать или скрыть их</string>
     <string name="saipen_keys_none">Кнопок нет.</string>
@@ -117,11 +117,24 @@
     <string name="saipen_keys_by_gesture">%s: показывает или скрывает их все.</string>
     <string name="saipen_keys_by_no_gesture">Сейчас их не показывает ни один жест: выберите его в «Жестах».</string>
     <string name="saipen_keys_main_info">Точка поверх SAI: касание открывает кнопки, ⋮ двигает их, × закрывает. Долгое нажатие на точку её скрывает.\n\nГлаз скрывает точку и её кнопки, а кнопки ниже сохраняются. ⌨, ⚙, красная «Выйти из SAI» и группы остаются.</string>
-    <string name="saipen_keys_kbd_info">Клавиатура SAI Pen отдельной кнопкой: одно касание открывает или закрывает клавиатуру, кнопку можно перетащить. Её ширина — чуть ниже.</string>
+    <string name="saipen_keys_kbd_info">Клавиатура SAI Pen отдельной кнопкой: одно касание открывает или закрывает клавиатуру, кнопку можно перетащить. Её ширина - чуть ниже.</string>
     <string name="saipen_keys_set_info">Эти настройки отдельной кнопкой: одно касание открывает их над SAI, кнопку можно перетащить.\n\nЧетыре пальца, удержанные над SAI, тоже их открывают, а в «Жестах» это можно поручить и другому жесту.</string>
     <string name="saipen_keys_exit_info">Выход из SAI отдельной красной кнопкой, сначала справа сверху. Два касания закрывают SAI; кнопку можно перетащить.</string>
     <string name="saipen_keys_groups_info">Каждая группа висит над SAI сама по себе, её можно перетащить за ⋮: одна кнопка, пара вроде Ctrl+Z и Ctrl+Y или больше (до 6). Они прячутся и показываются вместе с клавишами. Глазик временно скрывает группу, её кнопки и место сохраняются.</string>
     <string name="saipen_keys_add_bring_back">+ ⤢ Вернуть SAI на весь экран</string>
     <string name="saipen_keys_info">Подробнее</string>
     <string name="saipen_pad_input">Клавиатура планшета, для любого языка; удерживайте для списка клавиатур</string>
+
+    <!-- два жеста и больше: "Касание двумя пальцами, Касание тремя пальцами или Три пальца неподвижно" -->
+    <string name="saipen_keys_by_gesture_or">%1$s или %2$s</string>
+    <string name="saipen_keys_keyboard_long">⌨ Клавиатура SAI Pen</string>
+    <string name="saipen_keys_add_keyboard">+ ⌨ Клавиатура SAI Pen (показывает или скрывает её)</string>
+    <string name="saipen_keys_bring_back_long">⤢ Вернуть SAI</string>
+    <string name="saipen_keys_settings_over_sai">Настройки экранных клавиш</string>
+    <string name="saipen_keys_hidden_by">Клавиши скрыты. Чтобы вернуть их: %s.</string>
+    <string name="saipen_ready_background_name">В фоне</string>
+    <string name="saipen_ready_background_ok">Без ограничений</string>
+    <string name="saipen_ready_background_restricted">Ограничено</string>
+    <string name="saipen_ready_background_help">Android может закрыть SAI, когда вы переключаетесь на другое приложение, и всё несохранённое пропадёт. В настройках SAI Pen выберите «Батарея: Без ограничений».</string>
+    <string name="saipen_ready_background_open">Открыть настройки SAI Pen ›</string>
 </resources>

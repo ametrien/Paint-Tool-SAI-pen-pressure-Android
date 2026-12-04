@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 画面上のキー (FloatingKeys, FloatingKeysSettings) -->
+    <string name="saipen_keys_title">画面上のキー</string>
+    <string name="saipen_keys_value_on">オン</string>
+    <string name="saipen_keys_value_off">オフ</string>
+    <string name="saipen_cores_tab">コア</string>
+    <string name="saipen_cpu_meter">SAI のコアの使用率を表示（好きな場所にドラッグできます）</string>
+    <string name="saipen_cpu_meter_note">バーの印が上限で、SAI が使える %2$d%% のうち %1$d%% です。SAI が %3$d 秒間そこに張り付いたままだと、SAI Pen は可能ならデバイスの他のコアも使わせ、そのことを表示します。それができない場合や、それでも SAI が上限のままなら、絵を保存して自分で SAI を閉じてください。まもなく応答しなくなるかもしれません。キーのジェスチャーで、メーターもキーと一緒に表示／非表示になります。</string>
+    <string name="saipen_keys_switch">SAI の起動時にすべて表示</string>
+    <!-- キーに割り当てたジェスチャー (Gestures): "3本指で長押し" -->
+    <string name="saipen_keys_by_gesture">%s：すべてを表示／非表示にします。</string>
+    <!-- 2つ以上のジェスチャー: "2本指タップ、3本指タップ または 3本指で長押し" -->
+    <string name="saipen_keys_by_gesture_or">%1$s または %2$s</string>
+    <string name="saipen_keys_by_no_gesture">今は表示／非表示にするジェスチャーがありません。「ジェスチャー」で選んでください。</string>
+    <string name="saipen_keys_keyboard_long">⌨ SAI Pen のキーボード</string>
+    <string name="saipen_keys_add_keyboard">+ ⌨ SAI Pen のキーボード（表示／非表示）</string>
+    <string name="saipen_keys_bring_back_long">⤢ SAI を戻す</string>
+    <string name="saipen_keys_add_bring_back">+ ⤢ SAI を全画面に戻す</string>
+    <string name="saipen_keys_settings_over_sai">画面上のキーの設定</string>
+    <string name="saipen_keys_none">ボタンはありません。</string>
+    <string name="saipen_keys_add">+ ボタンを追加</string>
+    <string name="saipen_keys_reset">最初の状態に戻す</string>
+    <string name="saipen_keys_drag_long">長押ししてドラッグで移動</string>
+    <string name="saipen_keys_up_long">上へ</string>
+    <string name="saipen_keys_down_long">下へ</string>
+    <string name="saipen_keys_remove">削除</string>
+    <string name="saipen_keys_add_title">新しいボタン</string>
+    <string name="saipen_keys_add_ok">追加</string>
+    <string name="saipen_keys_opacity_note">不透明度（キーと赤い「SAI を終了」）：</string>
+    <string name="saipen_keys_exit_dark">濃く：</string>
+    <string name="saipen_keys_exit_same_opacity">キーと同じ不透明度</string>
+    <string name="saipen_keys_color_note">色：</string>
+    <!-- Ctrl がキーにないときの点のラベル -->
+    <string name="saipen_keys_dot">キー</string>
+    <!-- 点を長押しすると隠れる -->
+    <string name="saipen_keys_hidden">次に SAI を起動するまでキーを隠しました。</string>
+    <!-- "キーを隠しました。戻すには：3本指で長押し。" -->
+    <string name="saipen_keys_hidden_by">キーを隠しました。戻すには：%s。</string>
+    <string name="saipen_keys_buttons_note">ボタン（最大 %d 個）：</string>
+    <string name="saipen_keys_kind_once">1回</string>
+    <string name="saipen_keys_kind_held">押したまま</string>
+    <string name="saipen_keys_kind_once_long">タップで1回押す（Ctrl+Z など）</string>
+    <string name="saipen_keys_kind_held_long">タップすると次のタップまで押したまま（パース定規用の Ctrl など）</string>
+    <!-- 「SAI を終了」ボタン (Shortcut.EXIT_SAI, ExitTaps) -->
+    <string name="saipen_keys_exit">SAI を終了</string>
+    <string name="saipen_keys_exit_ask">終了？</string>
+    <string name="saipen_keys_add_exit">+ SAI を終了（2回タップ）</string>
+    <string name="saipen_keys_groups_title">別々のボタングループ</string>
+    <string name="saipen_keys_group_name">グループ %1$d</string>
+    <string name="saipen_keys_group_delete">グループを削除</string>
+    <string name="saipen_keys_eye_show">SAI の上で非表示：タップで表示</string>
+    <string name="saipen_keys_eye_hide">SAI の上で表示中：タップで非表示</string>
+    <string name="saipen_keys_group_new">+ 新しいグループ</string>
+    <string name="saipen_keys_group_empty">まだボタンがありません。下から追加してください</string>
+    <string name="saipen_keys_group_add">+ ボタン…</string>
+    <string name="saipen_keys_group_add_hold_ctrl">+ Ctrl を押したまま</string>
+    <string name="saipen_keys_kbd_width">幅：狭く ← → 広く</string>
+    <string name="saipen_keys_kbd_own">⌨ キーボードボタン</string>
+    <string name="saipen_keys_main_eye">点とそのボタン</string>
+    <string name="saipen_keys_set_own">⚙ 設定ボタン</string>
+    <string name="saipen_keys_exit_own">赤い「SAI を終了」ボタン</string>
+    <string name="saipen_keys_exit_small">小</string>
+    <string name="saipen_keys_exit_medium">中</string>
+    <string name="saipen_keys_exit_large">大</string>
+    <string name="saipen_keys_no_key">なし（Ctrl / Alt / Shift のみ）</string>
+    <string name="saipen_keys_key_label">キー（タップで選択。Tab もここにあります）：</string>
+    <string name="saipen_keys_add_tab">+ Tab（SAI のパネルをすべて表示／非表示）</string>
+    <!-- SaiLocator.exeBits: 32ビットの sai2.exe -->
+    <string name="saipen_32bit">SAI Pen には 64bit 版の SAI が必要です。SYSTEMAX からダウンロードし（ファイル名の末尾が 64bit-en.zip）、展開してから「SAI を変更…」をタップしてください。</string>
+    <string name="saipen_32bit_title">この SAI は 32bit 版なので動きません</string>
+    <string name="saipen_32bit_short">（32bit、動きません）</string>
+    <!-- SAI を変更: 検索の前に確認 -->
+    <string name="saipen_change_title">SAI を変更</string>
+    <string name="saipen_change_text">SAI Pen がデバイス内を4階層まで探して、見つかった SAI をすべて一覧にできます。または自分でフォルダを選んでください：SAI のフォルダか、複数の SAI が入ったフォルダです。</string>
+    <string name="saipen_change_search">デバイスを検索</string>
+    <string name="saipen_change_folder">フォルダを選ぶ</string>
+    <!-- DeviceReadiness -->
+    <string name="saipen_ready_title_ok">描く準備ができました</string>
+    <string name="saipen_ready_title_better">描けます</string>
+    <string name="saipen_ready_title_lag">SAI が重くなるかもしれません</string>
+    <string name="saipen_ready_sub_ok">すべて問題ありません</string>
+    <plurals name="saipen_ready_sub_better">
+        <item quantity="other">改善できる点が %d つ</item>
+    </plurals>
+    <plurals name="saipen_ready_sub_lag">
+        <item quantity="other">直したほうがいい点が %d つ</item>
+    </plurals>
+    <string name="saipen_ready_details">タップで詳細</string>
+    <string name="saipen_ready_memory_name">メモリ</string>
+    <string name="saipen_ready_battery_name">バッテリー</string>
+    <string name="saipen_ready_heat_name">温度</string>
+    <string name="saipen_ready_storage_name">ストレージ</string>
+    <string name="saipen_ready_sharp_name">画面の精細さ</string>
+    <string name="saipen_ready_past_name">最近のセッション</string>
+    <string name="saipen_ready_memory_value">%2$s GB 中 %1$s GB 空き</string>
+    <string name="saipen_ready_battery_ok">通常</string>
+    <string name="saipen_ready_battery_saver">省電力モードがオン</string>
+    <string name="saipen_ready_heat_ok">低温</string>
+    <string name="saipen_ready_heat_warm">温かい、速度低下中</string>
+    <string name="saipen_ready_heat_hot">高温、速度低下</string>
+    <string name="saipen_ready_unknown">不明</string>
+    <string name="saipen_ready_storage_value">%1$s GB 空き</string>
+    <string name="saipen_ready_sharp_value">%1$d</string>
+    <string name="saipen_ready_sharp_ms">%1$d、%2$d ms</string>
+    <string name="saipen_ready_past_value">ペンから画面まで %1$d ms</string>
+    <string name="saipen_ready_past_none">何回か描いたあとに表示</string>
+    <string name="saipen_ready_memory_help">SAI が使えるメモリを増やすため、他のアプリを閉じてください。</string>
+    <string name="saipen_ready_battery_help">Android がプロセッサを遅くしています。描いている間は省電力モードをオフにしてください。</string>
+    <string name="saipen_ready_battery_open">バッテリーの設定を開く ›</string>
+    <string name="saipen_ready_heat_help">デバイスを冷ますか、ケースから出してください。</string>
+    <string name="saipen_ready_storage_help">保存やタイムラプスが失敗するかもしれません。空き容量を増やしてください。</string>
+    <string name="saipen_ready_sharp_help">このデバイスでは %1$d のほうが速く描けました（%2$d ms 対 %3$d ms）。「画面」→「画面の精細さ」にあります。</string>
+    <string name="saipen_ready_past_help">役立つかもしれないもの：「速度」（画面への描画、高速コア）と「画面」（精細さ）。</string>
+    <string name="saipen_power_saver_on">省電力モードがオンになりました。SAI の描画が遅くなるかもしれません。クイック設定でオフにできます。</string>
+    <string name="saipen_power_hot">デバイスが熱くなっています。SAI の描画が遅くなるかもしれません。休憩するかケースを外すと改善します。</string>
+    <string name="saipen_ready_background_name">バックグラウンド</string>
+    <string name="saipen_ready_background_ok">制限なし</string>
+    <string name="saipen_ready_background_restricted">制限あり</string>
+    <string name="saipen_ready_background_help">アプリを切り替えたときに Android が SAI を閉じることがあり、保存していない内容は失われます。SAI Pen の設定で「バッテリー：制限なし」を選んでください。</string>
+    <string name="saipen_ready_background_open">SAI Pen の設定を開く ›</string>
+    <string name="saipen_keys_switch_info">ここにあるものはすべて SAI の上に浮かびます：点とそのボタン、⌨、⚙、赤い「SAI を終了」、そしてグループ。\n\nオン：SAI の起動時から表示されます。オフ：ジェスチャーで表示するまで隠れています。\n\n下の目のアイコンは、それぞれひとつをすぐに隠します。\n\nどのジェスチャーで表示／非表示にするかは「ジェスチャー」で設定します。SAI の上で4本指を長押しするか、SAI Pen の画面の「ジェスチャー」からどうぞ。</string>
+    <string name="saipen_keys_main_info">SAI の上の点：タップでボタンが出ます。⋮ でドラッグ、× で閉じます。点を長押しすると隠れます。\n\n目のアイコンは点とそのボタンを隠し、下のボタンは残します。⌨、⚙、赤い「SAI を終了」、グループは表示されたままです。</string>
+    <string name="saipen_keys_kbd_info">SAI Pen のキーボードを独立したボタンに：1回タップでキーボードを表示／非表示、ドラッグでボタンを移動。幅はすぐ下で変えられます。</string>
+    <string name="saipen_keys_set_info">この設定を独立したボタンに：1回タップで SAI の上に開き、ドラッグでボタンを移動。\n\nSAI の上で4本指を長押ししても開きます。「ジェスチャー」で別のジェスチャーにこの役割を割り当てることもできます。</string>
+    <string name="saipen_keys_exit_info">「SAI を終了」を独立した赤いボタンに。最初は右上にあります。2回タップで SAI を閉じ、ドラッグでボタンを移動。</string>
+    <string name="saipen_keys_groups_info">各グループは ⋮ でドラッグして、SAI の上に別々に浮かべられます：ボタン1つ、Ctrl+Z と Ctrl+Y のようなペア、またはそれ以上（最大6つ）。キーと一緒に表示／非表示になります。目のアイコンはグループを一時的に隠し、ボタンと位置は保たれます。</string>
+    <string name="saipen_keys_info">詳しく</string>
+    <string name="saipen_pad_input">タブレットのキーボード（どの言語でも）。長押しでキーボードの一覧</string>
+</resources>

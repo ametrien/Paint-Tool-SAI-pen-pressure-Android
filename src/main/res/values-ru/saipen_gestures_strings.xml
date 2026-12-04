@@ -43,4 +43,9 @@
     <string name="saipen_action_kind_held_pen">Зажата, пока перо рисует (как клавиша инструмента)</string>
     <string name="saipen_gestures_done">Готово</string>
     <string name="saipen_gestures_hold_note">Во время рисования подержите четыре пальца неподвижно, чтобы поменять их прямо поверх SAI.</string>
+
+    <string name="saipen_gesture_three_hold">Три пальца неподвижно</string>
+    <string name="saipen_action_pad_keyboard">Показать или скрыть клавиатуру SAI Pen</string>
+    <string name="saipen_action_bring_back">Вернуть SAI на весь экран</string>
+    <string name="saipen_gestures_cancel">Отмена</string>
 </resources>

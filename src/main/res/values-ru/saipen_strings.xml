@@ -61,10 +61,10 @@
     <string name="saipen_tip_keys">Совет: задержите три пальца на экране, чтобы показать или спрятать кнопки на экране.</string>
     <string name="saipen_tip_keyboard_any">Совет: открыть клавиатуру и закрыть её снова: %1$s.</string>
     <string name="saipen_tip_keys_any">Совет: показать или спрятать кнопки на экране: %1$s.</string>
-    <string name="saipen_tip_change_gestures">А вы знали? Задержите четыре пальца над SAI, даже посреди рисунка, — откроются настройки SAI Pen: что делает каждый жест, экранные клавиши и их кнопки. В «Жестах» это можно поручить и другому жесту.</string>
-    <string name="saipen_tip_change_gestures_also">А вы знали? Задержите четыре пальца над SAI, даже посреди рисунка, — откроются настройки SAI Pen: что делает каждый жест, экранные клавиши и их кнопки. Сейчас их открывает ещё и %1$s.</string>
+    <string name="saipen_tip_change_gestures">А вы знали? Задержите четыре пальца над SAI, даже посреди рисунка, - откроются настройки SAI Pen: что делает каждый жест, экранные клавиши и их кнопки. В «Жестах» это можно поручить и другому жесту.</string>
+    <string name="saipen_tip_change_gestures_also">А вы знали? Задержите четыре пальца над SAI, даже посреди рисунка, - откроются настройки SAI Pen: что делает каждый жест, экранные клавиши и их кнопки. Сейчас их открывает ещё и %1$s.</string>
     <string name="saipen_tip_settings">А вы знали? Жесты, клавиши на экране и нажим пера можно поменять кнопками на экране SAI Pen («Жесты», «Клавиши», «Перо»), перед запуском SAI.</string>
-    <string name="saipen_tip_drives">А вы знали? В SAI F: — ваши рисунки, G: — галерея, D: — «Загрузки», E: — вся память, H:, I:, … — SD-карты и USB-диски (обычно только открыть). На C: не сохраняйте.</string>
+    <string name="saipen_tip_drives">А вы знали? В SAI F: - ваши рисунки, G: - галерея, D: - «Загрузки», E: - вся память, H:, I:, … - SD-карты и USB-диски (обычно только открыть). На C: не сохраняйте.</string>
     <string name="saipen_starting_wine">SAI запускается, %1$d с</string>
     <string name="saipen_starting_wine_first">SAI запускается, %1$d с. Первый запуск дольше.</string>
     <string name="saipen_starting_drawing">SAI рисует окно, %1$d с</string>
@@ -167,8 +167,8 @@
     <string name="saipen_tools_linework">Для слоёв линий (linework)</string>
     <string name="saipen_tools_shape">Для слоёв фигур (shape)</string>
     <string name="saipen_preview_none">Пока ничего нет.</string>
-    <string name="saipen_licence_info_title">SAI Pen бесплатный, SAI — нет</string>
-    <string name="saipen_licence_info_text">SAI Pen бесплатный, с открытым кодом: фанатский проект, сделанный с любовью. Его делает не SYSTEMAX, и SAI в нём нет.\n\nPaintTool SAI — программа SYSTEMAX. Без лицензии она работает как пробная версия: рисовать можно, а сохранять и открывать файлы нельзя. Чтобы сохранять рисунки, купите лицензию SAI у SYSTEMAX (один платёж, без подписки). Так вы ещё и поддерживаете тех, кто делает SAI, чтобы она становилась лучше.\n\nУже есть лицензия для компьютера? Покупать заново не нужно: сделайте на systemax.jp сертификат для System ID этого устройства (в SAI: Other, System ID).</string>
+    <string name="saipen_licence_info_title">SAI Pen бесплатный, SAI - нет</string>
+    <string name="saipen_licence_info_text">SAI Pen бесплатный, с открытым кодом: фанатский проект, сделанный с любовью. Его делает не SYSTEMAX, и SAI в нём нет.\n\nPaintTool SAI - программа SYSTEMAX. Без лицензии она работает как пробная версия: рисовать можно, а сохранять и открывать файлы нельзя. Чтобы сохранять рисунки, купите лицензию SAI у SYSTEMAX (один платёж, без подписки). Так вы ещё и поддерживаете тех, кто делает SAI, чтобы она становилась лучше.\n\nУже есть лицензия для компьютера? Покупать заново не нужно: сделайте на systemax.jp сертификат для System ID этого устройства (в SAI: Other, System ID).</string>
     <string name="saipen_brushes_replace_q">Это целая папка настроек SAI с компьютера или другого устройства. Её инструменты, пресеты, кисти и текстуры заменят те, что есть в SAI на этом устройстве.\n\nНынешние сохранятся в Documents/SYSTEMAX Software Development/SAIv2, в папке %1$s.</string>
     <string name="saipen_brushes_replace">Заменить</string>
     <string name="saipen_brushes_adding">Добавляю в SAI: %1$d из %2$d</string>
@@ -513,9 +513,9 @@
     <string name="saipen_home_fade">Плавный переход из «Запуск SAI» в SAI, когда он готов</string>
     <string name="saipen_home_tap_page_note">Выключено: нажатие на рисунок сразу открывает его в SAI. Включено: сначала открывается его страница, как во «Всех рисунках», с таймлапсом и кнопкой «Открыть в SAI».</string>
     <string name="saipen_tl_space_info_title">Место для кадров</string>
-    <string name="saipen_tl_space_info_text">Пока вы рисуете, кадры таймлапса хранятся на планшете. Когда они доходят до этого размера, каждый второй кадр выбрасывается, и таймлапс по-прежнему охватывает весь рисунок, просто реже.\n\nМаксимум — четверть свободного места, не меньше 2 ГБ и не больше 20 ГБ, чтобы кадры никогда не заполнили планшет.\n\nСейчас свободно %1$s, значит максимум %2$s. «Авто» всегда берёт максимум и меняется вместе со свободным местом.\n\nКогда видео готово, кадры удаляются.</string>
+    <string name="saipen_tl_space_info_text">Пока вы рисуете, кадры таймлапса хранятся на планшете. Когда они доходят до этого размера, каждый второй кадр выбрасывается, и таймлапс по-прежнему охватывает весь рисунок, просто реже.\n\nМаксимум - четверть свободного места, не меньше 2 ГБ и не больше 20 ГБ, чтобы кадры никогда не заполнили планшет.\n\nСейчас свободно %1$s, значит максимум %2$s. «Авто» всегда берёт максимум и меняется вместе со свободным местом.\n\nКогда видео готово, кадры удаляются.</string>
     <string name="saipen_drives_info_title">Диски в SAI</string>
-    <string name="saipen_drives_info_text">В окнах «Открыть» и «Сохранить» в SAI:\n\nF: — Documents/SAI Drawings. Сохраняйте сюда: что здесь лежит, видно на стартовом экране и во «Всех рисунках».\nD: — Загрузки (Download).\nE: — вся память планшета.\nG: — галерея: фото и скриншоты для референсов.\nS: — папка, где лежит сам SAI.\nH:, I:, … — SD-карты и USB-диски (например, внешний SSD), каждый, что подключён при запуске SAI. Подключённый позже появится после следующего запуска SAI; буквы идут в том порядке, в каком их перечисляет Android.\n\nС SD-карт и USB-дисков SAI может открывать рисунки, но сохранять туда Android на большинстве планшетов не даёт. Сохраняйте на F: и потом копируйте файл.\n\n%1$s</string>
+    <string name="saipen_drives_info_text">В окнах «Открыть» и «Сохранить» в SAI:\n\nF: - Documents/SAI Drawings. Сохраняйте сюда: что здесь лежит, видно на стартовом экране и во «Всех рисунках».\nD: - Загрузки (Download).\nE: - вся память планшета.\nG: - галерея: фото и скриншоты для референсов.\nS: - папка, где лежит сам SAI.\nH:, I:, … - SD-карты и USB-диски (например, внешний SSD), каждый, что подключён при запуске SAI. Подключённый позже появится после следующего запуска SAI; буквы идут в том порядке, в каком их перечисляет Android.\n\nС SD-карт и USB-дисков SAI может открывать рисунки, но сохранять туда Android на большинстве планшетов не даёт. Сохраняйте на F: и потом копируйте файл.\n\n%1$s</string>
     <string name="saipen_drives_info_none">Сейчас SD-карты и USB-диски не подключены.</string>
     <string name="saipen_drives_info_some">Сейчас подключено SD-карт и USB-дисков: %1$d.</string>
 
@@ -559,4 +559,85 @@
     <string name="saipen_map_cards">SD-карты и USB-накопители: открывать с них, сохранять на F:</string>
     <string name="saipen_map_c">Только внутри приложения: сюда не сохраняйте</string>
     <string name="saipen_map_more">SD-карты и USB-накопители получают буквы H:, I: и дальше, каждый, что подключён при запуске SAI. SAI может открывать с них рисунки, но на большинстве планшетов Android не даёт туда сохранять: сохраните на F: и потом скопируйте файл.\n\nC: находится внутри SAI Pen. Файловый менеджер его не видит, главный экран и «Все рисунки» не показывают, что там лежит, а удаление SAI Pen стирает его. «Сохранить как» в SAI открывается на C:, поэтому туда легко сохранить по ошибке: когда SAI закрывается, рисунки из C:\\users\\xuser и его папок Desktop, Documents и Pictures копируются на F: (Documents/SAI Drawings). Рисунки из других мест на C: - нет.</string>
+
+    <!-- ядра, которые видит SAI -->
+    <string name="saipen_processors">Ядра, которые видит SAI</string>
+    <string name="saipen_processors_value_all">Все</string>
+    <string name="saipen_processors_fast">%1$d, быстрые ядра этого устройства (рекомендуется)</string>
+    <string name="saipen_processors_all">Все %1$d, как по умолчанию в SAI</string>
+    <string name="saipen_processors_all_recommended">Все %1$d (рекомендуется: медленных ядер на этом устройстве нет)</string>
+    <string name="saipen_processors_what">SAI делит каждый штрих на части, по одной на каждое ядро, которое видит. Если он видит только быстрые ядра, каждая часть может идти на быстром. Если SAI 10 секунд подряд занимает все ядра, какие может (например, оба из 2), ему может не хватить сил ответить вам. Тогда SAI Pen пускает его на все ядра устройства, пока он не успокоится, чтобы он снова мог отвечать.\n\nИзменение начнёт работать при следующем запуске SAI.</string>
+    <string name="saipen_processors_cores">Ядра этого устройства (%1$d) по силе: %2$d быстрых (зелёные), %3$d медленнее (жёлтые).</string>
+    <string name="saipen_processors_cores_alike">Ядра этого устройства (%1$d) по силе: ни одно не намного медленнее.</string>
+    <string name="saipen_processors_cores_pct">Ядра этого устройства (%1$d) по силе (самое быстрое - 100%%): %2$d быстрых (зелёные), %3$d медленнее (жёлтые).</string>
+    <string name="saipen_processors_cores_alike_pct">Ядра этого устройства (%1$d) по силе (самое быстрое - 100%%): ни одно не намного медленнее.</string>
+    <string name="saipen_processors_ghz">%1$.1f ГГц</string>
+    <string name="saipen_processors_info_title">Ядра, которые видит SAI</string>
+    <string name="saipen_processors_info_device">На этом устройстве быстрых ядер: %1$d, медленнее: %2$d.</string>
+    <string name="saipen_processors_info_device_none">SAI Pen не находит на этом устройстве медленных ядер, поэтому SAI может видеть их все.</string>
+    <string name="saipen_processors_info_text">SAI делит каждый штрих на части, по одной на каждое ядро, которое видит, и штрих готов, только когда готова самая медленная часть. %1$s Если SAI видит все ядра, некоторые части идут на медленных, и краска ждёт их. Если он видит столько ядер, сколько быстрых, «Быстрые ядра: Рисование» ставит каждую часть на быстрое.\n\nВ тесте на Galaxy Tab S6 Lite SAI тогда нужно было примерно на 30%% меньше процессора на те же штрихи, и краска догоняла перо быстрее. Как SAI выглядит и рисует, не меняется.\n\nВ SAI есть такая же настройка: Other > Options > Environment, CPU Cores Assignment C и Number of CPU Cores Used. SAI Pen делает это здесь, чтобы вам не пришлось. Используйте что-то одно: пока здесь выбрано число, оставьте в SAI вариант A, как по умолчанию. Чтобы пользоваться настройкой самого SAI, выберите здесь «Все».\n\nИзменение начнёт работать при следующем запуске SAI.</string>
+
+    <!-- что есть в SAI -->
+    <string name="saipen_browse_all">Все кисти, текстуры и настройки</string>
+    <string name="saipen_in_sai">В SAI</string>
+    <string name="saipen_in_sai_intro">Что лежит в папке настроек SAI на этом устройстве. Нажмите на плитку, чтобы посмотреть.</string>
+    <string name="saipen_in_sai_close">Закрыть</string>
+    <string name="saipen_in_sai_search">Поиск по названию</string>
+    <string name="saipen_in_sai_own_format">SAI хранит их содержимое в своём формате: откройте SAI, чтобы посмотреть.</string>
+    <string name="saipen_kind_swatches">Образцы цветов</string>
+    <string name="saipen_also_in_settings">Ещё в настройках</string>
+    <string name="saipen_also_note">Это переносится вместе с настройками с ПК.</string>
+    <string name="saipen_extra_scratch_pads">Черновики</string>
+    <string name="saipen_extra_colour_history">История цветов</string>
+    <string name="saipen_extra_skin">Цвета интерфейса</string>
+    <string name="saipen_extra_settings">Настройки SAI</string>
+    <string name="saipen_extra_backups">Резервные копии SAI</string>
+    <plurals name="saipen_extra_backups_where">
+        <item quantity="one">bak, %d папка</item>
+        <item quantity="few">bak, %d папки</item>
+        <item quantity="many">bak, %d папок</item>
+        <item quantity="other">bak, %d папки</item>
+    </plurals>
+    <string name="saipen_open_stats">Статистика</string>
+    <string name="saipen_stats_exported">Статистика рисования сохранена</string>
+    <string name="saipen_stats_export_failed">Не удалось сохранить статистику рисования</string>
+
+    <!-- карточки главного экрана -->
+    <string name="saipen_section_drawing">Ваше рисование</string>
+    <string name="saipen_stat_today">Сегодня</string>
+    <string name="saipen_stat_week">7 дней</string>
+    <string name="saipen_stat_streak">Подряд</string>
+    <string name="saipen_section_drawings">Рисунки</string>
+    <string name="saipen_drawings_short">В SAI сохраняйте на диск F:. На планшете это Документы/SAI Drawings.</string>
+    <string name="saipen_recent_open">Открыть %1$s в SAI</string>
+    <string name="saipen_recent_not_ready">SAI ещё не готов</string>
+    <string name="saipen_section_brushes">Кисти и текстуры</string>
+    <string name="saipen_section_licence">Лицензия SAI</string>
+    <string name="saipen_section_timelapse">Таймлапс</string>
+    <string name="saipen_section_settings">Настройки</string>
+    <string name="saipen_sharpness_title">Чёткость экрана</string>
+    <string name="saipen_palm_title">Защита от ладони</string>
+    <string name="saipen_palm_on">Включено %1$d из 3</string>
+    <string name="saipen_under_minute_short">&lt;1 мин</string>
+    <string name="saipen_timelapse_note">Сохранение кадров отнимает часть сил устройства, поэтому во время записи рисование может быть чуть медленнее, сильнее всего с вариантом «после каждого штриха».</string>
+
+    <!-- SAI в прошлый раз закрылся не сам (SaiEnded, SaiEndedNotice) -->
+    <string name="saipen_ended_title">В прошлый раз SAI закрылся не сам</string>
+    <string name="saipen_ended_low_memory">Android закрыл SAI Pen, чтобы освободить память для других приложений, пока SAI был открыт.</string>
+    <string name="saipen_ended_background">Android закрыл SAI, пока SAI Pen был в фоне, после того как вы переключились на другое приложение.</string>
+    <string name="saipen_ended_swiped">SAI Pen смахнули из недавних приложений (или остановили в Настройках), пока SAI был открыт. В следующий раз закрывайте SAI его красным ✕ или через File > Exit.</string>
+    <string name="saipen_ended_sai_crashed">Сам SAI остановился с ошибкой, пока был открыт (код ошибки %1$s). Простите! Если это повторится, напишите мне, пожалуйста: «Ещё», «Сообщить о проблеме» на этом экране покажет, что прислать.</string>
+    <string name="saipen_ended_crashed">SAI Pen остановился с ошибкой, пока SAI был открыт. Простите! Если это повторится, напишите мне, пожалуйста: «Ещё», «Сообщить о проблеме» на этом экране покажет, что прислать.</string>
+    <string name="saipen_ended_updated">Новый SAI Pen установили, пока SAI был открыт, а установка сразу закрывает SAI. В следующий раз сохраните рисунок и закройте SAI перед обновлением.</string>
+    <string name="saipen_ended_restarted">Устройство выключили или перезагрузили, пока SAI был открыт.</string>
+    <string name="saipen_ended_unknown">SAI Pen закрылся, пока SAI был открыт, скорее всего Android освобождал память.</string>
+    <string name="saipen_ended_lost">Несохранённое в SAI пропало, как и настройки SAI, изменённые после его запуска (новые инструменты, расположение панелей): SAI сохраняет их, только когда закрывается сам.</string>
+    <string name="saipen_ended_battery_help">Что помогает: в настройках Android для SAI Pen «Батарея: Без ограничений», и SAI Pen не должен быть в списках спящих приложений. Закрывайте другие приложения перед рисованием. Сохраняйтесь почаще.</string>
+    <string name="saipen_ended_open_app_settings">Настройки SAI Pen</string>
+
+    <!-- Сообщить о проблеме (BugReport) -->
+    <string name="saipen_report">Сообщить о проблеме</string>
+    <string name="saipen_report_intro">Вставьте это в своё сообщение (на Reddit или GitHub): устройство, настройки SAI Pen и SAI и то, как быстро рисовал SAI. Лицензии, System ID и названий файлов здесь нет, и ничего не отправляется: текст только копируется.</string>
+    <string name="saipen_report_copy">Копировать</string>
+    <string name="saipen_report_copied">Скопировано. Вставьте это в своё сообщение.</string>
 </resources>

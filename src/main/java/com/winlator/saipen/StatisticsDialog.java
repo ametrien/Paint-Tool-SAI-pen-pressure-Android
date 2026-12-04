@@ -18,6 +18,8 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import com.winlator.R;
+
 import java.time.LocalDate;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
@@ -43,9 +45,10 @@ final class StatisticsDialog {
     static final int TEXT3 = 0xFF6E7378, LINE = 0x22FFFFFF;
 
     private enum Page { DAYS, HOURS, WEEKDAYS, CALENDAR }
-    private enum Period { WEEK(7, "Week"), MONTH(30, "Month"), YEAR(365, "Year"), ALL(0, "All time");
-        final int days; final String label;
-        Period(int days, String label) { this.days = days; this.label = label; }
+    private enum Period { WEEK(7, R.string.saipen_st_week), MONTH(30, R.string.saipen_st_month),
+                          YEAR(365, R.string.saipen_st_year), ALL(0, R.string.saipen_st_all_time);
+        final int days; final int label;
+        Period(int days, int label) { this.days = days; this.label = label; }
     }
 
     private final Activity activity;
@@ -105,18 +108,17 @@ final class StatisticsDialog {
         // Header: title on the left, close on the right.
         LinearLayout head = new LinearLayout(activity);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        TextView title = text(24, true, TEXT); title.setText(drawing == null ? "Statistics" : drawing);
+        TextView title = text(24, true, TEXT); title.setText(drawing == null ? s(R.string.saipen_st_title) : drawing);
         title.setSingleLine(); title.setEllipsize(TextUtils.TruncateAt.END);
         head.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView close = pill("Close", false); close.setOnClickListener(v -> dialog.dismiss());
+        TextView close = pill(s(R.string.saipen_close), false); close.setOnClickListener(v -> dialog.dismiss());
         head.addView(close);
         root.addView(head);
         TextView intro = text(13, false, TEXT2);
-        intro.setText(drawing == null ? "Counted while SAI is in front, whether or not you record."
-            : "This drawing only: counted while SAI showed it, since SAI Pen 0.5.0.");
+        intro.setText(s(drawing == null ? R.string.saipen_st_intro : R.string.saipen_st_intro_drawing));
         root.addView(intro, lp(-1, -2, 0, 2, 0, 16));
 
-        for (Period p : Period.values()) addSegment(periods, p.label, p, p == period, () -> { period = p; refresh(); });
+        for (Period p : Period.values()) addSegment(periods, s(p.label), p, p == period, () -> { period = p; refresh(); });
         root.addView(periods, lp(-1, -2, 0, 0, 0, 10));
 
         yearBox.setGravity(Gravity.CENTER);
@@ -127,8 +129,8 @@ final class StatisticsDialog {
         root.addView(yearBox, lp(-1, -2, 0, 0, 0, 10));
 
         GridLayout grid = new GridLayout(activity); grid.setColumnCount(2);
-        String[] names = drawing == null ? new String[] {"TOTAL", "DAYS DRAWN", "AVERAGE DAY", "STREAK"}
-                                         : new String[] {"TOTAL", "DAYS DRAWN", "AVERAGE DAY", "LAST DRAWN"};
+        String[] names = {s(R.string.saipen_st_total), s(R.string.saipen_st_days_drawn), s(R.string.saipen_st_average_day),
+                          s(drawing == null ? R.string.saipen_st_streak : R.string.saipen_st_last_drawn)};
         for (int i = 0; i < 4; i++) {
             LinearLayout card = new LinearLayout(activity); card.setOrientation(LinearLayout.VERTICAL);
             card.setBackground(round(SURFACE, 14)); card.setPadding(dp(14), dp(12), dp(14), dp(12));
@@ -145,7 +147,8 @@ final class StatisticsDialog {
 
         LinearLayout chartCard = new LinearLayout(activity); chartCard.setOrientation(LinearLayout.VERTICAL);
         chartCard.setBackground(round(SURFACE, 14)); chartCard.setPadding(dp(12), dp(12), dp(12), dp(12));
-        String[] labels = {"Days", "Hours", "Weekdays", "Calendar"};
+        String[] labels = {s(R.string.saipen_st_days), s(R.string.saipen_st_hours), s(R.string.saipen_st_weekdays),
+                           s(R.string.saipen_st_calendar)};
         for (int i = 0; i < labels.length; i++) {
             Page pg = Page.values()[i];
             addSegment(pages, labels[i], pg, pg == page, () -> { page = pg; refresh(); });
@@ -156,10 +159,10 @@ final class StatisticsDialog {
 
         root.addView(footer, lp(-1, -2, 0, 0, 0, 4));
         TextView note = text(12, false, TEXT3);
-        note.setText("Short pauses count as drawing. A pause over a minute is a break.");
+        note.setText(s(R.string.saipen_st_note));
         root.addView(note);
         if (exporter != null) {
-            TextView export = pill("Export CSV…", true);
+            TextView export = pill(s(R.string.saipen_st_export), true);
             export.setOnClickListener(v -> exporter.export(drawing == null ? DrawingStats.csv(days)
                                                                            : DrawingDays.csv(drawing, days, earlierSeconds)));
             root.addView(export, lp(-2, -2, 0, 16, 0, 0));
@@ -197,27 +200,29 @@ final class StatisticsDialog {
         // Days before counting began are not days off: "2 of 2", not "2 of 325".
         int span = DrawingStats.countedDays(days, from, to, today), drawn = 0;
         for (LocalDate d = from; !d.isAfter(to); d = d.plusDays(1)) if (get(d).strokes > 0) drawn++;
-        card(0, duration(sum.activeSeconds), strokes(sum.strokes));
+        card(0, duration(activity, sum.activeSeconds), strokes(sum.strokes));
         if (drawing == null) {
-            card(1, drawn + " of " + span, drawn == 0 ? "No strokes yet" : "days with drawing");
-            card(2, duration(span == 0 ? 0 : sum.activeSeconds / span), "including days off");
+            card(1, s(R.string.saipen_st_n_of, drawn, span), s(drawn == 0 ? R.string.saipen_st_no_strokes : R.string.saipen_st_days_with_drawing));
+            card(2, duration(activity, span == 0 ? 0 : sum.activeSeconds / span), s(R.string.saipen_st_including_off));
             int streak = DrawingStats.streak(days, today);
-            card(3, streak + (streak == 1 ? " day" : " days"), "current run");
+            card(3, plural(R.plurals.saipen_st_days_n, streak), s(R.string.saipen_st_current_run));
         }
         else {
             /* a drawing has days on it and days on other things, not days off */
-            card(1, drawn + (drawn == 1 ? " day" : " days"), drawn == 0 ? "No strokes yet" : "with work on it");
-            card(2, duration(drawn == 0 ? 0 : sum.activeSeconds / drawn), "on a day worked on it");
+            card(1, plural(R.plurals.saipen_st_days_n, drawn), s(drawn == 0 ? R.string.saipen_st_no_strokes : R.string.saipen_st_with_work));
+            card(2, duration(activity, drawn == 0 ? 0 : sum.activeSeconds / drawn), s(R.string.saipen_st_on_a_day));
             LocalDate last = last(days);
             card(3, last == null ? "—" : StatsChartView.shortDate(last),
-                 last == null ? "" : last.equals(today) ? "today" : (today.toEpochDay() - last.toEpochDay()) + " days ago");
+                 last == null ? "" : last.equals(today) ? s(R.string.saipen_st_today)
+                 : plural(R.plurals.saipen_st_days_ago, (int) (today.toEpochDay() - last.toEpochDay())));
         }
         chart.set(days, page, from, to, year);
         DrawingStats.Day all = DrawingStats.total(days);
-        String earlier = earlierSeconds > 0 ? " · " + duration(earlierSeconds) + " before days were kept" : "";
-        footer.setText(all.strokes == 0 && earlierSeconds == 0 ? "Nothing counted yet. Draw in SAI and it will show up here."
-            : all.strokes == 0 ? "Earlier: " + duration(earlierSeconds) + ", from before days were kept."
-            : "All time: " + duration(all.activeSeconds) + " · " + strokes(all.strokes) + " · since " + first(days, today) + earlier);
+        String earlier = earlierSeconds > 0 ? s(R.string.saipen_st_earlier_suffix, duration(activity, earlierSeconds)) : "";
+        footer.setText(all.strokes == 0 && earlierSeconds == 0 ? s(R.string.saipen_st_nothing)
+            : all.strokes == 0 ? s(R.string.saipen_st_earlier, duration(activity, earlierSeconds))
+            : s(R.string.saipen_st_all_footer, duration(activity, all.activeSeconds), strokes(all.strokes),
+                StatsChartView.longDate(first(days, today)), earlier));
     }
 
     private void card(int i, String value, String detail) { cardValue[i].setText(value); cardDetail[i].setText(detail); }
@@ -274,8 +279,14 @@ final class StatisticsDialog {
         }
         return last;
     }
-    private static String duration(double seconds) { int m = (int) (seconds / 60); return m < 60 ? m + " min" : m / 60 + " h" + (m % 60 == 0 ? "" : " " + m % 60 + " min"); }
-    private static String strokes(int n) { return String.format(Locale.getDefault(), "%,d stroke%s", n, n == 1 ? "" : "s"); }
+    private static String duration(android.content.Context c, double seconds) {
+        int m = (int) (seconds / 60);
+        return m < 60 ? c.getString(R.string.saipen_stats_min, m) : m % 60 == 0 ? c.getString(R.string.saipen_stats_h, m / 60)
+            : c.getString(R.string.saipen_stats_h_min, m / 60, m % 60);
+    }
+    private String strokes(int n) { return activity.getResources().getQuantityString(R.plurals.saipen_st_strokes, n, n); }
+    private String s(int id, Object... args) { return args.length == 0 ? activity.getString(id) : activity.getString(id, args); }
+    private String plural(int id, int n) { return activity.getResources().getQuantityString(id, n, n); }
     private TextView text(int size, boolean bold, int color) {
         TextView v = new TextView(activity); v.setTextSize(size); v.setTextColor(color);
         if (bold) v.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
@@ -326,20 +337,20 @@ final class StatisticsDialog {
             if (page == Page.HOURS) {
                 values = new double[24];
                 for (DrawingStats.Day d : range()) if (d.hourly != null) for (int i = 0; i < 24; i++) values[i] += d.hourly[i];
-                title = "BY HOUR OF DAY";
+                title = getContext().getString(R.string.saipen_st_by_hour);
             }
             else if (page == Page.WEEKDAYS) {
                 values = new double[7]; int[] n = new int[7];
                 for (LocalDate d = from; !d.isAfter(to); d = d.plusDays(1)) { int i = d.getDayOfWeek().getValue() - 1; values[i] += get(d).activeSeconds; n[i]++; }
                 for (int i = 0; i < 7; i++) if (n[i] > 0) values[i] /= n[i];
-                title = "AVERAGE BY DAY OF WEEK";
+                title = getContext().getString(R.string.saipen_st_by_weekday);
             }
             else {
                 int n = (int) (to.toEpochDay() - from.toEpochDay() + 1), buckets = Math.min(31, n);
                 values = new double[buckets];
                 for (int i = 0; i < n; i++) values[(int) ((long) i * buckets / n)] += get(from.plusDays(i)).activeSeconds;
                 highlight = buckets - 1;
-                title = n <= 31 ? "DRAWING TIME BY DAY" : "DRAWING TIME";
+                title = getContext().getString(n <= 31 ? R.string.saipen_st_by_day : R.string.saipen_st_time);
             }
             label(c, title, dp(4), dp(14), 11, TEXT2, true, Paint.Align.LEFT);
 
@@ -352,11 +363,11 @@ final class StatisticsDialog {
             for (int k = 0; k <= 3; k++) {
                 float y = bottom - (bottom - plotTop) * k / 3f;
                 p.setColor(k == 0 ? 0x44FFFFFF : LINE); c.drawRect(left, y - .5f, left + width, y + .5f, p);
-                label(c, k == 0 ? "0" : duration(top * k / 3), left - dp(8), y + dp(4), 10, TEXT3, false, Paint.Align.RIGHT);
+                label(c, k == 0 ? "0" : duration(getContext(), top * k / 3), left - dp(8), y + dp(4), 10, TEXT3, false, Paint.Align.RIGHT);
             }
 
             if (max <= 0) {
-                label(c, "No drawing in this period", left + width / 2, (plotTop + bottom) / 2, 13, TEXT3, false, Paint.Align.CENTER);
+                label(c, getContext().getString(R.string.saipen_st_none_in_period), left + width / 2, (plotTop + bottom) / 2, 13, TEXT3, false, Paint.Align.CENTER);
             }
             float bw = Math.max(dp(2), Math.min(values.length <= 7 ? dp(36) : dp(20), slot * .62f)), rad = Math.min(dp(4), bw / 2);
             for (int i = 0; i < values.length; i++) {
@@ -378,13 +389,13 @@ final class StatisticsDialog {
             }
             else {
                 label(c, shortDate(from), left, ly, 10, TEXT3, false, Paint.Align.LEFT);
-                label(c, "Today", left + width, ly, 10, TEXT3, false, Paint.Align.RIGHT);
+                label(c, getContext().getString(R.string.saipen_st_today_axis), left + width, ly, 10, TEXT3, false, Paint.Align.RIGHT);
             }
         }
 
         private void calendar(Canvas c) {
             int w = getWidth(), cols = columns(w); float cell = cell(w), gap = Math.max(1, cell * .14f);
-            label(c, "EVERY DAY OF " + year, dp(4), dp(14), 11, TEXT2, true, Paint.Align.LEFT);
+            label(c, getContext().getString(R.string.saipen_st_every_day_of, year), dp(4), dp(14), 11, TEXT2, true, Paint.Align.LEFT);
             float monthW = 7 * cell, colGap = cols > 1 ? (w - cols * monthW) / (cols - 1) : 0;
             LocalDate today = LocalDate.now();
             for (int m = 1; m <= 12; m++) {
@@ -410,7 +421,10 @@ final class StatisticsDialog {
                 }
             }
             // Legend with swatches, like the Mac.
-            String[] names = {"None", "< 30 min", "30–60 min", "1–2 h", "2 h +"};
+            android.content.Context x = getContext();
+            String[] names = {x.getString(R.string.saipen_st_legend_none), "< " + x.getString(R.string.saipen_stats_min, 30),
+                "30–" + x.getString(R.string.saipen_stats_min, 60), "1–" + x.getString(R.string.saipen_stats_h, 2),
+                x.getString(R.string.saipen_stats_h, 2) + " +"};
             float lx = 0, ly = getHeight() - dp(10), sw = dp(11);
             p.setTextSize(dp(10));
             for (int i = 0; i < 5; i++) {
@@ -443,7 +457,13 @@ final class StatisticsDialog {
             for (double s : steps) if (max <= s) return s;
             double h = Math.ceil(max / (3 * 3600)) * 3 * 3600; return h;
         }
-        private static String shortDate(LocalDate d) { return d.getDayOfMonth() + " " + d.getMonth().getDisplayName(TextStyle.SHORT, Locale.getDefault()); }
+        /** "4 Dec", "4 дек.", "12月4日": the device language's own order. */
+        private static String shortDate(LocalDate d) { return pattern(d, "dMMM"); }
+        private static String longDate(LocalDate d) { return pattern(d, "dMMMyyyy"); }
+        private static String pattern(LocalDate d, String skeleton) {
+            Locale l = Locale.getDefault();
+            return java.time.format.DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(l, skeleton), l).format(d);
+        }
         private List<DrawingStats.Day> range() { List<DrawingStats.Day> out = new ArrayList<>(); for (LocalDate d = from; !d.isAfter(to); d = d.plusDays(1)) out.add(get(d)); return out; }
         private DrawingStats.Day get(LocalDate d) { DrawingStats.Day x = days.get(d.toString()); return x == null ? new DrawingStats.Day() : x; }
         private int dp(int n) { return (int) (n * getResources().getDisplayMetrics().density + .5f); }

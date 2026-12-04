@@ -63,8 +63,16 @@ import java.util.Map;
  */
 final class BrowseDialog implements BrowseThumbs.Listener {
     static final int ALL = 0, TOOLS = 1, BRUSH_TEX = 2, PAPER = 3, SHAPES = 4, SCATTER = 5, COLOURS = 6, SETTINGS = 7;
-    private static final String[] CHIPS = {"All", "Tools", "Brush textures", "Paper", "Brush shapes", "Scatter", "Colours", "Settings"};
-    private static final String[] KIND_ONE = {"Brush texture", "Paper texture", "Brush shape", "Scatter shape"};
+    private static final int[] CHIPS = {R.string.saipen_bd_chip_all, R.string.saipen_bd_chip_tools,
+        R.string.saipen_bd_chip_brush_textures, R.string.saipen_bd_chip_paper, R.string.saipen_bd_chip_brush_shapes,
+        R.string.saipen_bd_chip_scatter, R.string.saipen_bd_chip_colours, R.string.saipen_bd_chip_settings};
+    private static final int[] SEARCH = {R.string.saipen_bd_search_all, R.string.saipen_bd_search_tools,
+        R.string.saipen_bd_search_brush_textures, R.string.saipen_bd_search_paper, R.string.saipen_bd_search_brush_shapes,
+        R.string.saipen_bd_search_scatter};
+    private static final int[] KIND_ONE = {R.string.saipen_bd_brush_texture, R.string.saipen_bd_paper_texture,
+        R.string.saipen_bd_brush_shape, R.string.saipen_bd_scatter_shape};
+    private static final int[] SHAPE_NAMES = {R.string.saipen_bd_shape_line, R.string.saipen_bd_shape_s_curve,
+        R.string.saipen_bd_shape_heart};
     private static final int SHELF = 12;
 
     private static final int BG = StatisticsDialog.BG, SURFACE = StatisticsDialog.SURFACE,
@@ -164,7 +172,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         root.setGravity(Gravity.CENTER);
         ProgressBar spin = new ProgressBar(a);
         root.addView(spin, lp(-2, -2, 0, 0, 0, 12));
-        TextView t = text(15, false, TEXT2); t.setText("Reading SAI's settings folder…");
+        TextView t = text(15, false, TEXT2); t.setText(s(R.string.saipen_bd_reading));
         root.addView(t);
         swap(root);
     }
@@ -199,7 +207,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
     private void topPage(int page) {
         currentPage = page;
         boolean search = page != COLOURS && page != SETTINGS;
-        frame("Brushes and textures", page, search);
+        frame(s(R.string.saipen_bd_title), page, search);
         fillBody(page);
     }
 
@@ -229,13 +237,13 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         head.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
         TextView i = pill("i", false); i.setOnClickListener(v -> info.run());
         head.addView(i, lp(-2, -2, 8, 0, 8, 0));
-        TextView close = pill("Close", false); close.setOnClickListener(v -> dialog.dismiss());
+        TextView close = pill(s(R.string.saipen_close), false); close.setOnClickListener(v -> dialog.dismiss());
         head.addView(close);
         root.addView(head, lp(-1, -2, 0, 0, 0, 10));
 
         if (search) {
             EditText s = new EditText(a);
-            s.setHint(page == ALL ? "Search tools, textures and shapes" : "Search " + CHIPS[page].toLowerCase(Locale.ROOT));
+            s.setHint(s(SEARCH[page]));
             s.setSingleLine();
             s.setText(query);
             s.setTextColor(TEXT); s.setHintTextColor(TEXT3); s.setTextSize(15);
@@ -255,7 +263,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
             for (int c = 0; c < CHIPS.length; c++) {
                 final int to = c;
                 TextView chip = text(13, c == page, c == page ? Color.WHITE : TEXT2);
-                chip.setText(CHIPS[c]);
+                chip.setText(s(CHIPS[c]));
                 chip.setBackground(round(c == page ? ACCENT : SURFACE, 16));
                 chip.setPadding(dp(14), dp(7), dp(14), dp(7));
                 chip.setOnClickListener(v -> top(to));
@@ -302,8 +310,8 @@ final class BrowseDialog implements BrowseThumbs.Listener {
     }
 
     private String detailLine(Item it, boolean withKind) {
-        if (it.tool != null) return it.tool.draws() ? "size " + size(it.tool.size) : it.tool.kind;
-        return withKind ? KIND_ONE[it.kind] : "";
+        if (it.tool != null) return it.tool.draws() ? s(R.string.saipen_bd_tool_size, size(it.tool.size)) : it.tool.kind;
+        return withKind ? s(KIND_ONE[it.kind]) : "";
     }
 
     private BrowseThumbs.Job job(Item it) {
@@ -361,7 +369,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
 
     /** A scrolling grid of many items (pictures can be thousands). */
     private View grid(List<Item> items, boolean withKind) {
-        if (items.isEmpty()) return nothing(query.isEmpty() ? "None yet." : "Nothing called \"" + query.trim() + "\".");
+        if (items.isEmpty()) return nothing(query.isEmpty() ? s(R.string.saipen_bd_none_yet) : s(R.string.saipen_bd_nothing_called, query.trim()));
         GridView g = new GridView(a);
         g.setColumnWidth(thumbs.cell);
         g.setNumColumns(GridView.AUTO_FIT);
@@ -413,28 +421,29 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         list.setPadding(0, 0, 0, dp(24));
         scroll.addView(list);
         List<SaiSettingsFiles.Tool> tools = idx.tools();
-        shelf(list, "Tools", toolItems(tools), TOOLS);
-        String[] names = {"Brush textures", "Paper textures", "Brush shapes", "Scatter shapes"};
+        shelf(list, s(R.string.saipen_bd_chip_tools), toolItems(tools), TOOLS);
+        String[] names = {s(R.string.saipen_bd_chip_brush_textures), s(R.string.saipen_bd_paper_textures),
+                          s(R.string.saipen_bd_chip_brush_shapes), s(R.string.saipen_bd_scatter_shapes)};
         for (int k = 0; k < idx.pictures.size(); k++) {
             List<Item> items = new ArrayList<>();
             for (File f : idx.pictures.get(k)) items.add(new Item(k, f, null));
             shelf(list, names[k], items, BRUSH_TEX + k);
         }
 
-        shelfHead(list, "Colours", -1, COLOURS);
+        shelfHead(list, s(R.string.saipen_bd_chip_colours), -1, COLOURS);
         LinearLayout dots = row();
         List<Integer> recent = idx.recentColours;
         if (recent.isEmpty()) {
-            TextView none = text(13, false, TEXT2); none.setText("No recent colours yet.");
+            TextView none = text(13, false, TEXT2); none.setText(s(R.string.saipen_bd_no_recent_colours));
             dots.addView(none);
         }
         for (int c : BrowseIndex.first(recent, 14)) dots.addView(dot(c, 28), lp(28, 28, 0, 0, 8, 0));
         dots.setOnClickListener(v -> top(COLOURS));
         list.addView(dots, lp(-1, -2, 0, 0, 0, 8));
 
-        shelfHead(list, "Settings", -1, SETTINGS);
+        shelfHead(list, s(R.string.saipen_bd_chip_settings), -1, SETTINGS);
         LinearLayout box = box();
-        settingRow(box, "Tool sets, preferences, backups", "And every file in SAI's settings folder", "›", v -> top(SETTINGS));
+        settingRow(box, s(R.string.saipen_bd_settings_row), s(R.string.saipen_bd_settings_row_sub), "›", v -> top(SETTINGS));
         list.addView(box);
 
         LinearLayout actions = column();
@@ -454,7 +463,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
     private void shelf(LinearLayout list, String title, List<Item> items, int page) {
         shelfHead(list, title, items.size(), page);
         if (items.isEmpty()) {
-            TextView none = text(13, false, TEXT2); none.setText("None yet.");
+            TextView none = text(13, false, TEXT2); none.setText(s(R.string.saipen_bd_none_yet));
             list.addView(none, lp(-1, -2, 0, 0, 0, 8));
             return;
         }
@@ -471,7 +480,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         TextView t = text(16, true, TEXT);
         t.setText(count >= 0 ? title + " · " + String.format(Locale.getDefault(), "%,d", count) : title);
         h.addView(t, new LinearLayout.LayoutParams(0, -2, 1f));
-        TextView all = text(13, false, ACCENT); all.setText("See all ›");
+        TextView all = text(13, false, ACCENT); all.setText(s(R.string.saipen_bd_see_all));
         all.setPadding(dp(8), dp(6), 0, dp(6));
         all.setOnClickListener(v -> top(page));
         h.addView(all);
@@ -486,7 +495,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         LinearLayout list = column();
         list.setPadding(0, 0, 0, dp(24));
         scroll.addView(list);
-        if (idx.toolSets.isEmpty()) list.addView(nothing("No tools yet: they come with your settings from a PC."));
+        if (idx.toolSets.isEmpty()) list.addView(nothing(s(R.string.saipen_bd_no_tools)));
         String kind = null;
         for (SaiSettingsFiles.ToolSet s : idx.toolSets) {
             if (!s.layerKind.equals(kind)) {
@@ -495,14 +504,14 @@ final class BrowseDialog implements BrowseThumbs.Listener {
                 list.addView(h, lp(-1, -2, 0, list.getChildCount() == 0 ? 0 : 18, 0, 2));
             }
             TextView sn = text(13, false, TEXT2);
-            sn.setText(s.name + " · " + s.tools.size() + (s.tools.size() == 1 ? " tool" : " tools"));
+            sn.setText(s.name + " · " + plural(R.plurals.saipen_bd_tools_n, s.tools.size()));
             list.addView(sn, lp(-1, -2, 0, 8, 0, 8));
             List<Item> items = new ArrayList<>();
             for (SaiSettingsFiles.Tool t : s.tools) items.add(new Item(-1, null, t));
             list.addView(block(items, false));
         }
         TextView note = text(12, false, TEXT3);
-        note.setText("Samples are close to how SAI draws, not exact. Tools are made and changed in SAI itself.");
+        note.setText(s(R.string.saipen_bd_tools_note));
         list.addView(note, lp(-1, -2, 0, 8, 0, 0));
         body.addView(scroll);
     }
@@ -515,7 +524,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         LinearLayout col = column();
         col.addView(pictureBar(kind, items), lp(-1, -2, 0, 0, 0, 10));
         View g = items.isEmpty() && hiddenView && query.trim().isEmpty()
-            ? nothing("Nothing hidden. Tap Select to choose the ones SAI shouldn't list.") : grid(items, false);
+            ? nothing(s(R.string.saipen_bd_nothing_hidden)) : grid(items, false);
         col.addView(g, new LinearLayout.LayoutParams(-1, 0, 1f));
         body.addView(col);
     }
@@ -532,31 +541,31 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         hs.addView(r);
         if (!selecting) {
             int inSai = idx.pictures.get(kind).size(), away = idx.hidden.get(kind).size();
-            TextView shown = toggle(String.format(Locale.getDefault(), "In SAI · %,d", inSai), !hiddenView);
+            TextView shown = toggle(s(R.string.saipen_bd_in_sai_n, inSai), !hiddenView);
             shown.setOnClickListener(v -> { hiddenView = false; pages.peek().run(); });
             r.addView(shown, lp(-2, -2, 0, 0, 6, 0));
-            TextView hid = toggle(String.format(Locale.getDefault(), "Hidden · %,d", away), hiddenView);
+            TextView hid = toggle(s(R.string.saipen_bd_hidden_n, away), hiddenView);
             hid.setOnClickListener(v -> { hiddenView = true; pages.peek().run(); });
             r.addView(hid, lp(-2, -2, 0, 0, 16, 0));
-            TextView sel = pill("Select", false);
+            TextView sel = pill(s(R.string.saipen_bd_select), false);
             sel.setOnClickListener(v -> { selecting = true; selected.clear(); pages.peek().run(); });
             r.addView(sel);
             return hs;
         }
-        TextView done = pill("Done", false);
+        TextView done = pill(s(R.string.saipen_bd_done), false);
         done.setOnClickListener(v -> { selecting = false; selected.clear(); pages.peek().run(); });
         r.addView(done, lp(-2, -2, 0, 0, 10, 0));
         selectedCount = text(14, false, TEXT2);
         r.addView(selectedCount, lp(-2, -2, 0, 0, 12, 0));
         countSelected();
-        TextView all = pill("All", false);
+        TextView all = pill(s(R.string.saipen_bd_chip_all), false);
         all.setOnClickListener(v -> { for (Item it : items) selected.add(it.file); pages.peek().run(); });
         r.addView(all, lp(-2, -2, 0, 0, 6, 0));
-        TextView none = pill("None", false);
+        TextView none = pill(s(R.string.saipen_bd_none), false);
         none.setOnClickListener(v -> { selected.clear(); pages.peek().run(); });
         r.addView(none, lp(-2, -2, 0, 0, 12, 0));
         boolean hide = !hiddenView;
-        TextView act = pill(hide ? "Hide from SAI" : "Show in SAI", true);
+        TextView act = pill(s(hide ? R.string.saipen_bd_hide : R.string.saipen_bd_show), true);
         act.setOnClickListener(v -> {
             List<File> files = new ArrayList<>();
             for (Item it : items) if (selected.contains(it.file)) files.add(it.file);
@@ -568,8 +577,8 @@ final class BrowseDialog implements BrowseThumbs.Listener {
     }
 
     private void countSelected() {
-        if (selectedCount != null) selectedCount.setText(selected.isEmpty() ? "Tap to pick"
-            : String.format(Locale.getDefault(), "%,d picked", selected.size()));
+        if (selectedCount != null) selectedCount.setText(selected.isEmpty() ? s(R.string.saipen_bd_tap_to_pick)
+            : s(R.string.saipen_bd_picked, selected.size()));
     }
 
     private TextView toggle(String label, boolean on) {
@@ -588,10 +597,9 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         if (users.isEmpty()) { move(files, hide, after); return; }
         String names = TextUtils.join(", ", BrowseIndex.first(users, 6)) + (users.size() > 6 ? "…" : "");
         new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("Your tools use some of these")
-            .setMessage((users.size() == 1 ? "1 tool uses" : users.size() + " tools use") + " what you picked: " + names
-                + ".\n\nHidden, SAI can't find them, and those tools may draw without them until you show them again.")
-            .setPositiveButton("Hide anyway", (d, w) -> move(files, hide, after))
+            .setTitle(s(R.string.saipen_bd_used_title))
+            .setMessage(a.getResources().getQuantityString(R.plurals.saipen_bd_used_text, users.size(), users.size(), names))
+            .setPositiveButton(s(R.string.saipen_bd_hide_anyway), (d, w) -> move(files, hide, after))
             .setNegativeButton(android.R.string.cancel, null).show();
     }
 
@@ -610,7 +618,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
 
     private void move(List<File> files, boolean hide, Runnable after) {
         android.app.AlertDialog wait = new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setMessage(hide ? "Hiding…" : "Showing…").setCancelable(false).show();
+            .setMessage(s(hide ? R.string.saipen_bd_hiding : R.string.saipen_bd_showing)).setCancelable(false).show();
         new Thread(() -> {
             BrushVisibility.Result r = hide ? BrushVisibility.hide(settings, files) : BrushVisibility.show(settings, files);
             BrowseIndex fresh = BrowseIndex.read(settings);
@@ -628,9 +636,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
     }
 
     private void moved(BrushVisibility.Result r, boolean hide) {
-        String done = r.moved == 0 ? "" : String.format(Locale.getDefault(), hide
-            ? "Hidden from SAI: %,d. SAI's lists change the next time it starts."
-            : "Back in SAI: %,d. They show up the next time SAI starts.", r.moved);
+        String done = r.moved == 0 ? "" : s(hide ? R.string.saipen_bd_hidden_done : R.string.saipen_bd_shown_done, r.moved);
         if (r.taken.isEmpty() && r.failed.isEmpty()) {
             android.widget.Toast.makeText(a, done, android.widget.Toast.LENGTH_LONG).show();
             return;
@@ -638,14 +644,13 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         StringBuilder b = new StringBuilder(done);
         if (!r.taken.isEmpty()) {
             if (b.length() > 0) b.append("\n\n");
-            b.append(hide ? "Stayed in SAI, because one of the same name is hidden already: "
-                          : "Stayed hidden, because SAI has one of the same name now: ")
-             .append(TextUtils.join(", ", BrowseIndex.first(r.taken, 8))).append(r.taken.size() > 8 ? "…" : "");
+            b.append(s(hide ? R.string.saipen_bd_stayed_in : R.string.saipen_bd_stayed_hidden,
+                TextUtils.join(", ", BrowseIndex.first(r.taken, 8)) + (r.taken.size() > 8 ? "…" : "")));
         }
         if (!r.failed.isEmpty()) {
             if (b.length() > 0) b.append("\n\n");
-            b.append("Could not be moved: ").append(TextUtils.join(", ", BrowseIndex.first(r.failed, 8)))
-             .append(r.failed.size() > 8 ? "…" : "");
+            b.append(s(R.string.saipen_bd_not_moved,
+                TextUtils.join(", ", BrowseIndex.first(r.failed, 8)) + (r.failed.size() > 8 ? "…" : "")));
         }
         new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setMessage(b.toString()).setPositiveButton(android.R.string.ok, null).show();
@@ -662,12 +667,12 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         intro.setText(a.getString(R.string.saipen_colours_intro));
         list.addView(intro, lp(-1, -2, 0, 0, 0, 4));
 
-        heading(list, "Recent colours", a.getString(R.string.saipen_colours_recent_about));
-        if (idx.recentColours.isEmpty()) list.addView(nothing("None yet."));
+        heading(list, s(R.string.saipen_bd_recent_colours), a.getString(R.string.saipen_colours_recent_about));
+        if (idx.recentColours.isEmpty()) list.addView(nothing(s(R.string.saipen_bd_none_yet)));
         else list.addView(swatchGrid(idx.recentColours));
 
-        heading(list, "Swatches", a.getString(R.string.saipen_colours_swatches_about));
-        if (idx.swatches.isEmpty()) list.addView(nothing("None yet."));
+        heading(list, s(R.string.saipen_bd_swatches), a.getString(R.string.saipen_colours_swatches_about));
+        if (idx.swatches.isEmpty()) list.addView(nothing(s(R.string.saipen_bd_none_yet)));
         boolean anyColours = false;
         for (BrowseIndex.Swatch s : idx.swatches) {
             TextView n = text(14, !s.colours.isEmpty(), s.colours.isEmpty() ? TEXT2 : TEXT);
@@ -748,62 +753,59 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         list.setPadding(0, 0, 0, dp(24));
         scroll.addView(list);
         TextView intro = text(13, false, TEXT2);
-        intro.setText("Everything in SAI's settings folder on this device: Documents/" + SaiPenSetup.SETTINGS_PATH
-            + ". All of it comes along when you bring your settings from a PC.");
+        intro.setText(s(R.string.saipen_bd_settings_intro, SaiPenSetup.SETTINGS_PATH));
         list.addView(intro, lp(-1, -2, 0, 0, 0, 4));
 
-        section(list, "Your tools");
+        section(list, s(R.string.saipen_bd_your_tools));
         LinearLayout box = box();
-        String sets = idx.toolSets.isEmpty() ? "None yet"
-            : idx.toolSets.get(0).name + " · " + idx.toolSets.get(0).tools.size() + " tools"
-              + (idx.toolSets.size() > 1 ? ", and " + (idx.toolSets.size() - 1) + " more sets" : "");
-        settingRow(box, "Tool sets", sets, "›", v -> top(TOOLS));
-        settingRow(box, "Starting values of textures and shapes",
-            idx.withSettings.isEmpty() ? "None" : idx.withSettings.size() + " pictures come with them (NAME.ini)",
+        String sets = idx.toolSets.isEmpty() ? s(R.string.saipen_bd_none_yet_short)
+            : idx.toolSets.get(0).name + " · " + plural(R.plurals.saipen_bd_tools_n, idx.toolSets.get(0).tools.size())
+              + (idx.toolSets.size() > 1 ? plural(R.plurals.saipen_bd_more_sets, idx.toolSets.size() - 1) : "");
+        settingRow(box, s(R.string.saipen_bd_tool_sets), sets, "›", v -> top(TOOLS));
+        settingRow(box, s(R.string.saipen_bd_starting_values_row),
+            idx.withSettings.isEmpty() ? s(R.string.saipen_bd_none) : plural(R.plurals.saipen_bd_with_ini, idx.withSettings.size()),
             idx.withSettings.isEmpty() ? null : "›", idx.withSettings.isEmpty() ? null : v -> sub(this::withSettingsPage));
         list.addView(box);
 
-        section(list, "Your colours");
+        section(list, s(R.string.saipen_bd_your_colours));
         box = box();
-        settingRow(box, "Recent colours", idx.recentColours.size() + " colours", "›", v -> top(COLOURS));
+        settingRow(box, s(R.string.saipen_bd_recent_colours), plural(R.plurals.saipen_bd_colours_n, idx.recentColours.size()), "›", v -> top(COLOURS));
         int swatchColours = 0;
         for (BrowseIndex.Swatch s : idx.swatches) swatchColours += s.colours.size();
-        settingRow(box, "Swatches", idx.swatches.isEmpty() ? "None" : idx.swatches.size() + " · "
-            + (swatchColours == 0 ? "empty" : swatchColours + " colours"), "›", v -> top(COLOURS));
-        settingRow(box, a.getString(R.string.saipen_scratch_title), idx.scratchPads.isEmpty() ? "None" : idx.scratchPads.size() + "", "›",
+        settingRow(box, s(R.string.saipen_bd_swatches), idx.swatches.isEmpty() ? s(R.string.saipen_bd_none) : idx.swatches.size() + " · "
+            + (swatchColours == 0 ? s(R.string.saipen_bd_empty) : plural(R.plurals.saipen_bd_colours_n, swatchColours)), "›", v -> top(COLOURS));
+        settingRow(box, a.getString(R.string.saipen_scratch_title), idx.scratchPads.isEmpty() ? s(R.string.saipen_bd_none) : idx.scratchPads.size() + "", "›",
             idx.scratchPads.size() == 1 ? v -> sub(() -> scratchPage(idx.scratchPads.get(0))) : v -> top(COLOURS));
         list.addView(box);
 
-        section(list, "How SAI works and looks");
+        section(list, s(R.string.saipen_bd_how_sai));
         box = box();
-        settingRow(box, "SAI's preferences",
-            "Shortcut keys, canvas sizes and options. SAI keeps them scrambled (settings2.ssd), so they can't be shown here"
-            + (idx.preferencesTime > 0 ? ". Changed " + date(idx.preferencesTime) : ""), null, null);
-        settingRow(box, "Window colours",
-            "SAI's white or dark look. Change it in SAI: Window > Window Color Scheme", null, null);
+        settingRow(box, s(R.string.saipen_bd_prefs), idx.preferencesTime > 0
+            ? s(R.string.saipen_bd_prefs_sub_changed, date(idx.preferencesTime)) : s(R.string.saipen_bd_prefs_sub), null, null);
+        settingRow(box, s(R.string.saipen_bd_window_colours), s(R.string.saipen_bd_window_colours_sub), null, null);
         list.addView(box);
 
-        section(list, "Safety copies");
+        section(list, s(R.string.saipen_bd_safety));
         box = box();
-        settingRow(box, "SAI's own backups", idx.saiBackups.isEmpty() ? "None"
-            : "Older copies SAI keeps in bak folders · " + idx.saiBackups.size() + " places",
+        settingRow(box, s(R.string.saipen_bd_sai_backups), idx.saiBackups.isEmpty() ? s(R.string.saipen_bd_none)
+            : plural(R.plurals.saipen_bd_sai_backups_sub, idx.saiBackups.size()),
             idx.saiBackups.isEmpty() ? null : "›", idx.saiBackups.isEmpty() ? null
-            : v -> sub(() -> backupsPage("SAI's own backups", "SAI keeps an older copy here when it saves a list.", idx.saiBackups)));
-        settingRow(box, "Before your imports", idx.importBackups.isEmpty()
-            ? "None yet: made when you bring settings from a PC"
-            : "Kept by SAI Pen in SAIv2 · " + idx.importBackups.size(),
+            : v -> sub(() -> backupsPage(s(R.string.saipen_bd_sai_backups), s(R.string.saipen_bd_sai_backups_about), idx.saiBackups)));
+        settingRow(box, s(R.string.saipen_bd_before_imports), idx.importBackups.isEmpty()
+            ? s(R.string.saipen_bd_before_imports_none)
+            : s(R.string.saipen_bd_before_imports_sub, idx.importBackups.size()),
             idx.importBackups.isEmpty() ? null : "›", idx.importBackups.isEmpty() ? null
-            : v -> sub(() -> backupsPage("Before your imports", "Your settings as they were before each import from a PC, next to the settings folder.", idx.importBackups)));
+            : v -> sub(() -> backupsPage(s(R.string.saipen_bd_before_imports), s(R.string.saipen_bd_before_imports_about), idx.importBackups)));
         list.addView(box);
 
-        TextView every = pill("Show every file in the folder", false);
+        TextView every = pill(s(R.string.saipen_bd_every_file_button), false);
         every.setOnClickListener(v -> sub(this::filesPage));
         list.addView(every, lp(-1, -2, 0, 18, 0, 0));
         body.addView(scroll);
     }
 
     private void withSettingsPage() {
-        frame("Starting values", -1, false);
+        frame(s(R.string.saipen_bd_starting_values), -1, false);
         List<Item> items = new ArrayList<>();
         for (File f : idx.withSettings) {
             int kind = 0;
@@ -819,11 +821,11 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         LinearLayout col = column();
         col.setPadding(0, 0, 0, dp(24));
         scroll.addView(col);
-        TextView t = text(13, false, TEXT2); t.setText(about + " SAI Pen only shows them; nothing is restored from here.");
+        TextView t = text(13, false, TEXT2); t.setText(s(R.string.saipen_bd_backups_text, about));
         col.addView(t, lp(-1, -2, 0, 0, 0, 10));
         LinearLayout box = box();
         for (SaiSettingsFiles.Backup b : list) {
-            settingRow(box, b.path, b.files + (b.files == 1 ? " file" : " files")
+            settingRow(box, b.path, plural(R.plurals.saipen_bd_files_n, b.files)
                 + (b.lastModified > 0 ? " · " + date(b.lastModified) : ""), null, null);
         }
         col.addView(box);
@@ -831,8 +833,8 @@ final class BrowseDialog implements BrowseThumbs.Listener {
     }
 
     private void filesPage() {
-        frame("Every file", -1, false);
-        TextView wait = text(13, false, TEXT2); wait.setText("Listing…");
+        frame(s(R.string.saipen_bd_every_file), -1, false);
+        TextView wait = text(13, false, TEXT2); wait.setText(s(R.string.saipen_bd_listing));
         body.addView(wait);
         FrameLayout target = body;
         new Thread(() -> {
@@ -845,7 +847,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
                 target.removeAllViews();
                 LinearLayout col = column();
                 TextView t = text(13, false, TEXT2);
-                t.setText(String.format(Locale.getDefault(), "%,d files, %s in all.", all.size(), size(sum)));
+                t.setText(a.getResources().getQuantityString(R.plurals.saipen_bd_files_total, all.size(), all.size(), size(sum)));
                 col.addView(t, lp(-1, -2, 0, 0, 0, 8));
                 ListView lv = new ListView(a);
                 lv.setDivider(new ColorDrawable(LINE));
@@ -904,7 +906,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
             prev.setOnClickListener(v -> step(list, i, -1));
             next.setOnClickListener(v -> step(list, i, 1));
             TextView where = text(13, false, TEXT2);
-            where.setText(String.format(Locale.getDefault(), "%,d of %,d · swipe for the next", i + 1, list.size()));
+            where.setText(s(R.string.saipen_bd_where, i + 1, list.size()));
             where.setGravity(Gravity.CENTER);
             nav.addView(prev);
             nav.addView(where, new LinearLayout.LayoutParams(0, -2, 1f));
@@ -927,36 +929,38 @@ final class BrowseDialog implements BrowseThumbs.Listener {
 
         if (it.tool != null) {
             SaiSettingsFiles.Tool t = it.tool;
-            kind.setText("Tool · " + layerName(t.layerKind) + (t.linkedFrom != null ? " (the same tool as in " + layerName(t.linkedFrom).toLowerCase(Locale.ROOT) + ")" : ""));
+            kind.setText(t.linkedFrom != null
+                ? s(R.string.saipen_bd_tool_kind_linked, layerName(t.layerKind), layerName(t.linkedFrom).toLowerCase(Locale.getDefault()))
+                : s(R.string.saipen_bd_tool_kind, layerName(t.layerKind)));
             if (t.draws()) {
                 thumbs.make(() -> SamplePreview.tool(idx.settings, t, thumbs.shape(), w, h), big);
-                sampleNote.setText("A sample stroke, light to heavy to light: close to how SAI draws it, not exact.");
+                sampleNote.setText(s(R.string.saipen_bd_sample_stroke));
                 col.addView(shapeChoice(() -> thumbs.make(() -> SamplePreview.tool(idx.settings, t, thumbs.shape(), w, h), big)),
                             lp(-2, -2, 0, 0, 0, 12));
                 tryPad(col, t, w);
                 List<String[]> facts = new ArrayList<>();
-                facts.add(new String[] {"Size", size(t.size) + " px"});
-                facts.add(new String[] {"Density", t.density + "%"});
-                facts.add(new String[] {"Hardness", t.hardness + ""});
-                facts.add(new String[] {"Brush shape", t.shape.isEmpty() ? "Plain" : t.shape});
-                facts.add(new String[] {"Texture", t.texture.isEmpty() ? "None" : t.texture + " · " + t.textureStrength + "%"});
-                facts.add(new String[] {"Kind", t.kind});
+                facts.add(new String[] {s(R.string.saipen_bd_fact_size), size(t.size) + " px"});
+                facts.add(new String[] {s(R.string.saipen_bd_fact_density), t.density + "%"});
+                facts.add(new String[] {s(R.string.saipen_bd_fact_hardness), t.hardness + ""});
+                facts.add(new String[] {s(R.string.saipen_bd_brush_shape), t.shape.isEmpty() ? s(R.string.saipen_bd_plain) : t.shape});
+                facts.add(new String[] {s(R.string.saipen_bd_fact_texture), t.texture.isEmpty() ? s(R.string.saipen_bd_none) : t.texture + " · " + t.textureStrength + "%"});
+                facts.add(new String[] {s(R.string.saipen_bd_fact_kind), t.kind});
                 col.addView(facts(facts));
                 usedPictures(col, t);
             } else {
                 big.setVisibility(View.GONE);
-                sampleNote.setText("Not a brush (" + t.kind + "): nothing to draw a sample of.");
+                sampleNote.setText(s(R.string.saipen_bd_not_brush, t.kind));
             }
             return_(scroll, list, i, from);
             return;
         }
 
         File f = it.file;
-        kind.setText(KIND_ONE[it.kind] + (it.hidden ? " · hidden from SAI" : ""));
+        kind.setText(it.hidden ? s(R.string.saipen_bd_kind_hidden, s(KIND_ONE[it.kind])) : s(KIND_ONE[it.kind]));
         thumbs.make(() -> BrowseThumbs.sample(it.kind, f, thumbs.shape(), w, h), big);
         sampleNote.setText(it.kind == SettingsContents.PAPER_TEXTURES ? a.getString(R.string.saipen_sample_paper_texture)
-            : it.kind == SettingsContents.BRUSH_TEXTURES ? "A stroke painted through this texture: close to SAI, not exact."
-            : "Stamped along a stroke with its starting values: close to SAI, not exact.");
+            : it.kind == SettingsContents.BRUSH_TEXTURES ? s(R.string.saipen_bd_sample_brush_texture)
+            : s(R.string.saipen_bd_sample_stamped));
         col.addView(shapeChoice(() -> thumbs.make(() -> BrowseThumbs.sample(it.kind, f, thumbs.shape(), w, h), big)),
                     lp(-2, -2, 0, 0, 0, 12));
         picturePad(col, it, w);
@@ -969,7 +973,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         pic.addView(raw, lp(72, 72, 0, 0, 12, 0));
         thumbs.make(() -> SamplePreview.decode(f, dp(72)), raw);
         LinearLayout words = column();
-        TextView what = text(14, true, TEXT); what.setText("The picture itself");
+        TextView what = text(14, true, TEXT); what.setText(s(R.string.saipen_bd_picture_itself));
         TextView dims = text(12, false, TEXT2);
         android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
         o.inJustDecodeBounds = true;
@@ -980,18 +984,18 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         col.addView(pic, lp(-1, -2, 0, 0, 0, 14));
 
         Map<String, String> ini = SaiSettingsFiles.ini(SaiSettingsFiles.iniOf(f));
-        TextView sv = text(15, true, TEXT); sv.setText("Starting values");
+        TextView sv = text(15, true, TEXT); sv.setText(s(R.string.saipen_bd_starting_values));
         col.addView(sv, lp(-1, -2, 0, 4, 0, 6));
         if (ini.isEmpty()) {
             TextView none = text(13, false, TEXT2);
-            none.setText("None: SAI uses its own defaults when you pick it.");
+            none.setText(s(R.string.saipen_bd_starting_none));
             col.addView(none);
         } else {
             List<String[]> facts = new ArrayList<>();
             for (Map.Entry<String, String> e : ini.entrySet()) facts.add(new String[] {words(e.getKey()), e.getValue()});
             col.addView(facts(facts));
         }
-        TextView flip = pill(it.hidden ? "Show in SAI" : "Hide from SAI", false);
+        TextView flip = pill(s(it.hidden ? R.string.saipen_bd_show : R.string.saipen_bd_hide), false);
         flip.setOnClickListener(v -> change(it.kind, java.util.Collections.singletonList(f), !it.hidden, this::back));
         col.addView(flip, lp(-1, -2, 0, 14, 0, 0));
         usedBy(col, it);
@@ -1028,10 +1032,10 @@ final class BrowseDialog implements BrowseThumbs.Listener {
     /** "Try it": paper to draw on with the pen, with this tool, and Clear. */
     private TryPad tryPad(LinearLayout col, SaiSettingsFiles.Tool t, int w) {
         LinearLayout head = row();
-        TextView title = text(15, true, TEXT); title.setText("Try it");
+        TextView title = text(15, true, TEXT); title.setText(s(R.string.saipen_try_it));
         head.addView(title, new LinearLayout.LayoutParams(0, -2, 1f));
         TryPad pad = new TryPad(a, idx.settings, t);
-        TextView clear = text(13, false, TEXT2); clear.setText("Clear");
+        TextView clear = text(13, false, TEXT2); clear.setText(s(R.string.saipen_try_clear));
         clear.setBackground(round(SURFACE, 16));
         clear.setPadding(dp(14), dp(7), dp(14), dp(7));
         clear.setOnClickListener(v -> pad.clear());
@@ -1041,7 +1045,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         pad.setClipToOutline(true);
         col.addView(pad, new LinearLayout.LayoutParams(w, Math.min(dp(320), Math.round(w * 0.6f))));
         TextView note = text(11, false, TEXT3);
-        note.setText("Draw with the pen: its pressure works as in this tool's settings, at the tool's size. Close to SAI, not exact.");
+        note.setText(s(R.string.saipen_bd_try_tool));
         col.addView(note, lp(-1, -2, 0, 4, 0, 14));
         return pad;
     }
@@ -1101,11 +1105,11 @@ final class BrowseDialog implements BrowseThumbs.Listener {
      *  cells, kept for next time; `redraw` draws this page's sample again. */
     private LinearLayout shapeChoice(Runnable redraw) {
         LinearLayout row = row();
-        TextView[] chips = new TextView[PressureStroke.SHAPES.length];
+        TextView[] chips = new TextView[SHAPE_NAMES.length];
         for (int s = 0; s < chips.length; s++) {
             final int shape = s;
             TextView chip = text(13, false, TEXT2);
-            chip.setText(PressureStroke.SHAPES[s]);
+            chip.setText(s(SHAPE_NAMES[s]));
             chip.setPadding(dp(14), dp(7), dp(14), dp(7));
             chip.setOnClickListener(v -> {
                 if (thumbs.shape() == shape) return;
@@ -1133,7 +1137,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         File shape = SamplePreview.picture(idx.settings, new String[] {"brushfom/blotmap", "brushfom/bristle", "brushfom/brshape"}, t.shape);
         if (shape != null) used.add(new Item(SettingsContents.BRUSH_SHAPES, shape, null));
         if (used.isEmpty()) return;
-        TextView h = text(15, true, TEXT); h.setText("It uses");
+        TextView h = text(15, true, TEXT); h.setText(s(R.string.saipen_bd_it_uses));
         col.addView(h, lp(-1, -2, 0, 14, 0, 8));
         col.addView(block(used, true));
     }
@@ -1148,7 +1152,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
             if (uses) tools.add(new Item(-1, null, t));
         }
         if (tools.isEmpty()) return;
-        TextView h = text(15, true, TEXT); h.setText("Used by");
+        TextView h = text(15, true, TEXT); h.setText(s(R.string.saipen_bd_used_by));
         col.addView(h, lp(-1, -2, 0, 14, 0, 8));
         col.addView(block(tools, false));
     }
@@ -1175,6 +1179,10 @@ final class BrowseDialog implements BrowseThumbs.Listener {
     }
 
     /* ---- small pieces ---- */
+
+    private String s(int id, Object... args) { return args.length == 0 ? a.getString(id) : a.getString(id, args); }
+
+    private String plural(int id, int n) { return a.getResources().getQuantityString(id, n, n); }
 
     private String layerName(String kind) {
         switch (kind.toLowerCase(Locale.ROOT)) {
