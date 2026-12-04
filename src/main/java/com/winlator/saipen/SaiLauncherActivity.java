@@ -72,6 +72,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private static final int REQUEST_BRUSHES = 4;
     private static final int REQUEST_STATS_EXPORT = 5;
     private static final int REQUEST_PC_SETTINGS = 6;
+    private static final int REQUEST_SETTINGS_EXPORT = 7;
 
     /** The brushes card's tiles, in SettingsContents' kind order. */
     private static final int[] KIND_TILES = {R.id.SaiPenKind0, R.id.SaiPenKind1, R.id.SaiPenKind2,
@@ -241,6 +242,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         /* what each of the two rows does, behind its info button instead of under it */
         findViewById(R.id.SaiPenPcSettingsInfo).setOnClickListener(v -> rowInfo(R.string.saipen_pc_settings, R.string.saipen_pc_settings_short));
         findViewById(R.id.SaiPenAddBrushesInfo).setOnClickListener(v -> rowInfo(R.string.saipen_add_pack, R.string.saipen_add_pack_short));
+        findViewById(R.id.SaiPenExportSettingsInfo).setOnClickListener(v -> rowInfo(R.string.saipen_export_settings, R.string.saipen_export_settings_short));
         findViewById(R.id.SaiPenLicenceInfo).setOnClickListener(v -> licenceInfo());
         /* the timelapse is experimental: the yellow triangle says so, just the text */
         findViewById(R.id.SaiPenReadyInfo).setOnClickListener(v ->
@@ -256,6 +258,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         findViewById(R.id.SaiPenBrowseAllRow).setOnClickListener(v -> openBrowser(BrowseDialog.ALL));
         findViewById(R.id.SaiPenPcSettings).setOnClickListener(v -> askForPcSettings());
         findViewById(R.id.SaiPenAddBrushes).setOnClickListener(v -> pickBrushes());
+        findViewById(R.id.SaiPenExportSettings).setOnClickListener(v -> exportSettings());
         btnOpenBrushes = findViewById(R.id.SaiPenOpenBrushes);
         findViewById(R.id.SaiPenOpenBrushesRow).setOnClickListener(v -> openBrushesFolder());
         findViewById(R.id.SaiPenOpenDrawings).setOnClickListener(v -> openDrawingsFolder());
@@ -2411,6 +2414,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
             readBrushes(pickedFiles(java.util.Collections.singletonList(data.getData())), true);
             return;
         }
+        if (requestCode == REQUEST_SETTINGS_EXPORT) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) writeSettingsZip(data.getData());
+            return;
+        }
         if (requestCode == REQUEST_STATS_EXPORT) {
             if (resultCode == RESULT_OK && data != null && data.getData() != null && statsCsv != null) {
                 try (OutputStream out = getContentResolver().openOutputStream(data.getData())) {
@@ -3465,14 +3472,57 @@ public class SaiLauncherActivity extends AppCompatActivity {
         });
     }
 
+    /* ---- "Save all my settings as a zip": the other way round ---- */
+
+    /** Where the zip goes: the system's save dialog, as for the statistics. */
+    private void exportSettings() {
+        if (!BrushImport.hasSaiSettings(SaiPenSetup.settingsFolder())) {
+            message(getString(R.string.saipen_export_nothing));
+            return;
+        }
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("application/zip");
+        intent.putExtra(Intent.EXTRA_TITLE, SettingsExport.fileName(new java.util.Date()));
+        startActivityForResult(intent, REQUEST_SETTINGS_EXPORT);
+    }
+
+    /** The settings folder only read; a zip left half-written is deleted. */
+    private void writeSettingsZip(Uri uri) {
+        File settings = SaiPenSetup.settingsFolder();
+        AlertDialog wait = waitDialog(getString(R.string.saipen_export_saving, 0, 0));
+        worker.execute(() -> {
+            String text;
+            try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                if (out == null) throw new IOException("could not open file");
+                SettingsExport.Result r = SettingsExport.write(settings, out,
+                    progressTo(wait, R.string.saipen_export_saving));
+                Log.i(TAG, "settings saved as a zip: " + r.files + " files, " + (r.bytes >> 20) + " MB");
+                text = getString(R.string.saipen_export_done, r.files);
+            }
+            catch (IOException | RuntimeException e) {
+                Log.e(TAG, "saving the settings as a zip", e);
+                try { DocumentsContract.deleteDocument(getContentResolver(), uri); }
+                catch (Exception ignored) { /* the provider may not delete: the half zip stays */ }
+                text = getString(R.string.saipen_export_failed, String.valueOf(e.getMessage()));
+            }
+            finished(wait, text);
+        });
+    }
+
     /** "Adding to SAI: 512 of 2195", a few times a second at most. */
     private BrushImport.Progress progressTo(AlertDialog wait) {
+        return progressTo(wait, R.string.saipen_brushes_adding);
+    }
+
+    /** `textId`: a "%1$d of %2$d" text. */
+    private BrushImport.Progress progressTo(AlertDialog wait, int textId) {
         final long[] last = {0};
         return (done, total) -> {
             long now = android.os.SystemClock.uptimeMillis();
             if (now - last[0] < 200 && done < total) return;
             last[0] = now;
-            String text = getString(R.string.saipen_brushes_adding, done, Math.max(done, total));
+            String text = getString(textId, done, Math.max(done, total));
             ui.post(() -> wait.setMessage(text));
         };
     }

@@ -799,6 +799,31 @@
                                     <TextView style="@style/SaiPenArrow" />
                                 </LinearLayout>
 
+                                <!-- the other way: all of SAI's settings out, as one zip (owner, 2026-12-04) -->
+                                <View style="@style/SaiPenDivider" />
+                                <LinearLayout android:id="@+id/SaiPenExportSettings" style="@style/SaiPenActionRow">
+                                    <LinearLayout style="@style/SaiPenRowPicture">
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_tablet" />
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_saipen_pic_arrow" />
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_zip" />
+                                    </LinearLayout>
+                                    <LinearLayout style="@style/SaiPenRowText">
+                                        <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_export_settings" />
+                                        <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_export_settings_sub" />
+                                    </LinearLayout>
+                                    <ImageView
+                                        android:id="@+id/SaiPenExportSettingsInfo"
+                                        android:layout_width="36dp"
+                                        android:layout_height="36dp"
+                                        android:padding="6dp"
+                                        android:background="@drawable/saipen_row"
+                                        android:clickable="true"
+                                        android:focusable="true"
+                                        android:contentDescription="@string/saipen_export_settings"
+                                        android:src="@drawable/ic_saipen_info" />
+                                    <TextView style="@style/SaiPenArrow" />
+                                </LinearLayout>
+
                                 <LinearLayout
                                     android:id="@+id/SaiPenOpenBrushes"
                                     android:layout_width="match_parent"

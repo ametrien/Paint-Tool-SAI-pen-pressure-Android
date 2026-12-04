@@ -518,7 +518,7 @@
     <string name="saipen_recovery_title">Данные восстановления SAI</string>
     <string name="saipen_recovery_value">%1$d · %2$d МБ</string>
     <string name="saipen_recovery_none">Нет</string>
-    <string name="saipen_recovery_what">Пока ты рисуешь, SAI хранит копии работы. Если рисунок не сохранён, его копия всё равно лежит здесь, и Recover Work в SAI может вернуть его после сбоя или если SAI закрылась не сама. Эти копии копятся, и при каждом закрытии SAI просматривает их все, поэтому закрытие может стать медленным. Очистка ускоряет закрытие, но несохранённую работу из них уже не вернуть. Удаляются только данные восстановления: рисунки, таймлапсы, кисти и настройки SAI не затрагиваются.</string>
+    <string name="saipen_recovery_what">Пока вы рисуете, SAI хранит копии работы. Если рисунок не сохранён, его копия всё равно лежит здесь, и Recover Work в SAI может вернуть его после сбоя или если SAI закрылась не сама. Эти копии копятся, и при каждом закрытии SAI просматривает их все, поэтому закрытие может стать медленным. Очистка ускоряет закрытие, но несохранённую работу из них уже не вернуть. Удаляются только данные восстановления: рисунки, таймлапсы, кисти и настройки SAI не затрагиваются.</string>
     <string name="saipen_recovery_clear">Очистить данные восстановления…</string>
     <string name="saipen_recovery_ask_title">Очистить данные восстановления SAI?</string>
     <string name="saipen_recovery_ask">Будет удалено папок восстановления: %1$d (%2$d МБ). SAI будет закрываться быстрее, но несохранённую работу в любом рисунке уже нельзя будет вернуть через Recover Work в SAI.\n\nУдаляются только данные восстановления: рисунки, таймлапсы, кисти и настройки SAI не затрагиваются.</string>
@@ -526,7 +526,7 @@
     <string name="saipen_recovery_sure_title">Точно удалить?</string>
     <string name="saipen_recovery_sure">Несохранённая работа в данных восстановления SAI пропадёт навсегда. Отменить это нельзя.</string>
     <string name="saipen_recovery_sure_go">Удалить данные восстановления</string>
-    <string name="saipen_recovery_sai_open">Сначала закрой SAI</string>
+    <string name="saipen_recovery_sai_open">Сначала закройте SAI</string>
     <string name="saipen_recovery_done">Данные восстановления очищены: %1$d МБ</string>
     <string name="saipen_home_tap_page_note">Выключено: нажатие на рисунок сразу открывает его в SAI. Включено: сначала открывается его страница, как во «Всех рисунках», с таймлапсом и кнопкой «Открыть в SAI».</string>
     <string name="saipen_tl_space_info_title">Место для кадров</string>
@@ -560,6 +560,13 @@
     <string name="saipen_map_download">Загрузки</string>
     <string name="saipen_pc_settings_sub">Заменяет всё, сохраняет копию</string>
     <string name="saipen_add_pack_sub">Добавляет, ничего не заменяет</string>
+    <string name="saipen_export_settings">Сохранить все мои настройки в zip</string>
+    <string name="saipen_export_settings_sub">Инструменты, кисти и текстуры; ничего не меняется</string>
+    <string name="saipen_export_settings_short">Всё, что есть в SAI здесь: инструменты, пресеты, текстуры кистей и бумаги, формы кистей и scatter, палитры, в одном zip. Здесь ничего не меняется.\n\nХраните его как резервную копию или перенесите на другое устройство через «Перенести мои настройки с компьютера». На компьютере: закройте SAI и распакуйте его в Документы > SYSTEMAX Software Development > SAIv2 вместо папки settings (сначала сохраните её копию).</string>
+    <string name="saipen_export_saving">Сохраняю: %1$d из %2$d</string>
+    <string name="saipen_export_done">Настройки сохранены, файлов: %1$d</string>
+    <string name="saipen_export_failed">Не удалось сохранить настройки: %1$s</string>
+    <string name="saipen_export_nothing">Настроек SAI здесь пока нет: SAI создаёт их при первом запуске.</string>
     <string name="saipen_autostart_short">В следующий раз сразу открывать SAI</string>
     <string name="saipen_page_brushes_title">Кисти и настройки с ПК</string>
     <string name="saipen_ready_colors_title">Что значат цвета</string>

@@ -551,6 +551,13 @@
     <string name="saipen_map_download">ダウンロード</string>
     <string name="saipen_pc_settings_sub">すべて置き換え、バックアップを残す</string>
     <string name="saipen_add_pack_sub">追加のみ、置き換えなし</string>
+    <string name="saipen_export_settings">すべての設定を zip で保存</string>
+    <string name="saipen_export_settings_sub">ツール、ブラシ、テクスチャ。何も変更しません</string>
+    <string name="saipen_export_settings_short">ここの SAI にあるものすべて：ツール、プリセット、ブラシと用紙のテクスチャ、ブラシと散布の形、スウォッチを 1 つの zip に。ここでは何も変更しません。\n\nバックアップとして残すか、「PC から設定を持ってくる」で別の端末に移せます。PC では：SAI を閉じて、Documents > SYSTEMAX Software Development > SAIv2 に展開し、そこの settings フォルダと置き換えます（先にそのコピーを残してください）。</string>
+    <string name="saipen_export_saving">保存中：%2$d 個中 %1$d 個</string>
+    <string name="saipen_export_done">設定を保存しました：%1$d 個のファイル</string>
+    <string name="saipen_export_failed">設定を保存できませんでした：%1$s</string>
+    <string name="saipen_export_nothing">ここにはまだ SAI の設定がありません。SAI は最初の起動時に作成します。</string>
     <string name="saipen_autostart_short">次回からすぐに SAI を開く</string>
     <string name="saipen_page_brushes_title">ブラシと PC の設定</string>
     <string name="saipen_ready_colors_title">色の意味</string>
