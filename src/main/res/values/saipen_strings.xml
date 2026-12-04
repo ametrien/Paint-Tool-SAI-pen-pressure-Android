@@ -553,11 +553,8 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>A mouse\'s wheel goes to SAI as on Windows again: zoom, scrolling the panels, and SAI\'s own Ctrl, Shift and Alt with the wheel. To change what a wheel row does, open Pen, Mouse wheel.</item>
-        <item>A game controller (such as an 8BitDo Micro) as a shortcut remote: Pen, Controller gives each button a key or an action. Buttons left on Nothing work as before.</item>
-        <item>A pen\'s second button has its own rows on the Pen page, on the screen and in the air.</item>
-        <item>Palm: a slider for how long fingers are ignored after the pen (0.05 to 0.5 s), also in the settings over SAI.</item>
-        <item>Stats: the week\'s bars show hours and minutes.</item>
+        <item>Pinch the other way: if you ticked SAI\'s option to reverse the mouse wheel\'s zoom, SAI turned the pinch round too. Turn on Pen, Mouse wheel, Pinch zooms the other way, and the pinch zooms the right way again.</item>
+        <item>All twelve buttons of this screen show at once (Brushes came a moment late).</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->

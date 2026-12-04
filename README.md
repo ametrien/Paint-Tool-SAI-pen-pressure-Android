@@ -292,7 +292,7 @@ screen with the settings.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.6.3</summary>
+> <summary>What's new, 0.4.19 to 0.6.4</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -400,6 +400,8 @@ screen with the settings.
 >   (such as an 8BitDo Micro) as a shortcut remote: give its buttons keys or actions, nothing changes
 >   until you do. A second pen button gets its own rows. Palm: a slider for how long fingers are
 >   ignored after the pen, also in the settings over SAI. The Stats week shows hours and minutes.
+> - **0.6.4:** If you ticked SAI's option to reverse the wheel's zoom, a switch under Pen, Mouse
+>   wheel keeps the pinch the right way round. All twelve buttons of the start screen show at once.
 >
 > </details>
 
