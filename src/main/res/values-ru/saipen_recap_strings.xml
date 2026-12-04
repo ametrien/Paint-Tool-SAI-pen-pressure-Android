@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Итоги рисования (Recap, RecapDialog, Recaps). Без длинного тире. -->
 <resources>
-    <string name="saipen_recap_card_month">Ваши итоги: %1$s в SAI ✨</string>
-    <string name="saipen_recap_card_year">Ваш %1$d год в SAI готов ✨</string>
+    <string name="saipen_recap_card_month">Ваши итоги за %1$s готовы</string>
+    <string name="saipen_recap_card_year">Ваши итоги за %1$d год готовы</string>
     <string name="saipen_recap_card_sub">Нажмите, чтобы посмотреть</string>
 
     <string name="saipen_recap_title_month">Ваш %1$s</string>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 描いた記録のまとめ (Recap, RecapDialog, Recaps) -->
 <resources>
-    <string name="saipen_recap_card_month">%1$sの SAI まとめができました ✨</string>
-    <string name="saipen_recap_card_year">%1$d年の SAI まとめができました ✨</string>
+    <string name="saipen_recap_card_month">%1$sのまとめができました</string>
+    <string name="saipen_recap_card_year">%1$d年のまとめができました</string>
     <string name="saipen_recap_card_sub">タップして見る</string>
 
     <string name="saipen_recap_title_month">%1$sのまとめ</string>

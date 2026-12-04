@@ -4,8 +4,8 @@
      (owner, 2026-12-04). -->
 <resources>
     <!-- the start screen's card -->
-    <string name="saipen_recap_card_month">Your %1$s in SAI is ready ✨</string>
-    <string name="saipen_recap_card_year">Your %1$d in SAI is ready ✨</string>
+    <string name="saipen_recap_card_month">Your %1$s recap is ready</string>
+    <string name="saipen_recap_card_year">Your %1$d recap is ready</string>
     <string name="saipen_recap_card_sub">Tap to see it</string>
 
     <!-- titles -->
