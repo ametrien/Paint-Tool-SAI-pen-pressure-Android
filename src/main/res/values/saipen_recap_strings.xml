@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recaps of drawing (Recap, RecapDialog, Recaps): a month's, a year's
+     and any days on request. Never about the licence, trial or saving
+     (owner, 2026-12-04). -->
+<resources>
+    <!-- the start screen's card -->
+    <string name="saipen_recap_card_month">Your %1$s in SAI is ready ✨</string>
+    <string name="saipen_recap_card_year">Your %1$d in SAI is ready ✨</string>
+    <string name="saipen_recap_card_sub">Tap to see it</string>
+
+    <!-- titles -->
+    <string name="saipen_recap_title_month">Your %1$s</string>
+    <string name="saipen_recap_title_year">%1$d in SAI</string>
+    <string name="saipen_recap_title_range">%1$s to %2$s</string>
+    <string name="saipen_recap_title_all">Everything, to %1$s</string>
+    <string name="saipen_recap_subtitle">Your drawing in SAI</string>
+
+    <!-- the cards -->
+    <string name="saipen_recap_drew_for">You drew for</string>
+    <plurals name="saipen_recap_on_days">
+        <item quantity="one">on %d day</item>
+        <item quantity="other">on %d days</item>
+    </plurals>
+    <plurals name="saipen_recap_full_days">
+        <item quantity="one">That\'s more than a whole day of drawing.</item>
+        <item quantity="other">That\'s more than %d whole days of drawing.</item>
+    </plurals>
+    <string name="saipen_recap_strokes">Strokes</string>
+    <string name="saipen_recap_strokes_a_day">About %1$s on each day you drew</string>
+    <string name="saipen_recap_top_month">The drawing of the month</string>
+    <string name="saipen_recap_top_year">The drawing of the year</string>
+    <string name="saipen_recap_top_other">The most time went to</string>
+    <string name="saipen_recap_since">Time per drawing is known since %1$s.</string>
+    <string name="saipen_recap_best_day">Your best day</string>
+    <string name="saipen_recap_more_than_before">%1$s more than the month before</string>
+    <string name="saipen_recap_month_before">The month before: %1$s</string>
+    <string name="saipen_recap_longest_session">Longest sitting: %1$s</string>
+    <string name="saipen_recap_streak">Most days in a row</string>
+    <string name="saipen_recap_streak_from">From %1$s</string>
+    <string name="saipen_recap_when">When you draw</string>
+    <string name="saipen_recap_when_night">Night owl 🦉</string>
+    <string name="saipen_recap_when_morning">Early bird 🐦</string>
+    <string name="saipen_recap_when_day">Daytime artist ☀️</string>
+    <string name="saipen_recap_when_evening">Evening artist 🌙</string>
+    <string name="saipen_recap_when_detail">Most of all around %1$s. Favourite day: %2$s.</string>
+    <string name="saipen_recap_by_month">Month by month</string>
+    <string name="saipen_recap_by_year">Year by year</string>
+    <string name="saipen_recap_biggest">Biggest: %1$s</string>
+    <string name="saipen_recap_top_list">Your top drawings</string>
+    <string name="saipen_recap_new_drawings">New drawings</string>
+    <plurals name="saipen_recap_worked_on">
+        <item quantity="one">%d drawing worked on</item>
+        <item quantity="other">%d drawings worked on</item>
+    </plurals>
+    <plurals name="saipen_recap_with_timelapse">
+        <item quantity="one">%d with a timelapse</item>
+        <item quantity="other">%d with a timelapse</item>
+    </plurals>
+    <string name="saipen_recap_collection">Your brush collection</string>
+    <string name="saipen_recap_collection_kinds">%1$s brush textures, %2$s paper textures, %3$s brush shapes, %4$s scatter shapes</string>
+    <string name="saipen_recap_collection_added">%1$s new ones added</string>
+    <string name="saipen_recap_empty">No drawing between %1$s and %2$s.</string>
+    <string name="saipen_recap_empty_sub">Pick other days under More, Make a recap now.</string>
+
+    <!-- the last card -->
+    <string name="saipen_recap_sum_time">Time</string>
+    <string name="saipen_recap_sum_days">Days</string>
+    <string name="saipen_recap_sum_streak">In a row</string>
+    <string name="saipen_recap_sum_top">Top drawing</string>
+    <string name="saipen_recap_share">Share</string>
+    <string name="saipen_recap_keep">Keep</string>
+    <string name="saipen_recap_kept">Kept in Your recaps</string>
+    <string name="saipen_recap_share_title">Share your recap</string>
+    <string name="saipen_recap_private">Made on this device. Nothing is sent anywhere unless you share it.</string>
+    <string name="saipen_recap_tap_hint">Tap to go on</string>
+
+    <!-- Stats: the list -->
+    <string name="saipen_recaps">Your recaps</string>
+    <string name="saipen_recaps_none">No recaps yet. The first one comes after the month ends, or make one now under More.</string>
+    <string name="saipen_recap_delete_q">Delete this recap? Only the recap goes: your drawings and stats stay.</string>
+    <string name="saipen_recap_delete">Delete</string>
+
+    <!-- More -->
+    <string name="saipen_recaps_label">Recaps</string>
+    <string name="saipen_recap_now">Make a recap now</string>
+    <string name="saipen_recap_now_sub">Any days: this month, this year, or everything</string>
+    <string name="saipen_recap_monthly">A recap after each month</string>
+    <string name="saipen_recap_yearly">A big recap every December</string>
+
+    <!-- Make a recap now -->
+    <string name="saipen_recap_pick">Make a recap</string>
+    <string name="saipen_recap_this_month">This month so far</string>
+    <string name="saipen_recap_this_year">This year so far</string>
+    <string name="saipen_recap_last_7">Last 7 days</string>
+    <string name="saipen_recap_last_30">Last 30 days</string>
+    <string name="saipen_recap_range">From … to …</string>
+    <string name="saipen_recap_everything">Everything</string>
+    <string name="saipen_recap_from">From</string>
+    <string name="saipen_recap_to">To</string>
+    <string name="saipen_recap_next">Next</string>
+    <string name="saipen_recap_make">Make it</string>
+</resources>

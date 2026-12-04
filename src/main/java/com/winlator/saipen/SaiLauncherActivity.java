@@ -237,6 +237,9 @@ public class SaiLauncherActivity extends AppCompatActivity {
         tvBrushes = findViewById(R.id.SaiPenBrushes);
         btnStats = findViewById(R.id.SaiPenOpenStats);
         btnStats.setOnClickListener(v -> openStats());
+        /* recaps: Stats > Your recaps, More > Make a recap now (Recaps) */
+        findViewById(R.id.SaiPenOpenRecaps).setOnClickListener(v -> Recaps.showList(this, worker, ui));
+        findViewById(R.id.SaiPenRecapNow).setOnClickListener(v -> Recaps.makeNow(this, prefs, worker, ui));
         brushesActions = findViewById(R.id.SaiPenBrushesActions);
         findViewById(R.id.SaiPenBrushesInfo).setOnClickListener(v -> brushesInfo());
         /* what each of the two rows does, behind its info button instead of under it */
@@ -392,6 +395,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         showVideoButton();
         autoMakeVideo();
         showStats();
+        showRecapCard();
         showReadiness();
         showRecent();
         showTimelapseRow();
@@ -912,6 +916,39 @@ public class SaiLauncherActivity extends AppCompatActivity {
         if (m < 60) return getString(R.string.saipen_stats_min, m);
         return m % 60 == 0 ? getString(R.string.saipen_stats_h, m / 60)
                            : getString(R.string.saipen_stats_h_min, m / 60, m % 60);
+    }
+
+    /** A new recap's card on the start screen (Recaps.due makes the ones due
+     *  first); a tap opens it, the cross puts it away. */
+    private void showRecapCard() {
+        View card = findViewById(R.id.SaiPenRecapCard);
+        if (card == null) return;
+        worker.execute(() -> {
+            Recap r;
+            try {
+                r = Recaps.due(this, prefs, java.time.LocalDate.now());
+            }
+            catch (RuntimeException e) {
+                Log.w(TAG, "recap: not made", e);
+                r = null;
+            }
+            final Recap recap = r;
+            ui.post(() -> {
+                if (isFinishing()) return;
+                card.setVisibility(recap == null ? View.GONE : View.VISIBLE);
+                if (recap == null) return;
+                ((TextView) findViewById(R.id.SaiPenRecapTitle)).setText(RecapDialog.cardTitle(this, recap));
+                card.setOnClickListener(v -> {
+                    Recaps.cardDone(prefs, recap);
+                    card.setVisibility(View.GONE);
+                    Recaps.open(this, worker, ui, recap);
+                });
+                findViewById(R.id.SaiPenRecapClose).setOnClickListener(v -> {
+                    Recaps.cardDone(prefs, recap);
+                    card.setVisibility(View.GONE);
+                });
+            });
+        });
     }
 
     /** The full port of the macOS Statistics tab, loaded off the screen thread. */
@@ -1531,6 +1568,12 @@ public class SaiLauncherActivity extends AppCompatActivity {
         closeFade.setChecked(prefs.getBoolean(CloseFade.PREF, CloseFade.BY_DEFAULT));
         closeFade.setOnCheckedChangeListener((v, on) -> prefs.edit().putBoolean(CloseFade.PREF, on).apply());
         showHomeCount();
+        android.widget.CompoundButton monthly = findViewById(R.id.SaiPenRecapMonthly);
+        monthly.setChecked(prefs.getBoolean(Recaps.PREF_MONTHLY, true));
+        monthly.setOnCheckedChangeListener((v, on) -> prefs.edit().putBoolean(Recaps.PREF_MONTHLY, on).apply());
+        android.widget.CompoundButton yearly = findViewById(R.id.SaiPenRecapYearly);
+        yearly.setChecked(prefs.getBoolean(Recaps.PREF_YEARLY, true));
+        yearly.setOnCheckedChangeListener((v, on) -> prefs.edit().putBoolean(Recaps.PREF_YEARLY, on).apply());
 
         /* on-screen keys over SAI: which keys, shortcuts, colour (FloatingKeysSettings) */
         TextView keysValue = findViewById(R.id.SaiPenKeysValue);
@@ -3459,6 +3502,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
             String text;
             try {
                 BrushImport.Result r = BrushImport.add(src, settings, forced, total, progressTo(wait));
+                /* for the recaps: when brushes came, SAI's folders do not say */
+                BrushAdds.append(new File(getFilesDir(), BrushAdds.FILE), java.time.LocalDate.now(), BrushAdds.fromFolders(r.added));
                 text = r.addedPictures() == 0 ? getString(R.string.saipen_brushes_added_none)
                     : getString(R.string.saipen_brushes_added, kinds(r.added[BrushImport.BRUSH_TEXTURES],
                         r.added[BrushImport.PAPER_TEXTURES], r.addedBrushShapes(), r.added[BrushImport.SCATTER], -1, false));

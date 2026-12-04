@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 描いた記録のまとめ (Recap, RecapDialog, Recaps) -->
+<resources>
+    <string name="saipen_recap_card_month">%1$sの SAI まとめができました ✨</string>
+    <string name="saipen_recap_card_year">%1$d年の SAI まとめができました ✨</string>
+    <string name="saipen_recap_card_sub">タップして見る</string>
+
+    <string name="saipen_recap_title_month">%1$sのまとめ</string>
+    <string name="saipen_recap_title_year">%1$d年の SAI</string>
+    <string name="saipen_recap_title_range">%1$s〜%2$s</string>
+    <string name="saipen_recap_title_all">これまでのすべて（%1$sまで）</string>
+    <string name="saipen_recap_subtitle">SAI で描いた記録</string>
+
+    <string name="saipen_recap_drew_for">描いた時間</string>
+    <plurals name="saipen_recap_on_days">
+        <item quantity="other">%d日間</item>
+    </plurals>
+    <plurals name="saipen_recap_full_days">
+        <item quantity="other">まる%d日分以上、描きました。</item>
+    </plurals>
+    <string name="saipen_recap_strokes">ストローク</string>
+    <string name="saipen_recap_strokes_a_day">描いた日は1日あたり約%1$s</string>
+    <string name="saipen_recap_top_month">今月の1枚</string>
+    <string name="saipen_recap_top_year">今年の1枚</string>
+    <string name="saipen_recap_top_other">いちばん時間をかけた絵</string>
+    <string name="saipen_recap_since">絵ごとの時間は%1$sから記録されています。</string>
+    <string name="saipen_recap_best_day">いちばん描いた日</string>
+    <string name="saipen_recap_more_than_before">前の月より%1$s多く描きました</string>
+    <string name="saipen_recap_month_before">前の月：%1$s</string>
+    <string name="saipen_recap_longest_session">いちばん長く続けて描いた時間：%1$s</string>
+    <string name="saipen_recap_streak">連続で描いた日数</string>
+    <string name="saipen_recap_streak_from">%1$sから</string>
+    <string name="saipen_recap_when">描く時間帯</string>
+    <string name="saipen_recap_when_night">夜型 🦉</string>
+    <string name="saipen_recap_when_morning">朝型 🐦</string>
+    <string name="saipen_recap_when_day">昼型 ☀️</string>
+    <string name="saipen_recap_when_evening">夕方〜夜型 🌙</string>
+    <string name="saipen_recap_when_detail">いちばん多いのは%1$sごろ。好きな曜日：%2$s</string>
+    <string name="saipen_recap_by_month">月ごと</string>
+    <string name="saipen_recap_by_year">年ごと</string>
+    <string name="saipen_recap_biggest">いちばん多い：%1$s</string>
+    <string name="saipen_recap_top_list">よく描いた絵</string>
+    <string name="saipen_recap_new_drawings">新しい絵</string>
+    <plurals name="saipen_recap_worked_on">
+        <item quantity="other">描いた絵：%d枚</item>
+    </plurals>
+    <plurals name="saipen_recap_with_timelapse">
+        <item quantity="other">タイムラプスあり：%d枚</item>
+    </plurals>
+    <string name="saipen_recap_collection">ブラシのコレクション</string>
+    <string name="saipen_recap_collection_kinds">ブラシテクスチャ %1$s、用紙テクスチャ %2$s、ブラシ形状 %3$s、散布形状 %4$s</string>
+    <string name="saipen_recap_collection_added">新しく追加：%1$s</string>
+    <string name="saipen_recap_empty">%1$s〜%2$s は描いた記録がありません。</string>
+    <string name="saipen_recap_empty_sub">「その他」の「今すぐまとめる」でほかの日を選べます。</string>
+
+    <string name="saipen_recap_sum_time">時間</string>
+    <string name="saipen_recap_sum_days">日数</string>
+    <string name="saipen_recap_sum_streak">連続</string>
+    <string name="saipen_recap_sum_top">今回の1枚</string>
+    <string name="saipen_recap_share">共有</string>
+    <string name="saipen_recap_keep">保存</string>
+    <string name="saipen_recap_kept">「まとめ」に保存しました</string>
+    <string name="saipen_recap_share_title">まとめを共有</string>
+    <string name="saipen_recap_private">この端末の中で作られています。共有しないかぎり、どこにも送られません。</string>
+    <string name="saipen_recap_tap_hint">タップして次へ</string>
+
+    <string name="saipen_recaps">まとめ</string>
+    <string name="saipen_recaps_none">まだまとめはありません。月が終わると最初のまとめができます。「その他」から今すぐ作ることもできます。</string>
+    <string name="saipen_recap_delete_q">このまとめを削除しますか？まとめだけが消え、絵と統計は残ります。</string>
+    <string name="saipen_recap_delete">削除</string>
+
+    <string name="saipen_recaps_label">まとめ</string>
+    <string name="saipen_recap_now">今すぐまとめる</string>
+    <string name="saipen_recap_now_sub">好きな期間で：今月、今年、これまでのすべて</string>
+    <string name="saipen_recap_monthly">毎月の終わりにまとめる</string>
+    <string name="saipen_recap_yearly">毎年12月に1年のまとめ</string>
+
+    <string name="saipen_recap_pick">まとめを作る</string>
+    <string name="saipen_recap_this_month">今月（今日まで）</string>
+    <string name="saipen_recap_this_year">今年（今日まで）</string>
+    <string name="saipen_recap_last_7">過去7日間</string>
+    <string name="saipen_recap_last_30">過去30日間</string>
+    <string name="saipen_recap_range">期間を選ぶ…</string>
+    <string name="saipen_recap_everything">これまでのすべて</string>
+    <string name="saipen_recap_from">開始日</string>
+    <string name="saipen_recap_to">終了日</string>
+    <string name="saipen_recap_next">次へ</string>
+    <string name="saipen_recap_make">作る</string>
+</resources>

@@ -1,0 +1,617 @@
+package com.winlator.saipen;
+
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
+import android.text.TextUtils;
+import android.view.Gravity;
+import android.view.MotionEvent;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.core.content.FileProvider;
+
+import com.winlator.R;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.text.NumberFormat;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.YearMonth;
+import java.time.format.DateTimeFormatter;
+import java.time.format.TextStyle;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.Supplier;
+
+/**
+ * A recap's cards, one at a time over the whole screen, like stories: a tap
+ * on the right two thirds goes on, on the left third goes back. The last
+ * card sums it up, with Share (a story-sized picture) and, for a recap made
+ * by hand, Keep.
+ *
+ * The look is SAI Pen's own: dark, with the one blue accent (menu tiles).
+ */
+final class RecapDialog {
+    /** Keeps a recap made by hand in Your recaps; `done` runs on the screen's thread. */
+    interface Keeper { void keep(Recap r, Runnable done); }
+
+    static final int BG = 0xFF1B1E21, BG_TOP = 0xFF0B3D5E, SURFACE = 0xFF2D3238, TEXT = 0xFFFAFAFA,
+                     TEXT2 = 0xFFB4BCC4, ACCENT = 0xFF0288D1, ACCENT_LIGHT = 0xFF4FC3F7;
+
+    private final Activity a;
+    private final Recap r;
+    private final Bitmap cover;
+    private Keeper keeper;
+    private final Locale loc;
+    private final float dp;
+    private final List<Supplier<View>> cards = new ArrayList<>();
+    private Dialog dialog;
+    private ScrollView stage;
+    private LinearLayout progress;
+    private int at;
+    private float downX;
+
+    static void show(Activity a, Recap r, Bitmap cover, Keeper keeper) {
+        new RecapDialog(a, r, cover, keeper).open();
+    }
+
+    private RecapDialog(Activity a, Recap r, Bitmap cover, Keeper keeper) {
+        this.a = a;
+        this.r = r;
+        this.cover = cover;
+        this.keeper = keeper;
+        loc = locale(a);
+        dp = a.getResources().getDisplayMetrics().density;
+    }
+
+    /* ---- the window ---- */
+
+    private void open() {
+        plan();
+        dialog = new Dialog(a, android.R.style.Theme_DeviceDefault_NoActionBar);
+        FrameLayout root = new FrameLayout(a);
+        root.setBackground(background());
+        stage = new ScrollView(a);
+        stage.setFillViewport(true);
+        root.addView(stage, new FrameLayout.LayoutParams(-1, -1));
+
+        LinearLayout top = new LinearLayout(a);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        top.setPadding(dp(16), dp(12), dp(8), 0);
+        progress = new LinearLayout(a);
+        progress.setOrientation(LinearLayout.HORIZONTAL);
+        top.addView(progress, new LinearLayout.LayoutParams(0, dp(4), 1f));
+        TextView close = text("✕", 20, false, TEXT);
+        close.setPadding(dp(14), dp(6), dp(10), dp(6));
+        close.setContentDescription(a.getString(R.string.saipen_close));
+        close.setOnClickListener(v -> dialog.dismiss());
+        top.addView(close);
+        root.addView(top, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
+
+        dialog.setContentView(root);
+        show(0);
+        dialog.show();
+    }
+
+    private void show(int i) {
+        at = Math.max(0, Math.min(cards.size() - 1, i));
+        stage.removeAllViews();
+        LinearLayout page = new LinearLayout(a);
+        page.setOrientation(LinearLayout.VERTICAL);
+        page.setGravity(Gravity.CENTER);
+        page.setPadding(dp(28), dp(56), dp(28), dp(32));
+        page.setClickable(true);
+        page.setOnTouchListener((v, e) -> {
+            if (e.getAction() == MotionEvent.ACTION_DOWN) downX = e.getX();
+            return false;
+        });
+        page.setOnClickListener(v -> {
+            if (downX < v.getWidth() / 3f) show(at - 1);
+            else if (at < cards.size() - 1) show(at + 1);
+        });
+        View card = cards.get(at).get();
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(Math.min(dp(520), a.getResources().getDisplayMetrics().widthPixels - dp(56)), -2);
+        lp.gravity = Gravity.CENTER_HORIZONTAL;
+        page.addView(card, lp);
+        stage.addView(page, new ViewGroup.LayoutParams(-1, -1));
+        progress.removeAllViews();
+        for (int k = 0; k < cards.size(); k++) {
+            View seg = new View(a);
+            seg.setBackground(round(k <= at ? TEXT : 0x55FFFFFF, 2));
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(0, -1, 1f);
+            sp.setMarginEnd(dp(4));
+            progress.addView(seg, sp);
+        }
+    }
+
+    /* ---- which cards ---- */
+
+    private void plan() {
+        cards.clear();
+        if (r.isEmpty()) {
+            cards.add(this::emptyCard);
+            return;
+        }
+        cards.add(this::timeCard);
+        cards.add(this::strokesCard);
+        if (!r.isShort() && r.streak >= 2) cards.add(this::streakCard);
+        if (!r.top.isEmpty()) cards.add(this::topCard);
+        if (r.isShort() && r.bestDay != null) cards.add(this::bestDayCard);
+        if (!r.isShort() && r.when != null) cards.add(this::whenCard);
+        if (!r.isShort() && r.bars.size() >= 2) cards.add(this::barsCard);
+        if (!r.isShort() && r.top.size() >= 2) cards.add(this::topListCard);
+        if (!r.isShort() && (r.newDrawings > 0 || r.timelapseDrawings > 0)) cards.add(this::newCard);
+        if (!r.isShort() && r.brushesInSai != null && sum(r.brushesInSai) > 0) cards.add(this::collectionCard);
+        cards.add(() -> summary(false));
+    }
+
+    private View emptyCard() {
+        LinearLayout c = column();
+        c.addView(label(title(a, r)));
+        c.addView(big(a.getString(R.string.saipen_recap_empty, date(r.from), date(r.to)), 28));
+        c.addView(sub(a.getString(R.string.saipen_recap_empty_sub)));
+        return c;
+    }
+
+    private View timeCard() {
+        LinearLayout c = column();
+        c.addView(label(title(a, r)));
+        c.addView(small(a.getString(R.string.saipen_recap_drew_for)), mt(18));
+        c.addView(big(duration(a, r.seconds), 52));
+        c.addView(sub(a.getResources().getQuantityString(R.plurals.saipen_recap_on_days, r.days, r.days)));
+        int whole = (int) (r.seconds / 86400);
+        if (whole >= 1) c.addView(sub(a.getResources().getQuantityString(R.plurals.saipen_recap_full_days, whole, whole)), mt(12));
+        c.addView(hint(), mt(36));
+        return c;
+    }
+
+    private View strokesCard() {
+        LinearLayout c = column();
+        c.addView(label(a.getString(R.string.saipen_recap_strokes)));
+        c.addView(big(num(r.strokes), 56), mt(8));
+        if (r.days > 0) c.addView(sub(a.getString(R.string.saipen_recap_strokes_a_day, num(Math.round((float) r.strokes / r.days)))));
+        if (r.longestSession >= 60) c.addView(sub(a.getString(R.string.saipen_recap_longest_session, duration(a, r.longestSession))), mt(12));
+        return c;
+    }
+
+    private View streakCard() {
+        LinearLayout c = column();
+        c.addView(label(a.getString(R.string.saipen_recap_streak)));
+        c.addView(big(a.getResources().getQuantityString(R.plurals.saipen_days, r.streak, r.streak), 52), mt(8));
+        if (r.streakFrom != null) c.addView(sub(a.getString(R.string.saipen_recap_streak_from, date(r.streakFrom))));
+        return c;
+    }
+
+    private View topCard() {
+        Recap.Top t = r.top.get(0);
+        LinearLayout c = column();
+        c.addView(label(a.getString(r.kind == Recap.Kind.MONTH ? R.string.saipen_recap_top_month
+            : r.kind == Recap.Kind.YEAR ? R.string.saipen_recap_top_year : R.string.saipen_recap_top_other)));
+        if (cover != null) {
+            ImageView img = new ImageView(a);
+            img.setImageBitmap(cover);
+            img.setAdjustViewBounds(true);
+            img.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            img.setMaxHeight(dp(260));
+            img.setBackground(round(0xFF000000, 14));
+            img.setClipToOutline(true);
+            c.addView(img, mt(16));
+        }
+        TextView name = big(t.name, 34);
+        name.setMaxLines(2);
+        name.setEllipsize(TextUtils.TruncateAt.END);
+        c.addView(name, mt(14));
+        c.addView(sub(duration(a, t.seconds) + " · " + a.getResources().getQuantityString(R.plurals.saipen_recap_on_days, t.days, t.days)));
+        if (r.perDrawingSince != null) c.addView(note(a.getString(R.string.saipen_recap_since, date(r.perDrawingSince))), mt(12));
+        return c;
+    }
+
+    private View bestDayCard() {
+        LinearLayout c = column();
+        c.addView(label(a.getString(R.string.saipen_recap_best_day)));
+        c.addView(big(dayName(r.bestDay), 40), mt(8));
+        c.addView(sub(duration(a, r.bestDaySeconds)));
+        if (r.kind == Recap.Kind.MONTH && r.previousSeconds > 0) {
+            double more = r.seconds - r.previousSeconds;
+            String line = more >= 60
+                ? a.getString(R.string.saipen_recap_more_than_before, Math.round(100 * more / r.previousSeconds) + " %")
+                : a.getString(R.string.saipen_recap_month_before, duration(a, r.previousSeconds));
+            c.addView(sub(line), mt(18));
+        }
+        return c;
+    }
+
+    private View whenCard() {
+        LinearLayout c = column();
+        c.addView(label(a.getString(R.string.saipen_recap_when)));
+        int title;
+        switch (r.when) {
+            case NIGHT: title = R.string.saipen_recap_when_night; break;
+            case MORNING: title = R.string.saipen_recap_when_morning; break;
+            case DAY: title = R.string.saipen_recap_when_day; break;
+            default: title = R.string.saipen_recap_when_evening; break;
+        }
+        c.addView(big(a.getString(title), 40), mt(8));
+        String weekday = r.weekday == null ? "" : r.weekday.getDisplayName(TextStyle.FULL_STANDALONE, loc);
+        c.addView(sub(a.getString(R.string.saipen_recap_when_detail, hour(r.peakHour), weekday)));
+        return c;
+    }
+
+    private View barsCard() {
+        LinearLayout c = column();
+        c.addView(label(a.getString(r.barsByYear ? R.string.saipen_recap_by_year : R.string.saipen_recap_by_month)));
+        c.addView(new Bars(a, r, loc), new LinearLayout.LayoutParams(-1, dp(200)));
+        Recap.Bar best = null;
+        for (Recap.Bar b : r.bars) if (best == null || b.seconds > best.seconds) best = b;
+        if (best != null && best.seconds > 0)
+            c.addView(sub(a.getString(R.string.saipen_recap_biggest, barName(best) + ", " + duration(a, best.seconds))), mt(12));
+        return c;
+    }
+
+    private View topListCard() {
+        LinearLayout c = column();
+        c.addView(label(a.getString(R.string.saipen_recap_top_list)));
+        for (int i = 0; i < r.top.size(); i++) {
+            Recap.Top t = r.top.get(i);
+            LinearLayout row = new LinearLayout(a);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            row.setBackground(round(SURFACE, 12));
+            row.setPadding(dp(14), dp(10), dp(14), dp(10));
+            TextView n = text(String.valueOf(i + 1), 20, true, i == 0 ? ACCENT_LIGHT : TEXT2);
+            row.addView(n, new LinearLayout.LayoutParams(dp(30), -2));
+            TextView name = text(t.name, 17, true, TEXT);
+            name.setSingleLine();
+            name.setEllipsize(TextUtils.TruncateAt.END);
+            row.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
+            row.addView(text(duration(a, t.seconds), 15, false, TEXT2));
+            c.addView(row, full(i == 0 ? 16 : 8));
+        }
+        if (r.perDrawingSince != null) c.addView(note(a.getString(R.string.saipen_recap_since, date(r.perDrawingSince))), mt(12));
+        return c;
+    }
+
+    private View newCard() {
+        LinearLayout c = column();
+        c.addView(label(a.getString(R.string.saipen_recap_new_drawings)));
+        c.addView(big(num(r.newDrawings), 56), mt(8));
+        c.addView(sub(a.getResources().getQuantityString(R.plurals.saipen_recap_worked_on, r.drawingsWorkedOn, r.drawingsWorkedOn)));
+        if (r.timelapseDrawings > 0)
+            c.addView(sub(a.getResources().getQuantityString(R.plurals.saipen_recap_with_timelapse, r.timelapseDrawings, r.timelapseDrawings)));
+        if (r.perDrawingSince != null) c.addView(note(a.getString(R.string.saipen_recap_since, date(r.perDrawingSince))), mt(12));
+        return c;
+    }
+
+    private View collectionCard() {
+        int[] n = r.brushesInSai;
+        LinearLayout c = column();
+        c.addView(label(a.getString(R.string.saipen_recap_collection)));
+        c.addView(big(num(sum(n)), 56), mt(8));
+        c.addView(sub(a.getString(R.string.saipen_recap_collection_kinds,
+            num(n[BrushAdds.BRUSH_TEXTURES]), num(n[BrushAdds.PAPER_TEXTURES]), num(n[BrushAdds.BRUSH_SHAPES]), num(n[BrushAdds.SCATTER]))));
+        if (r.brushesAdded != null)
+            c.addView(sub(a.getString(R.string.saipen_recap_collection_added, num(sum(r.brushesAdded)))), mt(12));
+        return c;
+    }
+
+    /** The last card; `forShare` leaves out the buttons (the shared picture). */
+    private View summary(boolean forShare) {
+        LinearLayout c = column();
+        c.addView(label(a.getString(R.string.saipen_recap_subtitle)));
+        c.addView(big(title(a, r), 30), mt(6));
+        if (cover != null && forShare) {
+            ImageView img = new ImageView(a);
+            img.setImageBitmap(cover);
+            img.setAdjustViewBounds(true);
+            img.setMaxHeight(dp(220));
+            img.setBackground(round(0xFF000000, 14));
+            img.setClipToOutline(true);
+            c.addView(img, mt(16));
+        }
+        String[][] cells = {
+            {a.getString(R.string.saipen_recap_sum_time), duration(a, r.seconds)},
+            {a.getString(R.string.saipen_recap_strokes), num(r.strokes)},
+            {a.getString(R.string.saipen_recap_sum_days), num(r.days)},
+            r.top.isEmpty()
+                ? new String[] {a.getString(R.string.saipen_recap_sum_streak), num(r.streak)}
+                : new String[] {a.getString(R.string.saipen_recap_sum_top), r.top.get(0).name},
+        };
+        for (int row = 0; row < 2; row++) {
+            LinearLayout line = new LinearLayout(a);
+            for (int col = 0; col < 2; col++) {
+                String[] cell = cells[row * 2 + col];
+                LinearLayout box = new LinearLayout(a);
+                box.setOrientation(LinearLayout.VERTICAL);
+                box.setBackground(round(SURFACE, 14));
+                box.setPadding(dp(14), dp(12), dp(14), dp(12));
+                TextView name = text(cell[0], 12, true, TEXT2);
+                name.setAllCaps(true);
+                name.setLetterSpacing(.08f);
+                TextView value = text(cell[1], 22, true, TEXT);
+                value.setSingleLine();
+                value.setEllipsize(TextUtils.TruncateAt.END);
+                box.addView(name);
+                box.addView(value);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+                if (col == 0) lp.setMarginEnd(dp(10));
+                line.addView(box, lp);
+            }
+            c.addView(line, full(row == 0 ? 18 : 10));
+        }
+        if (forShare) {
+            TextView brand = text("SAI Pen", 15, true, ACCENT_LIGHT);
+            c.addView(brand, mt(24));
+            return c;
+        }
+        LinearLayout buttons = new LinearLayout(a);
+        buttons.setGravity(Gravity.CENTER);
+        TextView share = button(a.getString(R.string.saipen_recap_share), true);
+        share.setOnClickListener(v -> share());
+        buttons.addView(share);
+        if (keeper != null) {
+            TextView keep = button(a.getString(R.string.saipen_recap_keep), false);
+            keep.setOnClickListener(v -> {
+                keep.setEnabled(false);
+                keeper.keep(r, () -> {
+                    keeper = null;
+                    keep.setVisibility(View.GONE);
+                    Toast.makeText(a, R.string.saipen_recap_kept, Toast.LENGTH_SHORT).show();
+                });
+            });
+            LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(-2, -2);
+            kp.setMarginStart(dp(10));
+            buttons.addView(keep, kp);
+        }
+        c.addView(buttons, mt(24));
+        c.addView(note(a.getString(R.string.saipen_recap_private)), mt(16));
+        return c;
+    }
+
+    /* ---- share: a story-sized picture of the last card ---- */
+
+    private void share() {
+        try {
+            int w = 1080, h = 1920;
+            int lw = dp(420), lh = lw * 16 / 9;
+            FrameLayout frame = new FrameLayout(a);
+            frame.setBackground(background());
+            View card = summary(true);
+            FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(lw - dp(64), -2, Gravity.CENTER);
+            frame.addView(card, lp);
+            frame.measure(View.MeasureSpec.makeMeasureSpec(lw, View.MeasureSpec.EXACTLY),
+                          View.MeasureSpec.makeMeasureSpec(lh, View.MeasureSpec.EXACTLY));
+            frame.layout(0, 0, lw, lh);
+            Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
+            Canvas canvas = new Canvas(bmp);
+            canvas.scale((float) w / lw, (float) h / lh);
+            frame.draw(canvas);
+            File dir = new File(new RecapStore(a.getFilesDir()).dir(), "share");
+            dir.mkdirs();
+            File out = new File(dir, "SAI Pen recap " + r.id() + ".png");
+            try (FileOutputStream os = new FileOutputStream(out)) {
+                bmp.compress(Bitmap.CompressFormat.PNG, 100, os);
+            }
+            bmp.recycle();
+            Uri uri = FileProvider.getUriForFile(a, a.getPackageName() + ".FileProvider", out);
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("image/png");
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            a.startActivity(Intent.createChooser(send, a.getString(R.string.saipen_recap_share_title)));
+        }
+        catch (IOException | RuntimeException e) {
+            Toast.makeText(a, String.valueOf(e.getMessage()), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /* ---- the bars ---- */
+
+    private static final class Bars extends View {
+        private final Recap r;
+        private final Locale loc;
+        private final Paint bar = new Paint(Paint.ANTI_ALIAS_FLAG), label = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final float dp;
+
+        Bars(Context c, Recap r, Locale loc) {
+            super(c);
+            this.r = r;
+            this.loc = loc;
+            dp = c.getResources().getDisplayMetrics().density;
+            label.setColor(TEXT2);
+            label.setTextSize(11 * dp);
+            label.setTextAlign(Paint.Align.CENTER);
+        }
+
+        @Override
+        protected void onDraw(Canvas canvas) {
+            int n = r.bars.size();
+            if (n == 0) return;
+            double max = 0;
+            for (Recap.Bar b : r.bars) max = Math.max(max, b.seconds);
+            float bottom = getHeight() - 18 * dp, slot = (float) getWidth() / n, w = Math.min(slot * .62f, 36 * dp);
+            for (int i = 0; i < n; i++) {
+                Recap.Bar b = r.bars.get(i);
+                float cx = slot * i + slot / 2;
+                float hgt = max <= 0 ? 0 : (float) ((bottom - 8 * dp) * b.seconds / max);
+                bar.setColor(b.seconds > 0 && b.seconds == max ? ACCENT_LIGHT : b.seconds > 0 ? ACCENT : 0xFF3A4047);
+                canvas.drawRoundRect(new RectF(cx - w / 2, bottom - Math.max(3 * dp, hgt), cx + w / 2, bottom), 4 * dp, 4 * dp, bar);
+                String text = r.barsByYear ? b.label
+                    : YearMonth.parse(b.label).getMonth().getDisplayName(n > 7 ? TextStyle.NARROW_STANDALONE : TextStyle.SHORT_STANDALONE, loc);
+                canvas.drawText(text, cx, getHeight() - 4 * dp, label);
+            }
+        }
+    }
+
+    /* ---- words ---- */
+
+    static Locale locale(Context c) {
+        return c.getResources().getConfiguration().getLocales().get(0);
+    }
+
+    /** "Your November 2027", "2027 in SAI", "3 Mar 2027 to 9 Mar 2027", "Everything, to 4 Dec 2027". */
+    static String title(Context c, Recap r) {
+        Locale loc = locale(c);
+        switch (r.kind) {
+            case MONTH: return c.getString(R.string.saipen_recap_title_month, monthYear(YearMonth.from(r.from), loc));
+            case YEAR: return c.getString(R.string.saipen_recap_title_year, r.from.getYear());
+            case ALL: return c.getString(R.string.saipen_recap_title_all, date(r.to, loc));
+            default: return c.getString(R.string.saipen_recap_title_range, date(r.from, loc), date(r.to, loc));
+        }
+    }
+
+    /** The start screen's card: "Your November in SAI is ready ✨". */
+    static String cardTitle(Context c, Recap r) {
+        Locale loc = locale(c);
+        if (r.kind == Recap.Kind.YEAR) return c.getString(R.string.saipen_recap_card_year, r.from.getYear());
+        String month = pattern(loc, "MMMM").format(r.from);
+        return c.getString(R.string.saipen_recap_card_month, month);
+    }
+
+    static String duration(Context c, double seconds) {
+        int m = (int) (seconds / 60);
+        if (m < 1) return c.getString(R.string.saipen_stats_under_minute);
+        if (m < 60) return c.getString(R.string.saipen_stats_min, m);
+        return m % 60 == 0 ? c.getString(R.string.saipen_stats_h, m / 60)
+                           : c.getString(R.string.saipen_stats_h_min, m / 60, m % 60);
+    }
+
+    static String date(LocalDate d, Locale loc) {
+        return pattern(loc, "dMMMyyyy").format(d);
+    }
+
+    private String date(LocalDate d) {
+        return date(d, loc);
+    }
+
+    private String dayName(LocalDate d) {
+        return pattern(loc, "EEEEdMMMM").format(d);
+    }
+
+    static String monthYear(YearMonth m, Locale loc) {
+        return pattern(loc, "MMMMyyyy").format(m.atDay(1));
+    }
+
+    private String barName(Recap.Bar b) {
+        return r.barsByYear ? b.label : monthYear(YearMonth.parse(b.label), loc);
+    }
+
+    private String hour(int h) {
+        return pattern(loc, "jmm").format(LocalTime.of(Math.max(0, h), 0));
+    }
+
+    private static DateTimeFormatter pattern(Locale loc, String skeleton) {
+        return DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(loc, skeleton), loc);
+    }
+
+    private String num(long n) {
+        return NumberFormat.getIntegerInstance(loc).format(n);
+    }
+
+    private static int sum(int[] a) {
+        int s = 0;
+        for (int n : a) s += n;
+        return s;
+    }
+
+    /* ---- views ---- */
+
+    private GradientDrawable background() {
+        return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] {BG_TOP, BG, BG});
+    }
+
+    private LinearLayout column() {
+        LinearLayout c = new LinearLayout(a);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setGravity(Gravity.CENTER_HORIZONTAL);
+        return c;
+    }
+
+    private TextView label(String s) {
+        TextView t = text(s, 14, true, ACCENT_LIGHT);
+        t.setAllCaps(true);
+        t.setLetterSpacing(.1f);
+        return t;
+    }
+
+    private TextView big(String s, int sp) {
+        return text(s, sp, true, TEXT);
+    }
+
+    private TextView small(String s) {
+        return text(s, 18, false, TEXT2);
+    }
+
+    private TextView sub(String s) {
+        TextView t = text(s, 17, false, TEXT2);
+        t.setPadding(0, dp(6), 0, 0);
+        return t;
+    }
+
+    private TextView note(String s) {
+        return text(s, 13, false, 0xFF8A939C);
+    }
+
+    private TextView hint() {
+        return text(a.getString(R.string.saipen_recap_tap_hint) + "  ›", 13, false, 0xFF8A939C);
+    }
+
+    private TextView button(String s, boolean main) {
+        TextView b = text(s, 16, true, TEXT);
+        b.setBackground(round(main ? ACCENT : SURFACE, 22));
+        b.setPadding(dp(22), dp(11), dp(22), dp(11));
+        return b;
+    }
+
+    private TextView text(String s, int sp, boolean bold, int color) {
+        TextView t = new TextView(a);
+        t.setText(s);
+        t.setTextSize(sp);
+        t.setTextColor(color);
+        t.setGravity(Gravity.CENTER_HORIZONTAL);
+        if (bold) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        return t;
+    }
+
+    private LinearLayout.LayoutParams mt(int top) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+        lp.topMargin = dp(top);
+        lp.gravity = Gravity.CENTER_HORIZONTAL;
+        return lp;
+    }
+
+    /** As wide as the card. */
+    private LinearLayout.LayoutParams full(int top) {
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = dp(top);
+        return lp;
+    }
+
+    private GradientDrawable round(int color, int radiusDp) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(radiusDp * dp);
+        return g;
+    }
+
+    private int dp(int v) {
+        return Math.round(v * dp);
+    }
+}

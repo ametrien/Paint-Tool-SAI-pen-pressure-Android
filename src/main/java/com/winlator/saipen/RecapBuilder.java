@@ -1,0 +1,249 @@
+package com.winlator.saipen;
+
+import java.time.DayOfWeek;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+/**
+ * Makes a Recap for any days from what SAI Pen already keeps: the days of
+ * drawing (DrawingStats), the time per drawing (CanvasTime, since 0.5.0),
+ * the timelapses' sessions and the brush log (BrushAdds). A month's recap,
+ * a year's and one somebody asked for are the same thing for different days.
+ *
+ * No Android types: the JVM tests run it as it is.
+ */
+public final class RecapBuilder {
+    private RecapBuilder() {}
+
+    /** Everything the recap is made from; any of it may be left empty. */
+    public static final class Sources {
+        public Map<String, DrawingStats.Day> days = Collections.emptyMap();
+        public Map<String, CanvasTime.Canvas> canvases = Collections.emptyMap();
+        public ZoneId zone = ZoneOffset.UTC;
+        /** Each timelapse drawing's sessions: when they started, ms. */
+        public Map<String, List<Long>> timelapses = Collections.emptyMap();
+        /** BrushAdds.load; null when never logged. */
+        public List<BrushAdds.Entry> brushAdds;
+        /** BrushAdds.fromFolders(BrushImport.count(...)); null when not known. */
+        public int[] brushesInSai;
+    }
+
+    /** The first day anything was drawn on, from either file; null for none. */
+    public static LocalDate firstDay(Sources s) {
+        LocalDate first = null;
+        for (Map.Entry<String, DrawingStats.Day> e : s.days.entrySet()) {
+            if (e.getValue().strokes <= 0) continue;
+            LocalDate d = parse(e.getKey());
+            if (d != null && (first == null || d.isBefore(first))) first = d;
+        }
+        LocalDate sat = firstSitting(s);
+        if (sat != null && (first == null || sat.isBefore(first))) first = sat;
+        return first;
+    }
+
+    /** Everything, from the first day drawn on to `today`. */
+    public static Recap everything(Sources s, LocalDate today) {
+        LocalDate first = firstDay(s);
+        return build(s, Recap.Kind.ALL, first == null ? today : first, today);
+    }
+
+    public static Recap month(Sources s, YearMonth m) {
+        return build(s, Recap.Kind.MONTH, m.atDay(1), m.atEndOfMonth());
+    }
+
+    /** The year's recap: 1 January to 30 November (December joins the next one). */
+    public static Recap year(Sources s, int year) {
+        return build(s, Recap.Kind.YEAR, LocalDate.of(year, 1, 1), LocalDate.of(year, 11, 30));
+    }
+
+    public static Recap build(Sources s, Recap.Kind kind, LocalDate from, LocalDate to) {
+        if (to.isBefore(from)) { LocalDate t = from; from = to; to = t; }
+        Recap r = new Recap();
+        r.kind = kind;
+        r.from = from;
+        r.to = to;
+
+        /* ---- the days ---- */
+        double[] hourly = new double[24];
+        double[] weekdays = new double[7];
+        TreeMap<LocalDate, DrawingStats.Day> inRange = new TreeMap<>();
+        for (Map.Entry<String, DrawingStats.Day> e : s.days.entrySet()) {
+            LocalDate d = parse(e.getKey());
+            if (d == null || d.isBefore(from) || d.isAfter(to)) continue;
+            DrawingStats.Day day = e.getValue();
+            if (day.strokes <= 0) continue;
+            inRange.put(d, day);
+            r.seconds += day.activeSeconds;
+            r.strokes += day.strokes;
+            r.days++;
+            r.sessions += day.sessions;
+            if (day.longestSession > r.longestSession) {
+                r.longestSession = day.longestSession;
+                r.longestSessionDay = d;
+            }
+            if (day.activeSeconds > r.bestDaySeconds) {
+                r.bestDaySeconds = day.activeSeconds;
+                r.bestDay = d;
+            }
+            weekdays[d.getDayOfWeek().getValue() - 1] += day.activeSeconds;
+            if (day.hourly != null) for (int h = 0; h < 24 && h < day.hourly.length; h++) hourly[h] += day.hourly[h];
+        }
+        streak(r, inRange);
+        when(r, hourly);
+        int best = -1;
+        for (int i = 0; i < 7; i++) if (weekdays[i] > 0 && (best < 0 || weekdays[i] > weekdays[best])) best = i;
+        r.weekday = best < 0 ? null : DayOfWeek.of(best + 1);
+        bars(r, inRange);
+        if (kind == Recap.Kind.MONTH) r.previousSeconds = seconds(s, from.minusMonths(1).withDayOfMonth(1), from.minusDays(1));
+
+        /* ---- the drawings ---- */
+        drawings(r, s);
+        /* ---- timelapses and brushes ---- */
+        long fromMs = from.atStartOfDay(s.zone).toInstant().toEpochMilli();
+        long toMs = to.plusDays(1).atStartOfDay(s.zone).toInstant().toEpochMilli();
+        for (List<Long> starts : s.timelapses.values()) {
+            int n = 0;
+            for (Long t : starts) if (t != null && t >= fromMs && t < toMs) n++;
+            if (n > 0) {
+                r.timelapseDrawings++;
+                r.timelapseSessions += n;
+            }
+        }
+        r.brushesAdded = BrushAdds.between(s.brushAdds, from, to);
+        r.brushesInSai = s.brushesInSai == null ? null : s.brushesInSai.clone();
+        return r;
+    }
+
+    /** Drawing time from `from` to `to`, both included. */
+    static double seconds(Sources s, LocalDate from, LocalDate to) {
+        double sum = 0;
+        for (Map.Entry<String, DrawingStats.Day> e : s.days.entrySet()) {
+            LocalDate d = parse(e.getKey());
+            if (d != null && !d.isBefore(from) && !d.isAfter(to)) sum += e.getValue().activeSeconds;
+        }
+        return sum;
+    }
+
+    /** The most days in a row inside the range. */
+    private static void streak(Recap r, TreeMap<LocalDate, DrawingStats.Day> days) {
+        LocalDate runFrom = null, last = null;
+        int run = 0;
+        for (LocalDate d : days.keySet()) {
+            if (last != null && last.plusDays(1).equals(d)) run++;
+            else { run = 1; runFrom = d; }
+            if (run > r.streak) {
+                r.streak = run;
+                r.streakFrom = runFrom;
+            }
+            last = d;
+        }
+    }
+
+    /** Night 0 to 5, morning 5 to 12, day 12 to 17, evening 17 to 24:
+     *  the part with the most drawing names the recap's "when". */
+    static void when(Recap r, double[] hourly) {
+        double total = 0;
+        for (double h : hourly) total += h;
+        if (total <= 0) return;
+        int peak = 0;
+        for (int h = 1; h < 24; h++) if (hourly[h] > hourly[peak]) peak = h;
+        r.peakHour = peak;
+        double[] parts = new double[4];
+        for (int h = 0; h < 24; h++) parts[part(h).ordinal()] += hourly[h];
+        int best = 0;
+        for (int i = 1; i < 4; i++) if (parts[i] > parts[best]) best = i;
+        r.when = Recap.When.values()[best];
+    }
+
+    static Recap.When part(int hour) {
+        if (hour < 5) return Recap.When.NIGHT;
+        if (hour < 12) return Recap.When.MORNING;
+        if (hour < 17) return Recap.When.DAY;
+        return Recap.When.EVENING;
+    }
+
+    /** By month for a long recap; by year when Everything covers more than
+     *  two years (more months than fit). None for a short one. */
+    private static void bars(Recap r, TreeMap<LocalDate, DrawingStats.Day> days) {
+        if (r.isShort()) return;
+        YearMonth first = YearMonth.from(r.from), last = YearMonth.from(r.to);
+        r.barsByYear = r.kind == Recap.Kind.ALL && last.getYear() - first.getYear() >= 2;
+        TreeMap<String, Double> sums = new TreeMap<>();
+        if (r.barsByYear) {
+            for (int y = first.getYear(); y <= last.getYear(); y++) sums.put(String.valueOf(y), 0.0);
+        }
+        else {
+            for (YearMonth m = first; !m.isAfter(last); m = m.plusMonths(1)) sums.put(m.toString(), 0.0);
+        }
+        for (Map.Entry<LocalDate, DrawingStats.Day> e : days.entrySet()) {
+            String k = r.barsByYear ? String.valueOf(e.getKey().getYear()) : YearMonth.from(e.getKey()).toString();
+            sums.merge(k, e.getValue().activeSeconds, Double::sum);
+        }
+        for (Map.Entry<String, Double> e : sums.entrySet()) r.bars.add(new Recap.Bar(e.getKey(), e.getValue()));
+    }
+
+    private static void drawings(Recap r, Sources s) {
+        List<Recap.Top> all = new ArrayList<>();
+        LocalDate since = firstSitting(s);
+        for (Map.Entry<String, CanvasTime.Canvas> e : s.canvases.entrySet()) {
+            String key = e.getKey();
+            /* an unsaved canvas (":NewCanvas1") has no file to show */
+            if (key == null || key.startsWith(":")) continue;
+            Map<String, DrawingStats.Day> days = DrawingDays.days(e.getValue(), s.zone);
+            double seconds = 0;
+            int strokes = 0, n = 0;
+            LocalDate firstOfIt = null;
+            for (Map.Entry<String, DrawingStats.Day> d : days.entrySet()) {
+                LocalDate day = parse(d.getKey());
+                if (day == null) continue;
+                if (firstOfIt == null || day.isBefore(firstOfIt)) firstOfIt = day;
+                if (day.isBefore(r.from) || day.isAfter(r.to)) continue;
+                seconds += d.getValue().activeSeconds;
+                strokes += d.getValue().strokes;
+                if (d.getValue().strokes > 0) n++;
+            }
+            if (firstOfIt != null && !firstOfIt.isBefore(r.from) && !firstOfIt.isAfter(r.to)) r.newDrawings++;
+            if (strokes <= 0) continue;
+            r.drawingsWorkedOn++;
+            all.add(new Recap.Top(key, name(key), seconds, strokes, n));
+        }
+        all.sort((a, b) -> Double.compare(b.seconds, a.seconds));
+        for (int i = 0; i < Math.min(5, all.size()); i++) r.top.add(all.get(i));
+        if (since != null && r.from.isBefore(since)) r.perDrawingSince = since;
+    }
+
+    /** The first day of any sitting on a drawing (time per drawing is kept since 0.5.0). */
+    static LocalDate firstSitting(Sources s) {
+        long first = Long.MAX_VALUE;
+        for (CanvasTime.Canvas c : s.canvases.values())
+            for (CanvasTime.Session x : c.sessions) if (x.strokes > 0 && x.start > 0) first = Math.min(first, x.start);
+        return first == Long.MAX_VALUE ? null : Instant.ofEpochMilli(first).atZone(s.zone).toLocalDate();
+    }
+
+    /** "comics/hand.sai2" and "D:/art/hand.sai2" are "hand". */
+    static String name(String key) {
+        String n = key;
+        int slash = Math.max(n.lastIndexOf('/'), n.lastIndexOf('\\'));
+        if (slash >= 0) n = n.substring(slash + 1);
+        int dot = n.lastIndexOf('.');
+        if (dot > 0) n = n.substring(0, dot);
+        return n.isEmpty() ? key : n;
+    }
+
+    private static LocalDate parse(String day) {
+        try {
+            return LocalDate.parse(day);
+        }
+        catch (RuntimeException e) {
+            return null;
+        }
+    }
+}

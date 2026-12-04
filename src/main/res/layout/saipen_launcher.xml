@@ -265,6 +265,54 @@
             </LinearLayout>
         </LinearLayout>
 
+        <!-- a new recap (Recaps): opens it; the cross puts the card away -->
+        <LinearLayout
+            android:id="@+id/SaiPenRecapCard"
+            style="@style/SaiPenCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/SaiPenRecapTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:textColor="?attr/colorPrimaryText"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/saipen_recap_card_sub"
+                    android:textColor="?attr/colorSecondaryText"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/SaiPenRecapClose"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="@drawable/saipen_row"
+                android:contentDescription="@string/saipen_close"
+                android:gravity="center"
+                android:text="✕"
+                android:textColor="?attr/colorSecondaryText"
+                android:textSize="16sp" />
+        </LinearLayout>
+
         <!-- is the device ready to draw (DeviceReadiness): a summary, a bar
              with one piece per check, and every check folded under it -->
         <LinearLayout
@@ -1021,6 +1069,16 @@
                                 android:id="@+id/SaiPenOpenStats"
                                 style="@style/SaiPenActionRow">
                                 <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_open_stats" />
+                                <TextView style="@style/SaiPenArrow" />
+                            </LinearLayout>
+
+                            <!-- the kept recaps (Recaps.showList) -->
+                            <View style="@style/SaiPenDivider" />
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenOpenRecaps"
+                                style="@style/SaiPenActionRow">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_recaps" />
                                 <TextView style="@style/SaiPenArrow" />
                             </LinearLayout>
                         </LinearLayout>
@@ -1793,6 +1851,38 @@
                                     android:textColor="?attr/colorPrimaryText" />
                             </LinearLayout>
 
+                        </LinearLayout>
+                        <!-- recaps (Recaps): one now for any days, and the ones that come by themselves -->
+                        <LinearLayout style="@style/SaiPenCard">
+                            <TextView style="@style/SaiPenLabel" android:text="@string/saipen_recaps_label" />
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenRecapNow"
+                                style="@style/SaiPenActionRow"
+                                android:layout_marginTop="6dp">
+                                <LinearLayout style="@style/SaiPenRowText">
+                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_recap_now" />
+                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_recap_now_sub" />
+                                </LinearLayout>
+                                <TextView style="@style/SaiPenArrow" />
+                            </LinearLayout>
+
+                            <Switch
+                                android:id="@+id/SaiPenRecapMonthly"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:minHeight="44dp"
+                                android:text="@string/saipen_recap_monthly"
+                                android:textColor="?attr/colorPrimaryText" />
+
+                            <Switch
+                                android:id="@+id/SaiPenRecapYearly"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:text="@string/saipen_recap_yearly"
+                                android:textColor="?attr/colorPrimaryText" />
                         </LinearLayout>
                         <LinearLayout
                             android:layout_width="match_parent"

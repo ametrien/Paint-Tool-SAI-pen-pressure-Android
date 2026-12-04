@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Итоги рисования (Recap, RecapDialog, Recaps). Без длинного тире. -->
+<resources>
+    <string name="saipen_recap_card_month">Ваши итоги: %1$s в SAI ✨</string>
+    <string name="saipen_recap_card_year">Ваш %1$d год в SAI готов ✨</string>
+    <string name="saipen_recap_card_sub">Нажмите, чтобы посмотреть</string>
+
+    <string name="saipen_recap_title_month">Ваш %1$s</string>
+    <string name="saipen_recap_title_year">%1$d в SAI</string>
+    <string name="saipen_recap_title_range">С %1$s по %2$s</string>
+    <string name="saipen_recap_title_all">Всё, по %1$s</string>
+    <string name="saipen_recap_subtitle">Ваше рисование в SAI</string>
+
+    <string name="saipen_recap_drew_for">Вы рисовали</string>
+    <plurals name="saipen_recap_on_days">
+        <item quantity="one">%d день</item>
+        <item quantity="few">%d дня</item>
+        <item quantity="many">%d дней</item>
+        <item quantity="other">%d дня</item>
+    </plurals>
+    <plurals name="saipen_recap_full_days">
+        <item quantity="one">Это больше %d целого дня рисования.</item>
+        <item quantity="few">Это больше %d целых дней рисования.</item>
+        <item quantity="many">Это больше %d целых дней рисования.</item>
+        <item quantity="other">Это больше %d целых дней рисования.</item>
+    </plurals>
+    <string name="saipen_recap_strokes">Штрихи</string>
+    <string name="saipen_recap_strokes_a_day">Около %1$s в каждый день рисования</string>
+    <string name="saipen_recap_top_month">Рисунок месяца</string>
+    <string name="saipen_recap_top_year">Рисунок года</string>
+    <string name="saipen_recap_top_other">Больше всего времени</string>
+    <string name="saipen_recap_since">Время по рисункам известно с %1$s.</string>
+    <string name="saipen_recap_best_day">Лучший день</string>
+    <string name="saipen_recap_more_than_before">На %1$s больше, чем месяцем раньше</string>
+    <string name="saipen_recap_month_before">Месяцем раньше: %1$s</string>
+    <string name="saipen_recap_longest_session">Самый долгий подход: %1$s</string>
+    <string name="saipen_recap_streak">Больше всего дней подряд</string>
+    <string name="saipen_recap_streak_from">С %1$s</string>
+    <string name="saipen_recap_when">Когда вы рисуете</string>
+    <string name="saipen_recap_when_night">Сова 🦉</string>
+    <string name="saipen_recap_when_morning">Жаворонок 🐦</string>
+    <string name="saipen_recap_when_day">Дневной художник ☀️</string>
+    <string name="saipen_recap_when_evening">Вечерний художник 🌙</string>
+    <string name="saipen_recap_when_detail">Чаще всего около %1$s. Любимый день: %2$s.</string>
+    <string name="saipen_recap_by_month">По месяцам</string>
+    <string name="saipen_recap_by_year">По годам</string>
+    <string name="saipen_recap_biggest">Больше всего: %1$s</string>
+    <string name="saipen_recap_top_list">Ваши главные рисунки</string>
+    <string name="saipen_recap_new_drawings">Новые рисунки</string>
+    <plurals name="saipen_recap_worked_on">
+        <item quantity="one">%d рисунок в работе</item>
+        <item quantity="few">%d рисунка в работе</item>
+        <item quantity="many">%d рисунков в работе</item>
+        <item quantity="other">%d рисунка в работе</item>
+    </plurals>
+    <plurals name="saipen_recap_with_timelapse">
+        <item quantity="one">%d с таймлапсом</item>
+        <item quantity="few">%d с таймлапсом</item>
+        <item quantity="many">%d с таймлапсом</item>
+        <item quantity="other">%d с таймлапсом</item>
+    </plurals>
+    <string name="saipen_recap_collection">Ваша коллекция кистей</string>
+    <string name="saipen_recap_collection_kinds">Текстуры кистей: %1$s, текстуры бумаги: %2$s, формы кистей: %3$s, формы разброса: %4$s</string>
+    <string name="saipen_recap_collection_added">Добавлено новых: %1$s</string>
+    <string name="saipen_recap_empty">С %1$s по %2$s рисования не было.</string>
+    <string name="saipen_recap_empty_sub">Выберите другие дни: "Ещё", "Итоги сейчас".</string>
+
+    <string name="saipen_recap_sum_time">Время</string>
+    <string name="saipen_recap_sum_days">Дни</string>
+    <string name="saipen_recap_sum_streak">Подряд</string>
+    <string name="saipen_recap_sum_top">Главный рисунок</string>
+    <string name="saipen_recap_share">Поделиться</string>
+    <string name="saipen_recap_keep">Сохранить</string>
+    <string name="saipen_recap_kept">Сохранено в "Ваших итогах"</string>
+    <string name="saipen_recap_share_title">Поделиться итогами</string>
+    <string name="saipen_recap_private">Сделано на этом устройстве. Ничего никуда не отправляется, пока вы сами не поделитесь.</string>
+    <string name="saipen_recap_tap_hint">Нажмите, чтобы продолжить</string>
+
+    <string name="saipen_recaps">Ваши итоги</string>
+    <string name="saipen_recaps_none">Итогов пока нет. Первые появятся после конца месяца, или сделайте их сейчас в "Ещё".</string>
+    <string name="saipen_recap_delete_q">Удалить эти итоги? Удалятся только итоги: рисунки и статистика останутся.</string>
+    <string name="saipen_recap_delete">Удалить</string>
+
+    <string name="saipen_recaps_label">Итоги</string>
+    <string name="saipen_recap_now">Итоги сейчас</string>
+    <string name="saipen_recap_now_sub">Любые дни: этот месяц, этот год или всё время</string>
+    <string name="saipen_recap_monthly">Итоги после каждого месяца</string>
+    <string name="saipen_recap_yearly">Большие итоги года в декабре</string>
+
+    <string name="saipen_recap_pick">Итоги</string>
+    <string name="saipen_recap_this_month">Этот месяц</string>
+    <string name="saipen_recap_this_year">Этот год</string>
+    <string name="saipen_recap_last_7">Последние 7 дней</string>
+    <string name="saipen_recap_last_30">Последние 30 дней</string>
+    <string name="saipen_recap_range">С … по …</string>
+    <string name="saipen_recap_everything">Всё время</string>
+    <string name="saipen_recap_from">С</string>
+    <string name="saipen_recap_to">По</string>
+    <string name="saipen_recap_next">Дальше</string>
+    <string name="saipen_recap_make">Сделать</string>
+</resources>
