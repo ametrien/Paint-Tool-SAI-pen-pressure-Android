@@ -294,13 +294,13 @@ final class Recaps {
             row.setBackground(round(RecapDialog.SURFACE, 14 * dp));
             row.setPadding(px(dp, 16), px(dp, 12), px(dp, 16), px(dp, 12));
             TextView name = text(a, RecapDialog.title(a, r), 17, true, RecapDialog.TEXT);
-            name.setSingleLine();
+            name.setMaxLines(1);
             name.setEllipsize(TextUtils.TruncateAt.END);
             row.addView(name);
             String sub = RecapDialog.duration(a, r.seconds);
             if (!r.top.isEmpty()) sub += " · " + r.top.get(0).name;
             TextView s = text(a, sub, 14, false, RecapDialog.TEXT2);
-            s.setSingleLine();
+            s.setMaxLines(1);
             s.setEllipsize(TextUtils.TruncateAt.END);
             row.addView(s);
             row.setOnClickListener(v -> open(a, worker, ui, r));

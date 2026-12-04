@@ -279,7 +279,8 @@ final class RecapDialog {
             TextView n = text(String.valueOf(i + 1), 20, true, i == 0 ? ACCENT_LIGHT : TEXT2);
             row.addView(n, new LinearLayout.LayoutParams(dp(30), -2));
             TextView name = text(t.name, 17, true, TEXT);
-            name.setSingleLine();
+            name.setMaxLines(1);
+            name.setGravity(Gravity.START);
             name.setEllipsize(TextUtils.TruncateAt.END);
             row.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
             row.addView(text(duration(a, t.seconds), 15, false, TEXT2));
@@ -346,7 +347,7 @@ final class RecapDialog {
                 name.setAllCaps(true);
                 name.setLetterSpacing(.08f);
                 TextView value = text(cell[1], 22, true, TEXT);
-                value.setSingleLine();
+                value.setMaxLines(1);
                 value.setEllipsize(TextUtils.TruncateAt.END);
                 box.addView(name);
                 box.addView(value);
