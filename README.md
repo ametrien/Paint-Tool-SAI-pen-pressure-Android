@@ -173,27 +173,28 @@ is Winlator (Wine and Box64), which runs SAI.
    list. That is **Documents/SAI Drawings** on your device, and it stays there even if you uninstall
    the app. Never save straight on `C:\`. More in
    [Where your drawings are](#where-your-drawings-are--how-drives-work).
-9. **Have a look at Settings,** at the bottom of SAI Pen's screen, before you start SAI:
-   - **Language:** SAI's menus in **English** or **Japanese**. SAI Ver.2 only comes in these two,
+9. **Have a look at the buttons** on SAI Pen's start screen, before you start SAI:
+   - **Language:** **SAI Pen** itself in English, Japanese or Russian (it follows the device, since
+     0.6.2), and **SAI**'s menus in **English** or **Japanese**. SAI Ver.2 only comes in these two,
      on SYSTEMAX's site too.
-   - **Palm rejection:** turn on the first two, **Ignore touches Android marks as a palm** and
+   - **Palm:** turn on the first two, **Ignore touches Android marks as a palm** and
      **Ignore large touches, like the side of a hand**. Leave the third off unless those two are not
      enough: it gets in the way of zooming right after a stroke. More in
      [Palm rejection](#palm-rejection).
-   - **On-screen keys:** a small **Ctrl** button over SAI that opens Ctrl+Z, Ctrl+Y, Ctrl+T and
+   - **Keys:** on-screen keys, a small **Ctrl** button over SAI that opens Ctrl+Z, Ctrl+Y, Ctrl+T and
      more, for drawing without a keyboard. Switch them on or off, put in the shortcuts you use,
      make separate groups of buttons, add the **⌨** for SAI Pen's own keyboard and a red **Exit
      SAI** button. Try things out and keep what you need: see
      [On-screen keys](#on-screen-keys-ctrl-ctrlz-ctrlt).
    - **Gestures:** the standard ones are above; change what each one does.
-   - **Pen pressure:** set how your pen feels. **Softness** bends the pressure curve (you see it
+   - **Pen:** set how your pen feels. **Softness** bends the pressure curve (you see it
      drawn next to a small pad to try the pen on), and **More: presets and fine tuning** has
      ready-made feels (**Normal**, **Light hand**, **Inking**, **Painting**, **Heavy hand**) and
      sliders for the curve's shape, the lightest touches and how hard a full line is.
 
      <img src="docs/images/readme/start-pen-curve.png" width="420" alt="SAI Pen's Pen pressure settings: the Softness slider, the pressure curve next to a pad to try the pen on, the presets Normal, Light hand, Inking, Painting and Heavy hand, and the sliders Shape, Light grazes and Full line at">
 
-   - **Feels slow?** Two settings help the most:
+   - **Speed,** if it feels slow. Two settings help the most:
      - **Cores SAI sees:** pick the one marked **(recommended)**, this device's fast cores.
      - **Screen drawing:** pick **Front buffer**. The ink comes sooner. I use it myself. Some bits
        of the picture can stay on the screen for a moment, but not while drawing: mostly when you
@@ -204,13 +205,13 @@ is Winlator (Wine and Box64), which runs SAI.
 
      <img src="docs/images/readme/start-speed.png" width="100%" alt="SAI Pen's settings Screen drawing, set to Front buffer, and Cores SAI sees, set to 2, this device's fast cores (recommended), with a bar for each of the device's 8 cores">
 
-   - **Start screen > Show a drawing before opening it:** off at first, so a tap on a drawing
+   - **More > Start screen > Show a drawing before opening it:** off at first, so a tap on a drawing
      opens it in SAI at once. Turn it on to see the drawing's page first, with its statistics,
      its timelapse if there is one, and **Open in SAI**.
 
-   There is more under Settings (screen sharpness, pen pressure, fast cores…), but these are the
-   ones to check on the first start.
-10. **Timelapse:** **Record a timelapse**, just above Settings, is on at first. Saving the frames
+   There is more on these pages (screen sharpness, fast cores…), but these are the ones to check
+   on the first start.
+10. **Timelapse:** **Record a timelapse**, on the **Timelapse** page, is on at first. Saving the frames
     takes some of the device's work, so with it off SAI can feel a little quicker and more
     responsive: try both and see. The timelapse is **experimental**: please don't rely on it, and
     for a drawing that matters keep Android's screen recorder on as well.
@@ -246,7 +247,7 @@ SAI Pen asks before it looks at anything, and asks about SAI and about the licen
 
 Nothing leaves the device. SAI Pen never sends files or the licence anywhere.
 
-**Start SAI right away** (a switch under Start SAI, off at first): turn it on to skip the app's
+**Open SAI right away next time** (a switch under Start SAI, off at first): turn it on to skip the app's
 screen and start SAI straight from the icon. While it is off, the icon always opens the app's
 screen with the settings.
 
@@ -266,7 +267,7 @@ screen with the settings.
 > caught up with the pen sooner. On a Galaxy Tab S9 FE+, a user said the brushes that used to lag
 > work much better since then. Nothing changes in how SAI looks or draws.
 >
-> You can change it under **Settings > Processors SAI sees** on SAI Pen's screen, which shows the
+> You can change it under **Speed > Cores SAI sees** on SAI Pen's screen, which shows the
 > device's cores (green fast, yellow slower): another number, or **All** for every core, as before.
 >
 > <details>
@@ -278,7 +279,7 @@ screen with the settings.
 >
 > With 0.4.34 or older, set it in SAI: choose **C**, set the number of **fast** cores your device
 > has (at least 2; search the web for your processor and "cores", the Galaxy Tab S6 Lite has 2),
-> press **OK** and restart SAI. Keep **Drawing** under *Settings > Fast processor cores* on SAI
+> press **OK** and restart SAI. Keep **Drawing** under *Speed > Fast cores* on SAI
 > Pen's screen.
 >
 > <img src="docs/images/sai-pen-fast-cores-drawing.png" width="450" alt="SAI Pen's screen: Fast processor cores, with Drawing chosen out of Drawing, All of SAI and Off">
@@ -482,8 +483,8 @@ Questions people asked on Reddit, by topic. Tap a question to open it.
 <details>
 <summary><b>Will it work on my tablet or pen?</b></summary>
 
-Made and tested for the **Samsung S Pen**. Users also run it on Xiaomi, Huawei, Wacom and Ugee
-devices ([Tested on](#tested-on)). Any pen that gives Android its pressure should work: you can
+Made and tested for the **Samsung S Pen**. Users also run it on Huawei, Huion, Lenovo, Ugee, Wacom, Xiaomi and
+XP-Pen devices ([Tested on](#tested-on)). Any pen that gives Android its pressure should work: you can
 [check a pen in a minute](#check-a-pen-in-a-minute-without-sai), even in a shop. Passive styluses
 (rubber or disc tips) have no pressure. More in [Which devices and pens](#which-devices-and-pens).
 
@@ -566,10 +567,10 @@ faster processor and more RAM lag less.
 
 **How to reduce it.** Some things you can try:
 
-- **Since 0.4.35:** SAI sees only the device's fast cores (*Settings > Processors SAI sees*), set
-  by itself. Keep it on the recommended number, and keep **Drawing** under *Fast processor cores*.
+- **Since 0.4.35:** SAI sees only the device's fast cores (*Speed > Cores SAI sees*), set
+  by itself. Keep it on the recommended number, and keep **Drawing** under *Fast cores*.
   More in the tip [at the top](#sai-pen-for-android-painttool-sai-with-s-pen-pressure).
-- **Since 0.4.29:** try **Screen drawing** on SAI Pen's screen: **Front buffer** or **Front buffer
+- **Since 0.4.29:** try **Screen drawing** under **Speed** on SAI Pen's screen: **Front buffer** or **Front buffer
   while drawing**. SAI's picture then goes straight onto the screen instead of waiting in Android's
   queue, so the ink comes sooner. If the picture flickers, jumps or tears on your device, go back to
   **Standard** (the default since 0.4.30). The same if bits of the brush circle stay on the screen
@@ -577,9 +578,9 @@ faster processor and more RAM lag less.
   on a Galaxy Tab S6 Lite this showed only with the front buffer, and **Standard** made it go away.
   Since 0.5.5 the front buffer copies only the changed piece of the screen, and far less of the
   circle is left behind there.
-- Open **Ready to draw** above **Start SAI**: it shows what may slow SAI down right now (memory,
+- Open **Good to draw** on SAI Pen's start screen: it shows what may slow SAI down right now (memory,
   battery saver, heat, storage) and what helps.
-- Lower **SAI's screen sharpness** on SAI Pen's screen before you tap **Start SAI**. Fewer pixels
+- Lower **Screen sharpness** under **Speed** before you tap **Start SAI**. Fewer pixels
   to draw means faster strokes. If everything gets too big, change **Window > Scaling of User
   Interface** in SAI.
 - Use a smaller canvas with fewer layers.
@@ -651,8 +652,8 @@ chip matters very little.
 
 | Level | Processors | Devices, for example | What it's like |
 |---|---|---|---|
-| **Great** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite and newer, Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓, Galaxy S25 Ultra ✓, Galaxy Tab S9 / S9+ / S9 Ultra (not FE), Galaxy Tab S10+ / S10 Ultra, Galaxy Tab S11 ✓, Lenovo Legion Tab Gen 3 ✓, OnePlus Pad 2 | S26 Ultra: everything is fast |
-| **Good, a little lag on heavy brushes** | Snapdragon 8 Gen 1, 8s Gen 3, 870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓, Xiaomi Pad 7 Pro ✓, Xiaomi Pad 6 ✓, Wacom MovinkPad Pro 14 ✓ | works, a slight lag |
+| **Great** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite and newer, Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓, Galaxy S25 Ultra ✓ (?), Galaxy Tab S9 / S9+ / S9 Ultra (not FE), Galaxy Tab S10+ / S10 Ultra, Galaxy Tab S11 ✓, Lenovo Legion Tab Gen 3 ✓, OnePlus Pad 2 | S26 Ultra: everything is fast |
+| **Good, a little lag on heavy brushes** | Snapdragon 8 Gen 1, 8s Gen 3, 870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓, Xiaomi Pad 7 Pro ✓, Xiaomi Pad 6 ✓, Wacom MovinkPad 14 ✓ | works, a slight lag |
 | **Medium, heavy brushes lag** | Exynos 1380 / 1580, Snapdragon 7 series | Galaxy Tab S9 FE / FE+ ✓, Galaxy Tab S10 FE / FE+, Xiaomi Pad 7 (not Pro), Huawei MatePad 11.5 PaperMatte ✓ | the round brush is fine, shaped brushes lag on fast strokes |
 | **Slow** | Snapdragon 720G and slower, Helio, Unisoc | Galaxy Tab S6 Lite ✓, Ugee UT2 ✓ (Helio G99), budget tablets like the Galaxy Tab A | works, but slows down now and then, more on big canvases and with 4 GB |
 
@@ -668,7 +669,7 @@ People ask me this, and honestly I can't say which one is best: I've only drawn 
 devices myself. What I can tell from my own:
 
 - **Galaxy Tab S6 Lite:** a little slow, but fine when SAI sees only the fast cores, as SAI Pen
-  sets it by default (*Settings > Processors SAI sees*).
+  sets it by default (*Speed > Cores SAI sees*).
 - **Galaxy S24 Ultra:** SAI flies.
 
 I keep making SAI Pen faster wherever I can in the code, so that older devices work better too.
@@ -708,15 +709,15 @@ SAI.
 
 **Tap the screen with two fingers at once**, quickly and without moving them (moving two fingers
 scrolls the canvas). Or press the pen's side button. The right click goes where the cursor is.
-Both can be changed under **Gestures**, near the bottom of SAI Pen's screen.
+Both can be changed under **Gestures** on SAI Pen's start screen.
 
 </details>
 
 <details>
 <summary><b>Zooming with two fingers works badly or not at all</b></summary>
 
-Check [palm rejection](#palm-rejection) on SAI Pen's screen: turn off **Ignore fingers while the
-pen is near, and 1.5 s after**. While the pen hovers over the glass, and for 1.5 s after a stroke,
+Check [palm rejection](#palm-rejection) under **Palm** on SAI Pen's screen: turn off **Ignore fingers
+while the pen is near, and 0.5 s after**. While the pen hovers over the glass, and for 0.5 s after a stroke,
 it ignores every finger, so a pinch right after drawing, with the pen still in your hand, often
 doesn't zoom at all.
 
@@ -724,7 +725,7 @@ What works best for me is the other two on and this one off:
 
 - **Ignore touches Android marks as a palm**: on
 - **Ignore large touches, like the side of a hand**: on
-- **Ignore fingers while the pen is near, and 1.5 s after**: off
+- **Ignore fingers while the pen is near, and 0.5 s after**: off
 
 I don't recommend that third one: it's an extra check that makes zooming, scrolling and turning
 the canvas harder. Turn it on only if your palm still clicks or moves the cursor with the other
@@ -744,7 +745,7 @@ left. The keyboard can cover a lot of the screen, on phones most of all: since 0
 [SAI Pen's keyboard](#sai-pens-keyboard) (the **⌨** among the on-screen keys, or since 0.5.5 a
 **⌨** button of its own) floats over SAI instead.
 
-The three-finger tap can be changed under **Gestures**, near the bottom of SAI Pen's screen.
+The three-finger tap can be changed under **Gestures** on SAI Pen's start screen.
 
 </details>
 
@@ -758,7 +759,7 @@ The three-finger tap can be changed under **Gestures**, near the bottom of SAI P
   turn the horizon). The tablet's own keyboard can't hold Ctrl or Alt.
 - **Since 0.4.28: [on-screen keys](#on-screen-keys-ctrl-ctrlz-ctrlt).** A small button over SAI
   opens Ctrl to hold and shortcuts like Ctrl+Z, Ctrl+T or Enter, each one tap. You choose them
-  yourself under **On-screen keys**, near the bottom of SAI Pen's screen, or right over SAI with
+  yourself under **Keys** on SAI Pen's start screen, or right over SAI with
   their **⚙**. Since 0.5.5 you can also make groups of your own, such as Ctrl+Z and Ctrl+Y, that
   float over SAI by themselves.
 - **A Bluetooth keyboard** works much better: since 0.4.24 every shortcut works, with Shift too,
@@ -794,7 +795,7 @@ seen once on a Galaxy Tab S6 Lite, after a line and an undo on a small sketch.
 onto all the cores of the device, and says so. SAI may draw a little slower then: **save your
 drawing**, and close and start SAI again to get the fast cores back. **Report a problem** now also
 lists SAI's processor use a few times per session, so please send it if this happens to you.
-To watch it yourself, switch on **Show how busy SAI's cores are**: under Fast cores on SAI Pen's
+To watch it yourself, switch on **Show how busy SAI's cores are**: under **Keys** on SAI Pen's
 screen, or in the **Cores** tab of the settings over SAI (hold four fingers still). A small meter
 over SAI (bottom right, drag it anywhere) turns yellow as SAI gets busy and red at the limit (the
 mark on its bar: 180% when SAI uses 2 cores); the keys' gesture hides and shows it with them. If SAI
@@ -832,7 +833,7 @@ settings when it is closed properly. What helps:
   about notifications: tap **Allow**, the protection runs through a notification.
 - Settings > Apps > SAI Pen > **Battery**: **Unrestricted**. Take SAI Pen off the **Sleeping apps**
   lists.
-  Since 0.5.2 **Ready to draw** above **Start SAI** shows whether it is (*In the background*), and
+  Since 0.5.2 **Good to draw** on SAI Pen's start screen shows whether it is (*In the background*), and
   after SAI was closed from outside SAI Pen's screen says what closed it: Android to free memory,
   a swipe in the recent apps, an update or an error.
 - After setting up your brushes, press SAI's **save tool settings** button, or close SAI once with
@@ -909,15 +910,17 @@ Yes: zip SAI's `settings` folder on the PC and add it on SAI Pen's screen. Step 
 <details>
 <summary><b>SAI in Japanese, or Japanese text shows as boxes or garbled</b></summary>
 
-SAI Pen's screen has **Language** (since 0.4.33):
+SAI Pen's screen has **Language** (since 0.4.33), with three rows:
 
+- **SAI Pen** (0.6.2): SAI Pen's own screens and keys in English, Japanese or Russian. It follows
+  the device's language, or pick one here or in Android's settings for the app.
 - **SAI's menus:** in Japanese on a device set to Japanese, in English on any other, by default.
   You can pick **English** or **日本語** yourself. SAI's menus only come in these two languages.
-- **Font for Japanese, Chinese and Korean text** (layer names, file names, the Japanese menus):
+- **Font for Japanese text**, also for Chinese and Korean (layer names, file names, the Japanese menus):
   pick one of the fonts that come with Android, such as Noto Sans CJK. SAI Pen only points SAI
   at fonts already on your device: no font is included, copied or downloaded.
 
-A change takes effect the next time SAI starts.
+A change to SAI's menus or the font takes effect the next time SAI starts.
 
 **SAI's Text tool** has its own font engine, so this setting does not change it. With SAI
 **Alpha.2026.11.20** or newer the Text tool shows letters (that SAI build added support for CFF
@@ -962,7 +965,7 @@ then tap **Change SAI…** on SAI Pen's screen (see the answer above).
 SAI Pen is built on Winlator, and some of Winlator's own settings are still there. Close SAI first
 (**File > Exit**), then:
 
-1. On SAI Pen's screen, scroll all the way down and tap **Winlator settings**.
+1. On SAI Pen's screen, tap **More**, then **Winlator settings**.
 2. Tap **☰** at the top left, then **Settings**.
 3. Change what you need, then tap the blue **✓** at the bottom right to save.
 
@@ -999,8 +1002,8 @@ SAI runs inside the app with Wine, which gives it drive letters for folders on y
 
 - `.png` and `.jpg` pictures and your timelapse videos show up in the **Gallery** (albums *SAI
   Drawings* and *Timelapses*). `.sai2` and `.sai` files are in **My Files** (or **Files**) only.
-- **Open a drawing** from `F:\`, from SAI's **Recent** list, or tap **Open Documents/SAI Drawings**
-  on SAI Pen's screen.
+- **Open a drawing** from `F:\`, from SAI's **Recent** list, or tap one under **Drawings** on SAI
+  Pen's screen (its **Open the folder** opens Documents/SAI Drawings in the Files app).
 
 <details>
 <summary><b>Saved on <code>C:\</code> or the Desktop by mistake?</b></summary>
@@ -1049,8 +1052,7 @@ That is the same folder you see in Android's file manager at **Documents/SAI Dra
 | Four-finger tap | the menu (keyboard, close SAI, settings) |
 | Four fingers held still for a moment | the gesture settings, right over SAI (0.4.32) |
 
-**Change what a gesture does** (since 0.4.32): **Gestures**, near the bottom of SAI Pen's
-screen, or hold four fingers still over SAI. The taps above, the pen's side button (touching or in the air) and its
+**Change what a gesture does** (since 0.4.32): **Gestures** on SAI Pen's start screen, or hold four fingers still over SAI. The taps above, the pen's side button (touching or in the air) and its
 eraser end can each be a click, the keyboard, the on-screen keys, the menu or a key such as Ctrl+Z.
 A few more are free to set: two- and three-finger double taps, one finger held still, and a swipe
 in from the left or right edge. Only the four-finger tap and the two-finger scroll, zoom and rotate
@@ -1103,7 +1105,7 @@ anywhere, and tap it to open your keys:
 - **Hide** them: press and hold the small button, or hold **three fingers still** on the screen for
   a moment. The same three fingers bring them back. Since 0.5.2 the three-finger hold is a gesture
   like the others: change it under **Gestures**.
-- **Make them your own** under **On-screen keys**, near the bottom of SAI Pen's screen: up to 14 buttons (12 before 0.5.3), each
+- **Make them your own** under **Keys** on SAI Pen's start screen: up to 14 buttons (12 before 0.5.3), each
   *Once* (a tap presses it once) or *Held* (a tap keeps it down until the next tap), any of Ctrl,
   Alt, Shift with a letter, a number, F1–F12, Enter, Space and more. Also the colour.
 - **Groups of your own** (0.5.5), under **On-screen keys > Separate groups of buttons**: up to 8
@@ -1139,17 +1141,17 @@ the bar on top, and hide it with **×**.
 draws, a palm or finger that lands is ignored.
 
 If your palm moves the cursor or clicks while the pen is **not** drawing, turn on the extra checks
-on SAI Pen's screen under **Palm rejection**, before starting SAI. Each works on its own:
+on SAI Pen's screen under **Palm**, before starting SAI. Each works on its own:
 
 - **Ignore touches Android marks as a palm.** Uses the device's own palm detection.
-- **Ignore fingers while the pen is near, and 1.5 s after.** Gestures still work once the pen is away,
+- **Ignore fingers while the pen is near, and 0.5 s after.** Gestures still work once the pen is away,
   but zooming right after a stroke gets harder: I keep this one off (see the [FAQ](#faq)).
 - **Ignore large touches, like the side of a hand.**
 
 <details>
 <summary>Screenshot</summary>
 
-<img src="docs/images/palm-rejection.png" width="450" alt="SAI Pen's screen: Palm rejection, each check works on its own, with three switches: ignore touches Android marks as a palm, ignore fingers while the pen is near and 1.5 s after, ignore large touches like the side of a hand. Here all three are turned on.">
+<img src="docs/images/palm-rejection.png" width="450" alt="SAI Pen's screen: Palm rejection, each check works on its own, with three switches: ignore touches Android marks as a palm, ignore fingers while the pen is near and 0.5 s after, ignore large touches like the side of a hand. Here all three are turned on.">
 
 </details>
 
@@ -1162,7 +1164,7 @@ on SAI Pen's screen under **Palm rejection**, before starting SAI. Each works on
 > document you are drawing on, but the timelapse is still new: for a drawing that matters, keep
 > Android's screen recorder running as a backup.
 
-**Record a timelapse** on SAI Pen's screen is on from the start. When the pen rests after a
+**Record a timelapse**, under **Timelapse** on SAI Pen's screen, is on from the start. When the pen rests after a
 stroke, the app saves a frame of the canvas view you drew in, exactly as it looks on the screen.
 Later, **Make a timelapse video** turns the frames into an MP4 in
 **Documents/SAI Drawings/Timelapses**, also in the **Gallery** as the *Timelapses* album.
@@ -1191,15 +1193,15 @@ Videos made before 0.4.31 stay in the folder.
 
 SAI keeps brushes, textures, tools and presets in
 **Documents/SYSTEMAX Software Development/SAIv2/settings** on the device, the same place as on
-Windows. They stay when you uninstall SAI Pen. SAI Pen's screen shows what SAI has and has two
-buttons for it: **Add brushes or textures** and **Open the folder**.
+Windows. They stay when you uninstall SAI Pen. **Brushes** on SAI Pen's screen shows what SAI has,
+with **Add textures and brush shapes**, **Bring my settings from a PC** and **Open the folder**.
 
 ### Add a brush pack, step by step
 
 1. **Get the pack's `.zip` onto the device:** download it there, or send it from a computer (USB
    cable, Google Drive, Quick Share, email, a messenger).
-2. **Open SAI Pen** (close SAI first) and scroll down to the line that starts with **In SAI:**.
-3. **Tap Add brushes or textures** and pick the `.zip` (loose `.bmp` pictures work too).
+2. **Open SAI Pen** (close SAI first) and tap **Brushes**.
+3. **Tap Add textures and brush shapes** and pick the `.zip` (loose `.bmp` pictures work too).
 4. **Check what SAI Pen found and tap Add.** It sorts the pictures into SAI's folders. Pictures
    SAI already has stay as they are, and only `.bmp` and `.ini` files are taken, never a program.
 5. **Start SAI** and pick them:
@@ -1231,7 +1233,7 @@ or scatter shapes? The pack's description usually says.
 **Since 0.4.37.** A big collection makes SAI's texture and shape lists thousands long. Keep only
 the ones you use:
 
-1. On SAI Pen's screen, in **Brushes and textures**, tap **Brush textures**, **Paper textures**,
+1. On SAI Pen's screen, under **Brushes**, tap **Brush textures**, **Paper textures**,
    **Brush shapes** or **Scatter shapes**. The browser opens on that kind.
 2. Tap **Select** (or hold a picture), then tap the ones to put away. **All** picks every one shown,
    so search first to pick, say, all the chalks; **None** clears the picks.
@@ -1252,7 +1254,8 @@ them in.
 1. On the PC, in File Explorer open **Documents > SYSTEMAX Software Development > SAIv2**,
    right-click `settings` and choose **Send to > Compressed (zipped) folder**.
 2. Send `settings.zip` to the device.
-3. On SAI Pen's screen tap **Add brushes or textures**, pick `settings.zip` and tap **Replace**.
+3. On SAI Pen's screen tap **Brushes**, then **Bring my settings from a PC**: **Look for it** finds
+   `settings.zip`, or choose it yourself. It replaces what SAI has.
    The device's old settings are kept beside it as `settings-before-` and the date.
 4. Start SAI. It opens full screen, even though the PC's window size came along.
 
@@ -1296,7 +1299,7 @@ A new certificate for the device's System ID is all it takes, with the licence y
    **password**.
 3. On <https://www.systemax.jp/en/license.html> enter the licence number, the password and the
    device's System ID, and download the certificate (`sai-....slc`).
-4. Put it in **Downloads** on the device, tap **Add a SAI licence** on SAI Pen's screen and then
+4. Put it in **Downloads** on the device, tap **Licence** and **Add a SAI licence** on SAI Pen's screen, then
    **Look for it**, or **Choose the file** wherever it is.
 
 <details>
@@ -1414,7 +1417,7 @@ instead, and check the [FAQ](#faq) first.
 **Please give as many details as you can.** I can only fix what I can reproduce, and a short
 "it doesn't work" usually isn't enough:
 
-**Since 0.5.2: Report a problem**, at the bottom of SAI Pen's screen, shows everything that
+**Since 0.5.2: Report a problem**, under **More** on SAI Pen's screen, shows everything that
 helps in one text: the device, Android, its processor cores, SAI's build, SAI Pen's and
 Winlator's settings (Box64 too), free memory and storage, battery and temperature, and how fast
 SAI drew on your device (from 0.5.4 also SAI's processor use a few times per session). Tap **Copy** and paste it into your comment. There is no licence, System

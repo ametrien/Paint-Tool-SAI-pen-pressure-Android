@@ -62,7 +62,7 @@ SAI は Windows 用のソフトです。SAI Pen は、SAI が Android で暮ら�
    - **64bit** 版をお選びください（ファイル名が `64bit-en.zip` で終わるもの）。
    - **2026年のビルド**が必要です。**Alpha.2026.10.19** と **Preview.2026.07.02b** で動作を確認しています。
      それより古いビルドでは筆圧が効きません。
-   - **SAI のメニューを日本語で表示するには**、SAI Pen の **Settings > Language > Font for Japanese text** を
+   - **SAI のメニューを日本語で表示するには**、SAI Pen の **言語（Language）> 日本語テキストのフォント（Font for Japanese text）** を
      **Noto Sans CJK JP** などにしてください（最初からそうなっています）。**Off** にすると、SAI のメニューや
      パネルの日本語が □□ になります。どの SAI のバージョンでも同じです。
 
@@ -98,14 +98,15 @@ SAI は Windows 用のソフトです。SAI Pen は、SAI が Android で暮ら�
 7. **作品は `F:\` ドライブに保存してください。** SAI の **Save As**（名前を付けて保存）画面で **`F:\`** を
    選びます。これは端末の **Documents/SAI Drawings** フォルダーで、アプリを削除しても残ります。
    `C:\` に直接保存するのはお避けください。
-8. **SAI を起動する前に、SAI Pen の画面下部の Settings をご確認ください：**
-   - **Language：** SAI のメニューを**英語**または**日本語**にできます（SAI Ver.2 はこの2言語のみです）。
-   - **パームリジェクション（Palm rejection）：** 最初の2つ、**Ignore touches Android marks as a palm** と
+8. **SAI を起動する前に、SAI Pen のスタート画面のボタンをご確認ください：**
+   - **言語（Language）：** SAI Pen 自体を日本語・英語・ロシア語で表示できます（0.6.2 から。端末の言語に合わせます）。
+     SAI のメニューは**英語**または**日本語**にできます（SAI Ver.2 はこの2言語のみです）。
+   - **手のひら（Palm）：** 最初の2つ、**Ignore touches Android marks as a palm** と
      **Ignore large touches, like the side of a hand** をオンにするのがおすすめです。
-   - **On-screen keys：** SAI の上に表示される小さな **Ctrl** ボタンで、Ctrl+Z、Ctrl+Y、Ctrl+T などが
+   - **キー（Keys）：** SAI の上に表示される小さな **Ctrl** ボタンで、Ctrl+Z、Ctrl+Y、Ctrl+T などが
      使えます。キーボードがなくても快適に描けます。
-   - **Pen pressure：** どのくらいの強さで押せば描けるかを調整します。
-9. **タイムラプス：** **Record a timelapse** は最初からオンになっています。まだ実験的な機能のため、
+   - **ペン（Pen）：** どのくらいの強さで押せば描けるかを調整します。
+9. **タイムラプス：** **タイムラプス（Timelapse）** ページの **タイムラプスを録画（Record a timelapse）** は最初からオンになっています。まだ実験的な機能のため、
    大切な作品を描くときは、Android の画面録画も併せてお使いください。
 
 ### SAI のバージョンを変えるには
@@ -182,7 +183,7 @@ SAI は Windows 用のソフトです。SAI Pen は、SAI が Android で暮ら�
 [Reddit の投稿](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/i_made_sai_2_work_on_android_with_pen_pressure/)
 にコメントをお寄せください。できれば英語でお願いいたします。
 
-SAI Pen の画面下部にある **Report a problem** を使うと、端末と設定の情報が1つのテキストにまとめられます。
+SAI Pen の **その他（More）** にある **問題を報告（Report a problem）** を使うと、端末と設定の情報が1つのテキストにまとめられます。
 **Copy** をタップして、
 [Reddit の投稿](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/i_made_sai_2_work_on_android_with_pen_pressure/)
 へのコメントに貼り付けてください（できれば英語で）。このテキストにはライセンス、System ID、ファイル名は

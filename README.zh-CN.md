@@ -54,14 +54,14 @@ SAI 是一款 Windows 程序。SAI Pen 为它在 Android 上安了一个家：�
    **四指在 SAI 上按住不动**，即可直接在画面上方打开手势与屏幕按键的设置。
 7. **请将作品保存到 `F:\` 盘。** 在 SAI 的 **Save As** 窗口中选择 **`F:\`**。它对应设备上的
    **Documents/SAI Drawings** 文件夹，即使卸载应用，其中的文件也会保留。请勿直接保存到 `C:\`。
-8. **启动 SAI 之前，建议先看一下 SAI Pen 底部的 Settings：**
-   - **Language：** SAI 的菜单可选**英文**或**日文**（SAI Ver.2 仅提供这两种语言）。
-   - **防误触（Palm rejection）：** 建议开启前两项：**Ignore touches Android marks as a palm** 与
+8. **启动 SAI 之前，建议先看一下 SAI Pen 开始界面上的按钮：**
+   - **Language：** SAI Pen 本身可选英文、日文或俄文（0.6.2 起），SAI 的菜单可选**英文**或**日文**（SAI Ver.2 仅提供这两种语言）。
+   - **防误触（Palm）：** 建议开启前两项：**Ignore touches Android marks as a palm** 与
      **Ignore large touches, like the side of a hand**。
-   - **On-screen keys：** 显示在 SAI 上方的小 **Ctrl** 按钮，内含 Ctrl+Z、Ctrl+Y、Ctrl+T 等快捷键，
+   - **Keys：** 显示在 SAI 上方的小 **Ctrl** 按钮，内含 Ctrl+Z、Ctrl+Y、Ctrl+T 等快捷键，
      没有键盘也能顺畅绘画。
-   - **Pen pressure：** 调整下笔所需的力度。
-9. **延时摄影：** **Record a timelapse** 默认开启。该功能仍处于实验阶段：绘制重要作品时，建议同时开启
+   - **Pen：** 调整下笔所需的力度。
+9. **延时摄影：** **Timelapse** 页面中的 **Record a timelapse** 默认开启。该功能仍处于实验阶段：绘制重要作品时，建议同时开启
    Android 自带的屏幕录制。
 
 ## 主要功能
@@ -124,7 +124,7 @@ SAI Pen 便能将其传递给 SAI。
 [Reddit 帖子](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/i_made_sai_2_work_on_android_with_pen_pressure/)
 下留言，最好使用英文。
 
-SAI Pen 界面底部的 **Report a problem** 会将设备与设置信息整理成一段文字。请点按 **Copy**，然后粘贴到
+SAI Pen 界面 **More** 中的 **Report a problem** 会将设备与设置信息整理成一段文字。请点按 **Copy**，然后粘贴到
 [Reddit 帖子](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/i_made_sai_2_work_on_android_with_pen_pressure/)的留言中（最好使用英文）。
 这段文字不包含授权、System ID 或文件名，也不会被发送到任何地方。另外，烦请补充 SAI 的版本、所用的
 触控笔、具体操作步骤以及问题出现的频率。
