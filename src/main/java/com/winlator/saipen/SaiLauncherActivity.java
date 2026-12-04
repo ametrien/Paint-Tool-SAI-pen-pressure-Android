@@ -1240,10 +1240,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     private void onContainer(Container c) {
         container = c;
-        showRecoverySize();
         showVideoButton();
         autoMakeVideo();
         prefs.edit().putInt(PREF_CONTAINER_ID, c.id).apply();
+        showRecoverySize();
         locate();
     }
 
