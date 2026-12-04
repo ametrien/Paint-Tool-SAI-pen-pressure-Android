@@ -86,9 +86,16 @@ public final class SaiSession {
              * cover: nothing of them is left to show on the way out */
             FloatingKeys.hideForClosing();
             PadKeyboard.hideForClosing();
+            /* the renderer may draw again once this frame, with the cover and
+             * without the keys, is on its way to the screen (holdFrames) */
+            final Runnable release = () -> holdFrames(activity, false);
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q)
+                root.getViewTreeObserver().registerFrameCommitCallback(release);
+            else root.postDelayed(release, 50);
         };
         final Runnable hideCover = () -> {
             if (cover[0] == null) return;
+            holdFrames(activity, false);
             emptyScreenGrey(activity, false);
             root.removeView(cover[0]);
             cover[0] = null;
@@ -117,8 +124,11 @@ public final class SaiSession {
                     Log.i(TAG, "SAI's window went: closing cover up");
                     /* here, not on the UI thread: before the renderer draws the
                      * screen without SAI's window (see emptyScreenGrey) */
+                    holdFrames(activity, true);
                     emptyScreenGrey(activity, true);
                     activity.runOnUiThread(showCover);
+                    /* never held for long, whatever happens to the UI thread's frame */
+                    root.postDelayed(() -> holdFrames(activity, false), HOLD_MAX_MS);
                 }
                 /* minimized with its title bar's button, not closed: no taskbar
                  * to bring it back from, so winhandler.exe restores it (only a
@@ -289,8 +299,26 @@ public final class SaiSession {
         return false;
     }
 
-    /** "SAI closed. Back to SAI Pen" on StartupCover's grey; also the first
-     *  thing on SAI Pen's screen after a session, which fades away (CloseFade). */
+    /** The longest the renderer's frames are held when SAI's window goes. */
+    private static final long HOLD_MAX_MS = 300;
+
+    /**
+     * No new frame from the renderer from the moment SAI's window goes (true,
+     * on the X server's thread, before the renderer hears of it) until the
+     * closing cover is on the screen (false). The floating keys and the
+     * keyboard are Android views hidden on the UI thread; the renderer drew
+     * the screen without SAI's window first, so for one frame they showed on
+     * the grey (2026-12-04 recording, 4.41 s). Held, the screen keeps SAI's
+     * last picture until the cover is over it. Nothing waits here: the X
+     * server's thread goes on at once (a wait for the UI thread could meet a
+     * lock the X thread holds).
+     */
+    static void holdFrames(Activity activity, boolean hold) {
+        if (!(activity instanceof XServerDisplayActivity)) return;
+        com.winlator.widget.XServerView view = ((XServerDisplayActivity) activity).getXServerView();
+        if (view != null) view.holdFrames(hold);
+    }
+
     /**
      * The renderer's empty screen in the cover's grey while SAI's window is
      * gone (true), Winlator's black again when SAI is back (false).
@@ -311,6 +339,8 @@ public final class SaiSession {
         view.getRenderer().setEmptyColor(grey ? (StartupCover.BACKGROUND & 0xFFFFFF) : 0);
     }
 
+    /** "SAI closed. Back to SAI Pen" on StartupCover's grey; also the first
+     *  thing on SAI Pen's screen after a session, which fades away (CloseFade). */
     static LinearLayout closingCover(Activity activity) {
         float dp = activity.getResources().getDisplayMetrics().density;
         LinearLayout box = new LinearLayout(activity);
