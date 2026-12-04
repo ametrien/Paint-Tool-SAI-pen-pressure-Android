@@ -1237,6 +1237,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     private void onContainer(Container c) {
         container = c;
+        showRecoverySize();
         showVideoButton();
         autoMakeVideo();
         prefs.edit().putInt(PREF_CONTAINER_ID, c.id).apply();
@@ -1480,6 +1481,11 @@ public class SaiLauncherActivity extends AppCompatActivity {
         logs.setChecked(prefs.getBoolean(SpeedSession.PREF_SPEED_LOG, FirstRun.SPEED_LOG));
         logs.setOnCheckedChangeListener((b, on) -> prefs.edit().putBoolean(SpeedSession.PREF_SPEED_LOG, on).apply());
         CpuMeterSettings.build(this, findViewById(R.id.SaiPenCpuMeterBody), prefs, () -> {});
+
+        /* SAI's recovery data: cleared only by hand, after two warnings (SaiHistory) */
+        infoButton(R.id.SaiPenRecoveryRow, R.string.saipen_recovery_title, R.id.SaiPenRecoveryWhat);
+        findViewById(R.id.SaiPenRecoveryClear).setOnClickListener(v -> askClearRecovery());
+        showRecoverySize();
 
         setUpPenPressure();
 
@@ -1881,6 +1887,69 @@ public class SaiLauncherActivity extends AppCompatActivity {
      *  setting itself: one or the other, not both. */
     /** An (i) at the end of a page's head row: the note under the choices
      *  goes away and the (i) shows it, as it reads at the time of the tap. */
+    /* ---- SAI's recovery data (SaiHistory) ---- */
+
+    private File winePrefix() {
+        return container == null ? null : new File(container.getRootDir(), ".wine");
+    }
+
+    /** "12 · 340 MB" on the row, measured off the screen's thread. */
+    private void showRecoverySize() {
+        File prefix = winePrefix();
+        TextView value = findViewById(R.id.SaiPenRecoveryValue);
+        View clear = findViewById(R.id.SaiPenRecoveryClear);
+        if (value == null || clear == null) return;
+        if (prefix == null) { value.setText(""); clear.setEnabled(false); return; }
+        worker.execute(() -> {
+            SaiHistory.Size s = SaiHistory.measure(prefix);
+            ui.post(() -> {
+                if (isDestroyed()) return;
+                value.setText(s.folders == 0 ? getString(R.string.saipen_recovery_none)
+                    : getString(R.string.saipen_recovery_value, s.folders, s.megabytes()));
+                clear.setEnabled(s.folders > 0);
+            });
+        });
+    }
+
+    /** Two warnings, then the delete: what is in there may be unsaved work
+     *  SAI's Recover Work could still bring back (the owner, 2026-12-04). */
+    private void askClearRecovery() {
+        File prefix = winePrefix();
+        if (prefix == null) return;
+        worker.execute(() -> {
+            SaiHistory.Size s = SaiHistory.measure(prefix);
+            ui.post(() -> {
+                if (isDestroyed()) return;
+                if (s.folders == 0) { showRecoverySize(); return; }
+                new AlertDialog.Builder(this, DIALOG_THEME)
+                    .setTitle(R.string.saipen_recovery_ask_title)
+                    .setMessage(getString(R.string.saipen_recovery_ask, s.folders, s.megabytes()))
+                    .setPositiveButton(R.string.saipen_recovery_ask_go, (d, w) ->
+                        new AlertDialog.Builder(this, DIALOG_THEME)
+                            .setTitle(R.string.saipen_recovery_sure_title)
+                            .setMessage(R.string.saipen_recovery_sure)
+                            .setPositiveButton(R.string.saipen_recovery_sure_go, (d2, w2) -> clearRecovery(prefix))
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .show())
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+            });
+        });
+    }
+
+    private void clearRecovery(File prefix) {
+        worker.execute(() -> {
+            SaiHistory.Size gone = SaiHistory.clear(prefix, new File("/proc"));
+            if (gone != null) Log.i(TAG, "SAI's recovery data cleared by hand: " + gone);
+            ui.post(() -> {
+                if (isDestroyed()) return;
+                android.widget.Toast.makeText(this, gone == null ? getString(R.string.saipen_recovery_sai_open)
+                    : getString(R.string.saipen_recovery_done, gone.megabytes()), android.widget.Toast.LENGTH_LONG).show();
+                showRecoverySize();
+            });
+        });
+    }
+
     private void infoButton(int rowId, int title, int whatId) {
         TextView what = findViewById(whatId);
         what.setVisibility(View.GONE);

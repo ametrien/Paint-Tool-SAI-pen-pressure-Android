@@ -1564,6 +1564,33 @@
                             </LinearLayout>
 
                         </LinearLayout>
+                        <LinearLayout style="@style/SaiPenCard">
+
+                            <LinearLayout android:id="@+id/SaiPenRecoveryRow" style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_recovery_title" />
+                                <TextView android:id="@+id/SaiPenRecoveryValue" style="@style/SaiPenRowValue" />
+                            </LinearLayout>
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp">
+
+                                <TextView
+                                    android:id="@+id/SaiPenRecoveryWhat"
+                                    style="@style/SaiPenNote"
+                                    android:text="@string/saipen_recovery_what" />
+
+                                <Button
+                                    android:id="@+id/SaiPenRecoveryClear"
+                                    style="@style/SaiPenButton"
+                                    android:layout_width="match_parent"
+                                    android:layout_marginEnd="0dp"
+                                    android:text="@string/saipen_recovery_clear" />
+                            </LinearLayout>
+
+                        </LinearLayout>
                 </LinearLayout>
                 <LinearLayout android:id="@+id/SaiPenPageKeys" style="@style/SaiPenPage">
                         <LinearLayout style="@style/SaiPenCard">
