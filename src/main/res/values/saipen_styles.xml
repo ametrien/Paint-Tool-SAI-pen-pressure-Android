@@ -222,4 +222,10 @@
         <item name="android:ellipsize">end</item>
         <item name="android:textColor">?attr/colorSecondaryText</item>
     </style>
+
+    <!-- SAI Pen's screen: Winlator's dark theme; from Android 12 its start-up
+         screen is the covers' grey (values-v31), so closing SAI goes from
+         "SAI closed" through the app's restart to this screen in grey,
+         with no black screen between (CloseFade) -->
+    <style name="SaiPenLauncherTheme" parent="AppThemeDark" />
 </resources>

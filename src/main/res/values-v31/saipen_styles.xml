@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12 and later: its start-up screen for SAI Pen's screen in the
+         covers' grey (black before). On the way back from SAI the restart asks
+         for it with no icon (AppUtils.restartApplication, plainSplash) -->
+    <style name="SaiPenLauncherTheme" parent="AppThemeDark">
+        <item name="android:windowSplashScreenBackground">@color/saipen_cover</item>
+    </style>
+</resources>

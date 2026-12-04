@@ -4,4 +4,7 @@
     <color name="ic_saipen_background">#F7F7F7</color>
     <!-- the screen's own colour: a page's panel -->
     <color name="saipen_screen">#1b1e21</color>
+    <!-- Starting SAI's and SAI closed's grey (StartupCover.BACKGROUND), also
+         Android's start-up screen for SAI Pen's screen (SaiPenLauncherTheme) -->
+    <color name="saipen_cover">#1E1E1E</color>
 </resources>

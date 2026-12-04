@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 5a2f248..2fe6d4f 100644
+index 5a2f248..ae58933 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -5,14 +5,45 @@ android {
@@ -68,10 +68,10 @@ index 5a2f248..2fe6d4f 100644
  
      externalNativeBuild {
 diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
-index 1262c0d..02b3368 100644
+index 1262c0d..85b688e 100644
 --- a/app/src/main/AndroidManifest.xml
 +++ b/app/src/main/AndroidManifest.xml
-@@ -17,14 +17,18 @@
+@@ -17,15 +17,19 @@
      <uses-permission android:name="android.permission.WAKE_LOCK" />
  
      <application
@@ -86,12 +86,14 @@ index 1262c0d..02b3368 100644
          android:label="@string/app_name">
  
 -        <activity android:name="com.winlator.MainActivity"
+-            android:theme="@style/AppThemeDark"
 +        <!-- SAI Pen: its own screen is the one the icon opens; Winlator's
 +             screens stay reachable from it ("Winlator settings") -->
 +        <activity android:name="com.winlator.saipen.SaiLauncherActivity"
-             android:theme="@style/AppThemeDark"
++            android:theme="@style/SaiPenLauncherTheme"
              android:exported="true"
              android:screenOrientation="sensor"
+             android:configChanges="keyboard|keyboardHidden|orientation|screenSize|screenLayout|smallestScreenSize|density|navigation">
 @@ -35,13 +39,29 @@
              </intent-filter>
          </activity>
@@ -276,7 +278,7 @@ index 3bb2d01..02d6a4f 100644
              cbEnableBackgroundWakelock.setVisibility(isChecked ? View.VISIBLE : View.GONE);
              if (!isChecked) cbEnableBackgroundWakelock.setChecked(false);
 diff --git a/app/src/main/java/com/winlator/XServerDisplayActivity.java b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-index 18acd68..24e9d49 100644
+index 18acd68..d5ab1b0 100644
 --- a/app/src/main/java/com/winlator/XServerDisplayActivity.java
 +++ b/app/src/main/java/com/winlator/XServerDisplayActivity.java
 @@ -110,11 +110,17 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
@@ -435,23 +437,27 @@ index 18acd68..24e9d49 100644
          winHandler.stop();
          if (environment != null) environment.stopEnvironmentComponents();
  
-@@ -438,7 +498,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -436,9 +496,18 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+             AppUtils.RestartApplicationOptions options = new AppUtils.RestartApplicationOptions();
+             options.containerId = container.id;
              options.startPath = FileUtils.getDirname(intent.getStringExtra("exec_path"));
-             AppUtils.restartApplication(this, options);
-         }
--        else AppUtils.restartApplication(this);
++            options.plainSplash = true;   /* SAI Pen: grey, not black, on the way back */
++            AppUtils.restartApplication(this, options);
++        }
 +        else {
 +            /* SAI Pen: container_id tells its launcher that a session just
 +             * ended, so it does not start SAI again (closing SAI would
 +             * reopen it) */
 +            AppUtils.RestartApplicationOptions options = new AppUtils.RestartApplicationOptions();
 +            if (container != null) options.containerId = container.id;
-+            AppUtils.restartApplication(this, options);
-+        }
++            options.plainSplash = true;   /* SAI Pen: grey, not black, on the way back */
+             AppUtils.restartApplication(this, options);
+         }
+-        else AppUtils.restartApplication(this);
          ForegroundService.stopSession(this);
      }
  
-@@ -508,6 +575,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -508,6 +577,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          GuestProgramLauncherComponent guestProgramLauncherComponent = new GuestProgramLauncherComponent();
  
          if (container != null) {
@@ -460,7 +466,7 @@ index 18acd68..24e9d49 100644
              if (container.getHUDMode() == FrameRating.Mode.FULL.ordinal()) envVars.put("X11_WND_GPU_INFO", "1");
  
              String desktopName = shortcut != null || getIntent().hasExtra("exec_path") ? "nogui" : "shell";
-@@ -590,12 +659,27 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -590,12 +661,27 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          xServer.setRenderer(renderer);
          rootView.addView(xServerView);
@@ -489,7 +495,7 @@ index 18acd68..24e9d49 100644
          touchpadView.setFourFingersTapCallback(() -> {
              if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
          });
-@@ -629,6 +713,34 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -629,6 +715,34 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          if (MainActivity.DEBUG_MODE) rootView.addView(AppUtils.createDebugMsgTextView(this));
          AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
@@ -524,7 +530,7 @@ index 18acd68..24e9d49 100644
      }
  
      private void showInputControlsDialog() {
-@@ -792,11 +904,32 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -792,11 +906,32 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
      @Override
      public boolean dispatchGenericMotionEvent(MotionEvent event) {
@@ -557,7 +563,7 @@ index 18acd68..24e9d49 100644
          return (!inputControlsView.onKeyEvent(event) && !winHandler.onKeyEvent(event) && xServer.keyboard.onKeyEvent(event)) ||
                 (!ExternalController.isGameController(event.getDevice()) && super.dispatchKeyEvent(event));
      }
-@@ -972,6 +1105,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -972,6 +1107,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                      execPath = null;
                  }
              }
@@ -606,10 +612,10 @@ index fd3a47d..09e7023 100644
          findViewById(R.id.BTNameMenu).setOnClickListener((v) -> {
              File peFile = null;
 diff --git a/app/src/main/java/com/winlator/core/AppUtils.java b/app/src/main/java/com/winlator/core/AppUtils.java
-index cac686e..5f55abb 100644
+index cac686e..ce840e9 100644
 --- a/app/src/main/java/com/winlator/core/AppUtils.java
 +++ b/app/src/main/java/com/winlator/core/AppUtils.java
-@@ -44,7 +44,7 @@ import java.util.TimerTask;
+@@ -44,13 +44,17 @@ import java.util.TimerTask;
  
  public abstract class AppUtils {
      public static final String DIRECTORY_DOWNLOADS = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).getPath();
@@ -618,6 +624,31 @@ index cac686e..5f55abb 100644
      private static WeakReference<Toast> globalToastReference = null;
  
      public static class RestartApplicationOptions {
+         public int selectedMenuItemId;
+         public int containerId;
+         public String startPath;
++        /* SAI Pen: Android's start-up screen as plain colour, with no icon
++         * (SaiPenLauncherTheme's grey), so SAI's closing cover goes on as
++         * grey through the restart instead of a black screen */
++        public boolean plainSplash;
+     }
+ 
+     public static void keepScreenOn(Activity activity) {
+@@ -78,7 +82,13 @@ public abstract class AppUtils {
+             if (options.startPath != null) mainIntent.putExtra("start_path", options.startPath);
+         }
+ 
+-        context.startActivity(mainIntent);
++        android.os.Bundle start = null;
++        if (options != null && options.plainSplash && Build.VERSION.SDK_INT >= 33) {
++            android.app.ActivityOptions o = android.app.ActivityOptions.makeBasic();
++            o.setSplashScreenStyle(android.window.SplashScreen.SPLASH_SCREEN_STYLE_SOLID_COLOR);
++            start = o.toBundle();
++        }
++        context.startActivity(mainIntent, start);
+         Runtime.getRuntime().exit(0);
+     }
+ 
 diff --git a/app/src/main/java/com/winlator/core/FileUtils.java b/app/src/main/java/com/winlator/core/FileUtils.java
 index b503fc0..8700402 100644
 --- a/app/src/main/java/com/winlator/core/FileUtils.java
@@ -1160,7 +1191,7 @@ index 0940581..888c6ad 100644
          sessionActive.set(false);
          isSessionInBackground = false;
 diff --git a/app/src/main/java/com/winlator/widget/TouchpadView.java b/app/src/main/java/com/winlator/widget/TouchpadView.java
-index 89dd3fe..5c0deb4 100644
+index 89dd3fe..6aacdd4 100644
 --- a/app/src/main/java/com/winlator/widget/TouchpadView.java
 +++ b/app/src/main/java/com/winlator/widget/TouchpadView.java
 @@ -2,8 +2,12 @@ package com.winlator.widget;

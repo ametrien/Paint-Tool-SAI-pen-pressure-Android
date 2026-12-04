@@ -7,6 +7,15 @@ package com.winlator.saipen;
  * picture first, then the grey. A switch under Start screen, on by default
  * (the owner, 2026-12-04). Off: SAI Pen's screen is simply there, as before.
  *
+ * GREY ALL THE WAY. Between the two, SAI Pen restarts itself (Winlator's way
+ * out of a session) and Android showed its own black start-up screen for
+ * about 0.9 s (the owner's recording, 2026-12-04). So: the cover's picture
+ * and words fade out first (CONTENT_OUT_MS), the restart asks Android for a
+ * plain start-up screen in the same grey (SaiPenLauncherTheme, plainSplash
+ * in AppUtils.restartApplication), and SAI Pen's screen starts under plain
+ * grey that fades away. Android's bars do come back during the restart:
+ * SAI Pen's screen is an ordinary Android screen with them.
+ *
  * NOT when SAI's window goes: the cover pops up there as it always did. A
  * fade up over the black was tried and the owner did not want it.
  *
@@ -23,6 +32,10 @@ public final class CloseFade {
 
     public static final String PREF = "saipen_close_fade";
     public static final boolean BY_DEFAULT = true;
+
+    /** The closing cover's picture and words fading out just before the
+     *  app restarts, leaving plain grey (as Starting SAI's do, 300 ms). */
+    public static final long CONTENT_OUT_MS = 300;
 
     /** After the drawings row is filled: a moment for the screen to be
      *  laid out and drawn again before the cover starts to fade. */

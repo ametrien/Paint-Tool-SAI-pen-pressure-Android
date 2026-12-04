@@ -256,8 +256,19 @@ public final class SaiSession {
             activity.runOnUiThread(() -> {
                 boolean wasUp = cover[0] != null;
                 showCover.run();
+                long wait = wasUp ? 100 : 400;
+                /* with the closing fade: the picture and words fade out first,
+                 * plain grey goes on through the app's restart (a grey start-up
+                 * screen) and fades into SAI Pen's screen (CloseFade) */
+                if (androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity)
+                        .getBoolean(CloseFade.PREF, CloseFade.BY_DEFAULT) && cover[0] instanceof ViewGroup) {
+                    ViewGroup g = (ViewGroup) cover[0];
+                    for (int i = 0; i < g.getChildCount(); i++)
+                        g.getChildAt(i).animate().alpha(0f).setDuration(CloseFade.CONTENT_OUT_MS).start();
+                    wait = Math.max(wait, CloseFade.CONTENT_OUT_MS + 50);
+                }
                 /* a moment for a new cover to show before the app restarts */
-                root.postDelayed(exitSession, wasUp ? 100 : 400);
+                root.postDelayed(exitSession, wait);
             });
         }, 2000, POLL_MS, TimeUnit.MILLISECONDS);
     }

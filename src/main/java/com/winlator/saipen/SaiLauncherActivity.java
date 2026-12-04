@@ -195,7 +195,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
         if (CloseFade.onReturn(afterSession && !autoLaunch, savedInstanceState != null,
                                prefs.getBoolean(CloseFade.PREF, CloseFade.BY_DEFAULT))) {
             FrameLayout content = findViewById(android.R.id.content);
-            View cover = SaiSession.closingCover(this);
+            /* plain grey: the closing cover's picture and words faded before the restart */
+            View cover = new View(this);
+            cover.setBackgroundColor(StartupCover.BACKGROUND);
+            cover.setClickable(true);
             cover.setElevation(64 * getResources().getDisplayMetrics().density);
             content.addView(cover, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
