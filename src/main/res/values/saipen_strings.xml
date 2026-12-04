@@ -567,8 +567,10 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Pinch the other way: if you ticked SAI\'s option to reverse the mouse wheel\'s zoom, SAI turned the pinch round too. Turn on Pen, Mouse wheel, Pinch zooms the other way, and the pinch zooms the right way again.</item>
-        <item>All twelve buttons of this screen show at once (Brushes came a moment late).</item>
+        <item>Closing SAI is smoother: no black flash, the grey \"SAI closed\" screen fades into this one. You can turn the fade off under More, Start screen.</item>
+        <item>Speed: SAI\'s recovery data. If closing SAI takes long, see how much there is and clear it by hand. Read both warnings first: unsaved work in it can no longer be recovered.</item>
+        <item>Brushes: Save all my settings as a zip, as a backup or to bring them to another device.</item>
+        <item>SAI\'s loading screen, its tips and \"SAI closed\" stay in SAI Pen\'s language.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->

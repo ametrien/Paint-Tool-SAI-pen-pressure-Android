@@ -292,7 +292,7 @@ screen with the settings.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.6.4</summary>
+> <summary>What's new, 0.4.19 to 0.6.5</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -402,6 +402,9 @@ screen with the settings.
 >   ignored after the pen, also in the settings over SAI. The Stats week shows hours and minutes.
 > - **0.6.4:** If you ticked SAI's option to reverse the wheel's zoom, a switch under Pen, Mouse
 >   wheel keeps the pinch the right way round. All twelve buttons of the start screen show at once.
+> - **0.6.5:** Closing SAI without a black flash: the grey "SAI closed" screen fades into SAI Pen's.
+>   Speed shows SAI's recovery data and lets you clear it by hand when closing SAI gets slow. Brushes
+>   can save all of SAI's settings as one zip. SAI's loading screen stays in SAI Pen's language.
 >
 > </details>
 
