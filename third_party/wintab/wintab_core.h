@@ -431,7 +431,13 @@ static int wtc_wake_requested(const char *marker, char *last, size_t cap, int ho
  *   "Z <steps>"   zoom by this many steps NOW (signed, never 0). A change, not
  *                 a running total, so nothing has to remember the last value
  *                 and a restarted app cannot make SAI jump by the difference;
- *   "K <token>"   wake request; the token is what wt_wake.txt holds too.
+ *   "K <token>"   wake request; the token is what wt_wake.txt holds too;
+ *   "S <dx> <dy>" move the canvas by this much, in wheel units (120 = one
+ *                 notch; dy > 0 up, dx > 0 right), the same Scroll View keys
+ *                 a wheel turned into before (issue #24). Android's
+ *                 two-finger drag says it this way since its real mouse wheel
+ *                 goes to SAI untouched (WT_NO_SCROLL_PAN): a wheel message
+ *                 cannot tell a mouse from two fingers.
  *
  * The files are still written by the app and still read here, but only as a
  * fallback: the zoom file while the pen port is NOT ours (then no datagram can
@@ -445,12 +451,27 @@ static int wtc_wake_requested(const char *marker, char *last, size_t cap, int ho
  * simply ignores these lines and keeps reading the files. */
 #define WTC_CTL_ZOOM 1
 #define WTC_CTL_WAKE 2
+#define WTC_CTL_SCROLL 3
 #define WTC_ZOOM_MAX_STEPS 64        /* per datagram; anything larger is not a pinch */
-typedef struct { int kind; int zoom; char wake[32]; } WTC_CONTROL;
+#define WTC_SCROLL_MAX 7680          /* per axis per datagram: 64 notches */
+typedef struct { int kind; int zoom; char wake[32]; int dx, dy; } WTC_CONTROL;
 
 static int wtc_ctl_only_space(const char *p) {
     while (*p == ' ' || *p == '\r' || *p == '\n' || *p == '\t') p++;
     return *p == '\0';
+}
+
+/* One signed number of at most 6 digits at *pp, its end in *pp. 0 if none. */
+static int wtc_ctl_number(const char **pp, long *out) {
+    const char *p = *pp;
+    int neg = 0, digits = 0;
+    long v = 0;
+    if (*p == '-') { neg = 1; p++; } else if (*p == '+') p++;
+    while (*p >= '0' && *p <= '9' && digits < 6) { v = v * 10 + (*p - '0'); p++; digits++; }
+    if (digits == 0 || (*p >= '0' && *p <= '9')) return 0;
+    *out = neg ? -v : v;
+    *pp = p;
+    return 1;
 }
 
 /* Returns 1 and fills `c` for a well-formed control line, else 0. */
@@ -471,6 +492,20 @@ static int wtc_parse_control(const char *buf, WTC_CONTROL *c) {
         if (v == 0 || v > WTC_ZOOM_MAX_STEPS) return 0;
         c->kind = WTC_CTL_ZOOM;
         c->zoom = neg ? -(int)v : (int)v;
+        return 1;
+    }
+    if (buf[0] == 'S') {
+        const char *p = buf + 2;
+        long dx, dy;
+        if (!wtc_ctl_number(&p, &dx) || *p != ' ') return 0;
+        p++;
+        if (!wtc_ctl_number(&p, &dy) || !wtc_ctl_only_space(p)) return 0;
+        if (dx == 0 && dy == 0) return 0;
+        if (dx > WTC_SCROLL_MAX || dx < -WTC_SCROLL_MAX || dy > WTC_SCROLL_MAX || dy < -WTC_SCROLL_MAX)
+            return 0;
+        c->kind = WTC_CTL_SCROLL;
+        c->dx = (int)dx;
+        c->dy = (int)dy;
         return 1;
     }
     if (buf[0] == 'K') {

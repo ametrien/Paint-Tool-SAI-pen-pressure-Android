@@ -2951,6 +2951,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
         env = EnvVarsEdit.set(env, "WT_TIMELAPSE_QUIET_MS",
                               record ? String.valueOf(prefs.getInt(PREF_TIMELAPSE_PAUSE, TIMELAPSE_PAUSES_MS[0])) : null);
         env = EnvVarsEdit.set(env, "WT_TIMELAPSE_MAX_WAIT_MS", record ? TIMELAPSE_MAX_WAIT_MS : null);
+        /* a mouse's wheel goes to SAI as it is (MouseWheel): our DLL no longer
+           turns every wheel into moving the canvas; two fingers move it
+           with "S" lines instead (TwoFingerGesture.notchMove) */
+        env = EnvVarsEdit.set(env, "WT_NO_SCROLL_PAN", "1");
         /* how many processors SAI sees (SaiProcessors): ALL leaves it out */
         int processors = saiProcessors();
         env = EnvVarsEdit.set(env, SaiProcessors.ENV, SaiProcessors.envValue(processors));

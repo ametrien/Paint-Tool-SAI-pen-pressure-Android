@@ -344,4 +344,14 @@ public class TwoFingerGestureTest {
         g.end();
         assertEquals(1, only("rotend").size());
     }
+
+    @Test
+    public void aNotchMovesTheCanvasAsTheWheelButtonDidInWine() {
+        /* Wine: button 4 = up (+120), 5 = down, 6 = left (-120 sideways), 7 = right */
+        assertEquals(Arrays.toString(new int[] {0, 120}), Arrays.toString(TwoFingerGesture.notchMove(TwoFingerGesture.WHEEL_UP)));
+        assertEquals(Arrays.toString(new int[] {0, -120}), Arrays.toString(TwoFingerGesture.notchMove(TwoFingerGesture.WHEEL_DOWN)));
+        assertEquals(Arrays.toString(new int[] {-120, 0}), Arrays.toString(TwoFingerGesture.notchMove(TwoFingerGesture.WHEEL_LEFT)));
+        assertEquals(Arrays.toString(new int[] {120, 0}), Arrays.toString(TwoFingerGesture.notchMove(TwoFingerGesture.WHEEL_RIGHT)));
+        assertEquals(Arrays.toString(new int[] {0, 0}), Arrays.toString(TwoFingerGesture.notchMove(1)));
+    }
 }

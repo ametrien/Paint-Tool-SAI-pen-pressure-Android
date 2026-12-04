@@ -23,6 +23,18 @@ import java.util.Map;
  * Two-finger drags (scroll, zoom, rotate) are not either: they are
  * continuous, not one action.
  *
+ * A mouse's wheel is: one notch up or down, alone or with Ctrl, Shift or
+ * Alt held (MouseWheel). Each goes to SAI as a wheel by default, as on
+ * Windows: SAI zooms over its canvas and scrolls its panels. Up to 0.6.2 our
+ * DLL turned every wheel into moving the canvas, which also stopped a
+ * wheel-remapping program such as X-Mouse Button Control working as on a PC.
+ *
+ * A game controller's buttons are too (ControllerButtons): a small one such
+ * as the 8BitDo Micro is a shortcut remote for many artists. In its gamepad
+ * mode Winlator's own gamepad code took its buttons and SAI saw nothing; a
+ * button set here does its action instead, a key held as long as the button.
+ * Nothing by default, so a controller nobody set up stays as it was.
+ *
  * Kept in the preferences one string per input: "right", "keyboard",
  * "key:Ctrl+Z", "key:hold E".
  *
@@ -54,6 +66,14 @@ public final class Gestures {
         BRING_BACK("sai_back"),
         /** SAI Pen's settings over SAI (GesturesOverlay), as four fingers held still */
         SETTINGS("settings"),
+        /** a mouse wheel notch goes to SAI as it is (wheel inputs only) */
+        SAI_WHEEL("sai_wheel"),
+        /** the canvas moves up or down a notch, as two fingers drag it
+         *  (wheel inputs only; what every wheel did up to 0.6.2) */
+        MOVE_CANVAS("move_canvas"),
+        /** SAI zooms in (up) or out (down) one step under the cursor
+         *  (wheel inputs only) */
+        ZOOM("zoom"),
         /** a key combination (Shortcut) */
         KEY("key:");
 
@@ -66,7 +86,7 @@ public final class Gestures {
 
     /** Whether an input is a finger gesture (or the pen's button in the
      *  air: an event, not a stroke) or a pen touch, which still draws. */
-    public enum Kind { EVENT, PEN_TOUCH }
+    public enum Kind { EVENT, PEN_TOUCH, WHEEL, CONTROLLER }
 
     public enum Input {
         TWO_TAP("two_tap", Kind.EVENT, "right"),
@@ -83,7 +103,32 @@ public final class Gestures {
         /** the pen's other end, on pens that have an eraser end */
         PEN_ERASER("pen_eraser", Kind.PEN_TOUCH, "draw"),
         /** the pen's side button pressed while the pen hovers */
-        PEN_HOVER_BUTTON("pen_hover_button", Kind.EVENT, "right");
+        PEN_HOVER_BUTTON("pen_hover_button", Kind.EVENT, "right"),
+        /** a mouse wheel notch, alone or with one modifier held (MouseWheel) */
+        WHEEL_UP("wheel_up", Kind.WHEEL, "sai_wheel"),
+        WHEEL_DOWN("wheel_down", Kind.WHEEL, "sai_wheel"),
+        CTRL_WHEEL_UP("ctrl_wheel_up", Kind.WHEEL, "sai_wheel"),
+        CTRL_WHEEL_DOWN("ctrl_wheel_down", Kind.WHEEL, "sai_wheel"),
+        SHIFT_WHEEL_UP("shift_wheel_up", Kind.WHEEL, "sai_wheel"),
+        SHIFT_WHEEL_DOWN("shift_wheel_down", Kind.WHEEL, "sai_wheel"),
+        ALT_WHEEL_UP("alt_wheel_up", Kind.WHEEL, "sai_wheel"),
+        ALT_WHEEL_DOWN("alt_wheel_down", Kind.WHEEL, "sai_wheel"),
+        /** a game controller's buttons (ControllerButtons), as Android names them */
+        PAD_UP("pad_up", Kind.CONTROLLER, "none"),
+        PAD_DOWN("pad_down", Kind.CONTROLLER, "none"),
+        PAD_LEFT("pad_left", Kind.CONTROLLER, "none"),
+        PAD_RIGHT("pad_right", Kind.CONTROLLER, "none"),
+        PAD_A("pad_a", Kind.CONTROLLER, "none"),
+        PAD_B("pad_b", Kind.CONTROLLER, "none"),
+        PAD_X("pad_x", Kind.CONTROLLER, "none"),
+        PAD_Y("pad_y", Kind.CONTROLLER, "none"),
+        PAD_L("pad_l", Kind.CONTROLLER, "none"),
+        PAD_R("pad_r", Kind.CONTROLLER, "none"),
+        PAD_L2("pad_l2", Kind.CONTROLLER, "none"),
+        PAD_R2("pad_r2", Kind.CONTROLLER, "none"),
+        PAD_SELECT("pad_select", Kind.CONTROLLER, "none"),
+        PAD_START("pad_start", Kind.CONTROLLER, "none"),
+        PAD_HOME("pad_home", Kind.CONTROLLER, "none");
 
         public final String id;
         public final Kind kind;
@@ -102,6 +147,17 @@ public final class Gestures {
 
     /** The types each kind of input offers, in the picker's order (KEY last). */
     public static List<Type> choices(Input in) {
+        /* a notch is no click and no place to show a keyboard at */
+        if (in.kind == Kind.WHEEL) {
+            return Collections.unmodifiableList(Arrays.asList(
+                Type.SAI_WHEEL, Type.ZOOM, Type.MOVE_CANVAS, Type.NONE, Type.KEY));
+        }
+        /* a button: as a finger tap, the click where the cursor is */
+        if (in.kind == Kind.CONTROLLER) {
+            return Collections.unmodifiableList(Arrays.asList(
+                Type.NONE, Type.LEFT_CLICK, Type.RIGHT_CLICK, Type.KEYBOARD, Type.PAD_KEYBOARD, Type.ON_SCREEN_KEYS,
+                Type.MENU, Type.BRING_BACK, Type.SETTINGS, Type.KEY));
+        }
         if (in.kind == Kind.PEN_TOUCH) {
             return Collections.unmodifiableList(Arrays.asList(
                 Type.DRAW, Type.RIGHT_CLICK, Type.KEYBOARD, Type.PAD_KEYBOARD, Type.ON_SCREEN_KEYS, Type.MENU,
@@ -216,6 +272,8 @@ public final class Gestures {
         List<Input> l = new ArrayList<>();
         for (Input in : fingerInputs()) if (actions[in.ordinal()].type == type) l.add(in);
         for (Input in : penInputs()) if (actions[in.ordinal()].type == type) l.add(in);
+        for (Input in : wheelInputs()) if (actions[in.ordinal()].type == type) l.add(in);
+        for (Input in : controllerInputs()) if (actions[in.ordinal()].type == type) l.add(in);
         return l;
     }
 
@@ -231,6 +289,13 @@ public final class Gestures {
         return n;
     }
 
+    /** How many of these inputs differ from their default (a part's summary). */
+    public static int changed(Action[] actions, List<Input> inputs) {
+        int n = 0;
+        for (Input in : inputs) if (!actions[in.ordinal()].equals(in.byDefault)) n++;
+        return n;
+    }
+
     /** Whether any input shows or hides the on-screen keys: they must then
      *  be set up even if they are off at the start (FloatingKeys). */
     public static boolean usesOnScreenKeys(Action[] actions) {
@@ -241,13 +306,28 @@ public final class Gestures {
     /** The inputs in the settings' order, fingers first. */
     public static List<Input> fingerInputs() {
         List<Input> l = new ArrayList<>();
-        for (Input in : Input.values()) if (!isPen(in)) l.add(in);
+        for (Input in : Input.values())
+            if (!isPen(in) && in.kind != Kind.WHEEL && in.kind != Kind.CONTROLLER) l.add(in);
         return l;
     }
 
     public static List<Input> penInputs() {
         List<Input> l = new ArrayList<>();
         for (Input in : Input.values()) if (isPen(in)) l.add(in);
+        return l;
+    }
+
+    /** The mouse wheel's inputs: plain, then Ctrl, Shift, Alt; up before down. */
+    public static List<Input> wheelInputs() {
+        List<Input> l = new ArrayList<>();
+        for (Input in : Input.values()) if (in.kind == Kind.WHEEL) l.add(in);
+        return l;
+    }
+
+    /** A game controller's buttons: the D-pad, A B X Y, the shoulders, the rest. */
+    public static List<Input> controllerInputs() {
+        List<Input> l = new ArrayList<>();
+        for (Input in : Input.values()) if (in.kind == Kind.CONTROLLER) l.add(in);
         return l;
     }
 

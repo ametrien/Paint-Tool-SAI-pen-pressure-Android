@@ -9,7 +9,13 @@
     <string name="saipen_gestures_note">指とペンのジェスチャーで SAI に何をさせるか選べます。4本指タップは常にメニューを開き、2本指は常にキャンバスのスクロール・拡大縮小・回転です。</string>
     <string name="saipen_gestures_fingers">指</string>
     <string name="saipen_gestures_pen">ペンのボタン</string>
+    <string name="saipen_gestures_wheel">マウスホイール</string>
+    <string name="saipen_gestures_wheel_note">USB または Bluetooth のマウス用です。「SAI のまま」では、ホイールは Windows と同じようにそのまま SAI に届きます。キャンバスの上では拡大縮小、パネルの上ではスクロールになり、X-Mouse Button Control などのツールも PC と同じように使えます。</string>
+    <string name="saipen_gestures_controller">コントローラー</string>
+    <string name="saipen_gestures_controller_note">8BitDo Micro などのゲームコントローラー用です（ゲームパッドモードで使ってください。キーボードモードではボタンがキーとしてそのまま SAI に届きます）。キーはボタンを押している間ずっと押されたままになります。A と B、X と Y が入れ替わっているコントローラーもあります。ボタンが別の行の動作をする場合は、その行を設定してください。</string>
     <string name="saipen_gestures_reset">標準に戻す</string>
+    <string name="saipen_gestures_reset_all">すべてのジェスチャーを標準に戻す</string>
+    <string name="saipen_gestures_more_devices">その他のデバイス</string>
     <string name="saipen_gestures_edge_note">端からのスワイプは各辺の中央部分で使えます。それ以外は Android の「戻る」ジェスチャー用です。</string>
     <string name="saipen_gestures_air_note">空中でのボタン：タブレット独自のペンメニューが開く場合は、タブレットのペン設定でそれをオフにしてください。</string>
     <string name="saipen_gestures_bluetooth_note">Bluetooth とエアアクションに対応した S ペンのみ（Samsung の S ペン設定に表示されます。例えば Galaxy S24 Ultra のペンは対応しています）。カーソルが追従しないくらい画面から離して、ボタンを1回押すと元に戻す、2回押すとやり直しです。設定 → 便利な機能 → S ペン → エアアクション →「アプリのアクション」で SAI Pen をオンにしてください（Samsung の初期設定ではオフです）。画面の近くでは、ボタンはこのページで選んだ動作をします。</string>
@@ -25,6 +31,29 @@
     <string name="saipen_gesture_pen_button">ボタンを押しながらペンで触れる</string>
     <string name="saipen_gesture_pen_eraser">ペンの消しゴム側</string>
     <string name="saipen_gesture_pen_hover_button">空中でペンのボタンを押す</string>
+    <string name="saipen_gesture_wheel_up">ホイールを上に</string>
+    <string name="saipen_gesture_wheel_down">ホイールを下に</string>
+    <string name="saipen_gesture_ctrl_wheel_up">Ctrl + ホイールを上に</string>
+    <string name="saipen_gesture_ctrl_wheel_down">Ctrl + ホイールを下に</string>
+    <string name="saipen_gesture_shift_wheel_up">Shift + ホイールを上に</string>
+    <string name="saipen_gesture_shift_wheel_down">Shift + ホイールを下に</string>
+    <string name="saipen_gesture_alt_wheel_up">Alt + ホイールを上に</string>
+    <string name="saipen_gesture_alt_wheel_down">Alt + ホイールを下に</string>
+    <string name="saipen_gesture_pad_up">十字キー 上</string>
+    <string name="saipen_gesture_pad_down">十字キー 下</string>
+    <string name="saipen_gesture_pad_left">十字キー 左</string>
+    <string name="saipen_gesture_pad_right">十字キー 右</string>
+    <string name="saipen_gesture_pad_a">A</string>
+    <string name="saipen_gesture_pad_b">B</string>
+    <string name="saipen_gesture_pad_x">X</string>
+    <string name="saipen_gesture_pad_y">Y</string>
+    <string name="saipen_gesture_pad_l">L</string>
+    <string name="saipen_gesture_pad_r">R</string>
+    <string name="saipen_gesture_pad_l2">L2</string>
+    <string name="saipen_gesture_pad_r2">R2</string>
+    <string name="saipen_gesture_pad_select">セレクト (−)</string>
+    <string name="saipen_gesture_pad_start">スタート (+)</string>
+    <string name="saipen_gesture_pad_home">ホーム</string>
     <!-- 動作 -->
     <string name="saipen_action_none">なし</string>
     <string name="saipen_action_draw">描く</string>
@@ -37,6 +66,9 @@
     <string name="saipen_action_keys">画面上のキーを表示／非表示</string>
     <string name="saipen_action_menu">メニュー</string>
     <string name="saipen_action_key">キー…</string>
+    <string name="saipen_action_sai_wheel">SAI のまま</string>
+    <string name="saipen_action_zoom">カーソル位置で拡大・縮小</string>
+    <string name="saipen_action_move_canvas">キャンバスを動かす</string>
     <!-- リストのキー動作: "Ctrl+Z"、"E、描画中は押したまま" -->
     <string name="saipen_action_key_held">%s、描画中は押したまま</string>
     <string name="saipen_action_pick_title">動作</string>
