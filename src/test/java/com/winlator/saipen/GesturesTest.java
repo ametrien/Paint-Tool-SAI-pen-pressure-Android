@@ -173,7 +173,9 @@ public class GesturesTest {
     @Test
     public void everyInputIsInOneSectionAndTheFourFingerTapInNone() {
         assertEquals(Gestures.Input.values().length,
-            Gestures.fingerInputs().size() + Gestures.penInputs().size() + Gestures.wheelInputs().size());
+            Gestures.fingerInputs().size() + Gestures.penInputs().size() + Gestures.wheelInputs().size()
+                + Gestures.controllerInputs().size());
+        assertEquals(15, Gestures.controllerInputs().size());
         assertEquals(8, Gestures.wheelInputs().size());
         for (Gestures.Input in : Gestures.wheelInputs()) {
             assertFalse(in.id, Gestures.fingerInputs().contains(in));
@@ -229,5 +231,25 @@ public class GesturesTest {
         assertEquals("sai_wheel", Gestures.Action.of(Gestures.Type.SAI_WHEEL).toString());
         assertEquals("move_canvas", Gestures.Action.of(Gestures.Type.MOVE_CANVAS).toString());
         assertEquals("zoom", Gestures.Action.of(Gestures.Type.ZOOM).toString());
+    }
+
+    @Test
+    public void controllerButtonsDoNothingUntilSet() {
+        Gestures.Action[] all = Gestures.actions(new HashMap<>());
+        for (Gestures.Input in : Gestures.controllerInputs()) {
+            assertEquals(in.id, Gestures.Type.NONE, all[in.ordinal()].type);
+            assertFalse(in.id, Gestures.fingerInputs().contains(in));
+            assertTrue(in.id, Gestures.choices(in).contains(Gestures.Type.KEY));
+            assertTrue(in.id, Gestures.choices(in).contains(Gestures.Type.RIGHT_CLICK));
+        }
+        Map<String, Object> saved = new HashMap<>();
+        saved.put(Gestures.Input.PAD_A.pref(), "key:Ctrl+Z");
+        saved.put(Gestures.Input.PAD_L.pref(), "key:Space");
+        saved.put(Gestures.Input.PAD_UP.pref(), "zoom");   /* the wheel's: not offered */
+        all = Gestures.actions(saved);
+        assertEquals("key:Ctrl+Z", all[Gestures.Input.PAD_A.ordinal()].toString());
+        assertEquals("key:Space", all[Gestures.Input.PAD_L.ordinal()].toString());
+        assertEquals(Gestures.Type.NONE, all[Gestures.Input.PAD_UP.ordinal()].type);
+        assertEquals(2, Gestures.changed(all));
     }
 }

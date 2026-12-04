@@ -276,10 +276,17 @@ index 3bb2d01..02d6a4f 100644
              cbEnableBackgroundWakelock.setVisibility(isChecked ? View.VISIBLE : View.GONE);
              if (!isChecked) cbEnableBackgroundWakelock.setChecked(false);
 diff --git a/app/src/main/java/com/winlator/XServerDisplayActivity.java b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-index 18acd68..e627222 100644
+index 18acd68..a45af9e 100644
 --- a/app/src/main/java/com/winlator/XServerDisplayActivity.java
 +++ b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-@@ -115,6 +115,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -110,11 +110,17 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+     private DrawerLayout drawerLayout;
+     private Container container;
+     private XServer xServer;
++    /** SAI Pen: a game controller's buttons, as set under Gestures */
++    private com.winlator.saipen.ControllerButtons controllerButtons;
+     private InputControlsManager inputControlsManager;
+     private RootFS rootFS;
      private FrameRating frameRating;
      private Runnable editInputControlsCallback;
      private Shortcut shortcut;
@@ -290,7 +297,7 @@ index 18acd68..e627222 100644
      private String[] graphicsDriver = {GraphicsDrivers.DEFAULT_VULKAN_DRIVER, GraphicsDrivers.DEFAULT_OPENGL_DRIVER};
      private String audioDriver = Container.DEFAULT_AUDIO_DRIVER;
      private String dxwrapper = Container.DEFAULT_DXWRAPPER;
-@@ -141,6 +145,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -141,6 +147,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
      public void onCreate(Bundle savedInstanceState) {
          AppUtils.setActivityTheme(this);
          super.onCreate(savedInstanceState);
@@ -305,7 +312,7 @@ index 18acd68..e627222 100644
          AppUtils.hideSystemUI(this);
          AppUtils.keepScreenOn(this);
          setContentView(R.layout.xserver_display_activity);
-@@ -224,13 +236,19 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -224,17 +238,24 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                  if (intent.hasExtra("exec_path")) win32AppWorkarounds.applyStartupWorkarounds(FileUtils.getName(intent.getStringExtra("exec_path")));
              }
  
@@ -326,7 +333,12 @@ index 18acd68..e627222 100644
  
          inputControlsManager = new InputControlsManager(this);
          xServer = new XServer(this, screenInfo);
-@@ -318,6 +336,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+         xServer.setWinHandler(winHandler);
++        controllerButtons = new com.winlator.saipen.ControllerButtons(xServer);
+         final boolean[] flags = {false, shortcut != null || getIntent().hasExtra("exec_path")};
+         xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
+             @Override
+@@ -318,6 +339,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          super.onResume();
          if (environment != null) {
              xServerView.onResume();
@@ -334,8 +346,12 @@ index 18acd68..e627222 100644
              environment.onResume();
          }
          ForegroundService.onResumeSession(this);
-@@ -329,6 +348,9 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -327,8 +349,13 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+     public void onPause() {
+         ForegroundService.onPauseSession(this);
          super.onPause();
++        /* SAI Pen: no key left down by a controller button held while leaving */
++        if (controllerButtons != null) controllerButtons.releaseAll();
          if (environment != null && !isInPictureInPictureMode()) {
              environment.onPause();
 +            /* SAI Pen: SAI's last picture up before the GL view stops: no black
@@ -344,7 +360,7 @@ index 18acd68..e627222 100644
              xServerView.onPause();
          }
      }
-@@ -341,6 +363,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -341,6 +368,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
      @Override
      protected void onDestroy() {
@@ -359,7 +375,7 @@ index 18acd68..e627222 100644
          winHandler.stop();
          if (environment != null) environment.stopEnvironmentComponents();
          ForegroundService.stopSession(this);
-@@ -362,7 +392,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -362,7 +397,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          final GLRenderer renderer = xServerView.getRenderer();
          switch (item.getItemId()) {
              case R.id.menu_item_keyboard:
@@ -368,7 +384,7 @@ index 18acd68..e627222 100644
                  drawerLayout.closeDrawers();
                  break;
              case R.id.menu_item_input_controls:
-@@ -417,7 +447,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -417,7 +452,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                  showTouchpadHelpDialog();
                  break;
              case R.id.menu_item_exit:
@@ -384,7 +400,7 @@ index 18acd68..e627222 100644
                  break;
          }
          return true;
-@@ -428,6 +465,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -428,6 +470,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
      }
  
      private void exit() {
@@ -395,7 +411,7 @@ index 18acd68..e627222 100644
          winHandler.stop();
          if (environment != null) environment.stopEnvironmentComponents();
  
-@@ -438,7 +479,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -438,7 +484,14 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
              options.startPath = FileUtils.getDirname(intent.getStringExtra("exec_path"));
              AppUtils.restartApplication(this, options);
          }
@@ -411,7 +427,7 @@ index 18acd68..e627222 100644
          ForegroundService.stopSession(this);
      }
  
-@@ -508,6 +556,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -508,6 +561,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          GuestProgramLauncherComponent guestProgramLauncherComponent = new GuestProgramLauncherComponent();
  
          if (container != null) {
@@ -420,7 +436,7 @@ index 18acd68..e627222 100644
              if (container.getHUDMode() == FrameRating.Mode.FULL.ordinal()) envVars.put("X11_WND_GPU_INFO", "1");
  
              String desktopName = shortcut != null || getIntent().hasExtra("exec_path") ? "nogui" : "shell";
-@@ -590,12 +640,25 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -590,12 +645,25 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          xServer.setRenderer(renderer);
          rootView.addView(xServerView);
@@ -447,7 +463,7 @@ index 18acd68..e627222 100644
          touchpadView.setFourFingersTapCallback(() -> {
              if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
          });
-@@ -629,6 +692,34 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -629,6 +697,34 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          if (MainActivity.DEBUG_MODE) rootView.addView(AppUtils.createDebugMsgTextView(this));
          AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
@@ -482,7 +498,14 @@ index 18acd68..e627222 100644
      }
  
      private void showInputControlsDialog() {
-@@ -797,6 +888,21 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -792,11 +888,32 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+ 
+     @Override
+     public boolean dispatchGenericMotionEvent(MotionEvent event) {
++        /* SAI Pen: a controller's D-pad set under Gestures (ControllerButtons) */
++        if (controllerButtons != null && controllerButtons.onMotion(event)) return true;
+         return !winHandler.onGenericMotionEvent(event) && !touchpadView.onExternalMouseEvent(event) && super.dispatchGenericMotionEvent(event);
+     }
  
      @Override
      public boolean dispatchKeyEvent(KeyEvent event) {
@@ -501,10 +524,14 @@ index 18acd68..e627222 100644
 +                device.getSources(), device.getKeyboardType(), ExternalController.isGameController(device)));
 +        if (device != null && com.winlator.saipen.KeyboardKeys.toSai(device.getKeyboardType(), event.getKeyCode()))
 +            return xServer.keyboard.onKeyEvent(event) || super.dispatchKeyEvent(event);
++        /* SAI Pen: a controller's buttons set under Gestures (ControllerButtons);
++         * the rest go on to Winlator's gamepad code as before */
++        if (device != null && controllerButtons != null && ExternalController.isGameController(device)
++            && controllerButtons.onKey(event)) return true;
          return (!inputControlsView.onKeyEvent(event) && !winHandler.onKeyEvent(event) && xServer.keyboard.onKeyEvent(event)) ||
                 (!ExternalController.isGameController(event.getDevice()) && super.dispatchKeyEvent(event));
      }
-@@ -972,6 +1078,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -972,6 +1089,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                      execPath = null;
                  }
              }

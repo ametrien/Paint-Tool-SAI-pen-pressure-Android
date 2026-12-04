@@ -98,6 +98,15 @@ public final class GesturesSettings {
                     changed.run();
                 }));
             }
+            /* a game controller's buttons, e.g. an 8BitDo Micro (ControllerButtons) */
+            body.addView(heading(a, textColor, R.string.saipen_gestures_controller));
+            body.addView(note(a, a.getString(R.string.saipen_gestures_controller_note)));
+            for (Gestures.Input in : Gestures.controllerInputs()) {
+                body.addView(row(a, dp, textColor, prefs, dialogTheme, in, () -> {
+                    fill[0].run();
+                    changed.run();
+                }));
+            }
             TextView reset = link(a, dp, a.getString(R.string.saipen_gestures_reset));
             reset.setOnClickListener(v -> {
                 SharedPreferences.Editor e = prefs.edit();
@@ -270,6 +279,21 @@ public final class GesturesSettings {
             case SHIFT_WHEEL_DOWN: return R.string.saipen_gesture_shift_wheel_down;
             case ALT_WHEEL_UP: return R.string.saipen_gesture_alt_wheel_up;
             case ALT_WHEEL_DOWN: return R.string.saipen_gesture_alt_wheel_down;
+            case PAD_UP: return R.string.saipen_gesture_pad_up;
+            case PAD_DOWN: return R.string.saipen_gesture_pad_down;
+            case PAD_LEFT: return R.string.saipen_gesture_pad_left;
+            case PAD_RIGHT: return R.string.saipen_gesture_pad_right;
+            case PAD_A: return R.string.saipen_gesture_pad_a;
+            case PAD_B: return R.string.saipen_gesture_pad_b;
+            case PAD_X: return R.string.saipen_gesture_pad_x;
+            case PAD_Y: return R.string.saipen_gesture_pad_y;
+            case PAD_L: return R.string.saipen_gesture_pad_l;
+            case PAD_R: return R.string.saipen_gesture_pad_r;
+            case PAD_L2: return R.string.saipen_gesture_pad_l2;
+            case PAD_R2: return R.string.saipen_gesture_pad_r2;
+            case PAD_SELECT: return R.string.saipen_gesture_pad_select;
+            case PAD_START: return R.string.saipen_gesture_pad_start;
+            case PAD_HOME: return R.string.saipen_gesture_pad_home;
             case PEN_HOVER_BUTTON:
             default: return R.string.saipen_gesture_pen_hover_button;
         }

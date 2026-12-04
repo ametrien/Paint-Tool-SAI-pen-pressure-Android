@@ -29,6 +29,12 @@ import java.util.Map;
  * DLL turned every wheel into moving the canvas, which also stopped a
  * wheel-remapping program such as X-Mouse Button Control working as on a PC.
  *
+ * A game controller's buttons are too (ControllerButtons): a small one such
+ * as the 8BitDo Micro is a shortcut remote for many artists. In its gamepad
+ * mode Winlator's own gamepad code took its buttons and SAI saw nothing; a
+ * button set here does its action instead, a key held as long as the button.
+ * Nothing by default, so a controller nobody set up stays as it was.
+ *
  * Kept in the preferences one string per input: "right", "keyboard",
  * "key:Ctrl+Z", "key:hold E".
  *
@@ -80,7 +86,7 @@ public final class Gestures {
 
     /** Whether an input is a finger gesture (or the pen's button in the
      *  air: an event, not a stroke) or a pen touch, which still draws. */
-    public enum Kind { EVENT, PEN_TOUCH, WHEEL }
+    public enum Kind { EVENT, PEN_TOUCH, WHEEL, CONTROLLER }
 
     public enum Input {
         TWO_TAP("two_tap", Kind.EVENT, "right"),
@@ -106,7 +112,23 @@ public final class Gestures {
         SHIFT_WHEEL_UP("shift_wheel_up", Kind.WHEEL, "sai_wheel"),
         SHIFT_WHEEL_DOWN("shift_wheel_down", Kind.WHEEL, "sai_wheel"),
         ALT_WHEEL_UP("alt_wheel_up", Kind.WHEEL, "sai_wheel"),
-        ALT_WHEEL_DOWN("alt_wheel_down", Kind.WHEEL, "sai_wheel");
+        ALT_WHEEL_DOWN("alt_wheel_down", Kind.WHEEL, "sai_wheel"),
+        /** a game controller's buttons (ControllerButtons), as Android names them */
+        PAD_UP("pad_up", Kind.CONTROLLER, "none"),
+        PAD_DOWN("pad_down", Kind.CONTROLLER, "none"),
+        PAD_LEFT("pad_left", Kind.CONTROLLER, "none"),
+        PAD_RIGHT("pad_right", Kind.CONTROLLER, "none"),
+        PAD_A("pad_a", Kind.CONTROLLER, "none"),
+        PAD_B("pad_b", Kind.CONTROLLER, "none"),
+        PAD_X("pad_x", Kind.CONTROLLER, "none"),
+        PAD_Y("pad_y", Kind.CONTROLLER, "none"),
+        PAD_L("pad_l", Kind.CONTROLLER, "none"),
+        PAD_R("pad_r", Kind.CONTROLLER, "none"),
+        PAD_L2("pad_l2", Kind.CONTROLLER, "none"),
+        PAD_R2("pad_r2", Kind.CONTROLLER, "none"),
+        PAD_SELECT("pad_select", Kind.CONTROLLER, "none"),
+        PAD_START("pad_start", Kind.CONTROLLER, "none"),
+        PAD_HOME("pad_home", Kind.CONTROLLER, "none");
 
         public final String id;
         public final Kind kind;
@@ -129,6 +151,12 @@ public final class Gestures {
         if (in.kind == Kind.WHEEL) {
             return Collections.unmodifiableList(Arrays.asList(
                 Type.SAI_WHEEL, Type.ZOOM, Type.MOVE_CANVAS, Type.NONE, Type.KEY));
+        }
+        /* a button: as a finger tap, the click where the cursor is */
+        if (in.kind == Kind.CONTROLLER) {
+            return Collections.unmodifiableList(Arrays.asList(
+                Type.NONE, Type.LEFT_CLICK, Type.RIGHT_CLICK, Type.KEYBOARD, Type.PAD_KEYBOARD, Type.ON_SCREEN_KEYS,
+                Type.MENU, Type.BRING_BACK, Type.SETTINGS, Type.KEY));
         }
         if (in.kind == Kind.PEN_TOUCH) {
             return Collections.unmodifiableList(Arrays.asList(
@@ -245,6 +273,7 @@ public final class Gestures {
         for (Input in : fingerInputs()) if (actions[in.ordinal()].type == type) l.add(in);
         for (Input in : penInputs()) if (actions[in.ordinal()].type == type) l.add(in);
         for (Input in : wheelInputs()) if (actions[in.ordinal()].type == type) l.add(in);
+        for (Input in : controllerInputs()) if (actions[in.ordinal()].type == type) l.add(in);
         return l;
     }
 
@@ -270,7 +299,8 @@ public final class Gestures {
     /** The inputs in the settings' order, fingers first. */
     public static List<Input> fingerInputs() {
         List<Input> l = new ArrayList<>();
-        for (Input in : Input.values()) if (!isPen(in) && in.kind != Kind.WHEEL) l.add(in);
+        for (Input in : Input.values())
+            if (!isPen(in) && in.kind != Kind.WHEEL && in.kind != Kind.CONTROLLER) l.add(in);
         return l;
     }
 
@@ -284,6 +314,13 @@ public final class Gestures {
     public static List<Input> wheelInputs() {
         List<Input> l = new ArrayList<>();
         for (Input in : Input.values()) if (in.kind == Kind.WHEEL) l.add(in);
+        return l;
+    }
+
+    /** A game controller's buttons: the D-pad, A B X Y, the shoulders, the rest. */
+    public static List<Input> controllerInputs() {
+        List<Input> l = new ArrayList<>();
+        for (Input in : Input.values()) if (in.kind == Kind.CONTROLLER) l.add(in);
         return l;
     }
 
