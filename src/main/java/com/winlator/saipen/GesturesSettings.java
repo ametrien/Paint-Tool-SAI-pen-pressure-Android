@@ -60,18 +60,6 @@ public final class GesturesSettings {
                 body.addView(row(a, dp, textColor, prefs, dialogTheme, in, again));
             }
             body.addView(note(a, a.getString(R.string.saipen_gestures_edge_note)));
-            /* for SAI's "reverse the wheel's zoom" option, which turns the pinch round too */
-            android.widget.Switch pinch = new android.widget.Switch(a);
-            pinch.setText(R.string.saipen_gestures_pinch_reverse);
-            pinch.setTextColor(textColor);
-            pinch.setMinHeight((int) (48 * dp));
-            pinch.setChecked(prefs.getBoolean(Gestures.PINCH_REVERSE_PREF, false));
-            pinch.setOnCheckedChangeListener((b, on) -> {
-                prefs.edit().putBoolean(Gestures.PINCH_REVERSE_PREF, on).apply();
-                changed.run();
-            });
-            body.addView(pinch);
-            body.addView(note(a, a.getString(R.string.saipen_gestures_pinch_reverse_note)));
             addReset(a, dp, body, prefs, Gestures.fingerInputs(), again);
             /* the heading with an (i): the notes about the button in the air
                and a Bluetooth S Pen's Air actions live behind it, not under the rows */
@@ -192,7 +180,24 @@ public final class GesturesSettings {
         body.addView(line);
         if (!open) return;
         for (Gestures.Input in : inputs) body.addView(row(a, dp, textColor, prefs, dialogTheme, in, changed));
+        if ("wheel".equals(key)) addPinchReverse(a, dp, textColor, body, prefs);
         addReset(a, dp, body, prefs, inputs, changed);
+    }
+
+    /* under the wheel's rows, as it belongs to SAI's "reverse the wheel's
+       zoom" option, which SAI applies to the pinch too (the owner: not
+       among the finger gestures) */
+    private static void addPinchReverse(Activity a, float dp, int textColor, LinearLayout body,
+                                        SharedPreferences prefs) {
+        android.widget.Switch pinch = new android.widget.Switch(a);
+        pinch.setText(R.string.saipen_gestures_pinch_reverse);
+        pinch.setTextColor(textColor);
+        pinch.setMinHeight((int) (48 * dp));
+        pinch.setChecked(prefs.getBoolean(Gestures.PINCH_REVERSE_PREF, false));
+        pinch.setOnCheckedChangeListener((b, on) ->
+            prefs.edit().putBoolean(Gestures.PINCH_REVERSE_PREF, on).apply());
+        body.addView(pinch);
+        body.addView(note(a, a.getString(R.string.saipen_gestures_pinch_reverse_note)));
     }
 
     /** "Back to standard" under a part's rows, only when one of them was changed. */
