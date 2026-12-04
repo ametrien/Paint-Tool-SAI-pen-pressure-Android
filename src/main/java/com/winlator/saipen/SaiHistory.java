@@ -15,12 +15,12 @@ import java.util.regex.Pattern;
  * from ("Aborted Works are detected...").
  *
  * The folders pile up, and SAI goes through all of them each time it closes
- * ("SAI is deleting expired recovery data"): 163 of them, 911 MB, made closing
- * SAI take 7 to 8 seconds instead of 1 to 2 (2026-12-04, Tab S6 Lite).
+ * ("SAI is deleting expired recovery data"): with many of them, closing SAI
+ * can take several seconds longer.
  *
  * THE TRAP: this is not junk. Deleting it is ONLY ever done by hand, from the
- * button under Speed, after two warnings (the owner, 2026-12-04). An earlier
- * try cleared it by itself at every start and lost the owner's recovery data.
+ * button under Speed, after two warnings. Never automatically: unsaved work
+ * that SAI could still recover would be gone.
  *
  * No Android types: the JVM tests use a fake folder and a fake /proc.
  */

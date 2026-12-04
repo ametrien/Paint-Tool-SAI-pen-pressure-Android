@@ -118,7 +118,7 @@ public class SaiHistoryTest {
 
     @Test
     public void megabytesRounded() {
-        assertEquals(911, new SaiHistory.Size(163, 911L * 1024 * 1024 + 100).megabytes());
+        assertEquals(640, new SaiHistory.Size(120, 640L * 1024 * 1024 + 100).megabytes());
         assertEquals(0, new SaiHistory.Size(1, 0).megabytes());
     }
 }
