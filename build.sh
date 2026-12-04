@@ -161,8 +161,9 @@ chmod +x "$TREE/gradlew"
 APP=$TREE/app/src
 rsync -a "$HERE/src/main/java/" "$APP/main/java/"
 # our icons (new names, so no Winlator file is overwritten)
-# our Russian translation stays in the repo but is not built (it is out of date)
-rsync -a --exclude values-ru/ "$HERE/src/main/res/" "$APP/main/res/"
+# our translations (values-ru, values-ja) are built too: tools/strings-preview.py
+# shows what each one has
+rsync -a "$HERE/src/main/res/" "$APP/main/res/"
 mkdir -p "$APP/test/java" "$APP/test/resources" "$APP/main/assets/saipen"
 rsync -a "$HERE/src/test/java/" "$APP/test/java/"
 cp "$HERE/tests/fixtures/android-pen-wire.txt" "$HERE/tests/fixtures/sai2-thumb.sai2" "$APP/test/resources/"
