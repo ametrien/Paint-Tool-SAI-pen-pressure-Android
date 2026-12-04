@@ -1325,13 +1325,14 @@ A new certificate for the device's System ID is all it takes, with the licence y
   fix problems that show up only on other ones.
 - **Will not work: passive styluses** (rubber, mesh or clear disc tips, or an "active" stylus that
   is never paired with the device). Android sees them as a finger, with no pressure.
+- **Does not work yet: a Wacom Intuos plugged in by USB.** The pen does nothing in SAI (tested on
+  a Galaxy S26 Ultra and an Infinix Note 40). I know about it, but it's far down a long backlog.
 
 <details>
 <summary>More: pens without hover, other pens to try</summary>
 
 **Not tested, but should work in theory:** active pens of other tablets (Lenovo Tab Pen and
-Precision Pen, OnePlus Stylo, Honor and Huawei pens), USI 2.0 pens on tablets that support them, a
-Wacom pen tablet plugged into the Android device by USB.
+Precision Pen, OnePlus Stylo, Honor and Huawei pens), USI 2.0 pens on tablets that support them.
 
 **Pens without hover.** Some pens, like the Ugee UT2's, tell Android nothing until they touch the
 glass. Up to 0.4.19 this made SAI take the first touch of a stroke for a mouse click and leave a
@@ -1394,6 +1395,13 @@ SAI draws with pressure on all of them (21 models, sorted by company below).
 | Xiaomi Pad 6 (6 GB, 128 GB), Xiaomi Smart Pen 2nd gen | 14 | Alpha.2026.10.19 | the pen draws with pressure, runs quite well (tested less than the Pad 7 Pro) | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | XP-Pen Magic Note Pad |  |  | works fine | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | A device set to Japanese (model not reported yet), pen |  | Alpha.2026.11.20 | SAI in Japanese with 0.4.33: menus, panels and text show correctly. One pen tap counted as several clicks while SAI's *Pen Tablet Control API* was on *Use WinTab API with Ver.1 Compatible Method*; *Use WinTab API* fixed it | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
+
+### Does not work yet
+
+| Device and pen | Android | SAI build | Result | Reports |
+|---|---|---|---|---|
+| Samsung Galaxy S26 Ultra, Wacom Intuos (USB) |  |  | the pen does nothing in SAI | the author's |
+| Infinix Note 40, Wacom Intuos (USB) |  |  | the pen does nothing in SAI. ibisPaint on the same phone gets the pen with pressure | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/) |
 
 ### SAI versions
 
