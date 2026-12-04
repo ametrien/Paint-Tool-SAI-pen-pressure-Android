@@ -60,7 +60,7 @@ SAI は Windows 用のソフトです。SAI Pen は、SAI が Android で暮ら�
 2. **SYSTEMAX の公式サイトから SAI Ver.2 をダウンロードしてください：**
    <https://www.systemax.jp/ja/sai/devdept.html>。
    - **64bit** 版をお選びください（ファイル名が `64bit-en.zip` で終わるもの）。
-   - **2026年のビルド**が必要です。**Alpha.2026.10.19** と **Preview.2026.07.02b** で動作を確認しています。
+   - **2026年のビルド**が必要です。**Alpha.2026.12.01**、**Alpha.2026.10.19** と **Preview.2026.07.02b** で動作を確認しています。
      それより古いビルドでは筆圧が効きません。
    - **SAI のメニューを日本語で表示するには**、SAI Pen の **言語（Language）> 日本語テキストのフォント（Font for Japanese text）** を
      **Noto Sans CJK JP** などにしてください（最初からそうなっています）。**Off** にすると、SAI のメニューや

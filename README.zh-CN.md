@@ -42,7 +42,7 @@ SAI 是一款 Windows 程序。SAI Pen 为它在 Android 上安了一个家：�
    管理器安装应用。`sources.tar` 和 “Source code” 无需下载（它们是源代码，而不是应用）。
 2. **从 SYSTEMAX 官网下载 SAI Ver.2：** <https://www.systemax.jp/en/sai/devdept.html>。
    - 请选择 **64bit** 版本（文件名以 `64bit-en.zip` 结尾）。
-   - 请使用 **2026 年的版本**：**Alpha.2026.10.19** 与 **Preview.2026.07.02b** 均已测试可用。更早的
+   - 请使用 **2026 年的版本**：**Alpha.2026.12.01**、**Alpha.2026.10.19** 与 **Preview.2026.07.02b** 均已测试可用。更早的
      版本绘画时没有压感。
    - 将 zip 文件留在“下载”文件夹中即可，SAI Pen 会自动找到并解压。
 3. **打开 SAI Pen。** 允许访问文件，等待首次设置完成（约需几分钟，仅需一次），然后点按 **Start SAI**。
