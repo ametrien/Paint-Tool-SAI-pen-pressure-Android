@@ -15,6 +15,8 @@
     <string name="saipen_gestures_controller">Controller</string>
     <string name="saipen_gestures_controller_note">For a game controller such as the 8BitDo Micro, in its gamepad mode (in keyboard mode its buttons are keys and already reach SAI). A key stays down as long as the button is held. Some controllers swap A and B, or X and Y: if a button does what another row says, set that row.</string>
     <string name="saipen_gestures_reset">Back to standard</string>
+    <string name="saipen_gestures_reset_all">All gestures back to standard</string>
+    <string name="saipen_gestures_more_devices">Other devices</string>
     <string name="saipen_gestures_edge_note">Swipes from the edge work in the middle of each side: Android keeps the rest for its Back gesture.</string>
     <string name="saipen_gestures_air_note">The button in the air: if your tablet opens its own pen menu instead, turn that off in the tablet\'s pen settings.</string>
     <string name="saipen_gestures_bluetooth_note">Only for an S Pen with Bluetooth and Air actions (Samsung\'s S Pen settings show them; the Galaxy S24 Ultra\'s pen has them, for example). Held farther from the screen, where the cursor no longer follows it, one press of its button undoes and two presses redo. Turn SAI Pen on in Settings, Advanced features, S Pen, Air actions, under App actions: Samsung leaves it off. Near the screen the button does what is chosen on this page.</string>

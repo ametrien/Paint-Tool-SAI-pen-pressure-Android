@@ -289,6 +289,13 @@ public final class Gestures {
         return n;
     }
 
+    /** How many of these inputs differ from their default (a part's summary). */
+    public static int changed(Action[] actions, List<Input> inputs) {
+        int n = 0;
+        for (Input in : inputs) if (!actions[in.ordinal()].equals(in.byDefault)) n++;
+        return n;
+    }
+
     /** Whether any input shows or hides the on-screen keys: they must then
      *  be set up even if they are off at the start (FloatingKeys). */
     public static boolean usesOnScreenKeys(Action[] actions) {

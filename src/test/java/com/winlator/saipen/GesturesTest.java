@@ -252,4 +252,18 @@ public class GesturesTest {
         assertEquals(Gestures.Type.NONE, all[Gestures.Input.PAD_UP.ordinal()].type);
         assertEquals(2, Gestures.changed(all));
     }
+
+    @Test
+    public void eachPartCountsItsOwnChanges() {
+        Map<String, Object> saved = new HashMap<>();
+        saved.put(Gestures.Input.PAD_A.pref(), "key:Tab");
+        saved.put(Gestures.Input.CTRL_WHEEL_UP.pref(), "zoom");
+        saved.put(Gestures.Input.SHIFT_WHEEL_UP.pref(), "key:]");
+        Gestures.Action[] all = Gestures.actions(saved);
+        assertEquals(1, Gestures.changed(all, Gestures.controllerInputs()));
+        assertEquals(2, Gestures.changed(all, Gestures.wheelInputs()));
+        assertEquals(0, Gestures.changed(all, Gestures.fingerInputs()));
+        assertEquals(0, Gestures.changed(all, Gestures.penInputs()));
+        assertEquals(3, Gestures.changed(all));
+    }
 }

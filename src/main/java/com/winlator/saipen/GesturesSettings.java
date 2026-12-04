@@ -52,13 +52,15 @@ public final class GesturesSettings {
             body.addView(note(a, a.getString(R.string.saipen_gestures_note)));
             body.addView(note(a, a.getString(R.string.saipen_gestures_hold_note)));
             body.addView(heading(a, textColor, R.string.saipen_gestures_fingers));
+            Runnable again = () -> {
+                fill[0].run();
+                changed.run();
+            };
             for (Gestures.Input in : Gestures.fingerInputs()) {
-                body.addView(row(a, dp, textColor, prefs, dialogTheme, in, () -> {
-                    fill[0].run();
-                    changed.run();
-                }));
+                body.addView(row(a, dp, textColor, prefs, dialogTheme, in, again));
             }
             body.addView(note(a, a.getString(R.string.saipen_gestures_edge_note)));
+            addReset(a, dp, body, prefs, Gestures.fingerInputs(), again);
             /* the heading with an (i): the notes about the button in the air
                and a Bluetooth S Pen's Air actions live behind it, not under the rows */
             LinearLayout penHead = new LinearLayout(a);
@@ -81,44 +83,118 @@ public final class GesturesSettings {
             });
             penHead.addView(info, new LinearLayout.LayoutParams((int) (36 * dp), (int) (36 * dp)));
             penBody.addView(penHead);
-            for (Gestures.Input in : Gestures.penInputs()) {
-                penBody.addView(row(a, dp, textColor, prefs, dialogTheme, in, () -> {
-                    fill[0].run();
-                    changed.run();
-                }));
-            }
             /* a Bluetooth S Pen's button away from the screen (Samsung's Air
              * actions, AirActionKeys): explained behind the (i) above */
-            /* a mouse's wheel, alone or with Ctrl, Shift or Alt (MouseWheel) */
-            body.addView(heading(a, textColor, R.string.saipen_gestures_wheel));
-            body.addView(note(a, a.getString(R.string.saipen_gestures_wheel_note)));
-            for (Gestures.Input in : Gestures.wheelInputs()) {
-                body.addView(row(a, dp, textColor, prefs, dialogTheme, in, () -> {
-                    fill[0].run();
-                    changed.run();
-                }));
+            for (Gestures.Input in : Gestures.penInputs()) {
+                penBody.addView(row(a, dp, textColor, prefs, dialogTheme, in, again));
             }
-            /* a game controller's buttons, e.g. an 8BitDo Micro (ControllerButtons) */
-            body.addView(heading(a, textColor, R.string.saipen_gestures_controller));
-            body.addView(note(a, a.getString(R.string.saipen_gestures_controller_note)));
-            for (Gestures.Input in : Gestures.controllerInputs()) {
-                body.addView(row(a, dp, textColor, prefs, dialogTheme, in, () -> {
-                    fill[0].run();
-                    changed.run();
-                }));
+            addReset(a, dp, penBody, prefs, Gestures.penInputs(), again);
+            /* a mouse's wheel and a game controller (an 8BitDo Micro): folded,
+             * a row with a picture that opens its rows, so the page stays short */
+            body.addView(heading(a, textColor, R.string.saipen_gestures_more_devices));
+            section(a, dp, textColor, body, prefs, dialogTheme, "wheel", R.drawable.ic_saipen_mouse,
+                R.string.saipen_gestures_wheel, R.string.saipen_gestures_wheel_note, Gestures.wheelInputs(), again);
+            section(a, dp, textColor, body, prefs, dialogTheme, "controller", R.drawable.ic_saipen_controller,
+                R.string.saipen_gestures_controller, R.string.saipen_gestures_controller_note,
+                Gestures.controllerInputs(), again);
+            /* all of them at once, once anything was changed */
+            if (Gestures.changed(Gestures.actions(prefs.getAll())) > 0) {
+                TextView reset = link(a, dp, a.getString(R.string.saipen_gestures_reset_all));
+                reset.setOnClickListener(v -> {
+                    SharedPreferences.Editor e = prefs.edit();
+                    for (Gestures.Input in : Gestures.Input.values()) e.remove(in.pref());
+                    e.remove(Gestures.OLD_KEYS_HOLD_PREF);
+                    e.apply();
+                    again.run();
+                });
+                body.addView(reset);
             }
-            TextView reset = link(a, dp, a.getString(R.string.saipen_gestures_reset));
-            reset.setOnClickListener(v -> {
-                SharedPreferences.Editor e = prefs.edit();
-                for (Gestures.Input in : Gestures.Input.values()) e.remove(in.pref());
-                e.remove(Gestures.OLD_KEYS_HOLD_PREF);
-                e.apply();
-                fill[0].run();
-                changed.run();
-            });
-            body.addView(reset);
         };
         fill[0].run();
+    }
+
+    /* the folded parts open now; kept while SAI Pen runs, so a change in
+       one (which fills the page again) leaves it open */
+    private static final java.util.Set<String> OPEN = new java.util.HashSet<>();
+
+    /** A folded part: a row with its picture, name and "Standard" / "2
+     *  changed", and an (i) with its note; a tap opens its rows and reset. */
+    private static void section(Activity a, float dp, int textColor, LinearLayout body, SharedPreferences prefs,
+                                int dialogTheme, String key, int icon, int title, int noteText,
+                                List<Gestures.Input> inputs, Runnable changed) {
+        boolean open = OPEN.contains(key);
+        int n = Gestures.changed(Gestures.actions(prefs.getAll()), inputs);
+        LinearLayout line = new LinearLayout(a);
+        line.setOrientation(LinearLayout.HORIZONTAL);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        line.setMinimumHeight((int) (56 * dp));
+        line.setPadding(0, (int) (4 * dp), 0, (int) (4 * dp));
+        ImageView pic = new ImageView(a);
+        pic.setImageResource(icon);
+        pic.setBackgroundResource(R.drawable.saipen_tile_inner);
+        int pad = (int) (8 * dp);
+        pic.setPadding(pad, pad, pad, pad);
+        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams((int) (40 * dp), (int) (40 * dp));
+        pp.setMarginEnd((int) (12 * dp));
+        line.addView(pic, pp);
+        LinearLayout texts = new LinearLayout(a);
+        texts.setOrientation(LinearLayout.VERTICAL);
+        TextView name = new TextView(a);
+        name.setText(title);
+        name.setTextColor(textColor);
+        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        texts.addView(name);
+        TextView value = new TextView(a);
+        value.setText(n == 0 ? a.getString(R.string.saipen_gestures_value_standard)
+            : a.getResources().getQuantityString(R.plurals.saipen_gestures_value_changed, n, n));
+        value.setTextColor(FloatingKeys.COLORS_LIT[0]);
+        value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        texts.addView(value);
+        line.addView(texts, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        /* what the part is for, behind an (i) rather than under the rows */
+        ImageView info = new ImageView(a);
+        info.setImageResource(R.drawable.ic_saipen_info);
+        int ip = (int) (6 * dp);
+        info.setPadding(ip, ip, ip, ip);
+        info.setBackgroundResource(R.drawable.saipen_row);
+        info.setContentDescription(a.getString(title));
+        info.setOnClickListener(v -> new AlertDialog.Builder(a, dialogTheme).setTitle(title)
+            .setMessage(noteText).setPositiveButton(android.R.string.ok, null).show());
+        LinearLayout.LayoutParams infoLp = new LinearLayout.LayoutParams((int) (36 * dp), (int) (36 * dp));
+        infoLp.setMarginEnd((int) (4 * dp));
+        line.addView(info, infoLp);
+        ImageView chevron = new ImageView(a);
+        chevron.setImageResource(R.drawable.ic_saipen_chevron);
+        chevron.setRotation(open ? 90 : 0);
+        line.addView(chevron, new LinearLayout.LayoutParams((int) (24 * dp), (int) (24 * dp)));
+        line.setClickable(true);
+        line.setFocusable(true);
+        TypedValue ripple = new TypedValue();
+        if (a.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true))
+            line.setBackgroundResource(ripple.resourceId);
+        line.setOnClickListener(v -> {
+            if (!OPEN.remove(key)) OPEN.add(key);
+            changed.run();
+        });
+        body.addView(line);
+        if (!open) return;
+        for (Gestures.Input in : inputs) body.addView(row(a, dp, textColor, prefs, dialogTheme, in, changed));
+        addReset(a, dp, body, prefs, inputs, changed);
+    }
+
+    /** "Back to standard" under a part's rows, only when one of them was changed. */
+    private static void addReset(Activity a, float dp, LinearLayout body, SharedPreferences prefs,
+                                 List<Gestures.Input> inputs, Runnable changed) {
+        if (Gestures.changed(Gestures.actions(prefs.getAll()), inputs) == 0) return;
+        TextView reset = link(a, dp, a.getString(R.string.saipen_gestures_reset));
+        reset.setOnClickListener(v -> {
+            SharedPreferences.Editor e = prefs.edit();
+            for (Gestures.Input in : inputs) e.remove(in.pref());
+            if (inputs.contains(Gestures.Input.THREE_HOLD)) e.remove(Gestures.OLD_KEYS_HOLD_PREF);
+            e.apply();
+            changed.run();
+        });
+        body.addView(reset);
     }
 
     /** One gesture: its name, and what it does now in the accent colour. */

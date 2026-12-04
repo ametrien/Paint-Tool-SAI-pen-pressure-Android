@@ -17,6 +17,8 @@
     <string name="saipen_gestures_controller">Геймпад</string>
     <string name="saipen_gestures_controller_note">Для геймпада вроде 8BitDo Micro в режиме геймпада (в режиме клавиатуры его кнопки - это клавиши, они и так доходят до SAI). Клавиша остаётся нажатой, пока кнопка зажата. Некоторые геймпады меняют местами A и B или X и Y: если кнопка делает то, что написано в другой строке, настройте ту строку.</string>
     <string name="saipen_gestures_reset">Вернуть стандартные</string>
+    <string name="saipen_gestures_reset_all">Вернуть стандартные для всех жестов</string>
+    <string name="saipen_gestures_more_devices">Другие устройства</string>
     <string name="saipen_gestures_edge_note">Свайпы от края работают в середине каждой стороны: остальное Android оставляет для своего жеста «Назад».</string>
     <string name="saipen_gestures_air_note">Кнопка в воздухе: если вместо этого открывается меню пера самого планшета, выключите его в настройках пера.</string>
     <string name="saipen_gestures_bluetooth_note">Только для S Pen с Bluetooth и Air actions (они есть в настройках S Pen у Samsung, например у пера Galaxy S24 Ultra). Если держать перо дальше от экрана, где курсор за ним уже не ходит, одно нажатие кнопки отменяет, а два повторяют. Включите SAI Pen в Настройках: Дополнительные функции, S Pen, Air actions, раздел «Действия в приложениях». Samsung выключает его по умолчанию. Рядом с экраном кнопка делает то, что выбрано на этой странице.</string>
