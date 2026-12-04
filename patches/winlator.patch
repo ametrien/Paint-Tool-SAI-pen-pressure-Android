@@ -692,10 +692,10 @@ index 014c54c..68f0bf4 100644
  
      public static void setEnvVars(EnvVars envVars) {
 diff --git a/app/src/main/java/com/winlator/renderer/GLRenderer.java b/app/src/main/java/com/winlator/renderer/GLRenderer.java
-index b144c9f..4b68637 100644
+index b144c9f..9e99221 100644
 --- a/app/src/main/java/com/winlator/renderer/GLRenderer.java
 +++ b/app/src/main/java/com/winlator/renderer/GLRenderer.java
-@@ -59,6 +59,8 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -59,11 +59,24 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      private int cursorBackColor = 0xffffff;
      private int cursorForeColor = 0x000000;
      private boolean screenOffsetYRelativeToCursor = false;
@@ -704,7 +704,23 @@ index b144c9f..4b68637 100644
      private float magnifierZoom = 1.0f;
      protected short surfaceWidth;
      protected short surfaceHeight;
-@@ -82,6 +84,8 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+     public final EffectComposer effectComposer = new EffectComposer(this);
+ 
++    /** SAI Pen: the colour where no window is drawn; 0 is Winlator's black.
++     *  The closing cover's grey from the moment SAI's window goes (SaiSession,
++     *  on the X server's thread, before this renderer hears of the window):
++     *  the one frame drawn before the cover is on the screen was black. */
++    private volatile int emptyColor = 0;
++
++    public void setEmptyColor(int rgb) {
++        emptyColor = rgb;
++        xServerView.requestRender();
++    }
++
+     public GLRenderer(XServerView xServerView, XServer xServer) {
+         this.xServerView = xServerView;
+         this.xServer = xServer;
+@@ -82,6 +95,8 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      @Override
      public void onSurfaceCreated(GL10 gl, EGLConfig config) {
@@ -713,7 +729,7 @@ index b144c9f..4b68637 100644
          GPUHelper.setGlobalEGLContext();
  
          GLES20.glFrontFace(GLES20.GL_CCW);
-@@ -103,10 +107,15 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -103,10 +118,15 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
          surfaceHeight = (short)height;
          viewTransformation.update(width, height, xServer.screenInfo.width, xServer.screenInfo.height);
          viewportNeedsUpdate = true;
@@ -729,7 +745,7 @@ index b144c9f..4b68637 100644
          if (toggleFullscreen) {
              fullscreen = !fullscreen;
              toggleFullscreen = false;
-@@ -117,9 +126,186 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -117,9 +137,189 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
              effectComposer.render();
          }
          else drawFrame();
@@ -902,6 +918,9 @@ index b144c9f..4b68637 100644
      }
  
      protected void drawFrame() {
++        int empty = emptyColor;   /* SAI Pen: see setEmptyColor */
++        if (empty == 0) GLES20.glClearColor(0.0f, 0.0f, 0.0f, 0.0f);
++        else GLES20.glClearColor(((empty >> 16) & 0xFF) / 255f, ((empty >> 8) & 0xFF) / 255f, (empty & 0xFF) / 255f, 1.0f);
 +        com.winlator.saipen.FrontBuffer.beforeFrame();
 +        boolean offscreen = com.winlator.saipen.FrontBuffer.offscreen();
 +        boolean single = offscreen && com.winlator.saipen.FrontBuffer.singleNow();
@@ -916,7 +935,7 @@ index b144c9f..4b68637 100644
          if (viewportNeedsUpdate) {
              if (fullscreen) {
                  GLES20.glViewport(0, 0, surfaceWidth, surfaceHeight);
-@@ -128,7 +314,8 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -128,7 +328,8 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
              viewportNeedsUpdate = false;
          }
  
@@ -926,7 +945,7 @@ index b144c9f..4b68637 100644
  
          float pointerX = 0;
          float pointerY = 0;
-@@ -138,7 +325,12 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -138,7 +339,12 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
              pointerX = Mathf.clamp(xServer.pointer.getX() * magnifierZoom - xServer.screenInfo.width * 0.5f, 0, xServer.screenInfo.width * Math.abs(1.0f - magnifierZoom));
          }
  
@@ -940,7 +959,7 @@ index b144c9f..4b68637 100644
              float scaleY = magnifierZoom != 1.0f ? Math.abs(1.0f - magnifierZoom) : 0.5f;
              float offsetY = xServer.screenInfo.height * (screenOffsetYRelativeToCursor ? 0.25f : 0.5f);
              pointerY = Mathf.clamp(xServer.pointer.getY() * magnifierZoom - offsetY, 0, xServer.screenInfo.height * scaleY);
-@@ -146,8 +338,42 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -146,8 +352,42 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
          XForm.makeTransform(tmpXForm2, -pointerX, -pointerY, magnifierZoom, magnifierZoom, 0);
  
@@ -983,7 +1002,7 @@ index b144c9f..4b68637 100644
      }
  
      @Override
-@@ -195,7 +421,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -195,7 +435,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      private void renderCursorDrawable(Drawable drawable, int x, int y) {
          synchronized (drawable.renderLock) {
              Texture texture = drawable.getTexture();
@@ -992,7 +1011,7 @@ index b144c9f..4b68637 100644
  
              XForm.set(tmpXForm1, x, y, drawable.width * cursorScale, drawable.height * cursorScale);
              XForm.multiply(tmpXForm1, tmpXForm1, tmpXForm2);
-@@ -215,7 +441,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -215,7 +455,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      private void renderWindowDrawable(Drawable drawable, int x, int y, boolean transparent, FullscreenTransformation fullscreenTransformation) {
          synchronized (drawable.renderLock) {
              Texture texture = drawable.getTexture();
@@ -1001,7 +1020,7 @@ index b144c9f..4b68637 100644
  
              if (fullscreenTransformation != null) {
                  XForm.set(tmpXForm1, fullscreenTransformation.x, fullscreenTransformation.y, fullscreenTransformation.width, fullscreenTransformation.height);
-@@ -257,6 +483,11 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -257,6 +497,11 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
          quadVertices.bind(cursorMaterial.programId);
  
          try (XLock lock = xServer.lock(XServer.Lockable.DRAWABLE_MANAGER)) {
@@ -1013,7 +1032,7 @@ index b144c9f..4b68637 100644
              Window pointWindow = xServer.inputDeviceManager.getPointWindow();
              Cursor cursor = pointWindow != null ? pointWindow.attributes.getCursor() : null;
              short x = xServer.pointer.getClampedX();
-@@ -285,6 +516,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -285,6 +530,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      }
  
      private void updateScene() {
@@ -1021,7 +1040,7 @@ index b144c9f..4b68637 100644
          try (XLock lock = xServer.lock(XServer.Lockable.WINDOW_MANAGER, XServer.Lockable.DRAWABLE_MANAGER)) {
              renderableWindows.clear();
              collectRenderableWindows(xServer.windowManager.rootWindow, xServer.windowManager.rootWindow.getX(), xServer.windowManager.rootWindow.getY());
-@@ -339,6 +571,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -339,6 +585,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      }
  
      private void updateWindowPosition(Window window) {
@@ -1029,7 +1048,7 @@ index b144c9f..4b68637 100644
          for (RenderableWindow renderableWindow : renderableWindows) {
              if (renderableWindow.content == window.getContent()) {
                  renderableWindow.rootX = window.getRootX();
-@@ -350,6 +583,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -350,6 +597,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setCursorVisible(boolean cursorVisible) {
          this.cursorVisible = cursorVisible;
@@ -1037,7 +1056,7 @@ index b144c9f..4b68637 100644
          xServerView.requestRender();
      }
  
-@@ -363,6 +597,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -363,6 +611,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setCursorScale(float cursorScale) {
          this.cursorScale = cursorScale;
@@ -1045,7 +1064,7 @@ index b144c9f..4b68637 100644
      }
  
      public int getCursorColor() {
-@@ -372,14 +607,24 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -372,14 +621,24 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      public void setCursorColor(int cursorColor) {
          this.cursorBackColor = cursorColor;
          this.cursorForeColor = ColorUtils.calculateLuminance(cursorColor) < 0.5f ? 0xffffff : 0x000000;
@@ -1070,7 +1089,7 @@ index b144c9f..4b68637 100644
          xServerView.requestRender();
      }
  
-@@ -389,6 +634,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -389,6 +648,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setForceWindowsFullscreen(boolean forceWindowsFullscreen) {
          this.forceWindowsFullscreen = forceWindowsFullscreen;
@@ -1078,7 +1097,7 @@ index b144c9f..4b68637 100644
      }
  
      public boolean isFullscreen() {
-@@ -401,6 +647,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -401,6 +661,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setMagnifierZoom(float magnifierZoom) {
          this.magnifierZoom = magnifierZoom;

@@ -89,6 +89,7 @@ public final class SaiSession {
         };
         final Runnable hideCover = () -> {
             if (cover[0] == null) return;
+            emptyScreenGrey(activity, false);
             root.removeView(cover[0]);
             cover[0] = null;
             /* SAI is back after all: the keys as they were */
@@ -114,6 +115,9 @@ public final class SaiSession {
                 boolean other = anySaiWindowShown(xServer.windowManager.rootWindow, window);
                 if (closing.onSaiWindowGone(SystemClock.uptimeMillis(), other)) {
                     Log.i(TAG, "SAI's window went: closing cover up");
+                    /* here, not on the UI thread: before the renderer draws the
+                     * screen without SAI's window (see emptyScreenGrey) */
+                    emptyScreenGrey(activity, true);
                     activity.runOnUiThread(showCover);
                 }
                 /* minimized with its title bar's button, not closed: no taskbar
@@ -287,6 +291,26 @@ public final class SaiSession {
 
     /** "SAI closed. Back to SAI Pen" on StartupCover's grey; also the first
      *  thing on SAI Pen's screen after a session, which fades away (CloseFade). */
+    /**
+     * The renderer's empty screen in the cover's grey while SAI's window is
+     * gone (true), Winlator's black again when SAI is back (false).
+     *
+     * THE TRAP: the grey has to be set before the renderer hears that SAI's
+     * window went, or the frame it draws next, before the cover (added on the
+     * UI thread) is on the screen, is black: a one-frame black flicker on
+     * every close (seen 2026-12-04, Tab S6 Lite). Winlator's WindowManager
+     * calls its listeners last-added first, and this session's listener is
+     * added after the renderer's, so setting it in onUnmapWindow is in time.
+     * Only while SAI is closing: while drawing, bars around SAI's picture stay
+     * black.
+     */
+    static void emptyScreenGrey(Activity activity, boolean grey) {
+        if (!(activity instanceof XServerDisplayActivity)) return;
+        com.winlator.widget.XServerView view = ((XServerDisplayActivity) activity).getXServerView();
+        if (view == null || view.getRenderer() == null) return;
+        view.getRenderer().setEmptyColor(grey ? (StartupCover.BACKGROUND & 0xFFFFFF) : 0);
+    }
+
     static LinearLayout closingCover(Activity activity) {
         float dp = activity.getResources().getDisplayMetrics().density;
         LinearLayout box = new LinearLayout(activity);
