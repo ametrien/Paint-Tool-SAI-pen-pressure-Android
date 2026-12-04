@@ -485,6 +485,7 @@
     <string name="saipen_pressure_full_note">ここから先は、最後まで押さなくても最大の線になります。</string>
     <string name="saipen_home_tap_page">開く前に絵を表示</string>
     <string name="saipen_home_fade">準備ができたら「SAI を起動しています」から SAI にフェード</string>
+    <string name="saipen_home_close_fade">「SAI を閉じました」から SAI Pen の画面にフェード</string>
     <string name="saipen_home_tap_page_note">オフ：絵をタップするとすぐに SAI で開きます。オン：タップするとまず「すべての絵」と同じページを表示し、タイムラプスと「SAI で開く」があります。</string>
     <string name="saipen_tl_space_info_title">フレーム用の容量</string>
     <string name="saipen_tl_space_info_text">描いている間、タイムラプスのフレームはタブレットに保存されます。このサイズに達すると1枚おきにフレームを間引くので、タイムラプスは粗くなるだけで絵の最初から最後までが入ります。\n\n最大は空き容量の4分の1で、2 GB 未満にも 20 GB 超にもならないので、フレームでタブレットがいっぱいになることはありません。\n\n現在：空き %1$s、なので最大 %2$s。「自動」は常に最大を使い、空き容量の変化に合わせます。\n\nフレームは動画ができると削除されます。</string>

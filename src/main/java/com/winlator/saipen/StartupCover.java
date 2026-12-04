@@ -246,8 +246,9 @@ public final class StartupCover {
     }
 
     /** From the cover's grey into SAI: its words, picture and bar fade out
-     *  first, then the grey itself, slowly, so SAI seems to come out of it. */
-    private static void fadeAway(FrameLayout root, View cover) {
+     *  first, then the grey itself, slowly, so SAI seems to come out of it.
+     *  The closing cover fades into SAI Pen's screen the same way (CloseFade). */
+    static void fadeAway(FrameLayout root, View cover) {
         if (cover instanceof ViewGroup) {
             ViewGroup g = (ViewGroup) cover;
             for (int i = 0; i < g.getChildCount(); i++)

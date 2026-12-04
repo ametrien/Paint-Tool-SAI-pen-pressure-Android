@@ -1731,6 +1731,14 @@
                                     android:minHeight="44dp"
                                     android:text="@string/saipen_home_fade"
                                     android:textColor="?attr/colorPrimaryText" />
+
+                                <Switch
+                                    android:id="@+id/SaiPenHomeCloseFade"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:minHeight="44dp"
+                                    android:text="@string/saipen_home_close_fade"
+                                    android:textColor="?attr/colorPrimaryText" />
                             </LinearLayout>
 
                         </LinearLayout>

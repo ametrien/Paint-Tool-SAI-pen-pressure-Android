@@ -189,6 +189,17 @@ public class SaiLauncherActivity extends AppCompatActivity {
             && !SaiEndedNotice.pending(this);
 
         setContentView(R.layout.saipen_launcher);
+        /* SAI was just closed: the closing cover first, fading into this screen (CloseFade) */
+        if (CloseFade.onReturn(afterSession && !autoLaunch, savedInstanceState != null,
+                               prefs.getBoolean(CloseFade.PREF, CloseFade.BY_DEFAULT))) {
+            FrameLayout content = findViewById(android.R.id.content);
+            View cover = SaiSession.closingCover(this);
+            cover.setElevation(64 * getResources().getDisplayMetrics().density);
+            content.addView(cover, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+            content.post(() -> content.postDelayed(() -> StartupCover.fadeAway(content, cover),
+                                                   CloseFade.HOME_DELAY_MS));
+        }
         tvStatus = findViewById(R.id.SaiPenStatus);
         tvSaiPath = findViewById(R.id.SaiPenPath);
         progress = findViewById(R.id.SaiPenProgress);
@@ -1492,6 +1503,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
         android.widget.CompoundButton fade = findViewById(R.id.SaiPenHomeFade);
         fade.setChecked(prefs.getBoolean(StartupCover.PREF_FADE, StartupCover.FADE_BY_DEFAULT));
         fade.setOnCheckedChangeListener((v, on) -> prefs.edit().putBoolean(StartupCover.PREF_FADE, on).apply());
+        /* the closing cover fading up, and into this screen (CloseFade), on by default */
+        android.widget.CompoundButton closeFade = findViewById(R.id.SaiPenHomeCloseFade);
+        closeFade.setChecked(prefs.getBoolean(CloseFade.PREF, CloseFade.BY_DEFAULT));
+        closeFade.setOnCheckedChangeListener((v, on) -> prefs.edit().putBoolean(CloseFade.PREF, on).apply());
         showHomeCount();
 
         /* on-screen keys over SAI: which keys, shortcuts, colour (FloatingKeysSettings) */
