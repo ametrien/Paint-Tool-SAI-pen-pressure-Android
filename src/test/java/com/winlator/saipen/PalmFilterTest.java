@@ -60,6 +60,34 @@ public class PalmFilterTest {
     }
 
     @Test
+    public void theSliderTimeIsUsed() {
+        assertTrue(PalmFilter.penNear(10_049, 10_000, false, 50));
+        assertFalse(PalmFilter.penNear(10_050, 10_000, false, 50));
+        assertTrue(PalmFilter.penNear(10_299, 10_000, false, 300));
+        assertFalse(PalmFilter.penNear(10_300, 10_000, false, 300));
+        assertTrue(PalmFilter.penNear(99_999, 10_000, true, 50));
+    }
+
+    @Test
+    public void theSliderGoesFromAFewHundredthsToHalfASecond() {
+        assertEquals(9, PalmFilter.PEN_QUIET_STEPS);
+        assertEquals(50, PalmFilter.quietStepToMs(0));
+        assertEquals(500, PalmFilter.quietStepToMs(PalmFilter.PEN_QUIET_STEPS));
+        assertEquals(PalmFilter.PEN_QUIET_STEPS, PalmFilter.quietMsToStep(PalmFilter.PEN_QUIET_MS));
+        for (int step = 0; step <= PalmFilter.PEN_QUIET_STEPS; step++)
+            assertEquals(step, PalmFilter.quietMsToStep(PalmFilter.quietStepToMs(step)));
+    }
+
+    @Test
+    public void aStrangeSavedTimeIsKeptInRange() {
+        assertEquals(500, PalmFilter.penQuietMs(1500));   /* the old 1.5 s */
+        assertEquals(50, PalmFilter.penQuietMs(0));
+        assertEquals(50, PalmFilter.penQuietMs(-7));
+        assertEquals(150, PalmFilter.penQuietMs(160));
+        assertEquals(500, PalmFilter.penQuietMs(Integer.MAX_VALUE));
+    }
+
+    @Test
     public void aClockGoingBackDoesNotBlockForever() {
         assertFalse(PalmFilter.penNear(5_000, 10_000, false));
     }

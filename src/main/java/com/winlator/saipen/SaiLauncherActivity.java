@@ -681,6 +681,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             + ", lightest touch " + feel.floor + ", full at " + feel.fullAt);
         r.item("Palm rejection", "Android's palm " + BugReport.onOff(prefs.getBoolean(PalmFilter.PREF_PALM_ANDROID, FirstRun.PALM_ANDROID))
             + ", pen near " + BugReport.onOff(prefs.getBoolean(PalmFilter.PREF_PALM_PEN_NEAR, FirstRun.PALM_PEN_NEAR))
+            + " (" + PalmFilter.penQuietMs(prefs.getInt(PalmFilter.PREF_PALM_PEN_QUIET_MS, (int) PalmFilter.PEN_QUIET_MS)) + " ms after)"
             + ", large touches " + BugReport.onOff(prefs.getBoolean(PalmFilter.PREF_PALM_BIG, FirstRun.PALM_BIG)));
         r.item("SAI's language", SaiLanguage.target(prefs.getString(SaiLanguage.PREF_CHOICE, null), SaiPenSetup.deviceLanguage())
             + (prefs.getString(SaiLanguage.PREF_CHOICE, null) == null ? " (as the device)" : " (chosen)"));
@@ -1455,13 +1456,17 @@ public class SaiLauncherActivity extends AppCompatActivity {
         palmSwitch(R.id.SaiPenPalmPenNear, PalmFilter.PREF_PALM_PEN_NEAR, FirstRun.PALM_PEN_NEAR);
         /* the pen-near check can swallow two-finger gestures: a yellow note while it is on */
         View penNearWarn = findViewById(R.id.SaiPenPalmPenNearWarn);
+        View penQuietBox = findViewById(R.id.SaiPenPalmPenQuietBox);
         android.widget.CompoundButton penNear = findViewById(R.id.SaiPenPalmPenNear);
         penNearWarn.setVisibility(penNear.isChecked() ? View.VISIBLE : View.GONE);
+        penQuietBox.setVisibility(penNear.isChecked() ? View.VISIBLE : View.GONE);
         penNear.setOnCheckedChangeListener((v, on) -> {
             prefs.edit().putBoolean(PalmFilter.PREF_PALM_PEN_NEAR, on).apply();
             showPalmCount();
             penNearWarn.setVisibility(on ? View.VISIBLE : View.GONE);
+            penQuietBox.setVisibility(on ? View.VISIBLE : View.GONE);
         });
+        setUpPenQuiet();
         showPalmCount();
 
         /* the Drawings card's rows: recent drawings on, references and timelapses off */
@@ -1497,6 +1502,33 @@ public class SaiLauncherActivity extends AppCompatActivity {
      *  curve beside a pad to try it on with the pen, and Clear. Under More:
      *  the presets and the fine sliders (shape, light grazes, full line at).
      *  Every control shows the one feel: moving any of them moves the rest. */
+    /** The pen-near check's time after the pen: a slider, 0.05 to 0.5 s. */
+    private void setUpPenQuiet() {
+        android.widget.SeekBar bar = findViewById(R.id.SaiPenPalmPenQuiet);
+        TextView value = findViewById(R.id.SaiPenPalmPenQuietValue);
+        bar.setMax(PalmFilter.PEN_QUIET_STEPS);
+        java.util.function.IntConsumer show = step ->
+            value.setText(getString(R.string.saipen_palm_pen_quiet_value, seconds(PalmFilter.quietStepToMs(step))));
+        int saved = prefs.getInt(PalmFilter.PREF_PALM_PEN_QUIET_MS, (int) PalmFilter.PEN_QUIET_MS);
+        bar.setProgress(PalmFilter.quietMsToStep(saved));
+        show.accept(bar.getProgress());
+        bar.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(android.widget.SeekBar s, int v, boolean user) {
+                show.accept(v);
+                if (user) prefs.edit().putInt(PalmFilter.PREF_PALM_PEN_QUIET_MS, (int) PalmFilter.quietStepToMs(v)).apply();
+            }
+            @Override public void onStartTrackingTouch(android.widget.SeekBar s) {}
+            @Override public void onStopTrackingTouch(android.widget.SeekBar s) {}
+        });
+    }
+
+    /** 50 ms as "0.05", 500 as "0.5", with this language's decimal mark. */
+    private String seconds(long ms) {
+        java.text.DecimalFormat f = new java.text.DecimalFormat("0.0#",
+            java.text.DecimalFormatSymbols.getInstance(getResources().getConfiguration().getLocales().get(0)));
+        return f.format(ms / 1000.0);
+    }
+
     private void setUpPenPressure() {
         android.widget.SeekBar soft = findViewById(R.id.SaiPenPressureSoft);
         android.widget.SeekBar shape = findViewById(R.id.SaiPenPressureShape);

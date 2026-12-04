@@ -87,7 +87,9 @@
     <string name="saipen_frame_long_pause">しばらく手を止めたあと</string>
     <string name="saipen_palm">パームリジェクション：それぞれのチェックは個別に働きます</string>
     <string name="saipen_palm_android">Android が手のひらと判定したタッチを無視</string>
-    <string name="saipen_palm_pen_near">ペンが近くにある間と、その後 0.5 秒は指を無視</string>
+    <string name="saipen_palm_pen_near">ペンが近くにある間と、その後少しの間は指を無視</string>
+    <string name="saipen_palm_pen_quiet">ペンが離れた後の時間</string>
+    <string name="saipen_palm_pen_quiet_value">%1$s 秒</string>
     <string name="saipen_palm_big">手の側面のような大きなタッチを無視</string>
     <string name="saipen_palm_pen_near_warn">これは2本指のジェスチャー（拡大縮小、移動、回転）の邪魔になることがあります。ペンが近くにある間は指をまったく認識しません。他の2つで効果がなかった場合だけオンにしてください。</string>
     <string name="saipen_speed_log">速度ログを記録して、選択肢を比較する</string>

@@ -1360,6 +1360,33 @@
                                     android:text="@string/saipen_palm_pen_near"
                                     android:textColor="?attr/colorPrimaryText" />
 
+                                <!-- how long after the pen: shown while the switch is on -->
+                                <LinearLayout
+                                    android:id="@+id/SaiPenPalmPenQuietBox"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical"
+                                    android:visibility="gone">
+                                    <LinearLayout
+                                        android:layout_width="match_parent"
+                                        android:layout_height="wrap_content"
+                                        android:orientation="horizontal">
+                                        <TextView
+                                            style="@style/SaiPenBody"
+                                            android:layout_marginTop="0dp"
+                                            android:text="@string/saipen_palm_pen_quiet" />
+                                        <View
+                                            android:layout_width="0dp"
+                                            android:layout_height="1dp"
+                                            android:layout_weight="1" />
+                                        <TextView android:id="@+id/SaiPenPalmPenQuietValue" style="@style/SaiPenRowValue" />
+                                    </LinearLayout>
+                                    <SeekBar
+                                        android:id="@+id/SaiPenPalmPenQuiet"
+                                        android:layout_width="match_parent"
+                                        android:layout_height="40dp" />
+                                </LinearLayout>
+
                                 <TextView
                                     android:id="@+id/SaiPenPalmPenNearWarn"
                                     style="@style/SaiPenNote"

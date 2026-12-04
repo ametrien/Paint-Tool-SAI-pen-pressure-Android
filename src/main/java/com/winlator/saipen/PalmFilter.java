@@ -20,7 +20,8 @@ package com.winlator.saipen;
  *    Winlator ignored all three.
  *
  * 2. PEN NEAR (PREF_PALM_PEN_NEAR): while the pen hovers or draws, and for
- *    PEN_QUIET_MS after its last sign, fingers are ignored: that is when a
+ *    a short time after its last sign (PREF_PALM_PEN_QUIET_MS, a slider from
+ *    0.05 to 0.5 s, 0.5 s by default), fingers are ignored: that is when a
  *    palm lands. Timed from the pen's last event, not from hover-exit, so a
  *    lost hover-exit cannot block the fingers for good, and pens that report
  *    no hover still count from their last touch.
@@ -53,6 +54,29 @@ public final class PalmFilter {
 
     /** Fingers stay ignored this long after the pen's last event. */
     public static final long PEN_QUIET_MS = 500;   /* 1.5 s felt too long (owner, 2026-12-03) */
+
+    /** The launcher's slider for that time, in ms: PEN_QUIET_MIN_MS to
+     *  PEN_QUIET_MS in steps of PEN_QUIET_STEP_MS. */
+    public static final String PREF_PALM_PEN_QUIET_MS = "saipen_palm_pen_quiet_ms";
+    public static final int PEN_QUIET_MIN_MS = 50, PEN_QUIET_STEP_MS = 50;
+    /** The slider's last step (its SeekBar max): 0 = 0.05 s .. 9 = 0.5 s. */
+    public static final int PEN_QUIET_STEPS = (int) (PEN_QUIET_MS - PEN_QUIET_MIN_MS) / PEN_QUIET_STEP_MS;
+
+    /** A saved time, kept to the slider's range and steps. */
+    public static long penQuietMs(int savedMs) {
+        return quietStepToMs(quietMsToStep(savedMs));
+    }
+
+    /** The slider's step for a time (nearest, inside the range). */
+    public static int quietMsToStep(long ms) {
+        long step = Math.round((ms - PEN_QUIET_MIN_MS) / (double) PEN_QUIET_STEP_MS);
+        return (int) Math.max(0, Math.min(PEN_QUIET_STEPS, step));
+    }
+
+    /** The time for a slider step. */
+    public static long quietStepToMs(int step) {
+        return PEN_QUIET_MIN_MS + (long) Math.max(0, Math.min(PEN_QUIET_STEPS, step)) * PEN_QUIET_STEP_MS;
+    }
 
     /** A contact wider than this is a palm: a fingertip is about 7-12 mm. */
     public static final float BIG_CONTACT_MM = 20f;
@@ -94,10 +118,15 @@ public final class PalmFilter {
 
     /** Is the pen near: touching, or its last event under PEN_QUIET_MS ago? */
     public static boolean penNear(long nowMs, long lastPenMs, boolean penTouching) {
+        return penNear(nowMs, lastPenMs, penTouching, PEN_QUIET_MS);
+    }
+
+    /** Is the pen near: touching, or its last event under quietMs ago? */
+    public static boolean penNear(long nowMs, long lastPenMs, boolean penTouching, long quietMs) {
         if (penTouching) return true;
         if (lastPenMs == NEVER) return false;
         long since = nowMs - lastPenMs;
-        return since >= 0 && since < PEN_QUIET_MS;
+        return since >= 0 && since < quietMs;
     }
 
     /** The pen hovers: the fingers down are forgotten if they are one alone

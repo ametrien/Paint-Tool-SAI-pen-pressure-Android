@@ -89,7 +89,9 @@
     <string name="saipen_frame_long_pause">after a long pause</string>
     <string name="saipen_palm">Palm rejection: each check works on its own</string>
     <string name="saipen_palm_android">Ignore touches Android marks as a palm</string>
-    <string name="saipen_palm_pen_near">Ignore fingers while the pen is near, and 0.5 s after</string>
+    <string name="saipen_palm_pen_near">Ignore fingers while the pen is near, and a moment after</string>
+    <string name="saipen_palm_pen_quiet">How long after the pen</string>
+    <string name="saipen_palm_pen_quiet_value">%1$s s</string>
     <string name="saipen_palm_big">Ignore large touches, like the side of a hand</string>
     <string name="saipen_palm_pen_near_warn">This one can get in the way of two-finger gestures (zoom, move, rotate): while the pen is near, fingers are not noticed at all. Turn it on only if the other two did not help.</string>
     <string name="saipen_speed_log">Keep speed logs, to compare the choices</string>

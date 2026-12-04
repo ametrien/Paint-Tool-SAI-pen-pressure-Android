@@ -94,7 +94,9 @@
     <string name="saipen_frame_long_pause">после долгой паузы</string>
     <string name="saipen_palm">Защита от ладони: каждая проверка включается отдельно</string>
     <string name="saipen_palm_android">Не замечать касания, которые Android считает ладонью</string>
-    <string name="saipen_palm_pen_near">Не замечать пальцы, пока перо рядом, и 0,5 с после</string>
+    <string name="saipen_palm_pen_near">Не замечать пальцы, пока перо рядом, и немного после</string>
+    <string name="saipen_palm_pen_quiet">Сколько ещё после пера</string>
+    <string name="saipen_palm_pen_quiet_value">%1$s с</string>
     <string name="saipen_palm_big">Не замечать большие касания, например ребро ладони</string>
     <string name="saipen_palm_pen_near_warn">Эта проверка может мешать жестам двумя пальцами (масштаб, перемещение, поворот): пока перо рядом, пальцы совсем не замечаются. Включайте её, только если две другие не помогли.</string>
     <string name="saipen_speed_log">Вести журнал скорости, чтобы сравнить варианты</string>
