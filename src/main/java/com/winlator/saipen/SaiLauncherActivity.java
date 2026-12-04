@@ -3039,6 +3039,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private void refreshBrushes() {
         if (container == null) return;
         File root = container.getRootDir();
+        /* the Brushes button at once, with the other eleven: the counts fill
+           its page in a moment later (it used to pop in a second late) */
+        findViewById(R.id.SaiPenBrushesCard).setVisibility(View.VISIBLE);
+        if (pages != null) pages.cardsChanged();
         worker.execute(() -> {
             File settings = SaiPenSetup.settingsFolder();
             boolean ready = SaiPenSetup.linkSettings(root) && BrushImport.hasSaiSettings(settings);
