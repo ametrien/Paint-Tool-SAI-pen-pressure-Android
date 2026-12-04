@@ -292,7 +292,7 @@ screen with the settings.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.6.2</summary>
+> <summary>What's new, 0.4.19 to 0.6.3</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -395,6 +395,11 @@ screen with the settings.
 > - **0.6.2:** SAI Pen in Japanese and Russian. It follows the tablet's language, or pick one
 >   on the Language page (or in Android's settings for the app). The Language page is three short
 >   rows now: SAI Pen, SAI, and the font for Japanese text.
+> - **0.6.3:** A mouse's wheel goes to SAI as on Windows again (zoom, scrolling panels, your own
+>   Ctrl/Shift/Alt+wheel), or set each wheel row yourself on the Pen page. A game controller
+>   (such as an 8BitDo Micro) as a shortcut remote: give its buttons keys or actions, nothing changes
+>   until you do. A second pen button gets its own rows. Palm: a slider for how long fingers are
+>   ignored after the pen, also in the settings over SAI. The Stats week shows hours and minutes.
 >
 > </details>
 

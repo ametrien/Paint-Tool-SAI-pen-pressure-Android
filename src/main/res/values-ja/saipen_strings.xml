@@ -517,8 +517,11 @@
     <string name="saipen_whats_new_title">SAI Pen %1$s の新機能</string>
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「SAI Pen について」。</string>
     <string-array name="saipen_whats_new">
-        <item>SAI Pen が日本語とロシア語に対応しました。タブレットの言語に合わせて表示されます。別の言語にするには、この画面の「言語」を開いてください（Android の設定 → アプリ → SAI Pen → 言語 でも変えられます）。</item>
-        <item>「言語」ページ：SAI Pen、SAI、日本語テキストのフォントの3行だけになりました。タップすると選べます。</item>
+        <item>マウスホイールが Windows と同じように SAI に届くようになりました（拡大縮小、パネルのスクロール、SAI の Ctrl・Shift・Alt＋ホイール）。行ごとに変えるには「ペン」→「マウスホイール」を開いてください。</item>
+        <item>ゲームコントローラー（8BitDo Micro など）をショートカットのリモコンとして使えます。「ペン」→「コントローラー」で各ボタンにキーや動作を割り当てられます。「なし」のボタンは今までどおりです。</item>
+        <item>ペンの2つ目のボタンに、画面上と空中それぞれの行が「ペン」ページに加わりました。</item>
+        <item>「手のひら」：ペンのあと指を無視する時間のスライダー（0.05〜0.5 秒）。SAI の上の設定にもあります。</item>
+        <item>「統計」：週のグラフが時間と分で表示されます。</item>
     </string-array>
     <!-- スタート画面の12個のボタンとそのページ -->
     <string name="saipen_tile_brushes">ブラシ</string>
