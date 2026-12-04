@@ -648,9 +648,9 @@
     <string name="saipen_lang_app_title">SAI Pen</string>
     <string name="saipen_lang_app_sub">Это приложение: его экраны и клавиши поверх SAI</string>
     <string name="saipen_lang_app_pick">Язык SAI Pen</string>
-    <string name="saipen_lang_sai_title">SAI</string>
+    <string name="saipen_lang_sai_title">SAI Ver.2 by Systemax</string>
     <string name="saipen_lang_sai_sub">Программа для рисования: её меню и окна</string>
-    <string name="saipen_lang_sai_pick">Язык SAI</string>
+    <string name="saipen_lang_sai_pick">Язык SAI Ver.2 by Systemax</string>
     <string name="saipen_lang_sai_next">Язык SAI сменится при следующем запуске SAI.</string>
     <string name="saipen_font_title">Шрифт для японского текста</string>
     <string name="saipen_font_sub">Названия слоёв и файлов, японские меню в SAI</string>

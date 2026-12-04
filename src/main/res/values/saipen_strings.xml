@@ -595,9 +595,9 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_lang_app_title">SAI Pen</string>
     <string name="saipen_lang_app_sub">This app: its screens, and its keys over SAI</string>
     <string name="saipen_lang_app_pick">SAI Pen\'s language</string>
-    <string name="saipen_lang_sai_title">SAI</string>
+    <string name="saipen_lang_sai_title">SAI Ver.2 by Systemax</string>
     <string name="saipen_lang_sai_sub">The drawing program: its menus and windows</string>
-    <string name="saipen_lang_sai_pick">SAI\'s language</string>
+    <string name="saipen_lang_sai_pick">Language of SAI Ver.2 by Systemax</string>
     <string name="saipen_lang_sai_next">SAI\'s language changes the next time SAI starts.</string>
     <string name="saipen_font_title">Font for Japanese text</string>
     <string name="saipen_font_sub">Layer names, file names and Japanese menus in SAI</string>

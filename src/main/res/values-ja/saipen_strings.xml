@@ -558,9 +558,9 @@
     <string name="saipen_lang_app_title">SAI Pen</string>
     <string name="saipen_lang_app_sub">このアプリ：画面と、SAI の上に出るキー</string>
     <string name="saipen_lang_app_pick">SAI Pen の言語</string>
-    <string name="saipen_lang_sai_title">SAI</string>
+    <string name="saipen_lang_sai_title">SAI Ver.2 by Systemax</string>
     <string name="saipen_lang_sai_sub">お絵描きソフト：メニューとウィンドウ</string>
-    <string name="saipen_lang_sai_pick">SAI の言語</string>
+    <string name="saipen_lang_sai_pick">SAI Ver.2 by Systemax の言語</string>
     <string name="saipen_lang_sai_next">SAI の言語は次に SAI を起動したときに変わります。</string>
     <string name="saipen_font_title">日本語テキストのフォント</string>
     <string name="saipen_font_sub">SAI のレイヤー名、ファイル名、日本語メニュー</string>
