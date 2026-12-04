@@ -89,12 +89,13 @@ public final class GesturesSettings {
                 penBody.addView(row(a, dp, textColor, prefs, dialogTheme, in, again));
             }
             addReset(a, dp, penBody, prefs, Gestures.penInputs(), again);
-            /* a mouse's wheel and a game controller (an 8BitDo Micro): folded,
+            /* a mouse's wheel and a game controller (an 8BitDo Micro): on the
+             * Pen page, under the pen's buttons (the owner, 2026-12-04); folded,
              * a row with a picture that opens its rows, so the page stays short */
-            body.addView(heading(a, textColor, R.string.saipen_gestures_more_devices));
-            section(a, dp, textColor, body, prefs, dialogTheme, "wheel", R.drawable.ic_saipen_mouse,
+            penBody.addView(heading(a, textColor, R.string.saipen_gestures_more_devices));
+            section(a, dp, textColor, penBody, prefs, dialogTheme, "wheel", R.drawable.ic_saipen_mouse,
                 R.string.saipen_gestures_wheel, R.string.saipen_gestures_wheel_note, Gestures.wheelInputs(), again);
-            section(a, dp, textColor, body, prefs, dialogTheme, "controller", R.drawable.ic_saipen_controller,
+            section(a, dp, textColor, penBody, prefs, dialogTheme, "controller", R.drawable.ic_saipen_controller,
                 R.string.saipen_gestures_controller, R.string.saipen_gestures_controller_note,
                 Gestures.controllerInputs(), again);
             /* all of them at once, once anything was changed */
@@ -254,6 +255,8 @@ public final class GesturesSettings {
             case PEN_BUTTON: return R.drawable.ic_saipen_pen_button;
             case PEN_ERASER: return R.drawable.ic_saipen_pen_eraser;
             case PEN_HOVER_BUTTON: return R.drawable.ic_saipen_pen_hover;
+            case PEN_BUTTON2: return R.drawable.ic_saipen_pen_button2;
+            case PEN_HOVER_BUTTON2: return R.drawable.ic_saipen_pen_hover2;
             default: return 0;
         }
     }
@@ -370,6 +373,8 @@ public final class GesturesSettings {
             case PAD_SELECT: return R.string.saipen_gesture_pad_select;
             case PAD_START: return R.string.saipen_gesture_pad_start;
             case PAD_HOME: return R.string.saipen_gesture_pad_home;
+            case PEN_BUTTON2: return R.string.saipen_gesture_pen_button2;
+            case PEN_HOVER_BUTTON2: return R.string.saipen_gesture_pen_hover_button2;
             case PEN_HOVER_BUTTON:
             default: return R.string.saipen_gesture_pen_hover_button;
         }

@@ -104,6 +104,11 @@ public final class Gestures {
         PEN_ERASER("pen_eraser", Kind.PEN_TOUCH, "draw"),
         /** the pen's side button pressed while the pen hovers */
         PEN_HOVER_BUTTON("pen_hover_button", Kind.EVENT, "right"),
+        /** the pen touching with its second side button held, on pens that
+         *  have two: it drew as if it were not there before it had a row */
+        PEN_BUTTON2("pen_button2", Kind.PEN_TOUCH, "draw"),
+        /** the second side button pressed while the pen hovers */
+        PEN_HOVER_BUTTON2("pen_hover_button2", Kind.EVENT, "none"),
         /** a mouse wheel notch, alone or with one modifier held (MouseWheel) */
         WHEEL_UP("wheel_up", Kind.WHEEL, "sai_wheel"),
         WHEEL_DOWN("wheel_down", Kind.WHEEL, "sai_wheel"),
@@ -332,7 +337,8 @@ public final class Gestures {
     }
 
     private static boolean isPen(Input in) {
-        return in == Input.PEN_BUTTON || in == Input.PEN_ERASER || in == Input.PEN_HOVER_BUTTON;
+        return in == Input.PEN_BUTTON || in == Input.PEN_ERASER || in == Input.PEN_HOVER_BUTTON
+            || in == Input.PEN_BUTTON2 || in == Input.PEN_HOVER_BUTTON2;
     }
 
     /**

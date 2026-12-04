@@ -32,6 +32,8 @@
     <string name="saipen_gesture_pen_button">Pen touches with its button held</string>
     <string name="saipen_gesture_pen_eraser">Pen\'s eraser end</string>
     <string name="saipen_gesture_pen_hover_button">Pen\'s button pressed in the air</string>
+    <string name="saipen_gesture_pen_button2">Pen touches with its second button held</string>
+    <string name="saipen_gesture_pen_hover_button2">Pen\'s second button pressed in the air</string>
     <string name="saipen_gesture_wheel_up">Wheel up</string>
     <string name="saipen_gesture_wheel_down">Wheel down</string>
     <string name="saipen_gesture_ctrl_wheel_up">Ctrl + wheel up</string>

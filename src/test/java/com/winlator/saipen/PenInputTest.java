@@ -395,4 +395,62 @@ public class PenInputTest {
         pen.onHover(PenInput.ACTION_HOVER_MOVE, ev(true, pt(100, 100, 0f, 3)));
         assertEquals(Arrays.asList("down true false", "up"), b.log);
     }
+
+    /** A pen pointer with its second side button held (or not). */
+    private static PenInput.Event evSecond(boolean second, float[]... points) {
+        return new PenInput.Event() {
+            public int historySize() { return points.length - 1; }
+            public float x(int pos) { return points[pos][0]; }
+            public float y(int pos) { return points[pos][1]; }
+            public float pressure(int pos) { return points[pos][2]; }
+            public long timeUs(int pos) { return (long) points[pos][3]; }
+            public boolean sideButton() { return false; }
+            public boolean secondButton() { return second; }
+        };
+    }
+
+    /** Buttons that know the second button and log it. */
+    private static final class Btn2 implements PenInput.Buttons {
+        final List<String> log = new ArrayList<>();
+        final int answer;
+        Btn2(int answer) { this.answer = answer; }
+        public int down(boolean side, boolean eraser) { log.add("old down"); return answer; }
+        public int down(boolean side, boolean second, boolean eraser) {
+            log.add("down " + side + " " + second + " " + eraser);
+            return answer;
+        }
+        public void up() { log.add("up"); }
+        public void hoverButton(int x, int y) { log.add("old air"); }
+        public void hoverButton(int x, int y, boolean second) { log.add((second ? "air2 " : "air ") + x + " " + y); }
+    }
+
+    @Test
+    public void byDefaultTheSecondButtonDrawsAsBeforeItHadARow() {
+        pen.onTouch(PenInput.ACTION_DOWN, evSecond(true, pt(100, 100, 0.5f, 1)));
+        assertEquals(Arrays.asList("press 1"), rec.only("press"));
+        /* buttons that only know the first button: the second is not there */
+        pen.onTouch(PenInput.ACTION_UP, evSecond(true, pt(100, 100, 0f, 2)));
+        Btn b = new Btn(PenInput.BUTTON_LEFT);
+        pen.setButtons(b);
+        pen.onTouch(PenInput.ACTION_DOWN, evSecond(true, pt(100, 100, 0.5f, 3)));
+        pen.onTouch(PenInput.ACTION_UP, evSecond(true, pt(100, 100, 0f, 4)));
+        pen.onHover(PenInput.ACTION_HOVER_MOVE, evSecond(false, pt(100, 100, 0f, 5)));
+        pen.onHover(PenInput.ACTION_HOVER_MOVE, evSecond(true, pt(100, 100, 0f, 6)));
+        assertEquals("no air press for the second button", Arrays.asList("down false false", "up"), b.log);
+    }
+
+    @Test
+    public void theSecondButtonHasItsOwnTouchAndAirPress() {
+        Btn2 b = new Btn2(PenInput.BUTTON_RIGHT);
+        pen.setButtons(b);
+        pen.onTouch(PenInput.ACTION_DOWN, evSecond(true, pt(100, 100, 0.5f, 1)));
+        pen.onTouch(PenInput.ACTION_UP, evSecond(true, pt(100, 100, 0f, 2)));
+        assertEquals(Arrays.asList("press 3"), rec.only("press"));
+        /* still held after lifting: no press in the air */
+        pen.onHover(PenInput.ACTION_HOVER_MOVE, evSecond(true, pt(100, 100, 0f, 3)));
+        pen.onHover(PenInput.ACTION_HOVER_MOVE, evSecond(false, pt(100, 100, 0f, 4)));
+        pen.onHover(PenInput.ACTION_HOVER_MOVE, evSecond(true, pt(104, 100, 0f, 5)));
+        pen.onHover(PenInput.ACTION_HOVER_MOVE, evSecond(true, pt(106, 100, 0f, 6)));
+        assertEquals(Arrays.asList("down false true false", "up", "air2 52 50"), b.log);
+    }
 }

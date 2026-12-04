@@ -31,6 +31,8 @@
     <string name="saipen_gesture_pen_button">ボタンを押しながらペンで触れる</string>
     <string name="saipen_gesture_pen_eraser">ペンの消しゴム側</string>
     <string name="saipen_gesture_pen_hover_button">空中でペンのボタンを押す</string>
+    <string name="saipen_gesture_pen_button2">2つ目のボタンを押しながらペンで触れる</string>
+    <string name="saipen_gesture_pen_hover_button2">空中でペンの2つ目のボタンを押す</string>
     <string name="saipen_gesture_wheel_up">ホイールを上に</string>
     <string name="saipen_gesture_wheel_down">ホイールを下に</string>
     <string name="saipen_gesture_ctrl_wheel_up">Ctrl + ホイールを上に</string>

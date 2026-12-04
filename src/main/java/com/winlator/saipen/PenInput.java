@@ -88,6 +88,9 @@ public final class PenInput {
         /** event time in microseconds, monotonic clock */
         long timeUs(int pos);
         boolean sideButton();
+        /** The pen's second side button, on pens that have two
+         *  (BUTTON_STYLUS_SECONDARY; some send BUTTON_TERTIARY). */
+        default boolean secondButton() { return false; }
         /** The pen's eraser end (TOOL_TYPE_ERASER), on pens that have one. */
         default boolean eraser() { return false; }
     }
@@ -106,6 +109,17 @@ public final class PenInput {
         void up();
         /** The side button went down while the pen hovers at (x, y). */
         void hoverButton(int x, int y);
+        /** At touch-down, with the second side button too. By default the
+         *  second button is not there: the touch is as without it, which is
+         *  what every pen's second button did before it had its own rows. */
+        default int down(boolean sideButton, boolean secondButton, boolean eraser) {
+            return down(sideButton, eraser);
+        }
+        /** The first (second = false) or second side button went down while
+         *  the pen hovers. By default only the first does anything. */
+        default void hoverButton(int x, int y, boolean second) {
+            if (!second) hoverButton(x, y);
+        }
     }
 
     /** Buttons.down(): the touch holds no mouse button and draws nothing. */
@@ -141,6 +155,7 @@ public final class PenInput {
     private int heldButton = 0;          /* 0 = pen not touching, NO_BUTTON = touching, no button */
     private Buttons buttons = DEFAULT_BUTTONS;
     private boolean hoverSide = false;   /* the side button was down at the last hover */
+    private boolean hoverSecond = false; /* and the second side button */
     private float lastX, lastY;
     private boolean hoveredSinceLift = false;
     private boolean ignoreHover = false;
@@ -266,12 +281,16 @@ public final class PenInput {
                 sink.setInRange(true);
                 /* the side button pressed in the air: once per press */
                 boolean side = e.sideButton();
-                if (side && !hoverSide) buttons.hoverButton(clampX(), clampY());
+                if (side && !hoverSide) buttons.hoverButton(clampX(), clampY(), false);
                 hoverSide = side;
+                boolean second = e.secondButton();
+                if (second && !hoverSecond) buttons.hoverButton(clampX(), clampY(), true);
+                hoverSecond = second;
                 break;
             case ACTION_HOVER_EXIT:
                 hoveredSinceLift = false;
                 hoverSide = false;
+                hoverSecond = false;
                 sink.setInRange(false);
                 break;
             default:
@@ -296,7 +315,8 @@ public final class PenInput {
         if (!hoveredSinceLift) sink.sample(0, lastX, lastY, e.timeUs(pos));
         /* a button still held when the pen lifts is no new press in the air */
         hoverSide = e.sideButton();
-        heldButton = buttons.down(e.sideButton(), e.eraser());
+        hoverSecond = e.secondButton();
+        heldButton = buttons.down(e.sideButton(), e.secondButton(), e.eraser());
         if (heldButton != BUTTON_RIGHT && heldButton != NO_BUTTON) heldButton = BUTTON_LEFT;
         /* the sample goes out BEFORE the button: on the Mac, too, our
          * pen-down datagram reaches the DLL before Wine's click does */

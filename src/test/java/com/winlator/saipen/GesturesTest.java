@@ -266,4 +266,20 @@ public class GesturesTest {
         assertEquals(0, Gestures.changed(all, Gestures.penInputs()));
         assertEquals(3, Gestures.changed(all));
     }
+
+    @Test
+    public void theSecondPenButtonDrawsAndDoesNothingInTheAirUntilSet() {
+        Gestures.Action[] all = Gestures.actions(new HashMap<>());
+        assertEquals(Gestures.Type.DRAW, all[Gestures.Input.PEN_BUTTON2.ordinal()].type);
+        assertEquals(Gestures.Type.NONE, all[Gestures.Input.PEN_HOVER_BUTTON2.ordinal()].type);
+        assertTrue(Gestures.penInputs().contains(Gestures.Input.PEN_BUTTON2));
+        assertTrue(Gestures.penInputs().contains(Gestures.Input.PEN_HOVER_BUTTON2));
+        assertTrue("a touch may hold a key", Gestures.canHold(Gestures.Input.PEN_BUTTON2));
+        Map<String, Object> saved = new HashMap<>();
+        saved.put(Gestures.Input.PEN_BUTTON2.pref(), "key:hold Space");
+        saved.put(Gestures.Input.PEN_HOVER_BUTTON2.pref(), "key:Ctrl+Z");
+        all = Gestures.actions(saved);
+        assertTrue(all[Gestures.Input.PEN_BUTTON2.ordinal()].keys.held);
+        assertEquals("key:Ctrl+Z", all[Gestures.Input.PEN_HOVER_BUTTON2.ordinal()].toString());
+    }
 }

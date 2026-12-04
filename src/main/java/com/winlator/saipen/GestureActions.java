@@ -127,11 +127,19 @@ public final class GestureActions {
 
             @Override
             public int down(boolean sideButton, boolean eraser) {
-                Gestures.Input in = sideButton ? Gestures.Input.PEN_BUTTON
+                return down(sideButton, false, eraser);
+            }
+
+            /* the second button first: a pen holding both is a choice of it */
+            @Override
+            public int down(boolean sideButton, boolean secondButton, boolean eraser) {
+                Gestures.Input in = secondButton ? Gestures.Input.PEN_BUTTON2
+                    : sideButton ? Gestures.Input.PEN_BUTTON
                     : eraser ? Gestures.Input.PEN_ERASER : null;
                 if (in == null) return PenInput.BUTTON_LEFT;
                 Gestures.Action a = action(in);
-                Log.i(TAG, "pen touch with " + (sideButton ? "the side button" : "the eraser end") + ": " + a);
+                Log.i(TAG, "pen touch with " + (secondButton ? "the second button" : sideButton ? "the side button"
+                    : "the eraser end") + ": " + a);
                 int touch = Gestures.penTouch(a);
                 if (a.type == Gestures.Type.KEY && a.keys.held) {
                     held = KeyPresses.keys(a.keys);
@@ -154,7 +162,12 @@ public final class GestureActions {
 
             @Override
             public void hoverButton(int x, int y) {
-                run(Gestures.Input.PEN_HOVER_BUTTON, x, y, true, true);
+                hoverButton(x, y, false);
+            }
+
+            @Override
+            public void hoverButton(int x, int y, boolean second) {
+                run(second ? Gestures.Input.PEN_HOVER_BUTTON2 : Gestures.Input.PEN_HOVER_BUTTON, x, y, true, true);
             }
         };
     }

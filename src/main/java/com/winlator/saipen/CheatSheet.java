@@ -44,7 +44,8 @@ public final class CheatSheet {
     /* the order on the sheet: the pen, then fingers from one to four, the
      * edges last; null entries are placeholders for the fixed rows */
     private static final Object[] ORDER = {
-        Fixed.PEN, Gestures.Input.PEN_BUTTON, Gestures.Input.PEN_HOVER_BUTTON, Gestures.Input.PEN_ERASER,
+        Fixed.PEN, Gestures.Input.PEN_BUTTON, Gestures.Input.PEN_HOVER_BUTTON,
+        Gestures.Input.PEN_BUTTON2, Gestures.Input.PEN_HOVER_BUTTON2, Gestures.Input.PEN_ERASER,
         Fixed.ONE_FINGER, Gestures.Input.LONG_PRESS,
         Fixed.TWO_FINGERS, Gestures.Input.TWO_TAP, Gestures.Input.TWO_DOUBLE_TAP,
         Gestures.Input.THREE_TAP, Gestures.Input.THREE_DOUBLE_TAP, Gestures.Input.THREE_HOLD,

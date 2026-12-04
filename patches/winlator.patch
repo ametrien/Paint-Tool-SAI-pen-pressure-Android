@@ -1131,7 +1131,7 @@ index 0940581..888c6ad 100644
          sessionActive.set(false);
          isSessionInBackground = false;
 diff --git a/app/src/main/java/com/winlator/widget/TouchpadView.java b/app/src/main/java/com/winlator/widget/TouchpadView.java
-index 89dd3fe..3e78751 100644
+index 89dd3fe..5c0deb4 100644
 --- a/app/src/main/java/com/winlator/widget/TouchpadView.java
 +++ b/app/src/main/java/com/winlator/widget/TouchpadView.java
 @@ -2,8 +2,12 @@ package com.winlator.widget;
@@ -1395,7 +1395,7 @@ index 89dd3fe..3e78751 100644
              this.x = (int)transformedPoint[0];
              this.y = (int)transformedPoint[1];
          }
-@@ -127,34 +322,161 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -127,34 +322,168 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
              return Mathf.roundPoint(dy);
          }
  
@@ -1485,6 +1485,13 @@ index 89dd3fe..3e78751 100644
 +        public boolean sideButton() {
 +            return (event.getButtonState() & (MotionEvent.BUTTON_STYLUS_PRIMARY | MotionEvent.BUTTON_SECONDARY)) != 0;
 +        }
++
++        /* a pen's second side button: Android's own name for it, or the
++         * middle button that some tablets' drivers send instead */
++        @Override
++        public boolean secondButton() {
++            return (event.getButtonState() & (MotionEvent.BUTTON_STYLUS_SECONDARY | MotionEvent.BUTTON_TERTIARY)) != 0;
++        }
 +    }
 +
 +    private static int findPenPointer(MotionEvent event) {
@@ -1559,7 +1566,7 @@ index 89dd3fe..3e78751 100644
                      if (isEnabled()) xServer.injectPointerMove((int)transformedPoint[0], (int)transformedPoint[1]);
                  }
                  else {
-@@ -192,23 +514,283 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -192,23 +521,283 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return true;
      }
  
@@ -1846,7 +1853,7 @@ index 89dd3fe..3e78751 100644
                      fourFingersTapCallback.run();
                  }
                  break;
-@@ -224,29 +806,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -224,29 +813,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
  
          Finger finger2 = numFingers == 2 ? findSecondFinger(finger1) : null;
          if (finger2 != null) {
@@ -1882,7 +1889,7 @@ index 89dd3fe..3e78751 100644
          }
  
          if (!scrolling && numFingers <= 2 && !skipPointerMove) {
-@@ -295,19 +860,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -295,19 +867,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          if (isEnabled() && pointerButtonLeftEnabled && !xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT)) {
              xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
              fingerPointerButtonLeft = finger;
@@ -1915,7 +1922,7 @@ index 89dd3fe..3e78751 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
                  fingerPointerButtonLeft = null;
              }, 30);
-@@ -317,6 +895,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -317,6 +902,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private void releasePointerButtonRight(final Finger finger) {
          if (isEnabled() && pointerButtonRightEnabled && finger == fingerPointerButtonRight && xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_RIGHT)) {
              postDelayed(() -> {
@@ -1925,7 +1932,7 @@ index 89dd3fe..3e78751 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_RIGHT);
                  fingerPointerButtonRight = null;
              }, 30);
-@@ -343,6 +924,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -343,6 +931,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          this.pointerButtonRightEnabled = pointerButtonRightEnabled;
      }
  
@@ -1936,7 +1943,7 @@ index 89dd3fe..3e78751 100644
      public void setFourFingersTapCallback(Runnable fourFingersTapCallback) {
          this.fourFingersTapCallback = fourFingersTapCallback;
      }
-@@ -356,6 +941,25 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -356,6 +948,25 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      }
  
      public boolean onExternalMouseEvent(MotionEvent event) {
@@ -1962,7 +1969,7 @@ index 89dd3fe..3e78751 100644
          boolean handled = false;
          if (isEnabled() && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
              int actionButton = event.getActionButton();
-@@ -379,20 +983,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -379,20 +990,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                      handled = true;
                      break;
                  case MotionEvent.ACTION_HOVER_MOVE:

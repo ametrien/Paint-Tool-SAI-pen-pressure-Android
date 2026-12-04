@@ -32,6 +32,8 @@
     <string name="saipen_gesture_pen_button">Перо касается с зажатой кнопкой</string>
     <string name="saipen_gesture_pen_eraser">Ластик на обратном конце пера</string>
     <string name="saipen_gesture_pen_hover_button">Кнопка пера в воздухе</string>
+    <string name="saipen_gesture_pen_button2">Перо касается со второй зажатой кнопкой</string>
+    <string name="saipen_gesture_pen_hover_button2">Вторая кнопка пера в воздухе</string>
     <string name="saipen_gesture_wheel_up">Колесо вверх</string>
     <string name="saipen_gesture_wheel_down">Колесо вниз</string>
     <string name="saipen_gesture_ctrl_wheel_up">Ctrl + колесо вверх</string>
