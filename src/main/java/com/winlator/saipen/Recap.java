@@ -58,6 +58,22 @@ public final class Recap {
         }
     }
 
+    /** A drawing that can have a picture in the recap (PictureDiary). */
+    public static final class Pic {
+        /** CanvasTime's key when the recap was made. */
+        public final String key;
+        /** Its first stroke, ms (CanvasTime.Canvas.first): the picture's name. */
+        public final long first;
+
+        public Pic(String key, long first) {
+            this.key = key;
+            this.first = first;
+        }
+    }
+
+    /** At most this many pictures in a recap's mosaic. */
+    public static final int MAX_PICS = 24;
+
     /** The drawing awards (RecapBuilder.awards): which drawing won what. */
     public enum AwardKind { MOST_DAYS, IN_A_ROW, MOST_STROKES, LONGEST_SITTING }
 
@@ -101,6 +117,9 @@ public final class Recap {
     /** The drawings with the most time in the range, most first, at most 5. */
     public final List<Top> top = new ArrayList<>();
     public int drawingsWorkedOn, newDrawings;
+    /** The drawings worked on, most time first, at most MAX_PICS: for the
+     *  pictures (the top drawing's and the mosaic). */
+    public final List<Pic> pics = new ArrayList<>();
     /** At most one per AwardKind, in AwardKind's order; none with one drawing. */
     public final List<Award> awards = new ArrayList<>();
     /** Time per drawing is known only from this day on (0.5.0); null when
@@ -132,6 +151,12 @@ public final class Recap {
     /** The month's cards; a longer recap gets the year's. */
     public boolean isShort() {
         return length() <= SHORT_DAYS;
+    }
+
+    /** The picture name (first stroke) of the drawing with `key`, 0 for none. */
+    public long firstOf(String key) {
+        for (Pic p : pics) if (p.key.equals(key)) return p.first;
+        return 0;
     }
 
     public boolean isEmpty() {
@@ -182,6 +207,11 @@ public final class Recap {
             p.setProperty("award." + i + ".key", w.key);
             p.setProperty("award." + i + ".name", w.name);
             p.setProperty("award." + i + ".value", String.valueOf(w.value));
+        }
+        p.setProperty("pics", String.valueOf(pics.size()));
+        for (int i = 0; i < pics.size(); i++) {
+            p.setProperty("pic." + i + ".key", pics.get(i).key);
+            p.setProperty("pic." + i + ".first", String.valueOf(pics.get(i).first));
         }
         p.setProperty("drawingsWorkedOn", String.valueOf(drawingsWorkedOn));
         p.setProperty("newDrawings", String.valueOf(newDrawings));
@@ -239,6 +269,9 @@ public final class Recap {
             for (int i = 0; i < awards; i++)
                 c.awards.add(new Award(AwardKind.valueOf(p.getProperty("award." + i + ".kind")), p.getProperty("award." + i + ".key", ""),
                     p.getProperty("award." + i + ".name", ""), dbl(p, "award." + i + ".value")));
+            int pics = (int) lng(p, "pics");
+            for (int i = 0; i < pics; i++)
+                c.pics.add(new Pic(p.getProperty("pic." + i + ".key", ""), lng(p, "pic." + i + ".first")));
             c.drawingsWorkedOn = (int) lng(p, "drawingsWorkedOn");
             c.newDrawings = (int) lng(p, "newDrawings");
             c.perDrawingSince = date(p, "perDrawingSince");

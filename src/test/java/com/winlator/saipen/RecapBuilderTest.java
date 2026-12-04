@@ -271,6 +271,27 @@ public class RecapBuilderTest {
     }
 
     @Test
+    public void picturesForEveryDrawingWorkedOnMostTimeFirstWithAKnownFirstStroke() {
+        RecapBuilder.Sources s = sources(new TreeMap<>());
+        Map<String, CanvasTime.Canvas> canvases = new HashMap<>();
+        for (int i = 0; i < 30; i++) {
+            CanvasTime.Canvas c = canvas(LocalDate.of(2027, 4, 2), 10, 5, 100 + i);
+            c.first = i == 29 ? 0 : 1000 + i;   /* d29: first stroke not known, no picture */
+            canvases.put("d" + i + ".sai2", c);
+        }
+        CanvasTime.Canvas other = canvas(LocalDate.of(2027, 5, 2), 10, 5, 999);
+        other.first = 5;
+        canvases.put("may.sai2", other);
+        s.canvases = canvases;
+        Recap r = RecapBuilder.month(s, YearMonth.of(2027, 4));
+        assertEquals(Recap.MAX_PICS, r.pics.size());
+        assertEquals("d28.sai2", r.pics.get(0).key);
+        assertEquals(1028, r.pics.get(0).first);
+        assertEquals(1028, r.firstOf("d28.sai2"));
+        for (Recap.Pic p : r.pics) assertTrue(p.first > 0 && !p.key.equals("may.sai2"));
+    }
+
+    @Test
     public void timelapsesAndBrushesInTheRange() {
         RecapBuilder.Sources s = sources(new TreeMap<>());
         Map<String, List<Long>> t = new HashMap<>();

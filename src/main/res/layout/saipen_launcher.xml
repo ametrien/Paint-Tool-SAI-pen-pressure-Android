@@ -1883,6 +1883,19 @@
                                 android:minHeight="44dp"
                                 android:text="@string/saipen_recap_yearly"
                                 android:textColor="?attr/colorPrimaryText" />
+
+                            <!-- pictures of the drawings for recaps (PictureDiary): only after a yes -->
+                            <Switch
+                                android:id="@+id/SaiPenRecapPictures"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:text="@string/saipen_recap_pics_switch"
+                                android:textColor="?attr/colorPrimaryText" />
+                            <TextView
+                                style="@style/SaiPenRowSub"
+                                android:layout_width="match_parent"
+                                android:text="@string/saipen_recap_pics_switch_sub" />
                         </LinearLayout>
                         <LinearLayout
                             android:layout_width="match_parent"

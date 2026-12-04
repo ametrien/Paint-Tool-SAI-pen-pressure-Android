@@ -241,6 +241,11 @@ public final class RecapBuilder {
         awards(r, worked);
         all.sort((a, b) -> Double.compare(b.seconds, a.seconds));
         for (int i = 0; i < Math.min(5, all.size()); i++) r.top.add(all.get(i));
+        for (Recap.Top t : all) {
+            if (r.pics.size() >= Recap.MAX_PICS) break;
+            long first = s.canvases.get(t.key).first;
+            if (first > 0) r.pics.add(new Recap.Pic(t.key, first));
+        }
         if (since != null && r.from.isBefore(since)) r.perDrawingSince = since;
     }
 

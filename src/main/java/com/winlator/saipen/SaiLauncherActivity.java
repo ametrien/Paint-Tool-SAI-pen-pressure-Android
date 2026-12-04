@@ -238,7 +238,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         btnStats = findViewById(R.id.SaiPenOpenStats);
         btnStats.setOnClickListener(v -> openStats());
         /* recaps: Stats > Your recaps, More > Make a recap now (Recaps) */
-        findViewById(R.id.SaiPenOpenRecaps).setOnClickListener(v -> Recaps.showList(this, worker, ui));
+        findViewById(R.id.SaiPenOpenRecaps).setOnClickListener(v -> Recaps.showList(this, prefs, worker, ui));
         findViewById(R.id.SaiPenRecapNow).setOnClickListener(v -> Recaps.makeNow(this, prefs, worker, ui));
         brushesActions = findViewById(R.id.SaiPenBrushesActions);
         findViewById(R.id.SaiPenBrushesInfo).setOnClickListener(v -> brushesInfo());
@@ -396,6 +396,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         autoMakeVideo();
         showStats();
         showRecapCard();
+        /* pictures for recaps (only after a yes): from the drawings drawn on since */
+        Recaps.resumeDiary(this, prefs);
         showReadiness();
         showRecent();
         showTimelapseRow();
@@ -411,6 +413,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     protected void onPause() {
         super.onPause();
         BrowseThumbs.get(this).pause();
+        Recaps.pauseDiary();
         try {
             unregisterReceiver(powerSaveChanged);
         }
@@ -941,7 +944,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 card.setOnClickListener(v -> {
                     Recaps.cardDone(prefs, recap);
                     card.setVisibility(View.GONE);
-                    Recaps.open(this, worker, ui, recap);
+                    Recaps.open(this, prefs, worker, ui, recap);
                 });
                 findViewById(R.id.SaiPenRecapClose).setOnClickListener(v -> {
                     Recaps.cardDone(prefs, recap);
@@ -1574,6 +1577,41 @@ public class SaiLauncherActivity extends AppCompatActivity {
         android.widget.CompoundButton yearly = findViewById(R.id.SaiPenRecapYearly);
         yearly.setChecked(prefs.getBoolean(Recaps.PREF_YEARLY, true));
         yearly.setOnCheckedChangeListener((v, on) -> prefs.edit().putBoolean(Recaps.PREF_YEARLY, on).apply());
+        /* pictures for recaps: a yes first (with what it means), off deletes them */
+        android.widget.CompoundButton pictures = findViewById(R.id.SaiPenRecapPictures);
+        pictures.setChecked(Recaps.picturesOn(prefs));
+        pictures.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(android.widget.CompoundButton v, boolean on) {
+                if (on == Recaps.picturesOn(prefs)) return;
+                setQuiet(v, !on);
+                if (on) {
+                    Recaps.askPictures(SaiLauncherActivity.this, prefs, worker, yes -> setQuiet(v, Recaps.picturesOn(prefs)));
+                    return;
+                }
+                worker.execute(() -> {
+                    int n = new PictureDiary(getFilesDir()).count();
+                    ui.post(() -> {
+                        if (isFinishing()) return;
+                        new android.app.AlertDialog.Builder(SaiLauncherActivity.this, DIALOG_THEME)
+                            .setTitle(R.string.saipen_recap_pics_off_q)
+                            .setMessage(getResources().getQuantityString(R.plurals.saipen_recap_pics_off_body, n, n))
+                            .setPositiveButton(R.string.saipen_recap_pics_off, (d, w) -> {
+                                Recaps.picturesNo(SaiLauncherActivity.this, prefs, worker);
+                                setQuiet(v, false);
+                            })
+                            .setNegativeButton(android.R.string.cancel, null).show();
+                    });
+                });
+            }
+
+            /** Sets the switch without asking again. */
+            private void setQuiet(android.widget.CompoundButton v, boolean on) {
+                v.setOnCheckedChangeListener(null);
+                v.setChecked(on);
+                v.setOnCheckedChangeListener(this);
+            }
+        });
 
         /* on-screen keys over SAI: which keys, shortcuts, colour (FloatingKeysSettings) */
         TextView keysValue = findViewById(R.id.SaiPenKeysValue);

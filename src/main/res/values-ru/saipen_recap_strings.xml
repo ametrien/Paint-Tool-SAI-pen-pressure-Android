@@ -103,4 +103,31 @@
     <string name="saipen_recap_to">По</string>
     <string name="saipen_recap_next">Дальше</string>
     <string name="saipen_recap_make">Сделать</string>
+
+    <!-- pictures for recaps (PictureDiary): only after a yes -->
+    <string name="saipen_recap_pics_q">Картинки в итогах?</string>
+    <string name="saipen_recap_pics_body">SAI Pen может хранить маленькую картинку каждого рисунка, над которым вы работали. Тогда итоги покажут рисунок, даже если вы его переместите или удалите.\n\nКартинки остаются на этом устройстве, в собственной папке SAI Pen. Они никуда не загружаются и не отправляются.\n\nВыключить это можно в любой момент в «Ещё › Итоги», и картинки тогда удалятся.</string>
+    <string name="saipen_recap_pics_yes">Хранить картинки</string>
+    <string name="saipen_recap_pics_no">Нет, спасибо</string>
+    <string name="saipen_recap_pics_switch">Хранить маленькие картинки для итогов</string>
+    <string name="saipen_recap_pics_switch_sub">Только на этом устройстве, никуда не отправляются. Итоги покажут рисунок, даже если вы его переместите или удалите.</string>
+    <string name="saipen_recap_pics_off_q">Выключить картинки?</string>
+    <plurals name="saipen_recap_pics_off_body">
+        <item quantity="one">%d сохранённая картинка удалится, и картинки в сохранённых итогах тоже. Рисунки, статистика и итоги останутся.</item>
+        <item quantity="few">%d сохранённые картинки удалятся, и картинки в сохранённых итогах тоже. Рисунки, статистика и итоги останутся.</item>
+        <item quantity="many">%d сохранённых картинок удалятся, и картинки в сохранённых итогах тоже. Рисунки, статистика и итоги останутся.</item>
+        <item quantity="other">%d сохранённой картинки удалятся, и картинки в сохранённых итогах тоже. Рисунки, статистика и итоги останутся.</item>
+    </plurals>
+    <string name="saipen_recap_pics_off">Выключить и удалить</string>
+    <string name="saipen_recap_mosaic">Всё, что вы рисовали</string>
+    <plurals name="saipen_recap_mosaic_sub">
+        <item quantity="one">%d рисунок</item>
+        <item quantity="few">%d рисунка</item>
+        <item quantity="many">%d рисунков</item>
+        <item quantity="other">%d рисунка</item>
+    </plurals>
+    <string name="saipen_recap_pic_hint">Удерживайте картинку, чтобы скрыть её из итогов.</string>
+    <string name="saipen_recap_pic_hide_q">Скрыть эту картинку?</string>
+    <string name="saipen_recap_pic_hide_body">Она больше не появится ни в одних итогах, а её сохранённая копия удалится. Сам рисунок не трогаем.</string>
+    <string name="saipen_recap_pic_hide">Скрыть</string>
 </resources>

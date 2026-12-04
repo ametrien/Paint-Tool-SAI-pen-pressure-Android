@@ -104,4 +104,27 @@
     <string name="saipen_recap_to">To</string>
     <string name="saipen_recap_next">Next</string>
     <string name="saipen_recap_make">Make it</string>
+
+    <!-- pictures for recaps (PictureDiary): only after a yes -->
+    <string name="saipen_recap_pics_q">Pictures in your recaps?</string>
+    <string name="saipen_recap_pics_body">SAI Pen can keep a small picture of each drawing you work on, so your recaps can still show it after you move or delete the file.\n\nThe pictures stay on this device, in SAI Pen\'s own folder. They are never uploaded or sent anywhere.\n\nYou can turn this off any time under More › Recaps, and the pictures are deleted then.</string>
+    <string name="saipen_recap_pics_yes">Keep pictures</string>
+    <string name="saipen_recap_pics_no">No, thanks</string>
+    <string name="saipen_recap_pics_switch">Keep small pictures for recaps</string>
+    <string name="saipen_recap_pics_switch_sub">Only on this device, never sent anywhere. Recaps can show a drawing even after you move or delete it.</string>
+    <string name="saipen_recap_pics_off_q">Turn off pictures?</string>
+    <plurals name="saipen_recap_pics_off_body">
+        <item quantity="one">The %d saved picture is deleted, and the pictures in your kept recaps too. Your drawings, stats and recaps stay.</item>
+        <item quantity="other">The %d saved pictures are deleted, and the pictures in your kept recaps too. Your drawings, stats and recaps stay.</item>
+    </plurals>
+    <string name="saipen_recap_pics_off">Turn off and delete</string>
+    <string name="saipen_recap_mosaic">Everything you drew on</string>
+    <plurals name="saipen_recap_mosaic_sub">
+        <item quantity="one">%d drawing</item>
+        <item quantity="other">%d drawings</item>
+    </plurals>
+    <string name="saipen_recap_pic_hint">Hold a picture to hide it from recaps.</string>
+    <string name="saipen_recap_pic_hide_q">Hide this picture?</string>
+    <string name="saipen_recap_pic_hide_body">It won\'t show in any recap again, and its saved copy is deleted. The drawing itself isn\'t touched.</string>
+    <string name="saipen_recap_pic_hide">Hide</string>
 </resources>

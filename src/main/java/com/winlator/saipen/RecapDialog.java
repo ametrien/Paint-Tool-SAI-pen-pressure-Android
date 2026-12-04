@@ -53,13 +53,21 @@ final class RecapDialog {
     /** Keeps a recap made by hand in Your recaps; `done` runs on the screen's thread. */
     interface Keeper { void keep(Recap r, Runnable done); }
 
+    /** "Hide this picture": the drawing whose first stroke was `first`, in every recap. */
+    interface Hider { void hide(long first); }
+
     static final int BG = 0xFF1B1E21, BG_TOP = 0xFF0B3D5E, SURFACE = 0xFF2D3238, TEXT = 0xFFFAFAFA,
                      TEXT2 = 0xFFB4BCC4, ACCENT = 0xFF0288D1, ACCENT_LIGHT = 0xFF4FC3F7;
 
     private final Activity a;
     private final Recap r;
-    private final Bitmap cover;
+    /** The drawings' pictures by first stroke (Recap.Pic); hidden ones taken out. */
+    private final java.util.Map<Long, Bitmap> pics;
+    /** The top drawing's picture of a recap kept before pictures were asked about. */
+    private Bitmap legacyCover;
     private Keeper keeper;
+    private final Hider hider;
+    private final Runnable closed;
     private final Locale loc;
     private final float dp;
     private final List<Supplier<View>> cards = new ArrayList<>();
@@ -69,15 +77,20 @@ final class RecapDialog {
     private int at;
     private float downX;
 
-    static void show(Activity a, Recap r, Bitmap cover, Keeper keeper) {
-        new RecapDialog(a, r, cover, keeper).open();
+    static void show(Activity a, Recap r, java.util.Map<Long, Bitmap> pics, Bitmap legacyCover,
+                     Keeper keeper, Hider hider, Runnable closed) {
+        new RecapDialog(a, r, pics, legacyCover, keeper, hider, closed).open();
     }
 
-    private RecapDialog(Activity a, Recap r, Bitmap cover, Keeper keeper) {
+    private RecapDialog(Activity a, Recap r, java.util.Map<Long, Bitmap> pics, Bitmap legacyCover,
+                        Keeper keeper, Hider hider, Runnable closed) {
         this.a = a;
         this.r = r;
-        this.cover = cover;
+        this.pics = new java.util.HashMap<>(pics == null ? java.util.Collections.emptyMap() : pics);
+        this.legacyCover = legacyCover;
         this.keeper = keeper;
+        this.hider = hider;
+        this.closed = closed;
         loc = locale(a);
         dp = a.getResources().getDisplayMetrics().density;
     }
@@ -108,6 +121,7 @@ final class RecapDialog {
         root.addView(top, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
 
         dialog.setContentView(root);
+        if (closed != null) dialog.setOnDismissListener(d -> closed.run());
         show(0);
         dialog.show();
     }
@@ -160,6 +174,7 @@ final class RecapDialog {
         if (!r.isShort() && r.when != null) cards.add(this::whenCard);
         if (!r.isShort() && r.bars.size() >= 2) cards.add(this::barsCard);
         if (!r.isShort() && r.top.size() >= 2) cards.add(this::topListCard);
+        if (mosaicCount() >= MOSAIC_MIN) cards.add(this::mosaicCard);
         if (!r.isShort() && (r.newDrawings > 0 || r.timelapseDrawings > 0)) cards.add(this::newCard);
         if (!r.isShort() && r.brushesInSai != null && sum(r.brushesInSai) > 0) cards.add(this::collectionCard);
         cards.add(() -> summary(false));
@@ -207,6 +222,7 @@ final class RecapDialog {
         LinearLayout c = column();
         c.addView(label(a.getString(r.kind == Recap.Kind.MONTH ? R.string.saipen_recap_top_month
             : r.kind == Recap.Kind.YEAR ? R.string.saipen_recap_top_year : R.string.saipen_recap_top_other)));
+        Bitmap cover = cover();
         if (cover != null) {
             ImageView img = new ImageView(a);
             img.setImageBitmap(cover);
@@ -215,6 +231,7 @@ final class RecapDialog {
             img.setMaxHeight(dp(260));
             img.setBackground(round(0xFF000000, 14));
             img.setClipToOutline(true);
+            hideOnLongPress(img, r.firstOf(t.key));
             c.addView(img, mt(16));
         }
         TextView name = big(t.name, 34);
@@ -369,6 +386,7 @@ final class RecapDialog {
         LinearLayout c = column();
         c.addView(label(a.getString(R.string.saipen_recap_subtitle)));
         c.addView(big(title(a, r), 30), mt(6));
+        Bitmap cover = cover();
         if (cover != null && forShare) {
             ImageView img = new ImageView(a);
             img.setImageBitmap(cover);
@@ -435,6 +453,109 @@ final class RecapDialog {
         c.addView(buttons, mt(24));
         c.addView(note(a.getString(R.string.saipen_recap_private)), mt(16));
         return c;
+    }
+
+    /* ---- pictures ---- */
+
+    /** A mosaic needs at least this many pictures. */
+    static final int MOSAIC_MIN = 3;
+
+    /** The top drawing's picture, or null. */
+    private Bitmap cover() {
+        if (r.top.isEmpty()) return null;
+        long first = r.firstOf(r.top.get(0).key);
+        Bitmap b = first > 0 ? pics.get(first) : null;
+        return b != null ? b : legacyCover;
+    }
+
+    private int mosaicCount() {
+        int n = 0;
+        for (Recap.Pic p : r.pics) if (pics.containsKey(p.first)) n++;
+        return n;
+    }
+
+    /** Every drawing worked on that has a picture, most time first, as a grid. */
+    private View mosaicCard() {
+        LinearLayout c = column();
+        c.addView(label(a.getString(R.string.saipen_recap_mosaic)));
+        List<Recap.Pic> shown = new ArrayList<>();
+        for (Recap.Pic p : r.pics) if (pics.containsKey(p.first)) shown.add(p);
+        int cols = shown.size() <= 4 ? 2 : shown.size() <= 9 ? 3 : 4;
+        int gap = dp(6);
+        LinearLayout row = null;
+        for (int i = 0; i < shown.size(); i++) {
+            if (i % cols == 0) {
+                row = new LinearLayout(a);
+                c.addView(row, full(i == 0 ? 16 : 0));
+            }
+            ImageView img = new ImageView(a);
+            img.setImageBitmap(pics.get(shown.get(i).first));
+            img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            img.setBackground(round(0xFF000000, 10));
+            img.setClipToOutline(true);
+            img.setContentDescription(nameOf(shown.get(i).key));
+            hideOnLongPress(img, shown.get(i).first);
+            SquareFrame sq = new SquareFrame(a);
+            sq.addView(img, new FrameLayout.LayoutParams(-1, -1));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
+            lp.setMargins(gap / 2, gap / 2, gap / 2, gap / 2);
+            row.addView(sq, lp);
+        }
+        /* the last row's empty places, so the squares stay the same size */
+        if (row != null) for (int k = shown.size() % cols; k != 0 && k < cols; k++)
+            row.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1f));
+        c.addView(sub(a.getResources().getQuantityString(R.plurals.saipen_recap_mosaic_sub, r.drawingsWorkedOn, r.drawingsWorkedOn)), mt(12));
+        c.addView(note(a.getString(R.string.saipen_recap_pic_hint)), mt(10));
+        return c;
+    }
+
+    private static String nameOf(String key) {
+        String n = key.replace('\\', '/');
+        n = n.substring(n.lastIndexOf('/') + 1);
+        int dot = n.lastIndexOf('.');
+        return dot > 0 ? n.substring(0, dot) : n;
+    }
+
+    /** A long press offers "Hide this picture"; the drawing itself is not touched. */
+    private void hideOnLongPress(View v, long first) {
+        if (hider == null || first <= 0) return;
+        /* a long-clickable view takes the taps too: they still go back or on, as on the page */
+        float[] rawX = {0};
+        v.setOnTouchListener((x, e) -> {
+            if (e.getAction() == MotionEvent.ACTION_DOWN) rawX[0] = e.getRawX();
+            return false;
+        });
+        v.setOnClickListener(x -> {
+            if (rawX[0] < a.getResources().getDisplayMetrics().widthPixels / 3f) show(at - 1);
+            else if (at < cards.size() - 1) show(at + 1);
+        });
+        v.setOnLongClickListener(x -> {
+            new android.app.AlertDialog.Builder(a, SaiLauncherActivity.DIALOG_THEME)
+                .setTitle(R.string.saipen_recap_pic_hide_q)
+                .setMessage(R.string.saipen_recap_pic_hide_body)
+                .setPositiveButton(R.string.saipen_recap_pic_hide, (d, w) -> {
+                    hider.hide(first);
+                    pics.remove(first);
+                    if (r.firstOf(r.top.isEmpty() ? "" : r.top.get(0).key) == first) legacyCover = null;
+                    int was = at;
+                    plan();
+                    show(Math.min(was, cards.size() - 1));
+                })
+                .setNegativeButton(android.R.string.cancel, null).show();
+            return true;
+        });
+    }
+
+    /** A box as tall as it is wide: one place in the mosaic. */
+    private static final class SquareFrame extends FrameLayout {
+        SquareFrame(android.content.Context c) {
+            super(c);
+        }
+
+        @Override
+        protected void onMeasure(int w, int h) {
+            super.onMeasure(w, w);
+        }
     }
 
     /* ---- share: a story-sized picture of the last card ---- */

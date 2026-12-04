@@ -46,7 +46,6 @@ final class Recaps {
     static final String PREF_MONTHLY = "recap_monthly", PREF_YEARLY = "recap_yearly",
                         PREF_MONTH_CHECKED = "recap_month_checked", PREF_YEAR_CHECKED = "recap_year_checked",
                         PREF_CARD = "recap_card", PREF_CARD_CLOSED = "recap_card_closed";
-    static final int COVER_PX = 540;
 
     /** Everything RecapBuilder needs, read from the files (not on the screen's thread). */
     static RecapBuilder.Sources sources(Context c) {
@@ -115,11 +114,11 @@ final class Recaps {
         return r;
     }
 
-    /** Saves a recap and its cover; `card` makes it the start screen's card. */
+    /** Saves a recap and, with pictures on, its pictures; `card` makes it the start screen's card. */
     private static void keep(Context c, SharedPreferences prefs, RecapStore store, Recap r, boolean card) {
         r.madeAt = System.currentTimeMillis();
         if (!store.save(r)) return;
-        saveCover(c, prefs, store, r);
+        if (picturesOn(prefs)) savePics(store, r, livePictures(c, prefs, r));
         if (card) prefs.edit().putString(PREF_CARD, r.id()).apply();
     }
 
@@ -128,7 +127,45 @@ final class Recaps {
         prefs.edit().putString(PREF_CARD_CLOSED, r.id()).apply();
     }
 
-    /* ---- the top drawing's picture ---- */
+    /* ---- pictures (PictureDiary): only after a yes ---- */
+
+    /** "on" or "off"; missing: not asked yet. */
+    static final String PREF_PICTURES = "recap_pictures";
+    /** The top drawing's picture; the mosaic's are smaller. */
+    static final int COVER_PX = 540, PIC_PX = 360;
+
+    /** Pictures are made on their own thread, only while SAI Pen's screen
+     *  is shown (never while SAI draws, as BrowseThumbs): paused stops them. */
+    private static final java.util.concurrent.ExecutorService DIARY = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "saipen-pictures");
+        t.setPriority(Thread.MIN_PRIORITY);
+        return t;
+    });
+    private static volatile boolean diaryPaused;
+
+    /** SAI Pen's screen is shown: pictures for the drawings drawn on since. */
+    static void resumeDiary(Context c, SharedPreferences prefs) {
+        diaryPaused = false;
+        if (!picturesOn(prefs)) return;
+        Context app = c.getApplicationContext();
+        DIARY.execute(() -> {
+            try {
+                updateDiary(app, prefs);
+            }
+            catch (RuntimeException e) {
+                Log.w(TAG, "pictures: not made", e);
+            }
+        });
+    }
+
+    /** SAI Pen's screen is hidden (SAI may be drawing): no pictures now. */
+    static void pauseDiary() {
+        diaryPaused = true;
+    }
+
+    static boolean picturesOn(SharedPreferences prefs) {
+        return "on".equals(prefs.getString(PREF_PICTURES, null));
+    }
 
     private static File fileOf(SharedPreferences prefs, String key) {
         if (CanvasTime.isOutside(key)) {
@@ -138,37 +175,178 @@ final class Recaps {
         return new File(SaiPenSetup.drawingsFolder(), key);
     }
 
-    private static Bitmap freshCover(SharedPreferences prefs, Recap r) {
-        if (r.top.isEmpty()) return null;
-        File f = fileOf(prefs, r.top.get(0).key);
-        return f == null || !f.isFile() ? null : SaiLauncherActivity.thumbnail(f, COVER_PX);
+    /**
+     * Keeps the pictures up to date (not on the screen's thread): for each
+     * drawing drawn on since its picture was made, a new small one from its
+     * file. Only with pictures on; a drawing whose file is gone keeps the
+     * picture it has.
+     */
+    private static void updateDiary(Context c, SharedPreferences prefs) {
+        if (!picturesOn(prefs)) return;
+        PictureDiary diary = new PictureDiary(c.getFilesDir());
+        Map<String, CanvasTime.Canvas> canvases;
+        try {
+            canvases = CanvasTime.load(new File(c.getFilesDir(), CanvasTime.FILE)).all();
+        }
+        catch (RuntimeException e) {
+            Log.w(TAG, "pictures: no time per drawing", e);
+            return;
+        }
+        int made = 0;
+        for (String key : diary.due(canvases, Integer.MAX_VALUE)) {
+            if (made >= PictureDiary.PER_RUN || diaryPaused || !picturesOn(prefs)) break;
+            long first = canvases.get(key).first;
+            File f = fileOf(prefs, key);
+            if (f == null || !f.isFile()) continue;
+            File pic = diary.picture(first);
+            if (pic.isFile() && f.lastModified() <= pic.lastModified()) {
+                pic.setLastModified(System.currentTimeMillis());   /* not saved since: the picture is still right */
+                continue;
+            }
+            Bitmap b = SaiLauncherActivity.thumbnail(f, PIC_PX);
+            if (b == null) continue;
+            if (writeJpeg(b, diary.temp(first), pic)) made++;
+            b.recycle();
+        }
     }
 
-    private static void saveCover(Context c, SharedPreferences prefs, RecapStore store, Recap r) {
-        Bitmap b = freshCover(prefs, r);
-        if (b == null) return;
-        try (FileOutputStream os = new FileOutputStream(store.cover(r.id()))) {
-            b.compress(Bitmap.CompressFormat.PNG, 100, os);
+    private static boolean writeJpeg(Bitmap b, File tmp, File to) {
+        try (FileOutputStream os = new FileOutputStream(tmp)) {
+            b.compress(Bitmap.CompressFormat.JPEG, 85, os);
         }
         catch (IOException e) {
-            Log.w(TAG, "recap: cover not saved", e);
+            tmp.delete();
+            Log.w(TAG, "pictures: not saved", e);
+            return false;
+        }
+        if (tmp.renameTo(to)) return true;
+        tmp.delete();
+        return false;
+    }
+
+    /**
+     * The recap's pictures, by first stroke, from what is there now: the
+     * drawing's file if it is still there, else (pictures on) its saved
+     * picture. Hidden ones never.
+     */
+    private static Map<Long, Bitmap> livePictures(Context c, SharedPreferences prefs, Recap r) {
+        Map<Long, Bitmap> out = new HashMap<>();
+        PictureDiary diary = new PictureDiary(c.getFilesDir());
+        java.util.Set<Long> hidden = diary.hidden();
+        boolean on = picturesOn(prefs);
+        String topKey = r.top.isEmpty() ? null : r.top.get(0).key;
+        for (Recap.Pic p : r.pics) {
+            if (hidden.contains(p.first) || out.containsKey(p.first)) continue;
+            Bitmap b = null;
+            File f = fileOf(prefs, p.key);
+            if (f != null && f.isFile()) b = SaiLauncherActivity.thumbnail(f, p.key.equals(topKey) ? COVER_PX : PIC_PX);
+            if (b == null && on && diary.has(p.first)) b = BitmapFactory.decodeFile(diary.picture(p.first).getPath());
+            if (b != null) out.put(p.first, b);
+        }
+        return out;
+    }
+
+    private static void savePics(RecapStore store, Recap r, Map<Long, Bitmap> pics) {
+        for (Map.Entry<Long, Bitmap> e : pics.entrySet()) {
+            File to = store.pic(r.id(), e.getKey());
+            writeJpeg(e.getValue(), new File(to.getPath() + ".new"), to);
         }
     }
 
-    private static Bitmap savedCover(RecapStore store, Recap r) {
+    /** A kept recap's pictures: its own copies (pictures on), and for the
+     *  rest whatever is there now. */
+    private static Map<Long, Bitmap> keptPictures(Context c, SharedPreferences prefs, RecapStore store, Recap r) {
+        Map<Long, Bitmap> out = new HashMap<>();
+        java.util.Set<Long> hidden = new PictureDiary(c.getFilesDir()).hidden();
+        if (picturesOn(prefs)) {
+            for (Recap.Pic p : r.pics) {
+                File f = store.pic(r.id(), p.first);
+                if (hidden.contains(p.first) || !f.isFile()) continue;
+                Bitmap b = BitmapFactory.decodeFile(f.getPath());
+                if (b != null) out.put(p.first, b);
+            }
+        }
+        for (Map.Entry<Long, Bitmap> e : livePictures(c, prefs, r).entrySet()) out.putIfAbsent(e.getKey(), e.getValue());
+        return out;
+    }
+
+    /** A recap kept before pictures were asked about: its top drawing's picture. */
+    private static Bitmap legacyCover(SharedPreferences prefs, RecapStore store, Recap r) {
         File f = store.cover(r.id());
-        return f.isFile() ? BitmapFactory.decodeFile(f.getPath()) : null;
+        return picturesOn(prefs) && f.isFile() ? BitmapFactory.decodeFile(f.getPath()) : null;
+    }
+
+    /** "Hide this picture" in a recap: from now on, in every recap. */
+    static RecapDialog.Hider hider(Context c, Executor worker) {
+        PictureDiary diary = new PictureDiary(c.getFilesDir());
+        RecapStore store = new RecapStore(c.getFilesDir());
+        return first -> DIARY.execute(() -> {
+            diary.hide(first);
+            store.deletePics(first);
+        });
+    }
+
+    /** Turns pictures on (after the yes) and makes the first ones. */
+    static void picturesYes(Context c, SharedPreferences prefs, Executor worker) {
+        prefs.edit().putString(PREF_PICTURES, "on").apply();
+        resumeDiary(c, prefs);
+    }
+
+    /** Turns pictures off and deletes every one of them. */
+    static void picturesNo(Context c, SharedPreferences prefs, Executor worker) {
+        prefs.edit().putString(PREF_PICTURES, "off").apply();
+        DIARY.execute(() -> {
+            new PictureDiary(c.getFilesDir()).clear();
+            new RecapStore(c.getFilesDir()).deleteAllPics();
+        });
+    }
+
+    /**
+     * The question, asked once after the first recap someone watches (or
+     * from More's switch): may SAI Pen keep small pictures of their
+     * drawings? Plainly said that they stay on the device. `answered` gets
+     * true for yes, false for no, null for neither (dialog closed).
+     */
+    static void askPictures(Activity a, SharedPreferences prefs, Executor worker, java.util.function.Consumer<Boolean> answered) {
+        boolean[] done = {false};
+        new AlertDialog.Builder(a, SaiLauncherActivity.DIALOG_THEME)
+            .setTitle(R.string.saipen_recap_pics_q)
+            .setMessage(R.string.saipen_recap_pics_body)
+            .setPositiveButton(R.string.saipen_recap_pics_yes, (d, w) -> {
+                done[0] = true;
+                picturesYes(a, prefs, worker);
+                if (answered != null) answered.accept(true);
+            })
+            .setNegativeButton(R.string.saipen_recap_pics_no, (d, w) -> {
+                done[0] = true;
+                prefs.edit().putString(PREF_PICTURES, "off").apply();
+                if (answered != null) answered.accept(false);
+            })
+            .setOnDismissListener(d -> {
+                if (!done[0] && answered != null) answered.accept(null);
+            })
+            .show();
+    }
+
+    /** After a recap closes: the question, once, if never asked. */
+    private static Runnable afterClose(Activity a, SharedPreferences prefs, Executor worker) {
+        return () -> {
+            if (a.isFinishing() || prefs.contains(PREF_PICTURES)) return;
+            askPictures(a, prefs, worker, null);
+        };
     }
 
     /* ---- opening one ---- */
 
-    /** A kept recap, with its saved cover. */
-    static void open(Activity a, Executor worker, Handler ui, Recap r) {
+    /** A kept recap, with its pictures. */
+    static void open(Activity a, SharedPreferences prefs, Executor worker, Handler ui, Recap r) {
         RecapStore store = new RecapStore(a.getFilesDir());
         worker.execute(() -> {
-            Bitmap cover = savedCover(store, r);
+            Map<Long, Bitmap> pics = keptPictures(a, prefs, store, r);
+            Bitmap legacy = legacyCover(prefs, store, r);
             ui.post(() -> {
-                if (!a.isFinishing()) RecapDialog.show(a, r, cover, null);
+                if (!a.isFinishing())
+                    RecapDialog.show(a, r, pics, legacy, null, hider(a, worker), afterClose(a, prefs, worker));
             });
         });
     }
@@ -236,7 +414,7 @@ final class Recaps {
         worker.execute(() -> {
             Recap r = RecapBuilder.build(s, kind, from, to);
             r.madeAt = System.currentTimeMillis();
-            Bitmap cover = freshCover(prefs, r);
+            Map<Long, Bitmap> pics = livePictures(a, prefs, r);
             ui.post(() -> {
                 if (a.isFinishing()) return;
                 RecapDialog.Keeper keeper = r.isEmpty() ? null : (rec, done) -> worker.execute(() -> {
@@ -244,24 +422,24 @@ final class Recaps {
                     keep(a, prefs, store, rec, false);
                     ui.post(done);
                 });
-                RecapDialog.show(a, r, cover, keeper);
+                RecapDialog.show(a, r, pics, null, keeper, hider(a, worker), afterClose(a, prefs, worker));
             });
         });
     }
 
     /* ---- Stats > Your recaps ---- */
 
-    static void showList(Activity a, Executor worker, Handler ui) {
+    static void showList(Activity a, SharedPreferences prefs, Executor worker, Handler ui) {
         RecapStore store = new RecapStore(a.getFilesDir());
         worker.execute(() -> {
             List<Recap> list = store.list();
             ui.post(() -> {
-                if (!a.isFinishing()) listDialog(a, worker, ui, store, list);
+                if (!a.isFinishing()) listDialog(a, prefs, worker, ui, store, list);
             });
         });
     }
 
-    private static void listDialog(Activity a, Executor worker, Handler ui, RecapStore store, List<Recap> list) {
+    private static void listDialog(Activity a, SharedPreferences prefs, Executor worker, Handler ui, RecapStore store, List<Recap> list) {
         float dp = a.getResources().getDisplayMetrics().density;
         Dialog dialog = new Dialog(a, android.R.style.Theme_DeviceDefault_NoActionBar);
         ScrollView scroll = new ScrollView(a);
@@ -303,7 +481,7 @@ final class Recaps {
             s.setMaxLines(1);
             s.setEllipsize(TextUtils.TruncateAt.END);
             row.addView(s);
-            row.setOnClickListener(v -> open(a, worker, ui, r));
+            row.setOnClickListener(v -> open(a, prefs, worker, ui, r));
             row.setOnLongClickListener(v -> {
                 new AlertDialog.Builder(a, SaiLauncherActivity.DIALOG_THEME).setTitle(RecapDialog.title(a, r))
                     .setMessage(R.string.saipen_recap_delete_q)

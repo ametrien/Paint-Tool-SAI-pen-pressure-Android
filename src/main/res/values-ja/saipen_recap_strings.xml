@@ -91,4 +91,25 @@
     <string name="saipen_recap_to">終了日</string>
     <string name="saipen_recap_next">次へ</string>
     <string name="saipen_recap_make">作る</string>
+
+    <!-- pictures for recaps (PictureDiary): only after a yes -->
+    <string name="saipen_recap_pics_q">まとめに絵の画像を使いますか？</string>
+    <string name="saipen_recap_pics_body">SAI Pen は、描いた絵ごとに小さな画像を保存できます。ファイルを移動したり削除したりしても、まとめにその絵を表示できます。\n\n画像はこの端末の SAI Pen 専用フォルダーにだけ保存されます。どこにもアップロード・送信されません。\n\n「その他 › まとめ」でいつでもオフにでき、そのとき画像は削除されます。</string>
+    <string name="saipen_recap_pics_yes">画像を保存する</string>
+    <string name="saipen_recap_pics_no">保存しない</string>
+    <string name="saipen_recap_pics_switch">まとめ用に小さな画像を保存</string>
+    <string name="saipen_recap_pics_switch_sub">この端末の中だけで、どこにも送られません。絵を移動・削除しても、まとめに表示できます。</string>
+    <string name="saipen_recap_pics_off_q">画像をオフにしますか？</string>
+    <plurals name="saipen_recap_pics_off_body">
+        <item quantity="other">保存した画像 %d 枚と、保存したまとめの中の画像が削除されます。絵・統計・まとめはそのまま残ります。</item>
+    </plurals>
+    <string name="saipen_recap_pics_off">オフにして削除</string>
+    <string name="saipen_recap_mosaic">描いた絵ぜんぶ</string>
+    <plurals name="saipen_recap_mosaic_sub">
+        <item quantity="other">%d 枚の絵</item>
+    </plurals>
+    <string name="saipen_recap_pic_hint">画像を長押しすると、まとめから非表示にできます。</string>
+    <string name="saipen_recap_pic_hide_q">この画像を非表示にしますか？</string>
+    <string name="saipen_recap_pic_hide_body">どのまとめにも表示されなくなり、保存した画像も削除されます。絵そのものには触れません。</string>
+    <string name="saipen_recap_pic_hide">非表示</string>
 </resources>
