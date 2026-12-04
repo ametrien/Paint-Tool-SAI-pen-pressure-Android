@@ -547,8 +547,8 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Typing from the tablet\'s keyboard shows in SAI letter by letter again, in every language. Japanese words show as you build them and turn into the one you pick.</item>
-        <item>Stats: the day names under the bars are no longer cut off with a bigger font.</item>
+        <item>SAI Pen in Japanese and Russian. It follows the tablet\'s language; to pick another, open Language on this screen (or Android\'s settings, Apps, SAI Pen, Language).</item>
+        <item>Language: three short rows, one for SAI Pen, one for SAI and one for the font of Japanese text. A tap opens the choice.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->

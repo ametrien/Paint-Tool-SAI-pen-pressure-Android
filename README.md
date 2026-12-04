@@ -291,7 +291,7 @@ screen with the settings.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.6.1</summary>
+> <summary>What's new, 0.4.19 to 0.6.2</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -391,6 +391,9 @@ screen with the settings.
 > - **0.6.1:** Typing from the tablet's keyboard shows in SAI letter by letter again, in every
 >   language (Japanese words too, as you build them). The day names under the Stats bars are no
 >   longer cut off with a bigger font.
+> - **0.6.2:** SAI Pen in Japanese and Russian. It follows the tablet's language, or pick one
+>   on the Language page (or in Android's settings for the app). The Language page is three short
+>   rows now: SAI Pen, SAI, and the font for Japanese text.
 >
 > </details>
 

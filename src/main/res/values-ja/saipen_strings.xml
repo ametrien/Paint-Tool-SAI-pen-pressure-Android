@@ -511,8 +511,8 @@
     <string name="saipen_whats_new_title">SAI Pen %1$s の新機能</string>
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「SAI Pen について」。</string>
     <string-array name="saipen_whats_new">
-        <item>タブレットのキーボードからの入力が、どの言語でも再び1文字ずつ SAI に表示されるようになりました。日本語は変換中の文字が表示され、選んだ候補に変わります。</item>
-        <item>統計：フォントを大きくしても、グラフの下の曜日が切れなくなりました。</item>
+        <item>SAI Pen が日本語とロシア語に対応しました。タブレットの言語に合わせて表示されます。別の言語にするには、この画面の「言語」を開いてください（Android の設定 → アプリ → SAI Pen → 言語 でも変えられます）。</item>
+        <item>「言語」ページ：SAI Pen、SAI、日本語テキストのフォントの3行だけになりました。タップすると選べます。</item>
     </string-array>
     <!-- スタート画面の12個のボタンとそのページ -->
     <string name="saipen_tile_brushes">ブラシ</string>

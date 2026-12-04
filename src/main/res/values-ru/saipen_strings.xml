@@ -520,8 +520,8 @@
     <string name="saipen_whats_new_title">Что нового в SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Все жесты и многое другое: «Ещё», «О SAI Pen» на этом экране.</string>
     <string-array name="saipen_whats_new">
-        <item>Текст с клавиатуры планшета снова появляется в SAI по буквам, на любом языке. Японские слова видны, пока вы их набираете, и меняются на выбранное.</item>
-        <item>Статистика: названия дней под столбиками больше не обрезаются при крупном шрифте.</item>
+        <item>SAI Pen на русском и японском. Язык берётся с планшета; чтобы выбрать другой, откройте «Язык» на этом экране (или настройки Android: Приложения, SAI Pen, Язык).</item>
+        <item>«Язык»: три коротких строки - SAI Pen, SAI и шрифт для японского текста. Нажатие открывает выбор.</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">Кисти</string>
