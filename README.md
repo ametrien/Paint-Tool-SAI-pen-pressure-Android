@@ -975,7 +975,7 @@ What's useful there for SAI:
 |---|---|
 | **Cursor Speed**, **Cursor Size**, **Color** | how the mouse cursor looks and moves |
 | **Move Cursor to Touchpoint** | a finger puts the cursor under itself (on by default in SAI Pen) |
-| **Capture pointer on external mouse** | for a mouse connected to the tablet |
+| **Capture pointer on external mouse** | for a mouse connected to the tablet. Untick it for a Wacom Intuos or another pen tablet plugged in by USB, or its pen does nothing in SAI |
 | **Enable Background Protection** | keeps SAI open when you switch apps (on by default in new versions) |
 | **Enable wakelock when the device is locked** | keeps SAI running while the screen is off |
 | **Box64 Preset** | how SAI's Windows code is run; leave it as it is unless something is slow or breaks |
@@ -1325,8 +1325,14 @@ A new certificate for the device's System ID is all it takes, with the licence y
   fix problems that show up only on other ones.
 - **Will not work: passive styluses** (rubber, mesh or clear disc tips, or an "active" stylus that
   is never paired with the device). Android sees them as a finger, with no pressure.
-- **Does not work yet: a Wacom Intuos plugged in by USB.** The pen does nothing in SAI (tested on
-  a Galaxy S26 Ultra and an Infinix Note 40). I know about it, but it's far down a long backlog.
+- **A Wacom Intuos plugged in by USB works after one setting.** Without it the pen does nothing in
+  SAI. Close SAI first (**File > Exit**), then on SAI Pen's screen tap **More** > **Winlator
+  settings**, tap **☰** > **Settings**, untick **Capture pointer on external mouse** and tap the blue
+  **✓** to save. Close SAI Pen completely (swipe it away from recent apps) and open it again. The
+  pen then draws with pressure (tested on a Galaxy S26 Ultra).
+  **The pad may not match the screen:** on some phones only part of the pad (a corner, about a
+  fifth of it) covers the whole screen. This is Android on the phone, it happens outside SAI too,
+  and the setting doesn't change it.
 
 <details>
 <summary>More: pens without hover, other pens to try</summary>
@@ -1381,6 +1387,7 @@ SAI draws with pressure on all of them (21 models, sorted by company below).
 | Lenovo Yoga Tab Plus Gen 2, Lenovo Precision Pen 3 (active) |  |  | works, no issues so far (same user as the Legion Tab Gen 3) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | Samsung Galaxy Tab S6 Lite (2022), SM-P613, S Pen | 14 | Alpha.2026.10.19 | pen, pressure, gestures, saving with a licence, timelapse: work. Works but feels a little slow (Snapdragon 720G, 4 GB) | the author's |
 | Samsung Galaxy S26 Ultra, S Pen |  | Alpha.2026.10.19 | without a licence: SAI found by itself, starts, the pen draws with pressure. Looks good at sharpness 1080 and 200% scaling | the author's |
+| Samsung Galaxy S26 Ultra, Wacom Intuos (USB) |  | Alpha.2026.10.19 | draws with pressure once *Capture pointer on external mouse* is unticked in Winlator settings (before that the pen did nothing). Only a corner of the pad, about a fifth of it, covers the whole screen: Android does this on the whole phone, not only in SAI | the author's |
 | Samsung Galaxy S24 Ultra, S Pen |  |  | everything works super smooth and fast, SAI loads very quickly, feels just like SAI on Windows. The S Pen's Air actions work too, which is fun | the author's |
 | Samsung Galaxy Tab S9 FE, S Pen and a Wacom One pen |  |  | SAI 2 draws with pressure with both pens. The touch gestures make it do more than SAI on a Surface, the user says | [1](https://x.com/cynthia_koko/status/2125744279566061570) |
 | Samsung Galaxy Tab S9 FE+, S Pen |  | Preview.2026.07.02b | works. Sharpness 1600 with SAI's scaling at 150% looks good. Speed log 20 to 24 ms. Shaped brushes lag on fast strokes, the round one doesn't (SAI's own brush drawing is heavier, reproduced). Bluetooth keyboard works since 0.4.24, shortcuts with Shift too. A second user: SAI restarted after switching apps until *Enable Background Protection* was ticked in Winlator settings, then layout and brushes stayed; a 6000 × 6000 canvas and the vector tools run smoothly. Since 0.4.35 (SAI sees only the fast cores) the brushes that used to lag work much better, by one of them | user 1: [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swod9vn4ohx/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxiltaa3t38/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxrc9i8tzb5/); user 2: [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19szjrilnas5d/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t06t824gqv9/) |
@@ -1400,8 +1407,7 @@ SAI draws with pressure on all of them (21 models, sorted by company below).
 
 | Device and pen | Android | SAI build | Result | Reports |
 |---|---|---|---|---|
-| Samsung Galaxy S26 Ultra, Wacom Intuos (USB) |  |  | the pen does nothing in SAI | the author's |
-| Infinix Note 40, Wacom Intuos (USB) |  |  | the pen does nothing in SAI. ibisPaint on the same phone gets the pen with pressure | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/) |
+| Infinix Note 40, Wacom Intuos (USB) |  |  | the pen does nothing in SAI. ibisPaint on the same phone gets the pen with pressure. Not tried yet with *Capture pointer on external mouse* unticked | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/) |
 
 ### SAI versions
 
