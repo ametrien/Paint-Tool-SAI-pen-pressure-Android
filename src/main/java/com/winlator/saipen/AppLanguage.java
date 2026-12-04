@@ -29,7 +29,7 @@ public final class AppLanguage {
     /** Android 12 and older only: "", or one of CHOICES. */
     static final String PREF = "saipen_app_language";
     /** The languages SAI Pen has, "" first (the device's): as in saipen_locales.xml. */
-    static final String[] CHOICES = {"", "en", "ru", "ja"};
+    static final String[] CHOICES = {"", "en", "ja", "ru"};
 
     private AppLanguage() {}
 

@@ -1588,69 +1588,57 @@
                         </LinearLayout>
                 </LinearLayout>
                 <LinearLayout android:id="@+id/SaiPenPageLanguage" style="@style/SaiPenPage">
-                        <!-- two languages, kept apart so nobody mixes them up:
-                             SAI Pen's own words (AppLanguage), then SAI's menus (SaiLanguage) -->
+                        <!-- three rows, each opens a short list: SAI Pen's own words
+                             (AppLanguage, with the app's icon so it is plainly this
+                             app), SAI's menus (SaiLanguage, the brush: the drawing
+                             program) and the font for Japanese text (FontLink) -->
                         <LinearLayout style="@style/SaiPenCard">
-                            <TextView style="@style/SaiPenLabel" android:text="@string/saipen_lang_app_label" />
-                            <LinearLayout style="@style/SaiPenPageHead">
-                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_lang_app_title" />
-                                <TextView android:id="@+id/SaiPenAppLanguageValue" style="@style/SaiPenRowValue" />
+                            <LinearLayout android:id="@+id/SaiPenAppLanguageRow" style="@style/SaiPenActionRow">
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:layout_marginEnd="14dp"
+                                    android:contentDescription="@null"
+                                    android:src="@mipmap/ic_saipen" />
+                                <LinearLayout style="@style/SaiPenRowText">
+                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_lang_app_title" />
+                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_lang_app_sub" />
+                                </LinearLayout>
+                                <TextView android:id="@+id/SaiPenAppLanguageValue" style="@style/SaiPenRowValue" android:layout_marginStart="12dp" />
+                                <TextView style="@style/SaiPenArrow" />
                             </LinearLayout>
-                            <TextView
-                                style="@style/SaiPenNote"
-                                android:layout_marginTop="0dp"
-                                android:text="@string/saipen_lang_app_note" />
-                            <RadioGroup
-                                android:id="@+id/SaiPenAppLanguage"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical" />
-                            <TextView
-                                android:id="@+id/SaiPenAppLanguageAndroid"
-                                style="@style/SaiPenNote"
-                                android:layout_marginTop="6dp"
-                                android:paddingBottom="8dp"
-                                android:text="@string/saipen_lang_app_android" />
-                        </LinearLayout>
-
-                        <LinearLayout style="@style/SaiPenCard">
-                            <!-- SAI's menu language and the font for Japanese text (SaiLanguage, FontLink) -->
-                            <TextView style="@style/SaiPenLabel" android:text="@string/saipen_lang_sai_label" />
-                            <LinearLayout android:id="@+id/SaiPenLanguageRow" style="@style/SaiPenPageHead">
-                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_lang_sai_title" />
-                                <TextView android:id="@+id/SaiPenLanguageValue" style="@style/SaiPenRowValue" />
+                            <LinearLayout android:id="@+id/SaiPenLanguageRow" style="@style/SaiPenActionRow">
+                                <ImageView
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:layout_marginEnd="14dp"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_saipen_pic_brush" />
+                                <LinearLayout style="@style/SaiPenRowText">
+                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_lang_sai_title" />
+                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_lang_sai_sub" />
+                                </LinearLayout>
+                                <TextView android:id="@+id/SaiPenLanguageValue" style="@style/SaiPenRowValue" android:layout_marginStart="12dp" />
+                                <TextView style="@style/SaiPenArrow" />
                             </LinearLayout>
-
-                            <LinearLayout
-                                android:id="@+id/SaiPenLanguageBody"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:paddingBottom="8dp">
-
+                            <LinearLayout android:id="@+id/SaiPenFontRow" style="@style/SaiPenActionRow">
                                 <TextView
-                                    style="@style/SaiPenNote"
-                                    android:layout_marginTop="0dp"
-                                    android:text="@string/saipen_language" />
-
-                                <RadioGroup
-                                    android:id="@+id/SaiPenLanguage"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="vertical" />
-
-                                <TextView
-                                    style="@style/SaiPenNote"
-                                    android:layout_marginTop="8dp"
-                                    android:text="@string/saipen_font" />
-
-                                <RadioGroup
-                                    android:id="@+id/SaiPenFont"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="vertical" />
+                                    android:layout_width="28dp"
+                                    android:layout_height="28dp"
+                                    android:layout_marginEnd="14dp"
+                                    android:gravity="center"
+                                    android:text="Aa"
+                                    android:textSize="17sp"
+                                    android:fontFamily="sans-serif-medium"
+                                    android:textColor="?attr/colorPrimaryText"
+                                    android:importantForAccessibility="no" />
+                                <LinearLayout style="@style/SaiPenRowText">
+                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_font_title" />
+                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_font_sub" />
+                                </LinearLayout>
+                                <TextView android:id="@+id/SaiPenFontValue" style="@style/SaiPenRowValue" android:layout_marginStart="12dp" />
+                                <TextView style="@style/SaiPenArrow" />
                             </LinearLayout>
-
                         </LinearLayout>
                 </LinearLayout>
                 <LinearLayout android:id="@+id/SaiPenPageMore" style="@style/SaiPenPage">

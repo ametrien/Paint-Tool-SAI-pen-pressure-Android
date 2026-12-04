@@ -4,6 +4,6 @@
      The same list as AppLanguage.CHOICES: add a language to both. -->
 <locale-config xmlns:android="http://schemas.android.com/apk/res/android">
     <locale android:name="en" />
-    <locale android:name="ru" />
     <locale android:name="ja" />
+    <locale android:name="ru" />
 </locale-config>

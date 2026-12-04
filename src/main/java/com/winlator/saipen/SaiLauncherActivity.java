@@ -1241,78 +1241,90 @@ public class SaiLauncherActivity extends AppCompatActivity {
         return SaiLocator.defaultScreenHeight(shortSide);
     }
 
-    /** Language: SAI Pen's own words (AppLanguage) first, then SAI's menus
-     *  (SaiLanguage) and the font for Japanese text (FontLink), saved here
-     *  and put into SAI before it starts (SaiPenSetup). */
+    /** Language: three rows, each opening a short list. SAI Pen's own
+     *  words (AppLanguage), SAI's menus (SaiLanguage) and the font for
+     *  Japanese text (FontLink); SAI's two are saved here and put into SAI
+     *  before it starts (SaiPenSetup). */
     private void setUpLanguage() {
-        setUpAppLanguage();
+        /* SAI Pen: like the device, English, 日本語, Русский (AppLanguage.CHOICES) */
+        TextView appValue = findViewById(R.id.SaiPenAppLanguageValue);
+        String app = AppLanguage.chosen(this);
+        appValue.setText(AppLanguage.nameOf(app.isEmpty() ? AppLanguage.forDevice() : app));
+        findViewById(R.id.SaiPenAppLanguageRow).setOnClickListener(v -> {
+            String now = AppLanguage.chosen(this);
+            String[] tags = AppLanguage.CHOICES;
+            String[] labels = new String[tags.length];
+            int checked = 0;
+            for (int i = 0; i < tags.length; i++) {
+                labels[i] = tags[i].isEmpty()
+                    ? getString(R.string.saipen_language_device, AppLanguage.nameOf(AppLanguage.forDevice()))
+                    : AppLanguage.nameOf(tags[i]);
+                if (tags[i].equals(now)) checked = i;
+            }
+            pickOne(R.string.saipen_lang_app_pick, labels, checked, i -> {
+                if (!tags[i].equals(AppLanguage.chosen(this))) AppLanguage.choose(this, tags[i]);
+            });
+        });
 
-        TextView value = findViewById(R.id.SaiPenLanguageValue);
-        Runnable show = () -> {
+        /* SAI: like the device, English, 日本語 (SAI has only these two) */
+        TextView saiValue = findViewById(R.id.SaiPenLanguageValue);
+        Runnable showSai = () -> {
             String lang = SaiLanguage.target(prefs.getString(SaiLanguage.PREF_CHOICE, null), SaiPenSetup.deviceLanguage());
-            value.setText(SaiLanguage.JA.equals(lang) ? "日本語" : "English");
+            saiValue.setText(SaiLanguage.JA.equals(lang) ? "日本語" : "English");
         };
-        String deviceLang = SaiLanguage.JA.equals(SaiLanguage.forDevice(SaiPenSetup.deviceLanguage())) ? "日本語" : "English";
-        String stored = prefs.getString(SaiLanguage.PREF_CHOICE, SaiLanguage.DEVICE);
-        RadioGroup langs = findViewById(R.id.SaiPenLanguage);
-        String[][] options = {
-            {SaiLanguage.DEVICE, getString(R.string.saipen_language_device, deviceLang)},
-            {SaiLanguage.EN, "English"},
-            {SaiLanguage.JA, "日本語"},
-        };
-        for (String[] o : options) {
-            RadioButton b = new RadioButton(this);
-            b.setText(o[1]);
-            b.setId(View.generateViewId());
-            langs.addView(b);
-            if (o[0].equals(stored) || (!SaiLanguage.isLanguage(stored) && o[0].equals(SaiLanguage.DEVICE))) b.setChecked(true);
-            b.setOnCheckedChangeListener((v, checked) -> {
-                if (!checked) return;
-                prefs.edit().putString(SaiLanguage.PREF_CHOICE, o[0]).apply();
-                show.run();
+        showSai.run();
+        findViewById(R.id.SaiPenLanguageRow).setOnClickListener(v -> {
+            String deviceLang = SaiLanguage.JA.equals(SaiLanguage.forDevice(SaiPenSetup.deviceLanguage())) ? "日本語" : "English";
+            String[] ids = {SaiLanguage.DEVICE, SaiLanguage.EN, SaiLanguage.JA};
+            String[] labels = {getString(R.string.saipen_language_device, deviceLang), "English", "日本語"};
+            String stored = prefs.getString(SaiLanguage.PREF_CHOICE, SaiLanguage.DEVICE);
+            int checked = 0;
+            for (int i = 0; i < ids.length; i++) if (ids[i].equals(stored)) checked = i;
+            pickOne(R.string.saipen_lang_sai_pick, labels, checked, i -> {
+                if (ids[i].equals(prefs.getString(SaiLanguage.PREF_CHOICE, SaiLanguage.DEVICE))) return;
+                prefs.edit().putString(SaiLanguage.PREF_CHOICE, ids[i]).apply();
+                showSai.run();
+                Toast.makeText(this, R.string.saipen_lang_sai_next, Toast.LENGTH_LONG).show();
             });
-        }
-        show.run();
+        });
 
-        RadioGroup fonts = findViewById(R.id.SaiPenFont);
-        String font = prefs.getString(FontLink.PREF_FONT, FontLink.DEFAULT_FONT);
-        java.util.List<String[]> fontOptions = new ArrayList<>();
+        /* the font for Japanese text: the ones this device has, and Off */
+        java.util.List<String[]> fonts = new ArrayList<>();
         for (FontLink.BuiltIn f : FontLink.BUILT_IN) {
-            if (new File(FontLink.SYSTEM_FONTS, f.file).isFile()) fontOptions.add(new String[] {f.id, f.label});
+            if (new File(FontLink.SYSTEM_FONTS, f.file).isFile()) fonts.add(new String[] {f.id, f.label});
         }
-        fontOptions.add(new String[] {FontLink.OFF, getString(R.string.saipen_font_off)});
-        for (String[] o : fontOptions) {
-            RadioButton b = new RadioButton(this);
-            b.setText(o[1]);
-            b.setId(View.generateViewId());
-            fonts.addView(b);
-            if (o[0].equals(font)) b.setChecked(true);
-            b.setOnCheckedChangeListener((v, checked) -> {
-                if (checked) prefs.edit().putString(FontLink.PREF_FONT, o[0]).apply();
+        fonts.add(new String[] {FontLink.OFF, getString(R.string.saipen_font_off_short)});
+        TextView fontValue = findViewById(R.id.SaiPenFontValue);
+        Runnable showFont = () -> {
+            String id = prefs.getString(FontLink.PREF_FONT, FontLink.DEFAULT_FONT);
+            String label = "";
+            for (String[] f : fonts) if (f[0].equals(id)) label = f[1];
+            fontValue.setText(label);
+        };
+        showFont.run();
+        findViewById(R.id.SaiPenFontRow).setOnClickListener(v -> {
+            String id = prefs.getString(FontLink.PREF_FONT, FontLink.DEFAULT_FONT);
+            String[] labels = new String[fonts.size()];
+            int checked = 0;
+            for (int i = 0; i < labels.length; i++) {
+                String[] f = fonts.get(i);
+                labels[i] = f[0].equals(FontLink.OFF) ? getString(R.string.saipen_font_off) : f[1];
+                if (f[0].equals(id)) checked = i;
+            }
+            pickOne(R.string.saipen_font_title, labels, checked, i -> {
+                prefs.edit().putString(FontLink.PREF_FONT, fonts.get(i)[0]).apply();
+                showFont.run();
             });
-        }
+        });
     }
 
-    /** SAI Pen's language: the device's, or one SAI Pen has. On Android 13+
-     *  the same choice as Android's own per-app language setting. */
-    private void setUpAppLanguage() {
-        String current = AppLanguage.chosen(this);
-        ((TextView) findViewById(R.id.SaiPenAppLanguageValue)).setText(
-            AppLanguage.nameOf(current.isEmpty() ? AppLanguage.forDevice() : current));
-        findViewById(R.id.SaiPenAppLanguageAndroid).setVisibility(
-            android.os.Build.VERSION.SDK_INT >= 33 ? View.VISIBLE : View.GONE);
-        RadioGroup group = findViewById(R.id.SaiPenAppLanguage);
-        for (String tag : AppLanguage.CHOICES) {
-            RadioButton b = new RadioButton(this);
-            b.setText(tag.isEmpty() ? getString(R.string.saipen_language_device, AppLanguage.nameOf(AppLanguage.forDevice()))
-                                    : AppLanguage.nameOf(tag));
-            b.setId(View.generateViewId());
-            group.addView(b);
-            if (tag.equals(current)) b.setChecked(true);
-            b.setOnCheckedChangeListener((v, checked) -> {
-                if (checked && !tag.equals(AppLanguage.chosen(this))) AppLanguage.choose(this, tag);
-            });
-        }
+    /** A short list to choose one from; a tap chooses and closes it. */
+    private void pickOne(int title, String[] labels, int checked, java.util.function.IntConsumer picked) {
+        new AlertDialog.Builder(this, DIALOG_THEME)
+            .setTitle(title)
+            .setSingleChoiceItems(labels, checked, (d, i) -> { d.dismiss(); picked.accept(i); })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
     }
 
     /** Sharpness: one choice per height the display allows. */

@@ -50,7 +50,7 @@
     <string name="saipen_licence_q_without">Без лицензии</string>
     <string name="saipen_licence_none_found">В «Загрузках» и в папке SAI нет файла лицензии (sai*.slc). Как его получить: запусти SAI, меню Other, System ID, и скачай сертификат для этого System ID на сайте SYSTEMAX.</string>
     <string name="saipen_licence_found">Найдена лицензия SAI %1$s в папке %2$s, она используется</string>
-    <string name="saipen_autostart">Сразу запускать SAI, когда открывается SAI Pen</string>
+    <string name="saipen_autostart">Сразу запускать SAI при старте SAI Pen</string>
     <string name="saipen_licence_q_later">Позже</string>
     <string name="saipen_own_id_title">System ID этого устройства</string>
     <string name="saipen_own_id_text">У SAI на этом устройстве свой System ID, поэтому сертификат лицензии для другого компьютера или устройства здесь не подойдёт. Покупать SAI заново не нужно:\n\n1. Запусти SAI и открой Other, System ID.\n2. На сайте SYSTEMAX введи номер лицензии, пароль и этот System ID и скачай сертификат (sai….slc).\n3. Оставь его в «Загрузках»: при следующем запуске SAI Pen сам скопирует его в SAI. Он читает только этот файл и никуда ничего не отправляет.\n\nSAI Pen переустановлен на этом же устройстве? System ID остаётся прежним: выбери прежний сертификат кнопкой «Выбрать файл».</string>
@@ -279,10 +279,7 @@
         <item quantity="many">%d кадров</item>
         <item quantity="other">%d кадра</item>
     </plurals>
-    <string name="saipen_language_title">Язык</string>
-    <string name="saipen_language">Слова внутри самого SAI: его меню и окна. В SAI есть только английский и японский. Применится при следующем запуске SAI.</string>
     <string name="saipen_language_device">Как на устройстве (%1$s)</string>
-    <string name="saipen_font">Шрифт для японского, китайского и корейского текста (названия слоёв, файлов, японское меню). Шрифты, которые есть в Android, ничего не скачивается. Инструмент «Текст» в SAI берёт свои шрифты.</string>
     <string name="saipen_font_off">Выкл. (как у Wine, квадратики)</string>
     <!-- памятка (CheatSheetDialog) -->
     <string name="saipen_cheat_link">О SAI Pen: жесты и куда сохранять рисунки</string>
@@ -641,11 +638,15 @@
     <string name="saipen_report_copy">Копировать</string>
     <string name="saipen_report_copied">Скопировано. Вставьте это в своё сообщение.</string>
 
-    <!-- страница «Язык»: слова самого SAI Pen (AppLanguage) и меню SAI, отдельно -->
-    <string name="saipen_lang_app_label">SAI Pen · это приложение</string>
-    <string name="saipen_lang_app_title">Язык SAI Pen</string>
-    <string name="saipen_lang_app_note">Слова самого SAI Pen: этот экран, а также его клавиши, настройки и подсказки поверх SAI. Меню самого SAI настраиваются ниже.</string>
-    <string name="saipen_lang_app_android">Это тот же выбор, что в Android: Настройки › Приложения › SAI Pen › Язык.</string>
-    <string name="saipen_lang_sai_label">SAI · программа для рисования</string>
-    <string name="saipen_lang_sai_title">Язык SAI</string>
+    <!-- страница «Язык»: три строки, каждая открывает короткий список (AppLanguage, SaiLanguage, FontLink) -->
+    <string name="saipen_lang_app_title">SAI Pen</string>
+    <string name="saipen_lang_app_sub">Это приложение: его экраны и клавиши поверх SAI</string>
+    <string name="saipen_lang_app_pick">Язык SAI Pen</string>
+    <string name="saipen_lang_sai_title">SAI</string>
+    <string name="saipen_lang_sai_sub">Программа для рисования: её меню и окна</string>
+    <string name="saipen_lang_sai_pick">Язык SAI</string>
+    <string name="saipen_lang_sai_next">Язык SAI сменится при следующем запуске SAI.</string>
+    <string name="saipen_font_title">Шрифт для японского текста</string>
+    <string name="saipen_font_sub">Названия слоёв и файлов, японские меню в SAI</string>
+    <string name="saipen_font_off_short">Выкл.</string>
 </resources>
