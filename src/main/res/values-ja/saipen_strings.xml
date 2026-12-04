@@ -219,6 +219,10 @@
     <string name="saipen_stats_min">%d 分</string>
     <string name="saipen_stats_h">%d 時間</string>
     <string name="saipen_stats_h_min">%1$d 時間 %2$d 分</string>
+    <!-- above each of the seven bars on the start screen: two short lines when there are hours -->
+    <string name="saipen_bar_min">%d分</string>
+    <string name="saipen_bar_h">%d時間</string>
+    <string name="saipen_bar_h_min">%1$d時間\n%2$d分</string>
     <string name="saipen_stats_under_minute">1分未満</string>
     <string name="saipen_open_stats">統計</string>
     <string name="saipen_stats_exported">描画の統計を保存しました</string>

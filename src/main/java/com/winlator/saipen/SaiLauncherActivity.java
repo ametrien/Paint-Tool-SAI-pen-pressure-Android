@@ -835,7 +835,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             minutes.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11);
             minutes.setTextColor(secondary);
             minutes.setGravity(android.view.Gravity.CENTER);
-            minutes.setText(seconds[i] < 60 ? "" : String.valueOf(Math.round(seconds[i] / 60)));
+            minutes.setText(barTime(seconds[i]));
             col.addView(minutes);
             View bar = new View(this);
             boolean drew = seconds[i] > 0;
@@ -859,6 +859,17 @@ public class SaiLauncherActivity extends AppCompatActivity {
             cp.gravity = android.view.Gravity.BOTTOM;
             bars.addView(col, cp);
         }
+    }
+
+    /** The time over one of the week's bars, in hours and minutes in the
+     *  app's language ("2 h" over "15 min"): a bare count of minutes such as
+     *  135 said nothing about hours. Empty under a minute. */
+    private String barTime(double seconds) {
+        if (seconds < 60) return "";
+        int m = (int) Math.round(seconds / 60);
+        if (m < 60) return getString(R.string.saipen_bar_min, m);
+        return m % 60 == 0 ? getString(R.string.saipen_bar_h, m / 60)
+                           : getString(R.string.saipen_bar_h_min, m / 60, m % 60);
     }
 
     /** A tile's time: short enough for a third of a phone's width. */

@@ -216,6 +216,10 @@
     <string name="saipen_stats_min">%d мин</string>
     <string name="saipen_stats_h">%d ч</string>
     <string name="saipen_stats_h_min">%1$d ч %2$d мин</string>
+    <!-- above each of the seven bars on the start screen: two short lines when there are hours -->
+    <string name="saipen_bar_min">%d мин</string>
+    <string name="saipen_bar_h">%d ч</string>
+    <string name="saipen_bar_h_min">%1$d ч\n%2$d мин</string>
     <string name="saipen_stats_under_minute">меньше минуты</string>
     <string name="saipen_stats_nothing">пока ничего</string>
     <plurals name="saipen_stats_streak">
