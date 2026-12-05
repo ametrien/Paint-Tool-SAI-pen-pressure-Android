@@ -788,8 +788,8 @@ The switch on the back of the controller picks one of two ways:
 - **Android mode** (**D** on the 8BitDo Micro): set each button on SAI Pen's screen under
   **Pen > Other devices > Controller**. A button can press a key or a shortcut (such as Ctrl+Z),
   hold Shift, Ctrl or Alt for as long as you hold it, click, or open the keyboard.
-  - **Works:** the buttons (A, B, X, Y, L, R, L2, R2, − and +), reported by a Micro user.
-  - **D-pad:** fixed for more controllers in 0.6.6, not confirmed on a Micro yet.
+  - **Works:** the buttons (A, B, X, Y, L, R, L2, R2, − and +) and, since 0.6.6, the D-pad,
+    reported by a Micro user.
   - **Doesn't work: the Star (★) button.** In Android mode it only turns turbo on and off inside
     the controller and sends nothing to the device, so no app can see it.
 - **Keyboard mode** (**K**): the controller acts like a keyboard and its keys go straight to SAI.
