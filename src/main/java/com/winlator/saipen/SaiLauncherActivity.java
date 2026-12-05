@@ -189,7 +189,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
         autoLaunch = savedInstanceState == null && prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART)
             && SaiLocator.shouldAutoLaunch(true, afterSession, false, true)
             /* SAI did not close by itself last time: say so first (SaiEnded) */
-            && !SaiEndedNotice.pending(this);
+            && !SaiEndedNotice.pending(this)
+            /* the year's recap not seen yet: SAI Pen's screen first, once, so it
+               can open (owner, 2026-12-05), even with Start SAI right away on */
+            && !Recaps.yearRecapWaiting(prefs, java.time.LocalDate.now());
 
         setContentView(R.layout.saipen_launcher);
         /* SAI was just closed: the closing cover first, fading into this screen (CloseFade) */
@@ -939,8 +942,21 @@ public class SaiLauncherActivity extends AppCompatActivity {
             ui.post(() -> {
                 if (isFinishing()) return;
                 card.setVisibility(recap == null ? View.GONE : View.VISIBLE);
-                /* pictures in recaps: asked once, a moment after the screen shows */
-                ui.postDelayed(() -> Recaps.askPicturesOnce(this, prefs, worker), 1500);
+                /* the year's recap opens by itself, once, the first time SAI Pen's
+                   screen shows after 1 January (owner, 2026-12-05); the card is
+                   for the month's. Not over another window (What's new): then
+                   the card stays and it tries again next time. */
+                if (recap != null && recap.kind == Recap.Kind.YEAR) {
+                    ui.postDelayed(() -> {
+                        if (isFinishing() || !hasWindowFocus() || card.getVisibility() != View.VISIBLE) return;
+                        Recaps.cardDone(prefs, recap);
+                        card.setVisibility(View.GONE);
+                        Recaps.open(this, prefs, worker, ui, recap);
+                    }, 800);
+                }
+                /* pictures in recaps: asked once, a moment after the screen shows
+                   (after a recap that opened by itself, it closing asks instead) */
+                else ui.postDelayed(() -> Recaps.askPicturesOnce(this, prefs, worker), 1500);
                 if (recap == null) return;
                 ((TextView) findViewById(R.id.SaiPenRecapTitle)).setText(RecapDialog.cardTitle(this, recap));
                 card.setOnClickListener(v -> {

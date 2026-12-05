@@ -68,7 +68,7 @@
     <string name="saipen_recap_collection_kinds">Текстуры кистей: %1$s, текстуры бумаги: %2$s, формы кистей: %3$s, формы разброса: %4$s</string>
     <string name="saipen_recap_collection_added">Добавлено новых: %1$s</string>
     <string name="saipen_recap_empty">С %1$s по %2$s рисования не было.</string>
-    <string name="saipen_recap_empty_sub">Выберите другие дни: "Ещё", "Итоги сейчас".</string>
+    <string name="saipen_recap_empty_sub">Выберите другие дни: "Статистика", "Итоги сейчас".</string>
 
     <string name="saipen_recap_sum_time">Время</string>
     <string name="saipen_recap_sum_days">Дни</string>
@@ -82,7 +82,7 @@
     <string name="saipen_recap_tap_hint">Нажмите, чтобы продолжить</string>
 
     <string name="saipen_recaps">Ваши итоги</string>
-    <string name="saipen_recaps_none">Итогов пока нет. Первые появятся после конца месяца, или сделайте их сейчас в "Ещё".</string>
+    <string name="saipen_recaps_none">Итогов пока нет. Первые появятся после конца месяца, или сделайте их сейчас в "Статистике".</string>
     <string name="saipen_recap_delete_q">Удалить эти итоги? Удалятся только итоги: рисунки и статистика останутся.</string>
     <string name="saipen_recap_delete">Удалить</string>
 
@@ -106,7 +106,7 @@
 
     <!-- pictures for recaps (PictureDiary): only after a yes -->
     <string name="saipen_recap_pics_q">Картинки в итогах?</string>
-    <string name="saipen_recap_pics_body">Каждое 1 января вы получаете итоги своего года, а сделать итоги можно в любой момент в «Ещё».\n\nSAI Pen может ещё хранить маленькую картинку каждого рисунка, над которым вы работали. Тогда итоги покажут рисунок, даже если вы его переместите или удалите. Без них итоги показывают рисунки, чьи файлы ещё на месте.\n\nКартинки остаются на этом устройстве, в собственной папке SAI Pen. Они никуда не загружаются и не отправляются.\n\nПоменять это можно в любой момент в «Ещё › Итоги»; если выключить, картинки удалятся.</string>
+    <string name="saipen_recap_pics_body">Каждое 1 января вы получаете итоги своего года, а сделать итоги можно в любой момент в «Статистике».\n\nSAI Pen может ещё хранить маленькую картинку каждого рисунка, над которым вы работали. Тогда итоги покажут рисунок, даже если вы его переместите или удалите. Без них итоги показывают рисунки, чьи файлы ещё на месте.\n\nКартинки остаются на этом устройстве, в собственной папке SAI Pen. Они никуда не загружаются и не отправляются.\n\nПоменять это можно в любой момент в «Статистика › Итоги»; если выключить, картинки удалятся.</string>
     <string name="saipen_recap_pics_yes">Хранить картинки</string>
     <string name="saipen_recap_pics_no">Нет, спасибо</string>
     <string name="saipen_recap_pics_switch">Хранить маленькие картинки для итогов</string>
@@ -134,7 +134,7 @@
     <!-- 2026-12-05 -->
     <string name="saipen_recap_thin">В %1$d году было мало рисования для полных итогов</string>
     <string name="saipen_recap_thin_drew">Вы рисовали %1$s</string>
-    <string name="saipen_recap_thin_hint">Итоги за любые дни можно сделать в «Ещё › Итоги сейчас».</string>
+    <string name="saipen_recap_thin_hint">Итоги за любые дни можно сделать в «Статистика › Итоги сейчас».</string>
     <string name="saipen_recap_brand">SAI Pen от ametrien на GitHub</string>
     <plurals name="saipen_recap_hide_n">
         <item quantity="one">Скрыть %d</item>

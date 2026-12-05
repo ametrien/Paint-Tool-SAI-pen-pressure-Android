@@ -118,6 +118,19 @@ final class Recaps {
         return r;
     }
 
+    /**
+     * Whether a year's recap is still to be seen: due and not made yet, or
+     * made and its card not opened. Then SAI Pen does not start SAI by
+     * itself (Start SAI right away) this once. Only prefs: cheap, on any thread.
+     */
+    static boolean yearRecapWaiting(SharedPreferences prefs, LocalDate today) {
+        if (!prefs.getBoolean(PREF_YEARLY, true)) return false;
+        if (RecapSchedule.yearDue(today, prefs.getInt(PREF_YEAR_CHECKED, 0)) > 0) return true;
+        String card = prefs.getString(PREF_CARD, null);
+        return card != null && card.equals(String.valueOf(today.getYear() - 1)) && today.getMonthValue() == 1
+            && !card.equals(prefs.getString(PREF_CARD_CLOSED, null));
+    }
+
     /** Saves a recap and, with pictures on, its pictures; `card` makes it the start screen's card. */
     private static void keep(Context c, SharedPreferences prefs, RecapStore store, Recap r, boolean card) {
         r.madeAt = System.currentTimeMillis();

@@ -1072,15 +1072,60 @@
                                 <TextView style="@style/SaiPenArrow" />
                             </LinearLayout>
 
-                            <!-- the kept recaps (Recaps.showList) -->
-                            <View style="@style/SaiPenDivider" />
+                        </LinearLayout>
+                        <!-- recaps (Recaps), on the Stats page (owner, 2026-12-05): the kept ones, one now for any days, the ones that come by themselves -->
+                        <LinearLayout style="@style/SaiPenCard">
+                            <TextView style="@style/SaiPenLabel" android:text="@string/saipen_recaps_label" />
 
                             <LinearLayout
                                 android:id="@+id/SaiPenOpenRecaps"
-                                style="@style/SaiPenActionRow">
+                                style="@style/SaiPenActionRow"
+                                android:layout_marginTop="6dp">
                                 <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_recaps" />
                                 <TextView style="@style/SaiPenArrow" />
                             </LinearLayout>
+
+                            <View style="@style/SaiPenDivider" />
+
+                            <LinearLayout
+                                android:id="@+id/SaiPenRecapNow"
+                                style="@style/SaiPenActionRow">
+                                <LinearLayout style="@style/SaiPenRowText">
+                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_recap_now" />
+                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_recap_now_sub" />
+                                </LinearLayout>
+                                <TextView style="@style/SaiPenArrow" />
+                            </LinearLayout>
+
+                            <Switch
+                                android:id="@+id/SaiPenRecapMonthly"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:minHeight="44dp"
+                                android:text="@string/saipen_recap_monthly"
+                                android:textColor="?attr/colorPrimaryText" />
+
+                            <Switch
+                                android:id="@+id/SaiPenRecapYearly"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:text="@string/saipen_recap_yearly"
+                                android:textColor="?attr/colorPrimaryText" />
+
+                            <!-- pictures of the drawings for recaps (PictureDiary): only after a yes -->
+                            <Switch
+                                android:id="@+id/SaiPenRecapPictures"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:text="@string/saipen_recap_pics_switch"
+                                android:textColor="?attr/colorPrimaryText" />
+                            <TextView
+                                style="@style/SaiPenRowSub"
+                                android:layout_width="match_parent"
+                                android:text="@string/saipen_recap_pics_switch_sub" />
                         </LinearLayout>
                 </LinearLayout>
                 <LinearLayout android:id="@+id/SaiPenPageLicence" style="@style/SaiPenPage">
@@ -1851,51 +1896,6 @@
                                     android:textColor="?attr/colorPrimaryText" />
                             </LinearLayout>
 
-                        </LinearLayout>
-                        <!-- recaps (Recaps): one now for any days, and the ones that come by themselves -->
-                        <LinearLayout style="@style/SaiPenCard">
-                            <TextView style="@style/SaiPenLabel" android:text="@string/saipen_recaps_label" />
-
-                            <LinearLayout
-                                android:id="@+id/SaiPenRecapNow"
-                                style="@style/SaiPenActionRow"
-                                android:layout_marginTop="6dp">
-                                <LinearLayout style="@style/SaiPenRowText">
-                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_recap_now" />
-                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_recap_now_sub" />
-                                </LinearLayout>
-                                <TextView style="@style/SaiPenArrow" />
-                            </LinearLayout>
-
-                            <Switch
-                                android:id="@+id/SaiPenRecapMonthly"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="4dp"
-                                android:minHeight="44dp"
-                                android:text="@string/saipen_recap_monthly"
-                                android:textColor="?attr/colorPrimaryText" />
-
-                            <Switch
-                                android:id="@+id/SaiPenRecapYearly"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:minHeight="44dp"
-                                android:text="@string/saipen_recap_yearly"
-                                android:textColor="?attr/colorPrimaryText" />
-
-                            <!-- pictures of the drawings for recaps (PictureDiary): only after a yes -->
-                            <Switch
-                                android:id="@+id/SaiPenRecapPictures"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:minHeight="44dp"
-                                android:text="@string/saipen_recap_pics_switch"
-                                android:textColor="?attr/colorPrimaryText" />
-                            <TextView
-                                style="@style/SaiPenRowSub"
-                                android:layout_width="match_parent"
-                                android:text="@string/saipen_recap_pics_switch_sub" />
                         </LinearLayout>
                         <LinearLayout
                             android:layout_width="match_parent"

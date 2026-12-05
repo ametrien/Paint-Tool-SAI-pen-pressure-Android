@@ -56,7 +56,7 @@
     <string name="saipen_recap_collection_kinds">ブラシテクスチャ %1$s、用紙テクスチャ %2$s、ブラシ形状 %3$s、散布形状 %4$s</string>
     <string name="saipen_recap_collection_added">新しく追加：%1$s</string>
     <string name="saipen_recap_empty">%1$s〜%2$s は描いた記録がありません。</string>
-    <string name="saipen_recap_empty_sub">「その他」の「今すぐまとめる」でほかの日を選べます。</string>
+    <string name="saipen_recap_empty_sub">「統計」の「今すぐまとめる」でほかの日を選べます。</string>
 
     <string name="saipen_recap_sum_time">時間</string>
     <string name="saipen_recap_sum_days">日数</string>
@@ -70,7 +70,7 @@
     <string name="saipen_recap_tap_hint">タップして次へ</string>
 
     <string name="saipen_recaps">まとめ</string>
-    <string name="saipen_recaps_none">まだまとめはありません。月が終わると最初のまとめができます。「その他」から今すぐ作ることもできます。</string>
+    <string name="saipen_recaps_none">まだまとめはありません。月が終わると最初のまとめができます。「統計」から今すぐ作ることもできます。</string>
     <string name="saipen_recap_delete_q">このまとめを削除しますか？まとめだけが消え、絵と統計は残ります。</string>
     <string name="saipen_recap_delete">削除</string>
 
@@ -94,7 +94,7 @@
 
     <!-- pictures for recaps (PictureDiary): only after a yes -->
     <string name="saipen_recap_pics_q">まとめに絵の画像を使いますか？</string>
-    <string name="saipen_recap_pics_body">毎年1月1日に1年のまとめが届きます。「その他」からいつでもまとめを作ることもできます。\n\nSAI Pen は、描いた絵ごとに小さな画像を保存することもできます。ファイルを移動したり削除したりしても、まとめにその絵を表示できます。保存しない場合も、ファイルが残っている絵はまとめに表示されます。\n\n画像はこの端末の SAI Pen 専用フォルダーにだけ保存されます。どこにもアップロード・送信されません。\n\n「その他 › まとめ」でいつでも変更でき、オフにすると画像は削除されます。</string>
+    <string name="saipen_recap_pics_body">毎年1月1日に1年のまとめが届きます。「統計」からいつでもまとめを作ることもできます。\n\nSAI Pen は、描いた絵ごとに小さな画像を保存することもできます。ファイルを移動したり削除したりしても、まとめにその絵を表示できます。保存しない場合も、ファイルが残っている絵はまとめに表示されます。\n\n画像はこの端末の SAI Pen 専用フォルダーにだけ保存されます。どこにもアップロード・送信されません。\n\n「統計 › まとめ」でいつでも変更でき、オフにすると画像は削除されます。</string>
     <string name="saipen_recap_pics_yes">画像を保存する</string>
     <string name="saipen_recap_pics_no">保存しない</string>
     <string name="saipen_recap_pics_switch">まとめ用に小さな画像を保存</string>
@@ -116,7 +116,7 @@
     <!-- 2026-12-05 -->
     <string name="saipen_recap_thin">%1$d年は、まとめを作るほど描いていません</string>
     <string name="saipen_recap_thin_drew">描いた時間: %1$s</string>
-    <string name="saipen_recap_thin_hint">「その他 › 今すぐまとめる」で、好きな期間のまとめを作れます。</string>
+    <string name="saipen_recap_thin_hint">「統計 › 今すぐまとめる」で、好きな期間のまとめを作れます。</string>
     <string name="saipen_recap_brand">SAI Pen by ametrien（GitHub）</string>
     <plurals name="saipen_recap_hide_n">
         <item quantity="other">%d 枚を非表示</item>

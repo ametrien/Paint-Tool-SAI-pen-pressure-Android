@@ -65,7 +65,7 @@
     <string name="saipen_recap_collection_kinds">%1$s brush textures, %2$s paper textures, %3$s brush shapes, %4$s scatter shapes</string>
     <string name="saipen_recap_collection_added">%1$s new ones added</string>
     <string name="saipen_recap_empty">No drawing between %1$s and %2$s.</string>
-    <string name="saipen_recap_empty_sub">Pick other days under More, Make a recap now.</string>
+    <string name="saipen_recap_empty_sub">Pick other days under Stats, Make a recap now.</string>
 
     <!-- the last card -->
     <string name="saipen_recap_sum_time">Time</string>
@@ -81,11 +81,11 @@
 
     <!-- Stats: the list -->
     <string name="saipen_recaps">Your recaps</string>
-    <string name="saipen_recaps_none">No recaps yet. The first one comes after the month ends, or make one now under More.</string>
+    <string name="saipen_recaps_none">No recaps yet. The first one comes after the month ends, or make one now under Stats.</string>
     <string name="saipen_recap_delete_q">Delete this recap? Only the recap goes: your drawings and stats stay.</string>
     <string name="saipen_recap_delete">Delete</string>
 
-    <!-- More -->
+    <!-- Stats: Recaps card -->
     <string name="saipen_recaps_label">Recaps</string>
     <string name="saipen_recap_now">Make a recap now</string>
     <string name="saipen_recap_now_sub">Any days: this month, this year, or everything</string>
@@ -107,7 +107,7 @@
 
     <!-- pictures for recaps (PictureDiary): only after a yes -->
     <string name="saipen_recap_pics_q">Pictures in your recaps?</string>
-    <string name="saipen_recap_pics_body">Every 1 January you get a recap of your year, and you can make one any time under More.\n\nSAI Pen can also keep a small picture of each drawing you work on, so your recaps can still show it after you move or delete the file. Without them, recaps show the drawings whose files are still there.\n\nThe pictures stay on this device, in SAI Pen\'s own folder. They are never uploaded or sent anywhere.\n\nYou can change this any time under More › Recaps; turning it off deletes the pictures.</string>
+    <string name="saipen_recap_pics_body">Every 1 January you get a recap of your year, and you can make one any time under Stats.\n\nSAI Pen can also keep a small picture of each drawing you work on, so your recaps can still show it after you move or delete the file. Without them, recaps show the drawings whose files are still there.\n\nThe pictures stay on this device, in SAI Pen\'s own folder. They are never uploaded or sent anywhere.\n\nYou can change this any time under Stats › Recaps; turning it off deletes the pictures.</string>
     <string name="saipen_recap_pics_yes">Keep pictures</string>
     <string name="saipen_recap_pics_no">No, thanks</string>
     <string name="saipen_recap_pics_switch">Keep small pictures for recaps</string>
@@ -131,7 +131,7 @@
     <!-- 2026-12-05: a year with too little drawing, the share line, hiding several -->
     <string name="saipen_recap_thin">Not enough drawing in %1$d for a full recap</string>
     <string name="saipen_recap_thin_drew">You drew for %1$s</string>
-    <string name="saipen_recap_thin_hint">You can make a recap of any days under More › Make a recap now.</string>
+    <string name="saipen_recap_thin_hint">You can make a recap of any days under Stats › Make a recap now.</string>
     <string name="saipen_recap_brand">SAI Pen by ametrien on GitHub</string>
     <plurals name="saipen_recap_hide_n">
         <item quantity="one">Hide %d</item>
