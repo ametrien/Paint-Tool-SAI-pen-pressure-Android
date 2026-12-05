@@ -276,10 +276,10 @@ public class RecapBuilderTest {
         Map<String, CanvasTime.Canvas> canvases = new HashMap<>();
         CanvasTime.Canvas ref = canvas(LocalDate.of(2027, 4, 2), 10, 50, 5000);
         ref.first = 7;
-        canvases.put("references/cat.png", ref);
+        canvases.put("references/lamp.png", ref);
         CanvasTime.Canvas deep = canvas(LocalDate.of(2027, 4, 2), 10, 50, 5000);
         deep.first = 8;
-        canvases.put("References/poses/hand.jpg", deep);
+        canvases.put("References/photos/kettle.jpg", deep);
         CanvasTime.Canvas mine = canvas(LocalDate.of(2027, 4, 2), 10, 5, 100);
         mine.first = 9;
         canvases.put("comics/References page.sai2", mine);
