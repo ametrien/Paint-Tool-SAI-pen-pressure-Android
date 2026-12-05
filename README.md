@@ -964,6 +964,10 @@ Drive **`G:\`** is your gallery (since 0.4.31): the device's `DCIM` (camera, scr
 `Pictures` folders in one place. Drive **`E:\`** is your whole device, for pictures in any other
 folder. Or copy the picture into Documents/SAI Drawings and open it from `F:\`.
 
+If you have lots of photos and screenshots, don't be surprised if `G:\` and `E:\` open very
+slowly and the CPU works hard: SAI's Open window goes through every file in a big folder. SAI
+Pen is made for `F:\`, so copying the pictures you need there is the fastest way.
+
 </details>
 
 <details>
@@ -1089,6 +1093,11 @@ SAI runs inside the app with Wine, which gives it drive letters for folders on y
 | **`D:\`** | Download | Works, but clearing Downloads could delete your drawings |
 | **`S:\`** | SAI's own folder (`sai2.exe`) | |
 | **`C:\`** | only inside the app | **Don't save here**: your file manager can't see it, and uninstalling deletes it |
+
+> **SAI Pen is made for `F:\`.** The other drives work too, but if a folder has lots of pictures
+> (the gallery on `G:\`, the whole device on `E:\`), don't be surprised if it opens very slowly
+> and the CPU works hard, more so on a mid-range phone or tablet. Copy what you need into
+> Documents/SAI Drawings and open it from `F:\`.
 
 - `.png` and `.jpg` pictures and your timelapse videos show up in the **Gallery** (albums *SAI
   Drawings* and *Timelapses*). `.sai2` and `.sai` files are in **My Files** (or **Files**) only.
