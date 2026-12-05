@@ -594,8 +594,9 @@ faster processor and more RAM lag less.
   circle is left behind there.
 - Open **Good to draw** on SAI Pen's start screen: it shows what may slow SAI down right now (memory,
   battery saver, heat, storage) and what helps.
-- Lower **Screen sharpness** under **Speed** before you tap **Start SAI**. Fewer pixels
-  to draw means faster strokes. If everything gets too big, change **Window > Scaling of User
+- Try a lower **Screen sharpness** under **Speed** before you tap **Start SAI**. In theory,
+  fewer pixels to draw means faster strokes. In my experience it doesn't change much, but it's
+  still worth a try on your device. If everything gets too big, change **Window > Scaling of User
   Interface** in SAI.
 - Use a smaller canvas with fewer layers.
 - Close other apps before drawing, so that SAI has more RAM.
