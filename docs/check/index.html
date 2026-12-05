@@ -83,17 +83,17 @@ var EN = GH + "#";
 var REDDIT = "https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/i_made_sai_2_work_on_android_with_pen_pressure/";
 var LANGS = [["en", "English"], ["ja", "日本語"], ["ru", "Русский"], ["zh", "中文"]];
 
-/* Links into the README in each language. The FAQ, Tested on and the lag guide are only in English. */
+/* Links into the README in each language (the translations are full READMEs since 0.6.7). */
 var LINKS = {
-  quick: { en: EN + "first-time-quick-start", ja: GH + "/blob/main/README.ja.md#はじめての方へ",
-           ru: GH + "/blob/main/README.ru.md#быстрый-старт", zh: GH + "/blob/main/README.zh-CN.md#快速上手" },
-  devices: { en: EN + "which-devices-and-pens", ja: GH + "/blob/main/README.ja.md#対応端末とペン",
-             ru: GH + "/blob/main/README.ru.md#устройства-и-перья", zh: GH + "/blob/main/README.zh-CN.md#设备与触控笔" },
-  faq: EN + "faq",
-  tested: EN + "tested-on",
-  lag: EN + "why-is-there-lag-and-how-do-i-reduce-it",
-  level: EN + "which-device-should-i-use-so-that-sai-doesnt-lag",
-  usb: EN + "pen-fingers-and-keyboard",
+  quick: { en: EN + "first-time-quick-start", ja: GH + "/blob/main/README.ja.md#はじめての方へクイックスタート",
+           ru: GH + "/blob/main/README.ru.md#впервые-здесь-быстрый-старт", zh: GH + "/blob/main/README.zh-CN.md#第一次使用快速上手" },
+  devices: { en: EN + "which-devices-and-pens", ja: GH + "/blob/main/README.ja.md#対応デバイスとペン",
+             ru: GH + "/blob/main/README.ru.md#какие-устройства-и-перья", zh: GH + "/blob/main/README.zh-CN.md#支持哪些设备和笔" },
+  faq: { en: EN + "faq", ja: GH + "/blob/main/README.ja.md#よくある質問", ru: GH + "/blob/main/README.ru.md#faq", zh: GH + "/blob/main/README.zh-CN.md#常见问题" },
+  tested: { en: EN + "tested-on", ja: GH + "/blob/main/README.ja.md#動作確認済みの端末", ru: GH + "/blob/main/README.ru.md#проверено-на-устройствах", zh: GH + "/blob/main/README.zh-CN.md#已测试的设备" },
+  lag: { en: EN + "why-is-there-lag-and-how-do-i-reduce-it", ja: GH + "/blob/main/README.ja.md#why-is-there-lag-and-how-do-i-reduce-it", ru: GH + "/blob/main/README.ru.md#why-is-there-lag-and-how-do-i-reduce-it", zh: GH + "/blob/main/README.zh-CN.md#why-is-there-lag-and-how-do-i-reduce-it" },
+  level: { en: EN + "which-device-should-i-use-so-that-sai-doesnt-lag", ja: GH + "/blob/main/README.ja.md#which-device-should-i-use-so-that-sai-doesnt-lag", ru: GH + "/blob/main/README.ru.md#which-device-should-i-use-so-that-sai-doesnt-lag", zh: GH + "/blob/main/README.zh-CN.md#which-device-should-i-use-so-that-sai-doesnt-lag" },
+  usb: { en: EN + "pen-fingers-and-keyboard", ja: GH + "/blob/main/README.ja.md#ペン指キーボード", ru: GH + "/blob/main/README.ru.md#перо-пальцы-и-клавиатура", zh: GH + "/blob/main/README.zh-CN.md#笔手指和键盘" },
   mac: "https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix"
 };
 
@@ -650,14 +650,14 @@ function levels() {
   var f = document.createDocumentFragment();
   f.appendChild(el("p", null, t("levelTitle")));
   f.appendChild(list(t("levels").map(function (p) { return p[1] + (lang === "ja" || lang === "zh" ? "：" : ": ") + t("speed")[p[0]]; })));
-  f.appendChild(el("p", "small", link(LINKS.level, t("speedMore"))));
+  f.appendChild(el("p", "small", link(LINKS.level[lang], t("speedMore"))));
   return f;
 }
 function nextLinks(extraTested) {
   var f = el("div", "next");
   f.appendChild(el("h2", null, t("nextTitle")));
-  var items = [link(LINKS.quick[lang], t("nextQuick")), link(LINKS.faq, t("nextFaq"))];
-  if (extraTested) items.push(link(LINKS.tested, t("nextTested")));
+  var items = [link(LINKS.quick[lang], t("nextQuick")), link(LINKS.faq[lang], t("nextFaq"))];
+  if (extraTested) items.push(link(LINKS.tested[lang], t("nextTested")));
   items.push(link(REDDIT, t("nextReport")));
   f.appendChild(list(items));
   return f;
@@ -744,7 +744,7 @@ function drawDev() {
   }
   v.appendChild(speedLine(d.level));
   app.appendChild(v);
-  if (d.level) app.appendChild(el("p", "small", link(LINKS.level, t("speedMore")) + " · " + link(LINKS.lag, "FAQ: lag")));
+  if (d.level) app.appendChild(el("p", "small", link(LINKS.level[lang], t("speedMore")) + " · " + link(LINKS.lag[lang], "FAQ: lag")));
   if (!d.ok || d.pen) { app.appendChild(el("p", null, t("needPen"))); app.appendChild(penCheck()); }
   app.appendChild(navLinks(true));
   app.appendChild(nextLinks(true));
@@ -769,7 +769,7 @@ function drawUsb() {
   var c = el("div", "choices");
   c.appendChild(choice(t("usbPick"), null, function () { go({ s: "device" }); }));
   app.appendChild(c);
-  app.appendChild(el("p", "small", link(LINKS.usb, "FAQ: Pen, fingers and keyboard")));
+  app.appendChild(el("p", "small", link(LINKS.usb[lang], "FAQ: Pen, fingers and keyboard")));
   app.appendChild(navLinks(true));
   app.appendChild(nextLinks(false));
 }
@@ -789,7 +789,7 @@ function drawSimple() {
   app.appendChild(navLinks(true));
   if (s !== "computer" && s !== "ipad") app.appendChild(nextLinks(false));
   else {
-    var f = el("div", "next"); f.appendChild(el("p", null, link(LINKS.faq, t("nextFaq")))); app.appendChild(f);
+    var f = el("div", "next"); f.appendChild(el("p", null, link(LINKS.faq[lang], t("nextFaq")))); app.appendChild(f);
   }
 }
 
