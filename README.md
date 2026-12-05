@@ -12,8 +12,9 @@ right click and the keyboard. Record a **timelapse of your canvas** too (experim
 open source.
 
 > [!IMPORTANT]
-> I've been working on open-source projects (SAI Pen for macOS and Android) since the summer, and
-> every day for the past month, so I'm taking a break now.
+> SAI Pen is a free project I work on in my free time, outside my job. I've been working on
+> open-source projects (SAI Pen for macOS and Android) since the summer and every day for the past
+> month, so I'm taking a break now.
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Drawing in SAI on the tablet: strokes with pressure, then SAI Pen's keyboard, Ctrl+U and the colour changed (3 times faster)"></p>
 
