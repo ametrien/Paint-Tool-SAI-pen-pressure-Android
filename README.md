@@ -294,7 +294,7 @@ screen with the settings.
 > is already here, I won't reply.
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.6.5</summary>
+> <summary>What's new, 0.4.19 to 0.6.6</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -407,6 +407,9 @@ screen with the settings.
 > - **0.6.5:** Closing SAI without a black flash: the grey "SAI closed" screen fades into SAI Pen's.
 >   Speed shows SAI's recovery data and lets you clear it by hand when closing SAI gets slow. Brushes
 >   can save all of SAI's settings as one zip. SAI's loading screen stays in SAI Pen's language.
+> - **0.6.6:** Controller and mouse wheel are marked experimental. A controller button can hold
+>   Shift, Ctrl or Alt alone, the D-pad works on more pads, and analog L2/R2 reach their rows. A
+>   smooth-scrolling mouse wheel works.
 >
 > </details>
 
