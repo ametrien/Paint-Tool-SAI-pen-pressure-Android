@@ -10,6 +10,10 @@
 2本指でピンチするとズーム、動かすとスクロール、ひねるとキャンバスを回転できます。実験的な
 **キャンバスのタイムラプス**機能も付いています。無料・オープンソースです。
 
+> [!TIP]
+> **お使いのタブレット・スマホ・ペンで動きますか？** [1分で確認できます](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=ja)：
+> 端末を選ぶだけで答えがわかります。
+
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="タブレット上の SAI で描画：筆圧のあるストローク、SAI Pen のキーボード、Ctrl+U と色の変更（3倍速）"></p>
 
 <p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="SAI Pen のスタート画面：Good to draw と 12 個のボタン（Drawings、Brushes、Timelapse、Stats、Licence、Pen、Palm、Speed、Keys、Gestures、Language、More）"></p>
@@ -148,6 +152,8 @@ SAI は Windows 用のソフトです。SAI Pen は、SAI が Android で暮ら�
    **Look for it** をタップしてください。**Choose the file** から手動で選ぶこともできます。
 
 ## 対応端末とペン
+
+**端末を選ぶだけで、1分で答えがわかります：**[SAI Pen は私の端末で動きますか？](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=ja)
 
 - **Android 8 以降**、**64ビット ARM**（ここ数年のタブレットやスマートフォンならほぼ対応しています）。
   端末の性能が高いほど、SAI はなめらかに動きます。

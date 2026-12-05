@@ -9,6 +9,10 @@
 应用，可将**真实的笔压**传递给 SAI，并支持**触控手势**：双指捏合可缩放，双指拖动可平移画布，双指转动
 可旋转画布。另附带实验性的**画布延时摄影**功能。免费、开源。
 
+> [!TIP]
+> **能在您的平板、手机或触控笔上用吗？**[一分钟查一查](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=zh)：
+> 选择您的设备即可得到答案。
+
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="在平板上用 SAI 作画：带压感的笔触，随后打开 SAI Pen 的键盘、按下 Ctrl+U 并更换颜色（3 倍速）"></p>
 
 <p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="SAI Pen 的开始界面：Good to draw 和十二个按钮（Drawings、Brushes、Timelapse、Stats、Licence、Pen、Palm、Speed、Keys、Gestures、Language、More）"></p>
@@ -90,6 +94,8 @@ System ID。您只需使用已有的授权为设备另行生成一个证书，�
    也可以通过 **Choose the file** 手动选择。
 
 ## 设备与触控笔
+
+**选择您的设备，一分钟得到答案：**[SAI Pen 能在我的设备上用吗？](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=zh)
 
 - **Android 8 及以上版本**，**64 位 ARM** 处理器（近几年的平板和手机基本都符合）。设备性能越强，
   SAI 运行越流畅。

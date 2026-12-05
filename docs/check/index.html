@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will SAI Pen work on my device? · SAI Pen for Android</title>
+<meta name="description" content="Check in a minute if SAI Pen (PaintTool SAI on Android) works on your tablet, phone or pen: devices people have tested, pen tablets by USB, passive styluses, iPad.">
+<link rel="canonical" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/">
+<link rel="icon" type="image/png" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../site.css">
+<style>
+  .sans { font-family: Helvetica, Arial, "Hiragino Sans", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  h1.q { font: normal 28px/1.3 Helvetica, Arial, "Hiragino Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: #f2f2f2; margin: 34px 0 6px; }
+  p.sub { color: #a8a8a8; margin: 0 0 22px; }
+  .choices { display: grid; gap: 10px; margin: 18px 0; }
+  .choices.two { grid-template-columns: 1fr 1fr; }
+  button.choice {
+    display: block; width: 100%; text-align: left; cursor: pointer;
+    background: #232527; border: 1px solid #34373b; border-radius: 6px; padding: 14px 16px;
+    color: #ececec; font: 17px/1.35 Helvetica, Arial, "Hiragino Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  button.choice:hover, button.choice:focus-visible { border-color: #2f6fc4; background: #26292d; outline: none; }
+  button.choice small { display: block; color: #8a8a8a; font-size: 14px; margin-top: 3px; }
+  button.choice.lang { text-align: center; font-size: 20px; padding: 18px; }
+  input.search {
+    width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 6px;
+    border: 1px solid #34373b; background: #141516; color: #f2f2f2;
+    font: 17px Helvetica, Arial, "Hiragino Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  input.search:focus { border-color: #2f6fc4; outline: none; }
+  .brand { color: #808080; font: 13px Helvetica, Arial, sans-serif; text-transform: uppercase;
+    letter-spacing: .05em; margin: 18px 0 6px; }
+  .devices { display: flex; flex-wrap: wrap; gap: 6px; }
+  button.dev {
+    cursor: pointer; background: #232527; border: 1px solid #34373b; border-radius: 16px;
+    padding: 5px 12px; color: #ddd; font: 15px Helvetica, Arial, "Hiragino Sans", "PingFang SC", sans-serif;
+  }
+  button.dev:hover, button.dev:focus-visible { border-color: #2f6fc4; outline: none; }
+  button.dev .tick { color: #5fbf77; margin-right: 4px; }
+  .verdict { border-radius: 6px; padding: 16px 18px; margin: 24px 0 18px; border: 1px solid; }
+  .verdict .big { font: 22px/1.3 Helvetica, Arial, "Hiragino Sans", "PingFang SC", "Microsoft YaHei", sans-serif; color: #f2f2f2; margin: 0 0 6px; }
+  .verdict p { margin: 6px 0 0; }
+  .yes { border-color: #2f6b40; background: #1c2620; }
+  .maybe { border-color: #6b5a2a; background: #26231a; }
+  .no { border-color: #6b2f2f; background: #261c1c; }
+  .speed { margin: 10px 0 0; color: #c9c9c9; }
+  .speed b { color: #ececec; }
+  ol.steps li, ul.plain li { margin-bottom: 6px; }
+  .nav.top-back { margin: 18px 0 -14px; }
+  .nav { margin: 26px 0 0; font: 15px Helvetica, Arial, "Hiragino Sans", "PingFang SC", sans-serif; }
+  .nav a { margin-right: 18px; cursor: pointer; }
+  .next { margin-top: 30px; padding-top: 4px; border-top: 1px solid #2e3033; }
+  .hidden { display: none; }
+  @media (max-width: 520px) { .choices.two { grid-template-columns: 1fr; } h1.q { font-size: 24px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <a class="name" href="../">SAI Pen</a>
+  <nav class="langs" id="langs"></nav>
+</header>
+
+<main id="app">
+  <noscript><p>This page needs JavaScript. The same answers are in the README:
+  <a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android#which-devices-and-pens">Which devices and pens</a>.</p></noscript>
+</main>
+
+<footer>
+  <p id="foot"></p>
+</footer>
+
+</div>
+<script>
+(function () {
+"use strict";
+
+var GH = "https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android";
+var EN = GH + "#";
+var REDDIT = "https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/i_made_sai_2_work_on_android_with_pen_pressure/";
+var LANGS = [["en", "English"], ["ja", "日本語"], ["ru", "Русский"], ["zh", "中文"]];
+
+/* Links into the README in each language. The FAQ, Tested on and the lag guide are only in English. */
+var LINKS = {
+  quick: { en: EN + "first-time-quick-start", ja: GH + "/blob/main/README.ja.md#はじめての方へ",
+           ru: GH + "/blob/main/README.ru.md#быстрый-старт", zh: GH + "/blob/main/README.zh-CN.md#快速上手" },
+  devices: { en: EN + "which-devices-and-pens", ja: GH + "/blob/main/README.ja.md#対応端末とペン",
+             ru: GH + "/blob/main/README.ru.md#устройства-и-перья", zh: GH + "/blob/main/README.zh-CN.md#设备与触控笔" },
+  faq: EN + "faq",
+  tested: EN + "tested-on",
+  lag: EN + "why-is-there-lag-and-how-do-i-reduce-it",
+  level: EN + "which-device-should-i-use-so-that-sai-doesnt-lag",
+  usb: EN + "pen-fingers-and-keyboard",
+  mac: "https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix"
+};
+
+/* ---------- words ---------- */
+var T = {
+en: {
+  pageTitle: "Will SAI Pen work on my device?",
+  chooseLang: "Choose your language",
+  langSub: "This page answers the question I get most often: will it work on my tablet, phone or pen?",
+  q1: "What will you draw with?",
+  q1sub: "Pick the closest one.",
+  own: "An Android tablet or phone with its own pen",
+  ownSub: "Samsung with an S Pen, Xiaomi, Lenovo, Huawei, OnePlus; drawing tablets with Android inside such as Wacom MovinkPad, Huion Kamvas Pad, XP-Pen Magic Note Pad",
+  usb: "A pen tablet plugged into an Android phone or tablet",
+  usbSub: "Wacom Intuos, Huion, XP-Pen… by USB",
+  passive: "A passive stylus, or only my fingers",
+  passiveSub: "rubber, mesh or clear disc tip, or a stylus that is never paired with the device",
+  ipad: "An iPad",
+  computer: "A Windows PC, a Mac or Linux",
+  other: "Something else",
+  otherSub: "a Chromebook, a device not listed here…",
+  q2: "Which device?",
+  q2sub: "Type the model, or tap it below. ✓ means someone has drawn on it with SAI Pen.",
+  placeholder: "for example Tab S9 FE, Pad 6, MovinkPad",
+  notListed: "My device isn't on the list",
+  noMatch: "Nothing found. Try a shorter name, or:",
+  back: "← Back", restart: "Start over",
+  tested: "Yes: tested, SAI draws with pressure",
+  testedBy: "Reported on this device:",
+  notTested: "Should work, but nobody has reported it yet",
+  speedTitle: "Speed:",
+  speed: {
+    great: "<b>Great.</b> Everything is fast.",
+    good: "<b>Good.</b> A little lag on heavy brushes.",
+    medium: "<b>Medium.</b> The round brush is fine; shaped brushes lag on fast strokes.",
+    slow: "<b>Slow.</b> It works, but slows down now and then, more on big canvases and with 4 GB of RAM.",
+    none: "No rating yet. Speed depends mostly on the processor."
+  },
+  speedMore: "How devices are rated",
+  needPen: "SAI Pen needs a pen that gives Android its pressure. Check it in a minute, even in a shop:",
+  penCheckTitle: "Check a pen in a minute, without SAI",
+  penCheck: [
+    "Turn on <b>Developer options</b>: in Settings open <b>About phone</b> (or About tablet; on Samsung then <b>Software information</b>) and tap <b>Build number</b> seven times.",
+    "In <b>Settings &gt; Developer options</b>, turn on <b>Pointer location</b>.",
+    "Draw with the pen and watch the <b><code>Prs</code></b> number at the top. If it changes with how hard you press, the pen has pressure and SAI Pen can pass it to SAI.",
+    "Hold the pen just above the screen. If a crosshair follows it, the pen has hover and SAI shows its brush circle before you touch."
+  ],
+  needsTitle: "What SAI Pen needs",
+  needs: [
+    "<b>Android 8 or newer</b> on a <b>64-bit ARM processor</b> (almost every tablet and phone of recent years).",
+    "<b>A pen with pressure</b> (an active pen). Passive styluses are seen as a finger, with no pressure.",
+    "<b>A fast processor helps most</b>, then RAM: 4 GB works but stutters, 8 GB or more is comfortable."
+  ],
+  unknownVerdict: "Not tested yet: it may well work",
+  unknownText: "It is made for the Samsung S Pen, but any pen that gives Android its pressure should work. I only have Samsung devices, so on other ones there may be problems I can't easily fix.",
+  levelTitle: "How fast will it be? Find your processor (Settings > About) and compare:",
+  levels: [
+    ["great", "Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite and newer, Dimensity 9300 / 9400"],
+    ["good", "Snapdragon 8 Gen 1, 8s Gen 3, 870"],
+    ["medium", "Exynos 1380 / 1580, Snapdragon 7 series"],
+    ["slow", "Snapdragon 720G and slower, Helio, Unisoc"]
+  ],
+  usbVerdict: "Yes, after one setting",
+  usbText: "Without it the pen does nothing in SAI. Tested on a Galaxy S26 Ultra and, by a user, an Infinix Note 40.",
+  usbSteps: [
+    "Close SAI first (<b>File &gt; Exit</b>).",
+    "On SAI Pen's screen tap <b>More</b>, then <b>Winlator settings</b>.",
+    "Tap <b>☰</b> at the top left, then <b>Settings</b>.",
+    "Untick <b>Capture pointer on external mouse</b>.",
+    "Tap the blue <b>✓</b> at the bottom right to save.",
+    "Close SAI Pen completely (swipe it away from recent apps) and open it again."
+  ],
+  usbNote: "<b>The pad may not map 1 to 1 to the screen.</b> On the Infinix the whole pad covers the screen; on the Galaxy S26 Ultra only about a fifth of it does. That is Android on the phone, it happens outside SAI too. The pad's shape isn't the screen's, so circles can come out a little stretched. The phone or tablet itself still needs to be fast enough: pick it in the list to see.",
+  usbPick: "Check my phone or tablet's speed",
+  passiveVerdict: "No pressure: SAI would draw like with a finger",
+  passiveText: "Android sees a passive stylus as a finger, with no pressure, so SAI can't get any. You need an active pen: the pen of the tablet, or a pen tablet plugged in by USB.",
+  ipadVerdict: "Sadly no",
+  ipadText: "iPad apps may not make code while they run (JIT), and a Windows program needs that to run fast enough for painting on an ARM chip. Outside the App Store everyone would have to sign the app themselves, again every 7 days with a free Apple ID.",
+  computerVerdict: "This app is for Android",
+  computerText: "On <b>Windows</b>, SAI runs as it is: get it from SYSTEMAX. On a <b>Mac</b>: <a href=\"" + LINKS.mac + "\">SAI Pen Pressure for macOS</a>. <b>Linux</b> is not this project.",
+  otherVerdict: "Not tested",
+  otherText: "Nobody has reported other kinds of devices yet. If yours meets the list below, you can try: the app is free. Please tell me how it went.",
+  nextTitle: "Next",
+  nextQuick: "Quick start: the steps to get SAI running",
+  nextFaq: "FAQ (in English): the licence, lag, the pen, saving and more",
+  nextTested: "Every tested device with links to the reports (in English)",
+  nextReport: "Tried a device that isn't listed? Tell me on Reddit",
+  foot: "SAI Pen is a free, unofficial fan project, not made by SYSTEMAX. The answers here come from the README and from people's reports, so take them as a best guess.",
+  by: { author: "Tested by the author.", user: "Reported by a user.", users: "Reported by two users." }
+},
+
+ja: {
+  pageTitle: "SAI Pen は私の端末で動きますか？",
+  chooseLang: "言語を選んでください",
+  langSub: "いちばんよく聞かれる質問「自分のタブレット・スマホ・ペンで動く？」にお答えするページです。",
+  q1: "何で描きますか？",
+  q1sub: "いちばん近いものを選んでください。",
+  own: "ペン付きの Android タブレット・スマートフォン",
+  ownSub: "S Pen 付きの Samsung、Xiaomi、Lenovo、Huawei、OnePlus、Android 搭載の液タブ（Wacom MovinkPad、Huion Kamvas Pad、XP-Pen Magic Note Pad など）",
+  usb: "Android 端末に USB でつないだペンタブレット",
+  usbSub: "Wacom Intuos、Huion、XP-Pen など",
+  passive: "パッシブスタイラス、または指だけ",
+  passiveSub: "ゴム・メッシュ・透明ディスクのペン先、または端末とペアリングしないスタイラス",
+  ipad: "iPad",
+  computer: "Windows PC・Mac・Linux",
+  other: "その他",
+  otherSub: "Chromebook、ここにない端末など",
+  q2: "どの端末ですか？",
+  q2sub: "機種名を入力するか、下から選んでください。✓ は SAI Pen で実際に描いた人がいる端末です。",
+  placeholder: "例：Tab S9 FE、Pad 6、MovinkPad",
+  notListed: "リストに私の端末がありません",
+  noMatch: "見つかりませんでした。短い名前で試すか、こちらへ：",
+  back: "← 戻る", restart: "最初から",
+  tested: "はい：確認済み、SAI で筆圧付きで描けます",
+  testedBy: "この端末での報告：",
+  notTested: "動くはずですが、まだ報告がありません",
+  speedTitle: "速さ：",
+  speed: {
+    great: "<b>とても快適。</b>すべて速く動きます。",
+    good: "<b>快適。</b>重いブラシで少し遅れます。",
+    medium: "<b>ふつう。</b>丸ブラシは問題なし、形状のあるブラシは速いストロークで遅れます。",
+    slow: "<b>遅め。</b>動きますが、ときどき重くなります。大きなキャンバスや RAM 4 GB だと特に。",
+    none: "まだ評価がありません。速さはおもにプロセッサで決まります。"
+  },
+  speedMore: "評価の基準（英語）",
+  needPen: "SAI Pen には、Android に筆圧を伝えられるペンが必要です。1分で確認できます（お店でも）：",
+  penCheckTitle: "1分でできるペンの確認（SAI は不要です）",
+  penCheck: [
+    "<b>「開発者向けオプション」</b>を有効にします：設定の<b>「端末情報」</b>（Samsung ではさらに<b>「ソフトウェア情報」</b>）で<b>「ビルド番号」</b>を7回タップします。",
+    "<b>設定 &gt; 開発者向けオプション</b>で<b>「ポインタの位置」</b>をオンにします。",
+    "ペンで描いて、画面上部の <b><code>Prs</code></b> の値を見てください。押す強さに合わせて変われば、そのペンには筆圧があり、SAI Pen がそれを SAI に伝えられます。",
+    "ペンを画面の少し上にかざしてください。十字がついてくれば、ホバーに対応していて、SAI は触れる前にブラシの円を表示します。"
+  ],
+  needsTitle: "SAI Pen に必要なもの",
+  needs: [
+    "<b>Android 8 以降</b>、<b>64ビット ARM</b>（ここ数年のタブレットやスマートフォンならほぼ対応）。",
+    "<b>筆圧のあるペン</b>（アクティブペン）。パッシブスタイラスは指として扱われ、筆圧がありません。",
+    "<b>いちばん効くのはプロセッサの速さ</b>、次に RAM：4 GB でも動きますがカクつき、8 GB 以上なら快適です。"
+  ],
+  unknownVerdict: "未確認ですが、動く可能性は十分あります",
+  unknownText: "Samsung S Pen 向けに作っていますが、Android に筆圧を伝えられるペンなら動くはずです。私は Samsung の端末しか持っていないため、ほかの端末では簡単に直せない問題が出るかもしれません。",
+  levelTitle: "速さの目安：プロセッサ名（設定 > 端末情報）を探して比べてください：",
+  levels: [
+    ["great", "Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 以降、Dimensity 9300 / 9400"],
+    ["good", "Snapdragon 8 Gen 1、8s Gen 3、870"],
+    ["medium", "Exynos 1380 / 1580、Snapdragon 7 シリーズ"],
+    ["slow", "Snapdragon 720G 以下、Helio、Unisoc"]
+  ],
+  usbVerdict: "はい、設定をひとつ変えれば使えます",
+  usbText: "この設定をしないと、SAI でペンが反応しません。Galaxy S26 Ultra と、ユーザーの Infinix Note 40 で確認しています。",
+  usbSteps: [
+    "まず SAI を閉じます（<b>ファイル &gt; 終了</b>）。",
+    "SAI Pen の画面で<b>「その他」</b>、次に<b>「Winlator の設定」</b>をタップします。",
+    "左上の <b>☰</b>、次に <b>Settings</b> をタップします。",
+    "<b>Capture pointer on external mouse</b> のチェックを外します。",
+    "右下の青い <b>✓</b> をタップして保存します。",
+    "SAI Pen を完全に閉じて（最近使ったアプリからスワイプ）、もう一度開きます。"
+  ],
+  usbNote: "<b>パッドが画面に 1:1 で対応しないことがあります。</b>Infinix ではパッド全体が画面に対応しますが、Galaxy S26 Ultra ではパッドの約5分の1だけです。これはスマートフォン側の Android の動作で、SAI の外でも起きます。パッドと画面の形が違うため、円が少し伸びることもあります。スマートフォンやタブレット自体の速さも必要です：リストで確認してください。",
+  usbPick: "スマホ・タブレットの速さを確認する",
+  passiveVerdict: "筆圧なし：SAI は指で描くのと同じになります",
+  passiveText: "Android はパッシブスタイラスを指として扱うため、筆圧がなく、SAI にも伝わりません。アクティブペン（タブレットのペン、または USB でつないだペンタブレット）が必要です。",
+  ipadVerdict: "残念ながら使えません",
+  ipadText: "iPad のアプリは実行中にコードを生成（JIT）できず、ARM チップ上で Windows のプログラムを描画に十分な速さで動かすにはそれが必要です。App Store 以外では、全員が自分でアプリに署名し、無料の Apple ID なら7日ごとにやり直す必要があります。",
+  computerVerdict: "このアプリは Android 用です",
+  computerText: "<b>Windows</b> では SAI がそのまま動きます（SYSTEMAX から入手してください）。<b>Mac</b> なら <a href=\"" + LINKS.mac + "\">SAI Pen Pressure for macOS</a> をどうぞ。<b>Linux</b> はこのプロジェクトの対象外です。",
+  otherVerdict: "未確認です",
+  otherText: "ほかの種類の端末の報告はまだありません。下の条件を満たしていれば試せます（アプリは無料です）。結果を教えていただけるとうれしいです。",
+  nextTitle: "次へ",
+  nextQuick: "はじめての方へ：SAI を動かすまでの手順",
+  nextFaq: "よくある質問（英語）：ライセンス、遅れ、ペン、保存など",
+  nextTested: "確認済みの全端末と報告へのリンク（英語）",
+  nextReport: "リストにない端末で試しましたか？Reddit で教えてください",
+  foot: "SAI Pen は SYSTEMAX とは関係のない、無料・非公式のファンプロジェクトです。ここの回答は README とユーザーの報告にもとづく目安です。",
+  by: { author: "作者が確認。", user: "ユーザーの報告。", users: "2人のユーザーの報告。" }
+},
+
+ru: {
+  pageTitle: "Заработает ли SAI Pen на моём устройстве?",
+  chooseLang: "Выберите язык",
+  langSub: "Эта страница отвечает на самый частый вопрос: заработает ли на моём планшете, телефоне или пере?",
+  q1: "Чем вы будете рисовать?",
+  q1sub: "Выберите самое близкое.",
+  own: "Android-планшет или телефон со своим пером",
+  ownSub: "Samsung с S Pen, Xiaomi, Lenovo, Huawei, OnePlus; графические планшеты с Android внутри: Wacom MovinkPad, Huion Kamvas Pad, XP-Pen Magic Note Pad",
+  usb: "Графический планшет, подключённый к Android-устройству",
+  usbSub: "Wacom Intuos, Huion, XP-Pen… по USB",
+  passive: "Пассивный стилус или только пальцы",
+  passiveSub: "резиновый, сетчатый или прозрачный дисковый наконечник, или стилус, который не сопрягается с устройством",
+  ipad: "iPad",
+  computer: "Компьютер на Windows, Mac или Linux",
+  other: "Что-то другое",
+  otherSub: "Chromebook, устройство, которого здесь нет…",
+  q2: "Какое устройство?",
+  q2sub: "Введите модель или выберите ниже. ✓ значит, что на нём уже рисовали в SAI Pen.",
+  placeholder: "например Tab S9 FE, Pad 6, MovinkPad",
+  notListed: "Моего устройства нет в списке",
+  noMatch: "Ничего не нашлось. Попробуйте название короче или:",
+  back: "← Назад", restart: "Начать сначала",
+  tested: "Да: проверено, SAI рисует с нажимом",
+  testedBy: "Отзывы с этого устройства:",
+  notTested: "Должно работать, но отзывов пока нет",
+  speedTitle: "Скорость:",
+  speed: {
+    great: "<b>Отлично.</b> Всё быстро.",
+    good: "<b>Хорошо.</b> Небольшая задержка на тяжёлых кистях.",
+    medium: "<b>Средне.</b> Круглая кисть в порядке, фигурные кисти отстают на быстрых штрихах.",
+    slow: "<b>Медленно.</b> Работает, но иногда притормаживает, сильнее на больших холстах и с 4 ГБ памяти.",
+    none: "Оценки пока нет. Скорость в основном зависит от процессора."
+  },
+  speedMore: "Как оцениваются устройства (на английском)",
+  needPen: "SAI Pen нужно перо, которое передаёт Android нажим. Проверить можно за минуту, даже в магазине:",
+  penCheckTitle: "Проверить перо за минуту, без SAI",
+  penCheck: [
+    "Включите <b>\"Параметры разработчика\"</b>: в Настройках откройте <b>\"О телефоне\"</b> (или \"О планшете\"; на Samsung затем <b>\"Сведения о ПО\"</b>) и семь раз коснитесь <b>\"Номер сборки\"</b>.",
+    "В <b>Настройки &gt; Параметры разработчика</b> включите <b>\"Расположение указателя\"</b>.",
+    "Порисуйте пером и смотрите на число <b><code>Prs</code></b> вверху. Если оно меняется от силы нажатия, у пера есть нажим, и SAI Pen передаст его в SAI.",
+    "Подержите перо чуть над экраном. Если за ним следует перекрестие, у пера есть наведение, и SAI покажет круг кисти до касания."
+  ],
+  needsTitle: "Что нужно SAI Pen",
+  needs: [
+    "<b>Android 8 и новее</b> на <b>64-битном ARM-процессоре</b> (почти все планшеты и телефоны последних лет).",
+    "<b>Перо с нажимом</b> (активное). Пассивный стилус Android видит как палец, без нажима.",
+    "<b>Важнее всего быстрый процессор</b>, потом память: с 4 ГБ работает, но подтормаживает, с 8 ГБ и больше комфортно."
+  ],
+  unknownVerdict: "Пока не проверено, но вполне может работать",
+  unknownText: "Приложение сделано для Samsung S Pen, но любое перо, которое передаёт Android нажим, должно работать. У меня только устройства Samsung, поэтому на других могут быть проблемы, которые мне сложно исправить.",
+  levelTitle: "Насколько быстро? Найдите свой процессор (Настройки > О телефоне) и сравните:",
+  levels: [
+    ["great", "Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite и новее, Dimensity 9300 / 9400"],
+    ["good", "Snapdragon 8 Gen 1, 8s Gen 3, 870"],
+    ["medium", "Exynos 1380 / 1580, Snapdragon 7-й серии"],
+    ["slow", "Snapdragon 720G и медленнее, Helio, Unisoc"]
+  ],
+  usbVerdict: "Да, после одной настройки",
+  usbText: "Без неё перо в SAI ничего не делает. Проверено на Galaxy S26 Ultra и, пользователем, на Infinix Note 40.",
+  usbSteps: [
+    "Сначала закройте SAI (<b>File &gt; Exit</b>).",
+    "На экране SAI Pen нажмите <b>Ещё</b>, затем <b>Настройки Winlator</b>.",
+    "Нажмите <b>☰</b> слева вверху, затем <b>Settings</b>.",
+    "Снимите галочку <b>Capture pointer on external mouse</b>.",
+    "Нажмите синюю <b>✓</b> справа внизу, чтобы сохранить.",
+    "Полностью закройте SAI Pen (смахните из недавних приложений) и откройте снова."
+  ],
+  usbNote: "<b>Планшет может не совпадать с экраном 1 к 1.</b> На Infinix весь планшет покрывает экран, а на Galaxy S26 Ultra только примерно пятая его часть. Это делает Android на телефоне, и вне SAI тоже. Форма планшета не совпадает с формой экрана, поэтому круги могут выходить чуть вытянутыми. Сам телефон или планшет тоже должен быть достаточно быстрым: выберите его в списке.",
+  usbPick: "Проверить скорость моего телефона или планшета",
+  passiveVerdict: "Без нажима: SAI будет рисовать как пальцем",
+  passiveText: "Пассивный стилус Android видит как палец, без нажима, поэтому SAI его не получит. Нужно активное перо: перо планшета или графический планшет по USB.",
+  ipadVerdict: "К сожалению, нет",
+  ipadText: "Приложениям на iPad нельзя создавать код во время работы (JIT), а без этого программа для Windows не работает на ARM-чипе достаточно быстро для рисования. Вне App Store каждому пришлось бы подписывать приложение самому, с бесплатным Apple ID заново каждые 7 дней.",
+  computerVerdict: "Это приложение для Android",
+  computerText: "На <b>Windows</b> SAI работает как есть: скачайте у SYSTEMAX. На <b>Mac</b>: <a href=\"" + LINKS.mac + "\">SAI Pen Pressure for macOS</a>. <b>Linux</b> не входит в этот проект.",
+  otherVerdict: "Не проверено",
+  otherText: "Отзывов о других видах устройств пока нет. Если ваше подходит под список ниже, можно попробовать: приложение бесплатное. Расскажите, пожалуйста, как прошло.",
+  nextTitle: "Дальше",
+  nextQuick: "Быстрый старт: как запустить SAI",
+  nextFaq: "Частые вопросы (на английском): лицензия, задержка, перо, сохранение и другое",
+  nextTested: "Все проверенные устройства со ссылками на отзывы (на английском)",
+  nextReport: "Попробовали устройство не из списка? Расскажите на Reddit",
+  foot: "SAI Pen - бесплатный неофициальный фанатский проект, не от SYSTEMAX. Ответы здесь взяты из README и отзывов пользователей, так что это примерная оценка.",
+  by: { author: "Проверено автором.", user: "Отзыв пользователя.", users: "Отзывы двух пользователей." }
+},
+
+zh: {
+  pageTitle: "SAI Pen 能在我的设备上用吗？",
+  chooseLang: "请选择语言",
+  langSub: "这个页面回答我最常被问到的问题：在我的平板、手机或笔上能用吗？",
+  q1: "您打算用什么画？",
+  q1sub: "请选择最接近的一项。",
+  own: "自带触控笔的 Android 平板或手机",
+  ownSub: "带 S Pen 的三星、小米、联想、华为、一加；内置 Android 的数位屏，如 Wacom MovinkPad、绘王 Kamvas Pad、XP-Pen Magic Note Pad",
+  usb: "通过 USB 连接到 Android 设备的数位板",
+  usbSub: "Wacom Intuos、绘王、XP-Pen 等",
+  passive: "被动式触控笔，或只用手指",
+  passiveSub: "橡胶头、导电布头或透明圆盘头，或从不与设备配对的触控笔",
+  ipad: "iPad",
+  computer: "Windows 电脑、Mac 或 Linux",
+  other: "其他",
+  otherSub: "Chromebook、这里没有列出的设备等",
+  q2: "哪款设备？",
+  q2sub: "输入型号，或在下方点选。✓ 表示已有人用 SAI Pen 在上面画过。",
+  placeholder: "例如 Tab S9 FE、Pad 6、MovinkPad",
+  notListed: "列表里没有我的设备",
+  noMatch: "没有找到。请试试更短的名称，或：",
+  back: "← 返回", restart: "重新开始",
+  tested: "可以：已测试，SAI 能识别压感",
+  testedBy: "此设备上的反馈：",
+  notTested: "应该可以，但还没有人反馈",
+  speedTitle: "速度：",
+  speed: {
+    great: "<b>很好。</b>一切都很快。",
+    good: "<b>良好。</b>重型笔刷略有延迟。",
+    medium: "<b>一般。</b>圆形笔刷没问题，形状笔刷在快速绘画时会延迟。",
+    slow: "<b>较慢。</b>可以使用，但偶尔会卡顿，大画布或 4 GB 内存时更明显。",
+    none: "暂无评级。速度主要取决于处理器。"
+  },
+  speedMore: "评级方式（英文）",
+  needPen: "SAI Pen 需要一支能将压感传递给 Android 的笔。一分钟即可检测，在店里也行：",
+  penCheckTitle: "一分钟检测您的触控笔（无需 SAI）",
+  penCheck: [
+    "打开<b>“开发者选项”</b>：在设置中打开<b>“关于手机”</b>（或关于平板；三星还需进入<b>“软件信息”</b>），在<b>“版本号”</b>上连续点按七次。",
+    "在<b>设置 &gt; 开发者选项</b>中开启<b>“指针位置”</b>。",
+    "用笔书写，观察屏幕顶部的 <b><code>Prs</code></b> 数值。如果它随按压力度变化，说明这支笔支持压感，SAI Pen 便能将其传递给 SAI。",
+    "将笔悬停在屏幕上方。如果有十字准星跟随，说明笔支持悬停，SAI 会在落笔前显示笔刷圆圈。"
+  ],
+  needsTitle: "SAI Pen 的要求",
+  needs: [
+    "<b>Android 8 及以上</b>，<b>64 位 ARM</b> 处理器（近几年的平板和手机基本都符合）。",
+    "<b>支持压感的笔</b>（主动式触控笔）。被动式触控笔会被当作手指，没有压感。",
+    "<b>最重要的是处理器速度</b>，其次是内存：4 GB 能用但会卡顿，8 GB 及以上比较流畅。"
+  ],
+  unknownVerdict: "尚未测试，但很可能可以用",
+  unknownText: "SAI Pen 专为三星 S Pen 设计，但任何能将压感传递给 Android 的笔都应该可以。我只有三星设备，所以在其他设备上可能出现我难以修复的问题。",
+  levelTitle: "速度如何？找到您的处理器（设置 > 关于手机）并对照：",
+  levels: [
+    ["great", "Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 及更新，Dimensity 9300 / 9400"],
+    ["good", "Snapdragon 8 Gen 1、8s Gen 3、870"],
+    ["medium", "Exynos 1380 / 1580、Snapdragon 7 系列"],
+    ["slow", "Snapdragon 720G 及更慢、Helio、Unisoc"]
+  ],
+  usbVerdict: "可以，改一项设置即可",
+  usbText: "不改的话，笔在 SAI 中没有反应。已在 Galaxy S26 Ultra 上测试，另有用户在 Infinix Note 40 上测试。",
+  usbSteps: [
+    "先关闭 SAI（<b>File &gt; Exit</b>）。",
+    "在 SAI Pen 界面点按 <b>More</b>，然后点按 <b>Winlator settings</b>。",
+    "点按左上角的 <b>☰</b>，然后点按 <b>Settings</b>。",
+    "取消勾选 <b>Capture pointer on external mouse</b>。",
+    "点按右下角的蓝色 <b>✓</b> 保存。",
+    "完全关闭 SAI Pen（从最近使用的应用中划掉），然后重新打开。"
+  ],
+  usbNote: "<b>数位板可能无法与屏幕 1:1 对应。</b>在 Infinix 上整个数位板对应整个屏幕；在 Galaxy S26 Ultra 上只有约五分之一的区域对应。这是手机上 Android 的行为，在 SAI 之外也一样。数位板与屏幕的形状不同，画圆可能会略有拉伸。手机或平板本身也需要足够快：请在列表中查看。",
+  usbPick: "查看我的手机或平板的速度",
+  passiveVerdict: "没有压感：SAI 中就像用手指画",
+  passiveText: "Android 会把被动式触控笔当作手指，没有压感，SAI 也就无法获取压感。您需要一支主动式触控笔：平板自带的笔，或通过 USB 连接的数位板。",
+  ipadVerdict: "很遗憾，不行",
+  ipadText: "iPad 应用不能在运行时生成代码（JIT），而要在 ARM 芯片上以足够绘画的速度运行 Windows 程序必须依靠它。在 App Store 之外，每个人都得自己给应用签名，使用免费 Apple ID 的话每 7 天要重签一次。",
+  computerVerdict: "本应用适用于 Android",
+  computerText: "在 <b>Windows</b> 上可直接运行 SAI：请从 SYSTEMAX 获取。<b>Mac</b> 请看 <a href=\"" + LINKS.mac + "\">SAI Pen Pressure for macOS</a>。<b>Linux</b> 不在本项目范围内。",
+  otherVerdict: "尚未测试",
+  otherText: "目前还没有其他类型设备的反馈。如果您的设备符合下面的要求，可以试试：应用是免费的。欢迎告诉我结果。",
+  nextTitle: "下一步",
+  nextQuick: "快速上手：运行 SAI 的步骤",
+  nextFaq: "常见问题（英文）：授权、延迟、触控笔、保存等",
+  nextTested: "所有已测试设备及反馈链接（英文）",
+  nextReport: "试了列表里没有的设备？请在 Reddit 上告诉我",
+  foot: "SAI Pen 是免费的非官方粉丝项目，与 SYSTEMAX 无关。这里的回答来自 README 和用户反馈，仅供参考。",
+  by: { author: "作者测试。", user: "用户反馈。", users: "两位用户反馈。" }
+}
+};
+
+/* ---------- devices (from the README: Tested on, and the device levels in the FAQ) ---------- */
+/* ok: true = someone drew on it with SAI Pen. by: author | user | users. level: great | good | medium | slow | null */
+function N(en, ja, ru, zh) { return { en: en, ja: ja, ru: ru, zh: zh }; }
+var SAME = {
+  works: N("Works.", "動作します。", "Работает.", "可以使用。"),
+  noIssues: N("Works, no issues so far.", "今のところ問題なく動作します。", "Работает, пока без проблем.", "目前运行正常，没有问题。"),
+  untested: N("Placed here only by its processor. Should work if its pen gives pressure.",
+              "プロセッサからの推定です。ペンに筆圧があれば動くはずです。",
+              "Оценка только по процессору. Должно работать, если перо передаёт нажим.",
+              "仅根据处理器推测。只要笔支持压感，应该可以使用。"),
+  samsung: N("SAI Pen is made for the S Pen, but nobody has reported this exact model yet. Speed depends on the processor.",
+             "SAI Pen は S Pen 向けに作っていますが、この機種の報告はまだありません。速さはプロセッサによります。",
+             "SAI Pen сделан для S Pen, но именно об этой модели отзывов пока нет. Скорость зависит от процессора.",
+             "SAI Pen 专为 S Pen 设计，但这个型号还没有人反馈。速度取决于处理器。")
+};
+var DEVICES = [
+  { b: "Samsung", n: "Galaxy Tab S6 Lite", ok: true, by: "author", level: "slow",
+    note: N("The author's own tablet: pen, pressure, gestures, saving and timelapse work. A little slow (Snapdragon 720G, 4 GB).",
+            "作者自身のタブレット：ペン、筆圧、ジェスチャー、保存、タイムラプスが動作します。少し遅めです（Snapdragon 720G、4 GB）。",
+            "Планшет автора: перо, нажим, жесты, сохранение и таймлапс работают. Немного медленный (Snapdragon 720G, 4 ГБ).",
+            "作者自己的平板：笔、压感、手势、保存和延时摄影均可用。稍慢（Snapdragon 720G，4 GB）。") },
+  { b: "Samsung", n: "Galaxy Tab S8", ok: true, by: "user", level: "good",
+    note: N("Works with a very slight lag. Use the 64bit SAI: the 32bit one crashed.",
+            "ごくわずかな遅れで動作します。64bit 版の SAI を使ってください（32bit 版はクラッシュしました）。",
+            "Работает с очень небольшой задержкой. Берите 64-битный SAI: 32-битный падал.",
+            "可以使用，延迟极小。请使用 64bit 版 SAI（32bit 版会崩溃）。") },
+  { b: "Samsung", n: "Galaxy Tab S8+", level: "good", note: SAME.untested },
+  { b: "Samsung", n: "Galaxy Tab S8 Ultra", ok: true, by: "user", level: "good", note: SAME.works },
+  { b: "Samsung", n: "Galaxy Tab S9", level: "great", note: SAME.untested },
+  { b: "Samsung", n: "Galaxy Tab S9+", level: "great", note: SAME.untested },
+  { b: "Samsung", n: "Galaxy Tab S9 Ultra", level: "great", note: SAME.untested },
+  { b: "Samsung", n: "Galaxy Tab S9 FE", ok: true, by: "user", level: "medium",
+    note: N("Draws with pressure with both the S Pen and a Wacom One pen.",
+            "S Pen でも Wacom One のペンでも筆圧付きで描けます。",
+            "Рисует с нажимом и S Pen, и пером Wacom One.",
+            "S Pen 和 Wacom One 的笔都能带压感绘画。") },
+  { b: "Samsung", n: "Galaxy Tab S9 FE+", ok: true, by: "users", level: "medium",
+    note: N("Works. Shaped brushes lag on fast strokes; much better since 0.4.35.",
+            "動作します。形状のあるブラシは速いストロークで遅れますが、0.4.35 以降かなり改善しました。",
+            "Работает. Фигурные кисти отстают на быстрых штрихах; с 0.4.35 намного лучше.",
+            "可以使用。形状笔刷快速绘画时会延迟，自 0.4.35 起好了很多。") },
+  { b: "Samsung", n: "Galaxy Tab S10 FE / S10 FE+", level: "medium", note: SAME.untested },
+  { b: "Samsung", n: "Galaxy Tab S10+ / S10 Ultra", level: "great", note: SAME.untested },
+  { b: "Samsung", n: "Galaxy Tab S11", ok: true, by: "user", level: "great",
+    note: N("Works great, feels just like SAI on a PC.", "とても快適で、PC の SAI と同じ感覚です。",
+            "Работает отлично, как SAI на компьютере.", "运行很好，感觉和电脑上的 SAI 一样。") },
+  { b: "Samsung", n: "Galaxy S24 Ultra", ok: true, by: "author", level: "great",
+    note: N("Super smooth and fast, feels just like SAI on Windows.", "とてもなめらかで速く、Windows の SAI と同じ感覚です。",
+            "Очень плавно и быстро, как SAI на Windows.", "非常流畅快速，就像在 Windows 上用 SAI。") },
+  { b: "Samsung", n: "Galaxy S25 Ultra", ok: true, by: "user", level: "great",
+    note: N("Works. The report didn't name the exact model; probably the Ultra, the one with an S Pen.",
+            "動作します。報告では正確な機種名がなく、おそらく S Pen 付きの Ultra です。",
+            "Работает. Точную модель в отзыве не назвали; скорее всего Ultra, та, что с S Pen.",
+            "可以使用。反馈中没有写明具体型号，可能是带 S Pen 的 Ultra。") },
+  { b: "Samsung", n: "Galaxy S26 Ultra", ok: true, by: "author", level: "great",
+    note: N("The author's own phone: everything is fast.", "作者自身のスマートフォン：すべて快適に動きます。",
+            "Телефон автора: всё работает быстро.", "作者自己的手机：一切都很快。") },
+  { b: "Samsung", n: N("Galaxy Tab S (other models)", "Galaxy Tab S（その他の機種）", "Galaxy Tab S (другие модели)", "Galaxy Tab S（其他型号）"), level: null, note: SAME.samsung },
+  { b: "Samsung", n: "Galaxy S22 Ultra / S23 Ultra", level: null, note: SAME.samsung },
+  { b: "Samsung", n: N("Galaxy Note (Note 8 and newer)", "Galaxy Note（Note 8 以降）", "Galaxy Note (Note 8 и новее)", "Galaxy Note（Note 8 及更新）"), level: null, note: SAME.samsung },
+  { b: "Samsung", n: "Galaxy Tab A", level: "slow", pen: true,
+    note: N("Most Galaxy Tab A models come without a pen with pressure. Check the pen first.",
+            "Galaxy Tab A の多くは筆圧のあるペンが付いていません。まずペンを確認してください。",
+            "У большинства Galaxy Tab A нет пера с нажимом. Сначала проверьте перо.",
+            "大多数 Galaxy Tab A 不带支持压感的笔。请先检测触控笔。") },
+  { b: "Xiaomi", n: "Pad 6", ok: true, by: "user", level: "good",
+    note: N("Xiaomi Smart Pen 2nd gen: draws with pressure and runs quite well.", "Xiaomi Smart Pen 第2世代：筆圧付きで描けて、かなり快適に動きます。",
+            "Xiaomi Smart Pen 2-го поколения: рисует с нажимом и работает вполне хорошо.", "Xiaomi Smart Pen 第二代：能识别压感，运行相当不错。") },
+  { b: "Xiaomi", n: "Pad 7", level: "medium", note: SAME.untested },
+  { b: "Xiaomi", n: "Pad 7 Pro", ok: true, by: "user", level: "good",
+    note: N("Xiaomi Focus Pen: draws with pressure, a little lag.", "Xiaomi Focus Pen：筆圧付きで描けます。少し遅れがあります。",
+            "Xiaomi Focus Pen: рисует с нажимом, небольшая задержка.", "Xiaomi Focus Pen：能识别压感，有一点延迟。") },
+  { b: "Lenovo", n: "Legion Tab Gen 3", ok: true, by: "user", level: "great",
+    note: N("Lenovo Precision Pen 2: works, no issues so far.", "Lenovo Precision Pen 2：今のところ問題なく動作します。",
+            "Lenovo Precision Pen 2: работает, пока без проблем.", "Lenovo Precision Pen 2：目前运行正常，没有问题。") },
+  { b: "Lenovo", n: "Yoga Tab Plus Gen 2", ok: true, by: "user", level: null,
+    note: N("Lenovo Precision Pen 3: works, no issues so far.", "Lenovo Precision Pen 3：今のところ問題なく動作します。",
+            "Lenovo Precision Pen 3: работает, пока без проблем.", "Lenovo Precision Pen 3：目前运行正常，没有问题。") },
+  { b: "Huawei", n: "MatePad 11.5 PaperMatte", ok: true, by: "user", level: "medium",
+    note: N("Everything works.", "すべて動作します。", "Всё работает.", "一切正常。") },
+  { b: "Huawei", n: "MatePad 11.5 S", ok: true, by: "user", level: null,
+    note: N("Magic Pen Pro: works flawlessly.", "Magic Pen Pro：問題なく動作します。", "Magic Pen Pro: работает без нареканий.", "Magic Pen Pro：运行完美。") },
+  { b: "OnePlus", n: "Pad 2", level: "great", note: SAME.untested },
+  { b: "Wacom", n: "MovinkPad 14", ok: true, by: "user", level: "good",
+    note: N("Works great.", "とても快適に動作します。", "Работает отлично.", "运行很好。") },
+  { b: "Huion", n: "Kamvas Pad 12", ok: true, by: "user", level: null,
+    note: N("Pen pressure works perfectly.", "筆圧は完璧に動作します。", "Нажим работает отлично.", "压感完美。") },
+  { b: "Huion", n: "Kamvas Slate 11", ok: true, by: "user", level: null,
+    note: N("Works, with some input lag. Slow lines wobble a lot: the user says this is the tablet and its pen, not SAI.",
+            "動作しますが、入力に少し遅れがあります。ゆっくり引いた線が大きく揺れますが、ユーザーによると SAI ではなくタブレットとペン自体の問題です。",
+            "Работает, с небольшой задержкой. Медленные линии сильно дрожат: по словам пользователя, дело в самом планшете и его пере, а не в SAI.",
+            "可以使用，有一些输入延迟。慢速画线时抖动明显：用户表示这是平板和笔本身的问题，与 SAI 无关。") },
+  { b: "XP-Pen", n: "Magic Note Pad", ok: true, by: "user", level: null,
+    note: N("Works fine.", "問題なく動作します。", "Работает нормально.", "运行正常。") },
+  { b: "Ugee", n: "UT2", ok: true, by: "user", level: "slow",
+    note: N("Draws with pressure. The pen has no hover: the cursor shows only while the pen touches.",
+            "筆圧付きで描けます。ペンはホバー非対応のため、カーソルはペンが触れている間だけ表示されます。",
+            "Рисует с нажимом. У пера нет наведения: курсор виден, только пока перо касается экрана.",
+            "能识别压感。该笔不支持悬停：只有笔接触屏幕时才显示光标。") },
+  { b: "Ugee", n: "Triopad UT3", ok: true, by: "user", level: null, note: SAME.works }
+];
+
+function dn(d) { return typeof d.n === "string" ? d.n : d.n[lang]; }
+
+/* ---------- state ---------- */
+var lang = null, depth = 0, view = null;
+var app = document.getElementById("app");
+
+function pickLang() {
+  var q = new URLSearchParams(location.search).get("lang");
+  if (q && T[q]) return q;
+  try { var s = localStorage.getItem("saipen-check-lang"); if (s && T[s]) return s; } catch (e) {}
+  return null;
+}
+function guessLang() {
+  var list = navigator.languages || [navigator.language || "en"];
+  for (var i = 0; i < list.length; i++) {
+    var l = (list[i] || "").toLowerCase().slice(0, 2);
+    if (T[l]) return l;
+  }
+  return "en";
+}
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem("saipen-check-lang", l); } catch (e) {}
+  var u = new URL(location.href); u.searchParams.set("lang", l); history.replaceState(history.state, "", u);
+  document.documentElement.lang = l === "zh" ? "zh-Hans" : l;
+  document.title = T[l].pageTitle + " · SAI Pen";
+  renderLangs(); renderFoot();
+}
+function t(k) { return T[lang][k]; }
+function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function link(href, text) { return "<a href=\"" + href + "\">" + text + "</a>"; }
+
+function renderLangs() {
+  var nav = document.getElementById("langs"); nav.innerHTML = "";
+  if (!lang) return;
+  LANGS.forEach(function (p) {
+    var a;
+    if (p[0] === lang) { a = el("b", null, p[1]); }
+    else { a = el("a", null, p[1]); a.href = "?lang=" + p[0]; a.lang = p[0];
+      a.onclick = function (ev) { ev.preventDefault(); setLang(p[0]); draw(); }; }
+    nav.appendChild(a);
+  });
+}
+function renderFoot() { document.getElementById("foot").textContent = lang ? t("foot") : ""; }
+
+/* Every step is a browser history entry, so the phone's back gesture goes back one step too. */
+function save() { history.replaceState({ v: view, d: depth }, "", location.href); }
+function go(v) { save(); depth++; view = v; history.pushState({ v: view, d: depth }, "", location.href); draw(); window.scrollTo(0, 0); }
+window.addEventListener("popstate", function (e) {
+  if (e.state && e.state.v) { view = e.state.v; depth = e.state.d || 0; }
+  else { view = { s: lang ? "q1" : "lang" }; depth = 0; }
+  draw(); window.scrollTo(0, 0);
+});
+function back() {
+  if (depth > 0) { history.back(); return; }
+  if (view.s !== "lang") { view = { s: view.s === "q1" ? "lang" : "q1" }; save(); draw(); window.scrollTo(0, 0); }
+}
+function restart() { if (view.s !== "q1") go({ s: "q1" }); }
+function topBack() {
+  var label = lang ? t("back") : "← Back";
+  var d = el("p", "nav top-back");
+  var a = el("a", null, label); a.href = "#";
+  a.onclick = function (e) { e.preventDefault(); back(); };
+  d.appendChild(a);
+  return d;
+}
+
+function navLinks(withBack) {
+  var d = el("p", "nav");
+  if (withBack) { var b = el("a", null, t("back")); b.href = "#"; b.onclick = function (e) { e.preventDefault(); back(); }; d.appendChild(b); }
+  var r = el("a", null, t("restart")); r.href = "#"; r.onclick = function (e) { e.preventDefault(); restart(); }; d.appendChild(r);
+  return d;
+}
+function choice(label, sub, fn, cls) {
+  var b = el("button", "choice" + (cls ? " " + cls : ""), label + (sub ? "<small>" + sub + "</small>" : ""));
+  b.type = "button"; b.onclick = fn; return b;
+}
+function verdict(kind, big, text) {
+  var v = el("div", "verdict " + kind);
+  v.appendChild(el("p", "big", big));
+  if (text) v.appendChild(el("p", null, text));
+  return v;
+}
+function list(items, ordered) {
+  var l = el(ordered ? "ol" : "ul", ordered ? "steps" : "plain");
+  items.forEach(function (s) { l.appendChild(el("li", null, s)); });
+  return l;
+}
+function penCheck() {
+  var f = document.createDocumentFragment();
+  f.appendChild(el("h3", null, t("penCheckTitle")));
+  f.appendChild(list(t("penCheck"), true));
+  return f;
+}
+function needs() {
+  var f = document.createDocumentFragment();
+  f.appendChild(el("h3", null, t("needsTitle")));
+  f.appendChild(list(t("needs")));
+  return f;
+}
+function levels() {
+  var f = document.createDocumentFragment();
+  f.appendChild(el("p", null, t("levelTitle")));
+  f.appendChild(list(t("levels").map(function (p) { return p[1] + (lang === "ja" || lang === "zh" ? "：" : ": ") + t("speed")[p[0]]; })));
+  f.appendChild(el("p", "small", link(LINKS.level, t("speedMore"))));
+  return f;
+}
+function nextLinks(extraTested) {
+  var f = el("div", "next");
+  f.appendChild(el("h2", null, t("nextTitle")));
+  var items = [link(LINKS.quick[lang], t("nextQuick")), link(LINKS.faq, t("nextFaq"))];
+  if (extraTested) items.push(link(LINKS.tested, t("nextTested")));
+  items.push(link(REDDIT, t("nextReport")));
+  f.appendChild(list(items));
+  return f;
+}
+
+/* ---------- screens ---------- */
+function draw() {
+  app.innerHTML = "";
+  if (!lang || view.s === "lang") { if (lang && depth > 0) app.appendChild(topBack()); return drawLang(); }
+  app.appendChild(topBack());
+  ({ q1: drawQ1, device: drawDevice, dev: drawDev, unknown: drawUnknown, usb: drawUsb,
+     passive: drawSimple, ipad: drawSimple, computer: drawSimple, other: drawSimple })[view.s]();
+}
+
+function drawLang() {
+  var g = guessLang();
+  app.appendChild(el("h1", "q", "Choose your language · 言語 · Язык · 语言"));
+  app.appendChild(el("p", "sub", "Will SAI Pen work on my device? · SAI Pen は私の端末で動きますか？ · Заработает ли SAI Pen на моём устройстве? · SAI Pen 能在我的设备上用吗？"));
+  var c = el("div", "choices two");
+  var order = LANGS.slice().sort(function (a, b) { return (b[0] === g) - (a[0] === g); });
+  order.forEach(function (p) {
+    var b = choice(p[1], null, function () { setLang(p[0]); go({ s: "q1" }); }, "lang");
+    b.lang = p[0]; c.appendChild(b);
+  });
+  app.appendChild(c);
+}
+
+function drawQ1() {
+  app.appendChild(el("h1", "q", t("q1")));
+  app.appendChild(el("p", "sub", t("q1sub")));
+  var c = el("div", "choices");
+  c.appendChild(choice(t("own"), t("ownSub"), function () { go({ s: "device" }); }));
+  c.appendChild(choice(t("usb"), t("usbSub"), function () { go({ s: "usb" }); }));
+  c.appendChild(choice(t("passive"), t("passiveSub"), function () { go({ s: "passive" }); }));
+  c.appendChild(choice(t("ipad"), null, function () { go({ s: "ipad" }); }));
+  c.appendChild(choice(t("computer"), null, function () { go({ s: "computer" }); }));
+  c.appendChild(choice(t("other"), t("otherSub"), function () { go({ s: "other" }); }));
+  app.appendChild(c);
+}
+
+function norm(s) { return (s || "").toLowerCase().replace(/galaxy|samsung|tablet|[^a-z0-9+]/g, ""); }
+
+function drawDevice() {
+  app.appendChild(el("h1", "q", t("q2")));
+  app.appendChild(el("p", "sub", t("q2sub")));
+  var input = el("input", "search"); input.type = "search"; input.placeholder = t("placeholder");
+  input.setAttribute("aria-label", t("q2")); input.value = view.q || "";
+  app.appendChild(input);
+  var box = el("div"); app.appendChild(box);
+  var none = choice(t("notListed"), null, function () { go({ s: "unknown" }); });
+  none.style.marginTop = "22px";
+
+  function fill() {
+    view.q = input.value; save();
+    var q = norm(input.value);
+    box.innerHTML = "";
+    var shown = DEVICES.filter(function (d) { return !q || norm(d.b + dn(d)).indexOf(q) >= 0 || norm(dn(d)).indexOf(q) >= 0; });
+    if (!shown.length) box.appendChild(el("p", "small", t("noMatch")));
+    var brand = null, row = null;
+    shown.forEach(function (d) {
+      if (d.b !== brand) { brand = d.b; box.appendChild(el("div", "brand", brand)); row = el("div", "devices"); box.appendChild(row); }
+      var b = el("button", "dev", (d.ok ? "<span class=\"tick\">✓</span>" : "") + dn(d));
+      b.type = "button"; b.onclick = function () { go({ s: "dev", d: DEVICES.indexOf(d) }); };
+      row.appendChild(b);
+    });
+    box.appendChild(none);
+  }
+  input.oninput = fill; fill();
+  if (window.matchMedia("(pointer: fine)").matches) input.focus();
+}
+
+function speedLine(level) {
+  return el("p", "speed", t("speedTitle") + " " + t("speed")[level || "none"]);
+}
+
+function drawDev() {
+  var d = DEVICES[view.d];
+  app.appendChild(el("h1", "q", d.b + " " + dn(d)));
+  var v;
+  if (d.ok) {
+    v = verdict("yes", t("tested"), d.note[lang] + " " + t("by")[d.by]);
+  } else {
+    v = verdict("maybe", t("notTested"), d.note[lang]);
+  }
+  v.appendChild(speedLine(d.level));
+  app.appendChild(v);
+  if (d.level) app.appendChild(el("p", "small", link(LINKS.level, t("speedMore")) + " · " + link(LINKS.lag, "FAQ: lag")));
+  if (!d.ok || d.pen) { app.appendChild(el("p", null, t("needPen"))); app.appendChild(penCheck()); }
+  app.appendChild(navLinks(true));
+  app.appendChild(nextLinks(true));
+}
+
+function drawUnknown() {
+  app.appendChild(el("h1", "q", t("notListed")));
+  app.appendChild(verdict("maybe", t("unknownVerdict"), t("unknownText")));
+  app.appendChild(needs());
+  app.appendChild(penCheck());
+  app.appendChild(el("h3", null, t("speedTitle").replace(/[:：]\s*$/, "")));
+  app.appendChild(levels());
+  app.appendChild(navLinks(true));
+  app.appendChild(nextLinks(true));
+}
+
+function drawUsb() {
+  app.appendChild(el("h1", "q", t("usb")));
+  app.appendChild(verdict("yes", t("usbVerdict"), t("usbText")));
+  app.appendChild(list(t("usbSteps"), true));
+  app.appendChild(el("p", null, t("usbNote")));
+  var c = el("div", "choices");
+  c.appendChild(choice(t("usbPick"), null, function () { go({ s: "device" }); }));
+  app.appendChild(c);
+  app.appendChild(el("p", "small", link(LINKS.usb, "FAQ: Pen, fingers and keyboard")));
+  app.appendChild(navLinks(true));
+  app.appendChild(nextLinks(false));
+}
+
+function drawSimple() {
+  var s = view.s;
+  var cfg = {
+    passive: ["no", t("passiveVerdict"), t("passiveText"), t("passive")],
+    ipad: ["no", t("ipadVerdict"), t("ipadText"), t("ipad")],
+    computer: ["maybe", t("computerVerdict"), t("computerText"), t("computer")],
+    other: ["maybe", t("otherVerdict"), t("otherText"), t("other")]
+  }[s];
+  app.appendChild(el("h1", "q", cfg[3]));
+  app.appendChild(verdict(cfg[0], cfg[1], cfg[2]));
+  if (s === "passive") { app.appendChild(penCheck()); }
+  if (s === "other") { app.appendChild(needs()); app.appendChild(penCheck()); }
+  app.appendChild(navLinks(true));
+  if (s !== "computer" && s !== "ipad") app.appendChild(nextLinks(false));
+  else {
+    var f = el("div", "next"); f.appendChild(el("p", null, link(LINKS.faq, t("nextFaq")))); app.appendChild(f);
+  }
+}
+
+/* ---------- start ---------- */
+var l0 = pickLang();
+if (history.state && history.state.v && (l0 || history.state.v.s === "lang")) { view = history.state.v; depth = history.state.d || 0; if (l0) setLang(l0); }
+else if (l0) { setLang(l0); view = { s: "q1" }; } else { view = { s: "lang" }; }
+save(); renderLangs(); renderFoot(); draw();
+})();
+</script>
+</body>
+</html>

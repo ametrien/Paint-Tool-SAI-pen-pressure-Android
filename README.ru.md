@@ -10,6 +10,10 @@
 **жесты**: щипок двумя пальцами - масштаб, двумя пальцами можно двигать и поворачивать холст. Также
 включает экспериментальный **таймлапс холста**. Бесплатно, с открытым исходным кодом.
 
+> [!TIP]
+> **Заработает ли на вашем планшете, телефоне или пере?** [Проверьте за минуту](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=ru):
+> выберите устройство и получите ответ.
+
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Рисование в SAI на планшете: штрихи с нажимом, затем клавиатура SAI Pen, Ctrl+U и смена цвета (ускорено в 3 раза)"></p>
 
 <p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="Главный экран SAI Pen: Good to draw и двенадцать кнопок (Drawings, Brushes, Timelapse, Stats, Licence, Pen, Palm, Speed, Keys, Gestures, Language, More)"></p>
@@ -104,6 +108,8 @@ System ID, а у SAI на устройстве свой. Нужен новый �
    **"Поискать"** или **"Выбрать файл"**.
 
 ## Устройства и перья
+
+**Выберите своё устройство и получите ответ за минуту:** [Заработает ли SAI Pen на моём устройстве?](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=ru)
 
 - **Android 8 и новее**, **64-битный ARM** (почти все планшеты и телефоны последних лет). Чем
   мощнее устройство, тем плавнее рисует SAI.

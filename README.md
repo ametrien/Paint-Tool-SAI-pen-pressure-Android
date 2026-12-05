@@ -11,6 +11,10 @@ pressure** and **touch gestures**: pinch to zoom, two fingers to move and rotate
 right click and the keyboard. Record a **timelapse of your canvas** too (experimental). Free and
 open source.
 
+> [!TIP]
+> **Will it work on your tablet, phone or pen?** [Check it in a minute](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=en):
+> pick your device and get an answer (English, 日本語, Русский, 中文).
+
 > [!IMPORTANT]
 > SAI Pen is a free project I work on in my free time, outside my job. I've been working on
 > open-source projects (SAI Pen for macOS and Android) since the summer and every day for the past
@@ -494,6 +498,9 @@ Made and tested for the **Samsung S Pen**. Users also run it on Huawei, Huion, L
 XP-Pen devices ([Tested on](#tested-on)). Any pen that gives Android its pressure should work: you can
 [check a pen in a minute](#check-a-pen-in-a-minute-without-sai), even in a shop. Passive styluses
 (rubber or disc tips) have no pressure. More in [Which devices and pens](#which-devices-and-pens).
+
+**Quickest answer:** pick your device on [Will it work on my device?](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/), in English, 日本語,
+Русский or 中文.
 
 </details>
 
@@ -1414,6 +1421,8 @@ A new certificate for the device's System ID is all it takes, with the licence y
 </details>
 
 ## Which devices and pens
+
+**Pick your device and get an answer in a minute:** [Will it work on my device?](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=en)
 
 - **Android 8 or newer** on a **64-bit ARM processor** (almost every tablet and phone of recent
   years). SAI runs through Wine and Box64, so a faster device draws more smoothly.
