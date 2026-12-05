@@ -257,7 +257,7 @@ screen with the settings.
 
 > [!TIP]
 > **Something not clear?** Many questions are already answered in the [FAQ](#faq): have a
-> look there first.
+> look there first. If the answer is already in this README, I won't reply to the question.
 
 > [!TIP]
 > **Less lag since 0.4.35: by default, SAI sees only the fast processor cores.** SAI splits each
@@ -289,7 +289,9 @@ screen with the settings.
 > </details>
 
 > 🌱 **A hobby project by one person (me!).** Questions and problems:
-> [Reporting a problem](#reporting-a-problem).
+> [Reporting a problem](#reporting-a-problem). **Before you ask me, please look in this README
+> first:** most questions are already answered here, especially in the [FAQ](#faq). If the answer
+> is already here, I won't reply.
 >
 > <details>
 > <summary>What's new, 0.4.19 to 0.6.5</summary>
@@ -478,7 +480,9 @@ Set how hard the pen has to press, SAI's language, and check the gestures.
 
 ## FAQ
 
-Questions people asked on Reddit, by topic. Tap a question to open it.
+Questions people asked on Reddit, by topic. Tap a question to open it. **Please look here before
+you ask me:** if the answer is already in this README, I won't reply. Your browser's *Find in
+page* helps (search for "right-click", "scaling", "Wacom"…).
 
 [Before you install](#before-you-install) ·
 [Licence and SAI versions](#licence-and-sai-versions) ·
@@ -1462,7 +1466,8 @@ Use the **64bit** SAI.
 
 GitHub issues are closed for now. Please comment on the
 [Reddit post](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/i_made_sai_2_work_on_android_with_pen_pressure/)
-instead, and check the [FAQ](#faq) first.
+instead, and check the [FAQ](#faq) first. **If the answer is already in this README, I won't
+reply,** so please search it before you ask (your browser's *Find in page*).
 
 **Please give as many details as you can.** I can only fix what I can reproduce, and a short
 "it doesn't work" usually isn't enough:
