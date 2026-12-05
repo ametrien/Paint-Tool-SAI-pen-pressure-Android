@@ -480,13 +480,22 @@ final class RecapDialog {
         c.addView(label(a.getString(R.string.saipen_recap_mosaic)));
         List<Recap.Pic> shown = new ArrayList<>();
         for (Recap.Pic p : r.pics) if (pics.containsKey(p.first)) shown.add(p);
-        int cols = shown.size() <= 4 ? 2 : shown.size() <= 9 ? 3 : 4;
-        int gap = dp(6);
+        int n = shown.size();
+        int cols = n <= 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : n <= 30 ? 5 : n <= 48 ? 6 : 8;
+        int gap = dp(n > 48 ? 4 : 6);
+        /* every drawing, however many: past what fits, the grid scrolls inside the card */
+        LinearLayout grid = column();
+        ScrollView scroll = new ScrollView(a);
+        scroll.setVerticalScrollBarEnabled(true);
+        scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        scroll.addView(grid, new FrameLayout.LayoutParams(-1, -2));
+        int maxH = a.getResources().getDisplayMetrics().heightPixels - dp(360);
+        c.addView(new MaxHeightFrame(a, Math.max(dp(240), maxH), scroll), full(16));
         LinearLayout row = null;
-        for (int i = 0; i < shown.size(); i++) {
+        for (int i = 0; i < n; i++) {
             if (i % cols == 0) {
                 row = new LinearLayout(a);
-                c.addView(row, full(i == 0 ? 16 : 0));
+                grid.addView(row, full(0));
             }
             ImageView img = new ImageView(a);
             img.setImageBitmap(pics.get(shown.get(i).first));
@@ -544,6 +553,22 @@ final class RecapDialog {
                 .setNegativeButton(android.R.string.cancel, null).show();
             return true;
         });
+    }
+
+    /** Holds the mosaic's scroll: as tall as the grid, at most `max`. */
+    private static final class MaxHeightFrame extends FrameLayout {
+        private final int max;
+
+        MaxHeightFrame(android.content.Context c, int max, View child) {
+            super(c);
+            this.max = max;
+            addView(child, new FrameLayout.LayoutParams(-1, -2));
+        }
+
+        @Override
+        protected void onMeasure(int w, int h) {
+            super.onMeasure(w, MeasureSpec.makeMeasureSpec(max, MeasureSpec.AT_MOST));
+        }
     }
 
     /** A box as tall as it is wide: one place in the mosaic. */

@@ -71,8 +71,9 @@ public final class Recap {
         }
     }
 
-    /** At most this many pictures in a recap's mosaic. */
-    public static final int MAX_PICS = 24;
+    /** Up to this many pictures in the mosaic come at full size; with more,
+     *  each is made smaller (Recaps.picPx), so the memory stays about the same. */
+    public static final int FULL_SIZE_PICS = 24;
 
     /** The drawing awards (RecapBuilder.awards): which drawing won what. */
     public enum AwardKind { MOST_DAYS, IN_A_ROW, MOST_STROKES, LONGEST_SITTING }
@@ -117,7 +118,7 @@ public final class Recap {
     /** The drawings with the most time in the range, most first, at most 5. */
     public final List<Top> top = new ArrayList<>();
     public int drawingsWorkedOn, newDrawings;
-    /** The drawings worked on, most time first, at most MAX_PICS: for the
+    /** The drawings worked on, most time first, every one: for the
      *  pictures (the top drawing's and the mosaic). */
     public final List<Pic> pics = new ArrayList<>();
     /** At most one per AwardKind, in AwardKind's order; none with one drawing. */

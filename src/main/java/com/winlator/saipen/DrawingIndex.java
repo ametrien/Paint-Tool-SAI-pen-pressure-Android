@@ -22,7 +22,8 @@ import java.util.TreeSet;
 public final class DrawingIndex {
     private DrawingIndex() {}
 
-    public enum Sort { NEWEST, NAME, SIZE }
+    /** STROKES and TIME go by the time counted on each drawing (CanvasTime). */
+    public enum Sort { NEWEST, NAME, SIZE, STROKES, TIME }
 
     public static final class Entry {
         public final File file;
@@ -85,6 +86,17 @@ public final class DrawingIndex {
     /** As above, leaving out the kinds in `hidden` (DrawingFormats). */
     public static List<Entry> view(List<Entry> all, String query, String folder, Sort sort, boolean reversed,
                                    java.util.Set<String> hidden) {
+        return view(all, query, folder, sort, reversed, hidden, e -> null);
+    }
+
+    /**
+     * As above; `spent` gives a drawing's counted time and strokes (null for
+     * none), for STROKES and TIME. Drawings with nothing counted come last
+     * either way, newest first among themselves.
+     */
+    public static List<Entry> view(List<Entry> all, String query, String folder, Sort sort, boolean reversed,
+                                   java.util.Set<String> hidden,
+                                   java.util.function.Function<Entry, CanvasTime.Canvas> spent) {
         String q = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
         List<Entry> out = new ArrayList<>();
         for (Entry e : all) {
@@ -102,6 +114,22 @@ public final class DrawingIndex {
             case SIZE:
                 c = (a, b) -> Long.compare(b.size, a.size);
                 break;
+            case STROKES:
+            case TIME: {
+                java.util.Map<Entry, Double> amount = new java.util.HashMap<>();
+                for (Entry e : out) {
+                    CanvasTime.Canvas t = spent.apply(e);
+                    if (t != null && t.strokes > 0) amount.put(e, sort == Sort.STROKES ? (double) t.strokes : t.seconds);
+                }
+                Comparator<Entry> most = (a, b) -> Double.compare(amount.get(b), amount.get(a));
+                if (reversed) most = most.reversed();
+                Comparator<Entry> counted = (a, b) -> Boolean.compare(!amount.containsKey(a), !amount.containsKey(b));
+                Comparator<Entry> newest = (a, b) -> Long.compare(b.modified, a.modified);
+                final Comparator<Entry> m = most;
+                out.sort(counted.thenComparing((a, b) -> amount.containsKey(a) ? m.compare(a, b) : 0)
+                                .thenComparing(newest).thenComparing(byPath));
+                return out;
+            }
             default:
                 c = (a, b) -> Long.compare(b.modified, a.modified);
         }

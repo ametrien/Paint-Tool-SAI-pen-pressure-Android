@@ -346,6 +346,12 @@
     <string name="saipen_sort_name_za">От Я до А</string>
     <string name="saipen_sort_size_large">Сначала большие</string>
     <string name="saipen_sort_size_small">Сначала маленькие</string>
+    <string name="saipen_sort_strokes">Штрихи</string>
+    <string name="saipen_sort_time">Время</string>
+    <string name="saipen_sort_strokes_most">Сначала больше штрихов</string>
+    <string name="saipen_sort_strokes_few">Сначала меньше штрихов</string>
+    <string name="saipen_sort_time_most">Сначала дольше всего</string>
+    <string name="saipen_sort_time_least">Сначала меньше всего времени</string>
     <string name="saipen_drawings_kinds_off">Все форматы выше выключены (.sai2, .png…). Нажмите на нужный, чтобы снова показать эти рисунки.</string>
     <string name="saipen_formats_show">Показывать:</string>
     <string name="saipen_home_title">Стартовый экран</string>

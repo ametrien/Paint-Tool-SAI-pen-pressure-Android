@@ -92,6 +92,29 @@ public class DrawingIndexTest {
     }
 
     @Test
+    public void byStrokesAndByTimeWithUncountedOnesLast() throws Exception {
+        drawing("banana.sai2", 30);
+        drawing("Apple.sai2", 10);
+        drawing("cherry.sai2", 20);
+        List<Entry> all = DrawingIndex.all(tmp.getRoot());
+        java.util.Map<String, CanvasTime.Canvas> spent = new java.util.HashMap<>();
+        CanvasTime.Canvas b = new CanvasTime.Canvas();
+        b.strokes = 500;
+        b.seconds = 60;
+        spent.put("banana", b);
+        CanvasTime.Canvas a = new CanvasTime.Canvas();
+        a.strokes = 100;
+        a.seconds = 600;
+        spent.put("Apple", a);
+        java.util.function.Function<Entry, CanvasTime.Canvas> of = e -> spent.get(e.title);
+        java.util.Set<String> none = java.util.Collections.emptySet();
+        assertEquals(Arrays.asList("banana", "Apple", "cherry"), titles(DrawingIndex.view(all, "", null, Sort.STROKES, false, none, of)));
+        assertEquals(Arrays.asList("Apple", "banana", "cherry"), titles(DrawingIndex.view(all, "", null, Sort.STROKES, true, none, of)));
+        assertEquals(Arrays.asList("Apple", "banana", "cherry"), titles(DrawingIndex.view(all, "", null, Sort.TIME, false, none, of)));
+        assertEquals(Arrays.asList("banana", "Apple", "cherry"), titles(DrawingIndex.view(all, "", null, Sort.TIME, true, none, of)));
+    }
+
+    @Test
     public void eachOrderFlips() throws Exception {
         drawing("banana.sai2", 30);
         drawing("Apple.sai2", 10);

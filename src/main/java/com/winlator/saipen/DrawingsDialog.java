@@ -415,7 +415,7 @@ final class DrawingsDialog {
                 videosAll = withVideo;
                 if (lostOpen) { showLost(); return; }
                 if (was != null) {
-                    list = DrawingIndex.view(cards(), query, folder, sort, reversed, hiddenFormats());
+                    list = DrawingIndex.view(cards(), query, folder, sort, reversed, hiddenFormats(), e -> spentOf.get(key(e)));
                     for (Entry e : f) if (e.file.equals(was.file)) { showDrawing(e, 0); return; }
                 }
                 showCards();
@@ -521,6 +521,8 @@ final class DrawingsDialog {
             addSort(bar, Sort.NEWEST);
             addSort(bar, Sort.NAME);
             addSort(bar, Sort.SIZE);
+            addSort(bar, Sort.STROKES);
+            addSort(bar, Sort.TIME);
             sortRow.addView(bar, new LinearLayout.LayoutParams(0, -2, 1f));
             TextView find = text(16, true, TEXT2);
             find.setText("⌕");
@@ -634,6 +636,7 @@ final class DrawingsDialog {
      *  direction, ↓ for the usual one (newest, A first, largest), ↑ flipped. */
     private String sortLabel(Sort s, boolean chosen, boolean reversed) {
         int name = s == Sort.NAME ? R.string.saipen_sort_name : s == Sort.SIZE ? R.string.saipen_sort_size
+                 : s == Sort.STROKES ? R.string.saipen_sort_strokes : s == Sort.TIME ? R.string.saipen_sort_time
                  : R.string.saipen_sort_date;
         return activity.getString(name) + (chosen ? (reversed ? "  ↑" : "  ↓") : "");
     }
@@ -643,6 +646,8 @@ final class DrawingsDialog {
         switch (sort) {
             case NAME: return reversed ? R.string.saipen_sort_name_za : R.string.saipen_sort_name_az;
             case SIZE: return reversed ? R.string.saipen_sort_size_small : R.string.saipen_sort_size_large;
+            case STROKES: return reversed ? R.string.saipen_sort_strokes_few : R.string.saipen_sort_strokes_most;
+            case TIME: return reversed ? R.string.saipen_sort_time_least : R.string.saipen_sort_time_most;
             default: return reversed ? R.string.saipen_sort_oldest : R.string.saipen_sort_newest;
         }
     }
@@ -722,7 +727,7 @@ final class DrawingsDialog {
 
     /** The cards for the search, the order and the folder now chosen. */
     private void refill() {
-        list = DrawingIndex.view(cards(), query, folder, sort, reversed, hiddenFormats());
+        list = DrawingIndex.view(cards(), query, folder, sort, reversed, hiddenFormats(), e -> spentOf.get(key(e)));
         /* only what can be seen stays selected: Delete never takes a hidden one */
         Set<File> visible = new HashSet<>();
         for (Entry e : list) visible.add(e.file);

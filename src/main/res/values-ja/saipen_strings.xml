@@ -345,6 +345,12 @@
     <string name="saipen_sort_name_za">Z→A</string>
     <string name="saipen_sort_size_large">大きい順</string>
     <string name="saipen_sort_size_small">小さい順</string>
+    <string name="saipen_sort_strokes">ストローク</string>
+    <string name="saipen_sort_time">時間</string>
+    <string name="saipen_sort_strokes_most">ストロークが多い順</string>
+    <string name="saipen_sort_strokes_few">ストロークが少ない順</string>
+    <string name="saipen_sort_time_most">時間が長い順</string>
+    <string name="saipen_sort_time_least">時間が短い順</string>
     <string name="saipen_drawings_kinds_off">上ですべての種類のファイル（.sai2、.png…）がオフになっています。どれかをタップすると、その絵がまた表示されます。</string>
     <string name="saipen_formats_show">表示：</string>
     <string name="saipen_home_title">スタート画面</string>

@@ -368,6 +368,12 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_sort_name_za">Z to A</string>
     <string name="saipen_sort_size_large">Largest first</string>
     <string name="saipen_sort_size_small">Smallest first</string>
+    <string name="saipen_sort_strokes">Strokes</string>
+    <string name="saipen_sort_time">Time</string>
+    <string name="saipen_sort_strokes_most">Most strokes first</string>
+    <string name="saipen_sort_strokes_few">Fewest strokes first</string>
+    <string name="saipen_sort_time_most">Most time first</string>
+    <string name="saipen_sort_time_least">Least time first</string>
     <string name="saipen_drawings_kinds_off">Every kind of file is switched off above (.sai2, .png…). Tap one to show those drawings again.</string>
     <string name="saipen_formats_show">Show:</string>
     <string name="saipen_home_title">Start screen</string>

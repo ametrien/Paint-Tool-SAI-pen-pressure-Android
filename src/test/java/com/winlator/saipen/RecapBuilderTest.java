@@ -284,7 +284,7 @@ public class RecapBuilderTest {
         canvases.put("may.sai2", other);
         s.canvases = canvases;
         Recap r = RecapBuilder.month(s, YearMonth.of(2027, 4));
-        assertEquals(Recap.MAX_PICS, r.pics.size());
+        assertEquals(29, r.pics.size());   /* every one with a known first stroke, no cap */
         assertEquals("d28.sai2", r.pics.get(0).key);
         assertEquals(1028, r.pics.get(0).first);
         assertEquals(1028, r.firstOf("d28.sai2"));

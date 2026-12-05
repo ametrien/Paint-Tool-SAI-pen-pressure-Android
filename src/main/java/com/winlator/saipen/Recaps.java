@@ -134,6 +134,25 @@ final class Recaps {
     /** The top drawing's picture; the mosaic's are smaller. */
     static final int COVER_PX = 540, PIC_PX = 360;
 
+    /** The mosaic's picture size for `n` pictures: full up to
+     *  Recap.FULL_SIZE_PICS, then smaller, so many drawings still fit in memory. */
+    static int picPx(int n) {
+        if (n <= Recap.FULL_SIZE_PICS) return PIC_PX;
+        return Math.max(120, (int) (PIC_PX * Math.sqrt(Recap.FULL_SIZE_PICS / (double) n)));
+    }
+
+    /** A saved picture, read no larger than about `px`. */
+    private static Bitmap decode(File f, int px) {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(f.getPath(), o);
+        int sample = 1;
+        while (Math.max(o.outWidth, o.outHeight) / (sample * 2) >= px) sample *= 2;
+        o = new BitmapFactory.Options();
+        o.inSampleSize = sample;
+        return BitmapFactory.decodeFile(f.getPath(), o);
+    }
+
     /** Pictures are made on their own thread, only while SAI Pen's screen
      *  is shown (never while SAI draws, as BrowseThumbs): paused stops them. */
     private static final java.util.concurrent.ExecutorService DIARY = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
@@ -235,12 +254,14 @@ final class Recaps {
         java.util.Set<Long> hidden = diary.hidden();
         boolean on = picturesOn(prefs);
         String topKey = r.top.isEmpty() ? null : r.top.get(0).key;
+        int px = picPx(r.pics.size());
         for (Recap.Pic p : r.pics) {
             if (hidden.contains(p.first) || out.containsKey(p.first)) continue;
             Bitmap b = null;
             File f = fileOf(prefs, p.key);
-            if (f != null && f.isFile()) b = SaiLauncherActivity.thumbnail(f, p.key.equals(topKey) ? COVER_PX : PIC_PX);
-            if (b == null && on && diary.has(p.first)) b = BitmapFactory.decodeFile(diary.picture(p.first).getPath());
+            boolean top = p.key.equals(topKey);
+            if (f != null && f.isFile()) b = SaiLauncherActivity.thumbnail(f, top ? COVER_PX : px);
+            if (b == null && on && diary.has(p.first)) b = decode(diary.picture(p.first), top ? PIC_PX : px);
             if (b != null) out.put(p.first, b);
         }
         return out;
@@ -259,10 +280,12 @@ final class Recaps {
         Map<Long, Bitmap> out = new HashMap<>();
         java.util.Set<Long> hidden = new PictureDiary(c.getFilesDir()).hidden();
         if (picturesOn(prefs)) {
+            int px = picPx(r.pics.size());
+            String topKey = r.top.isEmpty() ? null : r.top.get(0).key;
             for (Recap.Pic p : r.pics) {
                 File f = store.pic(r.id(), p.first);
                 if (hidden.contains(p.first) || !f.isFile()) continue;
-                Bitmap b = BitmapFactory.decodeFile(f.getPath());
+                Bitmap b = decode(f, p.key.equals(topKey) ? COVER_PX : px);
                 if (b != null) out.put(p.first, b);
             }
         }
