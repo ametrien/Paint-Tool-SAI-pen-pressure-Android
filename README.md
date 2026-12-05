@@ -724,6 +724,30 @@ Both can be changed under **Gestures** on SAI Pen's start screen.
 </details>
 
 <details>
+<summary><b>A Wacom Intuos (or another pen tablet) plugged in by USB does nothing in SAI</b></summary>
+
+One setting in Winlator takes the pen away from SAI. Untick it:
+
+1. Close SAI first (**File > Exit**).
+2. On SAI Pen's screen tap **More**, then **Winlator settings**.
+3. Tap **☰** at the top left, then **Settings**.
+4. Untick **Capture pointer on external mouse**.
+5. Tap the blue **✓** at the bottom right to save.
+6. Close SAI Pen completely (swipe it away from recent apps) and open it again.
+
+The pen then draws in SAI with pressure (a Galaxy S26 Ultra and an Infinix Note 40 so far).
+
+**The pad may not map 1 to 1 to the screen.** On the Infinix the whole pad covers the whole
+screen. On the Galaxy S26 Ultra only part of the pad, about a fifth of it, does. That is Android on
+the phone: it happens outside SAI too, and this setting doesn't change it. A pen tablet's shape
+isn't a phone screen's either, so things can look a little stretched (in ibisPaint as well).
+
+If you also use a mouse, leave the setting ticked while you use the mouse: it gives the mouse its
+cursor speed in SAI.
+
+</details>
+
+<details>
 <summary><b>Zooming with two fingers works badly or not at all</b></summary>
 
 Check [palm rejection](#palm-rejection) under **Palm** on SAI Pen's screen: turn off **Ignore fingers
@@ -1339,10 +1363,11 @@ A new certificate for the device's System ID is all it takes, with the licence y
   SAI. Close SAI first (**File > Exit**), then on SAI Pen's screen tap **More** > **Winlator
   settings**, tap **☰** > **Settings**, untick **Capture pointer on external mouse** and tap the blue
   **✓** to save. Close SAI Pen completely (swipe it away from recent apps) and open it again. The
-  pen then draws with pressure (tested on a Galaxy S26 Ultra).
-  **The pad may not match the screen:** on some phones only part of the pad (a corner, about a
-  fifth of it) covers the whole screen. This is Android on the phone, it happens outside SAI too,
-  and the setting doesn't change it.
+  pen then draws with pressure (tested on a Galaxy S26 Ultra and, by a user, an Infinix Note 40).
+  **The pad may not map 1 to 1 to the screen:** on the Infinix the whole pad covers the screen, but
+  on the Galaxy S26 Ultra only part of it (a corner, about a fifth of it) does. This is Android on
+  the phone, it happens outside SAI too, and the setting doesn't change it. The pad's shape also
+  isn't the phone screen's, so circles can come out a little stretched.
 
 <details>
 <summary>More: pens without hover, other pens to try</summary>
@@ -1417,7 +1442,7 @@ SAI draws with pressure on all of them (21 models, sorted by company below).
 
 | Device and pen | Android | SAI build | Result | Reports |
 |---|---|---|---|---|
-| Infinix Note 40, Wacom Intuos (USB) |  |  | the pen does nothing in SAI. ibisPaint on the same phone gets the pen with pressure. Not tried yet with *Capture pointer on external mouse* unticked | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/) |
+| Infinix Note 40, Wacom Intuos (USB) |  |  | works once *Capture pointer on external mouse* is unticked in Winlator settings (before that the pen did nothing in SAI). The whole pad maps 1 to 1 to SAI. The pad's shape doesn't match the phone screen's, in ibisPaint too | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmzgr3cehhc/) |
 
 ### SAI versions
 
