@@ -132,14 +132,29 @@ Five steps to draw in SAI:
 
    - **Speed,** if it feels slow. Two settings help the most:
      - **Cores SAI sees:** pick the one marked **(recommended)**, this device's fast cores.
-     - **Screen drawing:** pick **Front buffer**. The ink comes sooner. I use it myself. Some bits
-       of the picture can stay on the screen for a moment, but not while drawing: mostly when you
-       drag something or scroll through a list, and it doesn't bother me. If it bothers you, go
-       back to **Standard**.
+     - **Screen drawing:** **Front buffer** is a trade-off. The ink comes much sooner: in the
+       test below, about 30 ms from pen to ink instead of about 110 ms. But the screen can lag
+       and glitch elsewhere: bits of the picture stay for a moment when you drag something, move
+       a window or scroll through a list. How much you notice depends on the device: on some it
+       is barely there, on others it is very visible. While you draw it should not bother you
+       much.
+
+       I use the front buffer myself and prefer it, glitches and all. You may not, and that's
+       fine: if it bothers you, go back to **Standard**.
 
      Leave **Fast cores** as it is. Both changes take effect the next time SAI starts.
 
      <img src="docs/images/readme/start-speed.png" width="100%" alt="SAI Pen's settings Screen drawing, set to Front buffer, and Cores SAI sees, set to 2, this device's fast cores (recommended), with a bar for each of the device's 8 cores">
+
+     <img src="docs/images/readme/front-buffer-latency.webp" width="100%" alt="A pen drawing a zigzag, filmed at 240 fps and slowed down 4 times. Left, Standard: the line follows the pen about 110 ms late. Right, Front buffer: about 30 ms late">
+
+     *The ink, filmed at 240 fps and slowed down 4×. Left: **Standard**, about 110 ms from pen
+     to ink. Right: **Front buffer**, about 30 ms.*
+
+     <img src="docs/images/readme/front-buffer-leftovers.webp" width="100%" alt="SAI's Open window dragged across the screen with the front buffer: copies of its parts are left behind for a moment and some pieces flicker in colour">
+
+     *The other side, with the front buffer: dragging SAI's Open window leaves bits of it behind
+     for a moment. Drawing doesn't look like this.*
 
    - **More > Start screen > Show a drawing before opening it:** off at first, so a tap on a drawing
      opens it in SAI at once. Turn it on to see the drawing's page first, with its statistics,
@@ -592,6 +607,9 @@ faster processor and more RAM lag less.
   on a Galaxy Tab S6 Lite this showed only with the front buffer, and **Standard** made it go away.
   Since 0.5.5 the front buffer copies only the changed piece of the screen, and far less of the
   circle is left behind there.
+  It is a trade-off: much sooner ink, some lag and glitches when you drag or scroll. Two short
+  clips of both sides are in [First time? Quick start](#first-time-quick-start). I use it
+  myself; if it bothers you, **Standard** is fine.
 - Open **Good to draw** on SAI Pen's start screen: it shows what may slow SAI down right now (memory,
   battery saver, heat, storage) and what helps.
 - Try a lower **Screen sharpness** under **Speed** before you tap **Start SAI**. In theory,

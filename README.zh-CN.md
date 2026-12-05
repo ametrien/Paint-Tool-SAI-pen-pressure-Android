@@ -120,13 +120,26 @@
 
    - **Speed**（速度），如果感觉慢。最有用的是两项设置：
      - **Cores SAI sees**（SAI 可见的核心）：选择标有 **(recommended)**（推荐）的那项，即本设备的高速核心。
-     - **Screen drawing**（屏幕绘制）：选择 **Front buffer**（前台缓冲）。笔迹出现得更快。我自己也在用。
-       画面的一些小块可能会在屏幕上停留片刻，但不会在画画时出现：主要是在拖动东西或滚动列表时，
-       我并不在意。如果您介意，就改回 **Standard**（标准）。
+     - **Screen drawing**（屏幕绘制）：**Front buffer**（前台缓冲）是一种取舍。笔迹出现得快得多：
+       在下面的测试里，从笔到笔迹大约 30 毫秒，而不是大约 110 毫秒。但别的地方画面可能会卡顿、出错：
+       拖动东西、移动窗口或滚动列表时，画面的一些小块会停留片刻。明显程度取决于设备：有的几乎看不出来，
+       有的非常明显。画画时应该不会太打扰您。
+
+       我自己在用前台缓冲，即使有这些小毛病也更喜欢它。您可能不喜欢，这也完全没关系：
+       如果介意，就改回 **Standard**（标准）。
 
      **Fast cores**（高速核心）保持原样即可。两项改动都在下次启动 SAI 时生效。
 
      <img src="docs/images/readme/start-speed.png" width="100%" alt="SAI Pen 的设置 Screen drawing 设为 Front buffer，Cores SAI sees 设为 2, this device's fast cores (recommended)，设备 8 个核心各有一条进度条">
+
+     <img src="docs/images/readme/front-buffer-latency.webp" width="100%" alt="用笔画锯齿线，以每秒 240 帧拍摄并放慢 4 倍。左边是 Standard：笔迹比笔慢约 110 毫秒。右边是 Front buffer：约 30 毫秒">
+
+     *以每秒 240 帧拍摄、放慢 4 倍的笔迹。左边：**Standard**（标准），从笔到笔迹约 110 毫秒。
+     右边：**Front buffer**（前台缓冲），约 30 毫秒。*
+
+     <img src="docs/images/readme/front-buffer-leftovers.webp" width="100%" alt="开启前台缓冲时在屏幕上拖动 SAI 的 Open 窗口：窗口各部分的副本会短暂留在后面，一些小块闪着彩色">
+
+     *前台缓冲的另一面：拖动 SAI 的 Open 窗口时，窗口的碎片会短暂留在屏幕上。画画时不会这样。*
 
    - **More > Start screen > Show a drawing before opening it**（更多 > 开始界面 > 打开前先显示作品）：
      默认关闭，点一下作品就会直接在 SAI 中打开。打开它，就会先看到作品页面，包括统计、
@@ -524,6 +537,8 @@ SAI Pen 会记住它最先找到的 SAI，不会自己再去设备上重新查�
   （用大笔刷时，新圆圈周围会留下旧圆圈的碎片），也同样改回：
   在 Galaxy Tab S6 Lite 上这只在使用前缓冲时出现，改成 **Standard** 后就消失了。
   从 0.5.5 起，前缓冲只复制屏幕上变化的那一块，留下的圆圈残片少了很多。
+  这是一种取舍：笔迹快得多，但拖动或滚动时会有些卡顿和小毛病。两方面的短片在
+  [第一次使用？快速上手](#第一次使用快速上手)里。我自己在用；如果您介意，**Standard**（标准）也很好。
 - 打开 SAI Pen 开始界面上的 **Good to draw**（适合画画）：它会显示此刻可能拖慢 SAI 的因素（内存、
   省电模式、发热、存储空间）以及有帮助的做法。
 - 在点 **Start SAI**（启动 SAI）之前，试试降低 **Speed**（速度）下的 **Screen sharpness**（屏幕清晰度）。理论上，要绘制的像素越少，
