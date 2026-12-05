@@ -939,6 +939,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
             ui.post(() -> {
                 if (isFinishing()) return;
                 card.setVisibility(recap == null ? View.GONE : View.VISIBLE);
+                /* pictures in recaps: asked once, a moment after the screen shows */
+                ui.postDelayed(() -> Recaps.askPicturesOnce(this, prefs, worker), 1500);
                 if (recap == null) return;
                 ((TextView) findViewById(R.id.SaiPenRecapTitle)).setText(RecapDialog.cardTitle(this, recap));
                 card.setOnClickListener(v -> {

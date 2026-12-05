@@ -25,10 +25,10 @@
     <string name="saipen_recap_top_other">いちばん時間をかけた絵</string>
     <string name="saipen_recap_since">絵ごとの時間は%1$sから記録されています。</string>
     <string name="saipen_recap_awards">絵のアワード</string>
-    <string name="saipen_recap_award_days">📅 いちばん多くの日に描いた絵</string>
-    <string name="saipen_recap_award_row">🔥 いちばん長く毎日描いた絵</string>
-    <string name="saipen_recap_award_strokes">✏️ ストロークがいちばん多い絵</string>
-    <string name="saipen_recap_award_sitting">⏳ いちばん長く続けて描いた絵</string>
+    <string name="saipen_recap_award_days">いちばん多くの日に描いた絵</string>
+    <string name="saipen_recap_award_row">いちばん長く毎日描いた絵</string>
+    <string name="saipen_recap_award_strokes">ストロークがいちばん多い絵</string>
+    <string name="saipen_recap_award_sitting">いちばん長く続けて描いた絵</string>
     <string name="saipen_recap_best_day">いちばん描いた日</string>
     <string name="saipen_recap_more_than_before">前の月より%1$s多く描きました</string>
     <string name="saipen_recap_month_before">前の月：%1$s</string>
@@ -36,10 +36,10 @@
     <string name="saipen_recap_streak">連続で描いた日数</string>
     <string name="saipen_recap_streak_from">%1$sから</string>
     <string name="saipen_recap_when">描く時間帯</string>
-    <string name="saipen_recap_when_night">夜型 🦉</string>
-    <string name="saipen_recap_when_morning">朝型 🐦</string>
-    <string name="saipen_recap_when_day">昼型 ☀️</string>
-    <string name="saipen_recap_when_evening">夕方〜夜型 🌙</string>
+    <string name="saipen_recap_when_night">夜型</string>
+    <string name="saipen_recap_when_morning">朝型</string>
+    <string name="saipen_recap_when_day">昼型</string>
+    <string name="saipen_recap_when_evening">夕方〜夜型</string>
     <string name="saipen_recap_when_detail">いちばん多いのは%1$sごろ。好きな曜日：%2$s</string>
     <string name="saipen_recap_by_month">月ごと</string>
     <string name="saipen_recap_by_year">年ごと</string>
@@ -78,7 +78,7 @@
     <string name="saipen_recap_now">今すぐまとめる</string>
     <string name="saipen_recap_now_sub">好きな期間で：今月、今年、これまでのすべて</string>
     <string name="saipen_recap_monthly">毎月の終わりにまとめる</string>
-    <string name="saipen_recap_yearly">毎年12月に1年のまとめ</string>
+    <string name="saipen_recap_yearly">毎年1月1日に1年のまとめ</string>
 
     <string name="saipen_recap_pick">まとめを作る</string>
     <string name="saipen_recap_this_month">今月（今日まで）</string>
@@ -94,7 +94,7 @@
 
     <!-- pictures for recaps (PictureDiary): only after a yes -->
     <string name="saipen_recap_pics_q">まとめに絵の画像を使いますか？</string>
-    <string name="saipen_recap_pics_body">SAI Pen は、描いた絵ごとに小さな画像を保存できます。ファイルを移動したり削除したりしても、まとめにその絵を表示できます。\n\n画像はこの端末の SAI Pen 専用フォルダーにだけ保存されます。どこにもアップロード・送信されません。\n\n「その他 › まとめ」でいつでもオフにでき、そのとき画像は削除されます。</string>
+    <string name="saipen_recap_pics_body">毎年1月1日に1年のまとめが届きます。「その他」からいつでもまとめを作ることもできます。\n\nSAI Pen は、描いた絵ごとに小さな画像を保存することもできます。ファイルを移動したり削除したりしても、まとめにその絵を表示できます。保存しない場合も、ファイルが残っている絵はまとめに表示されます。\n\n画像はこの端末の SAI Pen 専用フォルダーにだけ保存されます。どこにもアップロード・送信されません。\n\n「その他 › まとめ」でいつでも変更でき、オフにすると画像は削除されます。</string>
     <string name="saipen_recap_pics_yes">画像を保存する</string>
     <string name="saipen_recap_pics_no">保存しない</string>
     <string name="saipen_recap_pics_switch">まとめ用に小さな画像を保存</string>
@@ -108,8 +108,21 @@
     <plurals name="saipen_recap_mosaic_sub">
         <item quantity="other">%d 枚の絵</item>
     </plurals>
-    <string name="saipen_recap_pic_hint">画像を長押しすると、まとめから非表示にできます。</string>
+    <string name="saipen_recap_pic_hint">画像を長押しすると非表示にできます。続けてほかの画像をタップすると、まとめて非表示にできます。</string>
     <string name="saipen_recap_pic_hide_q">この画像を非表示にしますか？</string>
     <string name="saipen_recap_pic_hide_body">どのまとめにも表示されなくなり、保存した画像も削除されます。絵そのものには触れません。</string>
     <string name="saipen_recap_pic_hide">非表示</string>
+
+    <!-- 2026-12-05 -->
+    <string name="saipen_recap_thin">%1$d年は、まとめを作るほど描いていません</string>
+    <string name="saipen_recap_thin_drew">描いた時間: %1$s</string>
+    <string name="saipen_recap_thin_hint">「その他 › 今すぐまとめる」で、好きな期間のまとめを作れます。</string>
+    <string name="saipen_recap_brand">SAI Pen by ametrien（GitHub）</string>
+    <plurals name="saipen_recap_hide_n">
+        <item quantity="other">%d 枚を非表示</item>
+    </plurals>
+    <plurals name="saipen_recap_hide_n_q">
+        <item quantity="other">%d 枚の画像を非表示にしますか？</item>
+    </plurals>
+    <string name="saipen_recap_hide_n_body">どのまとめにも表示されなくなり、保存した画像も削除されます。絵そのものには触れません。</string>
 </resources>

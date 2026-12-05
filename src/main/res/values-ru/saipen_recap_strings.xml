@@ -31,10 +31,10 @@
     <string name="saipen_recap_top_other">Больше всего времени</string>
     <string name="saipen_recap_since">Время по рисункам известно с %1$s.</string>
     <string name="saipen_recap_awards">Награды рисункам</string>
-    <string name="saipen_recap_award_days">📅 Больше всего дней работы</string>
-    <string name="saipen_recap_award_row">🔥 Больше всего дней подряд</string>
-    <string name="saipen_recap_award_strokes">✏️ Больше всего штрихов</string>
-    <string name="saipen_recap_award_sitting">⏳ Самый долгий подход</string>
+    <string name="saipen_recap_award_days">Больше всего дней работы</string>
+    <string name="saipen_recap_award_row">Больше всего дней подряд</string>
+    <string name="saipen_recap_award_strokes">Больше всего штрихов</string>
+    <string name="saipen_recap_award_sitting">Самый долгий подход</string>
     <string name="saipen_recap_best_day">Лучший день</string>
     <string name="saipen_recap_more_than_before">На %1$s больше, чем месяцем раньше</string>
     <string name="saipen_recap_month_before">Месяцем раньше: %1$s</string>
@@ -42,10 +42,10 @@
     <string name="saipen_recap_streak">Больше всего дней подряд</string>
     <string name="saipen_recap_streak_from">С %1$s</string>
     <string name="saipen_recap_when">Когда вы рисуете</string>
-    <string name="saipen_recap_when_night">Сова 🦉</string>
-    <string name="saipen_recap_when_morning">Жаворонок 🐦</string>
-    <string name="saipen_recap_when_day">Дневной художник ☀️</string>
-    <string name="saipen_recap_when_evening">Вечерний художник 🌙</string>
+    <string name="saipen_recap_when_night">Сова</string>
+    <string name="saipen_recap_when_morning">Жаворонок</string>
+    <string name="saipen_recap_when_day">Дневной художник</string>
+    <string name="saipen_recap_when_evening">Вечерний художник</string>
     <string name="saipen_recap_when_detail">Чаще всего около %1$s. Любимый день: %2$s.</string>
     <string name="saipen_recap_by_month">По месяцам</string>
     <string name="saipen_recap_by_year">По годам</string>
@@ -90,7 +90,7 @@
     <string name="saipen_recap_now">Итоги сейчас</string>
     <string name="saipen_recap_now_sub">Любые дни: этот месяц, этот год или всё время</string>
     <string name="saipen_recap_monthly">Итоги после каждого месяца</string>
-    <string name="saipen_recap_yearly">Большие итоги года в декабре</string>
+    <string name="saipen_recap_yearly">Большие итоги года каждое 1 января</string>
 
     <string name="saipen_recap_pick">Итоги</string>
     <string name="saipen_recap_this_month">Этот месяц</string>
@@ -106,7 +106,7 @@
 
     <!-- pictures for recaps (PictureDiary): only after a yes -->
     <string name="saipen_recap_pics_q">Картинки в итогах?</string>
-    <string name="saipen_recap_pics_body">SAI Pen может хранить маленькую картинку каждого рисунка, над которым вы работали. Тогда итоги покажут рисунок, даже если вы его переместите или удалите.\n\nКартинки остаются на этом устройстве, в собственной папке SAI Pen. Они никуда не загружаются и не отправляются.\n\nВыключить это можно в любой момент в «Ещё › Итоги», и картинки тогда удалятся.</string>
+    <string name="saipen_recap_pics_body">Каждое 1 января вы получаете итоги своего года, а сделать итоги можно в любой момент в «Ещё».\n\nSAI Pen может ещё хранить маленькую картинку каждого рисунка, над которым вы работали. Тогда итоги покажут рисунок, даже если вы его переместите или удалите. Без них итоги показывают рисунки, чьи файлы ещё на месте.\n\nКартинки остаются на этом устройстве, в собственной папке SAI Pen. Они никуда не загружаются и не отправляются.\n\nПоменять это можно в любой момент в «Ещё › Итоги»; если выключить, картинки удалятся.</string>
     <string name="saipen_recap_pics_yes">Хранить картинки</string>
     <string name="saipen_recap_pics_no">Нет, спасибо</string>
     <string name="saipen_recap_pics_switch">Хранить маленькие картинки для итогов</string>
@@ -126,8 +126,27 @@
         <item quantity="many">%d рисунков</item>
         <item quantity="other">%d рисунка</item>
     </plurals>
-    <string name="saipen_recap_pic_hint">Удерживайте картинку, чтобы скрыть её из итогов.</string>
+    <string name="saipen_recap_pic_hint">Удерживайте картинку, чтобы скрыть её из итогов, потом нажимайте на другие, чтобы скрыть сразу несколько.</string>
     <string name="saipen_recap_pic_hide_q">Скрыть эту картинку?</string>
     <string name="saipen_recap_pic_hide_body">Она больше не появится ни в одних итогах, а её сохранённая копия удалится. Сам рисунок не трогаем.</string>
     <string name="saipen_recap_pic_hide">Скрыть</string>
+
+    <!-- 2026-12-05 -->
+    <string name="saipen_recap_thin">В %1$d году было мало рисования для полных итогов</string>
+    <string name="saipen_recap_thin_drew">Вы рисовали %1$s</string>
+    <string name="saipen_recap_thin_hint">Итоги за любые дни можно сделать в «Ещё › Итоги сейчас».</string>
+    <string name="saipen_recap_brand">SAI Pen от ametrien на GitHub</string>
+    <plurals name="saipen_recap_hide_n">
+        <item quantity="one">Скрыть %d</item>
+        <item quantity="few">Скрыть %d</item>
+        <item quantity="many">Скрыть %d</item>
+        <item quantity="other">Скрыть %d</item>
+    </plurals>
+    <plurals name="saipen_recap_hide_n_q">
+        <item quantity="one">Скрыть %d картинку?</item>
+        <item quantity="few">Скрыть %d картинки?</item>
+        <item quantity="many">Скрыть %d картинок?</item>
+        <item quantity="other">Скрыть %d картинки?</item>
+    </plurals>
+    <string name="saipen_recap_hide_n_body">Они больше не появятся ни в одних итогах, а их сохранённые копии удалятся. Сами рисунки не трогаем.</string>
 </resources>

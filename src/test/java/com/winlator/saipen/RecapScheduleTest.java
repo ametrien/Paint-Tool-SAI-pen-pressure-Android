@@ -21,11 +21,9 @@ public class RecapScheduleTest {
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
 
     @Test
-    public void firstWednesdayOfDecember() {
-        assertEquals(LocalDate.of(2024, 12, 4), RecapSchedule.yearDay(2024));   /* Spotify's */
-        assertEquals(LocalDate.of(2025, 12, 3), RecapSchedule.yearDay(2025));   /* Spotify's */
-        assertEquals(LocalDate.of(2027, 12, 1), RecapSchedule.yearDay(2027));
-        assertEquals(LocalDate.of(2028, 12, 6), RecapSchedule.yearDay(2028));
+    public void firstOfJanuary() {
+        assertEquals(LocalDate.of(2027, 1, 1), RecapSchedule.yearDay(2026));
+        assertEquals(LocalDate.of(2028, 1, 1), RecapSchedule.yearDay(2027));
     }
 
     @Test
@@ -38,17 +36,21 @@ public class RecapScheduleTest {
     }
 
     @Test
-    public void yearDueFromTheFirstWednesdayUntilMidJanuary() {
-        assertEquals(0, RecapSchedule.yearDue(LocalDate.of(2027, 11, 30), 0));
-        assertEquals(2027, RecapSchedule.yearDue(LocalDate.of(2027, 12, 1), 0));
-        assertEquals(0, RecapSchedule.yearDue(LocalDate.of(2027, 12, 20), 2027));
-        assertEquals(2027, RecapSchedule.yearDue(LocalDate.of(2028, 1, 15), 2026));
-        assertEquals(0, RecapSchedule.yearDue(LocalDate.of(2028, 1, 16), 2026));
-        /* not before 2027: the feature came in December 2026 */
-        assertEquals(0, RecapSchedule.yearDue(LocalDate.of(2026, 12, 4), 0));
-        assertEquals(0, RecapSchedule.yearDue(LocalDate.of(2027, 1, 5), 0));
-        assertEquals(2028, RecapSchedule.yearDue(LocalDate.of(2028, 12, 6), 2027));
-        assertEquals(0, RecapSchedule.yearDue(LocalDate.of(2028, 12, 5), 2027));
+    public void yearDueAllThroughJanuaryOnce() {
+        assertEquals(0, RecapSchedule.yearDue(LocalDate.of(2026, 12, 31), 0));
+        assertEquals(2026, RecapSchedule.yearDue(LocalDate.of(2027, 1, 1), 0));   /* the first one */
+        assertEquals(2026, RecapSchedule.yearDue(LocalDate.of(2027, 1, 31), 0));
+        assertEquals(0, RecapSchedule.yearDue(LocalDate.of(2027, 1, 2), 2026));
+        assertEquals(0, RecapSchedule.yearDue(LocalDate.of(2027, 2, 1), 0));
+        assertEquals(0, RecapSchedule.yearDue(LocalDate.of(2026, 1, 1), 0));     /* nothing before 2026's */
+        assertEquals(2027, RecapSchedule.yearDue(LocalDate.of(2028, 1, 1), 2026));
+    }
+
+    @Test
+    public void decembersMonthLeftWhenTheYearComes() {
+        assertTrue(RecapSchedule.monthLeftForYear(YearMonth.of(2026, 12), 2026));
+        assertFalse(RecapSchedule.monthLeftForYear(YearMonth.of(2026, 12), 0));
+        assertFalse(RecapSchedule.monthLeftForYear(YearMonth.of(2026, 11), 2026));
     }
 
     @Test
@@ -86,7 +88,7 @@ public class RecapScheduleTest {
         y.kind = Recap.Kind.YEAR;
         y.from = LocalDate.of(2027, 1, 1);
         y.to = LocalDate.of(2027, 11, 30);
-        assertEquals(LocalDate.of(2028, 1, 15), RecapSchedule.cardUntil(y));
+        assertEquals(LocalDate.of(2028, 1, 31), RecapSchedule.cardUntil(y));
     }
 
     @Test

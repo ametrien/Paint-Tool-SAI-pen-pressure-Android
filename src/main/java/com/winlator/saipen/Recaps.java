@@ -89,21 +89,25 @@ final class Recaps {
     static Recap due(Context c, SharedPreferences prefs, LocalDate today) {
         RecapStore store = new RecapStore(c.getFilesDir());
         RecapBuilder.Sources s = null;
+        int y = RecapSchedule.yearDue(today, prefs.getInt(PREF_YEAR_CHECKED, 0));
+        boolean yearly = prefs.getBoolean(PREF_YEARLY, true);
         YearMonth m = RecapSchedule.monthDue(today, prefs.getString(PREF_MONTH_CHECKED, null));
         if (m != null) {
-            if (prefs.getBoolean(PREF_MONTHLY, true) && !store.has(m.toString())) {
+            if (prefs.getBoolean(PREF_MONTHLY, true) && !store.has(m.toString())
+                && !(yearly && RecapSchedule.monthLeftForYear(m, y))) {
                 s = sources(c);
                 Recap r = RecapBuilder.month(s, m);
                 if (RecapSchedule.monthWorth(r)) keep(c, prefs, store, r, true);
             }
             prefs.edit().putString(PREF_MONTH_CHECKED, m.toString()).apply();
         }
-        int y = RecapSchedule.yearDue(today, prefs.getInt(PREF_YEAR_CHECKED, 0));
         if (y > 0) {
-            if (prefs.getBoolean(PREF_YEARLY, true) && !store.has(String.valueOf(y))) {
+            if (yearly && !store.has(String.valueOf(y))) {
                 if (s == null) s = sources(c);
                 Recap r = RecapBuilder.year(s, y);
-                if (RecapSchedule.yearWorth(r, s.days)) keep(c, prefs, store, r, true);
+                /* everyone gets it on 1 January; too little drawing just says so */
+                r.thin = !RecapSchedule.yearWorth(r, s.days);
+                keep(c, prefs, store, r, true);
             }
             prefs.edit().putInt(PREF_YEAR_CHECKED, y).apply();
         }
@@ -349,6 +353,13 @@ final class Recaps {
                 if (!done[0] && answered != null) answered.accept(null);
             })
             .show();
+    }
+
+    /** On the start screen: the question, once, if never asked and nothing
+     *  else (What's new, a dialog) is in front. */
+    static void askPicturesOnce(Activity a, SharedPreferences prefs, Executor worker) {
+        if (a.isFinishing() || prefs.contains(PREF_PICTURES) || !a.hasWindowFocus()) return;
+        askPictures(a, prefs, worker, null);
     }
 
     /** After a recap closes: the question, once, if never asked. */

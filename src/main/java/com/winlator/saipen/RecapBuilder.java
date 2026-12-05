@@ -59,9 +59,9 @@ public final class RecapBuilder {
         return build(s, Recap.Kind.MONTH, m.atDay(1), m.atEndOfMonth());
     }
 
-    /** The year's recap: 1 January to 30 November (December joins the next one). */
+    /** The year's recap: the whole year, 1 January to 31 December. */
     public static Recap year(Sources s, int year) {
-        return build(s, Recap.Kind.YEAR, LocalDate.of(year, 1, 1), LocalDate.of(year, 11, 30));
+        return build(s, Recap.Kind.YEAR, LocalDate.of(year, 1, 1), LocalDate.of(year, 12, 31));   /* opens 1 January: the whole year */
     }
 
     public static Recap build(Sources s, Recap.Kind kind, LocalDate from, LocalDate to) {
@@ -211,6 +211,8 @@ public final class RecapBuilder {
             String key = e.getKey();
             /* an unsaved canvas (":NewCanvas1") has no file to show */
             if (key == null || key.startsWith(":")) continue;
+            /* reference pictures are the artist's, not drawings (owner, 2026-12-05) */
+            if (isReference(key)) continue;
             Map<String, DrawingStats.Day> days = DrawingDays.days(e.getValue(), s.zone);
             double seconds = 0, sitting = 0;
             int strokes = 0, n = 0, run = 0, bestRun = 0;
@@ -288,6 +290,13 @@ public final class RecapBuilder {
         for (CanvasTime.Canvas c : s.canvases.values())
             for (CanvasTime.Session x : c.sessions) if (x.strokes > 0 && x.start > 0) first = Math.min(first, x.start);
         return first == Long.MAX_VALUE ? null : Instant.ofEpochMilli(first).atZone(s.zone).toLocalDate();
+    }
+
+    /** A CanvasTime key in SAI Drawings/References ("References/cat.png"), any case. */
+    static boolean isReference(String key) {
+        String k = key.replace('\\', '/');
+        String refs = RecentDrawings.REFERENCES + "/";
+        return k.regionMatches(true, 0, refs, 0, refs.length());
     }
 
     /** "comics/hand.sai2" and "D:/art/hand.sai2" are "hand". */

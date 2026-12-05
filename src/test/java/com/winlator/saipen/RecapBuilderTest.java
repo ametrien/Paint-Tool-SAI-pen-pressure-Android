@@ -137,17 +137,17 @@ public class RecapBuilderTest {
     }
 
     @Test
-    public void yearIsJanuaryToNovemberWithMonthBars() {
+    public void yearIsTheWholeYearWithMonthBars() {
         Map<String, DrawingStats.Day> days = new TreeMap<>();
         days.put("2027-01-10", day(10, 60, 10));
         days.put("2027-06-10", day(10, 120, 10));
         days.put("2027-12-10", day(10, 500, 10));
         Recap r = RecapBuilder.year(sources(days), 2027);
         assertEquals("2027", r.id());
-        assertEquals(LocalDate.of(2027, 11, 30), r.to);
-        assertEquals(180 * 60, r.seconds, 0.01);
+        assertEquals(LocalDate.of(2027, 12, 31), r.to);
+        assertEquals(680 * 60, r.seconds, 0.01);
         assertFalse(r.isShort());
-        assertEquals(11, r.bars.size());
+        assertEquals(12, r.bars.size());
         assertFalse(r.barsByYear);
         assertEquals("2027-01", r.bars.get(0).label);
         assertEquals(120 * 60, r.bars.get(5).seconds, 0.01);
@@ -271,6 +271,26 @@ public class RecapBuilderTest {
     }
 
     @Test
+    public void referencePicturesAreNoDrawings() {
+        RecapBuilder.Sources s = sources(new TreeMap<>());
+        Map<String, CanvasTime.Canvas> canvases = new HashMap<>();
+        CanvasTime.Canvas ref = canvas(LocalDate.of(2027, 4, 2), 10, 50, 5000);
+        ref.first = 7;
+        canvases.put("references/cat.png", ref);
+        CanvasTime.Canvas deep = canvas(LocalDate.of(2027, 4, 2), 10, 50, 5000);
+        deep.first = 8;
+        canvases.put("References/poses/hand.jpg", deep);
+        CanvasTime.Canvas mine = canvas(LocalDate.of(2027, 4, 2), 10, 5, 100);
+        mine.first = 9;
+        canvases.put("comics/References page.sai2", mine);
+        s.canvases = canvases;
+        Recap r = RecapBuilder.month(s, YearMonth.of(2027, 4));
+        assertEquals(1, r.drawingsWorkedOn);
+        assertEquals("References page", r.top.get(0).name);
+        assertEquals(1, r.pics.size());
+    }
+
+    @Test
     public void picturesForEveryDrawingWorkedOnMostTimeFirstWithAKnownFirstStroke() {
         RecapBuilder.Sources s = sources(new TreeMap<>());
         Map<String, CanvasTime.Canvas> canvases = new HashMap<>();
@@ -350,13 +370,15 @@ public class RecapBuilderTest {
         s.brushesInSai = new int[] {1, 2, 3, 4};
         Recap r = RecapBuilder.year(s, 2027);
         r.madeAt = 1234;
+        r.thin = true;
         Recap back = Recap.read(r.write());
         assertNotNull(back);
         assertEquals(lines(r.write()), lines(back.write()));
         assertEquals("Händ = 1", back.top.get(0).name);
         assertEquals(Recap.When.EVENING, back.when);
-        assertEquals(11, back.bars.size());
+        assertEquals(12, back.bars.size());
         assertNull(back.brushesAdded);
+        assertTrue(back.thin);
         assertArrayEquals(new int[] {1, 2, 3, 4}, back.brushesInSai);
         assertNull(Recap.read("not a recap"));
     }

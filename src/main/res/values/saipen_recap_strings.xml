@@ -32,10 +32,10 @@
     <string name="saipen_recap_top_other">The most time went to</string>
     <string name="saipen_recap_since">Time per drawing is known since %1$s.</string>
     <string name="saipen_recap_awards">Drawing awards</string>
-    <string name="saipen_recap_award_days">📅 Most days worked on</string>
-    <string name="saipen_recap_award_row">🔥 Most days in a row</string>
-    <string name="saipen_recap_award_strokes">✏️ Most strokes</string>
-    <string name="saipen_recap_award_sitting">⏳ Longest sitting</string>
+    <string name="saipen_recap_award_days">Most days worked on</string>
+    <string name="saipen_recap_award_row">Most days in a row</string>
+    <string name="saipen_recap_award_strokes">Most strokes</string>
+    <string name="saipen_recap_award_sitting">Longest sitting</string>
     <string name="saipen_recap_best_day">Your best day</string>
     <string name="saipen_recap_more_than_before">%1$s more than the month before</string>
     <string name="saipen_recap_month_before">The month before: %1$s</string>
@@ -43,10 +43,10 @@
     <string name="saipen_recap_streak">Most days in a row</string>
     <string name="saipen_recap_streak_from">From %1$s</string>
     <string name="saipen_recap_when">When you draw</string>
-    <string name="saipen_recap_when_night">Night owl 🦉</string>
-    <string name="saipen_recap_when_morning">Early bird 🐦</string>
-    <string name="saipen_recap_when_day">Daytime artist ☀️</string>
-    <string name="saipen_recap_when_evening">Evening artist 🌙</string>
+    <string name="saipen_recap_when_night">Night owl</string>
+    <string name="saipen_recap_when_morning">Early bird</string>
+    <string name="saipen_recap_when_day">Daytime artist</string>
+    <string name="saipen_recap_when_evening">Evening artist</string>
     <string name="saipen_recap_when_detail">Most of all around %1$s. Favourite day: %2$s.</string>
     <string name="saipen_recap_by_month">Month by month</string>
     <string name="saipen_recap_by_year">Year by year</string>
@@ -90,7 +90,7 @@
     <string name="saipen_recap_now">Make a recap now</string>
     <string name="saipen_recap_now_sub">Any days: this month, this year, or everything</string>
     <string name="saipen_recap_monthly">A recap after each month</string>
-    <string name="saipen_recap_yearly">A big recap every December</string>
+    <string name="saipen_recap_yearly">A big recap every 1 January</string>
 
     <!-- Make a recap now -->
     <string name="saipen_recap_pick">Make a recap</string>
@@ -107,7 +107,7 @@
 
     <!-- pictures for recaps (PictureDiary): only after a yes -->
     <string name="saipen_recap_pics_q">Pictures in your recaps?</string>
-    <string name="saipen_recap_pics_body">SAI Pen can keep a small picture of each drawing you work on, so your recaps can still show it after you move or delete the file.\n\nThe pictures stay on this device, in SAI Pen\'s own folder. They are never uploaded or sent anywhere.\n\nYou can turn this off any time under More › Recaps, and the pictures are deleted then.</string>
+    <string name="saipen_recap_pics_body">Every 1 January you get a recap of your year, and you can make one any time under More.\n\nSAI Pen can also keep a small picture of each drawing you work on, so your recaps can still show it after you move or delete the file. Without them, recaps show the drawings whose files are still there.\n\nThe pictures stay on this device, in SAI Pen\'s own folder. They are never uploaded or sent anywhere.\n\nYou can change this any time under More › Recaps; turning it off deletes the pictures.</string>
     <string name="saipen_recap_pics_yes">Keep pictures</string>
     <string name="saipen_recap_pics_no">No, thanks</string>
     <string name="saipen_recap_pics_switch">Keep small pictures for recaps</string>
@@ -123,8 +123,23 @@
         <item quantity="one">%d drawing</item>
         <item quantity="other">%d drawings</item>
     </plurals>
-    <string name="saipen_recap_pic_hint">Hold a picture to hide it from recaps.</string>
+    <string name="saipen_recap_pic_hint">Hold a picture to hide it from recaps, then tap others to hide several at once.</string>
     <string name="saipen_recap_pic_hide_q">Hide this picture?</string>
     <string name="saipen_recap_pic_hide_body">It won\'t show in any recap again, and its saved copy is deleted. The drawing itself isn\'t touched.</string>
     <string name="saipen_recap_pic_hide">Hide</string>
+
+    <!-- 2026-12-05: a year with too little drawing, the share line, hiding several -->
+    <string name="saipen_recap_thin">Not enough drawing in %1$d for a full recap</string>
+    <string name="saipen_recap_thin_drew">You drew for %1$s</string>
+    <string name="saipen_recap_thin_hint">You can make a recap of any days under More › Make a recap now.</string>
+    <string name="saipen_recap_brand">SAI Pen by ametrien on GitHub</string>
+    <plurals name="saipen_recap_hide_n">
+        <item quantity="one">Hide %d</item>
+        <item quantity="other">Hide %d</item>
+    </plurals>
+    <plurals name="saipen_recap_hide_n_q">
+        <item quantity="one">Hide %d picture?</item>
+        <item quantity="other">Hide %d pictures?</item>
+    </plurals>
+    <string name="saipen_recap_hide_n_body">They won\'t show in any recap again, and their saved copies are deleted. The drawings themselves aren\'t touched.</string>
 </resources>

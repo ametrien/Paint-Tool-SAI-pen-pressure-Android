@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Typeface;
@@ -76,6 +77,14 @@ final class RecapDialog {
     private LinearLayout progress;
     private int at;
     private float downX;
+    /** Hiding several pictures: on after a long press in the mosaic. */
+    private boolean selecting;
+    private final java.util.LinkedHashSet<Long> chosen = new java.util.LinkedHashSet<>();
+    /** The mosaic scrolls down by itself once each time its card comes up. */
+    private boolean scrolledOnce;
+    private int mosaicY;
+    /** Kinds of file left out of the mosaic (".png" exports, say); all shown at first. */
+    static final String PREF_HIDDEN_KINDS = "recap_hidden_kinds";
 
     static void show(Activity a, Recap r, java.util.Map<Long, Bitmap> pics, Bitmap legacyCover,
                      Keeper keeper, Hider hider, Runnable closed) {
@@ -121,13 +130,21 @@ final class RecapDialog {
         root.addView(top, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
 
         dialog.setContentView(root);
+        if (dialog.getWindow() != null) dialog.getWindow().setFormat(android.graphics.PixelFormat.RGBA_8888);
         if (closed != null) dialog.setOnDismissListener(d -> closed.run());
         show(0);
         dialog.show();
     }
 
     private void show(int i) {
-        at = Math.max(0, Math.min(cards.size() - 1, i));
+        int to = Math.max(0, Math.min(cards.size() - 1, i));
+        if (to != at) {
+            selecting = false;
+            chosen.clear();
+            scrolledOnce = false;
+            mosaicY = 0;
+        }
+        at = to;
         stage.removeAllViews();
         LinearLayout page = new LinearLayout(a);
         page.setOrientation(LinearLayout.VERTICAL);
@@ -165,6 +182,10 @@ final class RecapDialog {
             cards.add(this::emptyCard);
             return;
         }
+        if (r.thin) {
+            cards.add(this::thinCard);
+            return;
+        }
         cards.add(this::timeCard);
         cards.add(this::strokesCard);
         if (!r.isShort() && r.streak >= 2) cards.add(this::streakCard);
@@ -185,6 +206,17 @@ final class RecapDialog {
         c.addView(label(title(a, r)));
         c.addView(big(a.getString(R.string.saipen_recap_empty, date(r.from), date(r.to)), 28));
         c.addView(sub(a.getString(R.string.saipen_recap_empty_sub)));
+        return c;
+    }
+
+    /** A year with too little drawing: it just says so (owner, 2026-12-05). */
+    private View thinCard() {
+        LinearLayout c = column();
+        c.addView(label(title(a, r)));
+        c.addView(big(a.getString(R.string.saipen_recap_thin, r.from.getYear()), 28), mt(10));
+        c.addView(sub(a.getString(R.string.saipen_recap_thin_drew, duration(a, r.seconds))), mt(10));
+        c.addView(sub(a.getResources().getQuantityString(R.plurals.saipen_recap_on_days, r.days, r.days)));
+        c.addView(note(a.getString(R.string.saipen_recap_thin_hint)), mt(24));
         return c;
     }
 
@@ -251,21 +283,26 @@ final class RecapDialog {
             Recap.Award w = r.awards.get(i);
             int title;
             String value;
+            LineIcon.Kind icon;
             int n = (int) Math.round(w.value);
             switch (w.kind) {
                 case MOST_DAYS:
+                    icon = LineIcon.Kind.CALENDAR;
                     title = R.string.saipen_recap_award_days;
                     value = a.getResources().getQuantityString(R.plurals.saipen_days, n, n);
                     break;
                 case IN_A_ROW:
+                    icon = LineIcon.Kind.ROW;
                     title = R.string.saipen_recap_award_row;
                     value = a.getResources().getQuantityString(R.plurals.saipen_days, n, n);
                     break;
                 case MOST_STROKES:
+                    icon = LineIcon.Kind.STROKE;
                     title = R.string.saipen_recap_award_strokes;
                     value = num(n);
                     break;
                 default:
+                    icon = LineIcon.Kind.HOURGLASS;
                     title = R.string.saipen_recap_award_sitting;
                     value = duration(a, w.value);
                     break;
@@ -278,7 +315,13 @@ final class RecapDialog {
             what.setAllCaps(true);
             what.setLetterSpacing(.08f);
             what.setGravity(Gravity.START);
-            row.addView(what, new LinearLayout.LayoutParams(-1, -2));
+            LinearLayout head = new LinearLayout(a);
+            head.setGravity(Gravity.CENTER_VERTICAL);
+            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(dp(18), dp(18));
+            ip.setMarginEnd(dp(8));
+            head.addView(new LineIcon(a, icon, ACCENT_LIGHT), ip);
+            head.addView(what, new LinearLayout.LayoutParams(0, -2, 1f));
+            row.addView(head, new LinearLayout.LayoutParams(-1, -2));
             LinearLayout line = new LinearLayout(a);
             line.setGravity(Gravity.CENTER_VERTICAL);
             TextView name = text(w.name, 18, true, TEXT);
@@ -312,13 +355,18 @@ final class RecapDialog {
         LinearLayout c = column();
         c.addView(label(a.getString(R.string.saipen_recap_when)));
         int title;
+        LineIcon.Kind icon;
         switch (r.when) {
-            case NIGHT: title = R.string.saipen_recap_when_night; break;
-            case MORNING: title = R.string.saipen_recap_when_morning; break;
-            case DAY: title = R.string.saipen_recap_when_day; break;
-            default: title = R.string.saipen_recap_when_evening; break;
+            case NIGHT: title = R.string.saipen_recap_when_night; icon = LineIcon.Kind.MOON; break;
+            case MORNING: title = R.string.saipen_recap_when_morning; icon = LineIcon.Kind.SUNRISE; break;
+            case DAY: title = R.string.saipen_recap_when_day; icon = LineIcon.Kind.SUN; break;
+            default: title = R.string.saipen_recap_when_evening; icon = LineIcon.Kind.SUNSET; break;
         }
-        c.addView(big(a.getString(title), 40), mt(8));
+        LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(dp(64), dp(64));
+        ip.topMargin = dp(18);
+        ip.gravity = Gravity.CENTER_HORIZONTAL;
+        c.addView(new LineIcon(a, icon, ACCENT_LIGHT), ip);
+        c.addView(big(a.getString(title), 40), mt(10));
         String weekday = r.weekday == null ? "" : r.weekday.getDisplayName(TextStyle.FULL_STANDALONE, loc);
         c.addView(sub(a.getString(R.string.saipen_recap_when_detail, hour(r.peakHour), weekday)));
         return c;
@@ -346,6 +394,18 @@ final class RecapDialog {
             row.setPadding(dp(14), dp(10), dp(14), dp(10));
             TextView n = text(String.valueOf(i + 1), 20, true, i == 0 ? ACCENT_LIGHT : TEXT2);
             row.addView(n, new LinearLayout.LayoutParams(dp(30), -2));
+            long first = r.firstOf(t.key);
+            Bitmap thumb = first > 0 ? pics.get(first) : null;
+            if (thumb != null) {
+                ImageView img = new ImageView(a);
+                img.setImageBitmap(thumb);
+                img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                img.setBackground(round(0xFF000000, 8));
+                img.setClipToOutline(true);
+                LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(dp(46), dp(46));
+                tp.setMarginEnd(dp(12));
+                row.addView(img, tp);
+            }
             TextView name = text(t.name, 17, true, TEXT);
             name.setMaxLines(1);
             name.setGravity(Gravity.START);
@@ -387,11 +447,11 @@ final class RecapDialog {
         c.addView(label(a.getString(R.string.saipen_recap_subtitle)));
         c.addView(big(title(a, r), 30), mt(6));
         Bitmap cover = cover();
-        if (cover != null && forShare) {
+        if (cover != null) {
             ImageView img = new ImageView(a);
             img.setImageBitmap(cover);
             img.setAdjustViewBounds(true);
-            img.setMaxHeight(dp(220));
+            img.setMaxHeight(dp(forShare ? 220 : 200));
             img.setBackground(round(0xFF000000, 14));
             img.setClipToOutline(true);
             c.addView(img, mt(16));
@@ -427,7 +487,7 @@ final class RecapDialog {
             c.addView(line, full(row == 0 ? 18 : 10));
         }
         if (forShare) {
-            TextView brand = text("SAI Pen", 15, true, ACCENT_LIGHT);
+            TextView brand = text(a.getString(R.string.saipen_recap_brand), 15, true, ACCENT_LIGHT);
             c.addView(brand, mt(24));
             return c;
         }
@@ -474,12 +534,41 @@ final class RecapDialog {
         return n;
     }
 
-    /** Every drawing worked on that has a picture, most time first, as a grid. */
+    /** Every drawing worked on that has a picture, most time first, as a grid:
+     *  scrolls down by itself, kinds of file to leave out, a long press picks
+     *  pictures to hide. */
     private View mosaicCard() {
         LinearLayout c = column();
         c.addView(label(a.getString(R.string.saipen_recap_mosaic)));
+        List<Recap.Pic> withPic = new ArrayList<>();
+        for (Recap.Pic p : r.pics) if (pics.containsKey(p.first)) withPic.add(p);
+        java.util.Set<String> hiddenKinds = hiddenKinds();
+        java.util.Set<String> kinds = new java.util.TreeSet<>();
+        for (Recap.Pic p : withPic) kinds.add(kind(p));
+        kinds.remove("");
+        if (kinds.size() > 1 && !selecting) {
+            LinearLayout chips = new LinearLayout(a);
+            chips.setGravity(Gravity.CENTER);
+            for (String k : kinds) {
+                boolean on = !hiddenKinds.contains(k);
+                TextView ch = text("." + k, 13, on, on ? TEXT : TEXT2);
+                ch.setBackground(round(on ? ACCENT : SURFACE, 16));
+                ch.setPadding(dp(14), dp(6), dp(14), dp(6));
+                ch.setOnClickListener(v -> {
+                    java.util.Set<String> h = hiddenKinds();
+                    if (!h.remove(k)) h.add(k);
+                    prefs().edit().putString(PREF_HIDDEN_KINDS, DrawingFormats.join(h)).apply();
+                    mosaicY = 0;
+                    show(at);
+                });
+                LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
+                cp.setMargins(dp(4), 0, dp(4), 0);
+                chips.addView(ch, cp);
+            }
+            c.addView(chips, mt(12));
+        }
         List<Recap.Pic> shown = new ArrayList<>();
-        for (Recap.Pic p : r.pics) if (pics.containsKey(p.first)) shown.add(p);
+        for (Recap.Pic p : withPic) if (!hiddenKinds.contains(kind(p))) shown.add(p);
         int n = shown.size();
         int cols = n <= 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : n <= 30 ? 5 : n <= 48 ? 6 : 8;
         int gap = dp(n > 48 ? 4 : 6);
@@ -487,35 +576,161 @@ final class RecapDialog {
         LinearLayout grid = column();
         ScrollView scroll = new ScrollView(a);
         scroll.setVerticalScrollBarEnabled(true);
+        scroll.setNestedScrollingEnabled(true);
         scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
         scroll.addView(grid, new FrameLayout.LayoutParams(-1, -2));
-        int maxH = a.getResources().getDisplayMetrics().heightPixels - dp(360);
-        c.addView(new MaxHeightFrame(a, Math.max(dp(240), maxH), scroll), full(16));
+        int maxH = a.getResources().getDisplayMetrics().heightPixels - dp(380);
+        c.addView(new MaxHeightFrame(a, Math.max(dp(240), maxH), scroll), full(14));
         LinearLayout row = null;
         for (int i = 0; i < n; i++) {
             if (i % cols == 0) {
                 row = new LinearLayout(a);
                 grid.addView(row, full(0));
             }
+            long first = shown.get(i).first;
             ImageView img = new ImageView(a);
-            img.setImageBitmap(pics.get(shown.get(i).first));
+            img.setImageBitmap(pics.get(first));
             img.setScaleType(ImageView.ScaleType.CENTER_CROP);
             img.setBackground(round(0xFF000000, 10));
             img.setClipToOutline(true);
             img.setContentDescription(nameOf(shown.get(i).key));
-            hideOnLongPress(img, shown.get(i).first);
+            boolean picked = selecting && chosen.contains(first);
+            if (picked) img.setAlpha(.4f);
+            mosaicTouch(img, first);
             SquareFrame sq = new SquareFrame(a);
             sq.addView(img, new FrameLayout.LayoutParams(-1, -1));
+            if (picked) {
+                TextView tick = text("✓", 14, true, Color.WHITE);
+                tick.setGravity(Gravity.CENTER);
+                GradientDrawable dot = new GradientDrawable();
+                dot.setShape(GradientDrawable.OVAL);
+                dot.setColor(ACCENT);
+                tick.setBackground(dot);
+                FrameLayout.LayoutParams tp = new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.TOP | Gravity.END);
+                tp.setMargins(0, dp(5), dp(5), 0);
+                sq.addView(tick, tp);
+            }
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1f);
             lp.setMargins(gap / 2, gap / 2, gap / 2, gap / 2);
             row.addView(sq, lp);
         }
         /* the last row's empty places, so the squares stay the same size */
-        if (row != null) for (int k = shown.size() % cols; k != 0 && k < cols; k++)
+        if (row != null) for (int k = n % cols; k != 0 && k < cols; k++)
             row.addView(new View(a), new LinearLayout.LayoutParams(0, 1, 1f));
-        c.addView(sub(a.getResources().getQuantityString(R.plurals.saipen_recap_mosaic_sub, r.drawingsWorkedOn, r.drawingsWorkedOn)), mt(12));
-        c.addView(note(a.getString(R.string.saipen_recap_pic_hint)), mt(10));
+        if (selecting) {
+            LinearLayout buttons = new LinearLayout(a);
+            buttons.setGravity(Gravity.CENTER);
+            TextView hide = button(a.getResources().getQuantityString(R.plurals.saipen_recap_hide_n, chosen.size(), chosen.size()), true);
+            hide.setOnClickListener(v -> hideChosen());
+            buttons.addView(hide);
+            TextView cancel = button(a.getString(android.R.string.cancel), false);
+            cancel.setOnClickListener(v -> {
+                selecting = false;
+                chosen.clear();
+                show(at);
+            });
+            LinearLayout.LayoutParams kp = new LinearLayout.LayoutParams(-2, -2);
+            kp.setMarginStart(dp(10));
+            buttons.addView(cancel, kp);
+            c.addView(buttons, mt(16));
+        }
+        else {
+            c.addView(sub(a.getResources().getQuantityString(R.plurals.saipen_recap_mosaic_sub, r.drawingsWorkedOn, r.drawingsWorkedOn)), mt(12));
+            if (hider != null) c.addView(note(a.getString(R.string.saipen_recap_pic_hint)), mt(10));
+        }
+        scroll.setOnScrollChangeListener((v, x, y, ox, oy) -> mosaicY = y);
+        if (!scrolledOnce && !selecting) {
+            scrolledOnce = true;
+            autoScroll(scroll, grid);
+        }
+        else {
+            int y = mosaicY;
+            scroll.post(() -> scroll.scrollTo(0, y));
+        }
         return c;
+    }
+
+    private static String kind(Recap.Pic p) {
+        return DrawingFormats.of(new File(p.key.replace('\\', '/')));
+    }
+
+    private android.content.SharedPreferences prefs() {
+        return android.preference.PreferenceManager.getDefaultSharedPreferences(a);
+    }
+
+    private java.util.Set<String> hiddenKinds() {
+        return DrawingFormats.parse(prefs().getString(PREF_HIDDEN_KINDS, null));
+    }
+
+    /** Slowly down to the end, a moment after the card shows, like credits.
+     *  A touch stops it. */
+    private void autoScroll(ScrollView scroll, View grid) {
+        scroll.postDelayed(() -> {
+            if (!scroll.isAttachedToWindow()) return;
+            int max = grid.getHeight() - scroll.getHeight();
+            if (max <= 0) return;
+            android.animation.ObjectAnimator an = android.animation.ObjectAnimator.ofInt(scroll, "scrollY", scroll.getScrollY(), max);
+            an.setDuration(Math.max(1500, (long) (max / dp * 1000 / 40)));
+            an.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
+            scroll.setOnTouchListener((v, e) -> {
+                if (e.getAction() == MotionEvent.ACTION_DOWN || e.getAction() == MotionEvent.ACTION_MOVE) an.cancel();
+                return false;
+            });
+            scroll.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override public void onViewAttachedToWindow(View v) {}
+                @Override public void onViewDetachedFromWindow(View v) { an.cancel(); }
+            });
+            an.start();
+        }, 900);
+    }
+
+    /** A mosaic picture: a tap goes back or on (or, while picking, picks it);
+     *  a long press starts picking pictures to hide. */
+    private void mosaicTouch(View v, long first) {
+        float[] rawX = {0};
+        v.setOnTouchListener((x, e) -> {
+            if (e.getAction() == MotionEvent.ACTION_DOWN) rawX[0] = e.getRawX();
+            return false;
+        });
+        v.setOnClickListener(x -> {
+            if (selecting) {
+                if (!chosen.remove(first)) chosen.add(first);
+                if (chosen.isEmpty()) selecting = false;
+                show(at);
+                return;
+            }
+            if (rawX[0] < a.getResources().getDisplayMetrics().widthPixels / 3f) show(at - 1);
+            else if (at < cards.size() - 1) show(at + 1);
+        });
+        if (hider == null || first <= 0) return;
+        v.setOnLongClickListener(x -> {
+            selecting = true;
+            chosen.add(first);
+            show(at);
+            return true;
+        });
+    }
+
+    private void hideChosen() {
+        int n = chosen.size();
+        if (n == 0 || hider == null) return;
+        new android.app.AlertDialog.Builder(a, SaiLauncherActivity.DIALOG_THEME)
+            .setTitle(a.getResources().getQuantityString(R.plurals.saipen_recap_hide_n_q, n, n))
+            .setMessage(R.string.saipen_recap_hide_n_body)
+            .setPositiveButton(R.string.saipen_recap_pic_hide, (d, w) -> {
+                long coverFirst = r.firstOf(r.top.isEmpty() ? "" : r.top.get(0).key);
+                for (long f : chosen) {
+                    hider.hide(f);
+                    pics.remove(f);
+                    if (f == coverFirst) legacyCover = null;
+                }
+                chosen.clear();
+                selecting = false;
+                int was = at;
+                plan();
+                show(Math.min(was, cards.size() - 1));
+            })
+            .setNegativeButton(android.R.string.cancel, null).show();
     }
 
     private static String nameOf(String key) {
@@ -731,8 +946,139 @@ final class RecapDialog {
 
     /* ---- views ---- */
 
-    private GradientDrawable background() {
-        return new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] {BG_TOP, BG, BG});
+    private android.graphics.drawable.Drawable background() {
+        return new SmoothBackground();
+    }
+
+    /** Blue at the top into the dark, eased (no kink where it ends) and
+     *  dithered: a plain 3-colour gradient showed bands. */
+    private static final class SmoothBackground extends android.graphics.drawable.Drawable {
+        private final Paint p = new Paint();
+
+        SmoothBackground() {
+            p.setDither(true);
+        }
+
+        @Override
+        protected void onBoundsChange(android.graphics.Rect b) {
+            int n = 32;
+            int[] cols = new int[n];
+            float[] pos = new float[n];
+            for (int i = 0; i < n; i++) {
+                float t = i / (n - 1f);
+                float e = t * t * (3 - 2 * t);
+                cols[i] = mix(BG_TOP, BG, e);
+                pos[i] = t;
+            }
+            p.setShader(new android.graphics.LinearGradient(0, b.top, 0, b.top + b.height() * .8f, cols, pos,
+                android.graphics.Shader.TileMode.CLAMP));
+        }
+
+        private static int mix(int x, int y, float t) {
+            int r = Math.round(((x >> 16) & 255) + (((y >> 16) & 255) - ((x >> 16) & 255)) * t);
+            int g = Math.round(((x >> 8) & 255) + (((y >> 8) & 255) - ((x >> 8) & 255)) * t);
+            int bl = Math.round((x & 255) + ((y & 255) - (x & 255)) * t);
+            return 0xFF000000 | (r << 16) | (g << 8) | bl;
+        }
+
+        @Override public void draw(Canvas c) { c.drawRect(getBounds(), p); }
+        @Override public void setAlpha(int alpha) {}
+        @Override public void setColorFilter(android.graphics.ColorFilter cf) {}
+        @Override public int getOpacity() { return android.graphics.PixelFormat.OPAQUE; }
+    }
+
+    /** Small line drawings in place of emoji: awards and the time of day. */
+    static final class LineIcon extends View {
+        enum Kind { CALENDAR, ROW, STROKE, HOURGLASS, MOON, SUNRISE, SUN, SUNSET }
+
+        private final Kind kind;
+        private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Path path = new android.graphics.Path();
+
+        LineIcon(Context c, Kind kind, int color) {
+            super(c);
+            this.kind = kind;
+            p.setColor(color);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeCap(Paint.Cap.ROUND);
+            p.setStrokeJoin(Paint.Join.ROUND);
+        }
+
+        @Override
+        protected void onDraw(Canvas cv) {
+            float size = Math.min(getWidth(), getHeight());
+            float s = size / 24f;
+            float density = getResources().getDisplayMetrics().density;
+            p.setStrokeWidth((1.6f * density + size * .025f) / s);
+            p.setStyle(Paint.Style.STROKE);
+            cv.save();
+            cv.translate((getWidth() - size) / 2f, (getHeight() - size) / 2f);
+            cv.scale(s, s);
+            path.reset();
+            switch (kind) {
+                case CALENDAR:
+                    cv.drawRoundRect(new RectF(4, 5.5f, 20, 20.5f), 2.5f, 2.5f, p);
+                    cv.drawLine(4, 10, 20, 10, p);
+                    cv.drawLine(8.5f, 3.5f, 8.5f, 7, p);
+                    cv.drawLine(15.5f, 3.5f, 15.5f, 7, p);
+                    break;
+                case ROW:
+                    cv.drawLine(5, 12, 19, 12, p);
+                    p.setStyle(Paint.Style.FILL);
+                    cv.drawCircle(5, 12, 2.6f, p);
+                    cv.drawCircle(12, 12, 2.6f, p);
+                    cv.drawCircle(19, 12, 2.6f, p);
+                    break;
+                case STROKE:
+                    path.moveTo(3, 18);
+                    path.cubicTo(7, 3, 13, 22, 21, 6);
+                    cv.drawPath(path, p);
+                    break;
+                case HOURGLASS:
+                    cv.drawLine(6, 3, 18, 3, p);
+                    cv.drawLine(6, 21, 18, 21, p);
+                    path.moveTo(7.5f, 3);
+                    path.lineTo(16.5f, 3);
+                    path.lineTo(12, 12);
+                    path.close();
+                    path.moveTo(12, 12);
+                    path.lineTo(16.5f, 21);
+                    path.lineTo(7.5f, 21);
+                    path.close();
+                    cv.drawPath(path, p);
+                    break;
+                case MOON: {
+                    android.graphics.Path cut = new android.graphics.Path();
+                    path.addCircle(11, 13, 8, android.graphics.Path.Direction.CW);
+                    cut.addCircle(16, 8.5f, 7, android.graphics.Path.Direction.CW);
+                    path.op(cut, android.graphics.Path.Op.DIFFERENCE);
+                    cv.drawPath(path, p);
+                    break;
+                }
+                case SUN:
+                    cv.drawCircle(12, 12, 4.5f, p);
+                    for (int i = 0; i < 8; i++) ray(cv, 12, 12, i * 45, 7.5f, 10);
+                    break;
+                case SUNRISE:
+                    cv.drawLine(3, 18, 21, 18, p);
+                    cv.drawArc(new RectF(7, 13, 17, 23), 180, 180, false, p);
+                    for (int i = 0; i < 5; i++) ray(cv, 12, 18, -150 + i * 30, 7.5f, 10);
+                    break;
+                default:   /* SUNSET */
+                    cv.drawLine(3, 14, 21, 14, p);
+                    cv.drawArc(new RectF(7, 9, 17, 19), 180, 180, false, p);
+                    cv.drawLine(6.5f, 18, 17.5f, 18, p);
+                    cv.drawLine(9.5f, 21.5f, 14.5f, 21.5f, p);
+                    break;
+            }
+            cv.restore();
+        }
+
+        private void ray(Canvas cv, float cx, float cy, float deg, float from, float to) {
+            double t = Math.toRadians(deg);
+            float dx = (float) Math.cos(t), dy = (float) Math.sin(t);
+            cv.drawLine(cx + dx * from, cy + dy * from, cx + dx * to, cy + dy * to, p);
+        }
     }
 
     private LinearLayout column() {

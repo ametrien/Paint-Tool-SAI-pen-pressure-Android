@@ -160,6 +160,10 @@ public final class Recap {
         return 0;
     }
 
+    /** A year with too little drawing for the full cards (RecapSchedule.yearWorth):
+     *  it only says so. */
+    public boolean thin;
+
     public boolean isEmpty() {
         return strokes <= 0;
     }
@@ -176,6 +180,7 @@ public final class Recap {
         p.setProperty("seconds", String.valueOf(seconds));
         p.setProperty("strokes", String.valueOf(strokes));
         p.setProperty("days", String.valueOf(days));
+        if (thin) p.setProperty("thin", "true");
         p.setProperty("sessions", String.valueOf(sessions));
         p.setProperty("longestSession", String.valueOf(longestSession));
         put(p, "longestSessionDay", longestSessionDay);
@@ -258,6 +263,7 @@ public final class Recap {
             c.peakHour = (int) lng(p, "peakHour", -1);
             String wd = p.getProperty("weekday");
             c.weekday = wd == null ? null : DayOfWeek.valueOf(wd);
+            c.thin = Boolean.parseBoolean(p.getProperty("thin"));
             c.barsByYear = Boolean.parseBoolean(p.getProperty("barsByYear"));
             int bars = (int) lng(p, "bars");
             for (int i = 0; i < bars; i++)

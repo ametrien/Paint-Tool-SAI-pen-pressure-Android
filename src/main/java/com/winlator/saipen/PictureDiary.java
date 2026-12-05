@@ -105,7 +105,7 @@ public final class PictureDiary {
         for (Map.Entry<String, CanvasTime.Canvas> e : canvases.entrySet()) {
             String key = e.getKey();
             CanvasTime.Canvas c = e.getValue();
-            if (key == null || key.startsWith(":") || c.first <= 0 || c.strokes <= 0 || hidden.contains(c.first)) continue;
+            if (key == null || key.startsWith(":") || RecapBuilder.isReference(key) || c.first <= 0 || c.strokes <= 0 || hidden.contains(c.first)) continue;
             File p = picture(c.first);
             if (p.isFile() && p.lastModified() >= c.last) continue;
             out.add(e);
