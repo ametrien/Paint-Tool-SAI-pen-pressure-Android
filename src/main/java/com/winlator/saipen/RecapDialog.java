@@ -194,7 +194,8 @@ final class RecapDialog {
         if (r.isShort() && r.bestDay != null) cards.add(this::bestDayCard);
         if (!r.isShort() && r.when != null) cards.add(this::whenCard);
         if (!r.isShort() && r.bars.size() >= 2) cards.add(this::barsCard);
-        if (!r.isShort() && r.top.size() >= 2) cards.add(this::topListCard);
+        /* up to 3 are on the podium already: the list only when there are more */
+        if (!r.isShort() && r.top.size() >= 4) cards.add(this::topListCard);
         if (mosaicCount() >= MOSAIC_MIN) cards.add(this::mosaicCard);
         if (!r.isShort() && (r.newDrawings > 0 || r.timelapseDrawings > 0)) cards.add(this::newCard);
         if (!r.isShort() && r.brushesInSai != null && sum(r.brushesInSai) > 0) cards.add(this::collectionCard);
@@ -254,6 +255,11 @@ final class RecapDialog {
         LinearLayout c = column();
         c.addView(label(a.getString(r.kind == Recap.Kind.MONTH ? R.string.saipen_recap_top_month
             : r.kind == Recap.Kind.YEAR ? R.string.saipen_recap_top_year : R.string.saipen_recap_top_other)));
+        if (r.top.size() >= 2) {
+            c.addView(podium(), full(20));
+            if (r.perDrawingSince != null) c.addView(note(a.getString(R.string.saipen_recap_since, date(r.perDrawingSince))), mt(12));
+            return c;
+        }
         Bitmap cover = cover();
         if (cover != null) {
             ImageView img = new ImageView(a);
@@ -273,6 +279,54 @@ final class RecapDialog {
         c.addView(sub(duration(a, t.seconds) + " · " + a.getResources().getQuantityString(R.plurals.saipen_recap_on_days, t.days, t.days)));
         if (r.perDrawingSince != null) c.addView(note(a.getString(R.string.saipen_recap_since, date(r.perDrawingSince))), mt(12));
         return c;
+    }
+
+    /** The top 3 like at the Olympics: 2nd on the left, 1st in the middle
+     *  and highest, 3rd on the right; each with its picture, name and time. */
+    private View podium() {
+        LinearLayout row = new LinearLayout(a);
+        row.setGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        int[] order = r.top.size() >= 3 ? new int[] {1, 0, 2} : new int[] {1, 0};
+        for (int place : order) {
+            Recap.Top t = r.top.get(place);
+            LinearLayout col = column();
+            col.setGravity(Gravity.CENTER_HORIZONTAL | Gravity.BOTTOM);
+            int pic = place == 0 ? 132 : 100;
+            long first = r.firstOf(t.key);
+            Bitmap b = place == 0 ? cover() : first > 0 ? pics.get(first) : null;
+            if (b != null) {
+                ImageView img = new ImageView(a);
+                img.setImageBitmap(b);
+                img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                img.setBackground(round(0xFF000000, 12));
+                img.setClipToOutline(true);
+                img.setContentDescription(t.name);
+                hideOnLongPress(img, first);
+                col.addView(img, new LinearLayout.LayoutParams(dp(pic), dp(pic)));
+            }
+            TextView name = text(t.name, place == 0 ? 17 : 15, true, TEXT);
+            name.setMaxLines(2);
+            name.setEllipsize(TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams np = new LinearLayout.LayoutParams(-1, -2);
+            np.topMargin = dp(8);
+            col.addView(name, np);
+            col.addView(text(duration(a, t.seconds), 14, false, TEXT2), new LinearLayout.LayoutParams(-1, -2));
+            TextView step = text(String.valueOf(place + 1), place == 0 ? 34 : 26, true, place == 0 ? Color.WHITE : TEXT);
+            step.setGravity(Gravity.CENTER);
+            int top = place == 0 ? ACCENT : place == 1 ? 0xFF3A4048 : SURFACE;
+            GradientDrawable block = new GradientDrawable();
+            block.setColor(top);
+            float rr = 10 * dp;
+            block.setCornerRadii(new float[] {rr, rr, rr, rr, 0, 0, 0, 0});
+            step.setBackground(block);
+            LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, dp(place == 0 ? 104 : place == 1 ? 72 : 48));
+            sp.topMargin = dp(10);
+            col.addView(step, sp);
+            LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, -2, place == 0 ? 1.25f : 1f);
+            cp.setMargins(dp(3), 0, dp(3), 0);
+            row.addView(col, cp);
+        }
+        return row;
     }
 
     /** Which drawing won what: most days, most days in a row, most strokes, longest sitting. */
