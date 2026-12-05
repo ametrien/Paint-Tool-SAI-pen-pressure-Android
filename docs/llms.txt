@@ -9,6 +9,7 @@
 ## Links
 
 - [Website (English)](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/)
+- [Website (Japanese)](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ja/)
 - [Website (Russian)](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ru/)
 - [Website (Chinese)](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/)
 - [Latest release (APK)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest)

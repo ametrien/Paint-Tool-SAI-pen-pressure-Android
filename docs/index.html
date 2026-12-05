@@ -7,6 +7,7 @@
 <meta name="description" content="How to use PaintTool SAI on Android: SAI Pen runs SAI Ver.2 on Android tablets and phones with real S Pen pressure, gestures and a timelapse. Free APK, open source. An unofficial fan project.">
 <link rel="canonical" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/">
 <link rel="alternate" hreflang="en" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/">
+<link rel="alternate" hreflang="ja" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ja/">
 <link rel="alternate" hreflang="ru" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ru/">
 <link rel="alternate" hreflang="zh-Hans" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/">
 <link rel="alternate" hreflang="x-default" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/">
@@ -94,6 +95,20 @@
  }
 ]
 </script>
+<script>
+/* Japanese devices open the Japanese page. A language picked in the menu wins, and so does
+   coming here from another page of this site, so the English page can always be reached. */
+(function () {
+  var pick = null;
+  try { pick = localStorage.getItem("saipen-site-lang"); } catch (e) {}
+  if (!pick) {
+    if (document.referrer.indexOf(location.origin + location.pathname) === 0) return;
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    if (/^ja\b/i.test(l)) pick = "ja";
+  }
+  if (pick === "ja" || pick === "ru" || pick === "zh") location.replace(pick + "/" + location.search + location.hash);
+})();
+</script>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -101,7 +116,7 @@
 
 <header class="top">
   <a class="name" href="./">SAI Pen</a>
-  <nav class="langs"><b>English</b> · <a href="ru/" hreflang="ru" lang="ru">Русский</a> · <a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
+  <nav class="langs"><b>English</b> · <a href="ja/" hreflang="ja" lang="ja">日本語</a> · <a href="ru/" hreflang="ru" lang="ru">Русский</a> · <a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a></nav>
 </header>
 
 <div class="hero">
@@ -209,5 +224,6 @@ And a <a href="https://www.youtube.com/watch?v=ykKtWa-FKVk">demo on YouTube</a>.
 </footer>
 
 </div>
+<script src="lang.js"></script>
 </body>
 </html>

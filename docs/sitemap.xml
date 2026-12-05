@@ -3,6 +3,15 @@
   <url>
     <loc>https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ru/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/"/>
+  </url>
+  <url>
+    <loc>https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ja/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ru/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/"/>
@@ -10,6 +19,7 @@
   <url>
     <loc>https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ru/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ja/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ru/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/"/>
@@ -17,6 +27,7 @@
   <url>
     <loc>https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ja/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/ru/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/"/>
