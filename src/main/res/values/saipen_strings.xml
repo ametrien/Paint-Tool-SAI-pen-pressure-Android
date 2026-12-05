@@ -573,10 +573,9 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Controller and Mouse wheel (under Pen) are marked experimental: they may not work with every device yet.</item>
-        <item>Controller: a button can hold Shift, Ctrl or Alt alone (\"none, only Ctrl / Alt / Shift\" was ignored).</item>
-        <item>Controller: the D-pad works on more pads, L2 and R2 work on pads with analog triggers, and a held key no longer stays down when another window opens.</item>
-        <item>Mouse wheel: a smooth-scrolling wheel works, and a fast spin counts every notch.</item>
+        <item>Recaps: every 1 January, a recap of your year opens by itself: time, strokes, your top drawings on a podium, awards and everything you drew on. Stats can make one for any days now, and Share makes a picture of it.</item>
+        <item>Recaps stay on this device. Small pictures of your drawings are kept only if you say yes; without them, recaps show the drawings whose files are still there.</item>
+        <item>All drawings: sort by strokes and by time.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->

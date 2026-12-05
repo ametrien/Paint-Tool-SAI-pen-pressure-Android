@@ -280,7 +280,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.6.6</summary>
+> <summary>What's new, 0.4.19 to 0.6.7</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -396,6 +396,10 @@ is Winlator (Wine and Box64), which runs SAI.
 > - **0.6.6:** Controller and mouse wheel are marked experimental. A controller button can hold
 >   Shift, Ctrl or Alt alone, the D-pad works on more pads, and analog L2/R2 reach their rows. A
 >   smooth-scrolling mouse wheel works.
+> - **0.6.7:** Recaps of your drawing: every 1 January a recap of your year opens by itself (time,
+>   strokes, your top drawings on a podium, awards, everything you drew on), and Stats can make one
+>   for any days. Small pictures of your drawings are kept only if you say yes, on the device only.
+>   All drawings can be sorted by strokes and by time.
 >
 > </details>
 
