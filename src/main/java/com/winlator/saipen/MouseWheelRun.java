@@ -58,6 +58,14 @@ public final class MouseWheelRun {
         this.control = control;
     }
 
+    private final MouseWheel.Notches notches = new MouseWheel.Notches();
+
+    /** One scroll event's AXIS_VSCROLL: as many notches as it makes. */
+    public void scroll(float amount) {
+        int n = notches.add(amount);
+        for (int i = 0; i < Math.abs(n); i++) notch(n > 0);
+    }
+
     /** One notch, up (away from the person) or down. */
     public void notch(boolean up) {
         int mods = xServer.keyboard.getModifiersMask().getBits();

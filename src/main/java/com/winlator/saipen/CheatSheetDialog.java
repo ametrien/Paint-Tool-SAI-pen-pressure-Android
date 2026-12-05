@@ -128,7 +128,7 @@ public final class CheatSheetDialog {
             for (CheatSheet.Row r : CheatSheet.rows(actions)) {
                 if (r.fixed != null) row(fixedName(r.fixed), fixedDoes(r.fixed));
                 else row(a.getString(GesturesSettings.inputName(r.input)),
-                         GesturesSettings.label(a, actions[r.input.ordinal()]));
+                         GesturesSettings.label(a, r.input, actions[r.input.ordinal()]));
             }
             note(a.getString(R.string.saipen_cheat_gestures_note));
 

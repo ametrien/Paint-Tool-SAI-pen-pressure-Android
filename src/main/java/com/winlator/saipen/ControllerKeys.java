@@ -44,6 +44,57 @@ public final class ControllerKeys {
         }
     }
 
+    /** A D-pad direction sent as a key (KEYCODE_DPAD_UP to _RIGHT). */
+    public static boolean isDpad(int keyCode) {
+        return keyCode >= DPAD_UP && keyCode <= DPAD_RIGHT;
+    }
+
+    /** How far the left stick goes before it counts as a D-pad direction. */
+    static final float STICK_PRESSED = 0.5f;
+
+    /**
+     * One axis of the D-pad: the hat's, or the left stick's while the hat
+     * is in the middle. Some pads send their D-pad as the left stick (the
+     * 8BitDo Micro's D-pad rows did nothing in its Android mode, 2026-12-05;
+     * which way it sends is not known yet), and a pad with a real stick then
+     * moves through the D-pad's rows with it, only while a D-pad row is set.
+     */
+    public static float padAxis(float hat, float stick) {
+        if (Math.abs(hat) >= 0.5f) return hat;
+        return stick >= STICK_PRESSED ? 1f : stick <= -STICK_PRESSED ? -1f : 0f;
+    }
+
+    /** An analog trigger counts as pressed from here, and as let go below
+     *  TRIGGER_LET_GO: a trigger held near one value does not flicker. */
+    static final float TRIGGER_PRESSED = 0.5f, TRIGGER_LET_GO = 0.3f;
+
+    /**
+     * L2 and R2 as analog triggers (0 to 1): many controllers, an Xbox one
+     * for example, send no key for them at all, so their rows did nothing.
+     * ControllerButtons reads them only from a pad that has sent no L2 or R2
+     * key, and a button counts once however it comes.
+     */
+    public static final class TriggerState {
+        private boolean left, right;
+
+        /** The triggers' new values: what went down or up. */
+        public List<Change> move(float l, float r) {
+            boolean nl = left ? l >= TRIGGER_LET_GO : l >= TRIGGER_PRESSED;
+            boolean nr = right ? r >= TRIGGER_LET_GO : r >= TRIGGER_PRESSED;
+            List<Change> out = new ArrayList<>();
+            if (nl != left) out.add(new Change(Gestures.Input.PAD_L2, nl));
+            if (nr != right) out.add(new Change(Gestures.Input.PAD_R2, nr));
+            left = nl;
+            right = nr;
+            return out;
+        }
+    }
+
+    /** Whether a key code is L2 or R2 sent as a key. */
+    public static boolean isTriggerKey(int keyCode) {
+        return keyCode == BUTTON_L2 || keyCode == BUTTON_R2;
+    }
+
     /** One D-pad direction going down or up. */
     public static final class Change {
         public final Gestures.Input input;

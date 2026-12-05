@@ -10,9 +10,9 @@
     <string name="saipen_gestures_note">Choose what each finger and pen gesture does in SAI. A four-finger tap always opens the menu, and two fingers always scroll, zoom and rotate the canvas.</string>
     <string name="saipen_gestures_fingers">Fingers</string>
     <string name="saipen_gestures_pen">Pen buttons</string>
-    <string name="saipen_gestures_wheel">Mouse wheel</string>
+    <string name="saipen_gestures_wheel">Mouse wheel (experimental)</string>
     <string name="saipen_gestures_wheel_note">For a mouse by USB or Bluetooth. As in SAI: the wheel reaches SAI unchanged, as on Windows, so it zooms over the canvas and scrolls the panels, and a program like X-Mouse Button Control works as on a PC.</string>
-    <string name="saipen_gestures_controller">Controller</string>
+    <string name="saipen_gestures_controller">Controller (experimental)</string>
     <string name="saipen_gestures_controller_note">For a game controller such as the 8BitDo Micro, in its gamepad mode (in keyboard mode its buttons are keys and already reach SAI). A key stays down as long as the button is held. Some controllers swap A and B, or X and Y: if a button does what another row says, set that row.</string>
     <string name="saipen_gestures_reset">Back to standard</string>
     <string name="saipen_gestures_reset_all">All gestures back to standard</string>

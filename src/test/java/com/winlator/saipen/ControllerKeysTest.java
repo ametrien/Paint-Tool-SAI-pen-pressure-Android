@@ -38,4 +38,38 @@ public class ControllerKeysTest {
         assertEquals("[pad_left up, pad_down up]", h.move(0, 0).toString());
         assertEquals("a slightly off axis still counts", "[pad_down down]", h.move(0.02f, 0.98f).toString());
     }
+
+    @Test
+    public void theDpadKeysAreTheFourDirections() {
+        assertTrue(ControllerKeys.isDpad(19));
+        assertTrue(ControllerKeys.isDpad(22));
+        assertTrue("centre is no direction", !ControllerKeys.isDpad(23));
+        assertTrue("A is no direction", !ControllerKeys.isDpad(96));
+    }
+
+    @Test
+    public void theLeftStickStandsInForTheHatWhileTheHatIsInTheMiddle() {
+        assertEquals(-1f, ControllerKeys.padAxis(-1f, 0f), 0f);
+        assertEquals("the hat wins", 1f, ControllerKeys.padAxis(1f, -1f), 0f);
+        assertEquals(1f, ControllerKeys.padAxis(0f, 0.9f), 0f);
+        assertEquals(-1f, ControllerKeys.padAxis(0f, -1f), 0f);
+        assertEquals("a stick barely moved is the middle", 0f, ControllerKeys.padAxis(0f, 0.3f), 0f);
+        ControllerKeys.HatState h = new ControllerKeys.HatState();
+        assertEquals("[pad_left down]", h.move(ControllerKeys.padAxis(0f, -1f), ControllerKeys.padAxis(0f, 0f)).toString());
+        assertEquals("[pad_left up]", h.move(ControllerKeys.padAxis(0f, -0.1f), ControllerKeys.padAxis(0f, 0f)).toString());
+    }
+
+    @Test
+    public void analogTriggersPressL2AndR2WithoutFlickering() {
+        ControllerKeys.TriggerState t = new ControllerKeys.TriggerState();
+        assertTrue("resting", t.move(0f, 0f).isEmpty());
+        assertTrue("a light touch", t.move(0.3f, 0f).isEmpty());
+        assertEquals("[pad_l2 down]", t.move(0.6f, 0f).toString());
+        assertTrue("held near the middle: still down", t.move(0.45f, 0f).isEmpty());
+        assertEquals("[pad_l2 up, pad_r2 down]", t.move(0.1f, 1f).toString());
+        assertEquals("[pad_r2 up]", t.move(0f, 0f).toString());
+        assertTrue(ControllerKeys.isTriggerKey(104));
+        assertTrue(ControllerKeys.isTriggerKey(105));
+        assertTrue("L1 is no trigger", !ControllerKeys.isTriggerKey(102));
+    }
 }

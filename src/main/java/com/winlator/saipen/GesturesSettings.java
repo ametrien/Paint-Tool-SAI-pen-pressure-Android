@@ -230,7 +230,7 @@ public final class GesturesSettings {
         name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
         row.addView(name);
         TextView value = new TextView(a);
-        value.setText(label(a, now));
+        value.setText(label(a, in, now));
         value.setTextColor(FloatingKeys.COLORS_LIT[0]);
         value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         row.addView(value);
@@ -289,7 +289,7 @@ public final class GesturesSettings {
             Gestures.Type t = types.get(i);
             if (t == Gestures.Type.KEY) {
                 labels[i] = now.type == Gestures.Type.KEY
-                    ? a.getString(R.string.saipen_action_key) + "  " + label(a, now)
+                    ? a.getString(R.string.saipen_action_key) + "  " + label(a, in, now)
                     : a.getString(R.string.saipen_action_key);
             }
             else labels[i] = typeName(a, t);
@@ -310,7 +310,7 @@ public final class GesturesSettings {
                     R.string.saipen_action_key_ok,
                     hold ? R.string.saipen_action_kind_once_pen : 0,
                     hold ? R.string.saipen_action_kind_held_pen : 0,
-                    "Z", s -> {
+                    in.kind == Gestures.Kind.CONTROLLER, "Z", s -> {
                         save(prefs, in, Gestures.Action.key(s));
                         changed.run();
                     });
@@ -328,10 +328,16 @@ public final class GesturesSettings {
         e.apply();
     }
 
-    /** What an action reads as: "Right click (picks a colour)", "Ctrl+Z". */
-    public static String label(Activity a, Gestures.Action action) {
+    /**
+     * What an action reads as: "Right click (picks a colour)", "Ctrl+Z".
+     * "held while drawing" only where the pen holds it: a controller's
+     * Shift alone is held as long as its button is, and read "Shift, held
+     * while drawing" when it could first be set (2026-12-05).
+     */
+    public static String label(Activity a, Gestures.Input in, Gestures.Action action) {
         if (action.type != Gestures.Type.KEY) return typeName(a, action.type);
-        return action.keys.held ? a.getString(R.string.saipen_action_key_held, action.keys.label())
+        return action.keys.held && Gestures.canHold(in)
+            ? a.getString(R.string.saipen_action_key_held, action.keys.label())
             : action.keys.label();
     }
 

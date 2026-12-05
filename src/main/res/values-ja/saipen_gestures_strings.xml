@@ -9,9 +9,9 @@
     <string name="saipen_gestures_note">指とペンのジェスチャーで SAI に何をさせるか選べます。4本指タップは常にメニューを開き、2本指は常にキャンバスのスクロール・拡大縮小・回転です。</string>
     <string name="saipen_gestures_fingers">指</string>
     <string name="saipen_gestures_pen">ペンのボタン</string>
-    <string name="saipen_gestures_wheel">マウスホイール</string>
+    <string name="saipen_gestures_wheel">マウスホイール（試験的）</string>
     <string name="saipen_gestures_wheel_note">USB または Bluetooth のマウス用です。「SAI のまま」では、ホイールは Windows と同じようにそのまま SAI に届きます。キャンバスの上では拡大縮小、パネルの上ではスクロールになり、X-Mouse Button Control などのツールも PC と同じように使えます。</string>
-    <string name="saipen_gestures_controller">コントローラー</string>
+    <string name="saipen_gestures_controller">コントローラー（試験的）</string>
     <string name="saipen_gestures_controller_note">8BitDo Micro などのゲームコントローラー用です（ゲームパッドモードで使ってください。キーボードモードではボタンがキーとしてそのまま SAI に届きます）。キーはボタンを押している間ずっと押されたままになります。A と B、X と Y が入れ替わっているコントローラーもあります。ボタンが別の行の動作をする場合は、その行を設定してください。</string>
     <string name="saipen_gestures_reset">標準に戻す</string>
     <string name="saipen_gestures_reset_all">すべてのジェスチャーを標準に戻す</string>

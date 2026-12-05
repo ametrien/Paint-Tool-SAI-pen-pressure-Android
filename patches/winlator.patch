@@ -345,7 +345,7 @@ index 18acd68..d5ab1b0 100644
          inputControlsManager = new InputControlsManager(this);
          xServer = new XServer(this, screenInfo);
          xServer.setWinHandler(winHandler);
-+        controllerButtons = new com.winlator.saipen.ControllerButtons(xServer);
++        controllerButtons = new com.winlator.saipen.ControllerButtons(xServer, getWindow().getDecorView());
          final boolean[] flags = {false, shortcut != null || getIntent().hasExtra("exec_path")};
          xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
              @Override
@@ -554,7 +554,7 @@ index 18acd68..d5ab1b0 100644
 +        if (device != null && !device.isVirtual() && com.winlator.saipen.KeyboardKeys.firstKeyFrom(device.getId()))
 +            com.winlator.saipen.SpeedSession.note(com.winlator.saipen.KeyboardKeys.describe(device.getName(),
 +                device.getSources(), device.getKeyboardType(), ExternalController.isGameController(device)));
-+        if (device != null && com.winlator.saipen.KeyboardKeys.toSai(device.getKeyboardType(), event.getKeyCode()))
++        if (device != null && !(controllerButtons != null && controllerButtons.takesFirst(event)) && com.winlator.saipen.KeyboardKeys.toSai(device.getKeyboardType(), event.getKeyCode()))
 +            return xServer.keyboard.onKeyEvent(event) || super.dispatchKeyEvent(event);
 +        /* SAI Pen: a controller's buttons set under Gestures (ControllerButtons);
 +         * the rest go on to Winlator's gamepad code as before */
@@ -2069,8 +2069,8 @@ index 89dd3fe..6aacdd4 100644
 -                        xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_SCROLL_UP);
 -                    }
 +                    /* SAI Pen: as set under Gestures, to SAI as it is by default */
-+                    if (scrollY <= -1.0f) mouseWheel.notch(false);
-+                    else if (scrollY >= 1.0f) mouseWheel.notch(true);
++                    /* parts of a notch add up (a smooth wheel), several count each */
++                    mouseWheel.scroll(scrollY);
                      handled = true;
                      break;
              }

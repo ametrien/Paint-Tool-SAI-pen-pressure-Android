@@ -50,4 +50,33 @@ public class MouseWheelTest {
         assertEquals(4, MouseWheel.CTRL);
         assertEquals(8, MouseWheel.ALT);
     }
+
+    @Test
+    public void anOrdinaryWheelIsOneNotchPerStep() {
+        MouseWheel.Notches n = new MouseWheel.Notches();
+        assertEquals(1, n.add(1f));
+        assertEquals(-1, n.add(-1f));
+        assertEquals(0, n.add(0f));
+    }
+
+    @Test
+    public void aSmoothWheelsPartsAddUpToNotches() {
+        MouseWheel.Notches n = new MouseWheel.Notches();
+        for (int i = 0; i < 7; i++) assertEquals("an eighth of a notch was dropped before", 0, n.add(0.125f));
+        assertEquals(1, n.add(0.125f));
+        int made = 0;
+        for (int i = 0; i < 10; i++) made += n.add(-0.1f);
+        assertEquals("ten tenths make one, even with float's rounding", -1, made);
+    }
+
+    @Test
+    public void aFastSpinCountsEachNotchAndTurningRoundStartsAfresh() {
+        MouseWheel.Notches n = new MouseWheel.Notches();
+        assertEquals(3, n.add(3f));
+        assertEquals(0, n.add(0.6f));
+        assertEquals("the other way: the 0.6 up is forgotten", 0, n.add(-0.6f));
+        assertEquals(-1, n.add(-0.4f));
+        assertEquals("at most a queue's worth at once", MouseWheel.QUEUE_MAX, n.add(100f));
+        assertEquals(0, n.add(Float.NaN));
+    }
 }

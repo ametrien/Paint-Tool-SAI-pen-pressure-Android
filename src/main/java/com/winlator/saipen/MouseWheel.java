@@ -21,6 +21,29 @@ public final class MouseWheel {
      *  dropped, so a spun wheel does not type on for seconds after. */
     public static final int QUEUE_MAX = 8;
 
+    /**
+     * Whole notches from a wheel's scroll values (AXIS_VSCROLL). Winlator
+     * took a value of 1 or more as one notch and dropped the rest: a smooth
+     * (high-resolution) wheel sends parts of a notch, 0.125 for example,
+     * and did nothing at all, and a fast spin's 2 or 3 at once was one
+     * notch. Parts add up here until they make a notch; turning the wheel
+     * the other way starts afresh.
+     */
+    public static final class Notches {
+        private float rest;
+
+        /** The whole notches made now: more than 0 up, less than 0 down. */
+        public int add(float amount) {
+            if (amount == 0 || Float.isNaN(amount) || Float.isInfinite(amount)) return 0;
+            if (rest != 0 && (rest > 0) != (amount > 0)) rest = 0;
+            rest += amount;
+            /* a hair over, so ten steps of 0.1 make one notch */
+            int n = (int) (rest + (rest > 0 ? 1e-4f : -1e-4f));
+            rest -= n;
+            return Math.max(-QUEUE_MAX, Math.min(QUEUE_MAX, n));
+        }
+    }
+
     /** The input of one notch, or null: more than one modifier held. */
     public static Gestures.Input input(boolean up, int xModifiers) {
         int held = xModifiers & (SHIFT | CTRL | ALT);

@@ -662,6 +662,18 @@ public final class FloatingKeysSettings {
      */
     static void askKeys(Activity activity, int dialogTheme, int title, int ok, int onceText, int heldText,
                         String firstKey, OnButton picked) {
+        askKeys(activity, dialogTheme, title, ok, onceText, heldText, false, firstKey, picked);
+    }
+
+    /**
+     * As above; modsAlone: Ctrl, Alt or Shift alone is fine without the held
+     * choice too, for an input that holds its keys as long as it is held
+     * anyway (a controller's button, ControllerButtons). Without it the
+     * dialog dropped "none, only Ctrl / Alt / Shift" without a word, and a
+     * button could not be Shift alone (8BitDo Micro, 2026-12-05).
+     */
+    static void askKeys(Activity activity, int dialogTheme, int title, int ok, int onceText, int heldText,
+                        boolean modsAlone, String firstKey, OnButton picked) {
         /* the dialog is light whatever the screen's theme: its views made
          * with the dark screen's context had white text on the white dialog
          * (0.4.28, 0.4.29). Made in the dialog's own theme, they match it. */
@@ -729,7 +741,7 @@ public final class FloatingKeysSettings {
                 if (k == null && m == 0) return;   /* nothing to press */
                 /* a modifier alone is always held (Shortcut): with no
                  * held choice offered, a key is needed */
-                if (k == null && !canHold) return;
+                if (k == null && !canHold && !modsAlone) return;
                 picked.picked(new Shortcut(m, k, canHold && held.isChecked()));
             })
             .setNegativeButton(android.R.string.cancel, null)
