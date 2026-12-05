@@ -156,7 +156,7 @@ en: {
     ["medium", "Exynos 1380 / 1580, Snapdragon 7 series"],
     ["slow", "Snapdragon 720G and slower, Helio, Unisoc"]
   ],
-  usbVerdict: "Yes, after one setting",
+  usbVerdict: "Maybe: it can work after one setting",
   usbText: "Without it the pen does nothing in SAI. Tested on a Galaxy S26 Ultra and, by a user, an Infinix Note 40.",
   usbSteps: [
     "Close SAI first (<b>File &gt; Exit</b>).",
@@ -242,7 +242,7 @@ ja: {
     ["medium", "Exynos 1380 / 1580、Snapdragon 7 シリーズ"],
     ["slow", "Snapdragon 720G 以下、Helio、Unisoc"]
   ],
-  usbVerdict: "はい、設定をひとつ変えれば使えます",
+  usbVerdict: "たぶん使えます：設定をひとつ変える必要があります",
   usbText: "この設定をしないと、SAI でペンが反応しません。Galaxy S26 Ultra と、ユーザーの Infinix Note 40 で確認しています。",
   usbSteps: [
     "まず SAI を閉じます（<b>ファイル &gt; 終了</b>）。",
@@ -328,7 +328,7 @@ ru: {
     ["medium", "Exynos 1380 / 1580, Snapdragon 7-й серии"],
     ["slow", "Snapdragon 720G и медленнее, Helio, Unisoc"]
   ],
-  usbVerdict: "Да, после одной настройки",
+  usbVerdict: "Возможно: может заработать после одной настройки",
   usbText: "Без неё перо в SAI ничего не делает. Проверено на Galaxy S26 Ultra и, пользователем, на Infinix Note 40.",
   usbSteps: [
     "Сначала закройте SAI (<b>File &gt; Exit</b>).",
@@ -414,7 +414,7 @@ zh: {
     ["medium", "Exynos 1380 / 1580、Snapdragon 7 系列"],
     ["slow", "Snapdragon 720G 及更慢、Helio、Unisoc"]
   ],
-  usbVerdict: "可以，改一项设置即可",
+  usbVerdict: "也许可以：需要改一项设置",
   usbText: "不改的话，笔在 SAI 中没有反应。已在 Galaxy S26 Ultra 上测试，另有用户在 Infinix Note 40 上测试。",
   usbSteps: [
     "先关闭 SAI（<b>File &gt; Exit</b>）。",
@@ -763,7 +763,7 @@ function drawUnknown() {
 
 function drawUsb() {
   app.appendChild(el("h1", "q", t("usb")));
-  app.appendChild(verdict("yes", t("usbVerdict"), t("usbText")));
+  app.appendChild(verdict("maybe", t("usbVerdict"), t("usbText")));
   app.appendChild(list(t("usbSteps"), true));
   app.appendChild(el("p", null, t("usbNote")));
   var c = el("div", "choices");
