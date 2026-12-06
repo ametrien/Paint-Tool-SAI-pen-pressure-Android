@@ -131,6 +131,8 @@ public final class StartupCover {
                 CpuMeter.attach(activity, root);
                 /* SAI Pen's own keyboard, shown by a gesture or the ⌨ key */
                 PadKeyboard.attach(activity, root, xServer);
+                /* the pen pressure floating over SAI, shown from the Pen tab or a gesture */
+                PenPanel.attach(activity, root);
                 /* four fingers held still: the gestures' settings over SAI */
                 GesturesOverlay.attach(activity);
             }

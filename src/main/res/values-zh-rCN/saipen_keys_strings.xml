@@ -8,6 +8,7 @@
     <string name="saipen_palm_tab">防误触</string>
     <string name="saipen_pen_tab">笔</string>
     <string name="saipen_pen_tab_note">更改立即生效：可在下方试画，或点“完成”后直接在画布上画。</string>
+    <string name="saipen_pen_float">浮在画布上</string>
     <string name="saipen_cpu_meter">显示 SAI 的核心有多忙（可拖到任意位置）</string>
     <string name="saipen_cpu_meter_note">条上的标记是上限：SAI 可用的 %2$d%% 中的 %1$d%%。如果 SAI 在上限停留 %3$d 秒，SAI Pen 会在可能时让它使用设备的其他核心，并给出提示。如果做不到，或者之后 SAI 仍然满载，请保存作品并自行关闭 SAI：它可能很快会停止响应。显示或隐藏按键的手势也会同时显示或隐藏这个指示条。</string>
     <string name="saipen_keys_switch">SAI 启动时全部显示</string>

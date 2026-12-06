@@ -19,7 +19,7 @@ import android.view.View;
  */
 public final class PenFeelCurve extends View {
     private PenPressure.Feel feel = PenPressure.NORMAL;
-    private float live;
+    private volatile float live;
     private final Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint diag = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -54,11 +54,12 @@ public final class PenFeelCurve extends View {
         invalidate();
     }
 
-    /** The pen's own pressure right now, 0 when it is up. */
+    /** The pen's own pressure right now, 0 when it is up. From any thread
+     *  (the floating panel follows SAI's pen); drawn once per frame at most. */
     void setLive(float p) {
         if (p == live) return;
         live = p;
-        invalidate();
+        postInvalidateOnAnimation();
     }
 
     @Override protected void onDraw(Canvas c) {

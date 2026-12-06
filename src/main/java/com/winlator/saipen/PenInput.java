@@ -337,6 +337,7 @@ public final class PenInput {
 
     private void lift(long evUs) {
         sink.sample(0, lastX, lastY, evUs);
+        PenPressure.lifted();
         if (heldButton != NO_BUTTON) sink.releaseButton(heldButton);
         heldButton = 0;
         buttons.up();

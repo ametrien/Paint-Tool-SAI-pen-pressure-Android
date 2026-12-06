@@ -86,6 +86,7 @@ public final class SaiSession {
              * cover: nothing of them is left to show on the way out */
             FloatingKeys.hideForClosing();
             PadKeyboard.hideForClosing();
+            PenPanel.hideForClosing();
             /* the renderer may draw again once this frame, with the cover and
              * without the keys, is on its way to the screen (holdFrames) */
             final Runnable release = () -> holdFrames(activity, false);
@@ -102,6 +103,7 @@ public final class SaiSession {
             /* SAI is back after all: the keys as they were */
             FloatingKeys.showAfterClosing();
             PadKeyboard.showAfterClosing();
+            PenPanel.showAfterClosing();
         };
         coverUp = showCover;
         final Runnable checkBack = () -> {

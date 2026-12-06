@@ -33,12 +33,19 @@ import com.winlator.R;
 public final class PenSettings {
     private PenSettings() {}
 
-    /** The layout, filled and in `body`, for the settings over SAI. */
-    public static void build(Activity a, LinearLayout body, SharedPreferences prefs, int dialogTheme) {
+    /** The layout, filled and in `body`, for the settings over SAI; on top
+     *  a button that swaps the window for the floating panel (PenPanel),
+     *  `floatIt`, to keep every control in sight while drawing. */
+    public static void build(Activity a, LinearLayout body, SharedPreferences prefs, int dialogTheme,
+                             Runnable floatIt) {
         body.removeAllViews();
         TextView note = new TextView(a, null, 0, R.style.SaiPenNote);
         note.setText(R.string.saipen_pen_tab_note);
         body.addView(note);
+        android.widget.Button floatButton = new android.widget.Button(a, null, 0, R.style.SaiPenButton);
+        floatButton.setText(R.string.saipen_pen_float);
+        floatButton.setOnClickListener(v -> floatIt.run());
+        body.addView(floatButton);
         View root = LayoutInflater.from(a).inflate(R.layout.saipen_pen_pressure, body, false);
         body.addView(root);
         bind(a, root, null, prefs, dialogTheme);
@@ -103,25 +110,12 @@ public final class PenSettings {
             else buttons[at].setChecked(true);
             syncing[0] = false;
 
-            String g = String.format(java.util.Locale.ROOT, "%.2f", f.gamma / 100f);
-            String shapeText = f.gamma == 0 ? a.getString(R.string.saipen_pressure_shape_none)
-                : f.gamma == 100 ? a.getString(R.string.saipen_pressure_shape_normal)
-                : a.getString(f.gamma < 100 ? R.string.saipen_pressure_shape_soft : R.string.saipen_pressure_shape_firm, g);
-            boolean onStep = PenPressure.gammaForStep(step) == f.gamma;
-            String stepText = step == 0 ? a.getString(R.string.saipen_pressure_normal)
-                : a.getString(R.string.saipen_pressure_soft, step);
-            softValue.setText(onStep ? stepText : shapeText);
-            shapeValue.setText(shapeText);
-            /* next to the row's title: the Softness step while that is all
-               there is, else the preset, else Custom */
-            if (value != null) value.setText(PenPressure.onlySoftness(f) ? stepText
-                : at >= 0 ? names[at] : a.getString(R.string.saipen_pressure_custom));
-            floorValue.setText(f.floor == 0 ? a.getString(R.string.saipen_pressure_floor_off)
-                : a.getString(R.string.saipen_pressure_floor_value, f.floor));
-            fullValue.setText(f.fullAt == 100 ? a.getString(R.string.saipen_pressure_full_off)
-                : a.getString(R.string.saipen_pressure_full_value, f.fullAt));
-            what.setText(a.getString(R.string.saipen_pressure_light,
-                PenPressure.percentFor(0.25f, f), PenPressure.percentFor(0.5f, f)));
+            softValue.setText(softText(a, f));
+            shapeValue.setText(shapeText(a, f));
+            if (value != null) value.setText(summary(a, f));
+            floorValue.setText(floorText(a, f));
+            fullValue.setText(fullText(a, f));
+            what.setText(lightText(a, f));
             curve.setFeel(f);
             pad.setFeel(f);
             dim(reset, f.isNormal());
@@ -180,6 +174,54 @@ public final class PenSettings {
             .show());
 
         show.accept(now[0]);
+    }
+
+    // --- what each control says, the same on the Pen page, the Pen tab and
+    //     the floating panel (PenPanel) ---
+
+    /** The shape in words: Normal, Softer 0.70, Firmer 1.20, No pressure. */
+    static String shapeText(android.content.Context a, PenPressure.Feel f) {
+        String g = String.format(java.util.Locale.ROOT, "%.2f", f.gamma / 100f);
+        return f.gamma == 0 ? a.getString(R.string.saipen_pressure_shape_none)
+            : f.gamma == 100 ? a.getString(R.string.saipen_pressure_shape_normal)
+            : a.getString(f.gamma < 100 ? R.string.saipen_pressure_shape_soft : R.string.saipen_pressure_shape_firm, g);
+    }
+
+    /** The Softness step in words, or the shape when it is between steps. */
+    static String softText(android.content.Context a, PenPressure.Feel f) {
+        int step = PenPressure.softnessStep(f);
+        if (PenPressure.gammaForStep(step) != f.gamma) return shapeText(a, f);
+        return stepText(a, step);
+    }
+
+    private static String stepText(android.content.Context a, int step) {
+        return step == 0 ? a.getString(R.string.saipen_pressure_normal)
+            : a.getString(R.string.saipen_pressure_soft, step);
+    }
+
+    /** Beside the title: the Softness step while that is all there is, else
+     *  the preset, else Custom. */
+    static String summary(android.content.Context a, PenPressure.Feel f) {
+        if (PenPressure.onlySoftness(f)) return stepText(a, PenPressure.softnessStep(f));
+        int at = PenPressure.presetIndex(f);
+        return at >= 0 ? a.getResources().getStringArray(R.array.saipen_pressure_presets)[at]
+            : a.getString(R.string.saipen_pressure_custom);
+    }
+
+    static String floorText(android.content.Context a, PenPressure.Feel f) {
+        return f.floor == 0 ? a.getString(R.string.saipen_pressure_floor_off)
+            : a.getString(R.string.saipen_pressure_floor_value, f.floor);
+    }
+
+    static String fullText(android.content.Context a, PenPressure.Feel f) {
+        return f.fullAt == 100 ? a.getString(R.string.saipen_pressure_full_off)
+            : a.getString(R.string.saipen_pressure_full_value, f.fullAt);
+    }
+
+    /** "A light press gives 40 %, a medium one 66 %". */
+    static String lightText(android.content.Context a, PenPressure.Feel f) {
+        return a.getString(R.string.saipen_pressure_light,
+            PenPressure.percentFor(0.25f, f), PenPressure.percentFor(0.5f, f));
     }
 
     private static void info(Activity a, View root, int id, int title, int text, int dialogTheme) {

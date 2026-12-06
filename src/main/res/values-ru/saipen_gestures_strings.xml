@@ -65,6 +65,7 @@
     <string name="saipen_action_right">Правый клик (берёт цвет)</string>
     <string name="saipen_action_keyboard">Клавиатура</string>
     <string name="saipen_action_settings">Открыть настройки SAI Pen (как четыре пальца, удержанные на месте)</string>
+    <string name="saipen_action_pen_panel">Показать или скрыть панель нажима пера</string>
     <string name="saipen_action_keys">Показать или скрыть экранные клавиши</string>
     <string name="saipen_action_menu">Меню</string>
     <string name="saipen_action_key">Клавиша…</string>

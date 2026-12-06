@@ -118,6 +118,9 @@ public final class GestureActions {
             case SETTINGS:
                 GesturesOverlay.showFromGesture();
                 break;
+            case PEN_PANEL:
+                PenPanel.toggle();
+                break;
             case KEY:
                 KeyPresses.pressOnce(xServer, KeyPresses.keys(a.keys), null);
                 break;

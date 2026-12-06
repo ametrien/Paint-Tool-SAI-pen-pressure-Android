@@ -67,6 +67,7 @@
     <string name="saipen_action_pad_keyboard">SAI Pen のキーボードを表示／非表示</string>
     <string name="saipen_action_bring_back">SAI を全画面に戻す</string>
     <string name="saipen_action_settings">SAI Pen の設定を開く（4本指長押しと同じ）</string>
+    <string name="saipen_action_pen_panel">筆圧パネルを表示／非表示</string>
     <string name="saipen_action_keys">画面上のキーを表示／非表示</string>
     <string name="saipen_action_menu">メニュー</string>
     <string name="saipen_action_key">キー…</string>

@@ -159,9 +159,25 @@ public final class PenPressure {
         return new Feel(gammaForStep(step), f.floor, f.fullAt);
     }
 
-    /** Android's pressure (0..1, a little above 1 on some pens) through the feel. */
+    /** Who wants to see the pen's pressure as SAI's pen goes (the floating
+     *  panel's curve, PenPanel), or null: then a pen point costs one read. */
+    public interface Live { void pressure(float raw); }
+    private static volatile Live live;
+
+    static void setLive(Live l) { live = l; }
+
+    /** Android's pressure (0..1, a little above 1 on some pens) through the
+     *  feel: SAI's pen (PenInput) for every point it sends. */
     public static float apply(float pressure) {
+        Live l = live;
+        if (l != null) l.pressure(pressure);
         return apply(pressure, gamma, floor, fullAt);
+    }
+
+    /** SAI's pen is up (PenInput): the live dot goes. */
+    public static void lifted() {
+        Live l = live;
+        if (l != null) l.pressure(0f);
     }
 
     public static float apply(float pressure, Feel f) {

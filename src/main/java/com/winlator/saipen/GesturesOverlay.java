@@ -178,7 +178,10 @@ public final class GesturesOverlay {
             } else if (chosen[0] == TAB_PALM) {
                 PalmSettings.build(activity, body, prefs, () -> {});
             } else if (chosen[0] == TAB_PEN) {
-                PenSettings.build(activity, body, prefs, SaiLauncherActivity.DIALOG_THEME);
+                PenSettings.build(activity, body, prefs, SaiLauncherActivity.DIALOG_THEME, () -> {
+                    d.dismiss();
+                    PenPanel.show();
+                });
             } else {
                 GesturesSettings.build(activity, body, prefs, SaiLauncherActivity.DIALOG_THEME, () -> {});
             }

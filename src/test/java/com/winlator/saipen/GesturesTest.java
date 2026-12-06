@@ -290,4 +290,15 @@ public class GesturesTest {
         assertEquals(2, Gestures.pinchSteps(-2, true));
         assertEquals(0, Gestures.pinchSteps(0, true));
     }
+
+    @Test
+    public void thePenPanelIsAChoiceWhereverTheSettingsAre() {
+        for (Gestures.Input in : Gestures.Input.values()) {
+            boolean settings = Gestures.choices(in).contains(Gestures.Type.SETTINGS);
+            assertEquals(in.id, settings, Gestures.choices(in).contains(Gestures.Type.PEN_PANEL));
+        }
+        assertEquals("pen_panel", a("pen_panel").toString());
+        assertEquals(Gestures.Type.PEN_PANEL, a("pen_panel").type);
+        assertEquals(Gestures.PEN_NOTHING, Gestures.penTouch(a("pen_panel")));
+    }
 }

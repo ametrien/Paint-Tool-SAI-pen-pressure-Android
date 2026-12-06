@@ -67,6 +67,7 @@
     <string name="saipen_action_pad_keyboard">显示或隐藏 SAI Pen 的键盘</string>
     <string name="saipen_action_bring_back">让 SAI 回到全屏</string>
     <string name="saipen_action_settings">打开 SAI Pen 的设置（与四指按住不动相同）</string>
+    <string name="saipen_action_pen_panel">显示或隐藏笔压面板</string>
     <string name="saipen_action_keys">显示或隐藏屏幕按键</string>
     <string name="saipen_action_menu">菜单</string>
     <string name="saipen_action_key">按键…</string>

@@ -7,6 +7,7 @@
     <string name="saipen_palm_tab">Ладонь</string>
     <string name="saipen_pen_tab">Перо</string>
     <string name="saipen_pen_tab_note">Изменения действуют сразу: попробуйте на поле ниже или нажмите «Готово» и рисуйте на холсте.</string>
+    <string name="saipen_pen_float">Поверх холста, рядом с рисунком</string>
     <string name="saipen_cpu_meter">Показывать, насколько заняты ядра SAI (можно перетащить)</string>
     <string name="saipen_cpu_meter_note">Отметка на полоске - предел: %1$d%% из %2$d%%, которые может занять SAI. Если SAI держится на нём %3$d секунд, SAI Pen отдаёт ему остальные ядра устройства, если может, и сообщает об этом. Если не может или SAI и тогда забит, сохраните рисунок и закройте SAI сами: он может скоро перестать отвечать. Жест клавиш прячет и показывает индикатор вместе с ними.</string>
     <string name="saipen_keys_switch">Показывать всё при запуске SAI</string>

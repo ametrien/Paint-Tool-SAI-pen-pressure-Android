@@ -19,6 +19,7 @@ public class PenPressureTest {
     @After
     public void backToNormal() {
         PenPressure.set(PenPressure.NORMAL);
+        PenPressure.setLive(null);
     }
 
     // --- the curve ---------------------------------------------------------
@@ -212,5 +213,22 @@ public class PenPressureTest {
         }
         assertFalse(PenPressure.isFeelKey("saipen_palm_android"));
         assertFalse(PenPressure.isFeelKey("saipen_gesture_two_tap"));
+    }
+
+    @Test
+    public void theFloatingPanelSeesSaisPenAsItIsAndTheLift() {
+        java.util.List<Float> seen = new java.util.ArrayList<>();
+        PenPressure.set(SOFT);
+        PenPressure.setLive(seen::add);
+        float out = PenPressure.apply(0.25f);
+        PenPressure.lifted();
+        assertEquals(PenPressure.apply(0.25f, SOFT), out, E);
+        assertEquals(java.util.Arrays.asList(0.25f, 0f), seen.subList(0, 2));
+
+        PenPressure.setLive(null);
+        seen.clear();
+        PenPressure.apply(0.5f);
+        PenPressure.lifted();
+        assertTrue("no panel, nobody told", seen.isEmpty());
     }
 }
