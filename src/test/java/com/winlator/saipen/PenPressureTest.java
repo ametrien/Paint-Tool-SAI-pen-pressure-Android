@@ -200,4 +200,17 @@ public class PenPressureTest {
         assertEquals(100, PenPressure.percentFor(1.1f, SOFT));
         assertFalse(PenPressure.percentFor(0.25f, FIRM) >= 25);
     }
+
+    // --- followed while SAI is open (Pen tab over SAI, its Cancel) ---------
+
+    @Test
+    public void everyFeelKeyIsFollowedAndNothingElse() {
+        for (String k : new String[] {PenPressure.PREF_GAMMA, PenPressure.PREF_FLOOR,
+                                      PenPressure.PREF_FULL_AT, PenPressure.PREF_SOFTNESS}) {
+            assertTrue(k, PenPressure.isFeelKey(k));
+            assertTrue("Cancel over SAI covers " + k, k.startsWith(SettingsUndo.PEN_PREFIX));
+        }
+        assertFalse(PenPressure.isFeelKey("saipen_palm_android"));
+        assertFalse(PenPressure.isFeelKey("saipen_gesture_two_tap"));
+    }
 }

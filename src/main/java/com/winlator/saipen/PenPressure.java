@@ -17,7 +17,9 @@ import android.content.SharedPreferences;
  * stretched back to 0..1, then gamma shapes it. A full press stays full.
  *
  * Kept as whole hundredths in the preferences (the sliders step by 0.01).
- * Read once when SAI starts (XServerDisplayActivity), like palm rejection.
+ * Read when SAI starts (XServerDisplayActivity), and again whenever they
+ * change while SAI is open (the Pen tab over SAI, its Cancel), so a change
+ * is in use from the next pen point on.
  */
 public final class PenPressure {
     private PenPressure() {}
@@ -101,9 +103,25 @@ public final class PenPressure {
          .remove(PREF_SOFTNESS);
     }
 
-    /** Called when SAI starts. */
-    public static void load(SharedPreferences p) {
+    /* held here: SharedPreferences keeps its listeners only weakly */
+    private static SharedPreferences.OnSharedPreferenceChangeListener follow;
+
+    /** Called when SAI starts: the saved feel, and from then on every change
+     *  to it (the Pen tab over SAI saves as it goes; its Cancel puts the
+     *  old values back). */
+    public static synchronized void load(SharedPreferences p) {
         set(read(p));
+        if (follow == null) follow = (prefs, key) -> {
+            if (key == null || isFeelKey(key)) set(read(prefs));
+        };
+        p.unregisterOnSharedPreferenceChangeListener(follow);
+        p.registerOnSharedPreferenceChangeListener(follow);
+    }
+
+    /** One of the preferences the feel is kept in. */
+    static boolean isFeelKey(String key) {
+        return PREF_GAMMA.equals(key) || PREF_FLOOR.equals(key) || PREF_FULL_AT.equals(key)
+            || PREF_SOFTNESS.equals(key);
     }
 
     static Feel fromOldStep(int step) {

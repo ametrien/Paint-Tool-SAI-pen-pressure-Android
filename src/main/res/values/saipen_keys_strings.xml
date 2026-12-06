@@ -6,6 +6,8 @@
     <string name="saipen_keys_value_off">Off</string>
     <string name="saipen_cores_tab">Cores</string>
     <string name="saipen_palm_tab">Palm</string>
+    <string name="saipen_pen_tab">Pen</string>
+    <string name="saipen_pen_tab_note">Changes are used at once: try them on the pad below, or tap Done and draw on the canvas.</string>
     <string name="saipen_cpu_meter">Show how busy SAI\'s cores are (drag it anywhere)</string>
     <string name="saipen_cpu_meter_note">The bar\'s mark is the limit, %1$d%% of the %2$d%% SAI can use. When SAI stays at it for %3$d seconds, SAI Pen lets it onto the device\'s other cores, if it can, and says so. If it can\'t, or SAI stays full even then, save your drawing and close SAI yourself: it may stop answering soon. The keys\' gesture hides and shows the meter with them.</string>
     <string name="saipen_keys_switch">Show them all when SAI starts</string>

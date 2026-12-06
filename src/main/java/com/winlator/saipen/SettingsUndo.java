@@ -15,7 +15,9 @@ import java.util.Objects;
  *
  * What the window can change: the gestures ("saipen_gesture_…") and the
  * on-screen keys ("saipen_keys_…": buttons, colour, opacity, Exit SAI's
- * look, the old three-finger switch). Not where the keys were dragged to:
+ * look, the old three-finger switch) and the pen pressure ("saipen_pen_…",
+ * PenPressure: Pen tab; PenPressure follows the preferences, so the old feel
+ * is in use again at once). Not where the keys were dragged to:
  * moving them is no setting, and Cancel must not jump them back.
  *
  * No Android types: the JVM tests check what is put back.
@@ -23,7 +25,9 @@ import java.util.Objects;
 public final class SettingsUndo {
     private SettingsUndo() {}
 
-    static final String[] PREFIXES = {Gestures.PREF_PREFIX, "saipen_keys_"};
+    /* PenPressure's PREF_* (no Android types here, so not read from there) */
+    static final String PEN_PREFIX = "saipen_pen_";
+    static final String[] PREFIXES = {Gestures.PREF_PREFIX, "saipen_keys_", PEN_PREFIX};
     static final String[] NOT = {"saipen_keys_x", "saipen_keys_y", "saipen_keys_exit_x", "saipen_keys_exit_y",
         "saipen_keys_kbd_x", "saipen_keys_kbd_y"};
 

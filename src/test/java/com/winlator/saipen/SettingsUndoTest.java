@@ -51,4 +51,33 @@ public class SettingsUndoTest {
         was.put(FloatingKeys.PREF_ON, true);
         assertTrue(SettingsUndo.back(SettingsUndo.take(was), was).isEmpty());
     }
+
+    @Test
+    public void coversThePenPressureFromThePenTab() {
+        assertTrue(SettingsUndo.covers(PenPressure.PREF_GAMMA));
+        assertTrue(SettingsUndo.covers(PenPressure.PREF_FLOOR));
+        assertTrue(SettingsUndo.covers(PenPressure.PREF_FULL_AT));
+        assertTrue(SettingsUndo.covers(PenPressure.PREF_SOFTNESS));
+    }
+
+    @Test
+    public void cancelOnTheFirstPenChangeGoesBackToTheOldSoftness() {
+        /* a 0.5.x softness step, never touched since: the Pen tab writes the
+           new keys and drops the old one; Cancel must undo both */
+        Map<String, Object> was = new HashMap<>();
+        was.put(PenPressure.PREF_SOFTNESS, 4);
+        Map<String, Object> before = SettingsUndo.take(was);
+
+        Map<String, Object> now = new HashMap<>();
+        now.put(PenPressure.PREF_GAMMA, 120);
+        now.put(PenPressure.PREF_FLOOR, 5);
+        now.put(PenPressure.PREF_FULL_AT, 100);
+
+        SettingsUndo.Back back = SettingsUndo.back(before, now);
+        assertEquals(Collections.singletonMap(PenPressure.PREF_SOFTNESS, (Object) 4), back.put);
+        assertEquals(3, back.remove.size());
+        assertTrue(back.remove.contains(PenPressure.PREF_GAMMA));
+        assertTrue(back.remove.contains(PenPressure.PREF_FLOOR));
+        assertTrue(back.remove.contains(PenPressure.PREF_FULL_AT));
+    }
 }

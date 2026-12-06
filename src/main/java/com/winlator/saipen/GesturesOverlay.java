@@ -28,10 +28,14 @@ import com.winlator.R;
  * hold is no tap, so the menu does not open as well. Changes are in use at
  * once (GestureActions listens to the preferences).
  *
- * Four tabs: Gestures, the On-screen keys (FloatingKeysSettings), Cores,
- * the processor meter (CpuMeterSettings), and Palm, palm rejection
- * (PalmSettings), to try it while drawing. The ⚙ on the keys' panel opens
- * the keys' tab straight away. The keys are built again
+ * Five tabs: Gestures, the On-screen keys (FloatingKeysSettings), Cores,
+ * the processor meter (CpuMeterSettings), Palm, palm rejection
+ * (PalmSettings), and Pen, the pen pressure (PenSettings, the same controls
+ * as on SAI Pen's Pen page), to try them while drawing. The ⚙ on the keys'
+ * panel opens the keys' tab straight away; four fingers and the settings
+ * gesture open the tab used last since SAI started, so after Done a pen
+ * change can be tried on the canvas and the window is back at Pen in one
+ * hold. The keys are built again
  * with each change (FloatingKeys.attach listens), so they change while the
  * window is open.
  *
@@ -40,7 +44,7 @@ import com.winlator.R;
  */
 public final class GesturesOverlay {
     public static final int FINGERS = 4;
-    public static final int TAB_GESTURES = 0, TAB_KEYS = 1, TAB_CORES = 2, TAB_PALM = 3;
+    public static final int TAB_GESTURES = 0, TAB_KEYS = 1, TAB_CORES = 2, TAB_PALM = 3, TAB_PEN = 4;
 
     private GesturesOverlay() {}
 
@@ -48,13 +52,15 @@ public final class GesturesOverlay {
      * a second gesture does not open another over it */
     private static java.lang.ref.WeakReference<Activity> current = new java.lang.ref.WeakReference<>(null);
     private static Dialog open;
+    /* the tab chosen last, for the next four-finger hold (Gestures at SAI's start) */
+    private static int lastTab = TAB_GESTURES;
 
     /** A gesture set to Gestures.Type.SETTINGS: the settings over SAI, at
-     *  Gestures, unless they are open already. */
+     *  the tab used last (Gestures at first), unless they are open already. */
     static void showFromGesture() {
         Activity a = current.get();
         if (a == null || a.isFinishing() || (open != null && open.isShowing())) return;
-        open = show(a, TAB_GESTURES);
+        open = show(a, lastTab);
     }
 
     public static void attach(Activity activity) {
@@ -62,12 +68,13 @@ public final class GesturesOverlay {
         final Handler ui = new Handler(Looper.getMainLooper());
         final FingersHold hold = new FingersHold(24 * dp, FINGERS);
         current = new java.lang.ref.WeakReference<>(activity);
+        lastTab = TAB_GESTURES;
         final Runnable check = () -> {
             if (!hold.due(SystemClock.uptimeMillis())) return;
             if (open != null && open.isShowing()) return;
             activity.getWindow().getDecorView().performHapticFeedback(HapticFeedbackConstants.LONG_PRESS,
                 HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
-            open = show(activity, TAB_GESTURES);
+            open = show(activity, lastTab);
         };
         final FingersHold three = new FingersHold(24 * dp, FingersHold.FINGERS);
         final Runnable checkThree = () -> {
@@ -104,7 +111,7 @@ public final class GesturesOverlay {
     }
 
     /** The settings in a dark window over SAI, as on SAI Pen's screen,
-     *  open at `tab` (TAB_GESTURES, TAB_KEYS, TAB_CORES, TAB_PALM). */
+     *  open at `tab` (TAB_GESTURES, TAB_KEYS, TAB_CORES, TAB_PALM, TAB_PEN). */
     static Dialog show(Activity activity, int tab) {
         /* one window at a time: a ⚙ or a gesture while it is open shows the same one */
         if (open != null && open.isShowing()) return open;
@@ -129,14 +136,19 @@ public final class GesturesOverlay {
         tabs.setOrientation(LinearLayout.HORIZONTAL);
         final TextView[] tabViews = {
             tab(activity, dp, R.string.saipen_gestures_title), tab(activity, dp, R.string.saipen_keys_title),
-            tab(activity, dp, R.string.saipen_cores_tab), tab(activity, dp, R.string.saipen_palm_tab)};
+            tab(activity, dp, R.string.saipen_cores_tab), tab(activity, dp, R.string.saipen_palm_tab),
+            tab(activity, dp, R.string.saipen_pen_tab)};
         for (TextView t : tabViews) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.setMarginEnd((int) (24 * dp));
             tabs.addView(t, lp);
         }
-        box.addView(tabs);
+        /* five tabs are wider than the window in some languages: they scroll */
+        android.widget.HorizontalScrollView tabsScroll = new android.widget.HorizontalScrollView(activity);
+        tabsScroll.setHorizontalScrollBarEnabled(false);
+        tabsScroll.addView(tabs);
+        box.addView(tabsScroll);
 
         final ScrollView scroll = new ScrollView(activity);
         final LinearLayout body = new LinearLayout(activity);
@@ -158,16 +170,22 @@ public final class GesturesOverlay {
                 tabViews[i].setBackground(under);
             }
             body.removeAllViews();
+            lastTab = chosen[0];
             if (chosen[0] == TAB_KEYS) {
                 FloatingKeysSettings.build(activity, body, prefs, SaiLauncherActivity.DIALOG_THEME, () -> {});
             } else if (chosen[0] == TAB_CORES) {
                 CpuMeterSettings.build(activity, body, prefs, () -> {});
             } else if (chosen[0] == TAB_PALM) {
                 PalmSettings.build(activity, body, prefs, () -> {});
+            } else if (chosen[0] == TAB_PEN) {
+                PenSettings.build(activity, body, prefs, SaiLauncherActivity.DIALOG_THEME);
             } else {
                 GesturesSettings.build(activity, body, prefs, SaiLauncherActivity.DIALOG_THEME, () -> {});
             }
             scroll.scrollTo(0, 0);
+            /* the chosen tab in sight, when the tabs scroll */
+            tabsScroll.post(() -> tabsScroll.requestChildRectangleOnScreen(tabViews[chosen[0]],
+                new android.graphics.Rect(0, 0, tabViews[chosen[0]].getWidth(), tabViews[chosen[0]].getHeight()), false));
         };
         for (int i = 0; i < tabViews.length; i++) {
             final int index = i;
