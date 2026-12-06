@@ -111,6 +111,9 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private final Handler ui = new Handler(Looper.getMainLooper());
     /** Reads the drawings' thumbnails; apart from `worker`, which may be busy unpacking Wine. */
     private final ExecutorService thumbs = Executors.newSingleThreadExecutor();
+    /** Recaps: apart from `worker`, so a recap opens at once while the
+     *  timelapse videos are still being made there (owner, 2026-12-06). */
+    private final ExecutorService recapWorker = Executors.newSingleThreadExecutor();
     private int recentRound;
     /** A drawing tapped in the row of recent ones: SAI opens it (launchNow). */
     private File drawingToOpen;
@@ -241,8 +244,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         btnStats = findViewById(R.id.SaiPenOpenStats);
         btnStats.setOnClickListener(v -> openStats());
         /* recaps: Stats > Your recaps, More > Make a recap now (Recaps) */
-        findViewById(R.id.SaiPenOpenRecaps).setOnClickListener(v -> Recaps.showList(this, prefs, worker, ui));
-        findViewById(R.id.SaiPenRecapNow).setOnClickListener(v -> Recaps.makeNow(this, prefs, worker, ui));
+        findViewById(R.id.SaiPenOpenRecaps).setOnClickListener(v -> Recaps.showList(this, prefs, recapWorker, ui));
+        findViewById(R.id.SaiPenRecapNow).setOnClickListener(v -> Recaps.makeNow(this, prefs, recapWorker, ui));
         brushesActions = findViewById(R.id.SaiPenBrushesActions);
         findViewById(R.id.SaiPenBrushesInfo).setOnClickListener(v -> brushesInfo());
         /* what each of the two rows does, behind its info button instead of under it */
@@ -929,7 +932,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private void showRecapCard() {
         View card = findViewById(R.id.SaiPenRecapCard);
         if (card == null) return;
-        worker.execute(() -> {
+        recapWorker.execute(() -> {
             Recap r;
             try {
                 r = Recaps.due(this, prefs, java.time.LocalDate.now());
@@ -951,18 +954,18 @@ public class SaiLauncherActivity extends AppCompatActivity {
                         if (isFinishing() || !hasWindowFocus() || card.getVisibility() != View.VISIBLE) return;
                         Recaps.cardDone(prefs, recap);
                         card.setVisibility(View.GONE);
-                        Recaps.open(this, prefs, worker, ui, recap);
+                        Recaps.open(this, prefs, recapWorker, ui, recap);
                     }, 800);
                 }
                 /* pictures in recaps: asked once, a moment after the screen shows
                    (after a recap that opened by itself, it closing asks instead) */
-                else ui.postDelayed(() -> Recaps.askPicturesOnce(this, prefs, worker), 1500);
+                else ui.postDelayed(() -> Recaps.askPicturesOnce(this, prefs, recapWorker), 1500);
                 if (recap == null) return;
                 ((TextView) findViewById(R.id.SaiPenRecapTitle)).setText(RecapDialog.cardTitle(this, recap));
                 card.setOnClickListener(v -> {
                     Recaps.cardDone(prefs, recap);
                     card.setVisibility(View.GONE);
-                    Recaps.open(this, prefs, worker, ui, recap);
+                    Recaps.open(this, prefs, recapWorker, ui, recap);
                 });
                 findViewById(R.id.SaiPenRecapClose).setOnClickListener(v -> {
                     Recaps.cardDone(prefs, recap);
@@ -1237,6 +1240,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         super.onDestroy();
         worker.shutdown();
         thumbs.shutdownNow();
+        recapWorker.shutdown();
     }
 
     /* ---- first run: files permission, Wine, the container ---- */
@@ -1604,10 +1608,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 if (on == Recaps.picturesOn(prefs)) return;
                 setQuiet(v, !on);
                 if (on) {
-                    Recaps.askPictures(SaiLauncherActivity.this, prefs, worker, yes -> setQuiet(v, Recaps.picturesOn(prefs)));
+                    Recaps.askPictures(SaiLauncherActivity.this, prefs, recapWorker, yes -> setQuiet(v, Recaps.picturesOn(prefs)));
                     return;
                 }
-                worker.execute(() -> {
+                recapWorker.execute(() -> {
                     int n = new PictureDiary(getFilesDir()).count();
                     ui.post(() -> {
                         if (isFinishing()) return;
@@ -1615,7 +1619,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                             .setTitle(R.string.saipen_recap_pics_off_q)
                             .setMessage(getResources().getQuantityString(R.plurals.saipen_recap_pics_off_body, n, n))
                             .setPositiveButton(R.string.saipen_recap_pics_off, (d, w) -> {
-                                Recaps.picturesNo(SaiLauncherActivity.this, prefs, worker);
+                                Recaps.picturesNo(SaiLauncherActivity.this, prefs, recapWorker);
                                 setQuiet(v, false);
                             })
                             .setNegativeButton(android.R.string.cancel, null).show();
