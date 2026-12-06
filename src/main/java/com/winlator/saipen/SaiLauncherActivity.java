@@ -2837,21 +2837,35 @@ public class SaiLauncherActivity extends AppCompatActivity {
     /** A drawing's key in CanvasTime: its path under SAI Drawings; null outside it. */
     /** A drawing renamed or moved in a file manager keeps its time
      *  (CanvasTime.follow): every file under SAI Drawings, by key, with its
-     *  size and time of change. Only with SAI closed: while it runs, its own
-     *  count is saved over the file. */
+     *  size, time of change and inode, and its fingerprint and look when
+     *  asked. Only with SAI closed: while it runs, its own count is saved
+     *  over the file. */
     private void followRenames(File folder, List<File> files) {
         if (SpeedSession.running()) return;
         try {
             java.util.Map<String, long[]> now = new java.util.HashMap<>();
+            java.util.Map<String, File> byKey = new java.util.HashMap<>();
             for (File f : files) {
                 String key = drawingKey(folder, f);
-                if (key != null) now.put(key, new long[] {f.length(), f.lastModified()});
+                if (key == null) continue;
+                now.put(key, new long[] {f.length(), f.lastModified(), inodeOf(f)});
+                byKey.put(key, f);
             }
+            CanvasTime.Reader read = new CanvasTime.Reader() {
+                @Override public long print(String key) {
+                    File f = byKey.get(key);
+                    return f == null ? 0 : FilePrint.of(f);
+                }
+                @Override public long look(String key) {
+                    File f = byKey.get(key);
+                    return f == null ? 0 : lookOf(f);
+                }
+            };
             File file = new File(getFilesDir(), CanvasTime.FILE);
             CanvasTime ct = CanvasTime.load(file);
             java.util.Map<String, String> moved = new java.util.HashMap<>();
             java.util.Map<String, long[]> outside = outsideFiles(ct, folder, moved);
-            if ((ct.follow(now, moved, outside) || !moved.isEmpty()) && !ct.saveIfChanged(file))
+            if ((ct.follow(now, moved, outside, read) || !moved.isEmpty()) && !ct.saveIfChanged(file))
                 Log.w(TAG, "start screen: time per drawing not saved");
             if (!moved.isEmpty()) {
                 /* what was decided by hand for a drawing goes along with it */
@@ -2859,7 +2873,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 DrawingLinks links = DrawingLinks.load(linksFile);
                 for (java.util.Map.Entry<String, String> m : moved.entrySet()) {
                     links.moveFile(m.getKey(), m.getValue());
-                    Log.i(TAG, "start screen: " + m.getKey() + " was renamed to " + m.getValue() + ", its time follows");
+                    if (CanvasTime.isDetached(m.getValue()))
+                        Log.i(TAG, "start screen: another file took the name " + m.getKey() + ", the old drawing's time is set apart");
+                    else
+                        Log.i(TAG, "start screen: " + m.getKey() + " was renamed to " + m.getValue() + ", its time follows");
                 }
                 links.save(linksFile);
             }
@@ -2900,6 +2917,41 @@ public class SaiLauncherActivity extends AppCompatActivity {
             out.put(key, f.isFile() ? new long[] {f.length(), f.lastModified()} : new long[0]);
         }
         return out;
+    }
+
+    /** The file system's number for the file (kept through a rename or a
+     *  move on the same storage, new for a copy); 0 when not known. */
+    private static long inodeOf(File f) {
+        try {
+            return android.system.Os.stat(f.getPath()).st_ino;
+        }
+        catch (Exception e) {
+            return 0;
+        }
+    }
+
+    /** A drawing's look for CanvasTime (FilePrint.look): its small picture on 8 x 8; 0 when it has none. */
+    private static long lookOf(File f) {
+        android.graphics.Bitmap b = thumbnail(f, 64);
+        if (b == null) return 0;
+        try {
+            android.graphics.Bitmap small = android.graphics.Bitmap.createScaledBitmap(b, 8, 8, true);
+            int[] px = new int[64];
+            small.getPixels(px, 0, 8, 0, 0, 8, 8);
+            if (small != b) small.recycle();
+            int[] grey = new int[64];
+            for (int i = 0; i < 64; i++) {
+                int c = px[i];
+                grey[i] = (((c >> 16) & 0xff) * 299 + ((c >> 8) & 0xff) * 587 + (c & 0xff) * 114) / 1000;
+            }
+            return FilePrint.look(grey);
+        }
+        catch (RuntimeException e) {
+            return 0;
+        }
+        finally {
+            b.recycle();
+        }
     }
 
     static String drawingKey(File drawingsFolder, File drawing) {

@@ -560,4 +560,326 @@ public class CanvasTimeTest {
         assertNull(u.get("G:/Download/x.sai2"));
         assertEquals(1, u.get("x.sai2").strokes);
     }
+
+    /* ---- same names (2026-12-06) ---- */
+
+    @Test
+    public void unsavedLeftoversAreNotTheNextNewCanvas() {
+        /* drawn on, closed without saving */
+        CanvasTime t = new CanvasTime();
+        t.titleChanged(null, ":NewCanvas1", 1000);
+        t.penDown(0); t.penUp(10, ":NewCanvas1", 1000);
+        CanvasTime next = new CanvasTime();
+        next.parse(t.serialize());
+        assertEquals(1, next.get(":NewCanvas1").strokes);
+        /* SAI started again: its new canvas is "NewCanvas1" too */
+        next.titleChanged(null, ":NewCanvas1", 500_000);
+        assertNull(next.get(":NewCanvas1"));
+        next.penDown(100); next.penUp(102, ":NewCanvas1", 500_100);
+        next.titleChanged(":NewCanvas1", "cat.sai2", 600_000);
+        next.fileSaved("cat.sai2", 600_500);
+        assertEquals("only its own stroke", 1, next.get("cat.sai2").strokes);
+    }
+
+    @Test
+    public void anUnsavedCanvasKeepsItsTimeWithinOneStart() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(1, ":NewCanvas1", 1);
+        t.titleChanged(":NewCanvas1", ":NewCanvas2", 2);
+        t.titleChanged(":NewCanvas2", ":NewCanvas1", 3);
+        t.penDown(5); t.penUp(6, ":NewCanvas1", 4);
+        assertEquals(2, t.get(":NewCanvas1").strokes);
+        /* SAI closed and started again in the same app run */
+        t.cancel();
+        t.penDown(10); t.penUp(11, ":NewCanvas1", 100_000);
+        assertEquals(1, t.get(":NewCanvas1").strokes);
+    }
+
+    private static String detachedOf(CanvasTime t, String key) {
+        String hit = null;
+        for (String k : t.all().keySet()) {
+            if (!CanvasTime.isDetached(k) || !CanvasTime.keyBefore(k).equals(key)) continue;
+            assertNull("only one", hit);
+            hit = k;
+        }
+        return hit;
+    }
+
+    @Test
+    public void aSaveAsOverAnotherDrawingSetsItsTimeApart() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "comics/cat.sai2", 1000);
+        CanvasTime s = new CanvasTime();
+        s.parse(t.serialize());
+        s.penDown(100); s.penUp(101, ":NewCanvas1", 50_000);
+        s.penDown(102); s.penUp(103, ":NewCanvas1", 50_100);
+        /* SAI asks "replace?", writes the file, then titles it */
+        s.fileSaved("comics/cat.sai2", 59_000);
+        s.titleChanged(":NewCanvas1", "comics/cat.sai2", 60_000);
+        assertEquals("the new drawing's own", 2, s.get("comics/cat.sai2").strokes);
+        String apart = detachedOf(s, "comics/cat.sai2");
+        assertEquals(1, s.get(apart).strokes);
+        /* All drawings lists it as lost, under its name */
+        java.util.List<DrawingIndex.Lost> lost = DrawingIndex.lost(
+            java.util.Collections.singleton("comics/cat.sai2"), s.all(), java.util.Collections.emptyList());
+        assertEquals(1, lost.size());
+        assertEquals("cat.sai2", lost.get(0).name);
+        assertEquals(apart, lost.get(0).timeKey);
+        /* and it lasts: a save and a load, a look at the files */
+        CanvasTime back = new CanvasTime();
+        back.parse(s.serialize());
+        back.follow(files("comics/cat.sai2", 1L, 2L));
+        assertEquals(1, back.get(apart).strokes);
+        assertFalse(CanvasTime.isOutside(apart));
+        assertFalse(CanvasTime.isF(apart));
+    }
+
+    @Test
+    public void aSaveAsOverAnotherDrawingFromASavedOneSetsItApartToo() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "art-v2.sai2", 1000);
+        CanvasTime s = new CanvasTime();
+        s.parse(t.serialize());
+        /* SAI wrote art-v2.sai2 just before its title named it */
+        s.seeFiles(k -> k.equals("art-v2.sai2") ? 59_900L : 0L);
+        s.titleChanged(null, "art.sai2", 40_000);
+        s.penDown(100); s.penUp(101, "art.sai2", 50_000);
+        s.titleChanged("art.sai2", "art-v2.sai2", 60_000);
+        s.fileSaved("art-v2.sai2", 60_200);
+        assertEquals("a copy of art's history", 1, s.get("art-v2.sai2").strokes);
+        assertEquals(1, s.get(detachedOf(s, "art-v2.sai2")).strokes);
+    }
+
+    @Test
+    public void aDrawingOpenedThenSavedIsNotSetApart() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "cat.sai2", 1000);
+        CanvasTime s = new CanvasTime();
+        s.parse(t.serialize());
+        s.seeFiles(k -> k.equals("cat.sai2") ? 1_000L : 0L);
+        s.penDown(100); s.penUp(101, ":NewCanvas1", 50_000);
+        /* File > Open, then Ctrl+S a moment later: the file was old when opened */
+        s.titleChanged(":NewCanvas1", "cat.sai2", 60_000);
+        s.fileSaved("cat.sai2", 65_000);
+        assertNull(detachedOf(s, "cat.sai2"));
+        assertTrue(s.get("cat.sai2").strokes >= 1);
+    }
+
+    @Test
+    public void aPictureExportedAgainIsNotSetApart() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "cat.sai2", 1000);
+        t.titleChanged("cat.sai2", "cat.png", 10_000);
+        t.fileSaved("cat.png", 10_500);
+        CanvasTime s = new CanvasTime();
+        s.parse(t.serialize());
+        s.titleChanged(null, "cat.sai2", 100_000);
+        s.penDown(100); s.penUp(101, "cat.sai2", 150_000);
+        s.titleChanged("cat.sai2", "cat.png", 200_000);
+        s.fileSaved("cat.png", 200_100);
+        assertNull(detachedOf(s, "cat.png"));
+        assertEquals(2, s.get("cat.sai2").strokes);
+    }
+
+    /** key, size, time of change, inode */
+    static java.util.Map<String, long[]> filesIno(Object... kv) {
+        java.util.Map<String, long[]> m = new java.util.HashMap<>();
+        for (int i = 0; i < kv.length; i += 4)
+            m.put((String) kv[i], new long[] {(Long) kv[i + 1], (Long) kv[i + 2], (Long) kv[i + 3]});
+        return m;
+    }
+
+    /** key, fingerprint, look */
+    static CanvasTime.Reader reader(Object... kv) {
+        java.util.Map<String, long[]> m = new java.util.HashMap<>();
+        for (int i = 0; i < kv.length; i += 3) m.put((String) kv[i], new long[] {(Long) kv[i + 1], (Long) kv[i + 2]});
+        return new CanvasTime.Reader() {
+            @Override public long print(String key) {
+                long[] v = m.get(key);
+                return v == null ? 0 : v[0];
+            }
+            @Override public long look(String key) {
+                long[] v = m.get(key);
+                return v == null ? 0 : v[1];
+            }
+        };
+    }
+
+    private static final long LOOK = 0x0F0F_00FF_F0F0_3C3CL;
+
+    @Test
+    public void renamedWithANewFileInItsOldPlace() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "cat.sai2", 1000);
+        t.follow(filesIno("cat.sai2", 5000L, 777L, 11L), null, null, reader("cat.sai2", 42L, LOOK));
+        java.util.Map<String, String> moved = new java.util.HashMap<>();
+        assertTrue(t.follow(filesIno("cat.sai2", 9000L, 888L, 12L, "cat-old.sai2", 5000L, 777L, 11L), moved, null,
+                            reader("cat.sai2", 43L, ~LOOK, "cat-old.sai2", 42L, LOOK)));
+        assertEquals(1, t.get("cat-old.sai2").strokes);
+        assertNull("the new file starts with none", t.get("cat.sai2"));
+        assertEquals("cat-old.sai2", moved.get("cat.sai2"));
+        /* not known to be the same file (no inode): as before, nothing moves */
+        CanvasTime u = new CanvasTime();
+        u.penDown(0); u.penUp(10, "cat.sai2", 1000);
+        u.follow(files("cat.sai2", 5000L, 777L));
+        u.follow(files("cat.sai2", 9000L, 888L, "cat-old.sai2", 5000L, 777L));
+        assertEquals(1, u.get("cat.sai2").strokes);
+        assertNull(u.get("cat-old.sai2"));
+    }
+
+    @Test
+    public void twoNamesSwapped() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(1, "a.sai2", 1000);
+        t.penDown(10); t.penUp(11, "b.sai2", 2000);
+        t.penDown(12); t.penUp(13, "b.sai2", 2001);
+        t.follow(filesIno("a.sai2", 100L, 1L, 21L, "b.sai2", 200L, 2L, 22L), null, null, reader());
+        t.follow(filesIno("a.sai2", 200L, 2L, 22L, "b.sai2", 100L, 1L, 21L), null, null, reader());
+        assertEquals(2, t.get("a.sai2").strokes);
+        assertEquals(1, t.get("b.sai2").strokes);
+    }
+
+    @Test
+    public void copiesAlikeAreToldApartByInode() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "art.sai2", 1000);
+        t.follow(filesIno("art.sai2", 5000L, 777L, 31L), null, null, reader());
+        /* moved into a folder; a copy that kept the time of change sits next to it */
+        t.follow(filesIno("old/art.sai2", 5000L, 777L, 31L, "copy.sai2", 5000L, 777L, 32L), null, null, reader());
+        assertEquals(1, t.get("old/art.sai2").strokes);
+        assertNull(t.get("copy.sai2"));
+    }
+
+    @Test
+    public void anotherFileUnderADeletedOnesName() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "cat.sai2", 1000);
+        t.follow(filesIno("cat.sai2", 5000L, 777L, 11L), null, null, reader("cat.sai2", 42L, LOOK));
+        /* deleted ... */
+        t.follow(filesIno(), null, null, reader());
+        assertEquals("still its time, as lost", 1, t.get("cat.sai2").strokes);
+        /* ... and another cat.sai2 brought in */
+        java.util.Map<String, String> moved = new java.util.HashMap<>();
+        t.follow(filesIno("cat.sai2", 6000L, 999L, 11L), moved, null, reader("cat.sai2", 99L, ~LOOK));
+        assertNull(t.get("cat.sai2"));
+        String apart = detachedOf(t, "cat.sai2");
+        assertEquals(1, t.get(apart).strokes);
+        assertEquals(apart, moved.get("cat.sai2"));
+        /* "Find its file" puts it back by hand */
+        assertTrue(t.move(apart, "cat.sai2"));
+        assertEquals(1, t.get("cat.sai2").strokes);
+    }
+
+    @Test
+    public void theSameFileRestoredKeepsItsTime() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "cat.sai2", 1000);
+        t.follow(filesIno("cat.sai2", 5000L, 777L, 11L), null, null, reader("cat.sai2", 42L, LOOK));
+        t.follow(filesIno(), null, null, reader());
+        /* back from a backup: a new time of change and inode, the same bytes */
+        t.follow(filesIno("cat.sai2", 5000L, 123_456L, 77L), null, null, reader("cat.sai2", 42L, LOOK));
+        assertEquals(1, t.get("cat.sai2").strokes);
+        assertNull(detachedOf(t, "cat.sai2"));
+    }
+
+    @Test
+    public void drawnOnElsewhereAndBroughtBackKeepsItsTime() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "cat.sai2", 1000);
+        t.follow(filesIno("cat.sai2", 5000L, 777L, 11L), null, null, reader("cat.sai2", 42L, LOOK));
+        t.follow(filesIno(), null, null, reader());
+        /* other bytes, but it looks almost the same: a few cells changed */
+        t.follow(filesIno("cat.sai2", 5600L, 900L, 78L), null, null, reader("cat.sai2", 99L, LOOK ^ 0b1011L));
+        assertEquals(1, t.get("cat.sai2").strokes);
+        assertNull(detachedOf(t, "cat.sai2"));
+        /* noted before fingerprints were kept: as before, it keeps the time */
+        CanvasTime u = new CanvasTime();
+        u.penDown(0); u.penUp(10, "cat.sai2", 1000);
+        u.follow(files("cat.sai2", 5000L, 777L));
+        u.follow(files());
+        u.follow(filesIno("cat.sai2", 6000L, 999L, 11L), null, null, reader("cat.sai2", 99L, ~LOOK));
+        assertEquals(1, u.get("cat.sai2").strokes);
+    }
+
+    @Test
+    public void changedOutsideSaiWhileThereKeepsItsTime() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "cat.sai2", 1000);
+        t.follow(filesIno("cat.sai2", 5000L, 777L, 11L), null, null, reader("cat.sai2", 42L, LOOK));
+        /* edited in place (same inode), then replaced (new inode): nobody can
+           tell an edit elsewhere from another file, so as before */
+        t.follow(filesIno("cat.sai2", 5100L, 800L, 11L), null, null, reader("cat.sai2", 50L, LOOK));
+        t.follow(filesIno("cat.sai2", 9100L, 900L, 12L), null, null, reader("cat.sai2", 60L, ~LOOK));
+        assertEquals(1, t.get("cat.sai2").strokes);
+        assertNull(detachedOf(t, "cat.sai2"));
+    }
+
+    @Test
+    public void whatSaiDidIsSaisOwn() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "cat.sai2", 1000);
+        t.follow(filesIno("cat.sai2", 5000L, 777L, 11L), null, null, reader("cat.sai2", 42L, LOOK));
+        t.follow(filesIno(), null, null, reader());
+        /* SAI saves to that name and draws on it (another SAI start) */
+        CanvasTime s = new CanvasTime();
+        s.parse(t.serialize());
+        s.titleChanged(null, "cat.sai2", 100_000);
+        s.penDown(100); s.penUp(101, "cat.sai2", 100_100);
+        s.fileSaved("cat.sai2", 100_200);
+        s.follow(filesIno("cat.sai2", 7000L, 100_200L, 13L), null, null, reader("cat.sai2", 77L, ~LOOK));
+        assertEquals(2, s.get("cat.sai2").strokes);
+        assertNull(detachedOf(s, "cat.sai2"));
+    }
+
+    @Test
+    public void aNameInAnotherCaseJoinsItsFile() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(1, "cat.sai2", 1000);
+        t.follow(files("cat.sai2", 5L, 6L));
+        /* SAI's title wrote it "Cat.sai2": a key that never had a file */
+        t.penDown(10); t.penUp(11, "Cat.sai2", 2000);
+        t.follow(files("cat.sai2", 5L, 6L));
+        assertNull(t.get("Cat.sai2"));
+        assertEquals(2, t.get("cat.sai2").strokes);
+        /* a real file "Big.sai2", gone: not into "big.sai2", which has time of its own */
+        CanvasTime u = new CanvasTime();
+        u.penDown(0); u.penUp(1, "Big.sai2", 1000);
+        u.penDown(10); u.penUp(11, "big.sai2", 2000);
+        u.follow(files("Big.sai2", 5L, 6L, "big.sai2", 7L, 8L));
+        u.follow(files("big.sai2", 7L, 8L));
+        assertEquals(1, u.get("Big.sai2").strokes);
+        assertEquals(1, u.get("big.sai2").strokes);
+    }
+
+    @Test
+    public void whatIsKnownOfAFileIsKeptAndOldVersionsSkipIt() {
+        CanvasTime t = new CanvasTime();
+        t.penDown(0); t.penUp(10, "cat.sai2", 1000);
+        t.follow(filesIno("cat.sai2", 5000L, 777L, 11L), null, null, reader("cat.sai2", 42L, LOOK));
+        t.follow(filesIno(), null, null, reader());
+        String text = t.serialize();
+        assertTrue(text, text.contains("@file\tcat.sai2\t5000\t777\n@id\tcat.sai2\t11\t42\n@gone\tcat.sai2\t"));
+        assertTrue(text, text.contains("@look\tcat.sai2\t" + LOOK + "\n"));
+        for (String line : text.split("\n"))
+            if (line.startsWith("@file") || line.startsWith("@id") || line.startsWith("@gone") || line.startsWith("@look"))
+                assertTrue(line, line.split("\t").length < 5);
+        /* read back, it still knows: another file under the name is set apart */
+        CanvasTime back = new CanvasTime();
+        back.parse(text);
+        back.follow(filesIno("cat.sai2", 6000L, 999L, 12L), null, null, reader("cat.sai2", 99L, ~LOOK));
+        assertNull(back.get("cat.sai2"));
+        assertEquals(1, back.get(detachedOf(back, "cat.sai2")).strokes);
+    }
+
+    @Test
+    public void detachedKeys() {
+        String k = CanvasTime.detachedKey("comics/cat.sai2", 123);
+        assertTrue(CanvasTime.isDetached(k));
+        assertEquals("comics/cat.sai2", CanvasTime.keyBefore(k));
+        assertEquals("cat.sai2", CanvasTime.nameOf(k));
+        assertEquals("x.sai2", CanvasTime.keyBefore("x.sai2"));
+        assertFalse(CanvasTime.isDetached(":NewCanvas1"));
+        /* SAI's title never makes one: '|' is in no Windows name */
+        assertFalse(CanvasTime.isDetached(CanvasTime.key(SAI + " - |1|/x.sai2")));
+    }
 }

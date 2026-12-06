@@ -218,9 +218,10 @@ public final class SpeedSession {
         xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
             @Override
             public void onMapWindow(Window window) {
-                if (!window.isDesktopWindow() && SaiStartup.isSaiTitle(window.getName())) {
+                String name = window.isDesktopWindow() ? null : titleOf(window);
+                if (SaiStartup.isSaiTitle(name)) {
                     log.onSaiWindow(SystemClock.uptimeMillis());
-                    s.titleNow(window.getName());
+                    s.titleNow(name);
                 }
             }
 
@@ -228,7 +229,7 @@ public final class SpeedSession {
             @Override
             public void onModifyWindowProperty(Window window, com.winlator.xserver.Property property) {
                 if (window.isDesktopWindow()) return;
-                String name = window.getName();
+                String name = titleOf(window);
                 if (SaiStartup.isSaiTitle(name)) s.titleNow(name);
             }
 
@@ -353,6 +354,35 @@ public final class SpeedSession {
 
     private static String clock() {
         return new SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(new Date());
+    }
+
+    /** The id of _NET_WM_NAME once some client named it; 0 before. */
+    private static int netWmName;
+
+    /**
+     * A window's title as Wine gives it in UTF-8 (_NET_WM_NAME), else its
+     * WM_NAME. WM_NAME is in the X locale's encoding: a canvas named in
+     * Japanese is not in it as it is (as '?', or as bytes Winlator does not
+     * read as text), so two such names could pass for one, or the title stop
+     * looking like SAI's and its strokes go to the drawing named before
+     * (2026-12-06). Not tried on the tablet yet: with no such property, as
+     * before.
+     */
+    static String titleOf(Window window) {
+        if (netWmName <= 0) netWmName = Math.max(0, com.winlator.xserver.Atom.getId("_NET_WM_NAME"));
+        if (netWmName > 0) {
+            try {
+                com.winlator.xserver.Property p = window.getProperty(netWmName);
+                if (p != null && "UTF8_STRING".equals(com.winlator.xserver.Atom.getName(p.type))) {
+                    String name = p.toString();
+                    if (SaiStartup.isSaiTitle(name)) return name;
+                }
+            }
+            catch (RuntimeException ignored) {
+                /* an odd property: WM_NAME, as before */
+            }
+        }
+        return window.getName();
     }
 
     private void titleNow(String title) {

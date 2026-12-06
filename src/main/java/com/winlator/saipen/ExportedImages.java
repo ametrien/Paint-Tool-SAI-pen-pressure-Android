@@ -232,27 +232,49 @@ public final class ExportedImages {
      * with a picture gets the picture's time too (mergedTime), and the
      * picture's keys go, so the time is not shown twice nor listed as lost.
      * `keyOf` gives a file's key. A new map; `spent` is not changed.
+     *
+     * A picture next to two drawings of its name ("cat.sai2" and "cat.psd",
+     * 2026-12-06) goes to the one whose time it was copied from (a sitting
+     * that began at the same moment), not to both: both would show the
+     * same strokes. Copied from neither: to neither; its time stays its own.
      */
     public static Map<String, CanvasTime.Canvas> foldTime(Map<String, CanvasTime.Canvas> spent,
                                                           Map<File, List<File>> pictures,
                                                           java.util.function.Function<File, String> keyOf) {
         if (pictures.isEmpty()) return spent;
+        Map<File, Integer> owners = new HashMap<>();
+        for (List<File> pics : pictures.values()) for (File pic : pics) owners.merge(pic, 1, Integer::sum);
         Map<String, CanvasTime.Canvas> out = new java.util.TreeMap<>(spent);
         for (Map.Entry<File, List<File>> m : pictures.entrySet()) {
+            String own = keyOf.apply(m.getKey());
+            CanvasTime.Canvas mine = spent.get(own);
             List<CanvasTime.Canvas> theirs = new ArrayList<>();
             List<String> keys = new ArrayList<>();
             for (File pic : m.getValue()) {
+                boolean shared = owners.get(pic) > 1;
                 for (String k : timeKeys(keyOf.apply(pic))) {
                     CanvasTime.Canvas c = spent.get(k);
-                    if (c != null) { theirs.add(c); keys.add(k); }
+                    if (c == null || (shared && !copiedFrom(c, mine))) continue;
+                    theirs.add(c);
+                    keys.add(k);
                 }
             }
             if (theirs.isEmpty()) continue;
-            String own = keyOf.apply(m.getKey());
-            CanvasTime.Canvas merged = mergedTime(spent.get(own), theirs);
+            CanvasTime.Canvas merged = mergedTime(mine, theirs);
             for (String k : keys) out.remove(k);
             if (merged != null) out.put(own, merged);
         }
         return out;
+    }
+
+    /** `picture`'s time began as a copy of `drawing`'s (CanvasTime copies
+     *  the sittings when SAI's title turns to the picture): they share a
+     *  sitting's start. */
+    static boolean copiedFrom(CanvasTime.Canvas picture, CanvasTime.Canvas drawing) {
+        if (picture == null || drawing == null) return false;
+        Set<Long> starts = new HashSet<>();
+        for (CanvasTime.Session s : drawing.sessions) starts.add(s.start);
+        for (CanvasTime.Session s : picture.sessions) if (starts.contains(s.start)) return true;
+        return false;
     }
 }

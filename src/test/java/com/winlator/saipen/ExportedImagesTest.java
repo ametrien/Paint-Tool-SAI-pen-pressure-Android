@@ -218,6 +218,28 @@ public class ExportedImagesTest {
     }
 
     @Test
+    public void aPictureNextToTwoDrawingsCountsForTheOneItCameFrom() {
+        /* cat.sai2 and cat.psd: the export was made from cat.sai2 (its sitting copied) */
+        List<File> all = files("cat.sai2", "cat.psd", "cat.png");
+        Map<File, List<File>> pics = ExportedImages.pair(all, all);
+        assertEquals(2, pics.size());
+        Map<String, CanvasTime.Canvas> spent = new java.util.TreeMap<>();
+        spent.put("cat.sai2", canvas(0, 0, sitting(1000, 2000, 10, 60)));
+        spent.put("cat.psd", canvas(0, 0, sitting(50_000, 51_000, 4, 20)));
+        spent.put("cat.png", canvas(0, 0, sitting(1000, 3000, 12, 70)));
+        Map<String, CanvasTime.Canvas> out = ExportedImages.foldTime(spent, pics, x -> x.getName());
+        assertEquals(12, out.get("cat.sai2").strokes);
+        assertEquals("not the .sai2's strokes too", 4, out.get("cat.psd").strokes);
+        assertNull(out.get("cat.png"));
+        /* copied from neither: its own */
+        spent.put("cat.png", canvas(0, 0, sitting(90_000, 91_000, 2, 5)));
+        out = ExportedImages.foldTime(spent, pics, x -> x.getName());
+        assertEquals(10, out.get("cat.sai2").strokes);
+        assertEquals(4, out.get("cat.psd").strokes);
+        assertEquals(2, out.get("cat.png").strokes);
+    }
+
+    @Test
     public void pictureTimeWithNoDrawingTime() {
         List<File> all = files("a.sai2", "a.png");
         Map<String, CanvasTime.Canvas> spent = new java.util.TreeMap<>();

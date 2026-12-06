@@ -65,6 +65,28 @@ import java.util.TreeMap;
  *   so E:/Documents/SAI Drawings/x.sai2 is F:/x.sai2): the start screen
  *   moves its time onto the F: key (move).
  *
+ * Same names (2026-12-06, the owner: "if there is a canvas with the same
+ * name, the statistics go to it"). A name says little: SAI calls every new
+ * canvas "NewCanvas1" again after a restart, a file can be renamed and a new
+ * one take its old name, and a file from elsewhere can come in under the name
+ * of one deleted. So:
+ * - An unsaved canvas's time lasts one SAI start (freshUnsaved): what is left
+ *   under ":NewCanvas1" from a canvas closed without saving is not the next
+ *   "NewCanvas1"'s.
+ * - A Save As over a file that has time of its own (SAI asked "replace?"):
+ *   the drawing that was there is gone; its time is set apart (detached) and
+ *   listed in All drawings as lost, not added to the new one.
+ * - Each F: file is known by more than its name and size and time of change
+ *   (marks): its inode (the file system's own number for it, kept through a
+ *   rename or move on the same storage, new for a copy) and a fingerprint of
+ *   its bytes (FilePrint). Nothing is ever written into an artist's file. So
+ *   follow can tell a renamed file with a new file in its old place, two
+ *   names swapped, a file restored from a backup (same bytes: the same
+ *   drawing) and another file brought in under a deleted one's name (other
+ *   bytes: another drawing; the old time is set apart).
+ * - A file SAI drew on or saved in this start is SAI's own doing: its mark
+ *   is dropped, and the next look takes the file as it is then.
+ *
  * No Android types: the JVM tests run it as it is.
  */
 public final class CanvasTime {
@@ -120,11 +142,33 @@ public final class CanvasTime {
     }
 
     private final Map<String, Canvas> canvases = new TreeMap<>();
-    /** The size and time of change each drawing's file had when last seen
-     *  (follow): how a file renamed in a file manager is found again. */
+    /** What each drawing's file was when last seen (follow): how a file
+     *  renamed in a file manager is found again. {size, time of change,
+     *  inode, fingerprint, gone, look}: inode, fingerprint and look 0 when
+     *  not known; gone is when a look first found no file there (ms), 0
+     *  while it is. */
     private final Map<String, long[]> marks = new TreeMap<>();
+    static final int SIZE = 0, TIME = 1, INODE = 2, PRINT = 3, GONE = 4, LOOK = 5;
+    /** Two looks (Reader.look) this many bits apart or fewer: alike. */
+    static final int LOOK_NEAR = 12;
+
+    /** What SAI Pen can read of an F: drawing's file, by key; 0 when not known. */
+    public interface Reader {
+        /** Its bytes' fingerprint (FilePrint). */
+        long print(String key);
+        /** Its small picture on an 8 x 8 grey grid, a bit for each cell
+         *  lighter than the picture's mean: alike for the same drawing
+         *  drawn on some more, far apart for another one. */
+        long look(String key);
+    }
     /** Keys SAI's title named in this SAI start: a Save As goes to a new one. */
     private final java.util.Set<String> seenKeys = new java.util.HashSet<>();
+    /** Unsaved canvases (":NewCanvas1") met in this SAI start. */
+    private final java.util.Set<String> unsavedHere = new java.util.HashSet<>();
+    /** The pending title change goes to a key not named before in this start. */
+    private boolean switchFresh;
+    /** Its file's time of change when the title named it (ms; 0 if not known). */
+    private long switchFileTime;
     /** The pending title change is a Save As of a saved drawing: copy, not move. */
     private boolean copySwitch;
     /** The pending title change is a Save As from another drive: no Rename. */
@@ -280,6 +324,29 @@ public final class CanvasTime {
             && Character.isLetter(key.charAt(0));
     }
 
+    /** Time set apart from its name (detach): "|<ms>|/comics/page.sai2".
+     *  A '|' is in no Windows file name, so no file ever has such a key, and
+     *  All drawings lists it as lost under its name, "page.sai2". */
+    public static boolean isDetached(String key) {
+        return key != null && key.startsWith("|");
+    }
+
+    static String detachedKey(String key, long atMs) {
+        return "|" + atMs + "|/" + key;
+    }
+
+    /** The key the file had before its time was set apart; `key` itself otherwise. */
+    public static String keyBefore(String key) {
+        if (!isDetached(key)) return key;
+        int at = key.indexOf("|/", 1);
+        return at < 0 ? key : key.substring(at + 2);
+    }
+
+    /** A drawing under SAI Drawings (F:), by its path there. */
+    static boolean isF(String key) {
+        return key != null && !key.isEmpty() && !key.startsWith(":") && !isOutside(key) && !isDetached(key);
+    }
+
     /** The file's name alone, its drive and folders left out. */
     static String nameOf(String key) {
         int slash = key.lastIndexOf('/');
@@ -342,6 +409,9 @@ public final class CanvasTime {
             lastUpAt = -1;
             return;
         }
+        if (key.startsWith(":")) freshUnsaved(key);
+        /* drawn on in SAI: whatever its file is now is SAI's doing */
+        else if (isF(key)) marks.remove(key);
         double pen = Math.min(Math.max(0, t - start), DrawingStats.LONGEST_STROKE);
         double added = pen;
         if (lastUpAt >= 0 && key.equals(lastKey)) {
@@ -382,11 +452,22 @@ public final class CanvasTime {
         downAt = -1;
         lastUpAt = -1;
         freshStart = true;
+        unsavedHere.clear();
+    }
+
+    /** An unsaved canvas named for the first time in this SAI start: time
+     *  left under its name is an older canvas's, closed without saving (SAI
+     *  calls every new canvas "NewCanvas1" again after a restart). The
+     *  daily statistics keep those strokes; no drawing takes them. */
+    private void freshUnsaved(String key) {
+        if (!unsavedHere.add(key)) return;
+        if (canvases.remove(key) != null) dirty = true;
     }
 
     /** SAI's title went from naming `from` to naming `to` (keys, may be null). */
     public synchronized void titleChanged(String from, String to, long nowMs) {
         boolean fresh = to != null && !seenKeys.contains(to);
+        if (to != null && to.startsWith(":")) freshUnsaved(to);
         /* on to another drawing: what waited for a save is over */
         if (from != null && to != null && !from.equals(to)) switchAt = -1;
         if (from != null) seenKeys.add(from);
@@ -395,6 +476,8 @@ public final class CanvasTime {
             switchFrom = from;
             switchTo = to;
             switchAt = nowMs;
+            switchFresh = fresh;
+            switchFileTime = fileTime(to);
             copySwitch = false;
             outsideSwitch = false;
             mergeIfSaved();
@@ -406,6 +489,8 @@ public final class CanvasTime {
             switchFrom = from;
             switchTo = to;
             switchAt = nowMs;
+            switchFresh = fresh;
+            switchFileTime = fileTime(to);
             copySwitch = !from.startsWith(":") && !isOutside(from);
             outsideSwitch = isOutside(from);
             lookOutside();
@@ -417,6 +502,8 @@ public final class CanvasTime {
             switchFrom = from;
             switchTo = to;
             switchAt = nowMs;
+            switchFresh = fresh;
+            switchFileTime = fileTime(to);
             copySwitch = false;
             outsideSwitch = true;
             mergeIfSaved();
@@ -426,6 +513,8 @@ public final class CanvasTime {
             switchFrom = from;
             switchTo = to;
             switchAt = nowMs;
+            switchFresh = fresh;
+            switchFileTime = fileTime(to);
             copySwitch = true;
             outsideSwitch = false;
             mergeIfSaved();
@@ -442,6 +531,8 @@ public final class CanvasTime {
 
     /** A file was written under SAI Drawings: `path` relative to it, "/" between folders. */
     public synchronized void fileSaved(String path, long nowMs) {
+        /* SAI's own save: the next look takes the file as it is then */
+        if (isF(path) && marks.remove(path) != null) dirty = true;
         savedName = path;
         savedAt = nowMs;
         mergeIfSaved();
@@ -450,6 +541,7 @@ public final class CanvasTime {
     private void mergeIfSaved() {
         if (switchAt < 0 || savedAt < 0 || switchTo == null || !switchTo.equals(savedName)) return;
         if (Math.abs(switchAt - savedAt) > MERGE_MS) return;
+        setApartIfReplaced();
         if (copySwitch) {
             /* Save As of a saved drawing: both files keep the history */
             Canvas from = canvases.get(switchFrom);
@@ -477,6 +569,37 @@ public final class CanvasTime {
         dirty = true;
         if (switchFrom.equals(lastKey)) lastKey = switchTo;
         switchAt = savedAt = -1;
+    }
+
+    /**
+     * A Save As over a drawing that has time of its own (SAI asked "replace?"):
+     * that drawing is gone, so its time is set apart (detached), listed as
+     * lost, and not added to the drawing saved in its place. Only for a name
+     * not in SAI's title before in this start (a drawing open in a tab, saved
+     * just after a switch to it, is the same drawing), and only when the file
+     * was written before or as the title named it (one just opened, then
+     * saved, is the same drawing too). When unsure, as before: added.
+     * Pictures (an export saved again over "x.png") are left as they were:
+     * their time is a copy of the drawing's anyway (ExportedImages.mergedTime
+     * counts it once).
+     */
+    private void setApartIfReplaced() {
+        if (!switchFresh || !isF(switchTo) || isPicture(switchTo) || switchTo.equals(switchFrom)) return;
+        /* written as SAI's title turned to it (a Save As writes, then titles),
+           not opened and saved a moment later: a drawing opened keeps its
+           old time of change until then */
+        boolean writtenFirst = savedAt <= switchAt
+            || (switchFileTime > 0 && switchFileTime >= switchAt - SAVE_LEAD_MS);
+        if (!writtenFirst) return;
+        Canvas there = canvases.get(switchTo);
+        if (there == null || there.strokes <= 0) return;
+        canvases.remove(switchTo);
+        Canvas apart = canvases.get(detachedKey(switchTo, savedAt));
+        if (apart == null) canvases.put(detachedKey(switchTo, savedAt), there);
+        else apart.add(there);
+        marks.remove(switchTo);
+        if (switchTo.equals(lastKey)) lastKey = null;
+        dirty = true;
     }
 
     /** The name a new canvas called `unsaved` ("NewCanvas1") was saved
@@ -527,37 +650,258 @@ public final class CanvasTime {
      */
     public synchronized boolean follow(Map<String, long[]> files, Map<String, String> moved,
                                        Map<String, long[]> outside) {
+        return follow(files, moved, outside, null);
+    }
+
+    /**
+     * As above, with more than a name and a size to go by. A value in `files`
+     * may have a third number, the file's inode (0 when not known), and
+     * `read` reads an F: file's fingerprint and look, asked only when a
+     * file's size, time of change or inode is not what was noted (once per
+     * file per look, and once for each drawing noted before fingerprints were
+     * kept). May be null: then name, size and time of change alone, as
+     * before. See followF.
+     */
+    public synchronized boolean follow(Map<String, long[]> files, Map<String, String> moved,
+                                       Map<String, long[]> outside, Reader read) {
+        long now = System.currentTimeMillis();
+        java.util.function.ToLongFunction<String> printOf = cached(read == null ? null : read::print);
+        java.util.function.ToLongFunction<String> lookOf = cached(read == null ? null : read::look);
         boolean changed = outside != null && followOutside(files, moved, outside);
-        for (String k : new java.util.ArrayList<>(canvases.keySet())) {
-            if (k.startsWith(":") || isOutside(k) || files.containsKey(k)) continue;
-            long[] m = marks.get(k);
-            if (m == null) continue;
-            String hit = null;
-            int hits = 0;
-            for (Map.Entry<String, long[]> f : files.entrySet()) {
-                long[] v = f.getValue();
-                if (canvases.containsKey(f.getKey()) || v == null || v.length < 2) continue;
-                if (v[0] == m[0] && v[1] == m[1]) { hit = f.getKey(); hits++; }
-            }
-            if (hits != 1) continue;
-            canvases.put(hit, canvases.remove(k));
-            marks.remove(k);
-            if (k.equals(lastKey)) lastKey = hit;
-            if (moved != null) moved.put(k, hit);
-            changed = true;
-        }
+        if (followF(files, moved, printOf, lookOf, now)) changed = true;
+        /* every drawing's file noted as it is now */
         for (String k : canvases.keySet()) {
-            long[] v = isOutside(k) ? (outside == null ? null : outside.get(k)) : files.get(k);
-            if (v == null || v.length < 2) continue;
-            long[] m = marks.get(k);
-            if (m == null || m[0] != v[0] || m[1] != v[1]) {
-                marks.put(k, new long[] {v[0], v[1]});
-                changed = true;
+            if (k.startsWith(":") || isDetached(k)) continue;
+            if (isOutside(k)) {
+                long[] v = outside == null ? null : outside.get(k);
+                if (v == null || v.length < 2) continue;
+                long[] m = marks.get(k);
+                if (m == null || m[SIZE] != v[0] || m[TIME] != v[1]) {
+                    marks.put(k, mark(v[0], v[1], 0, 0));
+                    changed = true;
+                }
+                continue;
             }
+            long[] v = files.get(k);
+            long[] m = marks.get(k);
+            if (v == null || v.length < 2) {
+                /* gone: noted once, so that a file coming later under its
+                   name is weighed before it takes the time (followF) */
+                if (m != null && m[GONE] == 0) {
+                    m[GONE] = now;
+                    changed = true;
+                }
+                continue;
+            }
+            long ino = v.length > 2 ? v[2] : 0;
+            boolean same = m != null && m[SIZE] == v[0] && m[TIME] == v[1] && m[GONE] == 0
+                && (ino == 0 || m[INODE] == ino);
+            if (same && (m[PRINT] != 0 || read == null)) continue;
+            long p = printOf.applyAsLong(k);
+            if (same && p == m[PRINT]) continue;
+            long[] n = mark(v[0], v[1], ino, p);
+            n[LOOK] = lookOf.applyAsLong(k);
+            marks.put(k, n);
+            changed = true;
         }
         if (marks.keySet().retainAll(canvases.keySet())) changed = true;
         if (changed) dirty = true;
         return changed;
+    }
+
+    private static long[] mark(long size, long time, long inode, long print) {
+        return new long[] {size, time, inode, print, 0, 0};
+    }
+
+    /** `f` asked once per key; 0 for a key it fails on, or when there is no `f`. */
+    private static java.util.function.ToLongFunction<String> cached(java.util.function.ToLongFunction<String> f) {
+        Map<String, Long> had = new java.util.HashMap<>();
+        return key -> {
+            if (f == null) return 0;
+            Long v = had.get(key);
+            if (v != null) return v;
+            long n;
+            try {
+                n = f.applyAsLong(key);
+            }
+            catch (RuntimeException e) {
+                n = 0;
+            }
+            had.put(key, n);
+            return n;
+        };
+    }
+
+    static boolean looksAlike(long a, long b) {
+        return a != 0 && b != 0 && Long.bitCount(a ^ b) <= LOOK_NEAR;
+    }
+
+    private static long inodeOf(long[] v) {
+        return v != null && v.length > 2 ? v[2] : 0;
+    }
+
+    /**
+     * The drawings under SAI Drawings (F:) whose file is not what was noted:
+     * gone, or another file in its place. Where each one's drawing is now:
+     * - the file noted, found under another name (movedTo): its time goes
+     *   there. A rename, a move to another folder, and the cases a name alone
+     *   got wrong: renamed with a new file put in its old place, two names
+     *   swapped (both go at once);
+     * - another file under its name, after its own had been gone at a look,
+     *   with other bytes and another look: another drawing came in under a
+     *   deleted one's name. The time is set apart (detachedKey) and listed as
+     *   lost ("Find its file" puts it back); the new file starts with none.
+     *   Looking alike (the drawing taken to a computer, drawn on there and
+     *   brought back), or not known (noted before fingerprints were kept):
+     *   as before, the file keeps the time;
+     * - gone, and one file has the same name but for upper and lower case:
+     *   SAI's title wrote the name one way, the file another (shared storage
+     *   takes them for one name). It joins that file; its time too, when the
+     *   key never had a file of its own (only SAI's title named it);
+     * - changed outside SAI, the old file nowhere: edited elsewhere or
+     *   replaced, nobody can tell. As before, the file keeps the time.
+     * A time never goes to a file that keeps time of its own, nor to a file
+     * two drawings would go to.
+     */
+    private boolean followF(Map<String, long[]> files, Map<String, String> moved,
+                            java.util.function.ToLongFunction<String> printOf,
+                            java.util.function.ToLongFunction<String> lookOf, long now) {
+        java.util.Set<String> unsure = new java.util.HashSet<>();
+        for (String k : canvases.keySet()) {
+            if (!isF(k)) continue;
+            long[] at = files.get(k);
+            long[] m = marks.get(k);
+            if (at == null || at.length < 2) unsure.add(k);
+            else if (m != null && !sameFile(k, at, m, printOf)) unsure.add(k);
+        }
+        if (unsure.isEmpty()) return false;
+        Map<String, String> dest = new TreeMap<>();
+        java.util.Set<String> joins = new java.util.HashSet<>();
+        for (String k : unsure) {
+            long[] m = marks.get(k);
+            long[] at = files.get(k);
+            boolean there = at != null && at.length >= 2;
+            String hit = m == null ? null : movedTo(k, m, there, files, unsure, printOf);
+            if (hit != null) {
+                dest.put(k, hit);
+                continue;
+            }
+            if (there) {
+                if (m[GONE] > 0 && m[PRINT] != 0) {
+                    long p = printOf.applyAsLong(k);
+                    if (p != 0 && p != m[PRINT] && !looksAlike(m[LOOK], lookOf.applyAsLong(k)))
+                        dest.put(k, detachedKey(k, now));
+                }
+                continue;
+            }
+            String other = onlyCaseApart(k, files);
+            if (other != null) {
+                dest.put(k, other);
+                if (m == null) joins.add(k);
+            }
+        }
+        /* never two into one file; never into a file whose own time stays */
+        boolean again = true;
+        while (again) {
+            again = false;
+            Map<String, Integer> count = new java.util.HashMap<>();
+            for (String t : dest.values()) count.merge(t, 1, Integer::sum);
+            for (java.util.Iterator<Map.Entry<String, String>> it = dest.entrySet().iterator(); it.hasNext(); ) {
+                Map.Entry<String, String> e = it.next();
+                String t = e.getValue();
+                if (isDetached(t)) continue;
+                boolean twice = count.get(t) > 1;
+                boolean taken = canvases.containsKey(t) && !dest.containsKey(t) && !joins.contains(e.getKey());
+                if (twice || taken) {
+                    it.remove();
+                    again = true;
+                }
+            }
+        }
+        if (dest.isEmpty()) return false;
+        Map<String, Canvas> leaving = new java.util.HashMap<>();
+        for (String k : dest.keySet()) {
+            leaving.put(k, canvases.remove(k));
+            marks.remove(k);
+        }
+        for (Map.Entry<String, String> e : dest.entrySet()) {
+            String k = e.getKey(), t = e.getValue();
+            Canvas c = leaving.get(k);
+            Canvas had = canvases.get(t);
+            if (had == null) canvases.put(t, c);
+            else had.add(c);
+            if (k.equals(lastKey)) lastKey = t;
+            if (moved != null) moved.put(k, t);
+        }
+        return true;
+    }
+
+    /** The file at `k` is the one noted in `m`: the same size and time of
+     *  change; or the same inode (edited in place outside SAI; not after it
+     *  was gone, as a new file may get a freed number); or the same bytes. */
+    private static boolean sameFile(String k, long[] at, long[] m, java.util.function.ToLongFunction<String> printOf) {
+        if (at[0] == m[SIZE] && at[1] == m[TIME]) return true;
+        long ino = inodeOf(at);
+        if (m[GONE] == 0 && ino != 0 && ino == m[INODE]) return true;
+        if (m[PRINT] == 0) return false;
+        long p = printOf.applyAsLong(k);
+        return p != 0 && p == m[PRINT];
+    }
+
+    /**
+     * Where the file noted for `k` (mark `m`) is now, if anywhere but `k`:
+     * the one file with its size and time of change (two alike, copies: the
+     * one with its inode); failing that, when `k` has no file, the one with
+     * its bytes (a copy back, a move that changed the time). When `k` has a
+     * file (`there`), only the very same file (its inode) counts: a copy
+     * elsewhere must not take a drawing that is still in its place. Files
+     * whose own time stays are left out.
+     */
+    private String movedTo(String k, long[] m, boolean there, Map<String, long[]> files,
+                           java.util.Set<String> unsure, java.util.function.ToLongFunction<String> printOf) {
+        java.util.List<String> alike = new java.util.ArrayList<>();
+        java.util.List<String> sized = new java.util.ArrayList<>();
+        for (Map.Entry<String, long[]> f : files.entrySet()) {
+            String g = f.getKey();
+            long[] v = f.getValue();
+            if (g.equals(k) || v == null || v.length < 2) continue;
+            if (canvases.containsKey(g) && !unsure.contains(g)) continue;
+            if (v[0] != m[SIZE]) continue;
+            sized.add(g);
+            if (v[1] == m[TIME]) alike.add(g);
+        }
+        String hit = pick(alike, m, files);
+        if (there) return hit != null && m[INODE] != 0 && inodeOf(files.get(hit)) == m[INODE] ? hit : null;
+        if (hit != null || alike.size() > 1 || m[PRINT] == 0) return hit;
+        java.util.List<String> bytes = new java.util.ArrayList<>();
+        for (String g : sized) if (printOf.applyAsLong(g) == m[PRINT]) bytes.add(g);
+        return pick(bytes, m, files);
+    }
+
+    /** The only one; of several, the only one with the noted inode; else none. */
+    private static String pick(java.util.List<String> keys, long[] m, Map<String, long[]> files) {
+        if (keys.size() == 1) return keys.get(0);
+        if (keys.size() < 2 || m[INODE] == 0) return null;
+        String hit = null;
+        for (String g : keys) {
+            if (inodeOf(files.get(g)) != m[INODE]) continue;
+            if (hit != null) return null;
+            hit = g;
+        }
+        return hit;
+    }
+
+    /** The one file whose key is `k` but for upper and lower case; null if none or several. */
+    private static String onlyCaseApart(String k, Map<String, long[]> files) {
+        String hit = null;
+        for (Map.Entry<String, long[]> f : files.entrySet()) {
+            String g = f.getKey();
+            long[] v = f.getValue();
+            if (g.equals(k) || !g.equalsIgnoreCase(k) || v == null || v.length < 2) continue;
+            if (hit != null) return null;
+            hit = g;
+        }
+        return hit;
     }
 
     private boolean followOutside(Map<String, long[]> files, Map<String, String> moved,
@@ -692,7 +1036,24 @@ public final class CanvasTime {
             if (f[0].equals("@file")) {
                 if (f.length >= 4) {
                     try {
-                        marks.put(upgradeKey(f[1]), new long[] {Long.parseLong(f[2]), Long.parseLong(f[3])});
+                        marks.put(upgradeKey(f[1]), mark(Long.parseLong(f[2]), Long.parseLong(f[3]), 0, 0));
+                    }
+                    catch (NumberFormatException ignored) {
+                    }
+                }
+                continue;
+            }
+            if (f[0].equals("@id") || f[0].equals("@gone") || f[0].equals("@look")) {
+                /* after its @file line: what else is known of that file */
+                long[] m = f.length >= 3 ? marks.get(upgradeKey(f[1])) : null;
+                if (m != null) {
+                    try {
+                        if (f[0].equals("@gone")) m[GONE] = Long.parseLong(f[2]);
+                        else if (f[0].equals("@look")) m[LOOK] = Long.parseLong(f[2]);
+                        else if (f.length >= 4) {
+                            m[INODE] = Long.parseLong(f[2]);
+                            m[PRINT] = Long.parseLong(f[3]);
+                        }
                     }
                     catch (NumberFormatException ignored) {
                     }
@@ -740,10 +1101,15 @@ public final class CanvasTime {
                    .append('\n');
             }
         }
-        /* four fields: an older SAI Pen skips lines shorter than five */
+        /* four fields at most: an older SAI Pen skips lines shorter than five */
         for (Map.Entry<String, long[]> e : marks.entrySet()) {
-            out.append("@file\t").append(e.getKey().replace('\t', ' ').replace('\n', ' ')).append('\t')
-               .append(e.getValue()[0]).append('\t').append(e.getValue()[1]).append('\n');
+            String k = e.getKey().replace('\t', ' ').replace('\n', ' ');
+            long[] m = e.getValue();
+            out.append("@file\t").append(k).append('\t').append(m[SIZE]).append('\t').append(m[TIME]).append('\n');
+            if (m[INODE] != 0 || m[PRINT] != 0)
+                out.append("@id\t").append(k).append('\t').append(m[INODE]).append('\t').append(m[PRINT]).append('\n');
+            if (m[GONE] != 0) out.append("@gone\t").append(k).append('\t').append(m[GONE]).append('\n');
+            if (m[LOOK] != 0) out.append("@look\t").append(k).append('\t').append(m[LOOK]).append('\n');
         }
         for (Rename r : renames) {
             out.append("@rename\t").append(r.from.replace('\t', ' ')).append('\t')
