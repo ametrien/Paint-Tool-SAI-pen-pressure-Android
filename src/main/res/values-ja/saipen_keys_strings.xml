@@ -44,7 +44,7 @@
     <string name="saipen_keys_buttons_note">ボタン（最大 %d 個）：</string>
     <string name="saipen_keys_kind_once">1回</string>
     <string name="saipen_keys_kind_held">押したまま</string>
-    <string name="saipen_keys_kind_once_long">タップで1回押す（Ctrl+Z など）</string>
+    <string name="saipen_keys_kind_once_long">タップで1回押す、押し続けると繰り返す（Ctrl+Z など）</string>
     <string name="saipen_keys_kind_held_long">タップすると次のタップまで押したまま（パース定規用の Ctrl など）</string>
     <!-- 「SAI を終了」ボタン (Shortcut.EXIT_SAI, ExitTaps) -->
     <string name="saipen_keys_exit">SAI を終了</string>
@@ -128,7 +128,7 @@
     <string name="saipen_keys_kbd_info">SAI Pen のキーボードを独立したボタンに：1回タップでキーボードを表示／非表示、ドラッグでボタンを移動。幅はすぐ下で変えられます。</string>
     <string name="saipen_keys_set_info">この設定を独立したボタンに：1回タップで SAI の上に開き、ドラッグでボタンを移動。\n\nSAI の上で4本指を長押ししても開きます。「ジェスチャー」で別のジェスチャーにこの役割を割り当てることもできます。</string>
     <string name="saipen_keys_exit_info">「SAI を終了」を独立した赤いボタンに。最初は右上にあります。2回タップで SAI を閉じ、ドラッグでボタンを移動。</string>
-    <string name="saipen_keys_groups_info">各グループは ⋮ でドラッグして、SAI の上に別々に浮かべられます：ボタン1つ、Ctrl+Z と Ctrl+Y のようなペア、またはそれ以上（最大6つ）。キーと一緒に表示／非表示になります。目のアイコンはグループを一時的に隠し、ボタンと位置は保たれます。</string>
+    <string name="saipen_keys_groups_info">各グループは ⋮ でドラッグして、SAI の上に別々に浮かべられます：ボタン1つ、Ctrl+Z と Ctrl+Y のようなペア、またはそれ以上（最大6つ）。キーと一緒に表示／非表示になります。目のアイコンはグループを一時的に隠し、ボタンと位置は保たれます。⇅ 縦に並べると、ボタンが縦一列になり、画面の端に置けます。</string>
     <string name="saipen_keys_info">詳しく</string>
     <string name="saipen_pad_input">タブレットのキーボード（どの言語でも）。長押しでキーボードの一覧</string>
     <string name="saipen_keys_labels_note">ボタンの表示：</string>
@@ -156,4 +156,7 @@
     <string name="saipen_keys_names_add">+ ほかのキーに名前を付ける…</string>
     <string name="saipen_keys_names_add_title">名前を付けるキー</string>
     <string name="saipen_keys_names_add_ok">次へ</string>
+    <string name="saipen_keys_size_note">ボタンの大きさ（点のボタンとグループ）：</string>
+    <string name="saipen_keys_group_to_column">⇅ 縦に並べる</string>
+    <string name="saipen_keys_group_to_row">⇄ 横に並べる</string>
 </resources>

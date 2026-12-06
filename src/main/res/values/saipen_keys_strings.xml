@@ -48,7 +48,7 @@
     <string name="saipen_keys_buttons_note">Buttons, up to %d:</string>
     <string name="saipen_keys_kind_once">Once</string>
     <string name="saipen_keys_kind_held">Held</string>
-    <string name="saipen_keys_kind_once_long">A tap presses it once (like Ctrl+Z)</string>
+    <string name="saipen_keys_kind_once_long">A tap presses it once, holding it repeats (like Ctrl+Z)</string>
     <string name="saipen_keys_kind_held_long">A tap keeps it down until the next tap (like Ctrl for a perspective ruler)</string>
     <!-- the Exit SAI button (Shortcut.EXIT_SAI, ExitTaps) -->
     <string name="saipen_keys_exit">Exit SAI</string>
@@ -138,7 +138,7 @@
     <string name="saipen_keys_kbd_info">SAI Pen\'s keyboard as a button of its own: one tap shows or hides the keyboard, a drag moves the button. Its width is just below.</string>
     <string name="saipen_keys_set_info">These settings as a button of their own: one tap opens them over SAI, a drag moves the button.\n\nFour fingers held still over SAI opens them too, and under Gestures you can give another gesture this job.</string>
     <string name="saipen_keys_exit_info">Exit SAI as a red button of its own, top right at first. Two taps close SAI; a drag moves the button.</string>
-    <string name="saipen_keys_groups_info">Each group floats over SAI on its own, dragged by its ⋮: one button, a pair such as Ctrl+Z and Ctrl+Y, or more (up to 6). They show and hide with the keys. The eye hides a group for now and keeps its buttons and its place.</string>
+    <string name="saipen_keys_groups_info">Each group floats over SAI on its own, dragged by its ⋮: one button, a pair such as Ctrl+Z and Ctrl+Y, or more (up to 6). They show and hide with the keys. The eye hides a group for now and keeps its buttons and its place. ⇅ Column puts its buttons one under another, a strip for the screen\'s edge.</string>
     <string name="saipen_keys_info">More about it</string>
     <string name="saipen_pad_input">The tablet\'s keyboard, for any language; hold for the keyboard list</string>
     <!-- what the on-screen keys show (KeyLabels): "On the buttons: (•) Ctrl+Z ( ) Undo ( ) Both" -->
@@ -172,4 +172,8 @@
     <string name="saipen_keys_names_add">+ Name other keys…</string>
     <string name="saipen_keys_names_add_title">Keys to name</string>
     <string name="saipen_keys_names_add_ok">Next</string>
+    <string name="saipen_keys_size_note">Button size (the dot\'s buttons and the groups):</string>
+    <!-- a group's head: what a tap makes it -->
+    <string name="saipen_keys_group_to_column">⇅ Column</string>
+    <string name="saipen_keys_group_to_row">⇄ Row</string>
 </resources>

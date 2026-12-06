@@ -305,12 +305,14 @@ public final class FloatingKeys {
         /* closed: the dot, named after the first held button */
         final int labels = KeyLabels.of(prefs.getInt(KeyLabels.PREF, KeyLabels.BY_DEFAULT));
         final Map<String, String> names = KeyNames.parse(prefs.getString(KeyNames.PREF, null));
+        /* small, medium or large (KeysSize): the buttons, the ⋮, the corner */
+        final float k = KeysSize.scale(prefs.getInt(KeysSize.PREF, KeysSize.BY_DEFAULT));
         String dotLabel = activity.getString(R.string.saipen_keys_dot);
         for (Shortcut s : buttons) {
             String word = KeyLabels.dotWord(labels, s.label(), nameOf(activity, names, s));
             if (s.held && word.length() <= 5) { dotLabel = word; break; }
         }
-        final TextView dot = button(activity, dp, dotLabel, 0);
+        final TextView dot = button(activity, dp, k, dotLabel, 0);
         panel.addView(dot);
 
         /* open: the grip, the buttons in even columns, × in the top corner */
@@ -320,12 +322,11 @@ public final class FloatingKeys {
         final TextView grip = new TextView(activity);
         grip.setText("⋮");
         grip.setTextColor(TEXT_DIM);
-        grip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        grip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20 * k);
         grip.setGravity(Gravity.CENTER);
-        open.addView(grip, new LinearLayout.LayoutParams((int) (24 * dp), ViewGroup.LayoutParams.MATCH_PARENT));
+        open.addView(grip, new LinearLayout.LayoutParams((int) (24 * dp * k), ViewGroup.LayoutParams.MATCH_PARENT));
 
-        TextPaint paintText = new TextPaint();
-        paintText.setTextSize(TEXT_SP * activity.getResources().getDisplayMetrics().scaledDensity);
+        TextPaint paintText = buttonPaint(activity, k);
         final String exitLabel = activity.getString(R.string.saipen_keys_exit);
         final String exitAsk = activity.getString(R.string.saipen_keys_exit_ask);
         /* each button's words: keys, name or both (KeyLabels) */
@@ -333,8 +334,8 @@ public final class FloatingKeys {
         for (Shortcut s : buttons) faces.add(face(activity, s, labels, names));
         float widest = 0;
         for (CharSequence f : faces) widest = Math.max(widest, Layout.getDesiredWidth(f, paintText));
-        final int cellWidth = (int) Math.max(44 * dp, widest + 16 * dp);
-        final int cellHeight = (int) (cellHeightDp(faces) * dp);
+        final int cellWidth = (int) Math.max(44 * dp * k, widest + 16 * dp * k);
+        final int cellHeight = cellHeight(faces, paintText, dp * k);
         /* the buttons may take half the screen's width */
         int screenW = activity.getResources().getDisplayMetrics().widthPixels;
         int cols = Shortcut.columns(buttons.size(), (int) ((screenW * 0.5f - 56 * dp) / cellWidth));
@@ -349,7 +350,7 @@ public final class FloatingKeys {
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 grid.addView(row);
             }
-            TextView t = button(activity, dp, faces.get(i), cellWidth);
+            TextView t = button(activity, dp, k, faces.get(i), cellWidth);
             row.addView(t, new LinearLayout.LayoutParams(cellWidth, cellHeight));
             views.add(t);
         }
@@ -359,22 +360,22 @@ public final class FloatingKeys {
         labelsSwitch.setText(R.string.saipen_keys_labels_switch);
         labelsSwitch.setContentDescription(activity.getString(R.string.saipen_keys_labels_switch_long));
         labelsSwitch.setTextColor(TEXT_DIM);
-        labelsSwitch.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        labelsSwitch.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15 * k);
         labelsSwitch.setGravity(Gravity.CENTER);
-        open.addView(labelsSwitch, new LinearLayout.LayoutParams((int) (32 * dp), (int) (40 * dp)));
+        open.addView(labelsSwitch, new LinearLayout.LayoutParams((int) (32 * dp * k), (int) (40 * dp * k)));
         final TextView settings = new TextView(activity);
         settings.setText("⚙");
         settings.setContentDescription(activity.getString(R.string.saipen_keys_settings_over_sai));
         settings.setTextColor(TEXT_DIM);
-        settings.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17);
+        settings.setTextSize(TypedValue.COMPLEX_UNIT_SP, 17 * k);
         settings.setGravity(Gravity.CENTER);
-        open.addView(settings, new LinearLayout.LayoutParams((int) (32 * dp), (int) (40 * dp)));
+        open.addView(settings, new LinearLayout.LayoutParams((int) (32 * dp * k), (int) (40 * dp * k)));
         final TextView close = new TextView(activity);
         close.setText("×");
         close.setTextColor(TEXT_DIM);
-        close.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        close.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18 * k);
         close.setGravity(Gravity.CENTER);
-        open.addView(close, new LinearLayout.LayoutParams((int) (32 * dp), (int) (40 * dp)));
+        open.addView(close, new LinearLayout.LayoutParams((int) (32 * dp * k), (int) (40 * dp * k)));
 
         final ExitTaps exitTaps = new ExitTaps();
         final Runnable paint = () -> {
@@ -577,12 +578,10 @@ public final class FloatingKeys {
                     return true;
                 });
             } else {
-                /* the whole combination once per tap */
-                t.setOnClickListener(v -> {
-                    t.setBackground(rounded(pressed, 9 * dp));
-                    pressOnce(ui, keyPress, xkeys.get(index),
-                        () -> t.setBackground(rounded(Color.TRANSPARENT, 9 * dp)));
-                });
+                /* the whole combination once per tap, again and again while held */
+                onceAndRepeat(t, ui, keyPress, xkeys.get(index),
+                    () -> t.setBackground(rounded(pressed, 9 * dp)),
+                    () -> t.setBackground(rounded(Color.TRANSPARENT, 9 * dp)));
             }
         }
 
@@ -701,8 +700,8 @@ public final class FloatingKeys {
             /* hidden with the eye in the settings, or no buttons yet */
             if (!groups.get(gi).showsOverSai()) continue;
             final int index = gi;
-            final Group g = buildGroup(activity, root, prefs, dp, index, groups.get(gi).buttons, groupBack, lit,
-                pressed, keyPress, ui, closeSai);
+            final Group g = buildGroup(activity, root, prefs, dp, index, groups.get(gi).buttons,
+                groups.get(gi).column, groupBack, lit, pressed, keyPress, ui, closeSai);
             built.add(g);
             root.addView(g.view, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.START));
@@ -773,15 +772,18 @@ public final class FloatingKeys {
     /**
      * Group `index`: ⋮ to drag it, then its buttons in one row, each doing
      * what it does among the keys (once, held, ⌨, Bring SAI back, Exit SAI).
+     * `column`: one under another instead, ⋯ on top to drag it, a strip for
+     * the screen's edge (the owner, 2026-12-06).
      */
     @SuppressLint("ClickableViewAccessibility")
     private static Group buildGroup(Activity activity, FrameLayout root, SharedPreferences prefs, float dp,
-                                    int index, List<Shortcut> buttons, int back, int lit, int pressed,
+                                    int index, List<Shortcut> buttons, boolean column, int back, int lit, int pressed,
                                     KeyPress keyPress, Handler ui, Runnable closeSai) {
         final Group g = new Group();
         final String exitAsk = activity.getString(R.string.saipen_keys_exit_ask);
         final int labels = KeyLabels.of(prefs.getInt(KeyLabels.PREF, KeyLabels.BY_DEFAULT));
         final Map<String, String> names = KeyNames.parse(prefs.getString(KeyNames.PREF, null));
+        final float k = KeysSize.scale(prefs.getInt(KeysSize.PREF, KeysSize.BY_DEFAULT));
         final List<List<XKeycode>> xkeys = new ArrayList<>();
         for (Shortcut s : buttons) {
             List<XKeycode> l = new ArrayList<>();
@@ -798,29 +800,30 @@ public final class FloatingKeys {
         g.held = held;
 
         final LinearLayout view = new LinearLayout(activity);
-        view.setOrientation(LinearLayout.HORIZONTAL);
+        view.setOrientation(column ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
         view.setBackground(rounded(back, 12 * dp));
         int pad = (int) (3 * dp);
         view.setPadding(pad, pad, pad, pad);
         g.view = view;
         final TextView grip = new TextView(activity);
-        grip.setText("⋮");
+        grip.setText(column ? "⋯" : "⋮");
         grip.setTextColor(TEXT_DIM);
-        grip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        grip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20 * k);
         grip.setGravity(Gravity.CENTER);
-        view.addView(grip, new LinearLayout.LayoutParams((int) (24 * dp), ViewGroup.LayoutParams.MATCH_PARENT));
+        view.addView(grip, column
+            ? new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (24 * dp * k))
+            : new LinearLayout.LayoutParams((int) (24 * dp * k), ViewGroup.LayoutParams.MATCH_PARENT));
 
-        TextPaint paintText = new TextPaint();
-        paintText.setTextSize(TEXT_SP * activity.getResources().getDisplayMetrics().scaledDensity);
+        TextPaint paintText = buttonPaint(activity, k);
         final List<CharSequence> faces = new ArrayList<>();
         for (Shortcut s : buttons) faces.add(face(activity, s, labels, names));
         float widest = 0;
         for (CharSequence f : faces) widest = Math.max(widest, Layout.getDesiredWidth(f, paintText));
-        final int cellWidth = (int) Math.max(44 * dp, widest + 16 * dp);
-        final int cellHeight = (int) (cellHeightDp(faces) * dp);
+        final int cellWidth = (int) Math.max(44 * dp * k, widest + 16 * dp * k);
+        final int cellHeight = cellHeight(faces, paintText, dp * k);
         final List<TextView> views = new ArrayList<>();
         for (CharSequence f : faces) {
-            TextView t = button(activity, dp, f, cellWidth);
+            TextView t = button(activity, dp, k, f, cellWidth);
             view.addView(t, new LinearLayout.LayoutParams(cellWidth, cellHeight));
             views.add(t);
         }
@@ -871,10 +874,9 @@ public final class FloatingKeys {
                     return true;
                 });
             } else {
-                t.setOnClickListener(v -> {
-                    t.setBackground(rounded(pressed, 9 * dp));
-                    pressOnce(ui, keyPress, xkeys.get(b), () -> t.setBackground(rounded(Color.TRANSPARENT, 9 * dp)));
-                });
+                onceAndRepeat(t, ui, keyPress, xkeys.get(b),
+                    () -> t.setBackground(rounded(pressed, 9 * dp)),
+                    () -> t.setBackground(rounded(Color.TRANSPARENT, 9 * dp)));
             }
         }
         grip.setOnTouchListener(dragger(activity, root, view, prefs, KeyGroups.prefX(index), KeyGroups.prefY(index),
@@ -1015,6 +1017,52 @@ public final class FloatingKeys {
      * One press of a combination: modifiers and key down, a moment apart so
      * Wine sees each, then up in the other order.
      */
+    /**
+     * A single-press button: its keys once at the touch, then again and again
+     * while the finger stays on it (KeyRepeat), lit until the last press has
+     * let go. Stops when the finger lifts or the button is gone (the keys
+     * built again).
+     */
+    @SuppressLint("ClickableViewAccessibility")
+    private static void onceAndRepeat(TextView t, Handler ui, KeyPress keyPress, List<XKeycode> keys,
+                                      Runnable lit, Runnable unlit) {
+        final boolean[] down = {false};
+        final int[] going = {0};   /* presses not let go yet */
+        final Runnable done = () -> {
+            going[0] = Math.max(0, going[0] - 1);
+            if (!down[0] && going[0] == 0) unlit.run();
+        };
+        final Runnable press = () -> {
+            going[0]++;
+            pressOnce(ui, keyPress, keys, done);
+        };
+        final Runnable[] again = new Runnable[1];
+        again[0] = () -> {
+            if (!down[0] || !t.isAttachedToWindow()) return;
+            press.run();
+            ui.postDelayed(again[0], KeyRepeat.everyMs(keys.size()));
+        };
+        t.setOnTouchListener((v, e) -> {
+            switch (e.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    down[0] = true;
+                    lit.run();
+                    press.run();
+                    ui.postDelayed(again[0], KeyRepeat.FIRST_MS);
+                    return true;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    down[0] = false;
+                    ui.removeCallbacks(again[0]);
+                    if (going[0] == 0) unlit.run();
+                    if (e.getActionMasked() == MotionEvent.ACTION_UP) v.performClick();
+                    return true;
+                default:
+                    return true;
+            }
+        });
+    }
+
     private static void pressOnce(Handler ui, KeyPress keyPress, List<XKeycode> keys, Runnable done) {
         long t = 0;
         for (XKeycode k : keys) {
@@ -1111,10 +1159,37 @@ public final class FloatingKeys {
         return label != null && label.toString().indexOf('\n') >= 0;
     }
 
-    /** The buttons' height: 40 dp, a little more when one shows two lines. */
-    private static int cellHeightDp(List<CharSequence> faces) {
-        for (CharSequence f : faces) if (twoLines(f)) return 46;
-        return 40;
+    /** The paint a button's text is drawn with, to measure it: a TextView's
+     *  own, so Android's font size (non-linear since Android 14) is counted
+     *  as on the button. */
+    private static TextPaint buttonPaint(Activity activity, float k) {
+        TextView probe = new TextView(activity);
+        probe.setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SP * k);
+        return new TextPaint(probe.getPaint());
+    }
+
+    /** The two-line faces' line spacing (button()). */
+    private static final float TWO_LINE_SPACING = 0.95f;
+
+    /**
+     * The buttons' height, in pixels (`dp` already times KeysSize): 40 dp, or the tallest face as the
+     * button lays it out with a little room around it. Measured, not fixed:
+     * with a large font size in Android's settings the keys under a name
+     * were cut off at 46 dp (the owner's Tab S6 Lite, 2026-12-06: "Tab"
+     * under "Панели" half gone).
+     */
+    private static int cellHeight(List<CharSequence> faces, TextPaint paint, float dp) {
+        int tallest = 0;
+        for (CharSequence f : faces) {
+            boolean two = twoLines(f);
+            android.text.StaticLayout l = android.text.StaticLayout.Builder
+                .obtain(f, 0, f.length(), paint, Math.max(1, (int) Math.ceil(Layout.getDesiredWidth(f, paint)) + 1))
+                .setIncludePad(!two)
+                .setLineSpacing(0, two ? TWO_LINE_SPACING : 1f)
+                .build();
+            tallest = Math.max(tallest, l.getHeight());
+        }
+        return (int) Math.max(40 * dp, tallest + 8 * dp);
     }
 
     /** Where the panel is, as a share of the room it has, so it stays at the
@@ -1129,24 +1204,26 @@ public final class FloatingKeys {
             .apply();
     }
 
-    private static TextView button(Activity activity, float dp, CharSequence label, int width) {
+    /** A button: `label` in TEXT_SP times `k` (KeysSize); `width` 0: as
+     *  wide as its words, at least 44 x 40 dp times `k` (the dot). */
+    private static TextView button(Activity activity, float dp, float k, CharSequence label, int width) {
         TextView t = new TextView(activity);
         t.setText(label);
         t.setTextColor(TEXT);
-        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SP);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, TEXT_SP * k);
         t.setGravity(Gravity.CENTER);
         if (twoLines(label)) {
             /* the name over its keys (KeyLabels.BOTH): the newline kept */
             t.setMaxLines(2);
             t.setIncludeFontPadding(false);
-            t.setLineSpacing(0, 0.95f);
+            t.setLineSpacing(0, TWO_LINE_SPACING);
         } else {
             t.setSingleLine(true);
         }
         if (width == 0) {
-            t.setMinWidth((int) (44 * dp));
-            t.setMinHeight((int) (40 * dp));
-            int side = (int) (8 * dp);
+            t.setMinWidth((int) (44 * dp * k));
+            t.setMinHeight((int) (40 * dp * k));
+            int side = (int) (8 * dp * k);
             t.setPadding(side, 0, side, 0);
         }
         return t;

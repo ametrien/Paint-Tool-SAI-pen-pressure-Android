@@ -33,7 +33,7 @@
     <string name="saipen_keys_buttons_note">Кнопки, до %d:</string>
     <string name="saipen_keys_kind_once">Один раз</string>
     <string name="saipen_keys_kind_held">Держать</string>
-    <string name="saipen_keys_kind_once_long">Тап нажимает один раз (как Ctrl+Z)</string>
+    <string name="saipen_keys_kind_once_long">Тап нажимает один раз, если держать, повторяет (как Ctrl+Z)</string>
     <string name="saipen_keys_kind_held_long">Тап держит нажатой до следующего тапа (как Ctrl для линейки перспективы)</string>
     <!-- кнопка Exit SAI (Shortcut.EXIT_SAI, ExitTaps) -->
     <string name="saipen_keys_exit">Выйти</string>
@@ -124,7 +124,7 @@
     <string name="saipen_keys_kbd_info">Клавиатура SAI Pen отдельной кнопкой: одно касание открывает или закрывает клавиатуру, кнопку можно перетащить. Её ширина - чуть ниже.</string>
     <string name="saipen_keys_set_info">Эти настройки отдельной кнопкой: одно касание открывает их над SAI, кнопку можно перетащить.\n\nЧетыре пальца, удержанные над SAI, тоже их открывают, а в «Жестах» это можно поручить и другому жесту.</string>
     <string name="saipen_keys_exit_info">Выход из SAI отдельной красной кнопкой, сначала справа сверху. Два касания закрывают SAI; кнопку можно перетащить.</string>
-    <string name="saipen_keys_groups_info">Каждая группа висит над SAI сама по себе, её можно перетащить за ⋮: одна кнопка, пара вроде Ctrl+Z и Ctrl+Y или больше (до 6). Они прячутся и показываются вместе с клавишами. Глазик временно скрывает группу, её кнопки и место сохраняются.</string>
+    <string name="saipen_keys_groups_info">Каждая группа висит над SAI сама по себе, её можно перетащить за ⋮: одна кнопка, пара вроде Ctrl+Z и Ctrl+Y или больше (до 6). Они прячутся и показываются вместе с клавишами. Глазик временно скрывает группу, её кнопки и место сохраняются. ⇅ Столбцом ставит кнопки одну под другой, полоской у края экрана.</string>
     <string name="saipen_keys_add_bring_back">+ ⤢ Вернуть SAI на весь экран</string>
     <string name="saipen_keys_info">Подробнее</string>
     <string name="saipen_pad_input">Клавиатура планшета, для любого языка; удерживайте для списка клавиатур</string>
@@ -166,4 +166,7 @@
     <string name="saipen_keys_names_add">+ Назвать другие клавиши…</string>
     <string name="saipen_keys_names_add_title">Какие клавиши назвать</string>
     <string name="saipen_keys_names_add_ok">Далее</string>
+    <string name="saipen_keys_size_note">Размер кнопок (кнопки точки и группы):</string>
+    <string name="saipen_keys_group_to_column">⇅ Столбцом</string>
+    <string name="saipen_keys_group_to_row">⇄ Строкой</string>
 </resources>

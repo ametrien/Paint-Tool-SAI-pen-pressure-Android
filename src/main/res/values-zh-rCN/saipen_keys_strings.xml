@@ -48,7 +48,7 @@
     <string name="saipen_keys_buttons_note">按钮，最多 %d 个：</string>
     <string name="saipen_keys_kind_once">单次</string>
     <string name="saipen_keys_kind_held">按住</string>
-    <string name="saipen_keys_kind_once_long">轻点一下按一次（如 Ctrl+Z）</string>
+    <string name="saipen_keys_kind_once_long">轻点一下按一次，按住则重复（如 Ctrl+Z）</string>
     <string name="saipen_keys_kind_held_long">轻点一下保持按下，直到再次轻点（如透视尺用的 Ctrl）</string>
     <!-- the Exit SAI button (Shortcut.EXIT_SAI, ExitTaps) -->
     <string name="saipen_keys_exit">退出 SAI</string>
@@ -136,7 +136,7 @@
     <string name="saipen_keys_kbd_info">把 SAI Pen 的键盘做成单独的按钮：轻点一下显示或隐藏键盘，拖动可以移动按钮。宽度设置就在下方。</string>
     <string name="saipen_keys_set_info">把这些设置做成单独的按钮：轻点一下在 SAI 上打开设置，拖动可以移动按钮。\n\n在 SAI 上四指按住不动也能打开设置，在“手势”中还可以把这个功能交给其他手势。</string>
     <string name="saipen_keys_exit_info">把“退出 SAI”做成单独的红色按钮，最初位于右上角。轻点两下关闭 SAI；拖动可以移动按钮。</string>
-    <string name="saipen_keys_groups_info">每个组单独浮在 SAI 上方，用它的 ⋮ 拖动：可以是一个按钮、一对按钮（如 Ctrl+Z 和 Ctrl+Y），或更多（最多 6 个）。它们与按键一起显示和隐藏。眼睛图标会暂时隐藏一个组，并保留它的按钮和位置。</string>
+    <string name="saipen_keys_groups_info">每个组单独浮在 SAI 上方，用它的 ⋮ 拖动：可以是一个按钮、一对按钮（如 Ctrl+Z 和 Ctrl+Y），或更多（最多 6 个）。它们与按键一起显示和隐藏。眼睛图标会暂时隐藏一个组，并保留它的按钮和位置。⇅ 竖排会把按钮上下排成一列，可以放在屏幕边缘。</string>
     <string name="saipen_keys_info">详细说明</string>
     <string name="saipen_pad_input">平板的键盘，可输入任何语言；按住显示键盘列表</string>
     <string name="saipen_keys_labels_note">按钮上显示：</string>
@@ -164,4 +164,7 @@
     <string name="saipen_keys_names_add">+ 为其他按键命名…</string>
     <string name="saipen_keys_names_add_title">要命名的按键</string>
     <string name="saipen_keys_names_add_ok">下一步</string>
+    <string name="saipen_keys_size_note">按钮大小（圆点的按钮和分组）：</string>
+    <string name="saipen_keys_group_to_column">⇅ 竖排</string>
+    <string name="saipen_keys_group_to_row">⇄ 横排</string>
 </resources>

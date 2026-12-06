@@ -210,6 +210,11 @@ public final class FloatingKeysSettings {
                     fillGroups[0].run();
                     changed.run();
                 });
+                /* a row or a column over SAI: the link says what a tap makes it */
+                TextView shape = link(a, dp, g.column ? R.string.saipen_keys_group_to_row
+                    : R.string.saipen_keys_group_to_column);
+                shape.setOnClickListener(v -> editGroupShape(prefs, group, fillGroups[0], changed));
+                head.addView(shape);
                 head.addView(delete);
                 card.addView(head);
 
@@ -639,6 +644,31 @@ public final class FloatingKeysSettings {
             changed.run();
         });
 
+        /* how big the keys are, the dot's buttons and the groups (KeysSize) */
+        body.addView(note(a, R.string.saipen_keys_size_note));
+        final RadioGroup keysSize = new RadioGroup(a);
+        keysSize.setOrientation(RadioGroup.HORIZONTAL);
+        int[] keysSizeText = {R.string.saipen_keys_exit_small, R.string.saipen_keys_exit_medium,
+            R.string.saipen_keys_exit_large};
+        int chosenKeysSize = KeysSize.of(prefs.getInt(KeysSize.PREF, KeysSize.BY_DEFAULT));
+        for (int i = 0; i < keysSizeText.length; i++) {
+            final int size = i;
+            RadioButton r = new RadioButton(a);
+            r.setText(keysSizeText[i]);
+            r.setTextColor(textColor);
+            r.setId(View.generateViewId());
+            r.setMinHeight((int) (40 * dp));
+            r.setPadding(r.getPaddingLeft(), 0, (int) (16 * dp), 0);
+            keysSize.addView(r);
+            if (i == chosenKeysSize) keysSize.check(r.getId());
+            r.setOnCheckedChangeListener((b, on) -> {
+                if (!on) return;
+                prefs.edit().putInt(KeysSize.PREF, size).apply();
+                changed.run();
+            });
+        }
+        body.addView(keysSize);
+
         /* the colour */
         body.addView(note(a, R.string.saipen_keys_color_note));
         final LinearLayout swatches = new LinearLayout(a);
@@ -834,6 +864,12 @@ public final class FloatingKeysSettings {
             : s.bringBack ? a.getString(R.string.saipen_keys_bring_back_long) : s.label();
     }
 
+    /** The symbols under a name, to tap in: undo, redo, cut, copy, paste,
+     *  select all, deselect, transform, size, hue, flip, Enter, Tab, OK, zoom
+     *  in and out, turn, delete, panels and two marks. */
+    static final String[] NAME_SYMBOLS = {"↶", "↷", "✂", "⧉", "⎘", "⬚", "✕", "✥", "⤢", "◐", "⇄", "↵", "⇥",
+        "✓", "⊕", "⊖", "↺", "↻", "⌫", "☰", "★", "●"};
+
     /** What the buttons show over SAI: KeyLabels.KEYS, NAMES or BOTH. */
     private static int labels(SharedPreferences prefs) {
         return KeyLabels.of(prefs.getInt(KeyLabels.PREF, KeyLabels.BY_DEFAULT));
@@ -907,6 +943,34 @@ public final class FloatingKeysSettings {
         KeyLabels.Meaning m = KeyLabels.meaning(s);
         edit.setHint(m != null ? activity.getString(FloatingKeys.meaningText(m)) : FloatingKeys.keysText(activity, s));
         box.addView(edit);
+        /* symbols to tap in, for narrow buttons (the owner, 2026-12-06):
+         * each one in the tablet's own fonts, checked on the Tab S6 Lite */
+        android.widget.HorizontalScrollView symbolsScroll = new android.widget.HorizontalScrollView(a);
+        symbolsScroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout symbols = new LinearLayout(a);
+        symbols.setOrientation(LinearLayout.HORIZONTAL);
+        symbolsScroll.addView(symbols);
+        int chipGrey = Color.argb(0x66, 0x80, 0x80, 0x80);
+        for (String sym : NAME_SYMBOLS) {
+            TextView chip = new TextView(a);
+            chip.setText(sym);
+            chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+            chip.setGravity(Gravity.CENTER);
+            GradientDrawable frame = new GradientDrawable();
+            frame.setCornerRadius(8 * dp);
+            frame.setStroke(Math.max(1, (int) dp), chipGrey);
+            chip.setBackground(frame);
+            chip.setOnClickListener(v -> {
+                /* in at the cursor, in place of what is selected */
+                int from = Math.max(0, Math.min(edit.getSelectionStart(), edit.getSelectionEnd()));
+                int to = Math.max(0, Math.max(edit.getSelectionStart(), edit.getSelectionEnd()));
+                edit.getText().replace(from, to, sym);
+            });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams((int) (40 * dp), (int) (40 * dp));
+            lp.setMargins(0, (int) (6 * dp), (int) (6 * dp), 0);
+            symbols.addView(chip, lp);
+        }
+        box.addView(symbolsScroll);
         /* one name for the keys: say so, so it is no surprise in a group
          * (Exit SAI and Bring SAI back are on the dot's buttons only) */
         if (!s.exitSai && !s.bringBack) {
@@ -948,6 +1012,16 @@ public final class FloatingKeysSettings {
         List<KeyGroups.Group> groups = KeyGroups.parse(prefs.getString(KeyGroups.PREF, null));
         if (group >= groups.size()) return;
         how.accept(groups.get(group).buttons);
+        prefs.edit().putString(KeyGroups.PREF, KeyGroups.join(groups)).apply();
+        fill.run();
+        changed.run();
+    }
+
+    /** Group `group` from a row to a column, or back. */
+    private static void editGroupShape(SharedPreferences prefs, int group, Runnable fill, Runnable changed) {
+        List<KeyGroups.Group> groups = KeyGroups.parse(prefs.getString(KeyGroups.PREF, null));
+        if (group >= groups.size()) return;
+        groups.get(group).column = !groups.get(group).column;
         prefs.edit().putString(KeyGroups.PREF, KeyGroups.join(groups)).apply();
         fill.run();
         changed.run();

@@ -146,4 +146,18 @@ public class KeyGroupsTest {
         assertTrue("and their places, which Delete group moved", SettingsUndo.covers(KeyGroups.prefX(1)));
         assertFalse("not where the ⌨ was dragged", SettingsUndo.covers("saipen_keys_kbd_x"));
     }
+
+    @Test
+    public void aColumnGroupComesBackAsAColumn() {
+        List<KeyGroups.Group> g = KeyGroups.parse("Ctrl+Z\nCtrl+Y\n--\nTab\n-- hidden");
+        g.get(0).column = true;
+        String saved = KeyGroups.join(g);
+        assertEquals("Ctrl+Z\nCtrl+Y\ncolumn\n--\nTab\n-- hidden", saved);
+        List<KeyGroups.Group> back = KeyGroups.parse(saved);
+        assertTrue(back.get(0).column);
+        assertFalse(back.get(1).column);
+        assertEquals(2, back.get(0).buttons.size());
+        assertTrue("an older SAI Pen reads no button from it", Shortcut.parseList("column").isEmpty());
+        assertTrue("an empty column group too", KeyGroups.parse("column\n--").get(0).column);
+    }
 }

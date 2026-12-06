@@ -12,7 +12,9 @@ import java.util.List;
  *
  * Saved in PREF as each group's list (Shortcut.joinList, one button a line),
  * each group ended by a line: SEP for a shown group, SEP_HIDDEN for a hidden
- * one. An empty group is kept, so a new group can be filled in the settings;
+ * one. A group shown as a column (one button under another, the owner,
+ * 2026-12-06) has a COLUMN line just before its end line: no button reads as
+ * it, so an older SAI Pen skips it and shows the group as a row. An empty group is kept, so a new group can be filled in the settings;
  * over SAI it shows nothing.
  *
  * THE TRAP: with SEP only between groups, one new empty group was saved as
@@ -32,6 +34,8 @@ public final class KeyGroups {
      *  either (Shortcut.parse; the minus key is "-"). */
     static final String SEP = "--";
     static final String SEP_HIDDEN = "-- hidden";
+    /** A group's buttons one under another (Group.column). */
+    static final String COLUMN = "column";
     /* the positions' own prefix: not "saipen_keys_groups", so a drag is no
      * change of settings (FloatingKeys rebuilds on those) */
     static final String POS_PREFIX = "saipen_keys_grouppos_";
@@ -40,6 +44,8 @@ public final class KeyGroups {
     public static final class Group {
         public final List<Shortcut> buttons;
         public boolean hidden;
+        /** One button under another over SAI, not in a row. */
+        public boolean column;
 
         public Group(List<Shortcut> buttons, boolean hidden) {
             this.buttons = new ArrayList<>(buttons);
@@ -62,27 +68,35 @@ public final class KeyGroups {
         List<Group> out = new ArrayList<>();
         if (saved == null || saved.isEmpty()) return out;
         StringBuilder cur = new StringBuilder();
+        boolean column = false;
         for (String line : saved.split("\n", -1)) {
             String t = line.trim();
             boolean end = t.equals(SEP), endHidden = t.equalsIgnoreCase(SEP_HIDDEN);
             if (end || endHidden) {
-                add(out, cur.toString(), endHidden);
+                add(out, cur.toString(), endHidden, column);
                 cur = new StringBuilder();
+                column = false;
+                continue;
+            }
+            if (t.equalsIgnoreCase(COLUMN)) {
+                column = true;
                 continue;
             }
             if (cur.length() > 0) cur.append('\n');
             cur.append(line);
         }
         /* buttons after the last end line: a shown group too */
-        if (cur.toString().trim().length() > 0) add(out, cur.toString(), false);
+        if (cur.toString().trim().length() > 0) add(out, cur.toString(), false, column);
         return out;
     }
 
-    private static void add(List<Group> out, String lines, boolean hidden) {
+    private static void add(List<Group> out, String lines, boolean hidden, boolean column) {
         if (out.size() >= MAX_GROUPS) return;
         List<Shortcut> b = Shortcut.parseList(lines);
         while (b.size() > MAX_IN_GROUP) b.remove(b.size() - 1);
-        out.add(new Group(b, hidden));
+        Group g = new Group(b, hidden);
+        g.column = column;
+        out.add(g);
     }
 
     public static String join(List<Group> groups) {
@@ -90,6 +104,7 @@ public final class KeyGroups {
         for (Group g : groups) {
             if (sb.length() > 0) sb.append('\n');
             if (!g.buttons.isEmpty()) sb.append(Shortcut.joinList(g.buttons)).append('\n');
+            if (g.column) sb.append(COLUMN).append('\n');
             sb.append(g.hidden ? SEP_HIDDEN : SEP);
         }
         return sb.toString();
