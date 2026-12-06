@@ -15,11 +15,6 @@ open source.
 > **Will it work on your tablet, phone or pen?** [Check it in a minute](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=en):
 > pick your device and get an answer (English, 日本語, Русский, 中文).
 
-> [!IMPORTANT]
-> SAI Pen is a free project I work on in my free time, outside my job. I've been working on
-> open-source projects (SAI Pen for macOS and Android) since the summer and every day for the past
-> month, so I'm taking a break now.
-
 > [!NOTE]
 > 🌱 **Before you ask me a question, please read this page.** I make SAI Pen alone, for free, in my
 > free time, and I get many questions. Almost all of them are already answered here:
@@ -299,7 +294,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.6.8</summary>
+> <summary>What's new, 0.4.19 to 0.7.0</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -424,6 +419,10 @@ is Winlator (Wine and Box64), which runs SAI.
 >   with the curve, every slider and the presets in sight; the curve follows your pen as you draw. SAI Pen in Simplified Chinese. Recap
 >   awards show each drawing's picture, and recaps, Stats and Brushes no longer wait while timelapse
 >   videos are being made. Drawings with the same name keep their own time.
+> - **0.7.0:** On-screen keys with names: name what each shortcut is for once (Ctrl+Z is Undo)
+>   and every button with those keys shows it, in every group; the buttons show the keys, the
+>   names or both, switched with Aa on the open keys. Hold a button to repeat it, symbols for
+>   names, small, medium or large keys, and groups as a row or a column.
 >
 > </details>
 

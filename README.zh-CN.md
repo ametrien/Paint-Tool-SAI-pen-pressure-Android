@@ -20,10 +20,6 @@
 > **您的平板、手机或笔能用吗？** [一分钟查一查](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=zh)：
 > 选择您的设备即可得到答案（English、日本語、Русский、中文）。
 
-> [!IMPORTANT]
-> SAI Pen 是我在工作之余、用业余时间做的免费项目。从夏天起我一直在做开源项目（macOS 版和 Android 版的
-> SAI Pen），过去一个月更是每天都在做，所以现在我要休息一段时间。
-
 > [!NOTE]
 > 🌱 **向我提问之前，请先读完这一页。** SAI Pen 是我一个人用业余时间免费制作的，收到的问题很多，
 > 而几乎所有问题在这里都已经有答案：

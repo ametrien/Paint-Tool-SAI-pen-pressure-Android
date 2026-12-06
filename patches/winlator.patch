@@ -15,8 +15,8 @@ index 5a2f248..ae58933 100644
          targetSdkVersion 28
 -        versionCode 33
 -        versionName "11.2"
-+        versionCode 73
-+        versionName "0.6.8"
++        versionCode 74
++        versionName "0.7.0"
 +    }
 +
 +    /* SAI Pen: the release key lives outside the repository (build.sh says
