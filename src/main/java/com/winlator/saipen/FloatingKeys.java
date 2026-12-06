@@ -318,6 +318,7 @@ public final class FloatingKeys {
         /* open: the grip, the buttons in even columns, × in the top corner */
         final LinearLayout open = new LinearLayout(activity);
         open.setOrientation(LinearLayout.HORIZONTAL);
+        open.setBaselineAligned(false);
         panel.addView(open);
         final TextView grip = new TextView(activity);
         grip.setText("⋮");
@@ -348,6 +349,9 @@ public final class FloatingKeys {
             if (i % cols == 0) {
                 row = new LinearLayout(activity);
                 row.setOrientation(LinearLayout.HORIZONTAL);
+                /* not by the words' first line: a name over its keys next
+                 * to a one-line button went down and lost its keys line */
+                row.setBaselineAligned(false);
                 grid.addView(row);
             }
             TextView t = button(activity, dp, k, faces.get(i), cellWidth);
@@ -801,6 +805,8 @@ public final class FloatingKeys {
 
         final LinearLayout view = new LinearLayout(activity);
         view.setOrientation(column ? LinearLayout.VERTICAL : LinearLayout.HORIZONTAL);
+        /* not by the words' first line (the dot's rows say why) */
+        view.setBaselineAligned(false);
         view.setBackground(rounded(back, 12 * dp));
         int pad = (int) (3 * dp);
         view.setPadding(pad, pad, pad, pad);
