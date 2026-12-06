@@ -13,6 +13,7 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -77,6 +78,15 @@ public final class FloatingKeysSettings {
             });
         addInfo(a, dp, dialogTheme, mainEye, R.string.saipen_keys_main_info);
         body.addView(mainEye.row);
+        final Runnable[] fill = new Runnable[1];
+        final Runnable[] fillGroups = new Runnable[1];
+        /* the shortcut names below: built again when buttons come and go */
+        final Runnable[] fillNames = new Runnable[1];
+        final Runnable renamed = () -> {
+            fill[0].run();
+            fillGroups[0].run();
+            changed.run();
+        };
         /* the buttons */
         body.addView(note(a, a.getString(R.string.saipen_keys_buttons_note, Shortcut.MAX)));
         final LinearLayout list = new LinearLayout(a);
@@ -147,7 +157,6 @@ public final class FloatingKeysSettings {
         body.addView(groupsBox);
         final TextView newGroup = link(a, dp, R.string.saipen_keys_group_new);
         body.addView(newGroup);
-        final Runnable[] fillGroups = new Runnable[1];
         fillGroups[0] = () -> {
             groupsBox.removeAllViews();
             final List<KeyGroups.Group> now = KeyGroups.parse(prefs.getString(KeyGroups.PREF, null));
@@ -212,10 +221,14 @@ public final class FloatingKeysSettings {
                     row.setGravity(Gravity.CENTER_VERTICAL);
                     row.setPadding((int) (12 * dp), 0, 0, 0);
                     TextView label = new TextView(a);
-                    label.setText(buttonName(a, b) + (b.held ? "  · " + a.getString(R.string.saipen_keys_kind_held) : ""));
+                    label.setText(rowName(a, prefs, b, dimColor, buttonName(a, b)
+                        + (b.held ? "  · " + a.getString(R.string.saipen_keys_kind_held) : "")));
                     label.setTextColor(g.hidden ? dimColor : textColor);
                     label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
                     row.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                    /* a tap on it names its keys (Shortcut names, below) */
+                    if (KeyNames.canBeNamed(b))
+                        label.setOnClickListener(v -> rename(a, dialogTheme, prefs, b, renamed));
                     TextView remove = link(a, dp, R.string.saipen_keys_remove);
                     remove.setOnClickListener(v -> editGroup(prefs, group, l -> {
                         if (index < l.size()) l.remove(index);
@@ -259,6 +272,7 @@ public final class FloatingKeysSettings {
             boolean room = now.size() < KeyGroups.MAX_GROUPS;
             newGroup.setEnabled(room);
             newGroup.setAlpha(room ? 1f : 0.4f);
+            if (fillNames[0] != null) fillNames[0].run();
         };
         newGroup.setOnClickListener(v -> {
             List<KeyGroups.Group> l = KeyGroups.parse(prefs.getString(KeyGroups.PREF, null));
@@ -268,6 +282,71 @@ public final class FloatingKeysSettings {
             fillGroups[0].run();
         });
         fillGroups[0].run();
+
+        /* Shortcut names (the owner, 2026-12-06): what each key combination
+         * is for, one name on every button with it, in every group (KeyNames),
+         * and what the buttons show, keys, names or both (KeyLabels): the
+         * three choices as they look, "Ctrl+Z", "Undo", and both */
+        body.addView(withInfo(a, dp, dialogTheme, heading(a, textColor, R.string.saipen_keys_names_title),
+            R.string.saipen_keys_names_title, R.string.saipen_keys_labels_info));
+        body.addView(note(a, R.string.saipen_keys_labels_note));
+        final RadioGroup labelsChoice = new RadioGroup(a);
+        labelsChoice.setOrientation(RadioGroup.HORIZONTAL);
+        String[] labelsText = {"Ctrl+Z", a.getString(R.string.saipen_keys_meaning_undo),
+            a.getString(R.string.saipen_keys_labels_both)};
+        int chosenLabels = labels(prefs);
+        for (int i = 0; i < labelsText.length; i++) {
+            final int mode = i;   /* KeyLabels.KEYS, NAMES, BOTH */
+            RadioButton r = new RadioButton(a);
+            r.setText(labelsText[i]);
+            r.setTextColor(textColor);
+            r.setId(View.generateViewId());
+            r.setMinHeight((int) (40 * dp));
+            r.setPadding(r.getPaddingLeft(), 0, (int) (16 * dp), 0);
+            labelsChoice.addView(r);
+            if (i == chosenLabels) labelsChoice.check(r.getId());
+            r.setOnCheckedChangeListener((b, on) -> {
+                if (!on) return;
+                prefs.edit().putInt(KeyLabels.PREF, mode).apply();
+                /* the rows show SAI's names only when the buttons do */
+                renamed.run();
+            });
+        }
+        body.addView(labelsChoice);
+        final LinearLayout namesBox = new LinearLayout(a);
+        namesBox.setOrientation(LinearLayout.VERTICAL);
+        body.addView(namesBox);
+        final TextView nameOther = link(a, dp, R.string.saipen_keys_names_add);
+        body.addView(nameOther);
+        nameOther.setOnClickListener(v -> askKeys(a, dialogTheme, R.string.saipen_keys_names_add_title,
+            R.string.saipen_keys_names_add_ok, 0, 0, true, "T", picked -> rename(a, dialogTheme, prefs, picked, renamed)));
+        fillNames[0] = () -> {
+            namesBox.removeAllViews();
+            java.util.Map<String, String> own = names(prefs);
+            for (Shortcut s : KeyNames.listed(FloatingKeys.buttons(prefs),
+                    KeyGroups.parse(prefs.getString(KeyGroups.PREF, null)), own)) {
+                LinearLayout row = new LinearLayout(a);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setMinimumHeight((int) (40 * dp));
+                TextView keys = new TextView(a);
+                keys.setText(buttonName(a, s));
+                keys.setTextColor(textColor);
+                keys.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+                row.addView(keys, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                /* the artist's name, else SAI's in grey */
+                String mine = KeyNames.of(own, s), name = FloatingKeys.nameOf(a, own, s);
+                TextView shown = new TextView(a);
+                shown.setText(name == null ? "" : name);
+                shown.setTextColor(mine != null ? textColor : dimColor);
+                shown.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+                row.addView(shown);
+                row.addView(renameLink(a, dp, dialogTheme, prefs, s, renamed));
+                row.setOnClickListener(v -> rename(a, dialogTheme, prefs, s, renamed));
+                namesBox.addView(row);
+            }
+        };
+        fillNames[0].run();
 
         /* Exit SAI as a red button of its own: its eye, then its size and
          * look, grey while it is hidden */
@@ -365,7 +444,6 @@ public final class FloatingKeysSettings {
         };
         exitGrey[0].run();
 
-        final Runnable[] fill = new Runnable[1];
         fill[0] = () -> {
             list.removeAllViews();
             List<Shortcut> now = FloatingKeys.buttons(prefs);
@@ -432,12 +510,12 @@ public final class FloatingKeysSettings {
                     }
                 });
                 TextView name = new TextView(a);
-                name.setText(s.exitSai ? a.getString(R.string.saipen_keys_exit)
-                    : s.keyboard ? a.getString(R.string.saipen_keys_keyboard_long)
-                    : s.bringBack ? a.getString(R.string.saipen_keys_bring_back_long) : s.label());
+                name.setText(rowName(a, prefs, s, dimColor, buttonName(a, s)));
                 name.setTextColor(textColor);
                 name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
                 row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+                /* a tap on it names its keys (Shortcut names, below) */
+                if (KeyNames.canBeNamed(s)) name.setOnClickListener(v -> rename(a, dialogTheme, prefs, s, renamed));
                 /* ↑ ↓: the order on the panel, top to bottom */
                 for (final int step : new int[]{-1, 1}) {
                     TextView move = link(a, dp, step < 0 ? R.string.saipen_keys_up : R.string.saipen_keys_down);
@@ -505,6 +583,7 @@ public final class FloatingKeysSettings {
             addBringBack.setVisibility(hasBringBack ? View.GONE : View.VISIBLE);
             addBringBack.setEnabled(room);
             addBringBack.setAlpha(room ? 1f : 0.4f);
+            if (fillNames[0] != null) fillNames[0].run();
         };
         fill[0].run();
 
@@ -753,6 +832,106 @@ public final class FloatingKeysSettings {
         return s.exitSai ? a.getString(R.string.saipen_keys_exit)
             : s.keyboard ? a.getString(R.string.saipen_keys_keyboard_long)
             : s.bringBack ? a.getString(R.string.saipen_keys_bring_back_long) : s.label();
+    }
+
+    /** What the buttons show over SAI: KeyLabels.KEYS, NAMES or BOTH. */
+    private static int labels(SharedPreferences prefs) {
+        return KeyLabels.of(prefs.getInt(KeyLabels.PREF, KeyLabels.BY_DEFAULT));
+    }
+
+    /** The artist's names for keys (KeyNames). */
+    private static java.util.Map<String, String> names(SharedPreferences prefs) {
+        return KeyNames.parse(prefs.getString(KeyNames.PREF, null));
+    }
+
+    /** A button's row text: `first`, then its name in grey when its keys have
+     *  one of the artist's, or SAI's when the buttons show names. */
+    private static CharSequence rowName(Activity a, SharedPreferences prefs, Shortcut s, int dimColor, String first) {
+        java.util.Map<String, String> names = names(prefs);
+        String name = KeyNames.of(names, s) != null || labels(prefs) != KeyLabels.KEYS
+            ? FloatingKeys.nameOf(a, names, s) : null;
+        if (name == null) return first;
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder(first).append("   ");
+        int start = b.length();
+        b.append(name);
+        b.setSpan(new android.text.style.ForegroundColorSpan(dimColor), start, b.length(),
+            android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return b;
+    }
+
+    /** ✎ for button `s`: asks the name of its keys (askName), saves it for
+     *  every button with them and runs `named`; invisible for the ⌨, which
+     *  keeps its place in the row. */
+    private static TextView renameLink(Activity a, float dp, int dialogTheme, SharedPreferences prefs, Shortcut s,
+                                       Runnable named) {
+        TextView t = link(a, dp, R.string.saipen_keys_rename);
+        t.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
+        t.setPadding((int) (10 * dp), 0, (int) (10 * dp), 0);
+        t.setContentDescription(a.getString(R.string.saipen_keys_rename_long));
+        if (!KeyNames.canBeNamed(s)) t.setVisibility(View.INVISIBLE);
+        else t.setOnClickListener(v -> rename(a, dialogTheme, prefs, s, named));
+        return t;
+    }
+
+    /** Asks the name of `s`'s keys (askName), saves it for every button with
+     *  them, then runs `named`. Not for the ⌨. */
+    private static void rename(Activity a, int dialogTheme, SharedPreferences prefs, Shortcut s, Runnable named) {
+        if (!KeyNames.canBeNamed(s)) return;
+        askName(a, dialogTheme, s, labels(prefs), KeyNames.of(names(prefs), s), name -> {
+            prefs.edit().putString(KeyNames.PREF, KeyNames.join(KeyNames.with(names(prefs), s, name))).apply();
+            named.run();
+        });
+    }
+
+    /**
+     * The name of button `s`'s keys, `now` until changed: one line, up to
+     * KeyNames.MAX_NAME, for every button with these keys, in every group.
+     * Empty: none, the buttons go back to SAI's name for the keys (the hint)
+     * or to the keys. With the keys shown on the buttons, a line says how to
+     * see the name over SAI.
+     */
+    private static void askName(Activity activity, int dialogTheme, Shortcut s, int labels, String now,
+                                java.util.function.Consumer<String> named) {
+        /* views in the dialog's own theme (askKeys: white on white otherwise) */
+        android.content.Context a = new android.view.ContextThemeWrapper(activity, dialogTheme);
+        float dp = a.getResources().getDisplayMetrics().density;
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int pad = (int) (20 * dp);
+        box.setPadding(pad, (int) (8 * dp), pad, 0);
+        final EditText edit = new EditText(a);
+        edit.setSingleLine(true);
+        edit.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(KeyNames.MAX_NAME)});
+        edit.setText(now == null ? "" : now);
+        edit.setSelection(edit.length());
+        KeyLabels.Meaning m = KeyLabels.meaning(s);
+        edit.setHint(m != null ? activity.getString(FloatingKeys.meaningText(m)) : FloatingKeys.keysText(activity, s));
+        box.addView(edit);
+        /* one name for the keys: say so, so it is no surprise in a group
+         * (Exit SAI and Bring SAI back are on the dot's buttons only) */
+        if (!s.exitSai && !s.bringBack) {
+            TextView everywhere = new TextView(a);
+            everywhere.setText(activity.getString(R.string.saipen_keys_rename_everywhere, buttonName(activity, s)));
+            everywhere.setPadding(0, (int) (8 * dp), 0, 0);
+            box.addView(everywhere);
+        }
+        if (labels == KeyLabels.KEYS && !s.exitSai && !s.bringBack) {
+            TextView keysShown = new TextView(a);
+            keysShown.setText(activity.getString(R.string.saipen_keys_rename_keys_shown,
+                activity.getString(R.string.saipen_keys_meaning_undo), activity.getString(R.string.saipen_keys_labels_both)));
+            keysShown.setPadding(0, (int) (8 * dp), 0, 0);
+            box.addView(keysShown);
+        }
+        AlertDialog d = new AlertDialog.Builder(activity, dialogTheme)
+            .setTitle(activity.getString(R.string.saipen_keys_rename_title, buttonName(activity, s)))
+            .setView(box)
+            .setPositiveButton(android.R.string.ok, (di, w) -> named.accept(edit.getText().toString()))
+            .setNegativeButton(android.R.string.cancel, null)
+            .create();
+        if (d.getWindow() != null)
+            d.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+        d.show();
+        edit.requestFocus();
     }
 
     /** `s` at the end of `l`, unless it is there already or `l` is full. */

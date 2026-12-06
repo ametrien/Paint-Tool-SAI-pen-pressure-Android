@@ -141,4 +141,35 @@
     <string name="saipen_keys_groups_info">Each group floats over SAI on its own, dragged by its ⋮: one button, a pair such as Ctrl+Z and Ctrl+Y, or more (up to 6). They show and hide with the keys. The eye hides a group for now and keeps its buttons and its place.</string>
     <string name="saipen_keys_info">More about it</string>
     <string name="saipen_pad_input">The tablet\'s keyboard, for any language; hold for the keyboard list</string>
+    <!-- what the on-screen keys show (KeyLabels): "On the buttons: (•) Ctrl+Z ( ) Undo ( ) Both" -->
+    <string name="saipen_keys_labels_note">On the buttons:</string>
+    <string name="saipen_keys_labels_both">Both</string>
+    <string name="saipen_keys_labels_info">What the buttons over SAI show: their keys (Ctrl+Z), their name (Undo), or the name with the keys under it. Aa on the open buttons over SAI switches to the next one.\n\nThe list has every shortcut on your buttons and groups. ✎ names what it is for (a tap on a button above does too); the name goes on every button with those keys, in every group, new ones too. Grey: SAI\'s own name. Leave a name empty and it goes back to SAI\'s name, or to the keys. The ⌨ always stays ⌨.</string>
+    <string name="saipen_keys_rename">✎</string>
+    <string name="saipen_keys_rename_long">Rename</string>
+    <!-- the name dialog's title: "Name for Ctrl+Z" -->
+    <string name="saipen_keys_rename_title">Name for %s</string>
+    <!-- in the name dialog while the buttons show their keys: %1$s = Undo, %2$s = Both -->
+    <string name="saipen_keys_rename_keys_shown">The buttons show their keys now. To see names on them, choose “%1$s” or “%2$s” under On the buttons.</string>
+    <!-- SAI's names for well-known keys (KeyLabels.Meaning), short: every button is as wide as the widest -->
+    <string name="saipen_keys_meaning_undo">Undo</string>
+    <string name="saipen_keys_meaning_redo">Redo</string>
+    <string name="saipen_keys_meaning_copy">Copy</string>
+    <string name="saipen_keys_meaning_paste">Paste</string>
+    <string name="saipen_keys_meaning_cut">Cut</string>
+    <string name="saipen_keys_meaning_transform">Transform</string>
+    <string name="saipen_keys_meaning_select_all">Select all</string>
+    <string name="saipen_keys_meaning_deselect">Deselect</string>
+    <string name="saipen_keys_meaning_hue">Hue/Sat.</string>
+    <string name="saipen_keys_meaning_save">Save</string>
+    <string name="saipen_keys_meaning_panels">Panels</string>
+    <!-- in the name dialog: %s = Ctrl+Z, or Exit SAI -->
+    <string name="saipen_keys_rename_everywhere">Every %s button gets this name: among the dot\'s buttons and in every group, new ones too.</string>
+    <!-- on the open keys over SAI, next to ⚙ and ×: a tap goes keys, names, both -->
+    <string name="saipen_keys_labels_switch">Aa</string>
+    <string name="saipen_keys_labels_switch_long">Keys, names or both on the buttons</string>
+    <string name="saipen_keys_names_title">Shortcut names</string>
+    <string name="saipen_keys_names_add">+ Name other keys…</string>
+    <string name="saipen_keys_names_add_title">Keys to name</string>
+    <string name="saipen_keys_names_add_ok">Next</string>
 </resources>
