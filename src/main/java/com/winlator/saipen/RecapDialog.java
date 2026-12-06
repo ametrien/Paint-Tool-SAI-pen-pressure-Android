@@ -385,7 +385,29 @@ final class RecapDialog {
             line.addView(name, new LinearLayout.LayoutParams(0, -2, 1f));
             line.addView(text(value, 15, false, TEXT2));
             row.addView(line, new LinearLayout.LayoutParams(-1, -2));
-            c.addView(row, full(i == 0 ? 16 : 8));
+            long first = r.firstOf(w.key);
+            Bitmap thumb = first > 0 ? pics.get(first) : null;
+            if (thumb == null) {
+                c.addView(row, full(i == 0 ? 16 : 8));
+                continue;
+            }
+            /* the drawing's picture on the left, like in the top list */
+            LinearLayout outer = new LinearLayout(a);
+            outer.setGravity(Gravity.CENTER_VERTICAL);
+            outer.setBackground(round(SURFACE, 12));
+            outer.setPadding(dp(12), dp(10), 0, dp(10));
+            row.setBackground(null);
+            row.setPadding(dp(12), 0, dp(16), dp(2));
+            ImageView img = new ImageView(a);
+            img.setImageBitmap(thumb);
+            img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            img.setBackground(round(0xFF000000, 8));
+            img.setClipToOutline(true);
+            img.setContentDescription(w.name);
+            hideOnLongPress(img, first);
+            outer.addView(img, new LinearLayout.LayoutParams(dp(56), dp(56)));
+            outer.addView(row, new LinearLayout.LayoutParams(0, -2, 1f));
+            c.addView(outer, full(i == 0 ? 16 : 8));
         }
         return c;
     }
