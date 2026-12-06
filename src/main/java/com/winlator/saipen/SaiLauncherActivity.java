@@ -114,6 +114,11 @@ public class SaiLauncherActivity extends AppCompatActivity {
     /** Recaps: apart from `worker`, so a recap opens at once while the
      *  timelapse videos are still being made there (owner, 2026-12-06). */
     private final ExecutorService recapWorker = Executors.newSingleThreadExecutor();
+    /** Everything that has nothing to do with timelapses (stats, licence,
+     *  brushes, Change SAI, SAI's recovery data): apart from `worker`, so
+     *  none of it waits minutes behind the timelapse videos being made
+     *  there. `worker` keeps only the timelapse work, which must run in turn. */
+    private final ExecutorService others = Executors.newSingleThreadExecutor();
     private int recentRound;
     /** A drawing tapped in the row of recent ones: SAI opens it (launchNow). */
     private File drawingToOpen;
@@ -829,7 +834,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
      *  ("—" before anything was drawn); read off the screen's thread. */
     private void showStats() {
         File file = new File(getFilesDir(), DrawingStats.FILE);
-        worker.execute(() -> {
+        others.execute(() -> {
             java.util.Map<String, DrawingStats.Day> days = DrawingStats.load(file).days();
             java.time.LocalDate today = java.time.LocalDate.now();
             DrawingStats.Day day = DrawingStats.lastDays(days, today, 1);
@@ -978,7 +983,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     /** The full port of the macOS Statistics tab, loaded off the screen thread. */
     private void openStats() {
         File file = new File(getFilesDir(), DrawingStats.FILE);
-        worker.execute(() -> {
+        others.execute(() -> {
             java.util.Map<String, DrawingStats.Day> days = DrawingStats.load(file).days();
             ui.post(() -> {
                 if (!isFinishing()) StatisticsDialog.show(this, days, this::exportStatsCsv);
@@ -1241,6 +1246,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         worker.shutdown();
         thumbs.shutdownNow();
         recapWorker.shutdown();
+        others.shutdown();
     }
 
     /* ---- first run: files permission, Wine, the container ---- */
@@ -2009,7 +2015,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         View clear = findViewById(R.id.SaiPenRecoveryClear);
         if (value == null || clear == null) return;
         if (prefix == null) { value.setText(""); clear.setEnabled(false); return; }
-        worker.execute(() -> {
+        others.execute(() -> {
             SaiHistory.Size s = SaiHistory.measure(prefix);
             ui.post(() -> {
                 if (isDestroyed()) return;
@@ -2025,7 +2031,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private void askClearRecovery() {
         File prefix = winePrefix();
         if (prefix == null) return;
-        worker.execute(() -> {
+        others.execute(() -> {
             SaiHistory.Size s = SaiHistory.measure(prefix);
             ui.post(() -> {
                 if (isDestroyed()) return;
@@ -2047,7 +2053,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     }
 
     private void clearRecovery(File prefix) {
-        worker.execute(() -> {
+        others.execute(() -> {
             SaiHistory.Size gone = SaiHistory.clear(prefix, new File("/proc"));
             if (gone != null) Log.i(TAG, "SAI's recovery data cleared by hand: " + gone);
             ui.post(() -> {
@@ -2183,7 +2189,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
      *  folders deep. Only after a yes (askHowToFind, the Find button). */
     private void scanDevice() {
         busy(R.string.saipen_searching);
-        worker.execute(() -> {
+        others.execute(() -> {
             File remembered = rememberedSaiDir();
             List<SaiLocator.Found> found = new ArrayList<>();
             File storage = Environment.getExternalStorageDirectory();
@@ -2233,7 +2239,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     /** Every SAI on the device, four folders deep, then the list. */
     private void searchAllSais() {
         busy(R.string.saipen_searching);
-        worker.execute(() -> {
+        others.execute(() -> {
             File storage = Environment.getExternalStorageDirectory();
             List<SaiLocator.Found> found = new ArrayList<>(SaiLocator.scan(storage, 4));
             found.addAll(SaiLocator.scan(new File(storage, "Android/media"), 4));
@@ -2431,7 +2437,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private void searchLicence() {
         if (container == null) return;
         List<File> roots = licenceRoots();
-        worker.execute(() -> {
+        others.execute(() -> {
             File found = SaiLocator.newestLicence(roots, 2, ownIdSince());
             ui.post(() -> {
                 prefs.edit().putBoolean(PREF_LICENCE_ASKED, true).apply();
@@ -2457,7 +2463,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         if (container == null) return;
         File saiV2 = saiV2Dir();
         prefs.edit().putBoolean(PREF_LICENCE_SEARCH, false).putBoolean(PREF_LICENCE_ASKED, true).apply();
-        worker.execute(() -> {
+        others.execute(() -> {
             SaiLocator.removeLicences(saiV2);
             ui.post(() -> {
                 refreshLicence();
@@ -2468,7 +2474,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     private void useFoundLicence(File found) {
         File saiV2 = saiV2Dir();
-        worker.execute(() -> {
+        others.execute(() -> {
             boolean ok;
             try {
                 SaiLocator.installLicence(found, saiV2);
@@ -2544,7 +2550,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
         File picked = new File(path);
         busy(R.string.saipen_searching);
-        worker.execute(() -> {
+        others.execute(() -> {
             /* the folder itself, or SAI somewhere inside it */
             List<SaiLocator.Found> all = SaiLocator.scan(picked, 3);
             SaiLocator.Found best = SaiLocator.best(all);
@@ -2567,7 +2573,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         File z = zip;
         if (z == null) return;
         busy(R.string.saipen_unzipping);
-        worker.execute(() -> {
+        others.execute(() -> {
             try {
                 File dir = SaiLocator.unzipNextToIt(z);
                 ui.post(() -> {
@@ -2758,7 +2764,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             scroll.setVisibility(View.GONE);
             return;
         }
-        worker.execute(() -> {
+        others.execute(() -> {
             List<Object[]> all = new ArrayList<>();
             for (int k = 0; k < SettingsContents.TOOLS; k++)
                 for (File f : SettingsContents.pictures(settings, k)) all.add(new Object[] {k, f});
@@ -3305,7 +3311,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
            its page in a moment later (it used to pop in a second late) */
         findViewById(R.id.SaiPenBrushesCard).setVisibility(View.VISIBLE);
         if (pages != null) pages.cardsChanged();
-        worker.execute(() -> {
+        others.execute(() -> {
             File settings = SaiPenSetup.settingsFolder();
             boolean ready = SaiPenSetup.linkSettings(root) && BrushImport.hasSaiSettings(settings);
             int[] n = ready ? BrushImport.count(settings) : null;
@@ -3454,7 +3460,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
      */
     private void lookForPcSettings() {
         AlertDialog wait = waitDialog(getString(R.string.saipen_pc_searching));
-        worker.execute(() -> {
+        others.execute(() -> {
             File storage = Environment.getExternalStorageDirectory();
             File ownSaiV2 = SaiPenSetup.settingsFolder().getParentFile();
             List<PcSettings.Found> found = PcSettings.find(storage, 4, ownSaiV2);
@@ -3531,7 +3537,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         if (container == null) return;
         File root = container.getRootDir();
         AlertDialog wait = waitDialog(getString(R.string.saipen_brushes_reading));
-        worker.execute(() -> {
+        others.execute(() -> {
             File settings = SaiPenSetup.settingsFolder();
             boolean linked = SaiPenSetup.linkSettings(root);
             BrushImport.Source source = null;
@@ -3590,7 +3596,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         new AlertDialog.Builder(this, DIALOG_THEME).setMessage(getString(R.string.saipen_brushes_replace_q, backup))
             .setPositiveButton(R.string.saipen_brushes_replace, (d, w) -> {
                 AlertDialog wait = waitDialog(getString(R.string.saipen_brushes_adding, 0, p.files));
-                worker.execute(() -> {
+                others.execute(() -> {
                     String text;
                     try {
                         BrushImport.Result r = BrushImport.replace(src, p.settingsRoot, settings, backup, p.files,
@@ -3610,7 +3616,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     private void addBrushes(BrushImport.Source src, File settings, int forced, int total) {
         AlertDialog wait = waitDialog(getString(R.string.saipen_brushes_adding, 0, total));
-        worker.execute(() -> {
+        others.execute(() -> {
             String text;
             try {
                 BrushImport.Result r = BrushImport.add(src, settings, forced, total, progressTo(wait));
@@ -3648,7 +3654,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private void writeSettingsZip(Uri uri) {
         File settings = SaiPenSetup.settingsFolder();
         AlertDialog wait = waitDialog(getString(R.string.saipen_export_saving, 0, 0));
-        worker.execute(() -> {
+        others.execute(() -> {
             String text;
             try (OutputStream out = getContentResolver().openOutputStream(uri)) {
                 if (out == null) throw new IOException("could not open file");
@@ -3715,7 +3721,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         if (container == null) return;
         String name = displayName(uri);
         File saiV2 = saiV2Dir();
-        worker.execute(() -> {
+        others.execute(() -> {
             boolean ok;
             try (InputStream in = getContentResolver().openInputStream(uri)) {
                 if (in == null) throw new IOException("cannot open " + uri);
