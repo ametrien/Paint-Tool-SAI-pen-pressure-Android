@@ -299,7 +299,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.6.7</summary>
+> <summary>What's new, 0.4.19 to 0.6.8</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -419,6 +419,11 @@ is Winlator (Wine and Box64), which runs SAI.
 >   strokes, your top drawings on a podium, awards, everything you drew on), and Stats can make one
 >   for any days. Small pictures of your drawings are kept only if you say yes, on the device only.
 >   All drawings can be sorted by strokes and by time.
+> - **0.6.8:** Pen pressure while SAI is open: a Pen tab in the settings over SAI (four fingers held
+>   still), and a small panel that floats over the canvas with the curve, every slider and the
+>   presets in sight; the curve follows your pen as you draw. SAI Pen in Simplified Chinese. Recap
+>   awards show each drawing's picture, and recaps, Stats and Brushes no longer wait while timelapse
+>   videos are being made. Drawings with the same name keep their own time.
 >
 > </details>
 

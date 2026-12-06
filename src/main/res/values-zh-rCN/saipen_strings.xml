@@ -541,9 +541,11 @@
     <string name="saipen_whats_new_title">SAI Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 SAI Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>年度回顾：每年 1 月 1 日，您这一年的回顾会自动打开：绘画时间、笔画数、领奖台上的最佳作品、奖项以及您画过的所有作品。现在“统计”可以为任意日期生成回顾，“分享”会把它做成一张图片。</item>
-        <item>回顾只保存在这台设备上。只有经过您同意，才会保留作品的小图；没有小图时，回顾只显示文件仍然存在的作品。</item>
-        <item>所有作品：可以按笔画数和时间排序。</item>
+        <item>SAI 打开时也能调整笔压：四指按住不动，选择“笔”标签。更改立即生效，可以直接在画布上试。</item>
+        <item>“浮在画布上”（在“笔”标签中）：一个小面板，曲线、所有滑块和预设一目了然。画画时曲线会跟随您的笔。也可以用手势显示或隐藏它。</item>
+        <item>SAI Pen 现已支持简体中文，可在“语言”中选择。</item>
+        <item>回顾中的奖项会显示作品的图片。生成延时视频时，回顾、统计、笔刷和许可证不再需要等待。</item>
+        <item>同名的作品会各自记录时间。</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">笔刷</string>

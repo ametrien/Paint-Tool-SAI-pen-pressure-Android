@@ -573,9 +573,11 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Recaps: every 1 January, a recap of your year opens by itself: time, strokes, your top drawings on a podium, awards and everything you drew on. Stats can make one for any days now, and Share makes a picture of it.</item>
-        <item>Recaps stay on this device. Small pictures of your drawings are kept only if you say yes; without them, recaps show the drawings whose files are still there.</item>
-        <item>All drawings: sort by strokes and by time.</item>
+        <item>Pen pressure while SAI is open: hold four fingers still and pick the Pen tab. Changes are used at once, so you can try them straight on the canvas.</item>
+        <item>Float over the canvas (in the Pen tab): a small panel with the curve, every slider and the presets in sight. The curve follows your pen as you draw. A gesture can show or hide it too.</item>
+        <item>SAI Pen in Simplified Chinese (简体中文), under Language.</item>
+        <item>Recap awards show each drawing\'s picture. Recaps, Stats, Brushes and the licence no longer wait while timelapse videos are being made.</item>
+        <item>Drawings with the same name keep their own time.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->
