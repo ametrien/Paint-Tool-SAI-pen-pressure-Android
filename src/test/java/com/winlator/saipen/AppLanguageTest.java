@@ -18,6 +18,19 @@ public class AppLanguageTest {
         assertEquals("ru", AppLanguage.supported("ru"));
         assertEquals("ja", AppLanguage.supported("ja"));
         assertEquals("en", AppLanguage.supported("en"));
+        /* a region or script after the language: still that language */
+        assertEquals("en", AppLanguage.supported("en-US"));
+        assertEquals("ja", AppLanguage.supported("ja_JP"));
+        /* Chinese: only Simplified has strings (values-zh-rCN) */
+        assertEquals("zh-CN", AppLanguage.supported("zh-CN"));
+        assertEquals("zh-CN", AppLanguage.supported("zh"));
+        assertEquals("zh-CN", AppLanguage.supported("zh-Hans-CN"));
+        assertEquals("zh-CN", AppLanguage.supported("zh-SG"));
+        assertEquals("zh-CN", AppLanguage.supported("zh-Hans-HK"));
+        assertEquals("", AppLanguage.supported("zh-TW"));
+        assertEquals("", AppLanguage.supported("zh-Hant-TW"));
+        assertEquals("", AppLanguage.supported("zh-HK"));
+        assertEquals("", AppLanguage.supported("zh_MO"));
         /* a language SAI Pen doesn't have, or nothing: follow the device */
         assertEquals("", AppLanguage.supported("de"));
         assertEquals("", AppLanguage.supported(""));
@@ -28,6 +41,7 @@ public class AppLanguageTest {
         assertEquals("English", AppLanguage.nameOf("en"));
         assertEquals("Русский", AppLanguage.nameOf("ru"));
         assertEquals("日本語", AppLanguage.nameOf("ja"));
+        assertEquals("简体中文", AppLanguage.nameOf("zh-CN"));
     }
 
     /** Android's per-app language list (saipen_locales.xml) and the choices
@@ -43,7 +57,11 @@ public class AppLanguageTest {
         assertEquals(choices, listed);
         for (String c : choices) {
             if (c.equals("en")) continue;
-            assertTrue("values-" + c + "/saipen_strings.xml", new File(res, "values-" + c + "/saipen_strings.xml").isFile());
+            /* "zh-CN" is values-zh-rCN: Android's folder names put r before a region */
+            String folder = "values-" + c.replace("-", "-r");
+            for (String f : new String[] {"saipen_strings.xml", "saipen_browse_strings.xml", "saipen_gestures_strings.xml",
+                    "saipen_keys_strings.xml", "saipen_recap_strings.xml"})
+                assertTrue(folder + "/" + f, new File(res, folder + "/" + f).isFile());
         }
     }
 }

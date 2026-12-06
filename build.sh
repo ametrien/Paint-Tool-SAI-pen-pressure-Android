@@ -161,7 +161,7 @@ chmod +x "$TREE/gradlew"
 APP=$TREE/app/src
 rsync -a "$HERE/src/main/java/" "$APP/main/java/"
 # our icons (new names, so no Winlator file is overwritten)
-# our translations (values-ru, values-ja) are built too: tools/strings-preview.py
+# our translations (values-ru, values-ja, values-zh-rCN) are built too: tools/strings-preview.py
 # shows what each one has
 rsync -a "$HERE/src/main/res/" "$APP/main/res/"
 mkdir -p "$APP/test/java" "$APP/test/resources" "$APP/main/assets/saipen"

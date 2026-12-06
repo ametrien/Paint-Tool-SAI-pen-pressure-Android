@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recaps of drawing (Recap, RecapDialog, Recaps): a month's, a year's
+     and any days on request. Never about the licence, trial or saving
+     (owner, 2026-12-04). -->
+<resources>
+    <!-- the start screen's card -->
+    <string name="saipen_recap_card_month">您的%1$s回顾已生成</string>
+    <string name="saipen_recap_card_year">您的 %1$d 年回顾已生成</string>
+    <string name="saipen_recap_card_sub">轻点查看</string>
+
+    <!-- titles -->
+    <string name="saipen_recap_title_month">您的%1$s</string>
+    <string name="saipen_recap_title_year">%1$d 年的 SAI</string>
+    <string name="saipen_recap_title_range">%1$s 至 %2$s</string>
+    <string name="saipen_recap_title_all">全部，截至 %1$s</string>
+    <string name="saipen_recap_subtitle">您在 SAI 中的绘画</string>
+
+    <!-- the cards -->
+    <string name="saipen_recap_drew_for">您画了</string>
+    <plurals name="saipen_recap_on_days">
+        <item quantity="other">共 %d 天</item>
+    </plurals>
+    <plurals name="saipen_recap_full_days">
+        <item quantity="other">相当于连续画了 %d 整天以上。</item>
+    </plurals>
+    <string name="saipen_recap_strokes">笔画</string>
+    <string name="saipen_recap_strokes_a_day">画画的日子里，平均每天约 %1$s 笔</string>
+    <string name="saipen_recap_top_month">本月作品</string>
+    <string name="saipen_recap_top_year">年度作品</string>
+    <string name="saipen_recap_top_other">花时间最多的作品</string>
+    <string name="saipen_recap_since">每幅作品的时间从 %1$s 开始记录。</string>
+    <string name="saipen_recap_awards">作品奖项</string>
+    <string name="saipen_recap_award_days">画的天数最多</string>
+    <string name="saipen_recap_award_row">连续天数最多</string>
+    <string name="saipen_recap_award_strokes">笔画最多</string>
+    <string name="saipen_recap_award_sitting">单次最久</string>
+    <string name="saipen_recap_best_day">您最棒的一天</string>
+    <string name="saipen_recap_more_than_before">比上个月多 %1$s</string>
+    <string name="saipen_recap_month_before">上个月：%1$s</string>
+    <string name="saipen_recap_longest_session">单次最久：%1$s</string>
+    <string name="saipen_recap_streak">最多连续天数</string>
+    <string name="saipen_recap_streak_from">从 %1$s 开始</string>
+    <string name="saipen_recap_when">您什么时候画画</string>
+    <string name="saipen_recap_when_night">夜猫子</string>
+    <string name="saipen_recap_when_morning">早起鸟</string>
+    <string name="saipen_recap_when_day">白天画师</string>
+    <string name="saipen_recap_when_evening">傍晚画师</string>
+    <string name="saipen_recap_when_detail">最常在 %1$s 左右。最喜欢的日子：%2$s。</string>
+    <string name="saipen_recap_by_month">逐月</string>
+    <string name="saipen_recap_by_year">逐年</string>
+    <string name="saipen_recap_biggest">最多：%1$s</string>
+    <string name="saipen_recap_top_list">您的热门作品</string>
+    <string name="saipen_recap_new_drawings">新作品</string>
+    <plurals name="saipen_recap_worked_on">
+        <item quantity="other">画过 %d 幅作品</item>
+    </plurals>
+    <plurals name="saipen_recap_with_timelapse">
+        <item quantity="other">其中 %d 幅有延时视频</item>
+    </plurals>
+    <string name="saipen_recap_collection">您的笔刷收藏</string>
+    <string name="saipen_recap_collection_kinds">%1$s 个笔刷纹理，%2$s 个纸张纹理，%3$s 个笔刷形状，%4$s 个散布形状</string>
+    <string name="saipen_recap_collection_added">新增 %1$s 个</string>
+    <string name="saipen_recap_empty">%1$s 到 %2$s 之间没有画画。</string>
+    <string name="saipen_recap_empty_sub">请在“统计”>“立即生成回顾”中选择其他日期。</string>
+
+    <!-- the last card -->
+    <string name="saipen_recap_sum_time">时间</string>
+    <string name="saipen_recap_sum_days">天数</string>
+    <string name="saipen_recap_sum_streak">连续</string>
+    <string name="saipen_recap_sum_top">最佳作品</string>
+    <string name="saipen_recap_share">分享</string>
+    <string name="saipen_recap_keep">保留</string>
+    <string name="saipen_recap_kept">已保留到“您的回顾”</string>
+    <string name="saipen_recap_share_title">分享您的回顾</string>
+    <string name="saipen_recap_private">在这台设备上生成。除非您分享，否则不会发送到任何地方。</string>
+    <string name="saipen_recap_tap_hint">轻点继续</string>
+
+    <!-- Stats: the list -->
+    <string name="saipen_recaps">您的回顾</string>
+    <string name="saipen_recaps_none">还没有回顾。第一份会在月底之后生成，也可以现在在“统计”中生成。</string>
+    <string name="saipen_recap_delete_q">要删除这份回顾吗？只会删除回顾：您的作品和统计数据都会保留。</string>
+    <string name="saipen_recap_delete">删除</string>
+
+    <!-- Stats: Recaps card -->
+    <string name="saipen_recaps_label">回顾</string>
+    <string name="saipen_recap_now">立即生成回顾</string>
+    <string name="saipen_recap_now_sub">任意日期：本月、本年或全部</string>
+    <string name="saipen_recap_monthly">每月结束后生成回顾</string>
+    <string name="saipen_recap_yearly">每年 1 月 1 日生成年度大回顾</string>
+
+    <!-- Make a recap now -->
+    <string name="saipen_recap_pick">生成回顾</string>
+    <string name="saipen_recap_this_month">本月至今</string>
+    <string name="saipen_recap_this_year">今年至今</string>
+    <string name="saipen_recap_last_7">最近 7 天</string>
+    <string name="saipen_recap_last_30">最近 30 天</string>
+    <string name="saipen_recap_range">从 … 到 …</string>
+    <string name="saipen_recap_everything">全部</string>
+    <string name="saipen_recap_from">从</string>
+    <string name="saipen_recap_to">到</string>
+    <string name="saipen_recap_next">下一步</string>
+    <string name="saipen_recap_make">生成</string>
+
+    <!-- pictures for recaps (PictureDiary): only after a yes -->
+    <string name="saipen_recap_pics_q">在回顾中显示图片？</string>
+    <string name="saipen_recap_pics_body">每年 1 月 1 日，您会收到一份年度回顾；也可以随时在“统计”中生成回顾。\n\nSAI Pen 还可以为您画过的每幅作品保存一张小图，这样即使您移动或删除了文件，回顾中仍能显示它。不保存的话，回顾只显示文件仍然存在的作品。\n\n这些图片保存在这台设备上 SAI Pen 自己的文件夹中，绝不会上传或发送到任何地方。\n\n可以随时在“统计”›“回顾”中更改；关闭后图片会被删除。</string>
+    <string name="saipen_recap_pics_yes">保存图片</string>
+    <string name="saipen_recap_pics_no">不用了，谢谢</string>
+    <string name="saipen_recap_pics_switch">为回顾保存小图</string>
+    <string name="saipen_recap_pics_switch_sub">只保存在这台设备上，绝不发送。即使移动或删除了作品，回顾中也能显示。</string>
+    <string name="saipen_recap_pics_off_q">关闭图片？</string>
+    <plurals name="saipen_recap_pics_off_body">
+        <item quantity="other">已保存的 %d 张图片会被删除，已保留的回顾中的图片也会被删除。您的作品、统计数据和回顾都会保留。</item>
+    </plurals>
+    <string name="saipen_recap_pics_off">关闭并删除</string>
+    <string name="saipen_recap_mosaic">您画过的所有作品</string>
+    <plurals name="saipen_recap_mosaic_sub">
+        <item quantity="other">%d 幅作品</item>
+    </plurals>
+    <string name="saipen_recap_pic_hint">按住一张图片可将其从回顾中隐藏，然后轻点其他图片可一次隐藏多张。</string>
+    <string name="saipen_recap_pic_hide_q">隐藏这张图片？</string>
+    <string name="saipen_recap_pic_hide_body">它不会再出现在任何回顾中，保存的副本也会被删除。作品本身不受影响。</string>
+    <string name="saipen_recap_pic_hide">隐藏</string>
+
+    <!-- 2026-12-05: a year with too little drawing, the share line, hiding several -->
+    <string name="saipen_recap_thin">%1$d 年画得不够多，无法生成完整回顾</string>
+    <string name="saipen_recap_thin_drew">您画了 %1$s</string>
+    <string name="saipen_recap_thin_hint">可以在“统计”›“立即生成回顾”中为任意日期生成回顾。</string>
+    <string name="saipen_recap_brand">SAI Pen by ametrien on GitHub</string>
+    <plurals name="saipen_recap_hide_n">
+        <item quantity="other">隐藏 %d 张</item>
+    </plurals>
+    <plurals name="saipen_recap_hide_n_q">
+        <item quantity="other">隐藏 %d 张图片？</item>
+    </plurals>
+    <string name="saipen_recap_hide_n_body">它们不会再出现在任何回顾中，保存的副本也会被删除。作品本身不受影响。</string>
+</resources>

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gestures (GesturesSettings, issue #10) -->
+    <string name="saipen_gestures_title">手势</string>
+    <string name="saipen_gestures_value_standard">标准</string>
+    <plurals name="saipen_gestures_value_changed">
+        <item quantity="other">已更改 %d 项</item>
+    </plurals>
+    <string name="saipen_gestures_note">选择每个手指手势和笔手势在 SAI 中的功能。四指轻点总是打开菜单，双指总是用于滚动、缩放和旋转画布。</string>
+    <string name="saipen_gestures_fingers">手指</string>
+    <string name="saipen_gestures_pen">笔的按钮</string>
+    <string name="saipen_gestures_wheel">鼠标滚轮（实验性）</string>
+    <string name="saipen_gestures_wheel_note">适用于通过 USB 或蓝牙连接的鼠标。“与 SAI 相同”：滚轮信号原样传给 SAI，和在 Windows 上一样，所以在画布上会缩放，在面板上会滚动，X-Mouse Button Control 之类的程序也和在电脑上一样可用。</string>
+    <string name="saipen_gestures_controller">游戏手柄（实验性）</string>
+    <string name="saipen_gestures_controller_note">适用于 8BitDo Micro 等游戏手柄的手柄模式（在键盘模式下，它的按钮本身就是按键，已经可以直接传给 SAI）。按住按钮多久，按键就保持按下多久。有些手柄会把 A 和 B、X 和 Y 对调：如果某个按钮执行的是另一行的功能，请设置那一行。</string>
+    <string name="saipen_gestures_reset">恢复标准</string>
+    <string name="saipen_gestures_reset_all">所有手势恢复标准</string>
+    <string name="saipen_gestures_more_devices">其他设备</string>
+    <string name="saipen_gestures_pinch_reverse">反向双指缩放</string>
+    <string name="saipen_gestures_pinch_reverse_note">如果您在 SAI 中勾选了反转鼠标滚轮缩放方向的选项，请打开此项：SAI 也会把双指缩放反过来。</string>
+    <string name="saipen_gestures_edge_note">从边缘滑入只在每条边的中间部分有效：其余部分留给 Android 的返回手势。</string>
+    <string name="saipen_gestures_air_note">悬空按下按钮：如果您的平板改为打开它自己的笔菜单，请在平板的笔设置中关闭该功能。</string>
+    <string name="saipen_gestures_bluetooth_note">仅适用于支持蓝牙和隔空操作的 S Pen（三星的 S Pen 设置中会显示；例如 Galaxy S24 Ultra 的笔就支持）。把笔拿得离屏幕更远、光标不再跟随时，按一下按钮为撤销，按两下为重做。请在“设置”>“高级功能”>“S Pen”>“隔空操作”中的“应用操作”下打开 SAI Pen：三星默认是关闭的。靠近屏幕时，按钮执行本页面中选择的功能。</string>
+    <!-- the inputs -->
+    <string name="saipen_gesture_two_tap">双指轻点</string>
+    <string name="saipen_gesture_two_double_tap">双指双击</string>
+    <string name="saipen_gesture_three_tap">三指轻点</string>
+    <string name="saipen_gesture_three_double_tap">三指双击</string>
+    <string name="saipen_gesture_three_hold">三指按住不动</string>
+    <string name="saipen_gesture_long_press">单指按住不动</string>
+    <string name="saipen_gesture_edge_left">从左边缘滑入</string>
+    <string name="saipen_gesture_edge_right">从右边缘滑入</string>
+    <string name="saipen_gesture_pen_button">按住笔的按钮触碰屏幕</string>
+    <string name="saipen_gesture_pen_eraser">笔的橡皮擦端</string>
+    <string name="saipen_gesture_pen_hover_button">悬空按下笔的按钮</string>
+    <string name="saipen_gesture_pen_button2">按住笔的第二个按钮触碰屏幕</string>
+    <string name="saipen_gesture_pen_hover_button2">悬空按下笔的第二个按钮</string>
+    <string name="saipen_gesture_wheel_up">滚轮向上</string>
+    <string name="saipen_gesture_wheel_down">滚轮向下</string>
+    <string name="saipen_gesture_ctrl_wheel_up">Ctrl + 滚轮向上</string>
+    <string name="saipen_gesture_ctrl_wheel_down">Ctrl + 滚轮向下</string>
+    <string name="saipen_gesture_shift_wheel_up">Shift + 滚轮向上</string>
+    <string name="saipen_gesture_shift_wheel_down">Shift + 滚轮向下</string>
+    <string name="saipen_gesture_alt_wheel_up">Alt + 滚轮向上</string>
+    <string name="saipen_gesture_alt_wheel_down">Alt + 滚轮向下</string>
+    <string name="saipen_gesture_pad_up">方向键 上</string>
+    <string name="saipen_gesture_pad_down">方向键 下</string>
+    <string name="saipen_gesture_pad_left">方向键 左</string>
+    <string name="saipen_gesture_pad_right">方向键 右</string>
+    <string name="saipen_gesture_pad_a">A</string>
+    <string name="saipen_gesture_pad_b">B</string>
+    <string name="saipen_gesture_pad_x">X</string>
+    <string name="saipen_gesture_pad_y">Y</string>
+    <string name="saipen_gesture_pad_l">L</string>
+    <string name="saipen_gesture_pad_r">R</string>
+    <string name="saipen_gesture_pad_l2">L2</string>
+    <string name="saipen_gesture_pad_r2">R2</string>
+    <string name="saipen_gesture_pad_select">Select（−）</string>
+    <string name="saipen_gesture_pad_start">Start（+）</string>
+    <string name="saipen_gesture_pad_home">Home</string>
+    <!-- the actions -->
+    <string name="saipen_action_none">无</string>
+    <string name="saipen_action_draw">绘画</string>
+    <string name="saipen_action_left">左键单击</string>
+    <string name="saipen_action_right">右键单击（吸取颜色）</string>
+    <string name="saipen_action_keyboard">平板的键盘</string>
+    <string name="saipen_action_pad_keyboard">显示或隐藏 SAI Pen 的键盘</string>
+    <string name="saipen_action_bring_back">让 SAI 回到全屏</string>
+    <string name="saipen_action_settings">打开 SAI Pen 的设置（与四指按住不动相同）</string>
+    <string name="saipen_action_keys">显示或隐藏屏幕按键</string>
+    <string name="saipen_action_menu">菜单</string>
+    <string name="saipen_action_key">按键…</string>
+    <string name="saipen_action_sai_wheel">与 SAI 相同</string>
+    <string name="saipen_action_zoom">以光标为中心放大或缩小</string>
+    <string name="saipen_action_move_canvas">移动画布</string>
+    <!-- a key action in the list: "Ctrl+Z", "E, held" -->
+    <string name="saipen_action_key_held">%s，绘画时按住</string>
+    <string name="saipen_action_pick_title">功能</string>
+    <string name="saipen_action_key_title">哪个按键</string>
+    <string name="saipen_action_key_ok">确定</string>
+    <string name="saipen_action_kind_once_pen">按一次，这次触碰不会画出任何内容（如 Ctrl+Z）</string>
+    <string name="saipen_action_kind_held_pen">笔绘画时保持按住（如切换工具的按键）</string>
+    <string name="saipen_gestures_done">完成</string>
+    <string name="saipen_gestures_cancel">取消</string>
+    <string name="saipen_gestures_hold_note">绘画时，四指按住不动片刻，即可在 SAI 上更改手势。</string>
+</resources>

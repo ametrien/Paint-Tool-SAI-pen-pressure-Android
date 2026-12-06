@@ -1349,7 +1349,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
      *  Japanese text (FontLink); SAI's two are saved here and put into SAI
      *  before it starts (SaiPenSetup). */
     private void setUpLanguage() {
-        /* SAI Pen: like the device, English, 日本語, Русский (AppLanguage.CHOICES) */
+        /* SAI Pen: like the device, English, 日本語, Русский, 简体中文 (AppLanguage.CHOICES) */
         TextView appValue = findViewById(R.id.SaiPenAppLanguageValue);
         String app = AppLanguage.chosen(this);
         appValue.setText(AppLanguage.nameOf(app.isEmpty() ? AppLanguage.forDevice() : app));

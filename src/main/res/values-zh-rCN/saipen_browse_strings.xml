@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The brush browser (BrowseDialog): "Try it" for pictures, colours, scratch pad. -->
+<resources>
+    <string name="saipen_try_it">试一试</string>
+    <string name="saipen_try_clear">清除</string>
+    <string name="saipen_try_small">小</string>
+    <string name="saipen_try_medium">中</string>
+    <string name="saipen_try_large">大</string>
+    <string name="saipen_try_brush_texture">用笔画画：一个透过这个纹理上色的圆形笔刷。和 SAI 中一样，纹理固定在纸面上，笔画反复叠加会慢慢把它填满。笔压改变大小。接近 SAI，但不完全相同。</string>
+    <string name="saipen_try_paper_texture">用笔画画：在带有这个纸张纹理的图层上上色，缩放为 100%。和 SAI 中一样，纹理只在颜料中显示，空白纸面上看不到，再次涂抹也不会把它填满。左侧的色块一开始就已经涂好。接近 SAI，但不完全相同。</string>
+    <string name="saipen_try_brshape">用笔画画：这个形状以其初始值（间距、大小和角度抖动、散布、密度）沿笔画盖印。笔压改变大小。SAI 的笔刷引擎有自己的混合方式：接近，但不完全相同。</string>
+    <string name="saipen_try_bristle">用笔画画：这些刷毛沿着笔画拖动，并随笔画转向。笔压改变大小。在 SAI 中，刷毛是笔刷工具的一部分，会与它的其他设置混合：接近，但不完全相同。</string>
+    <string name="saipen_try_blotmap">用笔画画：一个内部带有这些斑点的圆形笔尖，随笔画转向。笔压改变大小。在 SAI 中，斑点是笔刷工具的一部分，会与它的其他设置混合：接近，但不完全相同。</string>
+    <string name="saipen_try_scatter">用笔画画：这些形状以其初始值（间距、散布、数量、大小、角度和颜色抖动）沿笔画散布。由于不读取笔的倾斜，“笔的方向”在这里跟随笔画。接近 SAI，但不完全相同。</string>
+    <string name="saipen_sample_paper_texture">整张纸上的纸张纹理。在 SAI 中，它会显示在带有这个纹理的图层的颜料中：可以在下方试一试。</string>
+
+    <string name="saipen_colours_intro">这些是 SAI 自己的颜色文件，来自 SAI 的设置文件夹。SAI 在您画画时自己写入它们，并在启动时读取。SAI Pen 只是显示它们：本页面上的任何内容都不会放入 SAI，也不会更改它们。</string>
+    <string name="saipen_colours_recent_about">您最近使用过的颜色，最新的在前：即 SAI 颜色面板中的历史色条。SAI 会自动添加（文件 colhis.saichis）。</string>
+    <string name="saipen_colours_swatches_about">您保存在 SAI“色板”面板中的颜色（swatch 文件夹）。它们在 SAI 中保存，从电脑导入设置时会一起带过来。</string>
+    <string name="saipen_colours_swatch_empty">%1$s · 空：SAI 创建了这组色板，但还没有保存任何颜色。</string>
+    <string name="saipen_colours_swatch_n">%1$s · %2$d 种颜色</string>
+    <string name="saipen_colours_no_edit">目前还无法在这里新建或更改色板。到目前为止只见过空的色板组，所以还不知道 SAI 如何写入已保存的颜色，猜测的文件可能会损坏 SAI 的“色板”面板。请在 SAI 的“色板”面板中保存几种颜色，本页面就会显示它们。</string>
+    <string name="saipen_colours_swatch_guess">一组色板中颜色的读取方式是推测的（还没见过完整的色板组）。如果看起来不对，以 SAI 自己的面板为准。</string>
+
+    <string name="saipen_scratch_title">草稿本</string>
+    <string name="saipen_scratch_about">SAI 的草稿本是 SAI“草稿本”面板中的一张小纸，用于在作品旁试颜色和笔刷。您在上面随手画的内容保存在这个文件中，SAI 关闭后也会保留。轻点查看可以显示的内容。</string>
+    <string name="saipen_scratch_none">还没有：SAI 第一次启动时会创建它。</string>
+    <string name="saipen_scratch_empty">上面还什么都没有。您在 SAI 的草稿本上画的内容会保存在这里。</string>
+    <string name="saipen_scratch_drawn">上面画了内容，但无法在这里显示。和您的作品不同，草稿本中没有缩略图，它的图层以 SAI 自己的格式保存，而这种格式尚不清楚。请打开 SAI 查看。</string>
+    <string name="saipen_scratch_unreadable">这个文件的结构不是 SAI Pen 所知道的样子，所以无法显示任何内容。SAI 本身仍然可以读取它。</string>
+    <string name="saipen_scratch_layers">图层</string>
+    <string name="saipen_scratch_file">文件</string>
+    <string name="saipen_scratch_changed">修改时间</string>
+    <string name="saipen_scratch_state">内容</string>
+    <string name="saipen_scratch_state_empty">无</string>
+    <string name="saipen_scratch_state_drawn">有画</string>
+    <string name="saipen_scratch_state_unknown">未知</string>
+
+    <!-- the Brushes and textures browser (BrowseDialog) -->
+    <string name="saipen_bd_title">笔刷和纹理</string>
+    <string name="saipen_bd_reading">正在读取 SAI 的设置文件夹…</string>
+    <string name="saipen_bd_chip_all">全部</string>
+    <string name="saipen_bd_chip_tools">工具</string>
+    <string name="saipen_bd_chip_brush_textures">笔刷纹理</string>
+    <string name="saipen_bd_chip_paper">纸张</string>
+    <string name="saipen_bd_chip_brush_shapes">笔刷形状</string>
+    <string name="saipen_bd_chip_scatter">散布</string>
+    <string name="saipen_bd_chip_colours">颜色</string>
+    <string name="saipen_bd_chip_settings">设置</string>
+    <string name="saipen_bd_search_all">搜索工具、纹理和形状</string>
+    <string name="saipen_bd_search_tools">搜索工具</string>
+    <string name="saipen_bd_search_brush_textures">搜索笔刷纹理</string>
+    <string name="saipen_bd_search_paper">搜索纸张</string>
+    <string name="saipen_bd_search_brush_shapes">搜索笔刷形状</string>
+    <string name="saipen_bd_search_scatter">搜索散布</string>
+    <string name="saipen_bd_brush_texture">笔刷纹理</string>
+    <string name="saipen_bd_paper_texture">纸张纹理</string>
+    <string name="saipen_bd_brush_shape">笔刷形状</string>
+    <string name="saipen_bd_scatter_shape">散布形状</string>
+    <string name="saipen_bd_paper_textures">纸张纹理</string>
+    <string name="saipen_bd_scatter_shapes">散布形状</string>
+    <string name="saipen_bd_none_yet">还没有。</string>
+    <string name="saipen_bd_nothing_called">没有名为“%1$s”的内容。</string>
+    <string name="saipen_bd_tool_size">大小 %1$s</string>
+    <string name="saipen_bd_no_recent_colours">还没有最近使用的颜色。</string>
+    <string name="saipen_bd_settings_row">工具组、偏好设置、备份</string>
+    <string name="saipen_bd_settings_row_sub">以及 SAI 设置文件夹中的每个文件</string>
+    <string name="saipen_bd_see_all">查看全部 ›</string>
+    <string name="saipen_bd_no_tools">还没有工具：它们会随您从电脑导入的设置一起带过来。</string>
+    <plurals name="saipen_bd_tools_n">
+        <item quantity="other">%d 个工具</item>
+    </plurals>
+    <string name="saipen_bd_tools_note">示例接近 SAI 的绘制效果，但不完全相同。工具在 SAI 中创建和修改。</string>
+    <string name="saipen_bd_nothing_hidden">没有隐藏的内容。点按“选择”，挑选不想让 SAI 列出的项目。</string>
+    <string name="saipen_bd_in_sai_n">在 SAI 中 · %,d</string>
+    <string name="saipen_bd_hidden_n">已隐藏 · %,d</string>
+    <string name="saipen_bd_select">选择</string>
+    <string name="saipen_bd_done">完成</string>
+    <string name="saipen_bd_none">无</string>
+    <string name="saipen_bd_hide">从 SAI 中隐藏</string>
+    <string name="saipen_bd_show">在 SAI 中显示</string>
+    <string name="saipen_bd_tap_to_pick">轻点以选择</string>
+    <string name="saipen_bd_picked">已选 %,d 项</string>
+    <string name="saipen_bd_used_title">您的工具用到了其中一些</string>
+    <plurals name="saipen_bd_used_text">
+        <item quantity="other">有 %1$d 个工具用到了您选择的内容：%2$s。\n\n隐藏后 SAI 就找不到它们，这些工具在您重新显示它们之前，可能会在缺少它们的情况下绘画。</item>
+    </plurals>
+    <string name="saipen_bd_hide_anyway">仍然隐藏</string>
+    <string name="saipen_bd_hiding">正在隐藏…</string>
+    <string name="saipen_bd_showing">正在显示…</string>
+    <string name="saipen_bd_hidden_done">已从 SAI 中隐藏：%,d 项。SAI 的列表会在下次启动时更新。</string>
+    <string name="saipen_bd_shown_done">已放回 SAI：%,d 项。会在 SAI 下次启动时出现。</string>
+    <string name="saipen_bd_stayed_in">仍留在 SAI 中，因为已经隐藏了一个同名项：%1$s</string>
+    <string name="saipen_bd_stayed_hidden">仍保持隐藏，因为 SAI 现在已有一个同名项：%1$s</string>
+    <string name="saipen_bd_not_moved">无法移动：%1$s</string>
+    <string name="saipen_bd_recent_colours">最近使用的颜色</string>
+    <string name="saipen_bd_swatches">色板</string>
+    <string name="saipen_bd_settings_intro">这台设备上 SAI 设置文件夹中的全部内容：Documents/%1$s。从电脑导入设置时，这些都会一起带过来。</string>
+    <string name="saipen_bd_your_tools">您的工具</string>
+    <string name="saipen_bd_none_yet_short">还没有</string>
+    <plurals name="saipen_bd_more_sets">
+        <item quantity="other">，以及另外 %d 组</item>
+    </plurals>
+    <string name="saipen_bd_tool_sets">工具组</string>
+    <string name="saipen_bd_starting_values_row">纹理和形状的初始值</string>
+    <plurals name="saipen_bd_with_ini">
+        <item quantity="other">%d 张图片带有初始值（NAME.ini）</item>
+    </plurals>
+    <string name="saipen_bd_your_colours">您的颜色</string>
+    <plurals name="saipen_bd_colours_n">
+        <item quantity="other">%d 种颜色</item>
+    </plurals>
+    <string name="saipen_bd_empty">空</string>
+    <string name="saipen_bd_how_sai">SAI 的运作方式和外观</string>
+    <string name="saipen_bd_prefs">SAI 的偏好设置</string>
+    <string name="saipen_bd_prefs_sub">快捷键、画布尺寸和选项。SAI 以加密形式保存它们（settings2.ssd），所以无法在这里显示</string>
+    <string name="saipen_bd_prefs_sub_changed">快捷键、画布尺寸和选项。SAI 以加密形式保存它们（settings2.ssd），所以无法在这里显示。修改于 %1$s</string>
+    <string name="saipen_bd_window_colours">窗口颜色</string>
+    <string name="saipen_bd_window_colours_sub">SAI 的白色或深色外观。请在 SAI 中更改：Window（窗口）> Window Color Scheme（窗口配色）</string>
+    <string name="saipen_bd_safety">安全副本</string>
+    <string name="saipen_bd_sai_backups">SAI 自己的备份</string>
+    <plurals name="saipen_bd_sai_backups_sub">
+        <item quantity="other">SAI 保存在 bak 文件夹中的旧副本 · %d 处</item>
+    </plurals>
+    <string name="saipen_bd_sai_backups_about">SAI 保存列表时，会在这里保留一份旧副本。</string>
+    <string name="saipen_bd_before_imports">导入之前</string>
+    <string name="saipen_bd_before_imports_none">还没有：从电脑导入设置时创建</string>
+    <string name="saipen_bd_before_imports_sub">由 SAI Pen 保存在 SAIv2 中 · %1$d</string>
+    <string name="saipen_bd_before_imports_about">每次从电脑导入之前您原来的设置，保存在设置文件夹旁边。</string>
+    <string name="saipen_bd_backups_text">%1$s SAI Pen 只显示它们，不会从这里恢复任何内容。</string>
+    <string name="saipen_bd_every_file_button">显示文件夹中的每个文件</string>
+    <string name="saipen_bd_starting_values">初始值</string>
+    <plurals name="saipen_bd_files_n">
+        <item quantity="other">%d 个文件</item>
+    </plurals>
+    <string name="saipen_bd_every_file">所有文件</string>
+    <string name="saipen_bd_listing">正在列出…</string>
+    <plurals name="saipen_bd_files_total">
+        <item quantity="other">%1$,d 个文件，共 %2$s。</item>
+    </plurals>
+    <string name="saipen_bd_where">%1$,d / %2$,d · 滑动查看下一个</string>
+    <string name="saipen_bd_tool_kind">工具 · %1$s</string>
+    <string name="saipen_bd_tool_kind_linked">工具 · %1$s（与 %2$s 中的是同一个工具）</string>
+    <string name="saipen_bd_sample_stroke">示例笔画，从轻到重再到轻：接近 SAI 的绘制效果，但不完全相同。</string>
+    <string name="saipen_bd_fact_size">大小</string>
+    <string name="saipen_bd_fact_density">浓度</string>
+    <string name="saipen_bd_fact_hardness">硬度</string>
+    <string name="saipen_bd_fact_texture">纹理</string>
+    <string name="saipen_bd_fact_kind">类型</string>
+    <string name="saipen_bd_plain">普通</string>
+    <string name="saipen_bd_not_brush">不是笔刷（%1$s）：无法绘制示例。</string>
+    <string name="saipen_bd_kind_hidden">%1$s · 已从 SAI 中隐藏</string>
+    <string name="saipen_bd_sample_brush_texture">透过这个纹理画出的一笔：接近 SAI，但不完全相同。</string>
+    <string name="saipen_bd_sample_stamped">以其初始值沿笔画盖印：接近 SAI，但不完全相同。</string>
+    <string name="saipen_bd_picture_itself">图片本身</string>
+    <string name="saipen_bd_starting_none">无：选中它时 SAI 使用自己的默认值。</string>
+    <string name="saipen_bd_try_tool">用笔画画：笔压按照这个工具的设置生效，大小为工具的大小。接近 SAI，但不完全相同。</string>
+    <string name="saipen_bd_it_uses">它使用</string>
+    <string name="saipen_bd_used_by">被以下工具使用</string>
+    <string name="saipen_bd_shape_line">直线</string>
+    <string name="saipen_bd_shape_s_curve">S 形曲线</string>
+    <string name="saipen_bd_shape_heart">心形</string>
+
+    <!-- the Statistics window (StatisticsDialog) -->
+    <string name="saipen_st_title">统计</string>
+    <string name="saipen_st_intro">只要 SAI 在前台就会统计，无论是否在录制。</string>
+    <string name="saipen_st_intro_drawing">仅这幅作品：自 SAI Pen 0.5.0 起，在 SAI 显示它时统计。</string>
+    <string name="saipen_st_week">周</string>
+    <string name="saipen_st_month">月</string>
+    <string name="saipen_st_year">年</string>
+    <string name="saipen_st_all_time">全部</string>
+    <string name="saipen_st_total">总计</string>
+    <string name="saipen_st_days_drawn">画画天数</string>
+    <string name="saipen_st_average_day">日均</string>
+    <string name="saipen_st_streak">连续</string>
+    <string name="saipen_st_last_drawn">上次画画</string>
+    <string name="saipen_st_days">天</string>
+    <string name="saipen_st_hours">小时</string>
+    <string name="saipen_st_weekdays">星期</string>
+    <string name="saipen_st_calendar">日历</string>
+    <string name="saipen_st_note">短暂停顿也算作画画。超过一分钟的停顿算作休息。</string>
+    <string name="saipen_st_export">导出 CSV…</string>
+    <string name="saipen_st_n_of">%1$d / %2$d</string>
+    <string name="saipen_st_no_strokes">还没有笔画</string>
+    <string name="saipen_st_days_with_drawing">画画的日子</string>
+    <string name="saipen_st_including_off">包括没画的日子</string>
+    <plurals name="saipen_st_days_n">
+        <item quantity="other">%d 天</item>
+    </plurals>
+    <string name="saipen_st_current_run">当前连续</string>
+    <string name="saipen_st_with_work">画过它的日子</string>
+    <string name="saipen_st_on_a_day">画它的日子里</string>
+    <string name="saipen_st_today">今天</string>
+    <plurals name="saipen_st_days_ago">
+        <item quantity="other">%d 天前</item>
+    </plurals>
+    <string name="saipen_st_earlier_suffix"> · 开始按天记录之前 %1$s</string>
+    <string name="saipen_st_nothing">还没有统计数据。在 SAI 中画画后就会显示在这里。</string>
+    <string name="saipen_st_earlier">更早：%1$s，来自开始按天记录之前。</string>
+    <string name="saipen_st_all_footer">全部：%1$s · %2$s · 自 %3$s 起%4$s</string>
+    <plurals name="saipen_st_strokes">
+        <item quantity="other">%,d 笔</item>
+    </plurals>
+    <string name="saipen_st_by_hour">按一天中的时段</string>
+    <string name="saipen_st_by_weekday">按星期的平均值</string>
+    <string name="saipen_st_by_day">每天的画画时间</string>
+    <string name="saipen_st_time">画画时间</string>
+    <string name="saipen_st_none_in_period">这段时间没有画画</string>
+    <string name="saipen_st_today_axis">今天</string>
+    <string name="saipen_st_every_day_of">%1$d 年的每一天</string>
+    <string name="saipen_st_legend_none">无</string>
+</resources>
