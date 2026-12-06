@@ -573,7 +573,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Pen pressure while SAI is open: hold four fingers still and pick the Pen tab. Changes are used at once, so you can try them straight on the canvas.</item>
+        <item>Pen pressure settings over SAI, without closing it: hold four fingers still and pick the Pen tab. Changes are used at once, so you can try them straight on the canvas.</item>
         <item>Float over the canvas (in the Pen tab): a small panel with the curve, every slider and the presets in sight. The curve follows your pen as you draw. A gesture can show or hide it too.</item>
         <item>SAI Pen in Simplified Chinese (简体中文), under Language.</item>
         <item>Recap awards show each drawing\'s picture. Recaps, Stats, Brushes and the licence no longer wait while timelapse videos are being made.</item>
