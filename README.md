@@ -31,6 +31,12 @@ pressure** and **touch gestures**: pinch to zoom, two fingers to move and rotate
 right click and the keyboard. Record a **timelapse of your canvas** too (experimental). Free and
 open source.
 
+> [!WARNING]
+> **No guarantees that it will work for you.** SAI Pen is made by one person, for one tablet on
+> one version of Android. **Please don't buy an Android tablet or phone just to use SAI Pen.**
+> Even if it works for other people, even on the same device, it may not work for you. And
+> depending on your device, it can be slow.
+
 > [!TIP]
 > **Will it work on your tablet, phone or pen?** [Check it in a minute](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=en):
 > pick your device and get an answer (English, 日本語, Русский, 中文).
@@ -715,6 +721,10 @@ change it a bit. The same single-core speed also decides how smoothly you draw: 
 
 <details>
 <summary><a id="which-device-should-i-use-so-that-sai-doesnt-lag"></a><b>Which device should I use so that SAI doesn't lag?</b></summary>
+
+**Please don't buy a device just for SAI Pen.** Nothing here is a promise: SAI Pen is made by
+one person on one tablet, and even a device that works for others may not work, or may be slow,
+for you.
 
 This is a rough guide, not a benchmark. It comes mostly from how SAI Pen works, plus a few
 reports from a small number of people ([Tested on](#tested-on)), so take it as a best guess.

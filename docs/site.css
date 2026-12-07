@@ -46,6 +46,7 @@ figcaption { font-size: 13px; color: #808080; text-align: center; margin-top: 6p
 .note p { margin: 0; }
 .note p + p { margin-top: 6px; }
 .note.important { border-left-color: #2f6fc4; color: #c9c9c9; }
+.note.warning { border-left-color: #d29922; color: #c9c9c9; }
 .note.respect { font-size: 14px; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", serif; }
 .note.respect summary { cursor: pointer; }
 .note.respect[open] summary { margin-bottom: 6px; }
