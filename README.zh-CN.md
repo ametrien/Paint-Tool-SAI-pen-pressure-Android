@@ -16,6 +16,11 @@
 双指捏合缩放，双指移动和旋转画布，轻点实现右键和键盘。还可以录制**画布的延时视频**（实验性功能）。
 免费、开源。
 
+> [!IMPORTANT]
+> **SAI Pen 不包含 PaintTool SAI 本体和 SAI 授权**，没有授权也无法解锁 SAI。
+> 请只从 [SYSTEMAX 官方网站](https://www.systemax.jp/en/sai/devdept.html) 下载 SAI；如果您还没有授权，
+> 请[购买正版授权](https://www.systemax.jp/en/sai/purchase/purchase.php)，支持 SYSTEMAX。
+
 > [!TIP]
 > **您的平板、手机或笔能用吗？** [一分钟查一查](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=zh)：
 > 选择您的设备即可得到答案（English、日本語、Русский、中文）。

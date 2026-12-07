@@ -16,6 +16,12 @@
 **タッチジェスチャー**に対応しています：ピンチでズーム、2本指でキャンバスの移動と回転、タップで右クリックと
 キーボード。**キャンバスのタイムラプス**も録画できます（試験的な機能）。無料・オープンソースです。
 
+> [!IMPORTANT]
+> **SAI Pen には PaintTool SAI 本体も SAI のライセンスも含まれていません**。ライセンスなしで
+> SAI のロックを解除することもできません。SAI は必ず [SYSTEMAX の公式サイト](https://www.systemax.jp/ja/sai/devdept.html)から
+> ダウンロードしてください。ライセンスをまだお持ちでない方は、ぜひ[正規のライセンスをご購入](https://www.systemax.jp/ja/sai/purchase/purchase.php)いただき、
+> SYSTEMAX を応援してください。
+
 > [!TIP]
 > **お使いのタブレット・スマホ・ペンで動きますか？** [1分で確認できます](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=ja)：
 > 端末を選ぶだけで答えがわかります（English、日本語、Русский、中文）。
