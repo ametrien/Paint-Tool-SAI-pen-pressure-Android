@@ -1454,6 +1454,9 @@ A new certificate for the device's System ID is all it takes, with the licence y
 - **Other pens should work in theory** if they give Android their pressure: the app uses only
   Android's own pen events. Expect some problems: I only have Samsung devices, so I can't easily
   fix problems that show up only on other ones.
+- **Will not work yet: Android on an Intel or AMD (x86) processor**, such as a Surface or another PC
+  with Googlebook OS or Android-x86. Box64 inside SAI Pen is built for ARM, so SAI doesn't start
+  there (a user's Surface Pro 7). I want to work on x86 support next year (2027).
 - **Will not work: passive styluses** (rubber, mesh or clear disc tips, or an "active" stylus that
   is never paired with the device). Android sees them as a finger, with no pressure.
 - **A Wacom Intuos plugged in by USB works after one setting.** Without it the pen does nothing in
@@ -1540,6 +1543,7 @@ SAI draws with pressure on all of them (21 models, sorted by company below).
 | Device and pen | Android | SAI build | Result | Reports |
 |---|---|---|---|---|
 | Infinix Note 40, Wacom Intuos (USB) |  |  | works once *Capture pointer on external mouse* is unticked in Winlator settings (before that the pen did nothing in SAI). The whole pad maps 1 to 1 to SAI. The pad's shape doesn't match the phone screen's, in ibisPaint too | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmzgr3cehhc/) |
+| Microsoft Surface Pro 7 (Intel, x86_64), Googlebook OS |  |  | SAI doesn't start: SAI Pen's Box64 is built for ARM processors, not x86_64. Pen pressure works there in Krita, so the pen itself is fine | [1](https://x.com/osakanataro2) |
 
 ### SAI versions
 

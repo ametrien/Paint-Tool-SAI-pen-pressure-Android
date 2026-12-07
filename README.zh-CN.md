@@ -1363,6 +1363,9 @@ SAI Pen 会先告诉您是哪些工具。
 - **其他笔理论上应该也能用**，只要它们把笔压传给 Android：应用只使用
   Android 自己的笔事件。不过可能会遇到一些问题：我只有三星设备，所以只在其他设备上出现的问题
   我很难修复。
+- **暂时不能用：Intel 或 AMD（x86）处理器上的 Android**，例如装了 Googlebook OS 或 Android-x86 的
+  Surface 等电脑。SAI Pen 里的 Box64 是为 ARM 处理器构建的，所以 SAI 无法启动（一位用户的 Surface Pro 7）。
+  我打算明年（2027 年）着手支持 x86。
 - **不能用：被动式触控笔**（橡胶头、网布头或透明圆盘头，或者从未与设备配对的“主动式”
   触控笔）。Android 会把它们当作手指，没有笔压。
 - **通过 USB 连接的 Wacom Intuos 改一个设置后即可使用。** 不改的话，笔在 SAI 中
@@ -1449,6 +1452,7 @@ SAI 在以上所有设备上都能带笔压绘画（共 21 个型号，下表按
 | 设备和笔 | Android | SAI 版本 | 结果 | 反馈 |
 |---|---|---|---|---|
 | Infinix Note 40, Wacom Intuos (USB) |  |  | 在 Winlator 设置中取消勾选 *Capture pointer on external mouse*（捕获外接鼠标指针）后能用（在此之前笔在 SAI 中没有任何反应）。整个数位板 1:1 对应 SAI。数位板的形状与手机屏幕不一致，在 ibisPaint 中也是如此 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmzgr3cehhc/) |
+| Microsoft Surface Pro 7（Intel，x86_64），Googlebook OS |  |  | SAI 无法启动：SAI Pen 的 Box64 是为 ARM 处理器构建的，不是 x86_64。在 Krita 中压感可以用，所以笔本身没问题 | [1](https://x.com/osakanataro2) |
 
 ### SAI 版本
 

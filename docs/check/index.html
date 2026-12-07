@@ -113,6 +113,10 @@ en: {
   passiveSub: "rubber, mesh or clear disc tip, or a stylus that is never paired with the device",
   ipad: "An iPad",
   computer: "A Windows PC, a Mac or Linux",
+  pc: "Android on a PC or laptop with Intel or AMD",
+  pcSub: "a Surface or another x86 computer with Googlebook OS, Android-x86…",
+  pcVerdict: "Not yet: SAI Pen needs an ARM processor",
+  pcText: "SAI Pen runs SAI through Box64, which is built for ARM processors, so on an Intel or AMD (x86) processor SAI doesn't start. A user tried a Surface Pro 7 with Googlebook OS: pen pressure works there in Krita, but SAI Pen doesn't start. I want to work on x86 support next year (2027). Until then, on Windows SAI runs as it is.",
   other: "Something else",
   otherSub: "a Chromebook, a device not listed here…",
   q2: "Which device?",
@@ -199,6 +203,10 @@ ja: {
   passiveSub: "ゴム・メッシュ・透明ディスクのペン先、または端末とペアリングしないスタイラス",
   ipad: "iPad",
   computer: "Windows PC・Mac・Linux",
+  pc: "Intel や AMD の PC・ノートPCで動く Android",
+  pcSub: "Googlebook OS や Android-x86 を入れた Surface などの x86 PC",
+  pcVerdict: "まだ動きません：ARM プロセッサが必要です",
+  pcText: "SAI Pen は Box64 で SAI を動かしていて、Box64 は ARM プロセッサ向けです。そのため Intel や AMD（x86）のプロセッサでは SAI が起動しません。Googlebook OS を入れた Surface Pro 7 でユーザーが試したところ、Krita では筆圧が動作しましたが、SAI Pen は起動しませんでした。x86 への対応には来年（2027年）取り組む予定です。それまでは、Windows ならそのまま SAI が動きます。",
   other: "その他",
   otherSub: "Chromebook、ここにない端末など",
   q2: "どの端末ですか？",
@@ -285,6 +293,10 @@ ru: {
   passiveSub: "резиновый, сетчатый или прозрачный дисковый наконечник, или стилус, который не сопрягается с устройством",
   ipad: "iPad",
   computer: "Компьютер на Windows, Mac или Linux",
+  pc: "Android на компьютере или ноутбуке с Intel или AMD",
+  pcSub: "Surface или другой x86-компьютер с Googlebook OS, Android-x86…",
+  pcVerdict: "Пока нет: SAI Pen нужен процессор ARM",
+  pcText: "SAI Pen запускает SAI через Box64, а он сделан для процессоров ARM, поэтому на процессоре Intel или AMD (x86) SAI не запускается. Один из пользователей попробовал Surface Pro 7 с Googlebook OS: нажим в Krita там работает, но SAI Pen не запускается. Поддержкой x86 планирую заняться в следующем году (2027). А пока на Windows SAI работает как есть.",
   other: "Что-то другое",
   otherSub: "Chromebook, устройство, которого здесь нет…",
   q2: "Какое устройство?",
@@ -371,6 +383,10 @@ zh: {
   passiveSub: "橡胶头、导电布头或透明圆盘头，或从不与设备配对的触控笔",
   ipad: "iPad",
   computer: "Windows 电脑、Mac 或 Linux",
+  pc: "Intel 或 AMD 电脑、笔记本上的 Android",
+  pcSub: "装了 Googlebook OS、Android-x86 的 Surface 等 x86 电脑",
+  pcVerdict: "暂时不行：SAI Pen 需要 ARM 处理器",
+  pcText: "SAI Pen 通过 Box64 运行 SAI，而 Box64 是为 ARM 处理器构建的，所以在 Intel 或 AMD（x86）处理器上 SAI 无法启动。一位用户在装了 Googlebook OS 的 Surface Pro 7 上试过：Krita 中压感可以用，但 SAI Pen 无法启动。我打算明年（2027 年）着手支持 x86。在此之前，Windows 上可以直接运行 SAI。",
   other: "其他",
   otherSub: "Chromebook、这里没有列出的设备等",
   q2: "哪款设备？",
@@ -669,7 +685,7 @@ function draw() {
   if (!lang || view.s === "lang") { if (lang && depth > 0) app.appendChild(topBack()); return drawLang(); }
   app.appendChild(topBack());
   ({ q1: drawQ1, device: drawDevice, dev: drawDev, unknown: drawUnknown, usb: drawUsb,
-     passive: drawSimple, ipad: drawSimple, computer: drawSimple, other: drawSimple })[view.s]();
+     passive: drawSimple, ipad: drawSimple, computer: drawSimple, pc: drawSimple, other: drawSimple })[view.s]();
 }
 
 function drawLang() {
@@ -694,6 +710,7 @@ function drawQ1() {
   c.appendChild(choice(t("passive"), t("passiveSub"), function () { go({ s: "passive" }); }));
   c.appendChild(choice(t("ipad"), null, function () { go({ s: "ipad" }); }));
   c.appendChild(choice(t("computer"), null, function () { go({ s: "computer" }); }));
+  c.appendChild(choice(t("pc"), t("pcSub"), function () { go({ s: "pc" }); }));
   c.appendChild(choice(t("other"), t("otherSub"), function () { go({ s: "other" }); }));
   app.appendChild(c);
 }
@@ -780,11 +797,13 @@ function drawSimple() {
     passive: ["no", t("passiveVerdict"), t("passiveText"), t("passive")],
     ipad: ["no", t("ipadVerdict"), t("ipadText"), t("ipad")],
     computer: ["maybe", t("computerVerdict"), t("computerText"), t("computer")],
+    pc: ["no", t("pcVerdict"), t("pcText"), t("pc")],
     other: ["maybe", t("otherVerdict"), t("otherText"), t("other")]
   }[s];
   app.appendChild(el("h1", "q", cfg[3]));
   app.appendChild(verdict(cfg[0], cfg[1], cfg[2]));
   if (s === "passive") { app.appendChild(penCheck()); }
+  if (s === "pc") { app.appendChild(needs()); }
   if (s === "other") { app.appendChild(needs()); app.appendChild(penCheck()); }
   app.appendChild(navLinks(true));
   if (s !== "computer" && s !== "ipad") app.appendChild(nextLinks(false));

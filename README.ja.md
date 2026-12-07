@@ -1407,6 +1407,9 @@ SAI と同じ名前のフォルダ（`brushtex`、`papertex`、`scatter`、`blot
 - **ほかのペンも理論上は動くはず**です。Android に筆圧を伝えるペンであれば：アプリは Android 標準の
   ペンイベントしか使っていません。ただし多少の問題は覚悟してください：私は Samsung のデバイスしか持っていないので、
   ほかのデバイスだけで起きる問題は簡単には直せません。
+- **まだ動かないもの：Intel や AMD（x86）のプロセッサで動く Android**（Surface などの PC に Googlebook OS や
+  Android-x86 を入れたものなど）。SAI Pen の中の Box64 は ARM 向けなので、SAI が起動しません（ユーザーの
+  Surface Pro 7 で確認）。x86 への対応には来年（2027年）取り組む予定です。
 - **動かないもの：パッシブスタイラス**（ゴム、メッシュ、透明ディスクのペン先、またはデバイスとペアリング
   しない「アクティブ」スタイラス）。Android はこれらを指として扱い、筆圧はありません。
 - **USB でつないだ Wacom Intuos は、設定を 1 つ変えれば使えます。** 変えないと、SAI でペンが
@@ -1493,6 +1496,7 @@ Precision Pen、OnePlus Stylo、Honor と Huawei のペン）、対応タブレ�
 | 端末とペン | Android | SAI のビルド | 結果 | 報告 |
 |---|---|---|---|---|
 | Infinix Note 40, Wacom Intuos (USB) |  |  | Winlator の設定で *Capture pointer on external mouse* のチェックを外すと動作します（外す前は SAI でペンが何も反応しませんでした）。パッド全体が SAI に 1 対 1 で対応します。パッドの形がスマホの画面の形と合わないのは、ibisPaint でも同じです | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmzgr3cehhc/) |
+| Microsoft Surface Pro 7（Intel、x86_64）、Googlebook OS |  |  | SAI が起動しません：SAI Pen の Box64 は x86_64 ではなく ARM プロセッサ向けです。Krita では筆圧が動作するので、ペン自体は問題ありません | [1](https://x.com/osakanataro2) |
 
 ### SAI のバージョン
 
