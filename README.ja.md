@@ -1410,6 +1410,9 @@ SAI と同じ名前のフォルダ（`brushtex`、`papertex`、`scatter`、`blot
 - **まだ動かないもの：Intel や AMD（x86）のプロセッサで動く Android**（Surface などの PC に Googlebook OS や
   Android-x86 を入れたものなど）。SAI Pen の中の Box64 は ARM 向けなので、SAI が起動しません（ユーザーの
   Surface Pro 7 で確認）。x86 への対応には来年（2027年）取り組む予定です。
+  ほとんどの人には関係ありません：Android のスマートフォンやタブレットはほぼすべて ARM で、Android 内蔵の
+  液タブ（Wacom MovinkPad、Huion Kamvas Pad、XP-Pen Magic Note Pad）も ARM です。x86 は主に
+  Windows の PC やノートPC、Surface、一部の Chromebook です。
 - **動かないもの：パッシブスタイラス**（ゴム、メッシュ、透明ディスクのペン先、またはデバイスとペアリング
   しない「アクティブ」スタイラス）。Android はこれらを指として扱い、筆圧はありません。
 - **USB でつないだ Wacom Intuos は、設定を 1 つ変えれば使えます。** 変えないと、SAI でペンが

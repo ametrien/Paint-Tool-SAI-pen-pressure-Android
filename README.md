@@ -1457,6 +1457,9 @@ A new certificate for the device's System ID is all it takes, with the licence y
 - **Will not work yet: Android on an Intel or AMD (x86) processor**, such as a Surface or another PC
   with Googlebook OS or Android-x86. Box64 inside SAI Pen is built for ARM, so SAI doesn't start
   there (a user's Surface Pro 7). I want to work on x86 support next year (2027).
+  This rarely matters: almost every Android phone and tablet uses ARM, drawing tablets with Android
+  inside too (Wacom MovinkPad, Huion Kamvas Pad, XP-Pen Magic Note Pad). x86 is mostly in Windows PCs
+  and laptops, Surfaces and some Chromebooks.
 - **Will not work: passive styluses** (rubber, mesh or clear disc tips, or an "active" stylus that
   is never paired with the device). Android sees them as a finger, with no pressure.
 - **A Wacom Intuos plugged in by USB works after one setting.** Without it the pen does nothing in

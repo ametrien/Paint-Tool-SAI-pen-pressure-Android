@@ -1366,6 +1366,9 @@ SAI Pen 会先告诉您是哪些工具。
 - **暂时不能用：Intel 或 AMD（x86）处理器上的 Android**，例如装了 Googlebook OS 或 Android-x86 的
   Surface 等电脑。SAI Pen 里的 Box64 是为 ARM 处理器构建的，所以 SAI 无法启动（一位用户的 Surface Pro 7）。
   我打算明年（2027 年）着手支持 x86。
+  这很少会影响到大家：几乎所有 Android 手机和平板都是 ARM，内置 Android 的数位屏（Wacom MovinkPad、
+  Huion Kamvas Pad、XP-Pen Magic Note Pad）也是。x86 主要在 Windows 电脑和笔记本、Surface
+  以及部分 Chromebook 上。
 - **不能用：被动式触控笔**（橡胶头、网布头或透明圆盘头，或者从未与设备配对的“主动式”
   触控笔）。Android 会把它们当作手指，没有笔压。
 - **通过 USB 连接的 Wacom Intuos 改一个设置后即可使用。** 不改的话，笔在 SAI 中
