@@ -39,6 +39,7 @@
   }
   button.dev:hover, button.dev:focus-visible { border-color: #2f6fc4; outline: none; }
   button.dev .tick { color: #5fbf77; margin-right: 4px; }
+  button.dev .cross { color: #e0706a; margin-right: 4px; }
   .verdict { border-radius: 6px; padding: 16px 18px; margin: 24px 0 18px; border: 1px solid; }
   .verdict .big { font: 22px/1.3 Helvetica, Arial, "Hiragino Sans", "PingFang SC", "Microsoft YaHei", sans-serif; color: #f2f2f2; margin: 0 0 6px; }
   .verdict p { margin: 6px 0 0; }
@@ -559,7 +560,8 @@ var DEVICES = [
             "筆圧付きで描けます。ペンはホバー非対応のため、カーソルはペンが触れている間だけ表示されます。",
             "Рисует с нажимом. У пера нет наведения: курсор виден, только пока перо касается экрана.",
             "能识别压感。该笔不支持悬停：只有笔接触屏幕时才显示光标。") },
-  { b: "Ugee", n: "Triopad UT3", ok: true, by: "user", level: null, note: SAME.works }
+  { b: "Ugee", n: "Triopad UT3", ok: true, by: "user", level: null, note: SAME.works },
+  { b: "Microsoft", n: N("Surface Pro 7 and other Intel / AMD PCs with Android", "Surface Pro 7 など Android を入れた Intel / AMD の PC", "Surface Pro 7 и другие ПК на Intel / AMD с Android", "Surface Pro 7 等装了 Android 的 Intel / AMD 电脑"), bad: true }
 ];
 
 function dn(d) { return typeof d.n === "string" ? d.n : d.n[lang]; }
@@ -736,7 +738,7 @@ function drawDevice() {
     var brand = null, row = null;
     shown.forEach(function (d) {
       if (d.b !== brand) { brand = d.b; box.appendChild(el("div", "brand", brand)); row = el("div", "devices"); box.appendChild(row); }
-      var b = el("button", "dev", (d.ok ? "<span class=\"tick\">✓</span>" : "") + dn(d));
+      var b = el("button", "dev", (d.ok ? "<span class=\"tick\">✓</span>" : d.bad ? "<span class=\"cross\">✗</span>" : "") + dn(d));
       b.type = "button"; b.onclick = function () { go({ s: "dev", d: DEVICES.indexOf(d) }); };
       row.appendChild(b);
     });
@@ -753,6 +755,13 @@ function speedLine(level) {
 function drawDev() {
   var d = DEVICES[view.d];
   app.appendChild(el("h1", "q", d.b + " " + dn(d)));
+  if (d.bad) {
+    app.appendChild(verdict("no", t("pcVerdict"), t("pcText")));
+    app.appendChild(needs());
+    app.appendChild(navLinks(true));
+    app.appendChild(nextLinks(true));
+    return;
+  }
   var v;
   if (d.ok) {
     v = verdict("yes", t("tested"), d.note[lang] + " " + t("by")[d.by]);
