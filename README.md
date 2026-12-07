@@ -6,6 +6,20 @@
 [![downloads](https://img.shields.io/github/downloads/ametrien/Paint-Tool-SAI-pen-pressure-Android/total)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases)
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 
+> [!NOTE]
+> <details>
+> <summary><b>SYSTEMAX様へ、心からの敬意と感謝を込めて。</b></summary>
+>
+> 本プロジェクトは、約15年にわたりPaintTool SAIを愛用させていただいている一ファンが、SAIへの深い愛情から個人的に制作いたしました、非公式のファンプロジェクトでございます。SAIをAndroidやmacOSでも使わせていただけたら、というのが長年の夢であり、本プロジェクトはその夢を形にしようとした、ささやかな試みにすぎません。
+>
+> 本プロジェクトには、PaintTool SAI本体およびライセンスは一切含まれておりません。ご利用の皆様には、SAIをSYSTEMAX様の公式サイトから入手し、正規のライセンスをご購入いただくようお願いしております。
+>
+> このような素晴らしいソフトウェアを生み出し、長年にわたり大切に開発を続けてくださっているSYSTEMAX様に、心より御礼申し上げます。
+>
+> 万が一、本プロジェクトがご迷惑となる場合や、SYSTEMAX様より公開停止のご要望をいただいた場合には、直ちに公開を取り下げさせていただきます。何卒よろしくお願い申し上げます。
+>
+> </details>
+
 Run **PaintTool SAI Ver.2** on a Samsung tablet or phone with the **S Pen**, with **real pen
 pressure** and **touch gestures**: pinch to zoom, two fingers to move and rotate the canvas, taps for
 right click and the keyboard. Record a **timelapse of your canvas** too (experimental). Free and
@@ -1867,19 +1881,6 @@ changed, not as the original. Step by step, in four languages:
 included: everyone downloads it from SYSTEMAX and uses their own licence. Samsung and S Pen are
 trademarks of Samsung Electronics. This project is not affiliated with SYSTEMAX, Samsung or
 Winlator.
-
-> <details>
-> <summary><b>SYSTEMAX様へ、心からの敬意と感謝を込めて。</b></summary>
->
-> 本プロジェクトは、約15年にわたりPaintTool SAIを愛用させていただいている一ファンが、SAIへの深い愛情から個人的に制作いたしました、非公式のファンプロジェクトでございます。SAIをAndroidやmacOSでも使わせていただけたら、というのが長年の夢であり、本プロジェクトはその夢を形にしようとした、ささやかな試みにすぎません。
->
-> 本プロジェクトには、PaintTool SAI本体およびライセンスは一切含まれておりません。ご利用の皆様には、SAIをSYSTEMAX様の公式サイトから入手し、正規のライセンスをご購入いただくようお願いしております。
->
-> このような素晴らしいソフトウェアを生み出し、長年にわたり大切に開発を続けてくださっているSYSTEMAX様に、心より御礼申し上げます。
->
-> 万が一、本プロジェクトがご迷惑となる場合や、SYSTEMAX様より公開停止のご要望をいただいた場合には、直ちに公開を取り下げさせていただきます。何卒よろしくお願い申し上げます。
->
-> </details>
 
 <details>
 <summary><b>The full licence details</b></summary>
