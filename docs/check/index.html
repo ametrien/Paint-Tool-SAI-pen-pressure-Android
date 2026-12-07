@@ -95,8 +95,16 @@ var LINKS = {
   lag: { en: EN + "why-is-there-lag-and-how-do-i-reduce-it", ja: GH + "/blob/main/README.ja.md#why-is-there-lag-and-how-do-i-reduce-it", ru: GH + "/blob/main/README.ru.md#why-is-there-lag-and-how-do-i-reduce-it", zh: GH + "/blob/main/README.zh-CN.md#why-is-there-lag-and-how-do-i-reduce-it" },
   level: { en: EN + "which-device-should-i-use-so-that-sai-doesnt-lag", ja: GH + "/blob/main/README.ja.md#which-device-should-i-use-so-that-sai-doesnt-lag", ru: GH + "/blob/main/README.ru.md#which-device-should-i-use-so-that-sai-doesnt-lag", zh: GH + "/blob/main/README.zh-CN.md#which-device-should-i-use-so-that-sai-doesnt-lag" },
   usb: { en: EN + "pen-fingers-and-keyboard", ja: GH + "/blob/main/README.ja.md#ペン指キーボード", ru: GH + "/blob/main/README.ru.md#перо-пальцы-и-клавиатура", zh: GH + "/blob/main/README.zh-CN.md#笔手指和键盘" },
-  mac: "https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix"
+  mac: "https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix",
+  saiVersions: { en: EN + "sai-versions", ja: GH + "/blob/main/README.ja.md#sai-のバージョン",
+                 ru: GH + "/blob/main/README.ru.md#версии-sai", zh: GH + "/blob/main/README.zh-CN.md#sai-版本" },
+  systemax: { en: "https://www.systemax.jp/en/sai/devdept.html", ja: "https://www.systemax.jp/ja/sai/devdept.html",
+              ru: "https://www.systemax.jp/en/sai/devdept.html", zh: "https://www.systemax.jp/en/sai/devdept.html" }
 };
+
+/* The SAI Ver.2 (64bit) builds that work, from the README's "SAI versions" table. Keep the two in step. */
+var BUILDS = ["Alpha.2026.12.01", "Alpha.2026.11.20", "Alpha.2026.10.19", "Preview.2026.07.02b"];
+function sx(l, text) { return "<a href=\"" + LINKS.systemax[l] + "\">" + text + "</a>"; }
 
 /* ---------- words ---------- */
 var T = {
@@ -104,6 +112,22 @@ en: {
   pageTitle: "Will SAI Pen work on my device?",
   chooseLang: "Choose your language",
   langSub: "This page answers the question I get most often: will it work on my tablet, phone or pen?",
+  saiQ: "Which SAI will you use?",
+  saiSub: "SAI's title bar shows it, like <i>PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19</i>.",
+  saiTested: "SAI Ver.2 (64bit), a tested build",
+  saiNone: "I don't have SAI yet",
+  saiNoneSub: "SAI Ver.2 is a free download from SYSTEMAX",
+  saiOther: "Another SAI Ver.2 build",
+  saiOtherSub: "a build from before 2026, the 32bit one, or a build not in the list",
+  saiV1: "SAI Ver.1",
+  saiList: "The list of tested SAI versions",
+  saiNoneVerdict: "Download SAI Ver.2 (64bit) from SYSTEMAX",
+  saiNoneText: "Get the 64bit one from " + sx("en", "SYSTEMAX's site") + ", in a build from the list below. SAI Ver.1 doesn't work in SAI Pen.",
+  saiOtherVerdict: "Maybe: only the tested builds are sure to work",
+  saiOtherText: "Builds not in the list aren't tested yet. Builds from before 2026 start but draw without pressure. The 32bit SAI didn't start properly for a user. Use the 64bit SAI in a build from the list.",
+  saiV1Verdict: "SAI Ver.1 doesn't work",
+  saiV1Text: "SAI Pen runs only SAI Ver.2. Download SAI Ver.2 (64bit) for free from " + sx("en", "SYSTEMAX's site") + ".",
+  saiGo: "Check my device",
   q1: "What will you draw with?",
   q1sub: "Pick the closest one.",
   own: "An Android tablet or phone with its own pen",
@@ -194,6 +218,22 @@ ja: {
   pageTitle: "SAI Pen は私の端末で動きますか？",
   chooseLang: "言語を選んでください",
   langSub: "いちばんよく聞かれる質問「自分のタブレット・スマホ・ペンで動く？」にお答えするページです。",
+  saiQ: "どの SAI を使いますか？",
+  saiSub: "SAI のタイトルバーに表示されます。たとえば <i>PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19</i>。",
+  saiTested: "SAI Ver.2（64bit）の確認済みビルド",
+  saiNone: "まだ SAI を持っていません",
+  saiNoneSub: "SAI Ver.2 は SYSTEMAX から無料でダウンロードできます",
+  saiOther: "ほかの SAI Ver.2 のビルド",
+  saiOtherSub: "2026年より前のビルド、32bit 版、一覧にないビルド",
+  saiV1: "SAI Ver.1",
+  saiList: "動作確認済みの SAI のバージョン一覧",
+  saiNoneVerdict: "SYSTEMAX から SAI Ver.2（64bit）をダウンロードしてください",
+  saiNoneText: sx("ja", "SYSTEMAX のサイト") + "から 64bit 版を、下の一覧にあるビルドでダウンロードしてください。SAI Ver.1 は SAI Pen では動きません。",
+  saiOtherVerdict: "動くとは限りません：確実なのは確認済みのビルドだけです",
+  saiOtherText: "一覧にないビルドはまだ確認していません。2026年より前のビルドは起動しますが、筆圧なしで描かれます。32bit 版はユーザーの端末で正しく起動しませんでした。64bit 版の SAI で、一覧にあるビルドを使ってください。",
+  saiV1Verdict: "SAI Ver.1 は動きません",
+  saiV1Text: "SAI Pen で使えるのは SAI Ver.2 だけです。" + sx("ja", "SYSTEMAX のサイト") + "から SAI Ver.2（64bit）を無料でダウンロードできます。",
+  saiGo: "端末を確認する",
   q1: "何で描きますか？",
   q1sub: "いちばん近いものを選んでください。",
   own: "ペン付きの Android タブレット・スマートフォン",
@@ -284,6 +324,22 @@ ru: {
   pageTitle: "Заработает ли SAI Pen на моём устройстве?",
   chooseLang: "Выберите язык",
   langSub: "Эта страница отвечает на самый частый вопрос: заработает ли на моём планшете, телефоне или пере?",
+  saiQ: "Какой SAI вы будете использовать?",
+  saiSub: "Это видно в заголовке окна SAI, например <i>PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19</i>.",
+  saiTested: "SAI Ver.2 (64bit), проверенная сборка",
+  saiNone: "У меня ещё нет SAI",
+  saiNoneSub: "SAI Ver.2 можно бесплатно скачать у SYSTEMAX",
+  saiOther: "Другая сборка SAI Ver.2",
+  saiOtherSub: "сборка до 2026 года, 32-битная или не из списка",
+  saiV1: "SAI Ver.1",
+  saiList: "Список проверенных версий SAI",
+  saiNoneVerdict: "Скачайте SAI Ver.2 (64bit) у SYSTEMAX",
+  saiNoneText: "Возьмите на " + sx("ru", "сайте SYSTEMAX") + " 64-битную версию, сборку из списка ниже. SAI Ver.1 в SAI Pen не работает.",
+  saiOtherVerdict: "Может не заработать: точно работают только проверенные сборки",
+  saiOtherText: "Сборки не из списка ещё не проверены. Сборки до 2026 года запускаются, но рисуют без нажима. 32-битный SAI у пользователя не запустился как следует. Берите 64-битный SAI и сборку из списка.",
+  saiV1Verdict: "SAI Ver.1 не работает",
+  saiV1Text: "SAI Pen запускает только SAI Ver.2. Скачайте SAI Ver.2 (64bit) бесплатно на " + sx("ru", "сайте SYSTEMAX") + ".",
+  saiGo: "Проверить моё устройство",
   q1: "Чем вы будете рисовать?",
   q1sub: "Выберите самое близкое.",
   own: "Android-планшет или телефон со своим пером",
@@ -374,6 +430,22 @@ zh: {
   pageTitle: "SAI Pen 能在我的设备上用吗？",
   chooseLang: "请选择语言",
   langSub: "这个页面回答我最常被问到的问题：在我的平板、手机或笔上能用吗？",
+  saiQ: "您打算用哪个 SAI？",
+  saiSub: "SAI 的标题栏会显示版本，例如 <i>PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19</i>。",
+  saiTested: "SAI Ver.2（64bit），已测试的版本",
+  saiNone: "我还没有 SAI",
+  saiNoneSub: "SAI Ver.2 可从 SYSTEMAX 免费下载",
+  saiOther: "其他 SAI Ver.2 版本",
+  saiOtherSub: "2026 年以前的版本、32bit 版，或不在列表中的版本",
+  saiV1: "SAI Ver.1",
+  saiList: "已测试的 SAI 版本列表",
+  saiNoneVerdict: "请从 SYSTEMAX 下载 SAI Ver.2（64bit）",
+  saiNoneText: "在" + sx("zh", "SYSTEMAX 官网") + "下载 64bit 版，选择下面列表中的版本。SAI Ver.1 无法在 SAI Pen 中使用。",
+  saiOtherVerdict: "不一定能用：只有已测试的版本确定可以",
+  saiOtherText: "列表外的版本还没有测试过。2026 年以前的版本能启动，但绘画时没有压感。有用户反馈 32bit 版无法正常启动。请使用 64bit 版 SAI，并选择列表中的版本。",
+  saiV1Verdict: "SAI Ver.1 无法使用",
+  saiV1Text: "SAI Pen 只能运行 SAI Ver.2。请在" + sx("zh", "SYSTEMAX 官网") + "免费下载 SAI Ver.2（64bit）。",
+  saiGo: "检查我的设备",
   q1: "您打算用什么画？",
   q1sub: "请选择最接近的一项。",
   own: "自带触控笔的 Android 平板或手机",
@@ -619,9 +691,9 @@ window.addEventListener("popstate", function (e) {
 });
 function back() {
   if (depth > 0) { history.back(); return; }
-  if (view.s !== "lang") { view = { s: view.s === "q1" ? "lang" : "q1" }; save(); draw(); window.scrollTo(0, 0); }
+  if (view.s !== "lang") { view = { s: { sai: "lang", q1: "sai", saiNone: "sai", saiOther: "sai", saiV1: "sai" }[view.s] || "q1" }; save(); draw(); window.scrollTo(0, 0); }
 }
-function restart() { if (view.s !== "q1") go({ s: "q1" }); }
+function restart() { if (view.s !== "sai") go({ s: "sai" }); }
 function topBack() {
   var label = lang ? t("back") : "← Back";
   var d = el("p", "nav top-back");
@@ -686,7 +758,7 @@ function draw() {
   app.innerHTML = "";
   if (!lang || view.s === "lang") { if (lang && depth > 0) app.appendChild(topBack()); return drawLang(); }
   app.appendChild(topBack());
-  ({ q1: drawQ1, device: drawDevice, dev: drawDev, unknown: drawUnknown, usb: drawUsb,
+  ({ sai: drawSai, saiNone: drawSaiAnswer, saiOther: drawSaiAnswer, saiV1: drawSaiAnswer, q1: drawQ1, device: drawDevice, dev: drawDev, unknown: drawUnknown, usb: drawUsb,
      passive: drawSimple, ipad: drawSimple, computer: drawSimple, pc: drawSimple, other: drawSimple })[view.s]();
 }
 
@@ -697,10 +769,39 @@ function drawLang() {
   var c = el("div", "choices two");
   var order = LANGS.slice().sort(function (a, b) { return (b[0] === g) - (a[0] === g); });
   order.forEach(function (p) {
-    var b = choice(p[1], null, function () { setLang(p[0]); go({ s: "q1" }); }, "lang");
+    var b = choice(p[1], null, function () { setLang(p[0]); go({ s: "sai" }); }, "lang");
     b.lang = p[0]; c.appendChild(b);
   });
   app.appendChild(c);
+}
+
+/* First question: SAI Pen runs only SAI Ver.2, and only some of its builds draw with pressure. */
+function drawSai() {
+  app.appendChild(el("h1", "q", t("saiQ")));
+  app.appendChild(el("p", "sub", t("saiSub")));
+  var c = el("div", "choices");
+  c.appendChild(choice(t("saiTested"), BUILDS.join(lang === "ja" || lang === "zh" ? "、" : ", "), function () { go({ s: "q1" }); }));
+  c.appendChild(choice(t("saiNone"), t("saiNoneSub"), function () { go({ s: "saiNone" }); }));
+  c.appendChild(choice(t("saiOther"), t("saiOtherSub"), function () { go({ s: "saiOther" }); }));
+  c.appendChild(choice(t("saiV1"), null, function () { go({ s: "saiV1" }); }));
+  app.appendChild(c);
+  app.appendChild(el("p", "small", link(LINKS.saiVersions[lang], t("saiList"))));
+}
+
+function drawSaiAnswer() {
+  var s = view.s;
+  var cfg = {
+    saiNone: ["yes", t("saiNoneVerdict"), t("saiNoneText")],
+    saiOther: ["maybe", t("saiOtherVerdict"), t("saiOtherText")],
+    saiV1: ["no", t("saiV1Verdict"), t("saiV1Text")]
+  }[s];
+  app.appendChild(el("h1", "q", t(s)));
+  app.appendChild(verdict(cfg[0], cfg[1], cfg[2]));
+  app.appendChild(el("p", null, link(LINKS.saiVersions[lang], t("saiList"))));
+  var c = el("div", "choices");
+  c.appendChild(choice(t("saiGo"), null, function () { go({ s: "q1" }); }));
+  app.appendChild(c);
+  app.appendChild(navLinks(true));
 }
 
 function drawQ1() {
@@ -824,7 +925,7 @@ function drawSimple() {
 /* ---------- start ---------- */
 var l0 = pickLang();
 if (history.state && history.state.v && (l0 || history.state.v.s === "lang")) { view = history.state.v; depth = history.state.d || 0; if (l0) setLang(l0); }
-else if (l0) { setLang(l0); view = { s: "q1" }; } else { view = { s: "lang" }; }
+else if (l0) { setLang(l0); view = { s: "sai" }; } else { view = { s: "lang" }; }
 save(); renderLangs(); renderFoot(); draw();
 })();
 </script>
