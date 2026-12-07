@@ -12,14 +12,15 @@
 > 译文与原文如有出入，以英文为准。
 > SAI Pen 的界面暂无中文，所以下文中的按钮和设置名称保留英文，并在括号中附上中文说明。
 
+> [!IMPORTANT]
+> **SAI Pen 是一个小小的、非官方的 PaintTool SAI 安卓移植版，不包含 PaintTool SAI 本体和 SAI 授权**，
+> 没有授权也无法解锁 SAI：您需要自备 SAI，以及从 SYSTEMAX 购买的授权。
+> 请只从 [SYSTEMAX 官方网站](https://www.systemax.jp/en/sai/devdept.html) 下载 SAI；如果您还没有授权，
+> 请[购买正版授权](https://www.systemax.jp/en/sai/purchase/purchase.php)，支持 SYSTEMAX。
+
 在带 **S Pen** 的三星平板或手机上运行 **PaintTool SAI Ver.2**，支持**真实笔压**和**触控手势**：
 双指捏合缩放，双指移动和旋转画布，轻点实现右键和键盘。还可以录制**画布的延时视频**（实验性功能）。
 免费、开源。
-
-> [!IMPORTANT]
-> **SAI Pen 不包含 PaintTool SAI 本体和 SAI 授权**，没有授权也无法解锁 SAI。
-> 请只从 [SYSTEMAX 官方网站](https://www.systemax.jp/en/sai/devdept.html) 下载 SAI；如果您还没有授权，
-> 请[购买正版授权](https://www.systemax.jp/en/sai/purchase/purchase.php)，支持 SYSTEMAX。
 
 > [!TIP]
 > **您的平板、手机或笔能用吗？** [一分钟查一查](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=zh)：

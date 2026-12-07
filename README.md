@@ -20,15 +20,16 @@
 >
 > </details>
 
+> [!IMPORTANT]
+> **SAI Pen is a humble, unofficial port of PaintTool SAI to Android. It does not include
+> PaintTool SAI or a SAI licence**, and it cannot unlock SAI without one: you bring your own copy
+> of SAI and the licence you bought from SYSTEMAX. Download SAI only from [SYSTEMAX's official site](https://www.systemax.jp/en/sai/devdept.html), and if you don't
+> have a licence yet, please support SYSTEMAX and [buy one](https://www.systemax.jp/en/sai/purchase/purchase.php).
+
 Run **PaintTool SAI Ver.2** on a Samsung tablet or phone with the **S Pen**, with **real pen
 pressure** and **touch gestures**: pinch to zoom, two fingers to move and rotate the canvas, taps for
 right click and the keyboard. Record a **timelapse of your canvas** too (experimental). Free and
 open source.
-
-> [!IMPORTANT]
-> **SAI Pen does not include PaintTool SAI or a SAI licence**, and it cannot unlock SAI without
-> one. Download SAI only from [SYSTEMAX's official site](https://www.systemax.jp/en/sai/devdept.html), and if you don't
-> have a licence yet, please support SYSTEMAX and [buy one](https://www.systemax.jp/en/sai/purchase/purchase.php).
 
 > [!TIP]
 > **Will it work on your tablet, phone or pen?** [Check it in a minute](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=en):

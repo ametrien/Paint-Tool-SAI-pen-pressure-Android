@@ -26,15 +26,16 @@
 > 翻訳と英語版で内容が異なる場合は、英語版が正しいものとしてお読みください。
 > ボタンや設定の名前は、SAI Pen の日本語の画面での名前に、英語の名前を（　）で添えています。
 
+> [!IMPORTANT]
+> **SAI Pen は、PaintTool SAI を Android で使えるようにする、ささやかな非公式の移植版です。
+> PaintTool SAI 本体も SAI のライセンスも含まれていません**。ライセンスなしで SAI のロックを解除することも
+> できません。ご自身の SAI と、SYSTEMAX で購入したライセンスをご用意ください。SAI は必ず [SYSTEMAX の公式サイト](https://www.systemax.jp/ja/sai/devdept.html)から
+> ダウンロードしてください。ライセンスをまだお持ちでない方は、ぜひ[正規のライセンスをご購入](https://www.systemax.jp/ja/sai/purchase/purchase.php)いただき、
+> SYSTEMAX を応援してください。
+
 **S Pen** 付きの Samsung のタブレットやスマホで **PaintTool SAI Ver.2** を動かします。**本物の筆圧**と
 **タッチジェスチャー**に対応しています：ピンチでズーム、2本指でキャンバスの移動と回転、タップで右クリックと
 キーボード。**キャンバスのタイムラプス**も録画できます（試験的な機能）。無料・オープンソースです。
-
-> [!IMPORTANT]
-> **SAI Pen には PaintTool SAI 本体も SAI のライセンスも含まれていません**。ライセンスなしで
-> SAI のロックを解除することもできません。SAI は必ず [SYSTEMAX の公式サイト](https://www.systemax.jp/ja/sai/devdept.html)から
-> ダウンロードしてください。ライセンスをまだお持ちでない方は、ぜひ[正規のライセンスをご購入](https://www.systemax.jp/ja/sai/purchase/purchase.php)いただき、
-> SYSTEMAX を応援してください。
 
 > [!TIP]
 > **お使いのタブレット・スマホ・ペンで動きますか？** [1分で確認できます](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=ja)：
