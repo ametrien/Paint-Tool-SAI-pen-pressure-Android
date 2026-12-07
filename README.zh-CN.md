@@ -630,7 +630,7 @@ Android 会挤压 SAI，它就会时不时卡一下。4 GB 能用但会卡顿，
 
 | 等级 | 处理器 | 设备举例 | 使用感受 |
 |---|---|---|---|
-| **很好** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 及更新，Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓，Galaxy S25 Ultra ✓ (?)，Galaxy Tab S9 / S9+ / S9 Ultra（不是 FE），Galaxy Tab S10+ / S10 Ultra，Galaxy Tab S11 ✓，Lenovo Legion Tab Gen 3 ✓，OnePlus Pad 2 | S26 Ultra：一切都很快 |
+| **很好** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 及更新，Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓，Galaxy S25 Ultra ✓ (?)，Galaxy Tab S9 / S9+ / S9 Ultra ✓（不是 FE），Galaxy Tab S10+ / S10 Ultra，Galaxy Tab S11 ✓，Lenovo Legion Tab Gen 3 ✓，OnePlus Pad 2 | S26 Ultra：一切都很快 |
 | **不错，重笔刷有一点延迟** | Snapdragon 8 Gen 1，8s Gen 3，870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓，Xiaomi Pad 7 Pro ✓，Xiaomi Pad 6 ✓，Wacom MovinkPad 14 ✓ | 能用，有轻微延迟 |
 | **中等，重笔刷会卡** | Exynos 1380 / 1580，Snapdragon 7 系列 | Galaxy Tab S9 FE / FE+ ✓，Galaxy Tab S10 FE / FE+，Xiaomi Pad 7（不是 Pro），Huawei MatePad 11.5 PaperMatte ✓ | 圆形笔刷没问题，带形状的笔刷快速画线时会卡 |
 | **慢** | Snapdragon 720G 及更慢，Helio，Unisoc | Galaxy Tab S6 Lite ✓，Ugee UT2 ✓ (Helio G99)，Galaxy Tab A 等入门平板 | 能用，但时不时会变慢，大画布和 4 GB 内存时更明显 |
@@ -1409,13 +1409,13 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 - **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（慢速线条会抖动，原因是平板自带的笔，不是 SAI）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab Plus Gen 2
-- **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6
 - **XP-Pen:** Magic Note Pad
 
-SAI 在以上所有设备上都能带笔压绘画（共 21 个型号，下表按厂商排序）。
+SAI 在以上所有设备上都能带笔压绘画（共 22 个型号，下表按厂商排序）。
 
 | 设备和笔 | Android | SAI 版本 | 结果 | 反馈 |
 |---|---|---|---|---|
@@ -1431,6 +1431,7 @@ SAI 在以上所有设备上都能带笔压绘画（共 21 个型号，下表按
 | Samsung Galaxy S24 Ultra, S Pen |  |  | 一切都非常流畅快速，SAI 加载很快，感觉就像在 Windows 上用 SAI。S Pen 的隔空操作也能用，很好玩 | 作者本人 |
 | Samsung Galaxy Tab S9 FE, S Pen 和 Wacom One 笔 |  |  | SAI 2 用两支笔都能带笔压绘画。用户说，有了触控手势，它比在 Surface 上用 SAI 还要方便 | [1](https://x.com/cynthia_koko/status/2125744279566061570) |
 | Samsung Galaxy Tab S9 FE+, S Pen |  | Preview.2026.07.02b | 能用。清晰度 1600、SAI 缩放 150% 时效果很好。速度日志 20 到 24 ms。异形笔刷在快速笔画时有延迟，圆形笔刷没有（SAI 自身绘制这类笔刷更吃力，已复现）。从 0.4.24 起蓝牙键盘可用，带 Shift 的快捷键也可以。第二位用户：切换应用后 SAI 会重启，直到在 Winlator 设置中勾选 *Enable Background Protection*（启用后台保护），之后布局和笔刷都保留了；6000 × 6000 的画布和矢量工具都运行流畅。从 0.4.35 起（SAI 只看到快速核心），以前有延迟的笔刷好用了很多（其中一位用户的反馈） | 用户 1：[1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swod9vn4ohx/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxiltaa3t38/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxrc9i8tzb5/)；用户 2：[1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19szjrilnas5d/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t06t824gqv9/) |
+| Samsung Galaxy Tab S9 Ultra |  |  | 能用 | [1](https://x.com/sansanohisama8/status/2129914786117042565) |
 | Samsung Galaxy Tab S8, S Pen (Snapdragon 8 Gen 1) |  | 64bit Alpha | 能用，有非常轻微的延迟。32bit 的 SAI 在添加授权后崩溃了 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t14tbgwe9kx/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t1papotytqb/) |
 | Samsung Galaxy Tab S8 Ultra |  | Preview.2026.07.02b | 能用 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t33xaqqyj9e/) |
 | Samsung Galaxy S25 Ultra (?)（一部手机；很可能是 Ultra，即带 S Pen 的那款） |  | 2024 版，之后是最新版 | 能用。用 SAI 自己的 *save tool settings*（保存工具设置）按钮保存后，笔刷设置会保留。作品在 Documents/SAI Drawings 中找到。蓝牙键盘可用，快捷键也可以；透视工具需要 Ctrl，所以需要键盘。APK 无法直接在手机上安装，是通过电脑安装的 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sx40z5pvegy/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxoy0rei2o2/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxxynt6o4qr/) |

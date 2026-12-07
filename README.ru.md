@@ -728,7 +728,7 @@ Android поджимает SAI, и она время от времени под�
 
 | Уровень | Процессоры | Устройства, например | Как это ощущается |
 |---|---|---|---|
-| **Отлично** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite и новее, Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓, Galaxy S25 Ultra ✓ (?), Galaxy Tab S9 / S9+ / S9 Ultra (не FE), Galaxy Tab S10+ / S10 Ultra, Galaxy Tab S11 ✓, Lenovo Legion Tab Gen 3 ✓, OnePlus Pad 2 | S26 Ultra: всё быстро |
+| **Отлично** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite и новее, Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓, Galaxy S25 Ultra ✓ (?), Galaxy Tab S9 / S9+ / S9 Ultra ✓ (не FE), Galaxy Tab S10+ / S10 Ultra, Galaxy Tab S11 ✓, Lenovo Legion Tab Gen 3 ✓, OnePlus Pad 2 | S26 Ultra: всё быстро |
 | **Хорошо, небольшая задержка на тяжёлых кистях** | Snapdragon 8 Gen 1, 8s Gen 3, 870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓, Xiaomi Pad 7 Pro ✓, Xiaomi Pad 6 ✓, Wacom MovinkPad 14 ✓ | работает, лёгкая задержка |
 | **Средне, тяжёлые кисти тормозят** | Exynos 1380 / 1580, Snapdragon серии 7 | Galaxy Tab S9 FE / FE+ ✓, Galaxy Tab S10 FE / FE+, Xiaomi Pad 7 (не Pro), Huawei MatePad 11.5 PaperMatte ✓ | круглая кисть в порядке, кисти с формой тормозят на быстрых штрихах |
 | **Медленно** | Snapdragon 720G и медленнее, Helio, Unisoc | Galaxy Tab S6 Lite ✓, Ugee UT2 ✓ (Helio G99), бюджетные планшеты вроде Galaxy Tab A | работает, но время от времени замедляется, сильнее на больших холстах и с 4 GB |
@@ -1515,13 +1515,13 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 - **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11 (медленные линии дрожат из-за собственного пера планшета, а не из-за SAI)
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab Plus Gen 2
-- **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6
 - **XP-Pen:** Magic Note Pad
 
-SAI рисует с нажимом на всех этих устройствах (21 модель, ниже по производителям).
+SAI рисует с нажимом на всех этих устройствах (22 модели, ниже по производителям).
 
 | Устройство и перо | Android | Сборка SAI | Результат | Отзывы |
 |---|---|---|---|---|
@@ -1537,6 +1537,7 @@ SAI рисует с нажимом на всех этих устройствах
 | Samsung Galaxy S24 Ultra, S Pen |  |  | всё работает очень плавно и быстро, SAI загружается очень быстро, ощущается как SAI на Windows. Работают и Air actions у S Pen, это забавно | от автора |
 | Samsung Galaxy Tab S9 FE, S Pen и перо Wacom One |  |  | SAI 2 рисует с нажимом обоими перьями. По словам пользователя, благодаря жестам на сенсоре здесь можно больше, чем в SAI на Surface | [1](https://x.com/cynthia_koko/status/2125744279566061570) |
 | Samsung Galaxy Tab S9 FE+, S Pen |  | Preview.2026.07.02b | работает. Чёткость 1600 с масштабом SAI 150% выглядит хорошо. Журнал скорости: от 20 до 24 мс. Фигурные кисти отстают на быстрых штрихах, круглая нет (SAI сам рисует такие кисти тяжелее, воспроизведено). Bluetooth-клавиатура работает с 0.4.24, сочетания с Shift тоже. Второй пользователь: SAI перезапускался после переключения приложений, пока в настройках Winlator не отметили *Enable Background Protection*; после этого раскладка и кисти сохранялись; холст 6000 × 6000 и векторные инструменты работают плавно. С 0.4.35 (SAI видит только быстрые ядра) кисти, которые раньше отставали, работают гораздо лучше, по словам одного из пользователей | пользователь 1: [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swod9vn4ohx/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxiltaa3t38/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxrc9i8tzb5/); пользователь 2: [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19szjrilnas5d/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t06t824gqv9/) |
+| Samsung Galaxy Tab S9 Ultra |  |  | работает | [1](https://x.com/sansanohisama8/status/2129914786117042565) |
 | Samsung Galaxy Tab S8, S Pen (Snapdragon 8 Gen 1) |  | 64bit Alpha | работает, с очень небольшой задержкой. 32-битный SAI падал после добавления лицензии | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t14tbgwe9kx/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t1papotytqb/) |
 | Samsung Galaxy Tab S8 Ultra |  | Preview.2026.07.02b | работает | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t33xaqqyj9e/) |
 | Samsung Galaxy S25 Ultra (?) (телефон; вероятно, Ultra, та модель, что с S Pen) |  | сборка 2024 года, потом самая новая | работает. Настройки кистей сохраняются, если сохранить их собственной кнопкой SAI *save tool settings*. Рисунки нашлись в Documents/SAI Drawings. Bluetooth-клавиатура работает, сочетания клавиш тоже; инструментам перспективы нужен Ctrl, то есть клавиатура. APK не установился прямо на телефоне, его установили с компьютера | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sx40z5pvegy/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxoy0rei2o2/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxxynt6o4qr/) |

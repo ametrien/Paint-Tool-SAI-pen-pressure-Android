@@ -688,7 +688,7 @@ SAI はおそらく約10秒で起動します。あくまで大まかな目安�
 
 | レベル | プロセッサー | 端末の例 | 使い心地 |
 |---|---|---|---|
-| **快適** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 以降、Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓、Galaxy S25 Ultra ✓ (?)、Galaxy Tab S9 / S9+ / S9 Ultra（FE 以外）、Galaxy Tab S10+ / S10 Ultra、Galaxy Tab S11 ✓、Lenovo Legion Tab Gen 3 ✓、OnePlus Pad 2 | S26 Ultra：すべてが速い |
+| **快適** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 以降、Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓、Galaxy S25 Ultra ✓ (?)、Galaxy Tab S9 / S9+ / S9 Ultra ✓（FE 以外）、Galaxy Tab S10+ / S10 Ultra、Galaxy Tab S11 ✓、Lenovo Legion Tab Gen 3 ✓、OnePlus Pad 2 | S26 Ultra：すべてが速い |
 | **良好、重いブラシで少し遅延** | Snapdragon 8 Gen 1、8s Gen 3、870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓、Xiaomi Pad 7 Pro ✓、Xiaomi Pad 6 ✓、Wacom MovinkPad 14 ✓ | 動く、わずかに遅延あり |
 | **普通、重いブラシで遅延** | Exynos 1380 / 1580、Snapdragon 7 シリーズ | Galaxy Tab S9 FE / FE+ ✓、Galaxy Tab S10 FE / FE+、Xiaomi Pad 7（Pro 以外）、Huawei MatePad 11.5 PaperMatte ✓ | 丸いブラシは問題なし、形のあるブラシは速いストロークで遅れる |
 | **遅い** | Snapdragon 720G 以下、Helio、Unisoc | Galaxy Tab S6 Lite ✓、Ugee UT2 ✓（Helio G99）、Galaxy Tab A などの格安タブレット | 動くが、ときどき遅くなる。大きなキャンバスや 4 GB ではさらに |
@@ -1468,13 +1468,13 @@ Precision Pen、OnePlus Stylo、Honor と Huawei のペン）、対応タブレ�
 - **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（ゆっくり引いた線が揺れるのは SAI ではなく、タブレット自体のペンが原因です）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab Plus Gen 2
-- **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6
 - **XP-Pen:** Magic Note Pad
 
-どの端末でも SAI は筆圧付きで描けます（21 機種、下の表はメーカー順です）。
+どの端末でも SAI は筆圧付きで描けます（22 機種、下の表はメーカー順です）。
 
 | 端末とペン | Android | SAI のビルド | 結果 | 報告 |
 |---|---|---|---|---|
@@ -1490,6 +1490,7 @@ Precision Pen、OnePlus Stylo、Honor と Huawei のペン）、対応タブレ�
 | Samsung Galaxy S24 Ultra, S Pen |  |  | すべてとても滑らかで速く動き、SAI の読み込みもとても速く、Windows の SAI とまったく同じ感覚です。S Pen のエアアクションも使えて楽しいです | 作者 |
 | Samsung Galaxy Tab S9 FE, S Pen と Wacom One のペン |  |  | SAI 2 はどちらのペンでも筆圧付きで描けます。ユーザーさんによると、タッチジェスチャーのおかげで Surface の SAI よりもできることが多いそうです | [1](https://x.com/cynthia_koko/status/2125744279566061570) |
 | Samsung Galaxy Tab S9 FE+, S Pen |  | Preview.2026.07.02b | 動作します。精細さ 1600 と SAI の拡大率 150% できれいに見えます。速度ログは 20〜24 ms。形のあるブラシは速いストロークで遅延しますが、丸ブラシは遅延しません（SAI 自体のブラシ描画が重いためで、再現済み）。Bluetooth キーボードは 0.4.24 から動作し、Shift を使うショートカットも使えます。2 人目のユーザーさん：アプリを切り替えると SAI が再起動していましたが、Winlator の設定で *Enable Background Protection* にチェックを入れると、レイアウトとブラシが保たれるようになりました。6000 × 6000 のキャンバスとベクターツールも滑らかに動きます。0.4.35 から（SAI には高速コアだけが見える）、以前遅延していたブラシがずっと良くなった、とそのうちの 1 人が報告しています | ユーザー1：[1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swod9vn4ohx/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxiltaa3t38/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxrc9i8tzb5/)；ユーザー2：[1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19szjrilnas5d/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t06t824gqv9/) |
+| Samsung Galaxy Tab S9 Ultra |  |  | 動作します | [1](https://x.com/sansanohisama8/status/2129914786117042565) |
 | Samsung Galaxy Tab S8, S Pen (Snapdragon 8 Gen 1) |  | 64bit Alpha | 動作しますが、ごくわずかに遅延があります。32bit の SAI はライセンスを追加した後にクラッシュしました | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t14tbgwe9kx/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t1papotytqb/) |
 | Samsung Galaxy Tab S8 Ultra |  | Preview.2026.07.02b | 動作します | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t33xaqqyj9e/) |
 | Samsung Galaxy S25 Ultra (?)（スマホ。S Pen 付きなので、おそらく Ultra） |  | 2024 年のビルド、その後最新版 | 動作します。ブラシの設定は、SAI 自体の *save tool settings* ボタンで保存すれば残ります。絵は Documents/SAI Drawings にありました。Bluetooth キーボードもショートカットも使えます。パースツールには Ctrl が必要なので、キーボードが要ります。APK はスマホに直接インストールできず、パソコンからインストールしました | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sx40z5pvegy/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxoy0rei2o2/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxxynt6o4qr/) |
