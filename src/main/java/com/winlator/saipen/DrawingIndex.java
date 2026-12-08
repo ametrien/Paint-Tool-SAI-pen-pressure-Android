@@ -167,29 +167,50 @@ public final class DrawingIndex {
         return best;
     }
 
+    /** Past the time a timelapse's video was made, a file may still count
+     *  as saved in its session: file times are coarse on some storage. */
+    static final long LOOK_GRACE_MS = 2 * 60_000;
+
     /**
      * The second link between a drawing and its timelapse, by look, for when
      * the names no longer agree: the drawing was renamed (in SAI or a file
      * manager), or a new canvas was saved under a name nothing saw. A
      * timelapse that no drawing claims by name ("orphan") goes to the
      * unclaimed drawing whose picture looks like the timelapse's last frame
-     * (SavedAsMatch, the same test as "The same drawing?"), saved no earlier
-     * than a minute before the timelapse began. Each drawing at most once.
-     * `look` reads a drawing's picture; only called for possible pairs.
+     * (SavedAsMatch, the same test as "The same drawing?"), saved while one
+     * of the timelapse's sessions could have been saving it: no earlier than
+     * a minute before that session began, and no later than its video was
+     * made (`madeAt`, ms, 0 if unknown; the video is made once SAI has
+     * closed, so every save of the session is before it). Each drawing at
+     * most once. `look` reads a drawing's picture; only called for possible
+     * pairs.
+     *
+     * THE TRAP (owner, 2026-12-08: "I put a new file into SAI Drawings folder
+     * and it got attached to a timelapse that has nothing to do with it"):
+     * SavedAsMatch is lenient because its candidates are meant to be only
+     * the files saved in that session. Without the upper bound every file put
+     * into the folder later was a candidate for every orphan, an unsaved
+     * NewCanvas above all, and any sketch on white paper looks enough alike.
+     * The link also renames the timelapse after the file, so it stuck.
+     * A session whose video time is unknown vouches for no file.
      */
     public static java.util.Map<Drawing, Entry> linkByLook(List<Entry> unclaimed, List<Drawing> orphans,
-                                                           java.util.function.Function<Entry, DrawingLibrary.Signature> look) {
+                                                           java.util.function.Function<Entry, DrawingLibrary.Signature> look,
+                                                           java.util.function.ToLongBiFunction<Drawing, DrawingLibrary.Piece> madeAt) {
         java.util.Map<Drawing, Entry> out = new java.util.LinkedHashMap<>();
         java.util.Map<Entry, DrawingLibrary.Signature> seen = new java.util.HashMap<>();
         java.util.Set<Entry> taken = new java.util.HashSet<>();
         for (Drawing d : orphans) {
             if (d.pieces.isEmpty()) continue;
-            long began = Long.MAX_VALUE;
-            for (DrawingLibrary.Piece p : d.pieces) began = Math.min(began, p.startedAt);
+            long[] began = new long[d.pieces.size()], made = new long[began.length];
+            for (int i = 0; i < began.length; i++) {
+                began[i] = d.pieces.get(i).startedAt;
+                made[i] = madeAt.applyAsLong(d, d.pieces.get(i));
+            }
             List<SavedAsMatch.Candidate> cands = new ArrayList<>();
             java.util.Map<String, Entry> byKey = new java.util.HashMap<>();
             for (Entry e : unclaimed) {
-                if (taken.contains(e) || e.modified < began - 60_000) continue;
+                if (taken.contains(e) || !savedDuring(e.modified, began, made)) continue;
                 DrawingLibrary.Signature sig = seen.containsKey(e) ? seen.get(e) : look.apply(e);
                 seen.put(e, sig);
                 if (sig == null) continue;
@@ -205,6 +226,16 @@ public final class DrawingIndex {
             }
         }
         return out;
+    }
+
+    /** Whether a file last written at `modified` can have been saved by one
+     *  of the sessions that began at `began[i]` and whose video was made at
+     *  `made[i]` (0: unknown, that session vouches for nothing). */
+    static boolean savedDuring(long modified, long[] began, long[] made) {
+        for (int i = 0; i < began.length; i++) {
+            if (made[i] > 0 && modified >= began[i] - 60_000 && modified <= made[i] + LOOK_GRACE_MS) return true;
+        }
+        return false;
     }
 
     /**

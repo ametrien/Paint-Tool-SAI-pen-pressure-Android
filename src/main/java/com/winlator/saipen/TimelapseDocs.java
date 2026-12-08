@@ -49,6 +49,16 @@ public final class TimelapseDocs {
             return openedFrom.isEmpty() && savedTo.isEmpty();
         }
 
+        /** Whether it may have been saved under a name nothing recorded, so
+         *  that finding its file by look (TimelapseVideo.savedByLook) is
+         *  worth a try: only when documents.txt says nothing for its SAI
+         *  start. With a record, a document with no save in it was never
+         *  saved, and any file that looks like it is someone else's
+         *  (owner, 2026-12-08: a new file got an unrelated timelapse). */
+        public boolean mayHaveBeenSavedUnseen() {
+            return !known;
+        }
+
         /** The name the drawing goes by: the last file saved to, else the
          *  one opened, without folder or extension; "" if neither. */
         public String title() {

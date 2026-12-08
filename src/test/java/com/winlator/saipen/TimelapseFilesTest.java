@@ -172,6 +172,19 @@ public class TimelapseFilesTest {
     }
 
     @Test
+    public void aCanvasNeverSavedIsNotLookedForByLook() throws IOException {
+        /* owner, 2026-12-08: NewCanvas1 was never saved; a file that looks
+           like it must not become "what it was saved as" */
+        File s = session("start\t1000\n4000\tabc\tsave\tD:\\n.sai2\tn\n");
+        TimelapseDocs.Doc neverSaved = TimelapseDocs.of(s, 0xdef, 2000);
+        assertTrue(neverSaved.known);
+        assertFalse(neverSaved.mayHaveBeenSavedUnseen());
+        assertFalse("saved, and the record says where", TimelapseDocs.of(s, 0xabc, 2000).mayHaveBeenSavedUnseen());
+        assertTrue("no record for its SAI start: may be anything",
+                   TimelapseDocs.of(tmp.newFolder(), 0xabc, 2000).mayHaveBeenSavedUnseen());
+    }
+
+    @Test
     public void anotherSaiStartsFileSaysNothing() throws IOException {      /* B8 */
         File s = session("start\t50000\n60000\tabc\topen\tD:\\a.sai2\ta\n");
         TimelapseDocs.Doc d = TimelapseDocs.of(s, 0xabc, 2000);

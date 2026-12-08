@@ -238,8 +238,9 @@ public final class TimelapseVideo {
                       + ", saved to " + (files.savedTo.isEmpty() ? "(nothing)" : String.join(", ", files.savedTo)));
             else if (!files.known)
                 Log.i(TAG, "timelapse: " + name + ": no record of its files for this SAI start, matched by name and look");
-            if (DrawingLibrary.isDefaultTitle(title)) {
-                /* saved under a name no frame saw: the file that looks like the end */
+            if (DrawingLibrary.isDefaultTitle(title) && files.mayHaveBeenSavedUnseen()) {
+                /* saved under a name no frame saw: the file that looks like the end
+                   (not when documents.txt saw this SAI start: then it was never saved) */
                 String saved = savedByLook(closing, startOf(s));
                 if (saved != null) {
                     Log.i(TAG, "timelapse: " + title + " was saved as " + saved + " (by how it looks)");

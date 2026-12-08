@@ -176,7 +176,7 @@ final class DrawingsDialog {
             byLook = DrawingIndex.linkByLook(unclaimed, orphans, e -> {
                 try { return TimelapseVideo.lookOf(e.file); }
                 catch (Throwable t) { return null; }
-            });
+            }, DrawingsDialog::videoMadeAt);
         }
         catch (RuntimeException e) {
             Log.w(TAG, "drawings: matching timelapses by look", e);
@@ -199,6 +199,17 @@ final class DrawingsDialog {
             Log.w(TAG, "drawings: saving a link found by look", x);
         }
         return v;
+    }
+
+    /** When one session's video of a timelapse was made (ms), 0 if unknown:
+     *  session videos keep the time they were made (moved, never rewritten);
+     *  for the last session, else the still written with it. SAI had closed
+     *  by then, so no file that session saved is newer (DrawingIndex.linkByLook). */
+    static long videoMadeAt(Drawing d, DrawingLibrary.Piece p) {
+        long t = TimelapseShelf.pieceFile(d, p).lastModified();
+        List<DrawingLibrary.Piece> order = d.ordered();
+        if (t <= 0 && !order.isEmpty() && order.get(order.size() - 1) == p) t = TimelapseShelf.still(d).lastModified();
+        return t;
     }
 
     private void timelapsesChanged() { run(io, () -> {
