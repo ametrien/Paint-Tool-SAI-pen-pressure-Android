@@ -268,10 +268,9 @@ public final class PadKeyboard {
      *  with that keyboard's own key; Android lets no app switch it. */
     private static void tabletKeyboard(Activity a) {
         View pad = find(a.getWindow().getDecorView(), com.winlator.widget.TouchpadView.class);
-        if (pad != null) {
-            pad.setFocusableInTouchMode(true);
-            pad.requestFocus();
-        }
+        /* the touchpad is a text field only while the keyboard is wanted
+         * (TouchpadView.startTyping) */
+        if (pad instanceof com.winlator.widget.TouchpadView) ((com.winlator.widget.TouchpadView) pad).startTyping();
         if (a instanceof androidx.appcompat.app.AppCompatActivity)
             com.winlator.core.AppUtils.showKeyboard((androidx.appcompat.app.AppCompatActivity) a);
     }

@@ -45,6 +45,9 @@ public final class StartupCover {
     public static final boolean FADE_BY_DEFAULT = true;
     /* the words and the bar go first, then the grey melts into SAI */
     private static final long FADE_CONTENT_MS = 300, FADE_MS = 900, FADE_DELAY_MS = 150;
+    /** After the fade should have ended, the cover is taken away by this
+     *  time at the latest, ended or not (fadeAway). */
+    private static final long COVER_GONE_LATEST_MS = 1000;
     static final int TEXT = Color.rgb(0xEE, 0xEE, 0xEE);
     static final int TEXT_DIM = Color.rgb(0xAA, 0xAA, 0xAA);
 
@@ -251,6 +254,20 @@ public final class StartupCover {
      *  first, then the grey itself, slowly, so SAI seems to come out of it.
      *  The closing cover fades into SAI Pen's screen the same way (CloseFade). */
     static void fadeAway(FrameLayout root, View cover) {
+        /* what is under it is ready (SAI, or SAI Pen's screen for the closing
+         * cover): from now on the cover lets every touch through to it, while
+         * it still fades. Before, it went on taking the touches until
+         * the animation said it had ended, and a Galaxy Tab S11 on One UI 9
+         * (issue #14) had SAI's cursor follow the pen while no tap ever
+         * clicked, as if an invisible cover had stayed. */
+        cover.setClickable(false);
+        /* and it goes even if the animation never says it has ended */
+        root.postDelayed(() -> {
+            if (cover.getParent() != null) {
+                Log.i(TAG, "cover removed without the end of its fade");
+                root.removeView(cover);
+            }
+        }, FADE_DELAY_MS + FADE_MS + COVER_GONE_LATEST_MS);
         if (cover instanceof ViewGroup) {
             ViewGroup g = (ViewGroup) cover;
             for (int i = 0; i < g.getChildCount(); i++)

@@ -545,6 +545,7 @@
     <string name="saipen_whats_new_title">SAI Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 SAI Pen”。</string>
     <string-array name="saipen_whats_new">
+        <item>测试版：如果用笔或手指点击在 SAI 里不再起作用（例如更新 One UI 之后），或者在数位屏上笔没有反应，请告诉我现在 SAI 是否有反应。</item>
         <item>测试版：记录双指缩放、滚动和旋转在你的平板上运行得怎样。打开 SAI，用会卡的方式放大缩小几次，关闭 SAI，然后在这里：“更多”>“报告问题”>“复制”。请把这段文字发给我。</item>
         <item>如果每一笔开头都有一个与笔刷同样大小的灰点：笔 → 笔压 → 更多 → 笔画开始等待。一点一点调高，直到灰点消失。</item>
     </string-array>
