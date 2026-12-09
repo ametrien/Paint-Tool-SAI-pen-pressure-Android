@@ -1565,7 +1565,7 @@ And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-i
 
 ### Not made for it, but it works
 
-I never meant SAI Pen to work on a VR headset, but it seems it does: a user tried it out of curiosity, and SAI draws there with pressure. Please don't treat it as a recommendation to try it on a VR headset.
+I never meant SAI Pen to work on a VR headset, but it seems it does: a user tried it out of curiosity, and SAI draws there with pressure. It makes sense in hindsight: the Quest 3 runs Android underneath (Meta's Horizon OS) and has the same kind of ARM processor as Android tablets (a Snapdragon XR2 Gen 2), so SAI Pen installs and runs there like on a tablet, and a pen tablet plugged in by USB passes its pressure to Android the usual way. Please don't treat it as a recommendation to try it on a VR headset.
 
 | Device and pen | Android | SAI build | Result | Reports |
 |---|---|---|---|---|
