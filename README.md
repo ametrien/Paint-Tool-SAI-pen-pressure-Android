@@ -32,8 +32,8 @@ right click and the keyboard. Record a **timelapse of your canvas** too (experim
 open source.
 
 > [!WARNING]
-> **No guarantees that it will work for you.** SAI Pen is made by one person, for one tablet on
-> one version of Android. **Please don't buy an Android tablet or phone just to use SAI Pen.**
+> **No guarantees that it will work for you.** SAI Pen is made by one person, on two Samsung
+> devices with an S Pen: a Galaxy Tab S6 Lite and a Galaxy S26 Ultra (a phone). **Please don't buy an Android tablet or phone just to use SAI Pen.**
 > Even if it works for other people, even on the same device, it may not work for you. And
 > depending on your device, it can be slow.
 
@@ -723,7 +723,7 @@ change it a bit. The same single-core speed also decides how smoothly you draw: 
 <summary><a id="which-device-should-i-use-so-that-sai-doesnt-lag"></a><b>Which device should I use so that SAI doesn't lag?</b></summary>
 
 **Please don't buy a device just for SAI Pen.** Nothing here is a promise: SAI Pen is made by
-one person on one tablet, and even a device that works for others may not work, or may be slow,
+one person on two Samsung devices, and even a device that works for others may not work, or may be slow,
 for you.
 
 This is a rough guide, not a benchmark. It comes mostly from how SAI Pen works, plus a few
@@ -1521,16 +1521,19 @@ how it went.
 
 ## Tested on
 
+I make and test SAI Pen on two devices of my own, both with Samsung's own S Pen: a **Galaxy Tab S6 Lite (2022)** and a **Galaxy S26 Ultra** (a phone). A bug that shows only on other devices is hard for me to reproduce, so for now Samsung tablets and phones with an S Pen are the most tested and have the fewest known bugs. Everything else below comes from people who tried it on their own devices.
+
 - **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S, MatePad 12 X (2025) (dots where strokes start)
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11 (slow lines wobble because of the tablet's own pen, not SAI)
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab Plus Gen 2
+- **NEC:** LAVIE Tab EX (the pen not reported yet)
 - **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad (the pen does nothing in SAI)
 
-SAI draws with pressure on all of them but one (24 models, sorted by company below): on the XP-Pen Magic Drawing Pad the pen does nothing in SAI so far.
+Of these 25 models (sorted by company below), SAI draws with pressure on 23. On the XP-Pen Magic Drawing Pad the pen does nothing in SAI so far, and the NEC LAVIE Tab EX report says SAI runs but not yet how the pen does.
 
 And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-it-but-it-works)).
 
@@ -1543,6 +1546,7 @@ And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-i
 | Huion Kamvas Slate 11 |  |  | works, with some input lag. SAI Pen found the downloaded SAI by itself, and the user's own brushes were added fine. Slow lines wobble a lot: the user says this is the tablet itself and its pen, not SAI | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4pkpibg3cz/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tfkrglkouf6/) |
 | Lenovo Legion Tab Gen 3, Lenovo Precision Pen 2 (active) |  |  | works, no issues so far. The same licence works on both Lenovo tablets; the PC's texture files were easy to add | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | Lenovo Yoga Tab Plus Gen 2, Lenovo Precision Pen 3 (active) |  |  | works, no issues so far (same user as the Legion Tab Gen 3) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
+| NEC LAVIE Tab EX |  |  | SAI 2 runs, and the licence was activated. The report doesn't mention the pen or pressure yet | [1](https://x.com/kagamin/status/2130462039604900183) |
 | Samsung Galaxy Tab S6 Lite (2022), SM-P613, S Pen | 14 | Alpha.2026.10.19 | pen, pressure, gestures, saving with a licence, timelapse: work. Works but feels a little slow (Snapdragon 720G, 4 GB) | the author's |
 | Samsung Galaxy S26 Ultra, S Pen |  | Alpha.2026.10.19 | without a licence: SAI found by itself, starts, the pen draws with pressure. Looks good at sharpness 1080 and 200% scaling | the author's |
 | Samsung Galaxy S26 Ultra, Wacom Intuos (USB) |  | Alpha.2026.10.19 | draws with pressure once *Capture pointer on external mouse* is unticked in Winlator settings (before that the pen did nothing). Only a corner of the pad, about a fifth of it, covers the whole screen: Android does this on the whole phone, not only in SAI | the author's |

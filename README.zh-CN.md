@@ -23,7 +23,7 @@
 免费、开源。
 
 > [!WARNING]
-> **不保证能在您的设备上运行。** SAI Pen 由一个人开发，只针对一台平板和一个 Android 版本。
+> **不保证能在您的设备上运行。** SAI Pen 由一个人在两台带 S Pen 的三星设备上开发：Galaxy Tab S6 Lite 和 Galaxy S26 Ultra 手机。
 > **请不要只为了使用 SAI Pen 而购买安卓平板或手机。** 即使别人能用，哪怕是同一款设备，您那里也不一定能用。
 > 另外，根据设备不同，运行可能会很慢。
 
@@ -624,7 +624,7 @@ SAI 打开需要多长时间，主要取决于处理器。从点 **Start SAI**�
 <details>
 <summary><a id="which-device-should-i-use-so-that-sai-doesnt-lag"></a><b>用哪台设备 SAI 才不卡？</b></summary>
 
-**请不要只为了 SAI Pen 而购买设备。** 这里写的都不是承诺：SAI Pen 由一个人在一台平板上开发，
+**请不要只为了 SAI Pen 而购买设备。** 这里写的都不是承诺：SAI Pen 由一个人在两台三星设备上开发，
 别人能用的设备，到您手上也可能用不了或者很慢。
 
 这是粗略的参考，不是跑分。它主要来自 SAI Pen 的工作原理，再加上少数几个人的
@@ -1414,16 +1414,19 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 
 ## 已测试的设备
 
+我在自己的两台设备上开发和测试 SAI Pen，都配有三星原装 S Pen：**Galaxy Tab S6 Lite (2022)** 和 **Galaxy S26 Ultra**（手机）。只在其他设备上出现的问题我很难复现，所以目前带 S Pen 的三星平板和手机测试得最多，已知的问题也最少。下面其余的结果来自在自己设备上试用过的用户。
+
 - **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（慢速线条会抖动，原因是平板自带的笔，不是 SAI）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab Plus Gen 2
+- **NEC:** LAVIE Tab EX（还没有关于笔的反馈）
 - **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6
 - **XP-Pen:** Magic Note Pad
 
-SAI 在以上所有设备上都能带笔压绘画（共 22 个型号，下表按厂商排序）。
+SAI 能在以上所有设备上运行（共 23 个型号，下表按厂商排序），除 NEC LAVIE Tab EX 外都能带笔压绘画：那份反馈里还没有提到笔。
 
 | 设备和笔 | Android | SAI 版本 | 结果 | 反馈 |
 |---|---|---|---|---|
@@ -1433,6 +1436,7 @@ SAI 在以上所有设备上都能带笔压绘画（共 22 个型号，下表按
 | Huion Kamvas Slate 11 |  |  | 能用，有一些输入延迟。SAI Pen 自己找到了下载好的 SAI，用户自己的笔刷也顺利添加。慢速线条抖动很明显：用户说这是平板本身和它的笔的问题，不是 SAI | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4pkpibg3cz/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tfkrglkouf6/) |
 | Lenovo Legion Tab Gen 3, Lenovo Precision Pen 2（主动笔） |  |  | 能用，目前没有问题。同一个授权在两台 Lenovo 平板上都能用；电脑上的纹理文件很容易添加 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | Lenovo Yoga Tab Plus Gen 2, Lenovo Precision Pen 3（主动笔） |  |  | 能用，目前没有问题（与 Legion Tab Gen 3 是同一位用户） | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
+| NEC LAVIE Tab EX |  |  | SAI 2 能运行，许可证也激活成功了。反馈里还没有提到笔和压感 | [1](https://x.com/kagamin/status/2130462039604900183) |
 | Samsung Galaxy Tab S6 Lite (2022), SM-P613, S Pen | 14 | Alpha.2026.10.19 | 笔、笔压、手势、带授权保存、延时视频：都正常。能用，但感觉有点慢（Snapdragon 720G，4 GB） | 作者本人 |
 | Samsung Galaxy S26 Ultra, S Pen |  | Alpha.2026.10.19 | 未添加授权：自动找到 SAI，能启动，笔能带笔压绘画。清晰度 1080、缩放 200% 时效果很好 | 作者本人 |
 | Samsung Galaxy S26 Ultra, Wacom Intuos (USB) |  | Alpha.2026.10.19 | 在 Winlator 设置中取消勾选 *Capture pointer on external mouse*（捕获外接鼠标指针）后，可以带笔压绘画（在此之前笔没有任何反应）。只有数位板的一个角，大约五分之一的面积，对应整个屏幕：这是 Android 在整部手机上的行为，不只是在 SAI 中 | 作者本人 |

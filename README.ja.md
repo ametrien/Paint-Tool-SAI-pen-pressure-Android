@@ -38,7 +38,7 @@
 キーボード。**キャンバスのタイムラプス**も録画できます（試験的な機能）。無料・オープンソースです。
 
 > [!WARNING]
-> **お使いの端末で動く保証はありません。** SAI Pen は一人で、1台のタブレットと1つの Android バージョンで作っています。
+> **お使いの端末で動く保証はありません。** SAI Pen は一人で、S Pen 付きの Samsung 端末2台（Galaxy Tab S6 Lite とスマホの Galaxy S26 Ultra）で作っています。
 > **SAI Pen を使うためだけに Android のタブレットやスマホを購入しないでください。**
 > ほかの方の端末で、たとえ同じ機種で動いたとしても、お使いの端末で動くとは限りません。
 > また、端末によっては動作が遅くなることがあります。
@@ -683,7 +683,7 @@ SAI はおそらく約10秒で起動します。あくまで大まかな目安�
 <summary><a id="which-device-should-i-use-so-that-sai-doesnt-lag"></a><b>SAI を遅延なく使うには、どの端末がいいですか？</b></summary>
 
 **SAI Pen のためだけに端末を購入しないでください。** ここに書いてあることは保証ではありません。SAI Pen は一人で
-1台のタブレットで作っており、ほかの方の端末で動いた機種でも、お使いの端末では動かない、または遅いことがあります。
+Samsung 端末2台で作っており、ほかの方の端末で動いた機種でも、お使いの端末では動かない、または遅いことがあります。
 
 これは大まかな目安で、ベンチマークではありません。主に SAI Pen の仕組みと、少数の方からのいくつかの報告
 （[テスト済みの端末](#動作確認済みの端末)）に基づいているので、あくまで推測としてお読みください。
@@ -1474,16 +1474,19 @@ Precision Pen、OnePlus Stylo、Honor と Huawei のペン）、対応タブレ�
 
 ## 動作確認済みの端末
 
+SAI Pen は、純正の S Pen が付いた自分の端末2台、**Galaxy Tab S6 Lite (2022)** と **Galaxy S26 Ultra**（スマホ）で作り、テストしています。ほかの端末でだけ出る不具合は手元で再現するのが難しいため、今のところ S Pen 付きの Samsung のタブレットとスマホがいちばん多くテストされていて、わかっている不具合もいちばん少ないです。下のそれ以外の結果は、ご自分の端末で試した方が教えてくれたものです。
+
 - **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（ゆっくり引いた線が揺れるのは SAI ではなく、タブレット自体のペンが原因です）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab Plus Gen 2
+- **NEC:** LAVIE Tab EX（ペンについてはまだ報告がありません）
 - **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6
 - **XP-Pen:** Magic Note Pad
 
-どの端末でも SAI は筆圧付きで描けます（22 機種、下の表はメーカー順です）。
+SAI はこの 23 機種で動作します（下の表はメーカー順です）。NEC LAVIE Tab EX はペンについてまだ報告がありませんが、それ以外の端末では筆圧付きで描けます。
 
 | 端末とペン | Android | SAI のビルド | 結果 | 報告 |
 |---|---|---|---|---|
@@ -1493,6 +1496,7 @@ Precision Pen、OnePlus Stylo、Honor と Huawei のペン）、対応タブレ�
 | Huion Kamvas Slate 11 |  |  | 動作しますが、入力に少し遅延があります。SAI Pen はダウンロードした SAI を自動で見つけ、ユーザーさん自身のブラシも問題なく追加できました。ゆっくり引いた線が大きく揺れますが、ユーザーさんによると SAI ではなくタブレット自体とそのペンが原因です | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4pkpibg3cz/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tfkrglkouf6/) |
 | Lenovo Legion Tab Gen 3, Lenovo Precision Pen 2 (active) |  |  | 動作します。今のところ問題なし。同じライセンスが 2 台の Lenovo タブレットの両方で使えます。PC のテクスチャファイルも簡単に追加できました | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | Lenovo Yoga Tab Plus Gen 2, Lenovo Precision Pen 3 (active) |  |  | 動作します。今のところ問題なし（Legion Tab Gen 3 と同じユーザーさん） | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
+| NEC LAVIE Tab EX |  |  | SAI 2 が動作し、ライセンスの認証もできました。ペンと筆圧についてはまだ報告にありません | [1](https://x.com/kagamin/status/2130462039604900183) |
 | Samsung Galaxy Tab S6 Lite (2022), SM-P613, S Pen | 14 | Alpha.2026.10.19 | ペン、筆圧、ジェスチャー、ライセンスありでの保存、タイムラプス：動作します。動きますが、少し遅く感じます（Snapdragon 720G、4 GB） | 作者 |
 | Samsung Galaxy S26 Ultra, S Pen |  | Alpha.2026.10.19 | ライセンスなし：SAI を自動で見つけ、起動し、ペンが筆圧付きで描けます。精細さ 1080、拡大率 200% できれいに見えます | 作者 |
 | Samsung Galaxy S26 Ultra, Wacom Intuos (USB) |  | Alpha.2026.10.19 | Winlator の設定で *Capture pointer on external mouse* のチェックを外すと、筆圧付きで描けます（外す前はペンが何も反応しませんでした）。パッドの隅、約 5 分の 1 だけが画面全体に対応します。これは SAI だけでなく、Android がスマホ全体でこうしています | 作者 |
