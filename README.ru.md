@@ -1581,6 +1581,7 @@ SAI работает на всех этих устройствах (24 моде�
 |---|---|---|---|---|
 | Infinix Note 40, Wacom Intuos (USB) |  |  | работает, если в настройках Winlator снять галочку *Capture pointer on external mouse* (до этого перо ничего не делало в SAI). Весь планшет соответствует SAI один к одному. Пропорции планшета не совпадают с экраном телефона, в ibisPaint тоже | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmzgr3cehhc/) |
 | Microsoft Surface Pro 7 (Intel, x86_64), Googlebook OS |  |  | SAI не запускается: Box64 в SAI Pen сделан для процессоров ARM, а не x86_64. В Krita нажим там работает, так что с пером всё в порядке | [1](https://x.com/osakanataro2) |
+| Samsung Galaxy Tab S11 (SM-X730), S Pen, после обновления до One UI 9 | 17 | Alpha.2026.12.06 | на One UI 8.5 рисовал с нажимом. После обновления до One UI 9 перо над экраном двигает курсор SAI, но касание ничего не делает (ни линий, ни нажатий). На другом Tab S11 с One UI 9.0 работает. Пока не решено: [issue #14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14) | [1](https://x.com/sarahchibiP/status/2130670440104210894) |
 
 ### Версии SAI
 

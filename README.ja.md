@@ -1530,6 +1530,7 @@ SAI はこの 24 機種で動作します（下の表はメーカー順です）
 |---|---|---|---|---|
 | Infinix Note 40, Wacom Intuos (USB) |  |  | Winlator の設定で *Capture pointer on external mouse* のチェックを外すと動作します（外す前は SAI でペンが何も反応しませんでした）。パッド全体が SAI に 1 対 1 で対応します。パッドの形がスマホの画面の形と合わないのは、ibisPaint でも同じです | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmzgr3cehhc/) |
 | Microsoft Surface Pro 7（Intel、x86_64）、Googlebook OS |  |  | SAI が起動しません：SAI Pen の Box64 は x86_64 ではなく ARM プロセッサ向けです。Krita では筆圧が動作するので、ペン自体は問題ありません | [1](https://x.com/osakanataro2) |
+| Samsung Galaxy Tab S11 (SM-X730)、S Pen、One UI 9 へのアップデート後 | 17 | Alpha.2026.12.06 | One UI 8.5 では筆圧付きで描けました。One UI 9 にアップデートした後は、ペンを浮かせると SAI のカーソルは動きますが、画面に触れても何も起きません（線も描けず、クリックもできません）。One UI 9.0 の別の Tab S11 では動作します。まだ解決していません：[issue #14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14) | [1](https://x.com/sarahchibiP/status/2130670440104210894) |
 
 ### SAI のバージョン
 

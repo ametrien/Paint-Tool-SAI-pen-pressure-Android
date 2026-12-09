@@ -1471,6 +1471,7 @@ SAI 能在以上所有设备上运行（共 24 个型号，下表按厂商排序
 |---|---|---|---|---|
 | Infinix Note 40, Wacom Intuos (USB) |  |  | 在 Winlator 设置中取消勾选 *Capture pointer on external mouse*（捕获外接鼠标指针）后能用（在此之前笔在 SAI 中没有任何反应）。整个数位板 1:1 对应 SAI。数位板的形状与手机屏幕不一致，在 ibisPaint 中也是如此 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmb3yujlo1t/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tmzgr3cehhc/) |
 | Microsoft Surface Pro 7（Intel，x86_64），Googlebook OS |  |  | SAI 无法启动：SAI Pen 的 Box64 是为 ARM 处理器构建的，不是 x86_64。在 Krita 中压感可以用，所以笔本身没问题 | [1](https://x.com/osakanataro2) |
+| Samsung Galaxy Tab S11 (SM-X730)，S Pen，升级到 One UI 9 之后 | 17 | Alpha.2026.12.06 | 在 One UI 8.5 上能带笔压绘画。升级到 One UI 9 之后，笔悬停时 SAI 的光标会跟着动，但碰到屏幕却没有任何反应（画不出线，也点不了按钮）。另一台 One UI 9.0 的 Tab S11 能用。尚未解决：[issue #14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14) | [1](https://x.com/sarahchibiP/status/2130670440104210894) |
 
 ### SAI 版本
 
