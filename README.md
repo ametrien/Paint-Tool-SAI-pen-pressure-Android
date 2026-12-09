@@ -33,11 +33,21 @@ pressure** and **touch gestures**: pinch to zoom, two fingers to move and rotate
 right click and the keyboard. Record a **timelapse of your canvas** too (experimental). Free and
 open source.
 
-> [!WARNING]
-> **No guarantees that it will work for you.** SAI Pen is made by one person, on two Samsung
-> devices with an S Pen: a Galaxy Tab S6 Lite and a Galaxy S26 Ultra (a phone). **Please don't buy an Android tablet or phone just to use SAI Pen.**
-> Even if it works for other people, even on the same device, it may not work for you. And
-> depending on your device, it can be slow.
+> [!CAUTION]
+> **⛔ Please don't buy an Android tablet or phone just to use SAI Pen! ⛔**
+>
+> **There is no guarantee that it will work for you.** I make SAI Pen alone, so that it works on
+> **my own** two Samsung devices with an S Pen, a Galaxy Tab S6 Lite and a Galaxy S26 Ultra (a phone),
+> with **their** Android and One UI versions. I share it for free so that anyone who wants it, mostly
+> tech enthusiasts who like to try things, can use it too.
+>
+> - ❗ That it works on my devices does **not** mean it will work on yours: another device, another
+>   Android version or another One UI (or another maker's system) can behave differently.
+> - ❗ Even if it works for other people, even on the same device, it may not work for you.
+> - ❗ **An Android or One UI update can break it**, even if it worked before the update.
+> - ❗ Depending on your device, it can be slow.
+>
+> It may well work for many people, but **please keep this in mind. It's very important.**
 
 > [!TIP]
 > **Will it work on your tablet, phone or pen?** [Check it in a minute](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=en):
@@ -724,7 +734,7 @@ change it a bit. The same single-core speed also decides how smoothly you draw: 
 
 **Please don't buy a device just for SAI Pen.** Nothing here is a promise: SAI Pen is made by
 one person on two Samsung devices, and even a device that works for others may not work, or may be slow,
-for you.
+for you. An Android or One UI update can also break it, even if it worked before.
 
 This is a rough guide, not a benchmark. It comes mostly from how SAI Pen works, plus a few
 reports from a small number of people ([Tested on](#tested-on)), so take it as a best guess.

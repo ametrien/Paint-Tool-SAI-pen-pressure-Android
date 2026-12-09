@@ -47,6 +47,11 @@ figcaption { font-size: 13px; color: #808080; text-align: center; margin-top: 6p
 .note p + p { margin-top: 6px; }
 .note.important { border-left-color: #2f6fc4; color: #c9c9c9; }
 .note.warning { border-left-color: #d29922; color: #c9c9c9; }
+.note.caution { border: 2px solid #e5534b; border-left-width: 6px; border-radius: 6px;
+  background: rgba(229, 83, 75, 0.12); padding: 14px 18px; color: #e6e6e6; }
+.note.caution .head { color: #ff6b63; font-weight: bold; font-size: 18px; margin-bottom: 8px; }
+.note.caution ul { margin: 8px 0; padding-left: 4px; list-style: none; }
+.note.caution li { margin-bottom: 4px; }
 .note.respect { font-size: 14px; font-family: "Hiragino Mincho ProN", "Yu Mincho", "Songti SC", serif; }
 .note.respect summary { cursor: pointer; }
 .note.respect[open] summary { margin-bottom: 6px; }

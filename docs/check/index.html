@@ -55,8 +55,9 @@
   .nav a { margin-right: 18px; cursor: pointer; }
   .next { margin-top: 30px; padding-top: 4px; border-top: 1px solid #2e3033; }
   .hidden { display: none; }
-  .warnbar { border-left: 3px solid #d29922; padding: 2px 0 2px 16px; margin: 22px 0 0;
-    font-size: 14px; line-height: 1.55; color: #a8a8a8; }
+  .warnbar { border: 2px solid #e5534b; border-left-width: 6px; border-radius: 6px; padding: 10px 14px; margin: 22px 0 0;
+    background: rgba(229, 83, 75, 0.12); font-size: 14px; line-height: 1.55; color: #e6e6e6; }
+  .warnbar b { color: #ff6b63; }
   .warnbar .tri { display: none; }
   .warnbar p { margin: 0; }
   @media (max-width: 520px) { .choices.two { grid-template-columns: 1fr; } h1.q { font-size: 24px; } }
@@ -157,7 +158,7 @@ en: {
   back: "← Back", restart: "Start over",
   tested: "Should work: it worked for other people, but no guarantee",
   testedAuthor: "Should work: it works on the author's device, but no guarantee",
-  warn: "<b>No guarantees.</b> SAI Pen is made by one person, on two Samsung devices with an S Pen: a Galaxy Tab S6 Lite and a Galaxy S26 Ultra (a phone). <b>Please don't buy a tablet or phone just for SAI Pen.</b> Even if it worked for other people, even on the same device, it may not work for you, and it can be slow.",
+  warn: "⛔ <b>Please don't buy a tablet or phone just for SAI Pen!</b> ⛔ There is no guarantee. SAI Pen is made by one person, to work on the author's own two Samsung devices with an S Pen (a Galaxy Tab S6 Lite and a Galaxy S26 Ultra phone) and their Android and One UI versions. ❗ Even if it works for other people, even on the same device, it may not work for you. ❗ <b>An Android or One UI update can break it</b>, even if it worked before. ❗ It can be slow.",
   testedBy: "Reported on this device:",
   notTested: "Should work, but nobody has reported it yet",
   failed: "Did not work for a user, not solved yet",
@@ -266,7 +267,7 @@ ja: {
   back: "← 戻る", restart: "最初から",
   tested: "動くはずです：ほかの方の端末で動きましたが、保証はありません",
   testedAuthor: "動くはずです：作者の端末で動いていますが、保証はありません",
-  warn: "<b>動作の保証はありません。</b>SAI Pen は一人で、S Pen 付きの Samsung 端末2台（Galaxy Tab S6 Lite とスマホの Galaxy S26 Ultra）で作っています。<b>SAI Pen のためだけにタブレットやスマホを購入しないでください。</b>ほかの方の端末で、たとえ同じ機種で動いたとしても、お使いの端末で動くとは限りません。また、動作が遅くなることがあります。",
+  warn: "⛔ <b>SAI Pen のためだけにタブレットやスマホを購入しないでください！</b> ⛔ 動作の保証はありません。SAI Pen は一人で、作者の S Pen 付き Samsung 端末2台（Galaxy Tab S6 Lite とスマホの Galaxy S26 Ultra）と、その Android・One UI のバージョンで動くように作っています。❗ ほかの方の端末で、たとえ同じ機種で動いたとしても、お使いの端末で動くとは限りません。❗ <b>Android や One UI のアップデートで動かなくなることがあります</b>（それまで動いていても）。❗ 動作が遅くなることがあります。",
   testedBy: "この端末での報告：",
   notTested: "動くはずですが、まだ報告がありません",
   failed: "ユーザーの端末で動きませんでした。まだ解決していません",
@@ -375,7 +376,7 @@ ru: {
   back: "← Назад", restart: "Начать сначала",
   tested: "Должно работать: у других людей заработало, но без гарантий",
   testedAuthor: "Должно работать: на устройстве автора работает, но без гарантий",
-  warn: "<b>Без гарантий.</b> SAI Pen делает один человек, на двух устройствах Samsung с S Pen: Galaxy Tab S6 Lite и телефоне Galaxy S26 Ultra. <b>Пожалуйста, не покупайте планшет или телефон только ради SAI Pen.</b> Даже если у других всё работает, даже на том же устройстве, у вас может не заработать или работать медленно.",
+  warn: "⛔ <b>Пожалуйста, не покупайте планшет или телефон только ради SAI Pen!</b> ⛔ Никаких гарантий. SAI Pen делает один человек, так, чтобы он работал на двух своих устройствах Samsung с S Pen (Galaxy Tab S6 Lite и телефон Galaxy S26 Ultra) с их версиями Android и One UI. ❗ Даже если у других всё работает, даже на том же устройстве, у вас может не заработать. ❗ <b>Обновление Android или One UI может его сломать</b>, даже если до этого всё работало. ❗ Он может работать медленно.",
   testedBy: "Отзывы с этого устройства:",
   notTested: "Должно работать, но отзывов пока нет",
   failed: "У пользователя не заработало, пока не решено",
@@ -484,7 +485,7 @@ zh: {
   back: "← 返回", restart: "重新开始",
   tested: "应该能用：别人用过可以，但不提供保证",
   testedAuthor: "应该能用：在作者的设备上可以用，但不提供保证",
-  warn: "<b>不提供任何保证。</b>SAI Pen 由一个人在两台带 S Pen 的三星设备上开发：Galaxy Tab S6 Lite 和 Galaxy S26 Ultra 手机。<b>请不要只为了 SAI Pen 而购买平板或手机。</b>即使别人能用，哪怕是同一款设备，您那里也不一定能用，也可能会很慢。",
+  warn: "⛔ <b>请不要只为了 SAI Pen 而购买平板或手机！</b> ⛔ 不提供任何保证。SAI Pen 由一个人开发，目标是在作者自己的两台带 S Pen 的三星设备（Galaxy Tab S6 Lite 和 Galaxy S26 Ultra 手机）及其 Android 和 One UI 版本上运行。❗ 即使别人能用，哪怕是同一款设备，您那里也不一定能用。❗ <b>Android 或 One UI 的更新可能会让它无法使用</b>，即使之前一切正常。❗ 也可能会很慢。",
   testedBy: "此设备上的反馈：",
   notTested: "应该可以，但还没有人反馈",
   failed: "有用户反馈无法使用，尚未解决",
