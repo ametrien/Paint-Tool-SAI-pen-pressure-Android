@@ -77,7 +77,7 @@ SAI で描くまでの5つのステップ：
    `sources.tar` や GitHub の「Source code」は不要です：ソースコードであり、アプリではありません。
 2. **SYSTEMAX の公式サイトから SAI Ver.2 をダウンロードしてください：** <https://www.systemax.jp/ja/sai/devdept.html>。
    - **64bit** 版をお選びください（ファイル名が `64bit-en.zip` で終わるもの）。
-   - **2026年のビルド**をお使いください：**Alpha.2026.12.01**、**Alpha.2026.10.19**、**Preview.2026.07.02b** で
+   - **2026年のビルド**をお使いください：**Alpha.2026.12.06**、**Alpha.2026.12.01**、**Alpha.2026.10.19**、**Preview.2026.07.02b** で
      動作を確認しています。それより古いビルドでは筆圧が効きません（[SAI のバージョン](#sai-のバージョン)を参照）。
    - zip は「ダウンロード」フォルダーに置いたままで大丈夫です：SAI Pen が見つけて展開します。
 
@@ -704,7 +704,7 @@ Samsung 端末2台で作っており、ほかの方の端末で動いた機種�
 
 | レベル | プロセッサー | 端末の例 | 使い心地 |
 |---|---|---|---|
-| **快適** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 以降、Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓、Galaxy S25 Ultra ✓ (?)、Galaxy Tab S9 / S9+ / S9 Ultra ✓（FE 以外）、Galaxy Tab S10+ / S10 Ultra、Galaxy Tab S11 ✓、Lenovo Legion Tab Gen 3 ✓、OnePlus Pad 2 | S26 Ultra：すべてが速い |
+| **快適** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 以降、Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓、Galaxy S25 Ultra ✓ (?)、Galaxy Tab S9 / S9+ / S9 Ultra ✓（FE 以外）、Galaxy Tab S10+ ✓ / S10 Ultra、Galaxy Tab S11 ✓、Lenovo Legion Tab Gen 3 ✓、OnePlus Pad 2 | S26 Ultra：すべてが速い |
 | **良好、重いブラシで少し遅延** | Snapdragon 8 Gen 1、8s Gen 3、870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓、Xiaomi Pad 7 Pro ✓、Xiaomi Pad 6 ✓、Wacom MovinkPad 14 ✓ | 動く、わずかに遅延あり |
 | **普通、重いブラシで遅延** | Exynos 1380 / 1580、Snapdragon 7 シリーズ | Galaxy Tab S9 FE / FE+ ✓、Galaxy Tab S10 FE / FE+、Xiaomi Pad 7（Pro 以外）、Huawei MatePad 11.5 PaperMatte ✓ | 丸いブラシは問題なし、形のあるブラシは速いストロークで遅れる |
 | **遅い** | Snapdragon 720G 以下、Helio、Unisoc | Galaxy Tab S6 Lite ✓、Ugee UT2 ✓（Helio G99）、Galaxy Tab A などの格安タブレット | 動くが、ときどき遅くなる。大きなキャンバスや 4 GB ではさらに |
@@ -1487,13 +1487,13 @@ SAI Pen は、純正の S Pen が付いた自分の端末2台、**Galaxy Tab S6 
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（ゆっくり引いた線が揺れるのは SAI ではなく、タブレット自体のペンが原因です）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX（ペンについてはまだ報告がありません）
-- **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6
 - **XP-Pen:** Magic Note Pad
 
-SAI はこの 23 機種で動作します（下の表はメーカー順です）。NEC LAVIE Tab EX はペンについてまだ報告がありませんが、それ以外の端末では筆圧付きで描けます。
+SAI はこの 24 機種で動作します（下の表はメーカー順です）。NEC LAVIE Tab EX はペンについてまだ報告がありませんが、それ以外の端末では筆圧付きで描けます。
 
 | 端末とペン | Android | SAI のビルド | 結果 | 報告 |
 |---|---|---|---|---|
@@ -1514,6 +1514,7 @@ SAI はこの 23 機種で動作します（下の表はメーカー順です）
 | Samsung Galaxy Tab S8, S Pen (Snapdragon 8 Gen 1) |  | 64bit Alpha | 動作しますが、ごくわずかに遅延があります。32bit の SAI はライセンスを追加した後にクラッシュしました | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t14tbgwe9kx/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t1papotytqb/) |
 | Samsung Galaxy Tab S8 Ultra |  | Preview.2026.07.02b | 動作します | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t33xaqqyj9e/) |
 | Samsung Galaxy S25 Ultra (?)（スマホ。S Pen 付きなので、おそらく Ultra） |  | 2024 年のビルド、その後最新版 | 動作します。ブラシの設定は、SAI 自体の *save tool settings* ボタンで保存すれば残ります。絵は Documents/SAI Drawings にありました。Bluetooth キーボードもショートカットも使えます。パースツールには Ctrl が必要なので、キーボードが要ります。APK はスマホに直接インストールできず、パソコンからインストールしました | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sx40z5pvegy/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxoy0rei2o2/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxxynt6o4qr/) |
+| Samsung Galaxy Tab S10+ |  | Alpha.2026.12.06 | 動作します。ユーザーさんが 2011 年に描いた初期のデジタル絵の一枚を SAI 2 で描き直しました。線画と色塗り、たくさんのレイヤー（報告にスクリーンショットがあります） | [1](https://x.com/Kogameh/status/2130440476646080646), [2](https://x.com/Kogameh/status/2130723014442623126) |
 | Samsung Galaxy Tab S11, S Pen |  |  | とてもよく動き、PC の SAI とまったく同じ感覚です（最初の 15 分を過ぎてから）。 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tao3vw01ssg/) |
 | Ugee UT2 |  | Alpha.2026.10.19 | ペンは筆圧付きで描けます。ペンにホバーはありません。0.4.20 より前は、ほとんどのストロークがブラシの最大サイズの点から始まっていました。0.4.20 で修正し、ユーザーさんが Ugee で確認してくれました | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sw7m7yipvy9/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swb9t3uq5fm/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sz9ycgcwwed/) |
 | Ugee Triopad UT3 |  |  | 動作します | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t38feshcxz5/) |
@@ -1537,6 +1538,7 @@ SAI はこの 23 機種で動作します（下の表はメーカー順です）
 
 | SAI Ver.2 (64bit) のビルド | 結果 | 確認した端末 |
 |---|---|---|
+| Alpha.2026.12.06 | 動作します | Galaxy Tab S10+（ユーザーさんによる） |
 | Alpha.2026.12.01 | 動作します。ペンは筆圧付きで描けます（[スクリーンショット](docs/images/sai-alpha-2026-12-01.jpg)、[描画、6 秒](docs/images/sai-alpha-2026-12-01-drawing.webp)） | Galaxy Tab S6 Lite（SAI Pen 0.6.4） |
 | Alpha.2026.11.20 | 動作します。日本語でも動きます（SAI Pen 0.4.33） | 日本語設定の端末（ユーザーさんによる） |
 | Alpha.2026.10.19 | 動作します。ペンは筆圧付きで描けます | Galaxy Tab S6 Lite, Galaxy S26 Ultra, Xiaomi Pad 7 Pro, Xiaomi Pad 6, Ugee UT2 |
