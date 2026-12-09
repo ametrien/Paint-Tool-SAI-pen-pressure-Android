@@ -1532,6 +1532,8 @@ how it went.
 
 SAI draws with pressure on all of them but one (24 models, sorted by company below): on the XP-Pen Magic Drawing Pad the pen does nothing in SAI so far.
 
+And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-it-but-it-works)).
+
 | Device and pen | Android | SAI build | Result | Reports |
 |---|---|---|---|---|
 | Huawei MatePad 11.5 PaperMatte |  |  | everything works | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxnbcop9ngk/) |
@@ -1560,6 +1562,14 @@ SAI draws with pressure on all of them but one (24 models, sorted by company bel
 | XP-Pen Magic Drawing Pad |  |  | the pen does nothing in SAI. Asked whether anyone else has this tablet; not solved yet | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/) |
 | XP-Pen Magic Note Pad |  |  | works fine | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | A device set to Japanese (model not reported yet), pen |  | Alpha.2026.11.20 | SAI in Japanese with 0.4.33: menus, panels and text show correctly. One pen tap counted as several clicks while SAI's *Pen Tablet Control API* was on *Use WinTab API with Ver.1 Compatible Method*; *Use WinTab API* fixed it | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
+
+### Not made for it, but it works
+
+I never meant SAI Pen to work on a VR headset, but it seems it does: a user tried it out of curiosity, and SAI draws there with pressure. Please don't treat it as a recommendation to try it on a VR headset.
+
+| Device and pen | Android | SAI build | Result | Reports |
+|---|---|---|---|---|
+| Meta Quest 3 (VR headset), XP-Pen Star G640S (USB) |  |  | draws with pressure. The pad had to be turned upright, because the pen's mapping is vertical. A Wacom Intuos S plugged in instead did not work, not solved yet | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt72ggir8xv/) |
 
 ### Does not work yet
 
