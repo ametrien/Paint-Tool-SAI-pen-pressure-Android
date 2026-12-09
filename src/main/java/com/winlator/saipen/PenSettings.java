@@ -93,6 +93,8 @@ public final class PenSettings {
         info(a, root, R.id.SaiPenPressureShapeInfo, R.string.saipen_pressure_shape, R.string.saipen_pressure_shape_note, dialogTheme);
         info(a, root, R.id.SaiPenPressureFloorInfo, R.string.saipen_pressure_floor, R.string.saipen_pressure_floor_note, dialogTheme);
         info(a, root, R.id.SaiPenPressureFullInfo, R.string.saipen_pressure_full, R.string.saipen_pressure_full_note, dialogTheme);
+        info(a, root, R.id.SaiPenPressureStartWaitInfo, R.string.saipen_pressure_start_wait, R.string.saipen_pressure_start_wait_note, dialogTheme);
+        bindStartWait(a, root, prefs);
 
         int hintColor = what.getCurrentTextColor();
         RadioButton[] buttons = new RadioButton[PenPressure.PRESETS.length];
@@ -174,6 +176,33 @@ public final class PenSettings {
             .show());
 
         show.accept(now[0]);
+    }
+
+    /** The stroke start wait: its own preference, saved and in use at once
+     *  (PenPressure.load follows it over SAI; Cancel there puts it back). */
+    private static void bindStartWait(Activity a, View root, SharedPreferences prefs) {
+        SeekBar bar = root.findViewById(R.id.SaiPenPressureStartWait);
+        TextView value = root.findViewById(R.id.SaiPenPressureStartWaitValue);
+        bar.setMax(PenPressure.START_WAIT_MAX / PenPressure.START_WAIT_STEP);
+        int ms = PenPressure.readStartWait(prefs);
+        bar.setProgress(ms / PenPressure.START_WAIT_STEP);
+        value.setText(startWaitText(a, ms));
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar s, int v, boolean user) {
+                if (!user) return;
+                int now = v * PenPressure.START_WAIT_STEP;
+                prefs.edit().putInt(PenPressure.PREF_START_WAIT, now).apply();
+                PenPressure.setStartWait(now);
+                value.setText(startWaitText(a, now));
+            }
+            @Override public void onStartTrackingTouch(SeekBar s) {}
+            @Override public void onStopTrackingTouch(SeekBar s) {}
+        });
+    }
+
+    static String startWaitText(android.content.Context a, int ms) {
+        return ms == 0 ? a.getString(R.string.saipen_pressure_start_wait_off)
+            : a.getString(R.string.saipen_pressure_start_wait_value, ms);
     }
 
     // --- what each control says, the same on the Pen page, the Pen tab and

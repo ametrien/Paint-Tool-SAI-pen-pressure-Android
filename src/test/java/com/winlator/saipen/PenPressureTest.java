@@ -231,4 +231,12 @@ public class PenPressureTest {
         PenPressure.lifted();
         assertTrue("no panel, nobody told", seen.isEmpty());
     }
+
+    @Test
+    public void startWaitIsClampedToItsSteps() {
+        assertEquals(0, PenPressure.clampStartWait(-3));
+        assertEquals(0, PenPressure.clampStartWait(2));
+        assertEquals(5, PenPressure.clampStartWait(7));
+        assertEquals(PenPressure.START_WAIT_MAX, PenPressure.clampStartWait(500));
+    }
 }

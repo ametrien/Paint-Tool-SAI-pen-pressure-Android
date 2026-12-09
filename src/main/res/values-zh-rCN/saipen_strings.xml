@@ -493,6 +493,10 @@
     <string name="saipen_pressure_full_off">完全按下</string>
     <string name="saipen_pressure_full_value">完全按下的 %1$d %%</string>
     <string name="saipen_pressure_full_note">从这里开始线条就已经是满的，不需要完全按下。</string>
+    <string name="saipen_pressure_start_wait">笔画开始等待</string>
+    <string name="saipen_pressure_start_wait_off">关闭</string>
+    <string name="saipen_pressure_start_wait_value">%1$d 毫秒</string>
+    <string name="saipen_pressure_start_wait_note">仅当每一笔开头都有一个与笔刷同样大小的灰点时使用：SAI 把笔的第一次触碰当成了鼠标点击。这在部分平板上会发生。请一点一点调高，直到灰点消失。每一笔会先等待这么久再开始，让 SAI 知道来的是笔，等待期间画的部分也不会丢失。如果笔画开头正常，请保持关闭。</string>
     <string name="saipen_home_tap_page">打开作品前先显示它</string>
     <string name="saipen_home_fade">SAI 就绪时，从“正在启动 SAI”淡入 SAI</string>
     <string name="saipen_home_close_fade">从“SAI 已关闭”淡入 SAI Pen 屏幕</string>

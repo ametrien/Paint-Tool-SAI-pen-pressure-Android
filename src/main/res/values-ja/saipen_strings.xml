@@ -489,6 +489,10 @@
     <string name="saipen_pressure_full_off">最大まで押したとき</string>
     <string name="saipen_pressure_full_value">最大の %1$d %%</string>
     <string name="saipen_pressure_full_note">ここから先は、最後まで押さなくても最大の線になります。</string>
+    <string name="saipen_pressure_start_wait">線の開始を待つ</string>
+    <string name="saipen_pressure_start_wait_off">オフ</string>
+    <string name="saipen_pressure_start_wait_value">%1$d ミリ秒</string>
+    <string name="saipen_pressure_start_wait_note">線の始めにブラシと同じ大きさの灰色の点が毎回つくときだけ使います。SAI がペンの最初のタッチをマウスのクリックと受け取っています。一部のタブレットで起きます。点が消えるまで少しずつ上げてください。線はその分だけ待ってから始まり、SAI はペンだと分かります。待つ間に描いた分も消えません。線がきれいに始まるならオフのままにしてください。</string>
     <string name="saipen_home_tap_page">開く前に絵を表示</string>
     <string name="saipen_home_fade">準備ができたら「SAI を起動しています」から SAI にフェード</string>
     <string name="saipen_home_close_fade">「SAI を閉じました」から SAI Pen の画面にフェード</string>

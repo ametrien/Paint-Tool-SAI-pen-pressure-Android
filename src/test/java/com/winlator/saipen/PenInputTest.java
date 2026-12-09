@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
@@ -452,5 +453,117 @@ public class PenInputTest {
         pen.onHover(PenInput.ACTION_HOVER_MOVE, evSecond(true, pt(104, 100, 0f, 5)));
         pen.onHover(PenInput.ACTION_HOVER_MOVE, evSecond(true, pt(106, 100, 0f, 6)));
         assertEquals(Arrays.asList("down false true false", "up", "air2 52 50"), b.log);
+    }
+
+    // --- the stroke start wait (PenPressure.startWaitMs) ---
+
+    /** Runs what was scheduled only when the test says the time is up. */
+    private static final class Later implements PenInput.Scheduler {
+        Runnable r;
+        long ms;
+        public void schedule(Runnable r, long delayMs) { this.r = r; ms = delayMs; }
+        public void cancel(Runnable r) { if (this.r == r) this.r = null; }
+        void fire() { Runnable x = r; r = null; if (x != null) x.run(); }
+    }
+
+    @After
+    public void noWait() {
+        PenPressure.setStartWait(0);
+    }
+
+    private Later waiting(int ms) {
+        Later later = new Later();
+        pen.setScheduler(later);
+        PenPressure.setStartWait(ms);
+        return later;
+    }
+
+    @Test
+    public void theWaitSendsAPenIsHereAtOnceAndTheClickLater() {
+        Later later = waiting(20);
+        hoverAt(200, 100, 9);
+        rec.log.clear();
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(200, 100, 0.5f, 10)));
+        /* even after a hover: the wait is for tablets where hover was not enough */
+        assertEquals(Arrays.asList("move 100 50", "sample 0 100 50 t10"), rec.log);
+        assertEquals(20, later.ms);
+        assertTrue("touching, for the palm checks", pen.isTouching());
+
+        pen.onTouch(PenInput.ACTION_MOVE, ev(false, pt(210, 100, 0.5f, 14), pt(220, 100, 0.5f, 18)));
+        assertEquals("nothing more until the wait is over", 2, rec.log.size());
+
+        later.fire();
+        assertEquals(Arrays.asList("move 100 50", "sample 0 100 50 t10",
+                "sample 2048 100 50 t10", "press 1",
+                "sample 2048 105 50 t14", "sample 2048 110 50 t18", "move 110 50"), rec.log);
+
+        rec.log.clear();
+        pen.onTouch(PenInput.ACTION_MOVE, ev(false, pt(230, 100, 0.5f, 22)));
+        assertEquals("then as always", Arrays.asList("move 115 50", "sample 2048 115 50 t22"), rec.log);
+    }
+
+    @Test
+    public void aTapShorterThanTheWaitStillClicksAndLifts() {
+        Later later = waiting(40);
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(200, 100, 0.5f, 10)));
+        pen.onTouch(PenInput.ACTION_UP, ev(false, pt(200, 100, 0.4f, 20)));
+        assertEquals(0, rec.only("press").size());
+        assertTrue(pen.isTouching());
+        later.fire();
+        assertEquals(Arrays.asList("sample 0 100 50 t10", "sample 2048 100 50 t10",
+                "sample 1638 100 50 t20", "sample 0 100 50 t20"), rec.only("sample"));
+        assertEquals(Arrays.asList("press 1"), rec.only("press"));
+        assertEquals(Arrays.asList("release 1"), rec.only("release"));
+        assertFalse(pen.isTouching());
+    }
+
+    @Test
+    public void aTouchTakenBackDuringTheWaitPressesNothing() {
+        Later later = waiting(40);
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(200, 100, 0.5f, 10)));
+        pen.onTouch(PenInput.ACTION_CANCEL, ev(false, pt(200, 100, 0.5f, 12)));
+        assertEquals("the timer is gone", null, later.r);
+        assertFalse(pen.isTouching());
+        assertEquals(0, rec.only("press").size());
+        assertEquals(0, rec.only("release").size());
+    }
+
+    @Test
+    public void aNewTouchDuringTheWaitFinishesTheOldOneFirst() {
+        Later later = waiting(40);
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(200, 100, 0.5f, 10)));
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(400, 200, 0.5f, 50)));
+        assertEquals(Arrays.asList("press 1"), rec.only("press"));
+        assertEquals(Arrays.asList("release 1"), rec.only("release"));
+        assertTrue("the new one waits", later.r != null);
+        later.fire();
+        assertEquals(2, rec.only("press").size());
+    }
+
+    @Test
+    public void hoverDuringTheWaitIsIgnored() {
+        waiting(40);
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(200, 100, 0.5f, 10)));
+        rec.log.clear();
+        hoverAt(300, 100, 12);
+        assertEquals(0, rec.log.size());
+    }
+
+    @Test
+    public void noWaitWithoutAScheduler() {
+        PenPressure.setStartWait(40);
+        hoverAt(200, 100, 9);
+        rec.log.clear();
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(200, 100, 0.5f, 10)));
+        assertEquals(Arrays.asList("move 100 50", "sample 2048 100 50 t10", "press 1"), rec.log);
+    }
+
+    @Test
+    public void theSideButtonIsReadAtTheTouchNotWhenTheWaitEnds() {
+        Later later = waiting(20);
+        pen.onTouch(PenInput.ACTION_DOWN, ev(true, pt(200, 100, 0.5f, 10)));
+        pen.onTouch(PenInput.ACTION_MOVE, ev(false, pt(200, 100, 0.5f, 14)));
+        later.fire();
+        assertEquals(Arrays.asList("press 3"), rec.only("press"));
     }
 }

@@ -29,6 +29,11 @@ public final class PenPressure {
     public static final String PREF_GAMMA = "saipen_pen_gamma";
     public static final String PREF_FLOOR = "saipen_pen_floor";
     public static final String PREF_FULL_AT = "saipen_pen_full_at";
+    /** The stroke start wait in ms (PenInput.down), 0 = Off. Not part of
+     *  the feel: presets and Back to default leave it alone. */
+    public static final String PREF_START_WAIT = "saipen_pen_start_wait_ms";
+    /** Its slider: 0..START_WAIT_MAX ms in steps of START_WAIT_STEP. */
+    public static final int START_WAIT_MAX = 80, START_WAIT_STEP = 5;
 
     /** Slider ranges in hundredths, the same as the Mac's clamped(). */
     public static final int GAMMA_MAX = 250, FLOOR_MAX = 30, FULL_AT_MIN = 50;
@@ -103,16 +108,35 @@ public final class PenPressure {
          .remove(PREF_SOFTNESS);
     }
 
+    private static volatile int startWaitMs = 0;
+
+    /** How long a touch-down holds back its click (PenInput), 0 = no wait. */
+    public static int startWaitMs() { return startWaitMs; }
+
+    public static void setStartWait(int ms) { startWaitMs = clampStartWait(ms); }
+
+    public static int readStartWait(SharedPreferences p) {
+        return clampStartWait(p.getInt(PREF_START_WAIT, 0));
+    }
+
+    /** 0..START_WAIT_MAX, on a step. */
+    static int clampStartWait(int ms) {
+        int m = Math.max(0, Math.min(START_WAIT_MAX, ms));
+        return Math.round((float) m / START_WAIT_STEP) * START_WAIT_STEP;
+    }
+
     /* held here: SharedPreferences keeps its listeners only weakly */
     private static SharedPreferences.OnSharedPreferenceChangeListener follow;
 
-    /** Called when SAI starts: the saved feel, and from then on every change
+    /** Called when SAI starts: the saved feel (and stroke start wait), and from then on every change
      *  to it (the Pen tab over SAI saves as it goes; its Cancel puts the
      *  old values back). */
     public static synchronized void load(SharedPreferences p) {
         set(read(p));
+        setStartWait(readStartWait(p));
         if (follow == null) follow = (prefs, key) -> {
             if (key == null || isFeelKey(key)) set(read(prefs));
+            if (key == null || PREF_START_WAIT.equals(key)) setStartWait(readStartWait(prefs));
         };
         p.unregisterOnSharedPreferenceChangeListener(follow);
         p.registerOnSharedPreferenceChangeListener(follow);

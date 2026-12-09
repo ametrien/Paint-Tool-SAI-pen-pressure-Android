@@ -518,6 +518,10 @@
     <string name="saipen_pressure_full_off">Полного нажима</string>
     <string name="saipen_pressure_full_value">%1$d %% полного нажима</string>
     <string name="saipen_pressure_full_note">Отсюда линия уже полная, без нажима до конца.</string>
+    <string name="saipen_pressure_start_wait">Задержка начала линии</string>
+    <string name="saipen_pressure_start_wait_off">Выкл.</string>
+    <string name="saipen_pressure_start_wait_value">%1$d мс</string>
+    <string name="saipen_pressure_start_wait_note">Только если каждая линия начинается с серой точки размером с кисть: SAI принимает первое касание пера за щелчок мыши. Так бывает на некоторых планшетах. Увеличивайте понемногу, пока точки не пропадут. Каждая линия будет начинаться с этой задержкой, чтобы SAI успел понять, что это перо, и всё нарисованное за это время сохранится. Если линии начинаются чисто, оставьте выключенным.</string>
     <string name="saipen_home_tap_page">Сначала показывать рисунок</string>
     <string name="saipen_home_fade">Плавный переход из «Запуск SAI» в SAI, когда он готов</string>
     <string name="saipen_home_close_fade">Плавный переход из «SAI закрыта» в экран SAI Pen</string>

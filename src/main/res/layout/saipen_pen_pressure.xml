@@ -216,6 +216,38 @@
             android:id="@+id/SaiPenPressureFull"
             android:layout_width="match_parent"
             android:layout_height="40dp" />
+
+        <!-- not the feel: for pens whose strokes start with a dot
+             (PenInput, the stroke start wait); Back to default keeps it -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+            <TextView
+                style="@style/SaiPenBody"
+                android:layout_marginTop="0dp"
+                android:text="@string/saipen_pressure_start_wait" />
+            <ImageView
+                android:id="@+id/SaiPenPressureStartWaitInfo"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:padding="6dp"
+                android:background="@drawable/saipen_row"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/saipen_pressure_start_wait"
+                android:src="@drawable/ic_saipen_info" />
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+            <TextView android:id="@+id/SaiPenPressureStartWaitValue" style="@style/SaiPenRowValue" />
+        </LinearLayout>
+        <SeekBar
+            android:id="@+id/SaiPenPressureStartWait"
+            android:layout_width="match_parent"
+            android:layout_height="40dp" />
     </LinearLayout>
 
     <!-- everything as on a fresh install (Normal), after a question;

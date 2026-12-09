@@ -520,6 +520,10 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_pressure_full_off">A full press</string>
     <string name="saipen_pressure_full_value">%1$d %% of a full press</string>
     <string name="saipen_pressure_full_note">From here on the line is already full, without pressing all the way.</string>
+    <string name="saipen_pressure_start_wait">Stroke start wait</string>
+    <string name="saipen_pressure_start_wait_off">Off</string>
+    <string name="saipen_pressure_start_wait_value">%1$d ms</string>
+    <string name="saipen_pressure_start_wait_note">Only if every stroke starts with a grey dot the size of the brush: SAI took the pen\'s first touch for a mouse click. This happens on some tablets. Raise this a little at a time until the dots are gone. Each stroke then waits this long before it starts, so SAI knows a pen is coming, and nothing you draw meanwhile is lost. Leave it Off if your strokes start cleanly.</string>
     <string name="saipen_home_tap_page">Show a drawing before opening it</string>
     <string name="saipen_home_fade">Fade from Starting SAI into SAI when it is ready</string>
     <string name="saipen_home_close_fade">Fade from SAI closed into SAI Pen\'s screen</string>
