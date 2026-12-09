@@ -578,6 +578,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
         <item>Test version: it notes how zooming, scrolling and turning with two fingers go on your tablet. Open SAI, zoom in and out a few times the way that lags, close SAI, then here: More, Report a problem, Copy. Send me the text, please.</item>
+        <item>If every stroke starts with a grey dot the size of the brush: Pen → Pen pressure → More → Stroke start wait. Raise it a little at a time until the dots are gone.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->
