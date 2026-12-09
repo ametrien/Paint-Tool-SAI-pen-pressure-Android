@@ -354,4 +354,22 @@ public class TwoFingerGestureTest {
         assertEquals(Arrays.toString(new int[] {120, 0}), Arrays.toString(TwoFingerGesture.notchMove(TwoFingerGesture.WHEEL_RIGHT)));
         assertEquals(Arrays.toString(new int[] {0, 0}), Arrays.toString(TwoFingerGesture.notchMove(1)));
     }
+
+    @Test
+    public void theWatchHearsBeginDecideAndEnd() {
+        List<String> w = new ArrayList<>();
+        g.setWatch(new TwoFingerGesture.Watch() {
+            public void begun() { w.add("begun"); }
+            public void decided(String mode, float spread, float travel, float arc) { w.add(mode); }
+            public void ended(boolean cancelled) { w.add(cancelled ? "cancelled" : "ended"); }
+        });
+        spread(500, 300, 200);
+        spread(500, 300, 300);
+        end();
+        end();                        /* nothing under way: not told twice */
+        spread(500, 300, 200);
+        pair(500, 400);
+        g.cancel();
+        assertEquals(java.util.Arrays.asList("begun", "zoom", "ended", "begun", "scroll", "cancelled"), w);
+    }
 }

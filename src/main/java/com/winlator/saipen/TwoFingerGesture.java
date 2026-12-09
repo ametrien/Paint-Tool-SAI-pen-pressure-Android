@@ -110,9 +110,20 @@ public final class TwoFingerGesture {
         void rotateEnd();
     }
 
+    /** Told how each gesture goes, for the pinch log (PinchLog). */
+    public interface Watch {
+        void begun();
+        /** "zoom", "scroll" or "rotate", and what decided it: X screen
+         *  pixels of spread change, midpoint travel and fingertip arc */
+        void decided(String mode, float spread, float travel, float arc);
+        /** The fingers are done; cancelled: taken back as a palm. */
+        void ended(boolean cancelled);
+    }
+
     private enum Mode { NONE, SCROLL, ZOOM, ROTATE }
 
     private final Sink sink;
+    private Watch watch;
     private boolean active = false;
     private Mode mode = Mode.NONE;
     private float startMidX, startMidY, lastMidX, lastMidY;
@@ -127,6 +138,10 @@ public final class TwoFingerGesture {
 
     public TwoFingerGesture(Sink sink) {
         this.sink = sink;
+    }
+
+    public void setWatch(Watch watch) {
+        this.watch = watch;
     }
 
     public boolean isActive() {
@@ -152,6 +167,7 @@ public final class TwoFingerGesture {
             lastRotX = lastRotY = Integer.MIN_VALUE;   /* a new drag repeats no point */
             startAngle = lastAngle = Math.atan2(y2 - y1, x2 - x1);
             turned = 0;
+            if (watch != null) watch.begun();
             return;
         }
 
@@ -179,6 +195,7 @@ public final class TwoFingerGesture {
             float most = Math.max(arc, Math.max(spreadChange, travel));
             if (most >= DECIDE_PX) {
                 mode = most == arc ? Mode.ROTATE : spreadChange > travel ? Mode.ZOOM : Mode.SCROLL;
+                if (watch != null) watch.decided(mode.name().toLowerCase(java.util.Locale.ROOT), spreadChange, travel, arc);
             }
         }
 
@@ -205,6 +222,7 @@ public final class TwoFingerGesture {
             sink.rotateEnd();
             rotating = false;
         }
+        if (active && watch != null) watch.ended(false);
         active = false;
         mode = Mode.NONE;
     }
@@ -216,6 +234,7 @@ public final class TwoFingerGesture {
             sink.rotateEnd();
             rotating = false;
         }
+        if (active && watch != null) watch.ended(true);
         active = false;
         mode = Mode.NONE;
     }

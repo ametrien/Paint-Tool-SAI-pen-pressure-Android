@@ -541,10 +541,7 @@
     <string name="saipen_whats_new_title">SAI Pen %1$s の新機能</string>
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「SAI Pen について」。</string>
     <string-array name="saipen_whats_new">
-        <item>ショートカットごとに何のためのものか名前を付けられます（Ctrl+Z は元に戻す）：キーのページの「ショートカットの名前」で。同じキーのボタンすべてに、どのグループでも名前が表示されます。</item>
-        <item>ボタンにはキー、名前、または両方を表示：SAI の上で開いたキーの Aa で切り替えます。</item>
-        <item>ボタンを押し続けるとキーボードのように繰り返します：元に戻すを押し続ければ何段階も戻れます。</item>
-        <item>キーの大きさ（小・中・大）、名前に入れる記号、グループの縦並び・横並び。</item>
+        <item>テスト版：2本指でのズーム・スクロール・回転があなたのタブレットでどう動くかを記録します。SAI を開き、遅く感じるやり方で何回かズームイン・ズームアウトして SAI を閉じ、ここで「その他」→「問題を報告」→「コピー」。そのテキストを送ってください。</item>
     </string-array>
     <!-- スタート画面の12個のボタンとそのページ -->
     <string name="saipen_tile_brushes">ブラシ</string>

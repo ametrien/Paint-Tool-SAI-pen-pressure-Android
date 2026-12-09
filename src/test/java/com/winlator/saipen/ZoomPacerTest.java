@@ -68,4 +68,44 @@ public class ZoomPacerTest {
         assertEquals(1, p.request(1, 10));
         assertEquals(0, p.tick(200));           /* SAI has not drawn it yet */
     }
+
+    @Test
+    public void aStepThatNeverGoesQuietIsSaidToTimeOut() {
+        /* THE TRAP the pinch log looks for: something redraws all the time,
+         * so SAI never looks done and every step waits MAX_WAIT_MS */
+        ZoomPacer p = new ZoomPacer();
+        assertEquals(1, p.request(1, 0));
+        for (long t = 10; t < ZoomPacer.MAX_WAIT_MS; t += 20) {
+            p.onContentUpdate(t);
+            assertEquals(0, p.tick(t));
+        }
+        p.tick(ZoomPacer.MAX_WAIT_MS);
+        assertFalse(p.busy());
+        assertTrue(p.lastTimedOut());
+        assertEquals(10, p.lastStartMs());
+        assertEquals(30, p.lastUpdates());
+    }
+
+    @Test
+    public void aQuietStepSaysWhenSaiBeganAndHowOftenItDrew() {
+        ZoomPacer p = new ZoomPacer();
+        assertEquals(1, p.request(1, 100));
+        p.onContentUpdate(125);
+        p.onContentUpdate(160);
+        p.tick(160 + ZoomPacer.QUIET_MS);
+        assertFalse(p.lastTimedOut());
+        assertEquals(25, p.lastStartMs());
+        assertEquals(60, p.lastRedrawMs());
+        assertEquals(2, p.lastUpdates());
+    }
+
+    @Test
+    public void aStepSaiNeverDrewHasNoStart() {
+        ZoomPacer p = new ZoomPacer();
+        assertEquals(1, p.request(1, 0));
+        p.tick(ZoomPacer.MAX_WAIT_MS);
+        assertTrue(p.lastTimedOut());
+        assertEquals(-1, p.lastStartMs());
+        assertEquals(0, p.lastUpdates());
+    }
 }

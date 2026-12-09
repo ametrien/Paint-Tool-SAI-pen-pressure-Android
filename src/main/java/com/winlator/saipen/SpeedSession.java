@@ -525,17 +525,22 @@ public final class SpeedSession {
          * in single-buffer mode, and confused ones around a switch (764 ms
          * seen with Front buffer while drawing) */
         if (FrontBuffer.offscreen()) return;
-        g.onFrame(frameStart, frameEnd, s.touching, s.log::onFrameFate);
+        g.onFrame(frameStart, frameEnd, s.touching, (fs, fe, drawing, gpuDone, shown) -> {
+            PinchLogs.glass(fs, shown);   /* the pinch log: when a zoom step was on the glass */
+            s.log.onFrameFate(fs, fe, drawing, gpuDone, shown);
+        });
     }
 
     /** A window's picture went to the GPU (Texture.updateFromDrawable). */
     public static void upload(long nanos, long bytes) {
+        PinchLogs.upload(nanos / 1000, bytes);
         SpeedSession s = current;
         if (s != null) s.log.onUpload(nanos / 1000, bytes);
     }
 
     /** The app drew a frame for Android (GLRenderer.onDrawFrame), uptimeMillis. */
     public static void frame(long start, long end) {
+        PinchLogs.frame(start, end);
         SpeedSession s = current;
         if (s != null) s.log.onFrame(start, end);
     }

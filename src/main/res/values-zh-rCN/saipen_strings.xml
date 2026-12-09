@@ -545,10 +545,7 @@
     <string name="saipen_whats_new_title">SAI Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 SAI Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>为每个快捷键起名，说明用途（Ctrl+Z 是撤销）：在按键页的“快捷键名称”中。所有使用这些按键的按钮都会显示这个名称，所有分组中都是。</item>
-        <item>按钮上显示按键、名称或两者：在 SAI 上打开按键后点 Aa 切换。</item>
-        <item>按住按钮会像键盘按键一样重复：按住撤销可以连续后退很多步。</item>
-        <item>按键可选小、中、大，名称可插入符号，分组可以横排或竖排。</item>
+        <item>测试版：记录双指缩放、滚动和旋转在你的平板上运行得怎样。打开 SAI，用会卡的方式放大缩小几次，关闭 SAI，然后在这里：“更多”>“报告问题”>“复制”。请把这段文字发给我。</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">笔刷</string>

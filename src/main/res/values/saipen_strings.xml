@@ -577,10 +577,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Name what each shortcut is for (Ctrl+Z is Undo): under Shortcut names on the Keys page. Every button with those keys shows the name, in every group.</item>
-        <item>The buttons show their keys, their names or both: tap Aa on the open keys over SAI to switch.</item>
-        <item>Hold a button to repeat it, like a keyboard key: hold Undo to go back many steps.</item>
-        <item>Small, medium or large keys, symbols to tap into a name, and groups as a row or a column.</item>
+        <item>Test version: it notes how zooming, scrolling and turning with two fingers go on your tablet. Open SAI, zoom in and out a few times the way that lags, close SAI, then here: More, Report a problem, Copy. Send me the text, please.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->

@@ -35,6 +35,12 @@ public final class ZoomPacer {
     private long sentAt, lastUpdate;
     private boolean drewSinceSent;
     private long lastRedrawMs = -1;
+    /* for the pinch log (PinchLog): the step that finished last */
+    private long firstUpdate;
+    private int updatesSinceSent;
+    private long lastStartMs = -1;
+    private boolean lastTimedOut;
+    private int lastUpdates;
 
     /** Steps the pinch wants now (+ in, - out). Returns the steps to send
      *  to SAI right away, 0 to wait. */
@@ -46,8 +52,10 @@ public final class ZoomPacer {
     /** Some window's content changed. */
     public synchronized void onContentUpdate(long now) {
         if (!busy) return;
+        if (!drewSinceSent) firstUpdate = now;
         lastUpdate = now;
         drewSinceSent = true;
+        updatesSinceSent++;
     }
 
     /** Call every few tens of ms while busy(). Returns the steps to send
@@ -57,10 +65,12 @@ public final class ZoomPacer {
             if (drewSinceSent && now - lastUpdate >= QUIET_MS) {
                 busy = false;
                 lastRedrawMs = lastUpdate - sentAt;
+                stepDone(false);
             }
             else if (now - sentAt >= MAX_WAIT_MS) {
                 busy = false;
                 lastRedrawMs = drewSinceSent ? lastUpdate - sentAt : -1;
+                stepDone(true);
             }
         }
         return flushIfFree(now);
@@ -75,6 +85,29 @@ public final class ZoomPacer {
         return lastRedrawMs;
     }
 
+    /** SAI's first drawing after the last finished step, ms after it was
+     *  sent; -1 if it drew nothing. */
+    public synchronized long lastStartMs() {
+        return lastStartMs;
+    }
+
+    /** The last finished step was let go after MAX_WAIT_MS, not after
+     *  SAI's quiet: SAI drew nothing, or never stopped drawing for QUIET_MS. */
+    public synchronized boolean lastTimedOut() {
+        return lastTimedOut;
+    }
+
+    /** Window updates seen while the last finished step was out. */
+    public synchronized int lastUpdates() {
+        return lastUpdates;
+    }
+
+    private void stepDone(boolean timedOut) {
+        lastTimedOut = timedOut;
+        lastUpdates = updatesSinceSent;
+        lastStartMs = drewSinceSent ? firstUpdate - sentAt : -1;
+    }
+
     private int flushIfFree(long now) {
         if (busy || pending == 0) return 0;
         int steps = pending;
@@ -83,6 +116,7 @@ public final class ZoomPacer {
         sentAt = now;
         lastUpdate = now;
         drewSinceSent = false;
+        updatesSinceSent = 0;
         return steps;
     }
 }
