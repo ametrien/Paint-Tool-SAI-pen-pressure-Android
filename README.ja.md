@@ -1490,10 +1490,10 @@ SAI Pen は、純正の S Pen が付いた自分の端末2台、**Galaxy Tab S6 
 - **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
-- **Xiaomi:** Pad 7 Pro, Pad 6
+- **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad
 
-SAI はこの 24 機種で動作します（下の表はメーカー順です）。NEC LAVIE Tab EX はペンについてまだ報告がありませんが、それ以外の端末では筆圧付きで描けます。
+SAI はこの 25 機種で動作します（下の表はメーカー順です）。NEC LAVIE Tab EX はペンについてまだ報告がありませんが、それ以外の端末では筆圧付きで描けます。
 
 | 端末とペン | Android | SAI のビルド | 結果 | 報告 |
 |---|---|---|---|---|
@@ -1521,6 +1521,7 @@ SAI はこの 24 機種で動作します（下の表はメーカー順です）
 | Wacom MovinkPad 14 |  |  | とてもよく動きます。Tab と Shift+Tab は 0.4.27 から使えます | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxp79n24g04/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxqydwuxeyt/) |
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | ペンは筆圧付きで描けます（2024.11.23 と 2019.08.12 では筆圧なし）。0.4.19 より前は、手のひらで余計な線が描かれることがありました。0.4.19 でパームリジェクションのスイッチを追加しました。少し遅延があります | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 GB, 128 GB), Xiaomi Smart Pen 2nd gen | 14 | Alpha.2026.10.19 | ペンは筆圧付きで描け、かなりよく動きます（Pad 7 Pro ほどは試していません） | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
+| Xiaomi Redmi Pad 2, Redmi のペン |  | Preview.2026.07.02b | とてもよく動作します。SAI 2 での初めての絵で、線画と色塗り、たくさんのレイヤー（報告にスクリーンショットがあります） | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
 | XP-Pen Magic Note Pad |  |  | 問題なく動作します | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | 日本語設定の端末（機種はまだ報告なし）、ペン |  | Alpha.2026.11.20 | 0.4.33 で日本語の SAI：メニュー、パネル、テキストが正しく表示されます。SAI の *Pen Tablet Control API* が *Use WinTab API with Ver.1 Compatible Method* のときは、ペンの 1 回のタップが複数のクリックとして数えられていました。*Use WinTab API* にすると直りました | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
 
@@ -1543,7 +1544,7 @@ SAI はこの 24 機種で動作します（下の表はメーカー順です）
 | Alpha.2026.12.01 | 動作します。ペンは筆圧付きで描けます（[スクリーンショット](docs/images/sai-alpha-2026-12-01.jpg)、[描画、6 秒](docs/images/sai-alpha-2026-12-01-drawing.webp)） | Galaxy Tab S6 Lite（SAI Pen 0.6.4） |
 | Alpha.2026.11.20 | 動作します。日本語でも動きます（SAI Pen 0.4.33） | 日本語設定の端末（ユーザーさんによる） |
 | Alpha.2026.10.19 | 動作します。ペンは筆圧付きで描けます | Galaxy Tab S6 Lite, Galaxy S26 Ultra, Xiaomi Pad 7 Pro, Xiaomi Pad 6, Ugee UT2 |
-| Preview.2026.07.02b | 動作します | Galaxy Tab S9 FE+（ユーザーさんによる） |
+| Preview.2026.07.02b | 動作します | Galaxy Tab S9 FE+、Redmi Pad 2（ユーザーさんによる） |
 | 2024.11.23 | 起動しますが、筆圧なしで描かれます | |
 | 2019.08.12 | 起動しますが、筆圧なしで描かれます | |
 

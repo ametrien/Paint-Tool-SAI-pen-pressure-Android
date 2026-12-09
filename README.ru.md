@@ -1541,10 +1541,10 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 - **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
-- **Xiaomi:** Pad 7 Pro, Pad 6
+- **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad
 
-SAI работает на всех этих устройствах (24 модели, ниже по производителям) и рисует с нажимом на всех, кроме NEC LAVIE Tab EX: про перо в том отзыве пока ничего нет.
+SAI работает на всех этих устройствах (25 моделей, ниже по производителям) и рисует с нажимом на всех, кроме NEC LAVIE Tab EX: про перо в том отзыве пока ничего нет.
 
 | Устройство и перо | Android | Сборка SAI | Результат | Отзывы |
 |---|---|---|---|---|
@@ -1572,6 +1572,7 @@ SAI работает на всех этих устройствах (24 моде�
 | Wacom MovinkPad 14 |  |  | работает отлично. Tab и Shift+Tab работают с 0.4.27 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxp79n24g04/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxqydwuxeyt/) |
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | перо рисует с нажимом (2024.11.23 и 2019.08.12: без нажима). До 0.4.19 ладонь иногда рисовала случайные линии; в 0.4.19 появились переключатели защиты от ладони. Небольшая задержка | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 ГБ, 128 ГБ), Xiaomi Smart Pen 2-го поколения | 14 | Alpha.2026.10.19 | перо рисует с нажимом, работает довольно хорошо (проверено меньше, чем Pad 7 Pro) | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
+| Xiaomi Redmi Pad 2, перо Redmi |  | Preview.2026.07.02b | работает отлично: первый рисунок в SAI 2, контур и цвет на многих слоях (скриншот в отзыве) | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
 | XP-Pen Magic Note Pad |  |  | работает нормально | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | Устройство с японским языком (модель пока не названа), перо |  | Alpha.2026.11.20 | SAI на японском с 0.4.33: меню, панели и текст отображаются правильно. Одно касание пера считалось несколькими щелчками, пока в SAI параметр *Pen Tablet Control API* стоял на *Use WinTab API with Ver.1 Compatible Method*; выбор *Use WinTab API* это исправил | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
 
@@ -1594,7 +1595,7 @@ SAI работает на всех этих устройствах (24 моде�
 | Alpha.2026.12.01 | работает, перо рисует с нажимом ([скриншот](docs/images/sai-alpha-2026-12-01.jpg), [рисование, 6 с](docs/images/sai-alpha-2026-12-01-drawing.webp)) | Galaxy Tab S6 Lite (SAI Pen 0.6.4) |
 | Alpha.2026.11.20 | работает, в том числе на японском (SAI Pen 0.4.33) | устройство с японским языком (у пользователя) |
 | Alpha.2026.10.19 | работает, перо рисует с нажимом | Galaxy Tab S6 Lite, Galaxy S26 Ultra, Xiaomi Pad 7 Pro, Xiaomi Pad 6, Ugee UT2 |
-| Preview.2026.07.02b | работает | Galaxy Tab S9 FE+ (у пользователя) |
+| Preview.2026.07.02b | работает | Galaxy Tab S9 FE+, Redmi Pad 2 (у пользователей) |
 | 2024.11.23 | запускается, но рисует без нажима | |
 | 2019.08.12 | запускается, но рисует без нажима | |
 

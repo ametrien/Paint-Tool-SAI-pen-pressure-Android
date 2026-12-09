@@ -1540,10 +1540,10 @@ I make and test SAI Pen on two devices of my own, both with Samsung's own S Pen:
 - **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
-- **Xiaomi:** Pad 7 Pro, Pad 6
+- **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad (the pen does nothing in SAI)
 
-Of these 26 models (sorted by company below), SAI draws with pressure on 24. On the XP-Pen Magic Drawing Pad the pen does nothing in SAI so far, and the NEC LAVIE Tab EX report says SAI runs but not yet how the pen does.
+Of these 27 models (sorted by company below), SAI draws with pressure on 25. On the XP-Pen Magic Drawing Pad the pen does nothing in SAI so far, and the NEC LAVIE Tab EX report says SAI runs but not yet how the pen does.
 
 And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-it-but-it-works)).
 
@@ -1574,6 +1574,7 @@ And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-i
 | Wacom MovinkPad 14 |  |  | works great. Tab and Shift+Tab work since 0.4.27 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxp79n24g04/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxqydwuxeyt/) |
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | the pen draws with pressure (2024.11.23 and 2019.08.12: no pressure). Before 0.4.19 the palm sometimes drew stray lines; 0.4.19 added the palm rejection switches. A little lag | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 GB, 128 GB), Xiaomi Smart Pen 2nd gen | 14 | Alpha.2026.10.19 | the pen draws with pressure, runs quite well (tested less than the Pad 7 Pro) | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
+| Xiaomi Redmi Pad 2, Redmi pen |  | Preview.2026.07.02b | works great: a first drawing in SAI 2, line art and colour on many layers (screenshot in the report) | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
 | XP-Pen Magic Drawing Pad |  |  | the pen does nothing in SAI. Asked whether anyone else has this tablet; not solved yet | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/) |
 | XP-Pen Magic Note Pad |  |  | works fine | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | A device set to Japanese (model not reported yet), pen |  | Alpha.2026.11.20 | SAI in Japanese with 0.4.33: menus, panels and text show correctly. One pen tap counted as several clicks while SAI's *Pen Tablet Control API* was on *Use WinTab API with Ver.1 Compatible Method*; *Use WinTab API* fixed it | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
@@ -1605,7 +1606,7 @@ Use the **64bit** SAI.
 | Alpha.2026.12.01 | works, the pen draws with pressure ([screenshot](docs/images/sai-alpha-2026-12-01.jpg), [drawing, 6 s](docs/images/sai-alpha-2026-12-01-drawing.webp)) | Galaxy Tab S6 Lite (SAI Pen 0.6.4) |
 | Alpha.2026.11.20 | works, also in Japanese (SAI Pen 0.4.33) | a device set to Japanese (by a user) |
 | Alpha.2026.10.19 | works, the pen draws with pressure | Galaxy Tab S6 Lite, Galaxy S26 Ultra, Xiaomi Pad 7 Pro, Xiaomi Pad 6, Ugee UT2 |
-| Preview.2026.07.02b | works | Galaxy Tab S9 FE+ (by a user) |
+| Preview.2026.07.02b | works | Galaxy Tab S9 FE+, Redmi Pad 2 (by users) |
 | 2024.11.23 | starts, but draws without pressure | |
 | 2019.08.12 | starts, but draws without pressure | |
 
