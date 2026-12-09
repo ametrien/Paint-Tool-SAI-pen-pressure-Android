@@ -160,6 +160,7 @@ en: {
   warn: "<b>No guarantees.</b> SAI Pen is made by one person, for one tablet on one version of Android. <b>Please don't buy a tablet or phone just for SAI Pen.</b> Even if it worked for other people, even on the same device, it may not work for you, and it can be slow.",
   testedBy: "Reported on this device:",
   notTested: "Should work, but nobody has reported it yet",
+  failed: "Did not work for a user, not solved yet",
   speedTitle: "Speed:",
   speed: {
     great: "<b>Great.</b> Everything is fast.",
@@ -268,6 +269,7 @@ ja: {
   warn: "<b>動作の保証はありません。</b>SAI Pen は一人で、1台のタブレットと1つの Android バージョンで作っています。<b>SAI Pen のためだけにタブレットやスマホを購入しないでください。</b>ほかの方の端末で、たとえ同じ機種で動いたとしても、お使いの端末で動くとは限りません。また、動作が遅くなることがあります。",
   testedBy: "この端末での報告：",
   notTested: "動くはずですが、まだ報告がありません",
+  failed: "ユーザーの端末で動きませんでした。まだ解決していません",
   speedTitle: "速さ：",
   speed: {
     great: "<b>とても快適。</b>すべて速く動きます。",
@@ -376,6 +378,7 @@ ru: {
   warn: "<b>Без гарантий.</b> SAI Pen делает один человек, для одного планшета с одной версией Android. <b>Пожалуйста, не покупайте планшет или телефон только ради SAI Pen.</b> Даже если у других всё работает, даже на том же устройстве, у вас может не заработать или работать медленно.",
   testedBy: "Отзывы с этого устройства:",
   notTested: "Должно работать, но отзывов пока нет",
+  failed: "У пользователя не заработало, пока не решено",
   speedTitle: "Скорость:",
   speed: {
     great: "<b>Отлично.</b> Всё быстро.",
@@ -484,6 +487,7 @@ zh: {
   warn: "<b>不提供任何保证。</b>SAI Pen 由一个人开发，只针对一台平板和一个 Android 版本。<b>请不要只为了 SAI Pen 而购买平板或手机。</b>即使别人能用，哪怕是同一款设备，您那里也不一定能用，也可能会很慢。",
   testedBy: "此设备上的反馈：",
   notTested: "应该可以，但还没有人反馈",
+  failed: "有用户反馈无法使用，尚未解决",
   speedTitle: "速度：",
   speed: {
     great: "<b>很好。</b>一切都很快。",
@@ -645,6 +649,11 @@ var DEVICES = [
             "動作しますが、入力に少し遅れがあります。ゆっくり引いた線が大きく揺れますが、ユーザーによると SAI ではなくタブレットとペン自体の問題です。",
             "Работает, с небольшой задержкой. Медленные линии сильно дрожат: по словам пользователя, дело в самом планшете и его пере, а не в SAI.",
             "可以使用，有一些输入延迟。慢速画线时抖动明显：用户表示这是平板和笔本身的问题，与 SAI 无关。") },
+  { b: "XP-Pen", n: "Magic Drawing Pad", fails: true, by: "user", level: null,
+    note: N("The pen does nothing in SAI. If you have this tablet, please tell me on Reddit how it goes.",
+            "SAI の中でペンが反応しません。このタブレットをお持ちの方は、Reddit で結果を教えてください。",
+            "В SAI перо ничего не делает. Если у вас этот планшет, расскажите, пожалуйста, на Reddit, как прошло.",
+            "在 SAI 里触控笔没有反应。如果你有这款平板，请在 Reddit 上告诉我结果。") },
   { b: "XP-Pen", n: "Magic Note Pad", ok: true, by: "user", level: null,
     note: N("Works fine.", "問題なく動作します。", "Работает нормально.", "运行正常。") },
   { b: "Ugee", n: "UT2", ok: true, by: "user", level: "slow",
@@ -867,7 +876,7 @@ function drawDevice() {
     var brand = null, row = null;
     shown.forEach(function (d) {
       if (d.b !== brand) { brand = d.b; box.appendChild(el("div", "brand", brand)); row = el("div", "devices"); box.appendChild(row); }
-      var b = el("button", "dev", (d.ok ? "<span class=\"tick\">✓</span>" : d.bad ? "<span class=\"cross\">✗</span>" : "") + dn(d));
+      var b = el("button", "dev", (d.ok ? "<span class=\"tick\">✓</span>" : d.bad || d.fails ? "<span class=\"cross\">✗</span>" : "") + dn(d));
       b.type = "button"; b.onclick = function () { go({ s: "dev", d: DEVICES.indexOf(d) }); };
       row.appendChild(b);
     });
@@ -894,6 +903,8 @@ function drawDev() {
   var v;
   if (d.ok) {
     v = verdict("yes", t(d.by === "author" ? "testedAuthor" : "tested"), d.note[lang] + " " + t("by")[d.by]);
+  } else if (d.fails) {
+    v = verdict("no", t("failed"), d.note[lang] + " " + t("by")[d.by]);
   } else {
     v = verdict("maybe", t("notTested"), d.note[lang]);
   }
