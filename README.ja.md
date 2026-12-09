@@ -6,6 +6,8 @@
 [![downloads](https://img.shields.io/github/downloads/ametrien/Paint-Tool-SAI-pen-pressure-Android/total)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases)
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 
+<p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="タブレット上の SAI で描画：筆圧のあるストローク、SAI Pen のキーボード、Ctrl+U と色の変更（3倍速）"></p>
+
 > [!NOTE]
 > <details>
 > <summary><b>SYSTEMAX様へ、心からの敬意と感謝を込めて。</b></summary>
@@ -228,8 +230,6 @@ SAI Pen は何かを見る前に必ず確認し、SAI とライセンスにつ�
 <img src="docs/images/sai-pen-screen.png" width="450" alt="SAI Pen の画面：SAI の準備ができた状態で、SAI のあるフォルダー、Start SAI、Look for other SAIs、Choose the SAI folder、すぐに SAI を起動するスイッチ">
 
 </details>
-
-<p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="タブレット上の SAI で描画：筆圧のあるストローク、SAI Pen のキーボード、Ctrl+U と色の変更（3倍速）"></p>
 
 <p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="SAI Pen のスタート画面：Good to draw と12個のボタン（Drawings、Brushes、Timelapse、Stats、Licence、Pen、Palm、Speed、Keys、Gestures、Language、More）"></p>
 

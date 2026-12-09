@@ -6,6 +6,8 @@
 [![downloads](https://img.shields.io/github/downloads/ametrien/Paint-Tool-SAI-pen-pressure-Android/total)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases)
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 
+<p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="在平板上用 SAI 作画：带压感的笔触，然后是 SAI Pen 的键盘、Ctrl+U 和更换颜色（3 倍速）"></p>
+
 > [!NOTE]
 > **本页是英文 [README](README.md) 的译文，内容对应 SAI Pen 0.6.7**（2026 年 12 月）。
 > 如果已经有更新的版本，请查看英文 README，那里的内容最新。
@@ -189,8 +191,6 @@ SAI Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分�
 <img src="docs/images/sai-pen-screen.png" width="450" alt="SAI Pen 的界面：SAI 已就绪，显示 SAI 所在的文件夹、Start SAI、Look for other SAIs、Choose the SAI folder，以及直接启动 SAI 的开关">
 
 </details>
-
-<p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="在平板上用 SAI 作画：带压感的笔触，然后是 SAI Pen 的键盘、Ctrl+U 和更换颜色（3 倍速）"></p>
 
 <p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="SAI Pen 的开始界面：Good to draw 和十二个按钮（Drawings、Brushes、Timelapse、Stats、Licence、Pen、Palm、Speed、Keys、Gestures、Language、More）"></p>
 

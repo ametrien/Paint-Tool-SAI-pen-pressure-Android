@@ -6,6 +6,8 @@
 [![downloads](https://img.shields.io/github/downloads/ametrien/Paint-Tool-SAI-pen-pressure-Android/total)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases)
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 
+<p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Рисование в SAI на планшете: штрихи с нажимом, затем клавиатура SAI Pen, Ctrl+U и смена цвета (в 3 раза быстрее)"></p>
+
 > [!NOTE]
 > **Это перевод английского [README](README.md), сверенный с SAI Pen 0.6.7** (декабрь 2026).
 > Если уже вышла версия новее, загляните в английский README: там всё самое свежее.
@@ -225,8 +227,6 @@ SAI Pen спрашивает, прежде чем что-то смотреть, 
 <img src="docs/images/sai-pen-screen.png" width="450" alt="Экран SAI Pen: SAI готова, папка, где лежит SAI, кнопки Start SAI, Look for other SAIs, Choose the SAI folder и переключатель, чтобы сразу запускать SAI">
 
 </details>
-
-<p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Рисование в SAI на планшете: штрихи с нажимом, затем клавиатура SAI Pen, Ctrl+U и смена цвета (в 3 раза быстрее)"></p>
 
 <p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="Стартовый экран SAI Pen: Good to draw и двенадцать кнопок (Drawings, Brushes, Timelapse, Stats, Licence, Pen, Palm, Speed, Keys, Gestures, Language, More)"></p>
 
