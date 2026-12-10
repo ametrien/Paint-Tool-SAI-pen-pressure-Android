@@ -1,6 +1,6 @@
-# SAI Pen for Android
+# Pen (formerly SAI Pen): PaintTool SAI on Android
 
-> SAI Pen is a free, open-source Android app that runs PaintTool SAI Ver.2 (the Windows version, by SYSTEMAX) on Android tablets and phones with real S Pen pressure. It uses Winlator (Wine and Box64). SAI and its licence are not included: the user brings their own. Unofficial fan project, not affiliated with SYSTEMAX or Samsung. Made by ametrien.
+> Pen (formerly SAI Pen) is a free, open-source Android app that runs PaintTool SAI Ver.2 (the Windows version, by SYSTEMAX) on Android tablets and phones with real S Pen pressure. It uses Winlator (Wine and Box64). SAI and its licence are not included: the user brings their own. Unofficial fan project, not affiliated with SYSTEMAX or Samsung. Made by ametrien.
 
 - Requirements: Android 8 or newer, 64-bit ARM, an active pen that gives Android pressure (made for the Samsung S Pen; also used on Xiaomi, Lenovo, Huawei, Huion, Ugee, Wacom and XP-Pen tablets). Passive styluses do not work.
 - Features: pen pressure, a keyboard and up to 14 own keys over SAI, finger and pen gestures, palm rejection, brushes and textures browser, a page and timelapse for each drawing, drawing-time statistics with CSV export.
