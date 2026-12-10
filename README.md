@@ -1105,7 +1105,8 @@ Pen is made for `F:\`, so copying the pictures you need there is the fastest way
 - **Updating:** install the new APK over the old one. Everything stays. **Save your drawing and
   close SAI first:** installing closes SAI at once, and what you haven't saved is lost.
 - **Uninstalling** deletes everything inside the app: drawings on `C:\` and the installed licence.
-  Drawings on `F:\`, your brushes and the `.slc` in Downloads stay.
+  Drawings on `F:\`, your brushes and the `.slc` in Downloads stay. If SAI doesn't show your
+  brushes after a reinstall, see *SAI's brushes are gone after a reinstall* below.
 
 <details>
 <summary>Updating from 0.4.22 or older?</summary>
@@ -1125,6 +1126,29 @@ uninstall the app to get it in, they are gone. So first open SAI, save each draw
 
 Yes: zip SAI's `settings` folder on the PC and add it on Pen's screen. Step by step in
 [Bring your tools and presets from a PC](#bring-your-tools-and-presets-from-a-pc).
+
+</details>
+
+<details>
+<summary><b>SAI's brushes are gone after a reinstall (the selection tool still works)</b></summary>
+
+After uninstalling and installing Pen again, SAI may start with an empty brush list: the selection,
+move and other fixed tools are there, but no pen, brush or airbrush. Your brushes aren't deleted.
+SAI keeps them on the device, outside the app, in *Documents → SYSTEMAX Software Development → SAIv2 → settings*, and that folder stays when you
+uninstall. SAI just doesn't show them after the reinstall. To get them back:
+
+1. Close SAI.
+2. In **My Files** (or another file manager), open *Documents → SYSTEMAX Software Development → SAIv2*. Long-press the `settings` folder and
+   choose **Compress** (it may be under *More*). Leave the zip where it is.
+3. Rename the `settings` folder to `settings-old`. Nothing is deleted.
+4. Start SAI from Pen. SAI makes a new `settings` folder with its standard brushes, so you can draw
+   again. Close SAI.
+5. On Pen's screen tap **Brushes**, then **Bring my settings from a PC**, then **Choose it myself**,
+   and pick the zip from step 2. Pen puts your old settings back and keeps the standard ones as a
+   backup.
+6. Start SAI. Your own brushes are back.
+
+To avoid it: update by installing the new APK over the old one. An update never needs an uninstall.
 
 </details>
 

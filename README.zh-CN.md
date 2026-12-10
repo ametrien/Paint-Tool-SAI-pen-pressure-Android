@@ -982,7 +982,8 @@ Pen 是为 `F:\` 设计的，所以把需要的图片复制到那里是最快的
 - **更新：** 把新的 APK 直接安装在旧版本上。所有东西都会保留。**请先保存作品并
   关闭 SAI：** 安装会立刻关闭 SAI，没保存的内容会丢失。
 - **卸载**会删除应用内部的所有东西：`C:\` 上的作品和已安装的授权。
-  `F:\` 上的作品、您的笔刷和“下载”中的 `.slc` 会保留。
+  `F:\` 上的作品、您的笔刷和“下载”中的 `.slc` 会保留。如果重新安装后 SAI 不显示您的笔刷，
+  请看下面的*重新安装后 SAI 的笔刷不见了*。
 
 <details>
 <summary>从 0.4.22 或更早版本更新？</summary>
@@ -1002,6 +1003,26 @@ Pictures）里的作品会留在应用内部。把新的 APK 安装在旧版本�
 
 可以：在电脑上把 SAI 的 `settings` 文件夹压缩成 zip，然后在 Pen 的界面上添加。详细步骤见
 [从电脑带来您的工具和预设](#从电脑导入您的工具和预设)。
+
+</details>
+
+<details>
+<summary><b>重新安装后 SAI 的笔刷不见了（选区工具还能用）</b></summary>
+
+卸载后重新安装 Pen，SAI 可能会以空的笔刷列表启动：选区、移动等固定工具都在，却没有铅笔、笔刷和喷枪。
+您的笔刷并没有被删除。SAI 把它们存在设备上、应用之外的 *Documents → SYSTEMAX Software Development → SAIv2 → settings* 里，卸载时这个文件夹会保留。
+只是重新安装后 SAI 没有显示它们。找回的方法：
+
+1. 关闭 SAI。
+2. 在 **My Files**（我的文件）或其他文件管理器里打开 *Documents → SYSTEMAX Software Development → SAIv2*。长按 `settings` 文件夹，选择 **压缩**
+   （Compress，可能在 *更多* 里）。zip 留在原处。
+3. 把 `settings` 文件夹改名为 `settings-old`。不会删除任何东西。
+4. 从 Pen 启动 SAI。SAI 会新建一个带标准笔刷的 `settings` 文件夹，这样就能画画了。关闭 SAI。
+5. 在 Pen 界面依次点按 **笔刷**（Brushes）、**从电脑导入我的设置**（Bring my settings from a PC）、
+   **自己选择**（Choose it myself），选中第 2 步的 zip。Pen 会放回您原来的设置，并把标准设置留作备份。
+6. 启动 SAI。您自己的笔刷就回来了。
+
+避免这种情况：更新时把新的 APK 直接装在旧版本上。更新从不需要卸载。
 
 </details>
 
