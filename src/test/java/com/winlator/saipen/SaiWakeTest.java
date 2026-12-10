@@ -1,0 +1,88 @@
+package com.winlator.saipen;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import org.junit.Test;
+
+public class SaiWakeTest {
+    /** A fake X window: its class, whether it is shown, its children. */
+    private static final class W implements SaiWake.Node {
+        final String cls;
+        final boolean shown;
+        W parent;
+        final List<W> kids = new ArrayList<>();
+
+        W(String cls, boolean shown, W... kids) {
+            this.cls = cls;
+            this.shown = shown;
+            for (W k : kids) {
+                k.parent = this;
+                this.kids.add(k);
+            }
+        }
+
+        @Override public Object id() { return this; }
+        @Override public SaiWake.Node parent() { return parent; }
+        @Override public String className() { return cls; }
+        @Override public boolean shown() { return shown; }
+        @Override public List<W> children() { return kids; }
+    }
+
+    @Test
+    public void onlySaisMainWindowShownMayBeWoken() {
+        W main = new W("sai2.exe", true, new W("", true));
+        new W("explorer.exe", false, new W("explorer.exe", true), main);
+        assertEquals(SaiWake.State.READY, SaiWake.look(main));
+    }
+
+    @Test
+    public void anotherSaiWindowOpenIsLeftAlone() {
+        /* the licence question, a "save changes?" window, a menu */
+        W main = new W("sai2.exe", true);
+        new W("explorer.exe", false, main, new W("sai2.exe", true));
+        assertEquals(SaiWake.State.OTHER_WINDOW, SaiWake.look(main));
+    }
+
+    @Test
+    public void hiddenSaiWindowsAndOtherProgramsDoNotCount() {
+        W main = new W("sai2.exe", true);
+        new W("explorer.exe", false, main, new W("sai2.exe", false), new W("winhandler.exe", true));
+        assertEquals(SaiWake.State.READY, SaiWake.look(main));
+    }
+
+    @Test
+    public void notShownOrNoClass() {
+        assertEquals(SaiWake.State.GONE, SaiWake.look(null));
+        assertEquals(SaiWake.State.GONE, SaiWake.look(new W("sai2.exe", false)));
+        assertEquals(SaiWake.State.NO_CLASS, SaiWake.look(new W("", true)));
+        assertEquals(SaiWake.State.NO_CLASS, SaiWake.look(new W(null, true)));
+    }
+
+    @Test
+    public void mainWindowWithoutParentMayBeWoken() {
+        assertEquals(SaiWake.State.READY, SaiWake.look(new W("sai2.exe", true)));
+    }
+
+    @Test
+    public void wakeLineIsWhatTheDllTakes() {
+        /* wintab_core.h: "K " then 1..31 letters and digits, a new token each time */
+        String a = SaiWake.wakeLine(1765400000000L, 1);
+        String b = SaiWake.wakeLine(1765400000000L, 2);
+        assertTrue(a, a.matches("K [0-9A-Za-z]{1,31}"));
+        assertTrue(b, b.matches("K [0-9A-Za-z]{1,31}"));
+        assertNotEquals(a, b);
+        assertTrue(SaiWake.wakeLine(Long.MAX_VALUE, Long.MAX_VALUE).length() - 2 <= 31);
+    }
+
+    @Test
+    public void words() {
+        assertEquals("SAI made active", SaiWake.words(SaiWake.State.READY, true));
+        assertEquals("another SAI window is open, SAI left as it is", SaiWake.words(SaiWake.State.OTHER_WINDOW, false));
+    }
+}

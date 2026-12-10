@@ -1,0 +1,218 @@
+package com.winlator.saipen;
+
+import android.util.Log;
+
+import com.winlator.xserver.Window;
+import com.winlator.xserver.XLock;
+import com.winlator.xserver.XServer;
+
+import java.net.DatagramPacket;
+import java.net.DatagramSocket;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
+
+/**
+ * SAI made active after its start (issues #14 and #18).
+ *
+ * SAI keeps its own "am I active" flag, set only by activation messages, and
+ * while it is not active its WM_MOUSEACTIVATE answer eats every click on the
+ * canvas as an "activating click": the cursor follows the pen, but nothing
+ * clicks. The macOS project found this (its issue #2): Wine can leave the
+ * Windows foreground parked on another process's window, such as Wine's own
+ * desktop, and the foreground lock then keeps SAI from taking it back. Our
+ * DLL (third_party/wintab) can repair it from inside SAI's process: on a
+ * "K <token>" line on the pen port it takes the foreground for SAI's main
+ * window on SAI's own thread and sends SAI the activation messages
+ * (win32_wake in wintab32.c, ON by default). The Mac app asks for that
+ * whenever SAI comes to the front. This app never asked.
+ *
+ * Why SAI may start inactive here: with a valid licence SAI goes straight to
+ * its main window. Without one, or with a wrong one, it first shows a window
+ * about the licence (the owner, 2026-12-10), and the tap that closes it
+ * activates SAI. So with a licence SAI depends on getting the foreground by
+ * itself, and Wine's desktop shown after SAI's window (the start order
+ * DesktopWatch notes) can take it. That fits #14 (licence: dead; the same
+ * model without a licence: fine) and #18 (dead on 0.7.1, fine on 0.7.0
+ * after a reinstall, which leaves the licence file out).
+ *
+ * When: 3 s after SAI's main window came, 1 s after a window of Wine's
+ * desktop program is shown after SAI's, and at "Bring SAI back". Not at every
+ * return to the app: a wake also moves the keyboard focus to SAI's main
+ * window, which a SAI text field being typed in would lose. The X server's
+ * input focus cannot tell whether SAI is active: Winlator gives it to every
+ * window shown and every window tapped (DesktopHelper), whatever Windows thinks.
+ *
+ * Never while another of SAI's own windows is shown, such as the licence
+ * question or a "save changes?" window: the wake brings the main window to
+ * the front and could hide it, and SAI would then really ignore every click.
+ *
+ * The decision (look) has no Android types: the JVM tests use fake windows.
+ */
+public final class SaiWake {
+    private static final String TAG = "SaiPen";
+
+    /** Whether SAI may be woken now. */
+    public enum State {
+        /** only SAI's main window is shown: it may be woken */
+        READY,
+        /** another of SAI's own windows is shown (a question, a menu): left alone */
+        OTHER_WINDOW,
+        /** SAI's main window is not shown */
+        GONE,
+        /** SAI's main window has no X class, so its other windows cannot be told: left alone */
+        NO_CLASS
+    }
+
+    /** One X window, as much of it as this needs. */
+    interface Node {
+        /** the same X window, compared by this */
+        Object id();
+        Node parent();
+        String className();
+        /** mapped and big enough to be seen (Window.isRenderable) */
+        boolean shown();
+        List<? extends Node> children();
+    }
+
+    private SaiWake() {}
+
+    /** `main`: SAI's main window. Its other top-level windows are its
+     *  siblings with the same X class (Wine names the class after the program). */
+    static State look(Node main) {
+        if (main == null || !main.shown()) return State.GONE;
+        String cls = main.className();
+        if (cls == null || cls.isEmpty()) return State.NO_CLASS;
+        Node top = main.parent();
+        if (top != null) {
+            for (Node c : top.children()) {
+                if (!c.id().equals(main.id()) && c.shown() && cls.equals(c.className())) return State.OTHER_WINDOW;
+            }
+        }
+        return State.READY;
+    }
+
+    /** The control line for the DLL: "K " and a token of letters and digits
+     *  it has not seen (it ignores a token equal to the last one). */
+    static String wakeLine(long nowMs, long count) {
+        return "K w" + Long.toString(nowMs, 36) + Long.toString(count, 36);
+    }
+
+    static String words(State s, boolean sent) {
+        switch (s) {
+            case READY: return sent ? "SAI made active" : "SAI not made active (not sent)";
+            case OTHER_WINDOW: return "another SAI window is open, SAI left as it is";
+            case NO_CLASS: return "SAI's window has no class, SAI left as it is";
+            default: return "SAI's window not shown";
+        }
+    }
+
+    /* ---- on the device ---- */
+
+    private static volatile XServer xServer;
+    private static volatile Window main;
+    private static long count;
+    private static final ScheduledExecutorService thread = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "sai-wake");
+        t.setDaemon(true);
+        return t;
+    });
+
+    /** SAI's main window came (DesktopWatch, on the X server's thread). */
+    public static void saiShown(XServer x, Window w) {
+        xServer = x;
+        main = w;
+    }
+
+    /** In `ms`: SAI woken unless another of its windows is open; what was
+     *  done goes to `note`, after `when`. Nothing before SAI's window came. */
+    public static void later(String when, long ms, Consumer<String> note) {
+        later(when, ms, note, 0);
+    }
+
+    /** The same, and if SAI could not be woken then (another of its windows
+     *  open, its window not shown yet), once more `retryMs` later. */
+    public static void later(String when, long ms, Consumer<String> note, long retryMs) {
+        thread.schedule(() -> {
+            State[] s = {null};
+            String w = now(s);
+            if (w == null) return;
+            note.accept(when + ": " + w);
+            if (retryMs > 0 && (s[0] == State.OTHER_WINDOW || s[0] == State.GONE))
+                later(when + ", again " + (retryMs / 1000) + " s later", retryMs, note, 0);
+        }, ms, TimeUnit.MILLISECONDS);
+    }
+
+    /** `seen[0]`: what was found. null if SAI's window has not come yet. */
+    private static String now(State[] seen) {
+        XServer x = xServer;
+        Window m = main;
+        if (x == null || m == null) return null;
+        State s;
+        try (XLock lock = x.lock(XServer.Lockable.WINDOW_MANAGER)) {
+            s = look(new XNode(m));
+            seen[0] = s;
+        }
+        catch (RuntimeException e) {
+            Log.w(TAG, "wake: could not look at SAI's windows", e);
+            return "could not look at SAI's windows";
+        }
+        String w = words(s, s == State.READY && send());
+        Log.i(TAG, "wake: " + w);
+        return w;
+    }
+
+    private static boolean send() {
+        String line = wakeLine(System.currentTimeMillis(), ++count);
+        byte[] b = line.getBytes(StandardCharsets.US_ASCII);
+        try (DatagramSocket s = new DatagramSocket()) {
+            s.send(new DatagramPacket(b, b.length, PenSampleSender.DLL_ADDRESS, PenSampleSender.SAMPLE_PORT));
+            return true;
+        }
+        catch (Exception e) {
+            Log.w(TAG, "wake: not sent", e);
+            return false;
+        }
+    }
+
+    /** One X window for look(). */
+    private static final class XNode implements Node {
+        private final Window w;
+
+        XNode(Window w) {
+            this.w = w;
+        }
+
+        @Override
+        public Object id() {
+            return w;
+        }
+
+        @Override
+        public Node parent() {
+            Window p = w.getParent();
+            return p == null ? null : new XNode(p);
+        }
+
+        @Override
+        public String className() {
+            return w.getClassName();
+        }
+
+        @Override
+        public boolean shown() {
+            return w.isRenderable();
+        }
+
+        @Override
+        public List<XNode> children() {
+            List<XNode> out = new ArrayList<>();
+            for (Window c : w.getChildren()) out.add(new XNode(c));
+            return out;
+        }
+    }
+}
