@@ -766,6 +766,12 @@ public class SaiLauncherActivity extends AppCompatActivity {
             r.item("Environment variables", container.getEnvVars());
         }
 
+        /* Wine's desktop and SAI's window at the start: did SAI keep its input (DesktopWatch, #14) */
+        java.util.List<String> starts = DesktopWatch.lastStarts(prefs);
+        r.heading("Start order, last starts (Wine's desktop, SAI's window)");
+        if (starts.isEmpty()) r.line(2, "nothing noted yet");
+        for (String s : starts) r.line(2, s);
+
         /* how fast SAI drew here */
         r.heading("Speed (this device's speed logs)");
         SpeedHistory history = SpeedHistory.fromFolder(new File(
