@@ -633,7 +633,8 @@ Pen works SAI for you.
 - `winhandler.exe`: [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler) in this repository. It is compiled from that code at every build.
 - `wintab32.dll`, the core of the project. Wine on Android gets no pen pressure on its own, so
   without this DLL SAI would draw every line at the same strength. Its source: [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src) in the Mac version of
-  this project. The exact source of the DLL in each release is also in that release's `sources.tar`.
+  this project. The DLL there may differ slightly from the one in the APK: the exact source of each
+  release's DLL is in that release's `sources.tar`, under `wintab-src/`.
 
 **Is your APK the real one?** Download it only from [Releases](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases). Its signing certificate
 (SHA-256) is:
