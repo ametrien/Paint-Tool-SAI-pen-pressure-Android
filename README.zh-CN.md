@@ -521,6 +521,11 @@ Pen 告诉它做什么，它会：
 列出程序、输入文字、关闭程序、更改处理器核心，正是杀毒软件在小型未签名 `.exe` 里会怀疑的行为，因为恶意软件也会这么做。
 在这里，这是 Pen 替您操作 SAI 的方式。
 
+**APK 里两个 Windows 文件的源码：**
+
+- `winhandler.exe`：本仓库的 [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler)。每次构建都由这些代码编译而成。
+- 为 SAI 提供压感的 `wintab32.dll`：本项目 Mac 版的 [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src)。每个版本里 DLL 的确切源码也在该版本的 `sources.tar` 里。
+
 **您的 APK 是真的吗？** 请只从 [Releases](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases) 下载。它的签名证书（SHA-256）是：
 
 `e7beb526bb86b05b0dedf131e0191b42e18a66c2ebaad9b9806d598ce0791e61`

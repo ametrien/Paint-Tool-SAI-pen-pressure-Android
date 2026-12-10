@@ -622,6 +622,12 @@ Winlator, на основе которого сделан Pen, кладёт св
 Видеть программы, набирать текст, закрывать программы и менять их ядра процессора - ровно то, что антивирусы ищут
 в маленьком неподписанном `.exe`, ведь вирусы тоже так делают. Здесь это то, как Pen управляет SAI за вас.
 
+**Исходный код обоих файлов Windows в APK:**
+
+- `winhandler.exe`: [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler) в этом репозитории. Он собирается из этого кода при каждой сборке.
+- `wintab32.dll`, который даёт SAI нажим пера: [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src) в версии этого проекта для Mac.
+  Точный код DLL каждого выпуска есть и в `sources.tar` этого выпуска.
+
 **Ваш APK настоящий?** Скачивайте его только со страницы [Releases](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases). Его сертификат подписи
 (SHA-256):
 

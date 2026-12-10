@@ -628,6 +628,12 @@ Listing programs, typing keys, closing programs and changing their processor cor
 guesswork looks for in a small unsigned `.exe`, because malware does those things too. Here it's how
 Pen works SAI for you.
 
+**The source of both Windows files in the APK:**
+
+- `winhandler.exe`: [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler) in this repository. It is compiled from that code at every build.
+- `wintab32.dll`, which gives SAI the pen pressure: [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src) in the Mac version of
+  this project. The exact source of the DLL in each release is also in that release's `sources.tar`.
+
 **Is your APK the real one?** Download it only from [Releases](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases). Its signing certificate
 (SHA-256) is:
 
