@@ -545,11 +545,9 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>应用改名为 Pen（原名 SAI Pen）。这个版本只修复问题，没有新功能。</item>
-        <item>在带有自己笔的数位屏上（例如 Huion Kamvas Slate 11），从 0.5.8 起没有反应的笔现在又能画了。用外接键盘输入中文、日文或韩文时，请先用三指轻点打开输入。</item>
-        <item>SAI 启动后应该不会再对笔和点击没有反应（曾在 One UI 更新后出现）。如果还是发生了，请把这里“更多”>“报告问题”>“复制”的文字发给我。现在里面也会显示 SAI 启动的顺序。</item>
-        <item>如果每一笔开头都有一个与笔刷同样大小的灰点：笔 → 笔压 → 更多 → 笔画开始等待。一点一点调高，直到灰点消失。</item>
-        <item>“报告问题”现在也会记录双指缩放、滚动和旋转的情况，这样卡顿的报告能告诉我时间花在了哪里。</item>
+        <item>测试版：如果 SAI 启动后对笔或手指的点击没有反应（光标会动，但点不下去），请告诉我现在是否有反应。如果还是没有，请把这里“更多”>“报告问题”>“复制”的文字发给我。</item>
+        <item>如果之后 SAI 又没有反应，“让 SAI 回到全屏”（手势或屏幕按键）现在也会让 SAI 重新成为活动窗口。</item>
+        <item>测试版：如果 SAI 一直卡顿，直到切换到别的应用再回来才好，请打开“保存速度日志”，并把卡顿那次的速度日志（“文档”里的“SAI Pen logs”文件夹）发给我。现在每次切换都会记录下来。</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">笔刷</string>
