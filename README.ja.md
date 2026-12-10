@@ -29,7 +29,7 @@
 > ボタンや設定の名前は、Pen の日本語の画面での名前に、英語の名前を（　）で添えています。
 
 > [!IMPORTANT]
-> **Pen**（筆圧に対応した Android 版 PaintTool SAI 2。旧名 SAI Pen）**は、PaintTool SAI を Android で使えるようにする、ささやかな非公式の移植版です。
+> **Pen**（筆圧に対応した Android 版 PaintTool SAI 2。開発時の仮称：SAI Pen）**は、PaintTool SAI を Android で使えるようにする、ささやかな非公式の移植版です。
 > PaintTool SAI 本体も SAI のライセンスも含まれていません**。ライセンスなしで SAI のロックを解除することも
 > できません。ご自身の SAI と、SYSTEMAX から購入したライセンスをご用意ください。SAI は必ず [SYSTEMAX の公式サイト](https://www.systemax.jp/ja/sai/devdept.html)から
 > ダウンロードしてください。ライセンスをまだお持ちでない方は、ぜひ[正規のライセンスをご購入](https://www.systemax.jp/ja/sai/purchase/purchase.php)いただき、

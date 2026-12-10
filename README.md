@@ -23,7 +23,7 @@
 > </details>
 
 > [!IMPORTANT]
-> **Pen** (PaintTool SAI 2 on Android, with pen pressure; formerly SAI Pen) **is a humble, unofficial
+> **Pen** (PaintTool SAI 2 on Android, with pen pressure; former development name: SAI Pen) **is a humble, unofficial
 > port of PaintTool SAI to Android. It does not include
 > PaintTool SAI or a SAI licence**, and it cannot unlock SAI without one: you bring your own copy
 > of SAI and the licence you bought from SYSTEMAX. Download SAI only from [SYSTEMAX's official site](https://www.systemax.jp/en/sai/devdept.html), and if you don't
@@ -449,7 +449,7 @@ is Winlator (Wine and Box64), which runs SAI.
 >   and every button with those keys shows it, in every group; the buttons show the keys, the
 >   names or both, switched with Aa on the open keys. Hold a button to repeat it, symbols for
 >   names, small, medium or large keys, and groups as a row or a column.
-> - **0.7.1:** The app is renamed to just **Pen** (formerly SAI Pen). Bug fixes only, no new
+> - **0.7.1:** The app is renamed to just **Pen** (former development name: SAI Pen). Bug fixes only, no new
 >   features: the pen draws again on drawing tablets with their own pen (Huion Kamvas Slate 11,
 >   [#16](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/16)), and SAI should
 >   no longer stay deaf to the pen and taps after it starts
