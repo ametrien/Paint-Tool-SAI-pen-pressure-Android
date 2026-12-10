@@ -29,6 +29,7 @@ public final class DesktopWatch {
     static final int KEEP = 5;
 
     private final SharedPreferences prefs;
+    private final Context context;
     private final long startMs = SystemClock.uptimeMillis();
     private final String stamp = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(new Date());
     private final List<String> parts = new ArrayList<>();
@@ -37,6 +38,7 @@ public final class DesktopWatch {
 
     public DesktopWatch(Context context) {
         prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        this.context = context.getApplicationContext();
     }
 
     /** Winlator's desktop rule (XServerDisplayActivity): an explorer.exe window shown for the first time. */
@@ -57,6 +59,8 @@ public final class DesktopWatch {
         if (title == null || !title.startsWith(DesktopInput.SAI_TITLE)) return;
         saiSeen = true;
         note(DesktopInput.saiText(SystemClock.uptimeMillis() - startMs, insideDesktop(window), desktopAfterMs));
+        /* the speed log: what SAI and the app run on at the start (AppSwitch, #19) */
+        AppSwitch.noteSoon(context, "a second after SAI's window came");
     }
 
     private static boolean insideDesktop(Window window) {

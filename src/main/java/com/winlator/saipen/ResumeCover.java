@@ -70,6 +70,7 @@ public final class ResumeCover {
 
     /** Activity.onPause(), before the GL view's onPause(): the picture up. */
     public void onPause() {
+        AppSwitch.left(view.getContext());   /* the speed log: what the app ran on (#19) */
         /* read[0]: the picture; gaveUp[0]: onPause stopped waiting, so a
          * picture read after that is thrown away at once (under `lock`) */
         final Object lock = new Object();
@@ -132,6 +133,7 @@ public final class ResumeCover {
     /** Activity.onResume(), after the GL view's onResume(): the picture goes
      *  once the GL view has drawn and that frame has had time to reach the glass. */
     public void onResume() {
+        AppSwitch.back(view.getContext());   /* the speed log: what the app runs on now (#19) */
         final int resume = state.onResume();
         if (!state.isUp()) return;
         final long start = android.os.SystemClock.uptimeMillis();
