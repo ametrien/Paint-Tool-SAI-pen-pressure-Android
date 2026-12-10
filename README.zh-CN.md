@@ -485,6 +485,51 @@ Android 只有在您允许之后，才会安装 Play 商店以外的应用：它
 
 </details>
 
+<details>
+<summary><b>APK 安全吗？杀毒软件报了警告</b></summary>
+
+这个问题问得很好。作为软件工程师，我自己对网上下载的东西也很警惕，所以下面是不用相信我、您自己就能检查的方法。
+
+**开源。** APK 里的一切都来自本仓库的代码和 [THIRD_PARTY.md](THIRD_PARTY.md) 列出的组件，每个版本的 APK
+旁边都有对应的源码压缩包。
+
+**VirusTotal** 会用约 60 款杀毒软件检查一个文件：[Pen 0.7.1 的结果](https://www.virustotal.com/gui/file/61f17300006cfbda55f8dc816c5d72ca1ca879a6f3e82ca3803747dff222ea4e/detection)。59 款中有 57 款没有发现任何问题，
+包括 Google、Microsoft、ESET、Malwarebytes 和 Avast Mobile。另外两款给出警告，都是这类应用常见的误报：
+
+- **Bitdefender：`Android.Riskware.Repack`。** “Repack”指的是由别人修改并重新签名的另一个应用。这没错：
+  Pen 是在 Winlator 的基础上做的。Bitdefender 把它归为可能不需要的程序（PUA），而不是病毒。
+- **Bkav：`W32.Malware…`。** “W32”指 Windows 文件。为了运行 SAI，Pen 带有 Wine 及其 Windows 文件
+  （`.exe`、`.dll`）。后面的编号只是笼统的猜测，不是已知病毒，其他杀毒软件都不认同。
+
+VirusTotal 还会检查 APK 里的每个文件。只有一个文件有警告：我们自己的 `winhandler.exe`（69 款中 3 款）。
+
+**为什么 Android 应用里会有 Windows 的 `.exe`？** SAI 是 Windows 程序，运行在 Wine 里。Pen 是 Android 应用，
+够不到 Windows 内部：只有在 Wine 里运行的程序才能启动 SAI、找到它的窗口或在里面按键。`winhandler.exe` 就是这个助手。
+Pen 告诉它做什么，它会：
+
+- 启动 SAI，并告诉 Pen Wine 已就绪；
+- 像 SAI 的红色 ✕ 那样关闭 SAI，所以 SAI 仍会询问是否保存（Pen 里红色的 **Exit SAI**）；
+- 在 SAI 的窗口被最小化或移出屏幕时把它找回来（**Bring SAI back**）；
+- 把您在 Android 键盘上输入的文字打进 SAI，包括中文、日文等；
+- 把您在 Android 上复制的文字放进 SAI 的剪贴板；
+- 列出 Wine 里的程序，并选择 SAI 使用哪些处理器核心（这样 SAI 卡住时不会拖垮整台设备）；
+- 在 Android 浏览器里打开 SAI 打开的链接（比如它的帮助页面）。
+
+它只通过设备自己的本机地址（127.0.0.1）与 Pen 通信，从不连接互联网。Pen 所基于的 Winlator 自带一个未公开源码的
+`winhandler.exe`。Pen 用自己从零写的版本替换了它，所以 APK 里的每个程序都有源码：[`winhandler/`](winhandler) 文件夹。
+
+列出程序、输入文字、关闭程序、更改处理器核心，正是杀毒软件在小型未签名 `.exe` 里会怀疑的行为，因为恶意软件也会这么做。
+在这里，这是 Pen 替您操作 SAI 的方式。
+
+**您的 APK 是真的吗？** 请只从 [Releases](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases) 下载。它的签名证书（SHA-256）是：
+
+`e7beb526bb86b05b0dedf131e0191b42e18a66c2ebaad9b9806d598ce0791e61`
+
+可以用 AppVerifier 等应用或 `apksigner verify --print-certs` 查看。Android 只会在证书相同时把更新装在 Pen 上，
+所以被改过的副本无法悄悄替换您的 Pen。
+
+</details>
+
 ### 授权和 SAI 版本
 
 <details>

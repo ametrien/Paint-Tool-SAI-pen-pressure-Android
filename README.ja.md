@@ -538,6 +538,59 @@ Android は、Play ストア以外のアプリを許可したときだけイン�
 
 </details>
 
+<details>
+<summary><b>APK は安全ですか？ ウイルス対策ソフトが警告を出しました</b></summary>
+
+とても大事な質問です。私もソフトウェアエンジニアとして、ネットからダウンロードするものには慎重です。
+私の言葉を信じなくても、ご自分で確かめられる方法をまとめました。
+
+**オープンソースです。** APK の中身はすべて、このリポジトリのコードと [THIRD_PARTY.md](THIRD_PARTY.md)
+にある部品から作られています。各リリースには APK の隣にソースのアーカイブがあります。
+
+**VirusTotal** はファイルを約 60 のウイルス対策ソフトで調べます：[Pen 0.7.1 の結果](https://www.virustotal.com/gui/file/61f17300006cfbda55f8dc816c5d72ca1ca879a6f3e82ca3803747dff222ea4e/detection)。59 のうち
+57 は何も検出しませんでした（Google、Microsoft、ESET、Malwarebytes、Avast Mobile など）。警告を出した 2 つは、
+このようなアプリによくある誤検出です：
+
+- **Bitdefender：`Android.Riskware.Repack`。** 「Repack」は、別のアプリを変更して別の人が署名したもの、
+  という意味です。そのとおりで、Pen は Winlator をもとに作られています。Bitdefender はこれをウイルスではなく、
+  不要かもしれないプログラム（PUA）として扱っています。
+- **Bkav：`W32.Malware…`。** 「W32」は Windows のファイルのことです。SAI を動かすため、Pen には Wine と
+  その Windows ファイル（`.exe`、`.dll`）が入っています。番号は既知のウイルス名ではなく一般的な推測で、
+  ほかのソフトはどれも同意していません。
+
+VirusTotal は APK の中の各ファイルも調べます。警告が出たのは 1 つだけで、私たちの `winhandler.exe`
+（69 のうち 3）です。
+
+**なぜ Android アプリに Windows の `.exe` が入っているのですか？** SAI は Windows のプログラムで、Wine の中で
+動いています。Pen は Android アプリなので、Windows の中には手が届きません。SAI を起動したり、そのウィンドウを
+見つけたり、キーを押したりできるのは、Wine の中で動くプログラムだけです。`winhandler.exe` がその補助役です。
+Pen の指示を受けて、次のことをします：
+
+- SAI を起動し、Wine の準備ができたことを Pen に伝える；
+- SAI の赤い ✕ と同じ方法で SAI を閉じる（保存するか SAI が確認します。Pen の赤い **Exit SAI**）；
+- 最小化されたり画面の外に出たりした SAI のウィンドウを戻す（**Bring SAI back**）；
+- Android のキーボードで入力した文字を SAI に入力する（日本語なども）；
+- Android でコピーした文字を SAI のクリップボードに渡す；
+- Wine のプログラムを一覧し、SAI が使う CPU コアを選ぶ（SAI が固まっても端末全体が止まらないように）；
+- SAI が開くリンク（ヘルプページなど）を Android のブラウザーで開く。
+
+Pen とのやり取りは端末内部のアドレス（127.0.0.1）だけで、インターネットには接続しません。Pen のもとになった
+Winlator は、ソースが公開されていない `winhandler.exe` を同梱しています。Pen はそれを一から書いた独自のものに
+置き換えているので、APK 内のすべてのプログラムにソースがあります：[`winhandler/`](winhandler) フォルダー。
+
+プログラムの一覧、文字の入力、プログラムを閉じること、CPU コアの変更。これらはマルウェアも行うため、小さな署名なしの
+`.exe` ではウイルス対策ソフトの推測に引っかかりやすいのです。ここでは、Pen があなたの代わりに SAI を操作する仕組みです。
+
+**お手元の APK は本物ですか？** [Releases](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases) からだけダウンロードしてください。署名証明書
+（SHA-256）は次のとおりです：
+
+`e7beb526bb86b05b0dedf131e0191b42e18a66c2ebaad9b9806d598ce0791e61`
+
+AppVerifier などのアプリや `apksigner verify --print-certs` で確認できます。Android は同じ証明書の
+アップデートしか Pen の上にインストールしないので、変更されたコピーが気づかないうちに置き換わることはありません。
+
+</details>
+
 ### ライセンスと SAI のバージョン
 
 <details>

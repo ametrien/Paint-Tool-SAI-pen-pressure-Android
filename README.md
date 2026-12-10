@@ -583,6 +583,61 @@ No. Nothing leaves the device: Pen never sends your files or your licence anywhe
 
 </details>
 
+<details>
+<summary><b>Is the APK safe? A virus scanner flagged it</b></summary>
+
+A good question to ask. I'm a software engineer and suspicious of anything I download myself, so
+here is how you can check Pen without taking my word for it.
+
+**It's open source.** Everything in the APK is built from the code in this repository and the parts
+listed in [THIRD_PARTY.md](THIRD_PARTY.md), and every release has its source archive next to the APK.
+
+**VirusTotal** checks a file with about 60 antivirus scanners: [Pen 0.7.1 there](https://www.virustotal.com/gui/file/61f17300006cfbda55f8dc816c5d72ca1ca879a6f3e82ca3803747dff222ea4e/detection). 57 of 59
+found nothing, among them Google, Microsoft, ESET, Malwarebytes and Avast Mobile. Two warn, and both
+are false alarms that apps like this one usually get:
+
+- **Bitdefender: `Android.Riskware.Repack`.** "Repack" means a changed copy of another app, signed by
+  someone else. That's true: Pen is built on Winlator. Bitdefender counts it as an unwanted program
+  (PUA), not as malware.
+- **Bkav: `W32.Malware…`.** "W32" means a Windows file. To run SAI, Pen carries Wine and its Windows
+  files (`.exe`, `.dll`). The number is a generic guess, not a known virus, and no other scanner agrees.
+
+VirusTotal also checks every file inside the APK. Only one of them gets warnings: our own
+`winhandler.exe` (3 of 69).
+
+**Why is there a Windows `.exe` in an Android app?** SAI is a Windows program, running inside Wine.
+Pen itself is an Android app and can't reach into Windows: only a program running inside Wine can
+start SAI, find its windows or press a key in it. `winhandler.exe` is that helper. Pen tells it what
+to do, and it:
+
+- starts SAI, and tells Pen when Wine is ready;
+- closes SAI the way its red ✕ does, so SAI still asks to save (the red **Exit SAI** in Pen);
+- brings SAI's window back when it was minimized or slid off the screen (**Bring SAI back**);
+- types what you write on Android's keyboard into SAI, including Japanese and other languages;
+- passes text you copied on Android to SAI's clipboard;
+- lists Wine's programs and chooses which processor cores SAI runs on (so SAI doesn't freeze the
+  device when it gets stuck);
+- opens a link that SAI opens (like its help pages) in Android's browser.
+
+It talks to Pen only over the device's own loopback address (127.0.0.1), never the internet.
+Winlator, which Pen is built on, ships a `winhandler.exe` without published source. Pen replaces it
+with its own, written from scratch, so every program in the APK has its source: the
+[`winhandler/`](winhandler) folder.
+
+Listing programs, typing keys, closing programs and changing their processor cores is exactly what a scanner's
+guesswork looks for in a small unsigned `.exe`, because malware does those things too. Here it's how
+Pen works SAI for you.
+
+**Is your APK the real one?** Download it only from [Releases](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases). Its signing certificate
+(SHA-256) is:
+
+`e7beb526bb86b05b0dedf131e0191b42e18a66c2ebaad9b9806d598ce0791e61`
+
+Apps like AppVerifier, or `apksigner verify --print-certs`, show it. Android only installs an update
+over Pen when it has the same certificate, so a changed copy can't replace yours unnoticed.
+
+</details>
+
 ### Licence and SAI versions
 
 <details>
