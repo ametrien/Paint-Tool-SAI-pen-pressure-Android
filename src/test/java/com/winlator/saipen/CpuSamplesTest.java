@@ -30,7 +30,7 @@ public class CpuSamplesTest {
         /* 30 minutes at one line every 1 to 5 minutes */
         assertTrue("samples: " + samples, samples >= 6 && samples <= 30);
         assertTrue(lines.get(1), lines.get(1).contains("SAI 60% now, 60% on average and 60% at most"));
-        assertTrue(lines.get(1), lines.get(1).contains("all of SAI Pen 100% on average"));
+        assertTrue(lines.get(1), lines.get(1).contains("all of Pen 100% on average"));
     }
 
     @Test

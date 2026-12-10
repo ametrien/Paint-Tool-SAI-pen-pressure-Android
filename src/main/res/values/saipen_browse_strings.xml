@@ -14,7 +14,7 @@
     <string name="saipen_try_scatter">Draw with the pen: these shapes scattered along your stroke with their starting values (spacing, scattering, count, size, angle and colour jitter). \"Pen direction\" follows the stroke here, as the pen\'s tilt isn\'t read. Close to SAI, not exact.</string>
     <string name="saipen_sample_paper_texture">The paper\'s grain over a whole sheet. In SAI it shows in the paint on a layer with this texture: try it below.</string>
 
-    <string name="saipen_colours_intro">These are SAI\'s own colour files, from SAI\'s settings folder. SAI writes them itself while you paint and reads them when it starts. SAI Pen only shows them: nothing on this page is put into SAI, and nothing here changes them.</string>
+    <string name="saipen_colours_intro">These are SAI\'s own colour files, from SAI\'s settings folder. SAI writes them itself while you paint and reads them when it starts. Pen only shows them: nothing on this page is put into SAI, and nothing here changes them.</string>
     <string name="saipen_colours_recent_about">The colours you painted with last, newest first: the history strip in SAI\'s colour panel. SAI adds to it by itself (file colhis.saichis).</string>
     <string name="saipen_colours_swatches_about">The colours you keep in SAI\'s Swatches panel (folder swatch). You save them in SAI, and they come along when you bring your settings from a PC.</string>
     <string name="saipen_colours_swatch_empty">%1$s · empty: SAI made this set, but no colour was saved in it yet.</string>
@@ -27,7 +27,7 @@
     <string name="saipen_scratch_none">None yet: SAI makes it the first time it starts.</string>
     <string name="saipen_scratch_empty">Nothing on it yet. When you scribble on SAI\'s scratch pad, it is kept here.</string>
     <string name="saipen_scratch_drawn">Something is drawn on it, but it can\'t be shown here. Unlike your drawings, the scratch pad has no small picture inside, and its layer is kept in SAI\'s own format, which isn\'t known. Open SAI to see it.</string>
-    <string name="saipen_scratch_unreadable">This file isn\'t laid out the way SAI Pen knows, so nothing can be shown of it. SAI itself still reads it.</string>
+    <string name="saipen_scratch_unreadable">This file isn\'t laid out the way Pen knows, so nothing can be shown of it. SAI itself still reads it.</string>
     <string name="saipen_scratch_layers">Layers</string>
     <string name="saipen_scratch_file">File</string>
     <string name="saipen_scratch_changed">Changed</string>
@@ -131,9 +131,9 @@
     <string name="saipen_bd_sai_backups_about">SAI keeps an older copy here when it saves a list.</string>
     <string name="saipen_bd_before_imports">Before your imports</string>
     <string name="saipen_bd_before_imports_none">None yet: made when you bring settings from a PC</string>
-    <string name="saipen_bd_before_imports_sub">Kept by SAI Pen in SAIv2 · %1$d</string>
+    <string name="saipen_bd_before_imports_sub">Kept by Pen in SAIv2 · %1$d</string>
     <string name="saipen_bd_before_imports_about">Your settings as they were before each import from a PC, next to the settings folder.</string>
-    <string name="saipen_bd_backups_text">%1$s SAI Pen only shows them; nothing is restored from here.</string>
+    <string name="saipen_bd_backups_text">%1$s Pen only shows them; nothing is restored from here.</string>
     <string name="saipen_bd_every_file_button">Show every file in the folder</string>
     <string name="saipen_bd_starting_values">Starting values</string>
     <plurals name="saipen_bd_files_n">
@@ -172,7 +172,7 @@
     <!-- the Statistics window (StatisticsDialog) -->
     <string name="saipen_st_title">Statistics</string>
     <string name="saipen_st_intro">Counted while SAI is in front, whether or not you record.</string>
-    <string name="saipen_st_intro_drawing">This drawing only: counted while SAI showed it, since SAI Pen 0.5.0.</string>
+    <string name="saipen_st_intro_drawing">This drawing only: counted while SAI showed it, since Pen 0.5.0.</string>
     <string name="saipen_st_week">Week</string>
     <string name="saipen_st_month">Month</string>
     <string name="saipen_st_year">Year</string>

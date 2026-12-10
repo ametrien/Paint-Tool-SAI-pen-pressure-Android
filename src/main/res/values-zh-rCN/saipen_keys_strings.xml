@@ -10,7 +10,7 @@
     <string name="saipen_pen_tab_note">更改立即生效：可在下方试画，或点“完成”后直接在画布上画。</string>
     <string name="saipen_pen_float">浮在画布上</string>
     <string name="saipen_cpu_meter">显示 SAI 的核心有多忙（可拖到任意位置）</string>
-    <string name="saipen_cpu_meter_note">条上的标记是上限：SAI 可用的 %2$d%% 中的 %1$d%%。如果 SAI 在上限停留 %3$d 秒，SAI Pen 会在可能时让它使用设备的其他核心，并给出提示。如果做不到，或者之后 SAI 仍然满载，请保存作品并自行关闭 SAI：它可能很快会停止响应。显示或隐藏按键的手势也会同时显示或隐藏这个指示条。</string>
+    <string name="saipen_cpu_meter_note">条上的标记是上限：SAI 可用的 %2$d%% 中的 %1$d%%。如果 SAI 在上限停留 %3$d 秒，Pen 会在可能时让它使用设备的其他核心，并给出提示。如果做不到，或者之后 SAI 仍然满载，请保存作品并自行关闭 SAI：它可能很快会停止响应。显示或隐藏按键的手势也会同时显示或隐藏这个指示条。</string>
     <string name="saipen_keys_switch">SAI 启动时全部显示</string>
     <!-- the gestures set to the keys (Gestures), named: "Three fingers held still" -->
     <string name="saipen_keys_by_gesture">%s：全部显示或隐藏。</string>
@@ -18,8 +18,8 @@
     <string name="saipen_keys_by_gesture_or">%1$s或%2$s</string>
     <string name="saipen_keys_by_no_gesture">目前没有手势可以显示或隐藏它们：请在“手势”中选择一个。</string>
     <string name="saipen_keys_keyboard">⌨</string>
-    <string name="saipen_keys_keyboard_long">⌨ SAI Pen 的键盘</string>
-    <string name="saipen_keys_add_keyboard">+ ⌨ SAI Pen 的键盘（显示或隐藏键盘）</string>
+    <string name="saipen_keys_keyboard_long">⌨ Pen 的键盘</string>
+    <string name="saipen_keys_add_keyboard">+ ⌨ Pen 的键盘（显示或隐藏键盘）</string>
     <string name="saipen_keys_bring_back">⤢ SAI</string>
     <string name="saipen_keys_bring_back_long">⤢ 让 SAI 回来</string>
     <string name="saipen_keys_add_bring_back">+ ⤢ 让 SAI 回到全屏</string>
@@ -79,12 +79,12 @@
     <string name="saipen_keys_key_label">按键（轻点以选择，Tab 也在这里）：</string>
     <string name="saipen_keys_add_tab">+ Tab（显示或隐藏 SAI 的所有面板）</string>
     <!-- SaiLocator.exeBits: a 32-bit sai2.exe -->
-    <string name="saipen_32bit">SAI Pen 需要 64 位的 SAI。请从 SYSTEMAX 下载（文件名以 64bit-en.zip 结尾），解压，然后点按“更换 SAI…”</string>
+    <string name="saipen_32bit">Pen 需要 64 位的 SAI。请从 SYSTEMAX 下载（文件名以 64bit-en.zip 结尾），解压，然后点按“更换 SAI…”</string>
     <string name="saipen_32bit_title">这个 SAI 是 32 位的，无法使用</string>
     <string name="saipen_32bit_short">（32 位，无法使用）</string>
     <!-- Change SAI: ask before searching -->
     <string name="saipen_change_title">更换 SAI</string>
-    <string name="saipen_change_text">SAI Pen 可以在设备中向下查找四层文件夹，列出找到的每一个 SAI。也可以自己选择文件夹：SAI 本身所在的文件夹，或包含多个 SAI 的文件夹。</string>
+    <string name="saipen_change_text">Pen 可以在设备中向下查找四层文件夹，列出找到的每一个 SAI。也可以自己选择文件夹：SAI 本身所在的文件夹，或包含多个 SAI 的文件夹。</string>
     <string name="saipen_change_search">搜索设备</string>
     <string name="saipen_change_folder">选择文件夹</string>
     <!-- DeviceReadiness -->
@@ -129,11 +129,11 @@
     <string name="saipen_ready_background_name">后台</string>
     <string name="saipen_ready_background_ok">不受限制</string>
     <string name="saipen_ready_background_restricted">受限制</string>
-    <string name="saipen_ready_background_help">切换应用时，Android 可能会关闭 SAI，未保存的内容会丢失。请在 SAI Pen 的设置中把“电池”设为“不受限制”。</string>
-    <string name="saipen_ready_background_open">打开 SAI Pen 的设置 ›</string>
-    <string name="saipen_keys_switch_info">这一部分的所有内容都浮在 SAI 上方：圆点及其按钮、⌨、⚙、红色的“退出 SAI”和各个按钮组。\n\n开：SAI 启动时就会显示。关：在手势让它们显示之前保持隐藏。\n\n下方的眼睛图标可以立即隐藏其中一项。\n\n哪个手势显示或隐藏它们，在“手势”中设置：在 SAI 上四指按住不动，或在 SAI Pen 屏幕上点按“手势”。</string>
+    <string name="saipen_ready_background_help">切换应用时，Android 可能会关闭 SAI，未保存的内容会丢失。请在 Pen 的设置中把“电池”设为“不受限制”。</string>
+    <string name="saipen_ready_background_open">打开 Pen 的设置 ›</string>
+    <string name="saipen_keys_switch_info">这一部分的所有内容都浮在 SAI 上方：圆点及其按钮、⌨、⚙、红色的“退出 SAI”和各个按钮组。\n\n开：SAI 启动时就会显示。关：在手势让它们显示之前保持隐藏。\n\n下方的眼睛图标可以立即隐藏其中一项。\n\n哪个手势显示或隐藏它们，在“手势”中设置：在 SAI 上四指按住不动，或在 Pen 屏幕上点按“手势”。</string>
     <string name="saipen_keys_main_info">SAI 上方的一个圆点：轻点它显示您的按钮，⋮ 用于拖动，× 用于关闭。长按圆点可以隐藏它。\n\n眼睛图标会隐藏圆点及其按钮，下面的按钮保留。⌨、⚙、红色的“退出 SAI”和各个按钮组仍然显示。</string>
-    <string name="saipen_keys_kbd_info">把 SAI Pen 的键盘做成单独的按钮：轻点一下显示或隐藏键盘，拖动可以移动按钮。宽度设置就在下方。</string>
+    <string name="saipen_keys_kbd_info">把 Pen 的键盘做成单独的按钮：轻点一下显示或隐藏键盘，拖动可以移动按钮。宽度设置就在下方。</string>
     <string name="saipen_keys_set_info">把这些设置做成单独的按钮：轻点一下在 SAI 上打开设置，拖动可以移动按钮。\n\n在 SAI 上四指按住不动也能打开设置，在“手势”中还可以把这个功能交给其他手势。</string>
     <string name="saipen_keys_exit_info">把“退出 SAI”做成单独的红色按钮，最初位于右上角。轻点两下关闭 SAI；拖动可以移动按钮。</string>
     <string name="saipen_keys_groups_info">每个组单独浮在 SAI 上方，用它的 ⋮ 拖动：可以是一个按钮、一对按钮（如 Ctrl+Z 和 Ctrl+Y），或更多（最多 6 个）。它们与按键一起显示和隐藏。眼睛图标会暂时隐藏一个组，并保留它的按钮和位置。⇅ 竖排会把按钮上下排成一列，可以放在屏幕边缘。</string>

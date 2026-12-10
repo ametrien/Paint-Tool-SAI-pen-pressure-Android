@@ -9,7 +9,7 @@
     <string name="saipen_zip_found">找到了 SAI 压缩包。解压后即可启动 SAI。</string>
     <string name="saipen_not_here">这个文件夹中没有 SAI。\n\n电脑上的笔刷和设置不在这里添加：找到 SAI 后，请在启动屏幕上点按“笔刷”。</string>
     <string name="saipen_no_path">无法使用这个文件夹。请选择设备存储中的文件夹。</string>
-    <string name="saipen_need_storage">SAI Pen 需要文件访问权限才能找到 SAI。</string>
+    <string name="saipen_need_storage">Pen 需要文件访问权限才能找到 SAI。</string>
     <string name="saipen_container_failed">无法准备 Wine。</string>
     <string name="saipen_unzipping">正在解压 SAI</string>
     <string name="saipen_unzip_failed">无法解压该压缩包。</string>
@@ -31,25 +31,25 @@
     <string name="saipen_licences">许可证</string>
     <string name="saipen_settings">Winlator 设置</string>
     <string name="saipen_starting">正在启动 SAI</string>
-    <string name="saipen_menu">SAI Pen：授权和设置</string>
-    <string name="saipen_menu_confirm">SAI 将会关闭，未保存的内容会丢失。要打开 SAI Pen 屏幕吗？</string>
+    <string name="saipen_menu">Pen：授权和设置</string>
+    <string name="saipen_menu_confirm">SAI 将会关闭，未保存的内容会丢失。要打开 Pen 屏幕吗？</string>
     <string name="saipen_menu_hint">菜单：四指轻点，或使用返回手势。</string>
     <string name="saipen_menu_hint_keyboard">键盘：%1$s。</string>
     <string name="saipen_gestures">手势</string>
-    <string name="saipen_gestures_text">以下是默认手势；可以在本屏幕的“手势”中更改（笔的按钮在“笔”中），也可以在 SAI 上四指按住不动。当前设置的全部手势：本屏幕上的“更多”>“关于 SAI Pen”。\n\n笔：绘画，带压感。按住笔的侧键再触碰屏幕：右键单击。\n\n单指：把光标移到手指下方；轻点一下即单击。\n\n双指：移动可滚动画布，张开或捏合可缩放，转动可旋转画布。轻点一下：右键单击。\n\n三指轻点：打开键盘，用于输入文件名。按住不动片刻：显示或隐藏屏幕按键。\n\n四指轻点，或从屏幕边缘使用返回手势：打开菜单，其中有键盘、“SAI Pen：授权和设置”和退出。按住不动片刻：直接在 SAI 上打开手势设置。\n\n用 SAI 的关闭按钮（×）关闭 SAI 后，会回到本屏幕。</string>
-    <string name="saipen_closing">SAI 已关闭。正在返回 SAI Pen</string>
+    <string name="saipen_gestures_text">以下是默认手势；可以在本屏幕的“手势”中更改（笔的按钮在“笔”中），也可以在 SAI 上四指按住不动。当前设置的全部手势：本屏幕上的“更多”>“关于 Pen”。\n\n笔：绘画，带压感。按住笔的侧键再触碰屏幕：右键单击。\n\n单指：把光标移到手指下方；轻点一下即单击。\n\n双指：移动可滚动画布，张开或捏合可缩放，转动可旋转画布。轻点一下：右键单击。\n\n三指轻点：打开键盘，用于输入文件名。按住不动片刻：显示或隐藏屏幕按键。\n\n四指轻点，或从屏幕边缘使用返回手势：打开菜单，其中有键盘、“Pen：授权和设置”和退出。按住不动片刻：直接在 SAI 上打开手势设置。\n\n用 SAI 的关闭按钮（×）关闭 SAI 后，会回到本屏幕。</string>
+    <string name="saipen_closing">SAI 已关闭。正在返回 Pen</string>
     <string name="saipen_licence_q_title">SAI 授权</string>
-    <string name="saipen_licence_q_text">没有授权时，SAI 以试用版运行：无法保存或打开文件。\n\nSAI Pen 可以在“下载”和 SAI 文件夹中查找授权文件（名为 sai….slc）。它只读取这个文件，并把它复制到本应用内 SAI 自己的文件夹中；不会发送到任何地方。您也可以自己选择文件。</string>
+    <string name="saipen_licence_q_text">没有授权时，SAI 以试用版运行：无法保存或打开文件。\n\nPen 可以在“下载”和 SAI 文件夹中查找授权文件（名为 sai….slc）。它只读取这个文件，并把它复制到本应用内 SAI 自己的文件夹中；不会发送到任何地方。您也可以自己选择文件。</string>
     <string name="saipen_licence_q_pick">选择文件</string>
     <string name="saipen_licence_q_site">SYSTEMAX 官网</string>
     <string name="saipen_licence_q_search">帮我找</string>
     <string name="saipen_licence_q_without">不使用授权</string>
     <string name="saipen_licence_none_found">“下载”和 SAI 文件夹中都没有授权文件（sai*.slc）。获取方法：启动 SAI，打开菜单 Other（其他）> System ID，然后在 SYSTEMAX 官网为该 System ID 下载证书。</string>
     <string name="saipen_licence_found">在 %2$s 中找到了 SAI 授权 %1$s，并已使用</string>
-    <string name="saipen_autostart">打开 SAI Pen 时立即启动 SAI</string>
+    <string name="saipen_autostart">打开 Pen 时立即启动 SAI</string>
     <string name="saipen_licence_q_later">以后再说</string>
     <string name="saipen_own_id_title">这台设备的 System ID</string>
-    <string name="saipen_own_id_text">这台设备上的 SAI 有自己的 System ID，所以为其他电脑或设备生成的授权证书在这里无法使用。不需要重新购买 SAI：\n\n1. 启动 SAI，打开 Other（其他）> System ID。\n2. 在 SYSTEMAX 官网输入您的授权号码、密码和这个 System ID，下载证书（sai….slc）。\n3. 把它留在“下载”中：下次启动时，SAI Pen 会自动把它复制到 SAI 中。它只读取这个文件，不会发送到任何地方。\n\n在同一台设备上重新安装了 SAI Pen？System ID 不变：用“选择文件”选择您之前的证书即可。</string>
+    <string name="saipen_own_id_text">这台设备上的 SAI 有自己的 System ID，所以为其他电脑或设备生成的授权证书在这里无法使用。不需要重新购买 SAI：\n\n1. 启动 SAI，打开 Other（其他）> System ID。\n2. 在 SYSTEMAX 官网输入您的授权号码、密码和这个 System ID，下载证书（sai….slc）。\n3. 把它留在“下载”中：下次启动时，Pen 会自动把它复制到 SAI 中。它只读取这个文件，不会发送到任何地方。\n\n在同一台设备上重新安装了 Pen？System ID 不变：用“选择文件”选择您之前的证书即可。</string>
     <string name="saipen_own_id_start">启动 SAI</string>
     <string name="saipen_sharpness">SAI 的屏幕清晰度。越高越清晰，但会更慢，按钮也更小。</string>
     <string name="saipen_sharpness_native">%1$d，屏幕原生分辨率</string>
@@ -57,15 +57,15 @@
     <string name="saipen_tip_keys">提示：三指按住不动片刻，可以显示或隐藏屏幕按键。</string>
     <string name="saipen_tip_keyboard_any">提示：打开键盘以及再次关闭键盘：%1$s。</string>
     <string name="saipen_tip_keys_any">提示：显示或隐藏屏幕按键：%1$s。</string>
-    <string name="saipen_tip_change_gestures">您知道吗？在 SAI 上四指按住不动（即使正在画画），即可打开 SAI Pen 的设置：每个手势的功能、屏幕按键及其按钮。在“手势”中，还可以把这个功能交给其他手势。</string>
-    <string name="saipen_tip_change_gestures_also">您知道吗？在 SAI 上四指按住不动（即使正在画画），即可打开 SAI Pen 的设置：每个手势的功能、屏幕按键及其按钮。目前 %1$s 也可以打开它。</string>
-    <string name="saipen_tip_settings">您知道吗？启动 SAI 之前，可以用 SAI Pen 屏幕上的按钮（手势、按键、笔）更改手势、屏幕按键和笔压。</string>
+    <string name="saipen_tip_change_gestures">您知道吗？在 SAI 上四指按住不动（即使正在画画），即可打开 Pen 的设置：每个手势的功能、屏幕按键及其按钮。在“手势”中，还可以把这个功能交给其他手势。</string>
+    <string name="saipen_tip_change_gestures_also">您知道吗？在 SAI 上四指按住不动（即使正在画画），即可打开 Pen 的设置：每个手势的功能、屏幕按键及其按钮。目前 %1$s 也可以打开它。</string>
+    <string name="saipen_tip_settings">您知道吗？启动 SAI 之前，可以用 Pen 屏幕上的按钮（手势、按键、笔）更改手势、屏幕按键和笔压。</string>
     <string name="saipen_tip_drives">您知道吗？在 SAI 中，F: 是您的作品，G: 是图库，D: 是“下载”，E: 是整台设备，H:、I:… 是 SD 卡和 USB 存储设备（通常只能打开）。不要保存到 C:。</string>
     <string name="saipen_starting_wine">SAI 正在启动，%1$d 秒</string>
     <string name="saipen_starting_wine_first">SAI 正在启动，%1$d 秒。第一次启动会久一些。</string>
     <string name="saipen_starting_drawing">SAI 正在绘制窗口，%1$d 秒</string>
     <string name="saipen_find_title">SAI 在哪里？</string>
-    <string name="saipen_find_text">SAI Pen 需要找到 SAI（sai2.exe）所在的文件夹。它可以帮您查找：\n\n• 只查看平板共享存储（“下载”、“文档”等）中文件夹和文件的名称，最多深入四层文件夹；\n• 只查找 sai2.exe 和 SAI 的 zip 压缩包，不找其他东西；\n• 不会打开、复制或更改您的其他文件，也不会发送任何内容；\n• 找到的文件夹会被记住，不会再次搜索。\n\n您也可以自己选择文件夹。</string>
+    <string name="saipen_find_text">Pen 需要找到 SAI（sai2.exe）所在的文件夹。它可以帮您查找：\n\n• 只查看平板共享存储（“下载”、“文档”等）中文件夹和文件的名称，最多深入四层文件夹；\n• 只查找 sai2.exe 和 SAI 的 zip 压缩包，不找其他东西；\n• 不会打开、复制或更改您的其他文件，也不会发送任何内容；\n• 找到的文件夹会被记住，不会再次搜索。\n\n您也可以自己选择文件夹。</string>
     <string name="saipen_find_auto">帮我找</string>
     <string name="saipen_find_manual">选择文件夹</string>
     <string name="saipen_timelapse">录制延时视频</string>
@@ -107,14 +107,14 @@
     <string name="saipen_cores_off">关闭</string>
     <string name="saipen_cores_drawing_what">负责绘画的线程使用高速核心。菜单和 SAI 的其他部分保持不变。</string>
     <string name="saipen_one_core_title">SAI 的某个部分卡住了</string>
-    <string name="saipen_one_core">笔静止时，SAI 的某个部分已经连续 %1$d 秒占满一整个核心，之前 SAI 就是这样卡死的。所以在您关闭并重新启动 SAI 之前，SAI Pen 会让 SAI 使用这台设备的所有核心。绘画可能会稍慢一些，但 SAI 应该能保持响应。
+    <string name="saipen_one_core">笔静止时，SAI 的某个部分已经连续 %1$d 秒占满一整个核心，之前 SAI 就是这样卡死的。所以在您关闭并重新启动 SAI 之前，Pen 会让 SAI 使用这台设备的所有核心。绘画可能会稍慢一些，但 SAI 应该能保持响应。
 
 请现在就保存您的作品。如果 SAI 只是在保存或打开一个大文件，可以忽略这条消息。</string>
     <string name="saipen_one_core_no_pin">笔静止时，SAI 的某个部分已经连续 %1$d 秒占满一整个核心，之前 SAI 就是这样卡死的。请现在就保存您的作品；如果一直很慢，请关闭并重新启动 SAI。如果 SAI 只是在保存或打开一个大文件，可以忽略这条消息。</string>
     <string name="saipen_busy_still_title">SAI 可能很快会停止响应</string>
     <string name="saipen_busy_still">SAI 又满负荷运行了 %1$d 秒，而且已经没有其他核心可以分给它了。请现在就保存作品并关闭 SAI，然后重新启动。</string>
     <string name="saipen_busy_title">SAI 正在使用它能用的所有核心</string>
-    <string name="saipen_busy_all_cores">SAI 已经连续 10 秒占满了它可用的全部 %1$d 个核心，这么忙的 SAI 可能会停止响应。所以 SAI Pen 现在不得不让它使用这台设备的所有核心。在它平稳下来之前，绘画可能会稍慢一些。
+    <string name="saipen_busy_all_cores">SAI 已经连续 10 秒占满了它可用的全部 %1$d 个核心，这么忙的 SAI 可能会停止响应。所以 Pen 现在不得不让它使用这台设备的所有核心。在它平稳下来之前，绘画可能会稍慢一些。
 
 请现在就保存您的作品。关闭并重新启动 SAI 后会恢复高速核心。</string>
     <string name="saipen_busy_no_pin">SAI 已经连续 10 秒占满了它可用的全部 %1$d 个核心，这么忙的 SAI 可能会停止响应。请现在就保存您的作品；如果一直很慢，请关闭并重新启动 SAI。</string>
@@ -130,20 +130,20 @@
     <string name="saipen_processors_fast">%1$d 个，这台设备的高速核心（推荐）</string>
     <string name="saipen_processors_all">全部 %1$d 个，SAI 自己的默认值</string>
     <string name="saipen_processors_all_recommended">全部 %1$d 个（推荐：这台设备没有低速核心）</string>
-    <string name="saipen_processors_what">SAI 会按它看到的核心数，把每一笔分成同样多的小块。如果它只看到高速核心，每一块都可以在高速核心上运行。如果 SAI 连续 10 秒占满它能用的所有核心（例如 2 个全部占满），它可能就没有余力响应您了。这时 SAI Pen 会让它使用设备的所有核心，直到它平稳下来、能够再次响应。\n\n更改将在下次启动 SAI 时生效。</string>
+    <string name="saipen_processors_what">SAI 会按它看到的核心数，把每一笔分成同样多的小块。如果它只看到高速核心，每一块都可以在高速核心上运行。如果 SAI 连续 10 秒占满它能用的所有核心（例如 2 个全部占满），它可能就没有余力响应您了。这时 Pen 会让它使用设备的所有核心，直到它平稳下来、能够再次响应。\n\n更改将在下次启动 SAI 时生效。</string>
     <string name="saipen_processors_cores">按性能排列的这台设备的 %1$d 个核心：%2$d 个高速（绿色），%3$d 个较慢（黄色）。</string>
     <string name="saipen_processors_cores_alike">按性能排列的这台设备的 %1$d 个核心：没有明显较慢的核心。</string>
     <string name="saipen_processors_cores_pct">按性能排列的这台设备的 %1$d 个核心（最快的为 100%%）：%2$d 个高速（绿色），%3$d 个较慢（黄色）。</string>
     <string name="saipen_processors_cores_alike_pct">按性能排列的这台设备的 %1$d 个核心（最快的为 100%%）：没有明显较慢的核心。</string>
     <string name="saipen_processors_info_title">SAI 可见的核心</string>
     <string name="saipen_processors_info_device">这台设备有 %1$d 个高速核心和 %2$d 个较慢的核心。</string>
-    <string name="saipen_processors_info_device_none">SAI Pen 在这台设备上没有发现较慢的核心，所以 SAI 可以看到全部核心。</string>
-    <string name="saipen_processors_info_text">SAI 会按它看到的核心数，把每一笔分成同样多的小块，最慢的一块完成时，这一笔才算完成。%1$s 如果 SAI 看到所有核心，有些小块会在低速核心上运行，笔迹就要等它们。如果它只看到与高速核心数量相同的核心，“高速核心：绘画”就会把每一块都放到高速核心上。\n\n在 Galaxy Tab S6 Lite 上的测试中，同样的笔画 SAI 少用了约 30%% 的处理器，笔迹也更快跟上笔尖。SAI 的外观和绘画效果完全不变。\n\nSAI 本身也有同样的设置：在 SAI 中，Other（其他）> Options（选项）> Environment（环境），CPU Cores Assignment 选 C，以及 Number of CPU Cores Used。SAI Pen 在这里替您完成。两者只用其一，不要同时使用：在这里选择了数字时，请把 SAI 自己的设置保持为默认值 A。如果想改用 SAI 自己的设置，请在这里选择“全部”。\n\n更改将在下次启动 SAI 时生效。</string>
+    <string name="saipen_processors_info_device_none">Pen 在这台设备上没有发现较慢的核心，所以 SAI 可以看到全部核心。</string>
+    <string name="saipen_processors_info_text">SAI 会按它看到的核心数，把每一笔分成同样多的小块，最慢的一块完成时，这一笔才算完成。%1$s 如果 SAI 看到所有核心，有些小块会在低速核心上运行，笔迹就要等它们。如果它只看到与高速核心数量相同的核心，“高速核心：绘画”就会把每一块都放到高速核心上。\n\n在 Galaxy Tab S6 Lite 上的测试中，同样的笔画 SAI 少用了约 30%% 的处理器，笔迹也更快跟上笔尖。SAI 的外观和绘画效果完全不变。\n\nSAI 本身也有同样的设置：在 SAI 中，Other（其他）> Options（选项）> Environment（环境），CPU Cores Assignment 选 C，以及 Number of CPU Cores Used。Pen 在这里替您完成。两者只用其一，不要同时使用：在这里选择了数字时，请把 SAI 自己的设置保持为默认值 A。如果想改用 SAI 自己的设置，请在这里选择“全部”。\n\n更改将在下次启动 SAI 时生效。</string>
 
     <!-- brushes and textures: SAI's settings folder on the device -->
     <string name="saipen_brushes_unknown">SAI 第一次启动后，这里会统计 SAI 的笔刷和纹理。</string>
     <string name="saipen_brushes_info_title">SAI 的笔刷和设置</string>
-    <string name="saipen_brushes_info_text">SAI 把所有内容都放在一个名为 settings 的文件夹中：您的工具和预设、笔刷纹理、纸张纹理、笔刷形状和散布形状。在电脑上，它位于 文档 > SYSTEMAX Software Development > SAIv2 > settings。SAI Pen 在这台设备上也把它放在同样的位置：Documents/SYSTEMAX Software Development/SAIv2/settings。\n\n• 从电脑导入我的设置：用电脑上的整个 settings 文件夹替换这里的文件夹，这样这里的 SAI 就有了您的工具、预设、纹理和形状。当前的文件夹会作为备份保留。\n\n• 添加纹理和笔刷形状：一个纹理、几张图片，或从网上下载的整套素材包。它们会添加到 SAI 已有的内容中，不会替换任何东西。放在与 SAI 同名的文件夹（brushtex、papertex…）中的图片会自动放到正确的位置；其他图片 SAI Pen 会询问它们是什么。\n\n工具和预设只能随电脑上的设置一起导入。</string>
+    <string name="saipen_brushes_info_text">SAI 把所有内容都放在一个名为 settings 的文件夹中：您的工具和预设、笔刷纹理、纸张纹理、笔刷形状和散布形状。在电脑上，它位于 文档 > SYSTEMAX Software Development > SAIv2 > settings。Pen 在这台设备上也把它放在同样的位置：Documents/SYSTEMAX Software Development/SAIv2/settings。\n\n• 从电脑导入我的设置：用电脑上的整个 settings 文件夹替换这里的文件夹，这样这里的 SAI 就有了您的工具、预设、纹理和形状。当前的文件夹会作为备份保留。\n\n• 添加纹理和笔刷形状：一个纹理、几张图片，或从网上下载的整套素材包。它们会添加到 SAI 已有的内容中，不会替换任何东西。放在与 SAI 同名的文件夹（brushtex、papertex…）中的图片会自动放到正确的位置；其他图片 Pen 会询问它们是什么。\n\n工具和预设只能随电脑上的设置一起导入。</string>
     <string name="saipen_pc_settings">从电脑导入我的设置</string>
     <string name="saipen_pc_settings_short">SAI 在电脑上的全部内容：工具、预设、笔刷和纸张纹理、笔刷和散布形状。它会替换这里 SAI 的内容；当前的设置会作为备份保留。\n\n选择什么：电脑上整个 settings 文件夹的 zip 压缩包（文档 > SYSTEMAX Software Development > SAIv2 > settings）。</string>
     <string name="saipen_add_pack">添加纹理和笔刷形状</string>
@@ -193,8 +193,8 @@
     <plurals name="saipen_extra_backups_where">
         <item quantity="other">bak，%d 个文件夹</item>
     </plurals>
-    <string name="saipen_licence_info_title">SAI Pen 免费，SAI 不免费</string>
-    <string name="saipen_licence_info_text">SAI Pen 免费、开源：一个用爱发电的粉丝项目。它不是 SYSTEMAX 制作的，也不包含 SAI。\n\nPaintTool SAI 是 SYSTEMAX 的软件。没有授权时它以试用版运行：可以画画，但无法保存或打开文件。要保存您的作品，请向 SYSTEMAX 购买 SAI 授权（一次性付款，无需订阅）。这也是在支持制作 SAI 的人，让它越来越好。\n\n已经有电脑版的授权？不需要重新购买：在 systemax.jp 为这台设备的 System ID 生成证书即可（在 SAI 中：Other（其他）> System ID）。</string>
+    <string name="saipen_licence_info_title">Pen 免费，SAI 不免费</string>
+    <string name="saipen_licence_info_text">Pen 免费、开源：一个用爱发电的粉丝项目。它不是 SYSTEMAX 制作的，也不包含 SAI。\n\nPaintTool SAI 是 SYSTEMAX 的软件。没有授权时它以试用版运行：可以画画，但无法保存或打开文件。要保存您的作品，请向 SYSTEMAX 购买 SAI 授权（一次性付款，无需订阅）。这也是在支持制作 SAI 的人，让它越来越好。\n\n已经有电脑版的授权？不需要重新购买：在 systemax.jp 为这台设备的 System ID 生成证书即可（在 SAI 中：Other（其他）> System ID）。</string>
     <string name="saipen_brushes_replace_q">这是一个完整的 SAI 设置文件夹，来自电脑或其他设备。其中的工具、预设、笔刷和纹理会替换这台设备上 SAI 现有的内容。\n\n当前的内容会保留在 Documents/SYSTEMAX Software Development/SAIv2 中名为 %1$s 的文件夹里。</string>
     <string name="saipen_brushes_replace">替换</string>
     <string name="saipen_brushes_adding">正在添加到 SAI：%1$d / %2$d</string>
@@ -254,7 +254,7 @@
         <item quantity="other">%d 天</item>
     </plurals>
     <string name="saipen_timelapse_note">保存帧会占用设备的一部分性能，所以录制时绘画可能会稍慢一些，选择“每一笔之后”时最明显。</string>
-    <string name="saipen_version">SAI Pen %1$s</string>
+    <string name="saipen_version">Pen %1$s</string>
     <string name="saipen_find_on_device">在设备上查找 SAI</string>
     <string name="saipen_change_sai">更换 SAI…</string>
     <string name="saipen_pick_title">使用哪个 SAI？</string>
@@ -296,10 +296,10 @@
     <string name="saipen_language_device">跟随设备（%1$s）</string>
     <string name="saipen_font_off">关闭（Wine 自带字体，显示为方框）</string>
     <!-- the cheat sheet (CheatSheetDialog) -->
-    <string name="saipen_cheat_link">关于 SAI Pen：手势和作品保存位置</string>
-    <string name="saipen_cheat_title">关于 SAI Pen</string>
+    <string name="saipen_cheat_link">关于 Pen：手势和作品保存位置</string>
+    <string name="saipen_cheat_title">关于 Pen</string>
     <string name="saipen_cheat_done">知道了</string>
-    <string name="saipen_cheat_fan">SAI Pen 是一个非官方的粉丝项目，由一位喜爱 SAI 的粉丝制作：一个在 Android 上运行 PaintTool SAI Ver.2 并支持压感的封装程序。它不是 SYSTEMAX 制作的，也未经 SYSTEMAX 认可或支持。SAI 属于 SYSTEMAX。</string>
+    <string name="saipen_cheat_fan">Pen 是一个非官方的粉丝项目，由一位喜爱 SAI 的粉丝制作：一个在 Android 上运行 PaintTool SAI Ver.2 并支持压感的封装程序。它不是 SYSTEMAX 制作的，也未经 SYSTEMAX 认可或支持。SAI 属于 SYSTEMAX。</string>
     <string name="saipen_cheat_gestures">手势</string>
     <string name="saipen_cheat_pen">笔</string>
     <string name="saipen_cheat_pen_does">绘画，带压感</string>
@@ -308,30 +308,30 @@
     <string name="saipen_cheat_two">双指</string>
     <string name="saipen_cheat_two_does">移动：滚动。张开或捏合：缩放。转动：旋转</string>
     <string name="saipen_cheat_four_tap">四指轻点</string>
-    <string name="saipen_cheat_four_tap_does">菜单：键盘、“SAI Pen：授权和设置”、退出</string>
+    <string name="saipen_cheat_four_tap_does">菜单：键盘、“Pen：授权和设置”、退出</string>
     <string name="saipen_cheat_four_hold">四指按住不动</string>
     <string name="saipen_cheat_four_hold_does">更改每个手势的功能</string>
-    <string name="saipen_cheat_gestures_note">要输入文字，请先点按 SAI 中的输入框，再打开键盘；用 Android 的返回键关闭键盘。随时可以更改手势：在 SAI 上四指按住，或在 SAI Pen 屏幕上点按“手势”。</string>
+    <string name="saipen_cheat_gestures_note">要输入文字，请先点按 SAI 中的输入框，再打开键盘；用 Android 的返回键关闭键盘。随时可以更改手势：在 SAI 上四指按住，或在 Pen 屏幕上点按“手势”。</string>
     <string name="saipen_cheat_files">作品保存在哪里</string>
     <string name="saipen_cheat_files_f">F:\\ 是 Documents/SAI Drawings。请保存到这里：即使卸载应用，文件也会保留。</string>
     <string name="saipen_cheat_files_g">G:\\ 是您的图库（DCIM 和 Pictures），可以在 SAI 中打开照片或截图。</string>
     <string name="saipen_cheat_files_e">E:\\ 是整台设备。D:\\ 是“下载”。S:\\ 是 SAI 自己的文件夹。</string>
     <string name="saipen_cheat_files_c">C:\\ 只存在于应用内部。不要保存到这里：文件管理器看不到它，卸载应用时会被删除。</string>
-    <string name="saipen_cheat_files_auto">SAI Pen 会自动做的事：</string>
+    <string name="saipen_cheat_files_auto">Pen 会自动做的事：</string>
     <string name="saipen_cheat_files_copy">SAI 的“另存为”默认从 C:\\ 开始，所以很容易误存到那里。关闭 SAI 时（以及再次启动之前），C:\\users\\xuser 及其 Desktop、Documents 和 Pictures 中的作品会被复制到 Documents/SAI Drawings。原文件保留，所以 SAI 的“最近使用”列表仍然有效，而且不会覆盖任何文件：重名的文件会变成“名称 (2)”。</string>
     <string name="saipen_cheat_files_gallery">PNG 和 JPG 图片会显示在图库的 SAI Drawings 相册中。.sai2 文件只能在“我的文件”中看到。</string>
     <string name="saipen_cheat_files_timelapse">延时视频保存在 Documents/SAI Drawings/Timelapses，相册 Timelapses。</string>
     <string name="saipen_cheat_good">小贴士</string>
     <string name="saipen_cheat_licence">没有授权时，SAI 可以运行但无法保存。SAI 授权请在 SYSTEMAX 官网购买：&lt;a href="https://www.systemax.jp/en/sai/"&gt;systemax.jp/en/sai&lt;/a&gt;。</string>
-    <string name="saipen_cheat_menu_closes">四指菜单中的“SAI Pen：授权和设置”会关闭 SAI：请先保存作品。</string>
+    <string name="saipen_cheat_menu_closes">四指菜单中的“Pen：授权和设置”会关闭 SAI：请先保存作品。</string>
     <string name="saipen_cheat_exit">只有通过 File（文件）> Exit（退出）正常关闭时，SAI 才会保存您的笔刷设置。</string>
     <string name="saipen_cheat_scaling">界面太小或太大？在 SAI 中：Window（窗口）> Scaling of User Interface（界面缩放）。</string>
     <string name="saipen_cheat_speed">让 SAI 不卡顿</string>
     <string name="saipen_cheat_speed_ram">这台设备有 %1$d GB 内存，所以关闭其他应用更加重要。</string>
     <string name="saipen_cheat_speed_why">SAI 是为电脑设计的。在这里，它的代码是在运行时转译的，所以需要大量内存和快速的处理器，在性能不是最强的设备上（内存不到 8 GB、处理器较慢）尤其如此。</string>
-    <string name="saipen_cheat_speed_apps">画画时只保留 SAI Pen。关闭浏览器、游戏、视频和其他绘画应用：它们会占用内存，SAI 会变慢，Android 甚至可能关闭 SAI。</string>
+    <string name="saipen_cheat_speed_apps">画画时只保留 Pen。关闭浏览器、游戏、视频和其他绘画应用：它们会占用内存，SAI 会变慢，Android 甚至可能关闭 SAI。</string>
     <string name="saipen_cheat_speed_killed">如果 Android 关闭了 SAI，所有未保存的内容都会丢失，SAI 也会忘记您的笔刷和布局。请经常保存。</string>
-    <string name="saipen_cheat_speed_slow">仍然很慢？在 SAI Pen 屏幕上调低“SAI 的屏幕清晰度”，使用较小的画布和普通的圆形笔刷。</string>
+    <string name="saipen_cheat_speed_slow">仍然很慢？在 Pen 屏幕上调低“SAI 的屏幕清晰度”，使用较小的画布和普通的圆形笔刷。</string>
     <string name="saipen_air_undo">撤销</string>
     <string name="saipen_air_redo">重做</string>
     <!-- the Drawings card and the Drawings window (DrawingsDialog) -->
@@ -396,13 +396,13 @@
     <string name="saipen_tl_has_drawing">已有作品</string>
     <string name="saipen_tl_not_this">不是这个作品的延时视频？</string>
     <string name="saipen_tl_not_this_q">要取消这个延时视频与“%1$s”的关联吗？</string>
-    <string name="saipen_tl_not_this_what">SAI Pen 不会再自动把两者关联起来。延时视频仍保留在“所有延时视频”中，您可以在“没有文件”中把它关联到正确的作品。</string>
+    <string name="saipen_tl_not_this_what">Pen 不会再自动把两者关联起来。延时视频仍保留在“所有延时视频”中，您可以在“没有文件”中把它关联到正确的作品。</string>
     <string name="saipen_tl_unlink">取消关联</string>
     <plurals name="saipen_lost_row">
         <item quantity="other">%d 项没有作品文件</item>
     </plurals>
     <string name="saipen_lost_title">没有文件</string>
-    <string name="saipen_lost_intro">这些项目有绘画时间或延时视频，但 Documents/SAI Drawings 中已经没有同名的作品：被重命名、移到别处或已删除。请告诉 SAI Pen 它现在是哪个文件，或者忘记它。</string>
+    <string name="saipen_lost_intro">这些项目有绘画时间或延时视频，但 Documents/SAI Drawings 中已经没有同名的作品：被重命名、移到别处或已删除。请告诉 Pen 它现在是哪个文件，或者忘记它。</string>
     <string name="saipen_lost_none">所有项目都有作品文件。</string>
     <string name="saipen_lost_time">时间：%1$s</string>
     <string name="saipen_lost_timelapse">延时视频：%1$s，最后一次 %2$s</string>
@@ -499,7 +499,7 @@
     <string name="saipen_pressure_start_wait_note">仅当每一笔开头都有一个与笔刷同样大小的灰点时使用：SAI 把笔的第一次触碰当成了鼠标点击。这在部分平板上会发生。请一点一点调高，直到灰点消失。每一笔会先等待这么久再开始，让 SAI 知道来的是笔，等待期间画的部分也不会丢失。如果笔画开头正常，请保持关闭。</string>
     <string name="saipen_home_tap_page">打开作品前先显示它</string>
     <string name="saipen_home_fade">SAI 就绪时，从“正在启动 SAI”淡入 SAI</string>
-    <string name="saipen_home_close_fade">从“SAI 已关闭”淡入 SAI Pen 屏幕</string>
+    <string name="saipen_home_close_fade">从“SAI 已关闭”淡入 Pen 屏幕</string>
     <string name="saipen_recovery_title">SAI 的恢复数据</string>
     <string name="saipen_recovery_value">%1$d · %2$d MB</string>
     <string name="saipen_recovery_none">无</string>
@@ -523,27 +523,27 @@
 
     <!-- SAI did not close by itself last time (SaiEnded, SaiEndedNotice) -->
     <string name="saipen_ended_title">上次 SAI 没有正常关闭</string>
-    <string name="saipen_ended_low_memory">SAI 打开时，Android 为了给其他应用腾出内存而关闭了 SAI Pen。</string>
-    <string name="saipen_ended_background">您切换到其他应用后，SAI Pen 在后台时 Android 结束了 SAI。</string>
-    <string name="saipen_ended_swiped">SAI 打开时，SAI Pen 在最近使用的应用中被划掉了（或在“设置”中被停止）。下次请用 SAI 自己的红色 ✕ 或 File（文件）> Exit（退出）关闭 SAI。</string>
+    <string name="saipen_ended_low_memory">SAI 打开时，Android 为了给其他应用腾出内存而关闭了 Pen。</string>
+    <string name="saipen_ended_background">您切换到其他应用后，Pen 在后台时 Android 结束了 SAI。</string>
+    <string name="saipen_ended_swiped">SAI 打开时，Pen 在最近使用的应用中被划掉了（或在“设置”中被停止）。下次请用 SAI 自己的红色 ✕ 或 File（文件）> Exit（退出）关闭 SAI。</string>
     <string name="saipen_ended_sai_crashed">SAI 打开时，SAI 本身出错停止了（错误代码 %1$s）。很抱歉！如果再次发生，请告诉我：本屏幕上的“更多”>“报告问题”会显示需要发送的内容。</string>
-    <string name="saipen_ended_crashed">SAI 打开时，SAI Pen 出错停止了。很抱歉！如果再次发生，请告诉我：本屏幕上的“更多”>“报告问题”会显示需要发送的内容。</string>
-    <string name="saipen_ended_updated">SAI 打开时安装了新版 SAI Pen，而安装会立即关闭 SAI。下次更新之前，请先保存作品并关闭 SAI。</string>
+    <string name="saipen_ended_crashed">SAI 打开时，Pen 出错停止了。很抱歉！如果再次发生，请告诉我：本屏幕上的“更多”>“报告问题”会显示需要发送的内容。</string>
+    <string name="saipen_ended_updated">SAI 打开时安装了新版 Pen，而安装会立即关闭 SAI。下次更新之前，请先保存作品并关闭 SAI。</string>
     <string name="saipen_ended_restarted">SAI 打开时，设备关机或重启了。</string>
-    <string name="saipen_ended_unknown">SAI 打开时 SAI Pen 被关闭了，很可能是 Android 为了释放内存。</string>
+    <string name="saipen_ended_unknown">SAI 打开时 Pen 被关闭了，很可能是 Android 为了释放内存。</string>
     <string name="saipen_ended_lost">您在 SAI 中未保存的内容已经丢失，SAI 启动后更改的设置（新工具、面板布局）也丢失了：SAI 只有在自己关闭时才会保存它们。</string>
-    <string name="saipen_ended_battery_help">有帮助的做法：在 Android 中 SAI Pen 的设置里，把“电池”设为“不受限制”，并且不要把 SAI Pen 加入“休眠应用”列表。画画前关闭其他应用。经常保存。</string>
-    <string name="saipen_ended_open_app_settings">SAI Pen 的设置</string>
+    <string name="saipen_ended_battery_help">有帮助的做法：在 Android 中 Pen 的设置里，把“电池”设为“不受限制”，并且不要把 Pen 加入“休眠应用”列表。画画前关闭其他应用。经常保存。</string>
+    <string name="saipen_ended_open_app_settings">Pen 的设置</string>
 
     <!-- Report a problem (BugReport) -->
     <string name="saipen_report">报告问题</string>
-    <string name="saipen_report_intro">报告问题时（在 Reddit 或 GitHub 上）请粘贴这段内容：设备、SAI Pen 和 SAI 的设置，以及 SAI 的绘画速度。其中不包含授权、System ID 或文件名，也不会发送任何内容：只是复制。</string>
+    <string name="saipen_report_intro">报告问题时（在 Reddit 或 GitHub 上）请粘贴这段内容：设备、Pen 和 SAI 的设置，以及 SAI 的绘画速度。其中不包含授权、System ID 或文件名，也不会发送任何内容：只是复制。</string>
     <string name="saipen_report_copy">复制</string>
     <string name="saipen_report_copied">已复制。请粘贴到您的报告中。</string>
 
     <!-- What's new (WhatsNew): opens once after an update. -->
-    <string name="saipen_whats_new_title">SAI Pen %1$s 的新功能</string>
-    <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 SAI Pen”。</string>
+    <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
+    <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
         <item>在带有自己笔的数位屏上（例如 Huion Kamvas Slate 11），从 0.5.8 起没有反应的笔现在又能画了。用外接键盘输入中文、日文或韩文时，请先用三指轻点打开输入。</item>
         <item>SAI 启动后应该不会再对笔和点击没有反应（曾在 One UI 更新后出现）。如果还是发生了，请把这里“更多”>“报告问题”>“复制”的文字发给我。现在里面也会显示 SAI 启动的顺序。</item>
@@ -582,19 +582,19 @@
     <string name="saipen_buy_licence_sub">在 SAI 的开发商 SYSTEMAX 的官网</string>
     <string name="saipen_tl_unnamed">未命名作品</string>
     <string name="saipen_support">支持开发者</string>
-    <string name="saipen_support_sub">SAI Pen 是免费的，由一个人制作。如果您喜欢，可以在 Ko-fi 上支持它。</string>
+    <string name="saipen_support_sub">Pen 是免费的，由一个人制作。如果您喜欢，可以在 Ko-fi 上支持它。</string>
     <string name="saipen_pad_input_hint">平板的键盘已打开。请在键盘上切换语言：使用地球键，或在空格键上滑动。Android 不允许任何应用替您切换。</string>
     <string name="saipen_tile_drawings">作品</string>
     <string name="saipen_all_drawings_sub">搜索、排序，查看每个作品的时间和延时视频</string>
     <string name="saipen_cpu_meter_title">SAI 的核心</string>
     <string name="saipen_map_cards">SD 卡和 USB 存储设备：从中打开，保存到 F:</string>
     <string name="saipen_map_c">只存在于应用内部：不要保存到这里</string>
-    <string name="saipen_map_more">SD 卡和 USB 存储设备依次分配 H:、I: 等盘符，只包括 SAI 启动时已插入的设备。SAI 可以打开其中的作品，但在大多数平板上，Android 不允许它保存到那里：请保存到 F:，之后再把文件复制过去。\n\nC: 位于 SAI Pen 内部。文件管理器看不到它，启动屏幕和“所有作品”也不会显示其中的内容，卸载 SAI Pen 时它会被删除。SAI 的“另存为”默认从 C: 开始，所以很容易误存到那里：SAI 关闭时，C:\\users\\xuser 及其 Desktop、Documents 和 Pictures 中的作品会被复制到 F:（Documents/SAI Drawings）。C: 上其他位置的作品不会被复制。</string>
+    <string name="saipen_map_more">SD 卡和 USB 存储设备依次分配 H:、I: 等盘符，只包括 SAI 启动时已插入的设备。SAI 可以打开其中的作品，但在大多数平板上，Android 不允许它保存到那里：请保存到 F:，之后再把文件复制过去。\n\nC: 位于 Pen 内部。文件管理器看不到它，启动屏幕和“所有作品”也不会显示其中的内容，卸载 Pen 时它会被删除。SAI 的“另存为”默认从 C: 开始，所以很容易误存到那里：SAI 关闭时，C:\\users\\xuser 及其 Desktop、Documents 和 Pictures 中的作品会被复制到 F:（Documents/SAI Drawings）。C: 上其他位置的作品不会被复制。</string>
 
     <!-- the Language page: three rows, each opens a short list (AppLanguage, SaiLanguage, FontLink) -->
-    <string name="saipen_lang_app_title">SAI Pen</string>
+    <string name="saipen_lang_app_title">Pen</string>
     <string name="saipen_lang_app_sub">本应用：它的屏幕，以及 SAI 上方的按键</string>
-    <string name="saipen_lang_app_pick">SAI Pen 的语言</string>
+    <string name="saipen_lang_app_pick">Pen 的语言</string>
     <string name="saipen_lang_sai_title">SAI Ver.2（Systemax）</string>
     <string name="saipen_lang_sai_sub">绘画软件本身：它的菜单和窗口</string>
     <string name="saipen_lang_sai_pick">SAI Ver.2（Systemax）的语言</string>

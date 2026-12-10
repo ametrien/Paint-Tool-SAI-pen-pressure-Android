@@ -10,15 +10,15 @@
     <string name="saipen_pen_tab_note">変更はすぐに反映されます。下の枠で試すか、「完了」を押してキャンバスに描いてみてください。</string>
     <string name="saipen_pen_float">キャンバスの上に浮かべる</string>
     <string name="saipen_cpu_meter">SAI のコアの使用率を表示（好きな場所にドラッグできます）</string>
-    <string name="saipen_cpu_meter_note">バーの印が上限で、SAI が使える %2$d%% のうち %1$d%% です。SAI が %3$d 秒間そこに張り付いたままだと、SAI Pen は可能ならデバイスの他のコアも使わせ、そのことを表示します。それができない場合や、それでも SAI が上限のままなら、絵を保存して自分で SAI を閉じてください。まもなく応答しなくなるかもしれません。キーのジェスチャーで、メーターもキーと一緒に表示／非表示になります。</string>
+    <string name="saipen_cpu_meter_note">バーの印が上限で、SAI が使える %2$d%% のうち %1$d%% です。SAI が %3$d 秒間そこに張り付いたままだと、Pen は可能ならデバイスの他のコアも使わせ、そのことを表示します。それができない場合や、それでも SAI が上限のままなら、絵を保存して自分で SAI を閉じてください。まもなく応答しなくなるかもしれません。キーのジェスチャーで、メーターもキーと一緒に表示／非表示になります。</string>
     <string name="saipen_keys_switch">SAI の起動時にすべて表示</string>
     <!-- キーに割り当てたジェスチャー (Gestures): "3本指で長押し" -->
     <string name="saipen_keys_by_gesture">%s：すべてを表示／非表示にします。</string>
     <!-- 2つ以上のジェスチャー: "2本指タップ、3本指タップ または 3本指で長押し" -->
     <string name="saipen_keys_by_gesture_or">%1$s または %2$s</string>
     <string name="saipen_keys_by_no_gesture">今は表示／非表示にするジェスチャーがありません。「ジェスチャー」で選んでください。</string>
-    <string name="saipen_keys_keyboard_long">⌨ SAI Pen のキーボード</string>
-    <string name="saipen_keys_add_keyboard">+ ⌨ SAI Pen のキーボード（表示／非表示）</string>
+    <string name="saipen_keys_keyboard_long">⌨ Pen のキーボード</string>
+    <string name="saipen_keys_add_keyboard">+ ⌨ Pen のキーボード（表示／非表示）</string>
     <string name="saipen_keys_bring_back_long">⤢ SAI を戻す</string>
     <string name="saipen_keys_add_bring_back">+ ⤢ SAI を全画面に戻す</string>
     <string name="saipen_keys_settings_over_sai">画面上のキーの設定</string>
@@ -71,12 +71,12 @@
     <string name="saipen_keys_key_label">キー（タップで選択。Tab もここにあります）：</string>
     <string name="saipen_keys_add_tab">+ Tab（SAI のパネルをすべて表示／非表示）</string>
     <!-- SaiLocator.exeBits: 32ビットの sai2.exe -->
-    <string name="saipen_32bit">SAI Pen には 64bit 版の SAI が必要です。SYSTEMAX からダウンロードし（ファイル名の末尾が 64bit-en.zip）、展開してから「SAI を変更…」をタップしてください。</string>
+    <string name="saipen_32bit">Pen には 64bit 版の SAI が必要です。SYSTEMAX からダウンロードし（ファイル名の末尾が 64bit-en.zip）、展開してから「SAI を変更…」をタップしてください。</string>
     <string name="saipen_32bit_title">この SAI は 32bit 版なので動きません</string>
     <string name="saipen_32bit_short">（32bit、動きません）</string>
     <!-- SAI を変更: 検索の前に確認 -->
     <string name="saipen_change_title">SAI を変更</string>
-    <string name="saipen_change_text">SAI Pen がデバイス内を4階層まで探して、見つかった SAI をすべて一覧にできます。または自分でフォルダを選んでください：SAI のフォルダか、複数の SAI が入ったフォルダです。</string>
+    <string name="saipen_change_text">Pen がデバイス内を4階層まで探して、見つかった SAI をすべて一覧にできます。または自分でフォルダを選んでください：SAI のフォルダか、複数の SAI が入ったフォルダです。</string>
     <string name="saipen_change_search">デバイスを検索</string>
     <string name="saipen_change_folder">フォルダを選ぶ</string>
     <!-- DeviceReadiness -->
@@ -121,11 +121,11 @@
     <string name="saipen_ready_background_name">バックグラウンド</string>
     <string name="saipen_ready_background_ok">制限なし</string>
     <string name="saipen_ready_background_restricted">制限あり</string>
-    <string name="saipen_ready_background_help">アプリを切り替えたときに Android が SAI を閉じることがあり、保存していない内容は失われます。SAI Pen の設定で「バッテリー：制限なし」を選んでください。</string>
-    <string name="saipen_ready_background_open">SAI Pen の設定を開く ›</string>
-    <string name="saipen_keys_switch_info">ここにあるものはすべて SAI の上に浮かびます：点とそのボタン、⌨、⚙、赤い「SAI を終了」、そしてグループ。\n\nオン：SAI の起動時から表示されます。オフ：ジェスチャーで表示するまで隠れています。\n\n下の目のアイコンは、それぞれひとつをすぐに隠します。\n\nどのジェスチャーで表示／非表示にするかは「ジェスチャー」で設定します。SAI の上で4本指を長押しするか、SAI Pen の画面の「ジェスチャー」からどうぞ。</string>
+    <string name="saipen_ready_background_help">アプリを切り替えたときに Android が SAI を閉じることがあり、保存していない内容は失われます。Pen の設定で「バッテリー：制限なし」を選んでください。</string>
+    <string name="saipen_ready_background_open">Pen の設定を開く ›</string>
+    <string name="saipen_keys_switch_info">ここにあるものはすべて SAI の上に浮かびます：点とそのボタン、⌨、⚙、赤い「SAI を終了」、そしてグループ。\n\nオン：SAI の起動時から表示されます。オフ：ジェスチャーで表示するまで隠れています。\n\n下の目のアイコンは、それぞれひとつをすぐに隠します。\n\nどのジェスチャーで表示／非表示にするかは「ジェスチャー」で設定します。SAI の上で4本指を長押しするか、Pen の画面の「ジェスチャー」からどうぞ。</string>
     <string name="saipen_keys_main_info">SAI の上の点：タップでボタンが出ます。⋮ でドラッグ、× で閉じます。点を長押しすると隠れます。\n\n目のアイコンは点とそのボタンを隠し、下のボタンは残します。⌨、⚙、赤い「SAI を終了」、グループは表示されたままです。</string>
-    <string name="saipen_keys_kbd_info">SAI Pen のキーボードを独立したボタンに：1回タップでキーボードを表示／非表示、ドラッグでボタンを移動。幅はすぐ下で変えられます。</string>
+    <string name="saipen_keys_kbd_info">Pen のキーボードを独立したボタンに：1回タップでキーボードを表示／非表示、ドラッグでボタンを移動。幅はすぐ下で変えられます。</string>
     <string name="saipen_keys_set_info">この設定を独立したボタンに：1回タップで SAI の上に開き、ドラッグでボタンを移動。\n\nSAI の上で4本指を長押ししても開きます。「ジェスチャー」で別のジェスチャーにこの役割を割り当てることもできます。</string>
     <string name="saipen_keys_exit_info">「SAI を終了」を独立した赤いボタンに。最初は右上にあります。2回タップで SAI を閉じ、ドラッグでボタンを移動。</string>
     <string name="saipen_keys_groups_info">各グループは ⋮ でドラッグして、SAI の上に別々に浮かべられます：ボタン1つ、Ctrl+Z と Ctrl+Y のようなペア、またはそれ以上（最大6つ）。キーと一緒に表示／非表示になります。目のアイコンはグループを一時的に隠し、ボタンと位置は保たれます。⇅ 縦に並べると、ボタンが縦一列になり、画面の端に置けます。</string>

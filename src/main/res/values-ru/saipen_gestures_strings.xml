@@ -23,7 +23,7 @@
     <string name="saipen_gestures_pinch_reverse_note">Включите, если в SAI отмечено обратное направление масштаба колесом мыши: SAI переворачивает и щипок.</string>
     <string name="saipen_gestures_edge_note">Свайпы от края работают в середине каждой стороны: остальное Android оставляет для своего жеста «Назад».</string>
     <string name="saipen_gestures_air_note">Кнопка в воздухе: если вместо этого открывается меню пера самого планшета, выключите его в настройках пера.</string>
-    <string name="saipen_gestures_bluetooth_note">Только для S Pen с Bluetooth и Air actions (они есть в настройках S Pen у Samsung, например у пера Galaxy S24 Ultra). Если держать перо дальше от экрана, где курсор за ним уже не ходит, одно нажатие кнопки отменяет, а два повторяют. Включите SAI Pen в Настройках: Дополнительные функции, S Pen, Air actions, раздел «Действия в приложениях». Samsung выключает его по умолчанию. Рядом с экраном кнопка делает то, что выбрано на этой странице.</string>
+    <string name="saipen_gestures_bluetooth_note">Только для S Pen с Bluetooth и Air actions (они есть в настройках S Pen у Samsung, например у пера Galaxy S24 Ultra). Если держать перо дальше от экрана, где курсор за ним уже не ходит, одно нажатие кнопки отменяет, а два повторяют. Включите Pen в Настройках: Дополнительные функции, S Pen, Air actions, раздел «Действия в приложениях». Samsung выключает его по умолчанию. Рядом с экраном кнопка делает то, что выбрано на этой странице.</string>
     <string name="saipen_gesture_two_tap">Касание двумя пальцами</string>
     <string name="saipen_gesture_two_double_tap">Двойное касание двумя пальцами</string>
     <string name="saipen_gesture_three_tap">Касание тремя пальцами</string>
@@ -64,7 +64,7 @@
     <string name="saipen_action_left">Левый клик</string>
     <string name="saipen_action_right">Правый клик (берёт цвет)</string>
     <string name="saipen_action_keyboard">Клавиатура</string>
-    <string name="saipen_action_settings">Открыть настройки SAI Pen (как четыре пальца, удержанные на месте)</string>
+    <string name="saipen_action_settings">Открыть настройки Pen (как четыре пальца, удержанные на месте)</string>
     <string name="saipen_action_pen_panel">Показать или скрыть панель нажима пера</string>
     <string name="saipen_action_keys">Показать или скрыть экранные клавиши</string>
     <string name="saipen_action_menu">Меню</string>
@@ -82,7 +82,7 @@
     <string name="saipen_gestures_hold_note">Во время рисования подержите четыре пальца неподвижно, чтобы поменять их прямо поверх SAI.</string>
 
     <string name="saipen_gesture_three_hold">Три пальца неподвижно</string>
-    <string name="saipen_action_pad_keyboard">Показать или скрыть клавиатуру SAI Pen</string>
+    <string name="saipen_action_pad_keyboard">Показать или скрыть клавиатуру Pen</string>
     <string name="saipen_action_bring_back">Вернуть SAI на весь экран</string>
     <string name="saipen_gestures_cancel">Отмена</string>
 </resources>

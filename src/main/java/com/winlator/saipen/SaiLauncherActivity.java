@@ -715,7 +715,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         r.item("Settings from a PC or brush packs", BrushImport.hasSaiSettings(SaiPenSetup.settingsFolder()) ? "yes" : "no");
 
         /* SAI Pen's own settings */
-        r.heading("SAI Pen's settings");
+        r.heading("Pen's settings");
         int h = screenHeight();
         r.item("Screen sharpness", h + (h == SaiLocator.defaultScreenHeight(shortSide()) ? " (default)" : ""));
         r.item("Screen drawing", FrontBuffer.readMode(getFilesDir()).name().toLowerCase(root).replace('_', ' '));
@@ -835,7 +835,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             .setView(scroll)
             .setPositiveButton(R.string.saipen_report_copy, (d, w) -> {
                 android.content.ClipboardManager cb = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-                if (cb != null) cb.setPrimaryClip(android.content.ClipData.newPlainText("SAI Pen", text));
+                if (cb != null) cb.setPrimaryClip(android.content.ClipData.newPlainText("Pen", text));
                 android.widget.Toast.makeText(this, R.string.saipen_report_copied, android.widget.Toast.LENGTH_LONG).show();
             })
             .setNegativeButton(android.R.string.cancel, null)

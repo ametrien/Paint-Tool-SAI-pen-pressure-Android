@@ -14,7 +14,7 @@
     <string name="saipen_try_scatter">用笔画画：这些形状以其初始值（间距、散布、数量、大小、角度和颜色抖动）沿笔画散布。由于不读取笔的倾斜，“笔的方向”在这里跟随笔画。接近 SAI，但不完全相同。</string>
     <string name="saipen_sample_paper_texture">整张纸上的纸张纹理。在 SAI 中，它会显示在带有这个纹理的图层的颜料中：可以在下方试一试。</string>
 
-    <string name="saipen_colours_intro">这些是 SAI 自己的颜色文件，来自 SAI 的设置文件夹。SAI 在您画画时自己写入它们，并在启动时读取。SAI Pen 只是显示它们：本页面上的任何内容都不会放入 SAI，也不会更改它们。</string>
+    <string name="saipen_colours_intro">这些是 SAI 自己的颜色文件，来自 SAI 的设置文件夹。SAI 在您画画时自己写入它们，并在启动时读取。Pen 只是显示它们：本页面上的任何内容都不会放入 SAI，也不会更改它们。</string>
     <string name="saipen_colours_recent_about">您最近使用过的颜色，最新的在前：即 SAI 颜色面板中的历史色条。SAI 会自动添加（文件 colhis.saichis）。</string>
     <string name="saipen_colours_swatches_about">您保存在 SAI“色板”面板中的颜色（swatch 文件夹）。它们在 SAI 中保存，从电脑导入设置时会一起带过来。</string>
     <string name="saipen_colours_swatch_empty">%1$s · 空：SAI 创建了这组色板，但还没有保存任何颜色。</string>
@@ -27,7 +27,7 @@
     <string name="saipen_scratch_none">还没有：SAI 第一次启动时会创建它。</string>
     <string name="saipen_scratch_empty">上面还什么都没有。您在 SAI 的草稿本上画的内容会保存在这里。</string>
     <string name="saipen_scratch_drawn">上面画了内容，但无法在这里显示。和您的作品不同，草稿本中没有缩略图，它的图层以 SAI 自己的格式保存，而这种格式尚不清楚。请打开 SAI 查看。</string>
-    <string name="saipen_scratch_unreadable">这个文件的结构不是 SAI Pen 所知道的样子，所以无法显示任何内容。SAI 本身仍然可以读取它。</string>
+    <string name="saipen_scratch_unreadable">这个文件的结构不是 Pen 所知道的样子，所以无法显示任何内容。SAI 本身仍然可以读取它。</string>
     <string name="saipen_scratch_layers">图层</string>
     <string name="saipen_scratch_file">文件</string>
     <string name="saipen_scratch_changed">修改时间</string>
@@ -125,9 +125,9 @@
     <string name="saipen_bd_sai_backups_about">SAI 保存列表时，会在这里保留一份旧副本。</string>
     <string name="saipen_bd_before_imports">导入之前</string>
     <string name="saipen_bd_before_imports_none">还没有：从电脑导入设置时创建</string>
-    <string name="saipen_bd_before_imports_sub">由 SAI Pen 保存在 SAIv2 中 · %1$d</string>
+    <string name="saipen_bd_before_imports_sub">由 Pen 保存在 SAIv2 中 · %1$d</string>
     <string name="saipen_bd_before_imports_about">每次从电脑导入之前您原来的设置，保存在设置文件夹旁边。</string>
-    <string name="saipen_bd_backups_text">%1$s SAI Pen 只显示它们，不会从这里恢复任何内容。</string>
+    <string name="saipen_bd_backups_text">%1$s Pen 只显示它们，不会从这里恢复任何内容。</string>
     <string name="saipen_bd_every_file_button">显示文件夹中的每个文件</string>
     <string name="saipen_bd_starting_values">初始值</string>
     <plurals name="saipen_bd_files_n">
@@ -164,7 +164,7 @@
     <!-- the Statistics window (StatisticsDialog) -->
     <string name="saipen_st_title">统计</string>
     <string name="saipen_st_intro">只要 SAI 在前台就会统计，无论是否在录制。</string>
-    <string name="saipen_st_intro_drawing">仅这幅作品：自 SAI Pen 0.5.0 起，在 SAI 显示它时统计。</string>
+    <string name="saipen_st_intro_drawing">仅这幅作品：自 Pen 0.5.0 起，在 SAI 显示它时统计。</string>
     <string name="saipen_st_week">周</string>
     <string name="saipen_st_month">月</string>
     <string name="saipen_st_year">年</string>

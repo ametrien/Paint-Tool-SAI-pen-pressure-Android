@@ -10,7 +10,7 @@
     <string name="saipen_pen_tab_note">Changes are used at once: try them on the pad below, or tap Done and draw on the canvas.</string>
     <string name="saipen_pen_float">Float over the canvas</string>
     <string name="saipen_cpu_meter">Show how busy SAI\'s cores are (drag it anywhere)</string>
-    <string name="saipen_cpu_meter_note">The bar\'s mark is the limit, %1$d%% of the %2$d%% SAI can use. When SAI stays at it for %3$d seconds, SAI Pen lets it onto the device\'s other cores, if it can, and says so. If it can\'t, or SAI stays full even then, save your drawing and close SAI yourself: it may stop answering soon. The keys\' gesture hides and shows the meter with them.</string>
+    <string name="saipen_cpu_meter_note">The bar\'s mark is the limit, %1$d%% of the %2$d%% SAI can use. When SAI stays at it for %3$d seconds, Pen lets it onto the device\'s other cores, if it can, and says so. If it can\'t, or SAI stays full even then, save your drawing and close SAI yourself: it may stop answering soon. The keys\' gesture hides and shows the meter with them.</string>
     <string name="saipen_keys_switch">Show them all when SAI starts</string>
     <!-- the gestures set to the keys (Gestures), named: "Three fingers held still" -->
     <string name="saipen_keys_by_gesture">%s: shows or hides them all.</string>
@@ -18,8 +18,8 @@
     <string name="saipen_keys_by_gesture_or">%1$s or %2$s</string>
     <string name="saipen_keys_by_no_gesture">No gesture shows or hides them now: pick one under Gestures.</string>
     <string name="saipen_keys_keyboard">⌨</string>
-    <string name="saipen_keys_keyboard_long">⌨ SAI Pen\'s keyboard</string>
-    <string name="saipen_keys_add_keyboard">+ ⌨ SAI Pen\'s keyboard (shows or hides it)</string>
+    <string name="saipen_keys_keyboard_long">⌨ Pen\'s keyboard</string>
+    <string name="saipen_keys_add_keyboard">+ ⌨ Pen\'s keyboard (shows or hides it)</string>
     <string name="saipen_keys_bring_back">⤢ SAI</string>
     <string name="saipen_keys_bring_back_long">⤢ Bring SAI back</string>
     <string name="saipen_keys_add_bring_back">+ ⤢ Bring SAI back to the whole screen</string>
@@ -79,12 +79,12 @@
     <string name="saipen_keys_key_label">Key (tap to choose, Tab is here too):</string>
     <string name="saipen_keys_add_tab">+ Tab (shows or hides all of SAI\'s panels)</string>
     <!-- SaiLocator.exeBits: a 32-bit sai2.exe -->
-    <string name="saipen_32bit">SAI Pen needs the 64bit SAI. Download it from SYSTEMAX (its file name ends in 64bit-en.zip), unzip it, then tap Change SAI…</string>
+    <string name="saipen_32bit">Pen needs the 64bit SAI. Download it from SYSTEMAX (its file name ends in 64bit-en.zip), unzip it, then tap Change SAI…</string>
     <string name="saipen_32bit_title">This SAI is 32-bit and won\'t work</string>
     <string name="saipen_32bit_short">(32-bit, won\'t work)</string>
     <!-- Change SAI: ask before searching -->
     <string name="saipen_change_title">Change SAI</string>
-    <string name="saipen_change_text">SAI Pen can look through the device, four folders deep, and list every SAI it finds. Or choose a folder yourself: SAI\'s own folder, or a folder with several SAIs inside.</string>
+    <string name="saipen_change_text">Pen can look through the device, four folders deep, and list every SAI it finds. Or choose a folder yourself: SAI\'s own folder, or a folder with several SAIs inside.</string>
     <string name="saipen_change_search">Search the device</string>
     <string name="saipen_change_folder">Choose a folder</string>
     <!-- DeviceReadiness -->
@@ -131,11 +131,11 @@
     <string name="saipen_ready_background_name">In the background</string>
     <string name="saipen_ready_background_ok">Unrestricted</string>
     <string name="saipen_ready_background_restricted">Restricted</string>
-    <string name="saipen_ready_background_help">Android may close SAI when you switch apps, and what you hadn\'t saved is lost. In SAI Pen\'s settings choose Battery: Unrestricted.</string>
-    <string name="saipen_ready_background_open">Open SAI Pen\'s settings ›</string>
-    <string name="saipen_keys_switch_info">Everything in this part floats over SAI: the dot and its buttons, the ⌨, the ⚙, the red Exit SAI and the groups.\n\nOn: they are there when SAI starts. Off: they stay hidden until a gesture shows them.\n\nThe eyes below hide one thing each, at once.\n\nWhich gesture shows or hides them is set under Gestures: hold four fingers still over SAI, or Gestures on SAI Pen\'s screen.</string>
+    <string name="saipen_ready_background_help">Android may close SAI when you switch apps, and what you hadn\'t saved is lost. In Pen\'s settings choose Battery: Unrestricted.</string>
+    <string name="saipen_ready_background_open">Open Pen\'s settings ›</string>
+    <string name="saipen_keys_switch_info">Everything in this part floats over SAI: the dot and its buttons, the ⌨, the ⚙, the red Exit SAI and the groups.\n\nOn: they are there when SAI starts. Off: they stay hidden until a gesture shows them.\n\nThe eyes below hide one thing each, at once.\n\nWhich gesture shows or hides them is set under Gestures: hold four fingers still over SAI, or Gestures on Pen\'s screen.</string>
     <string name="saipen_keys_main_info">A dot over SAI: tap it for your buttons, ⋮ drags them, × closes them. A long press on the dot hides it.\n\nThe eye hides the dot and its buttons and keeps the buttons below. The ⌨, the ⚙, the red Exit SAI and the groups still show.</string>
-    <string name="saipen_keys_kbd_info">SAI Pen\'s keyboard as a button of its own: one tap shows or hides the keyboard, a drag moves the button. Its width is just below.</string>
+    <string name="saipen_keys_kbd_info">Pen\'s keyboard as a button of its own: one tap shows or hides the keyboard, a drag moves the button. Its width is just below.</string>
     <string name="saipen_keys_set_info">These settings as a button of their own: one tap opens them over SAI, a drag moves the button.\n\nFour fingers held still over SAI opens them too, and under Gestures you can give another gesture this job.</string>
     <string name="saipen_keys_exit_info">Exit SAI as a red button of its own, top right at first. Two taps close SAI; a drag moves the button.</string>
     <string name="saipen_keys_groups_info">Each group floats over SAI on its own, dragged by its ⋮: one button, a pair such as Ctrl+Z and Ctrl+Y, or more (up to 6). They show and hide with the keys. The eye hides a group for now and keeps its buttons and its place. ⇅ Column puts its buttons one under another, a strip for the screen\'s edge.</string>

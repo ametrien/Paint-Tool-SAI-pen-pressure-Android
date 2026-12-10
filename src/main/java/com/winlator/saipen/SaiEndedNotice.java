@@ -79,7 +79,7 @@ public final class SaiEndedNotice {
         CrashLog.add(dir, CrashLog.entry("SAI did not close by itself: " + SaiEnded.summary(why, m),
             reason >= 0 ? "Android: " + androidReason(reason) + (description != null ? ", " + description : "")
                 + (exitMs > 0 ? ", " + CrashLog.when(exitMs) : "") : null,
-            "SAI Pen version code " + m.versionCode,
+            "Pen version code " + m.versionCode,
             why == SaiEnded.Why.CRASHED ? CrashLog.takeError(dir) : null));
         if (exitMs > prefs.getLong(PREF_EXIT_SEEN, 0)) prefs.edit().putLong(PREF_EXIT_SEEN, exitMs).apply();
 
@@ -149,7 +149,7 @@ public final class SaiEndedNotice {
                     /* a Java crash with its stack saved is told by that, below */
                     boolean crash = r == 5 || r == 6 || (r == 4 && error == null);
                     if (!crash) continue;
-                    CrashLog.add(dir, CrashLog.entry("SAI Pen stopped (Android: " + androidReason(r) + ")",
+                    CrashLog.add(dir, CrashLog.entry("Pen stopped (Android: " + androidReason(r) + ")",
                         CrashLog.when(e.getTimestamp()) + (e.getDescription() != null ? ", " + e.getDescription() : ""),
                         "process " + e.getProcessName() + ", importance " + e.getImportance()));
                 }
@@ -158,8 +158,8 @@ public final class SaiEndedNotice {
                 Log.w(TAG, "exit reasons not read", e);
             }
         }
-        if (error != null) CrashLog.add(dir, CrashLog.entry("SAI Pen stopped with an error", error,
-            "SAI Pen version code " + versionCode(activity)));
+        if (error != null) CrashLog.add(dir, CrashLog.entry("Pen stopped with an error", error,
+            "Pen version code " + versionCode(activity)));
         if (newest > seen) prefs.edit().putLong(PREF_EXIT_SEEN, newest).apply();
     }
 

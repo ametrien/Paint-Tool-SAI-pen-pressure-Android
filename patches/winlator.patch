@@ -2590,7 +2590,7 @@ index e2d342c..0d6ddf5 100644
  <?xml version="1.0" encoding="utf-8"?>
  <resources>
 -    <string name="app_name">Winlator</string>
-+    <string name="app_name">SAI Pen</string>
++    <string name="app_name">Pen</string>
      <string name="run">Executar</string>
      <string name="edit">Editar</string>
      <string name="remove">Remover</string>
@@ -2602,7 +2602,7 @@ index 3475814..4d9e953 100644
  <?xml version="1.0" encoding="utf-8"?>
  <resources>
 -    <string name="app_name">Winlator</string>
-+    <string name="app_name">SAI Pen</string>
++    <string name="app_name">Pen</string>
      <string name="run">Запустить</string>
      <string name="edit">Редактировать</string>
      <string name="remove">Удалить</string>
@@ -2614,7 +2614,7 @@ index 7470b18..dd4f0f9 100644
  <?xml version="1.0" encoding="utf-8"?>
  <resources>
 -    <string name="app_name">Winlator</string>
-+    <string name="app_name">SAI Pen</string>
++    <string name="app_name">Pen</string>
      <string name="run">Run</string>
      <string name="edit">Edit</string>
      <string name="remove">Remove</string>

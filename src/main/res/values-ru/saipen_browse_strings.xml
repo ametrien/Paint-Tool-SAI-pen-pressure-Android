@@ -14,7 +14,7 @@
     <string name="saipen_try_scatter">Рисуйте пером: эти фигурки рассыпаются вдоль штриха с их начальными значениями (шаг, рассеивание, количество, разброс размера, угла и цвета). «Направление пера» здесь идёт по штриху, потому что наклон пера не читается. Близко к SAI, но не точно.</string>
     <string name="saipen_sample_paper_texture">Зерно бумаги на целом листе. В SAI оно видно в краске на слое с этой текстурой: попробуйте ниже.</string>
 
-    <string name="saipen_colours_intro">Это собственные файлы цветов SAI из папки настроек SAI. SAI сама записывает их, пока вы рисуете, и читает при запуске. SAI Pen их только показывает: ничего с этой страницы не попадает в SAI, и ничего здесь их не меняет.</string>
+    <string name="saipen_colours_intro">Это собственные файлы цветов SAI из папки настроек SAI. SAI сама записывает их, пока вы рисуете, и читает при запуске. Pen их только показывает: ничего с этой страницы не попадает в SAI, и ничего здесь их не меняет.</string>
     <string name="saipen_colours_recent_about">Цвета, которыми вы рисовали последними, новые первыми: полоска истории в панели цвета SAI. SAI пополняет её сама (файл colhis.saichis).</string>
     <string name="saipen_colours_swatches_about">Цвета, которые вы храните в панели палитры SAI (Swatches, папка swatch). Вы сохраняете их в SAI, и они переезжают вместе с настройками с компьютера.</string>
     <string name="saipen_colours_swatch_empty">%1$s · пусто: SAI создала этот набор, но в нём пока не сохранено ни одного цвета.</string>
@@ -27,7 +27,7 @@
     <string name="saipen_scratch_none">Пока нет: SAI создаёт его при первом запуске.</string>
     <string name="saipen_scratch_empty">На нём пока ничего нет. Когда вы порисуете на черновике в SAI, это сохранится здесь.</string>
     <string name="saipen_scratch_drawn">На нём что-то нарисовано, но показать это здесь нельзя. В отличие от ваших рисунков, у черновика нет маленькой картинки внутри, а его слой хранится в собственном формате SAI, который неизвестен. Откройте SAI, чтобы его увидеть.</string>
-    <string name="saipen_scratch_unreadable">Этот файл устроен не так, как знает SAI Pen, поэтому показать из него ничего нельзя. Сама SAI его по-прежнему читает.</string>
+    <string name="saipen_scratch_unreadable">Этот файл устроен не так, как знает Pen, поэтому показать из него ничего нельзя. Сама SAI его по-прежнему читает.</string>
     <string name="saipen_scratch_layers">Слои</string>
     <string name="saipen_scratch_file">Файл</string>
     <string name="saipen_scratch_changed">Изменён</string>
@@ -143,9 +143,9 @@
     <string name="saipen_bd_sai_backups_about">SAI оставляет здесь старую копию, когда сохраняет список.</string>
     <string name="saipen_bd_before_imports">До ваших переносов</string>
     <string name="saipen_bd_before_imports_none">Пока нет: появляются, когда вы переносите настройки с ПК</string>
-    <string name="saipen_bd_before_imports_sub">Хранит SAI Pen в SAIv2 · %1$d</string>
+    <string name="saipen_bd_before_imports_sub">Хранит Pen в SAIv2 · %1$d</string>
     <string name="saipen_bd_before_imports_about">Ваши настройки такими, какими они были перед каждым переносом с ПК, рядом с папкой настроек.</string>
-    <string name="saipen_bd_backups_text">%1$s SAI Pen только показывает их; отсюда ничего не восстанавливается.</string>
+    <string name="saipen_bd_backups_text">%1$s Pen только показывает их; отсюда ничего не восстанавливается.</string>
     <string name="saipen_bd_every_file_button">Показать все файлы в папке</string>
     <string name="saipen_bd_starting_values">Начальные значения</string>
     <plurals name="saipen_bd_files_n">
@@ -188,7 +188,7 @@
     <!-- окно статистики (StatisticsDialog) -->
     <string name="saipen_st_title">Статистика</string>
     <string name="saipen_st_intro">Считается, пока SAI на экране, с записью или без.</string>
-    <string name="saipen_st_intro_drawing">Только этот рисунок: считается, пока SAI его показывал, начиная с SAI Pen 0.5.0.</string>
+    <string name="saipen_st_intro_drawing">Только этот рисунок: считается, пока SAI его показывал, начиная с Pen 0.5.0.</string>
     <string name="saipen_st_week">Неделя</string>
     <string name="saipen_st_month">Месяц</string>
     <string name="saipen_st_year">Год</string>

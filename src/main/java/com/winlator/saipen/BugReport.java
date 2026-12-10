@@ -42,7 +42,7 @@ public final class BugReport {
 
     /** The first line, "SAI Pen 0.5.1 (58)". */
     public BugReport(String versionName, long versionCode) {
-        lines.add("SAI Pen " + safe(versionName) + " (" + versionCode + ")");
+        lines.add("Pen " + safe(versionName) + " (" + versionCode + ")");
     }
 
     /** "Key: value"; a null or empty value is left out. */

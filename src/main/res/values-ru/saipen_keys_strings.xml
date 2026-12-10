@@ -9,7 +9,7 @@
     <string name="saipen_pen_tab_note">Изменения действуют сразу: попробуйте на поле ниже или нажмите «Готово» и рисуйте на холсте.</string>
     <string name="saipen_pen_float">Поверх холста, рядом с рисунком</string>
     <string name="saipen_cpu_meter">Показывать, насколько заняты ядра SAI (можно перетащить)</string>
-    <string name="saipen_cpu_meter_note">Отметка на полоске - предел: %1$d%% из %2$d%%, которые может занять SAI. Если SAI держится на нём %3$d секунд, SAI Pen отдаёт ему остальные ядра устройства, если может, и сообщает об этом. Если не может или SAI и тогда забит, сохраните рисунок и закройте SAI сами: он может скоро перестать отвечать. Жест клавиш прячет и показывает индикатор вместе с ними.</string>
+    <string name="saipen_cpu_meter_note">Отметка на полоске - предел: %1$d%% из %2$d%%, которые может занять SAI. Если SAI держится на нём %3$d секунд, Pen отдаёт ему остальные ядра устройства, если может, и сообщает об этом. Если не может или SAI и тогда забит, сохраните рисунок и закройте SAI сами: он может скоро перестать отвечать. Жест клавиш прячет и показывает индикатор вместе с ними.</string>
     <string name="saipen_keys_switch">Показывать всё при запуске SAI</string>
     <string name="saipen_keys_gesture">Подержать три пальца на экране, чтобы показать или скрыть их</string>
     <string name="saipen_keys_none">Кнопок нет.</string>
@@ -64,12 +64,12 @@
     <string name="saipen_keys_key_label">Клавиша (нажмите, чтобы выбрать; Tab тоже здесь):</string>
     <string name="saipen_keys_add_tab">+ Tab (прячет и показывает все панели SAI)</string>
     <!-- SaiLocator.exeBits: a 32-bit sai2.exe -->
-    <string name="saipen_32bit">SAI Pen нужна 64bit SAI. Скачайте её с сайта SYSTEMAX (имя файла кончается на 64bit-en.zip), распакуйте и нажмите «Сменить SAI…»</string>
+    <string name="saipen_32bit">Pen нужна 64bit SAI. Скачайте её с сайта SYSTEMAX (имя файла кончается на 64bit-en.zip), распакуйте и нажмите «Сменить SAI…»</string>
     <string name="saipen_32bit_title">Это 32-битная SAI, она не заработает</string>
     <string name="saipen_32bit_short">(32 бита, не заработает)</string>
     <!-- Change SAI: ask before searching -->
     <string name="saipen_change_title">Сменить SAI</string>
-    <string name="saipen_change_text">SAI Pen может поискать по устройству, на четыре папки вглубь, и показать все найденные SAI. Или выберите папку сами: папку самой SAI или папку, в которой лежат несколько SAI.</string>
+    <string name="saipen_change_text">Pen может поискать по устройству, на четыре папки вглубь, и показать все найденные SAI. Или выберите папку сами: папку самой SAI или папку, в которой лежат несколько SAI.</string>
     <string name="saipen_change_search">Искать на устройстве</string>
     <string name="saipen_change_folder">Выбрать папку</string>
     <!-- DeviceReadiness -->
@@ -117,11 +117,11 @@
     <string name="saipen_ready_past_help">Могут помочь: «Скорость» (вывод на экран, быстрые ядра) и «Экран» (чёткость).</string>
     <string name="saipen_power_saver_on">Включилось энергосбережение: SAI может рисовать медленнее. Его можно выключить в быстрых настройках.</string>
     <string name="saipen_power_hot">Устройство нагрелось: SAI может рисовать медленнее. Поможет перерыв или снятый чехол.</string>
-    <string name="saipen_keys_switch_info">Всё в этой части висит над SAI: точка и её кнопки, ⌨, ⚙, красная «Выйти из SAI» и группы.\n\nВключено: они на месте, когда SAI запускается. Выключено: скрыты, пока жест их не покажет.\n\nГлаза ниже скрывают что-то одно, сразу.\n\nКакой жест их показывает и скрывает, выбирается в «Жестах»: задержите четыре пальца над SAI или откройте «Жесты» на экране SAI Pen.</string>
+    <string name="saipen_keys_switch_info">Всё в этой части висит над SAI: точка и её кнопки, ⌨, ⚙, красная «Выйти из SAI» и группы.\n\nВключено: они на месте, когда SAI запускается. Выключено: скрыты, пока жест их не покажет.\n\nГлаза ниже скрывают что-то одно, сразу.\n\nКакой жест их показывает и скрывает, выбирается в «Жестах»: задержите четыре пальца над SAI или откройте «Жесты» на экране Pen.</string>
     <string name="saipen_keys_by_gesture">%s: показывает или скрывает их все.</string>
     <string name="saipen_keys_by_no_gesture">Сейчас их не показывает ни один жест: выберите его в «Жестах».</string>
     <string name="saipen_keys_main_info">Точка поверх SAI: касание открывает кнопки, ⋮ двигает их, × закрывает. Долгое нажатие на точку её скрывает.\n\nГлаз скрывает точку и её кнопки, а кнопки ниже сохраняются. ⌨, ⚙, красная «Выйти из SAI» и группы остаются.</string>
-    <string name="saipen_keys_kbd_info">Клавиатура SAI Pen отдельной кнопкой: одно касание открывает или закрывает клавиатуру, кнопку можно перетащить. Её ширина - чуть ниже.</string>
+    <string name="saipen_keys_kbd_info">Клавиатура Pen отдельной кнопкой: одно касание открывает или закрывает клавиатуру, кнопку можно перетащить. Её ширина - чуть ниже.</string>
     <string name="saipen_keys_set_info">Эти настройки отдельной кнопкой: одно касание открывает их над SAI, кнопку можно перетащить.\n\nЧетыре пальца, удержанные над SAI, тоже их открывают, а в «Жестах» это можно поручить и другому жесту.</string>
     <string name="saipen_keys_exit_info">Выход из SAI отдельной красной кнопкой, сначала справа сверху. Два касания закрывают SAI; кнопку можно перетащить.</string>
     <string name="saipen_keys_groups_info">Каждая группа висит над SAI сама по себе, её можно перетащить за ⋮: одна кнопка, пара вроде Ctrl+Z и Ctrl+Y или больше (до 6). Они прячутся и показываются вместе с клавишами. Глазик временно скрывает группу, её кнопки и место сохраняются. ⇅ Столбцом ставит кнопки одну под другой, полоской у края экрана.</string>
@@ -131,16 +131,16 @@
 
     <!-- два жеста и больше: "Касание двумя пальцами, Касание тремя пальцами или Три пальца неподвижно" -->
     <string name="saipen_keys_by_gesture_or">%1$s или %2$s</string>
-    <string name="saipen_keys_keyboard_long">⌨ Клавиатура SAI Pen</string>
-    <string name="saipen_keys_add_keyboard">+ ⌨ Клавиатура SAI Pen (показывает или скрывает её)</string>
+    <string name="saipen_keys_keyboard_long">⌨ Клавиатура Pen</string>
+    <string name="saipen_keys_add_keyboard">+ ⌨ Клавиатура Pen (показывает или скрывает её)</string>
     <string name="saipen_keys_bring_back_long">⤢ Вернуть SAI</string>
     <string name="saipen_keys_settings_over_sai">Настройки экранных клавиш</string>
     <string name="saipen_keys_hidden_by">Клавиши скрыты. Чтобы вернуть их: %s.</string>
     <string name="saipen_ready_background_name">В фоне</string>
     <string name="saipen_ready_background_ok">Без ограничений</string>
     <string name="saipen_ready_background_restricted">Ограничено</string>
-    <string name="saipen_ready_background_help">Android может закрыть SAI, когда вы переключаетесь на другое приложение, и всё несохранённое пропадёт. В настройках SAI Pen выберите «Батарея: Без ограничений».</string>
-    <string name="saipen_ready_background_open">Открыть настройки SAI Pen ›</string>
+    <string name="saipen_ready_background_help">Android может закрыть SAI, когда вы переключаетесь на другое приложение, и всё несохранённое пропадёт. В настройках Pen выберите «Батарея: Без ограничений».</string>
+    <string name="saipen_ready_background_open">Открыть настройки Pen ›</string>
     <string name="saipen_keys_labels_note">На кнопках:</string>
     <string name="saipen_keys_labels_both">Оба</string>
     <string name="saipen_keys_labels_info">Что написано на кнопках над SAI: клавиши (Ctrl+Z), название (Отменить) или название, а под ним клавиши. Aa на открытых кнопках над SAI переключает на следующий вариант.\n\nВ списке все сочетания с ваших кнопок и групп. ✎ задаёт, для чего оно (нажатие на кнопку выше тоже); название будет на всех кнопках с этими клавишами, во всех группах, и в новых тоже. Серым: название SAI. Если оставить название пустым, вернётся название SAI или сами клавиши. ⌨ всегда остаётся ⌨.</string>

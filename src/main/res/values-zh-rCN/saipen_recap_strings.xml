@@ -103,7 +103,7 @@
 
     <!-- pictures for recaps (PictureDiary): only after a yes -->
     <string name="saipen_recap_pics_q">在回顾中显示图片？</string>
-    <string name="saipen_recap_pics_body">每年 1 月 1 日，您会收到一份年度回顾；也可以随时在“统计”中生成回顾。\n\nSAI Pen 还可以为您画过的每幅作品保存一张小图，这样即使您移动或删除了文件，回顾中仍能显示它。不保存的话，回顾只显示文件仍然存在的作品。\n\n这些图片保存在这台设备上 SAI Pen 自己的文件夹中，绝不会上传或发送到任何地方。\n\n可以随时在“统计”›“回顾”中更改；关闭后图片会被删除。</string>
+    <string name="saipen_recap_pics_body">每年 1 月 1 日，您会收到一份年度回顾；也可以随时在“统计”中生成回顾。\n\nPen 还可以为您画过的每幅作品保存一张小图，这样即使您移动或删除了文件，回顾中仍能显示它。不保存的话，回顾只显示文件仍然存在的作品。\n\n这些图片保存在这台设备上 Pen 自己的文件夹中，绝不会上传或发送到任何地方。\n\n可以随时在“统计”›“回顾”中更改；关闭后图片会被删除。</string>
     <string name="saipen_recap_pics_yes">保存图片</string>
     <string name="saipen_recap_pics_no">不用了，谢谢</string>
     <string name="saipen_recap_pics_switch">为回顾保存小图</string>
@@ -126,7 +126,7 @@
     <string name="saipen_recap_thin">%1$d 年画得不够多，无法生成完整回顾</string>
     <string name="saipen_recap_thin_drew">您画了 %1$s</string>
     <string name="saipen_recap_thin_hint">可以在“统计”›“立即生成回顾”中为任意日期生成回顾。</string>
-    <string name="saipen_recap_brand">SAI Pen by ametrien on GitHub</string>
+    <string name="saipen_recap_brand">Pen by ametrien on GitHub</string>
     <plurals name="saipen_recap_hide_n">
         <item quantity="other">隐藏 %d 张</item>
     </plurals>

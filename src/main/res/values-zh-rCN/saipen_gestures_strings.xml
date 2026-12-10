@@ -20,7 +20,7 @@
     <string name="saipen_gestures_pinch_reverse_note">如果您在 SAI 中勾选了反转鼠标滚轮缩放方向的选项，请打开此项：SAI 也会把双指缩放反过来。</string>
     <string name="saipen_gestures_edge_note">从边缘滑入只在每条边的中间部分有效：其余部分留给 Android 的返回手势。</string>
     <string name="saipen_gestures_air_note">悬空按下按钮：如果您的平板改为打开它自己的笔菜单，请在平板的笔设置中关闭该功能。</string>
-    <string name="saipen_gestures_bluetooth_note">仅适用于支持蓝牙和隔空操作的 S Pen（三星的 S Pen 设置中会显示；例如 Galaxy S24 Ultra 的笔就支持）。把笔拿得离屏幕更远、光标不再跟随时，按一下按钮为撤销，按两下为重做。请在“设置”>“高级功能”>“S Pen”>“隔空操作”中的“应用操作”下打开 SAI Pen：三星默认是关闭的。靠近屏幕时，按钮执行本页面中选择的功能。</string>
+    <string name="saipen_gestures_bluetooth_note">仅适用于支持蓝牙和隔空操作的 S Pen（三星的 S Pen 设置中会显示；例如 Galaxy S24 Ultra 的笔就支持）。把笔拿得离屏幕更远、光标不再跟随时，按一下按钮为撤销，按两下为重做。请在“设置”>“高级功能”>“S Pen”>“隔空操作”中的“应用操作”下打开 Pen：三星默认是关闭的。靠近屏幕时，按钮执行本页面中选择的功能。</string>
     <!-- the inputs -->
     <string name="saipen_gesture_two_tap">双指轻点</string>
     <string name="saipen_gesture_two_double_tap">双指双击</string>
@@ -64,9 +64,9 @@
     <string name="saipen_action_left">左键单击</string>
     <string name="saipen_action_right">右键单击（吸取颜色）</string>
     <string name="saipen_action_keyboard">平板的键盘</string>
-    <string name="saipen_action_pad_keyboard">显示或隐藏 SAI Pen 的键盘</string>
+    <string name="saipen_action_pad_keyboard">显示或隐藏 Pen 的键盘</string>
     <string name="saipen_action_bring_back">让 SAI 回到全屏</string>
-    <string name="saipen_action_settings">打开 SAI Pen 的设置（与四指按住不动相同）</string>
+    <string name="saipen_action_settings">打开 Pen 的设置（与四指按住不动相同）</string>
     <string name="saipen_action_pen_panel">显示或隐藏笔压面板</string>
     <string name="saipen_action_keys">显示或隐藏屏幕按键</string>
     <string name="saipen_action_menu">菜单</string>

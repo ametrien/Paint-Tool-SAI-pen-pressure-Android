@@ -13,10 +13,10 @@ public class BugReportTest {
         String t = new BugReport("0.5.1", 58)
             .add("Device", "samsung SM-P613, Android 14 (API 34)")
             .add("Left out", null)
-            .heading("SAI Pen's settings")
+            .heading("Pen's settings")
             .item("Screen drawing", "Standard")
             .text();
-        assertEquals("SAI Pen 0.5.1 (58)\nDevice: samsung SM-P613, Android 14 (API 34)\n\nSAI Pen's settings:\n"
+        assertEquals("Pen 0.5.1 (58)\nDevice: samsung SM-P613, Android 14 (API 34)\n\nPen's settings:\n"
             + "  Screen drawing: Standard\n", t);
     }
 

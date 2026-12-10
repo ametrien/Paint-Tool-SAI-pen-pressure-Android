@@ -80,7 +80,7 @@ public final class CpuSamples {
         if (count == 0) return;
         append("  " + clock + ", " + minutes(now) + " in: SAI " + saiPercent + "% now, "
                + sum / count + "% on average and " + peak + "% at most since the last line"
-               + (appPeak >= 0 ? "; all of SAI Pen " + appSum / count + "% on average" : ""));
+               + (appPeak >= 0 ? "; all of Pen " + appSum / count + "% on average" : ""));
         peak = appPeak = -1;
         sum = appSum = 0;
         count = 0;

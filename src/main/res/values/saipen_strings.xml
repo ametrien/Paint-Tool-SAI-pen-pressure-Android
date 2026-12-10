@@ -9,7 +9,7 @@
     <string name="saipen_zip_found">Found a SAI archive. Unpack it to start SAI.</string>
     <string name="saipen_not_here">There is no SAI in this folder.\n\nBrushes and settings from a PC are not added here: once SAI is found, tap Brushes on the start screen.</string>
     <string name="saipen_no_path">This folder cannot be used. Choose a folder in the device storage.</string>
-    <string name="saipen_need_storage">SAI Pen needs access to files to find SAI.</string>
+    <string name="saipen_need_storage">Pen needs access to files to find SAI.</string>
     <string name="saipen_container_failed">Could not prepare Wine.</string>
     <string name="saipen_unzipping">Unpacking SAI</string>
     <string name="saipen_unzip_failed">Could not unpack the archive.</string>
@@ -33,25 +33,25 @@
     <string name="saipen_credits"><![CDATA[SAI Pen Pressure by ametrien<br/><a href="https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android">github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android</a><br/>GNU GPL 3. Built on Winlator (LGPL-2.1), Wine and Box64.]]></string>
     <string name="saipen_credits_plain">SAI Pen Pressure by ametrien, https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android. GNU GPL 3.</string>
     <string name="saipen_starting">Starting SAI</string>
-    <string name="saipen_menu">SAI Pen: licence and settings</string>
-    <string name="saipen_menu_confirm">SAI will close and unsaved work will be lost. Open the SAI Pen screen?</string>
+    <string name="saipen_menu">Pen: licence and settings</string>
+    <string name="saipen_menu_confirm">SAI will close and unsaved work will be lost. Open the Pen screen?</string>
     <string name="saipen_menu_hint">Menu: tap with four fingers, or the back gesture.</string>
     <string name="saipen_menu_hint_keyboard">Keyboard: %1$s.</string>
     <string name="saipen_gestures">Gestures</string>
-    <string name="saipen_gestures_text">These are the standard gestures; change them under Gestures (the pen\'s buttons under Pen) on this screen, or hold four fingers still over SAI. Every gesture as it is set now: More, About SAI Pen, on this screen.\n\nPen: draws, with pressure. The pen\'s side button held while touching: right click.\n\nOne finger: puts the cursor under it; a short tap clicks.\n\nTwo fingers: move them to scroll the canvas, spread or pinch them to zoom, turn them to rotate the canvas. A short tap: right click.\n\nThree fingers, a short tap: the keyboard, to type a file name. Held still for a moment: show or hide the on-screen keys.\n\nFour fingers, a short tap, or the back gesture from the screen edge: the menu, with the keyboard, \"SAI Pen: licence and settings\" and Exit. Held still for a moment: the gesture settings, right over SAI.\n\nClosing SAI with its cross brings you back to this screen.</string>
-    <string name="saipen_closing">SAI closed. Back to SAI Pen</string>
+    <string name="saipen_gestures_text">These are the standard gestures; change them under Gestures (the pen\'s buttons under Pen) on this screen, or hold four fingers still over SAI. Every gesture as it is set now: More, About Pen, on this screen.\n\nPen: draws, with pressure. The pen\'s side button held while touching: right click.\n\nOne finger: puts the cursor under it; a short tap clicks.\n\nTwo fingers: move them to scroll the canvas, spread or pinch them to zoom, turn them to rotate the canvas. A short tap: right click.\n\nThree fingers, a short tap: the keyboard, to type a file name. Held still for a moment: show or hide the on-screen keys.\n\nFour fingers, a short tap, or the back gesture from the screen edge: the menu, with the keyboard, \"Pen: licence and settings\" and Exit. Held still for a moment: the gesture settings, right over SAI.\n\nClosing SAI with its cross brings you back to this screen.</string>
+    <string name="saipen_closing">SAI closed. Back to Pen</string>
     <string name="saipen_licence_q_title">SAI licence</string>
-    <string name="saipen_licence_q_text">Without a licence SAI works as a trial: it does not save or open files.\n\nSAI Pen can look for the licence file (named sai….slc) in Downloads and in SAI\'s folder. It reads only that file and copies it into SAI\'s own folder inside this app; nothing is sent anywhere. Or choose the file yourself.</string>
+    <string name="saipen_licence_q_text">Without a licence SAI works as a trial: it does not save or open files.\n\nPen can look for the licence file (named sai….slc) in Downloads and in SAI\'s folder. It reads only that file and copies it into SAI\'s own folder inside this app; nothing is sent anywhere. Or choose the file yourself.</string>
     <string name="saipen_licence_q_pick">Choose the file</string>
     <string name="saipen_licence_q_site">SYSTEMAX site</string>
     <string name="saipen_licence_q_search">Look for it</string>
     <string name="saipen_licence_q_without">Without a licence</string>
     <string name="saipen_licence_none_found">No licence file (sai*.slc) in Downloads or SAI\'s folder. To get one: start SAI, menu Other, System ID, and download a certificate for that System ID on the SYSTEMAX site.</string>
     <string name="saipen_licence_found">Found the SAI licence %1$s in %2$s, and using it</string>
-    <string name="saipen_autostart">Start SAI right away when SAI Pen opens</string>
+    <string name="saipen_autostart">Start SAI right away when Pen opens</string>
     <string name="saipen_licence_q_later">Later</string>
     <string name="saipen_own_id_title">This device\'s System ID</string>
-    <string name="saipen_own_id_text">SAI on this device has its own System ID, so a licence certificate made for another computer or device does not work here. You do not buy SAI again:\n\n1. Start SAI and open Other, System ID.\n2. On the SYSTEMAX site enter your licence number, password and that System ID, and download the certificate (sai….slc).\n3. Leave it in Downloads: at the next start SAI Pen copies it into SAI by itself. It reads only that file; nothing is sent anywhere.\n\nSAI Pen reinstalled on this same device? The System ID stays the same: choose your earlier certificate with Choose the file.</string>
+    <string name="saipen_own_id_text">SAI on this device has its own System ID, so a licence certificate made for another computer or device does not work here. You do not buy SAI again:\n\n1. Start SAI and open Other, System ID.\n2. On the SYSTEMAX site enter your licence number, password and that System ID, and download the certificate (sai….slc).\n3. Leave it in Downloads: at the next start Pen copies it into SAI by itself. It reads only that file; nothing is sent anywhere.\n\nPen reinstalled on this same device? The System ID stays the same: choose your earlier certificate with Choose the file.</string>
     <string name="saipen_own_id_start">Start SAI</string>
     <string name="saipen_sharpness">SAI\'s screen sharpness. Higher is sharper, but slower and with smaller buttons.</string>
     <string name="saipen_sharpness_native">%1$d, the display\'s own</string>
@@ -59,15 +59,15 @@
     <string name="saipen_tip_keys">Tip: hold three fingers still for a moment to show or hide the on-screen keys.</string>
     <string name="saipen_tip_keyboard_any">Tip: to open the keyboard, and to close it again: %1$s.</string>
     <string name="saipen_tip_keys_any">Tip: to show or hide the on-screen keys: %1$s.</string>
-    <string name="saipen_tip_change_gestures">Did you know? Hold four fingers still over SAI, even in the middle of a drawing, to open SAI Pen\'s settings: what each gesture does, the on-screen keys and their buttons. Under Gestures you can also give another gesture this job.</string>
-    <string name="saipen_tip_change_gestures_also">Did you know? Hold four fingers still over SAI, even in the middle of a drawing, to open SAI Pen\'s settings: what each gesture does, the on-screen keys and their buttons. Right now %1$s opens them too.</string>
-    <string name="saipen_tip_settings">Did you know? Gestures, on-screen keys and pen pressure can be changed with the buttons on SAI Pen\'s screen (Gestures, Keys, Pen), before you start SAI.</string>
+    <string name="saipen_tip_change_gestures">Did you know? Hold four fingers still over SAI, even in the middle of a drawing, to open Pen\'s settings: what each gesture does, the on-screen keys and their buttons. Under Gestures you can also give another gesture this job.</string>
+    <string name="saipen_tip_change_gestures_also">Did you know? Hold four fingers still over SAI, even in the middle of a drawing, to open Pen\'s settings: what each gesture does, the on-screen keys and their buttons. Right now %1$s opens them too.</string>
+    <string name="saipen_tip_settings">Did you know? Gestures, on-screen keys and pen pressure can be changed with the buttons on Pen\'s screen (Gestures, Keys, Pen), before you start SAI.</string>
     <string name="saipen_tip_drives">Did you know? In SAI, F: is your drawings, G: the gallery, D: Download, E: the whole device, H:, I:, … SD cards and USB drives (usually open only). Don\'t save to C:.</string>
     <string name="saipen_starting_wine">SAI is starting, %1$d s</string>
     <string name="saipen_starting_wine_first">SAI is starting, %1$d s. The first start takes longer.</string>
     <string name="saipen_starting_drawing">SAI is drawing its window, %1$d s</string>
     <string name="saipen_find_title">Where is SAI?</string>
-    <string name="saipen_find_text">SAI Pen needs the folder that holds SAI (sai2.exe). It can find it for you:\n\n• it looks only at the names of folders and files in the tablet\'s shared storage (Downloads, Documents and the like), up to four folders deep;\n• it looks for sai2.exe and for SAI\'s zip, nothing else;\n• it does not open, copy or change your other files, and sends nothing anywhere;\n• the folder it finds is remembered, so it does not search again.\n\nOr choose the folder yourself.</string>
+    <string name="saipen_find_text">Pen needs the folder that holds SAI (sai2.exe). It can find it for you:\n\n• it looks only at the names of folders and files in the tablet\'s shared storage (Downloads, Documents and the like), up to four folders deep;\n• it looks for sai2.exe and for SAI\'s zip, nothing else;\n• it does not open, copy or change your other files, and sends nothing anywhere;\n• the folder it finds is remembered, so it does not search again.\n\nOr choose the folder yourself.</string>
     <string name="saipen_find_auto">Find it for me</string>
     <string name="saipen_find_manual">Choose the folder</string>
     <string name="saipen_timelapse">Record a timelapse</string>
@@ -109,14 +109,14 @@
     <string name="saipen_cores_off">Off</string>
     <string name="saipen_cores_drawing_what">The threads that draw get the fast cores. Menus and the rest of SAI stay as before.</string>
     <string name="saipen_one_core_title">One part of SAI is stuck</string>
-    <string name="saipen_one_core">For %1$d seconds one part of SAI has kept a whole core busy while the pen rested, and that is how SAI froze before. So SAI Pen now lets SAI use every core of this device until you close and start SAI again. Drawing may be a little slower, but SAI should keep answering.
+    <string name="saipen_one_core">For %1$d seconds one part of SAI has kept a whole core busy while the pen rested, and that is how SAI froze before. So Pen now lets SAI use every core of this device until you close and start SAI again. Drawing may be a little slower, but SAI should keep answering.
 
 Save your drawing now. If SAI was only saving or opening a big file, you can ignore this.</string>
     <string name="saipen_one_core_no_pin">For %1$d seconds one part of SAI has kept a whole core busy while the pen rested, and that is how SAI froze before. Save your drawing now, and close and start SAI again if it stays slow. If SAI was only saving or opening a big file, you can ignore this.</string>
     <string name="saipen_busy_still_title">SAI may stop answering soon</string>
     <string name="saipen_busy_still">SAI has used everything it can for %1$d seconds more, and there are no other cores left to give it. Save your drawing now and close SAI, then start it again.</string>
     <string name="saipen_busy_title">SAI is using every core it has</string>
-    <string name="saipen_busy_all_cores">For 10 seconds SAI has used all %1$d of the cores it may use, and a SAI that busy can stop answering. So SAI Pen now lets it use every core of this device, out of necessity. It may draw a little slower until it calms down.
+    <string name="saipen_busy_all_cores">For 10 seconds SAI has used all %1$d of the cores it may use, and a SAI that busy can stop answering. So Pen now lets it use every core of this device, out of necessity. It may draw a little slower until it calms down.
 
 Save your drawing now. Closing and starting SAI again brings back the fast cores.</string>
     <string name="saipen_busy_no_pin">For 10 seconds SAI has used all %1$d of the cores it may use, and a SAI that busy can stop answering. Save your drawing now, and close and start SAI again if it stays slow.</string>
@@ -132,7 +132,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_processors_fast">%1$d, this device\'s fast cores (recommended)</string>
     <string name="saipen_processors_all">All %1$d, SAI\'s own default</string>
     <string name="saipen_processors_all_recommended">All %1$d (recommended: this device has no slow cores)</string>
-    <string name="saipen_processors_what">SAI splits each stroke into one piece per core it sees. When it sees only the fast cores, every piece can run on a fast one. If SAI ever uses every core it can for 10 seconds in a row (both of 2, for example), it may have no room left to answer you. SAI Pen then lets it onto every core of the device until it calms down, so it can answer again.\n\nA change takes effect the next time SAI starts.</string>
+    <string name="saipen_processors_what">SAI splits each stroke into one piece per core it sees. When it sees only the fast cores, every piece can run on a fast one. If SAI ever uses every core it can for 10 seconds in a row (both of 2, for example), it may have no room left to answer you. Pen then lets it onto every core of the device until it calms down, so it can answer again.\n\nA change takes effect the next time SAI starts.</string>
     <string name="saipen_processors_cores">This device\'s %1$d cores by strength: %2$d fast (green), %3$d slower (yellow).</string>
     <string name="saipen_processors_cores_alike">This device\'s %1$d cores by strength: none is much slower.</string>
     <string name="saipen_processors_cores_pct">This device\'s %1$d cores by strength (the fastest is 100%%): %2$d fast (green), %3$d slower (yellow).</string>
@@ -141,13 +141,13 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_processors_percent">%1$d%%</string>
     <string name="saipen_processors_info_title">Cores SAI sees</string>
     <string name="saipen_processors_info_device">This device has %1$d fast cores and %2$d slower ones.</string>
-    <string name="saipen_processors_info_device_none">SAI Pen finds no slower cores on this device, so SAI can see all of them.</string>
-    <string name="saipen_processors_info_text">SAI splits every stroke into one piece per core it sees, and the stroke is done only when its slowest piece is. %1$s If SAI sees every core, some pieces run on the slow ones and the ink waits for them. If it sees only as many as the fast cores, Fast cores: Drawing puts every piece on a fast one.\n\nIn a test on a Galaxy Tab S6 Lite, SAI then needed about 30%% less of the processor for the same strokes, and the ink caught up with the pen sooner. Nothing changes in how SAI looks or draws.\n\nSAI has the same setting itself: in SAI, Other > Options > Environment, CPU Cores Assignment C and Number of CPU Cores Used. SAI Pen does it here so you don\'t have to. Use one or the other, not both: while a number is chosen here, leave SAI\'s own setting on A, its default. To use SAI\'s own setting instead, choose All here.\n\nA change takes effect the next time SAI starts.</string>
+    <string name="saipen_processors_info_device_none">Pen finds no slower cores on this device, so SAI can see all of them.</string>
+    <string name="saipen_processors_info_text">SAI splits every stroke into one piece per core it sees, and the stroke is done only when its slowest piece is. %1$s If SAI sees every core, some pieces run on the slow ones and the ink waits for them. If it sees only as many as the fast cores, Fast cores: Drawing puts every piece on a fast one.\n\nIn a test on a Galaxy Tab S6 Lite, SAI then needed about 30%% less of the processor for the same strokes, and the ink caught up with the pen sooner. Nothing changes in how SAI looks or draws.\n\nSAI has the same setting itself: in SAI, Other > Options > Environment, CPU Cores Assignment C and Number of CPU Cores Used. Pen does it here so you don\'t have to. Use one or the other, not both: while a number is chosen here, leave SAI\'s own setting on A, its default. To use SAI\'s own setting instead, choose All here.\n\nA change takes effect the next time SAI starts.</string>
 
     <!-- brushes and textures: SAI's settings folder on the device -->
     <string name="saipen_brushes_unknown">SAI\'s brushes and textures are counted here after SAI\'s first start.</string>
     <string name="saipen_brushes_info_title">SAI\'s brushes and settings</string>
-    <string name="saipen_brushes_info_text">SAI keeps everything in one folder named settings: your tools and presets, brush textures, paper textures, brush shapes and scatter shapes. On a PC it is in Documents > SYSTEMAX Software Development > SAIv2 > settings. SAI Pen keeps it in the same place on this device: Documents/SYSTEMAX Software Development/SAIv2/settings.\n\n• Bring my settings from a PC: the PC\'s whole settings folder replaces the one here, so SAI here has your tools, presets, textures and shapes. The current one is kept as a backup.\n\n• Add textures and brush shapes: one texture, a few pictures or a whole pack from the internet. They are added to what SAI has; nothing is replaced. Pictures in folders named like SAI\'s (brushtex, papertex…) go to the right place by themselves; for others SAI Pen asks what they are.\n\nTools and presets only come with the PC\'s settings.</string>
+    <string name="saipen_brushes_info_text">SAI keeps everything in one folder named settings: your tools and presets, brush textures, paper textures, brush shapes and scatter shapes. On a PC it is in Documents > SYSTEMAX Software Development > SAIv2 > settings. Pen keeps it in the same place on this device: Documents/SYSTEMAX Software Development/SAIv2/settings.\n\n• Bring my settings from a PC: the PC\'s whole settings folder replaces the one here, so SAI here has your tools, presets, textures and shapes. The current one is kept as a backup.\n\n• Add textures and brush shapes: one texture, a few pictures or a whole pack from the internet. They are added to what SAI has; nothing is replaced. Pictures in folders named like SAI\'s (brushtex, papertex…) go to the right place by themselves; for others Pen asks what they are.\n\nTools and presets only come with the PC\'s settings.</string>
     <string name="saipen_pc_settings">Bring my settings from a PC</string>
     <string name="saipen_pc_settings_short">Everything SAI had on the PC: tools, presets, brush and paper textures, brush and scatter shapes. It replaces what SAI has here; the current settings are kept as a backup.\n\nWhat to pick: a zip of the whole settings folder from the PC (Documents > SYSTEMAX Software Development > SAIv2 > settings).</string>
     <string name="saipen_add_pack">Add textures and brush shapes</string>
@@ -199,8 +199,8 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
         <item quantity="one">bak, %d folder</item>
         <item quantity="other">bak, %d folders</item>
     </plurals>
-    <string name="saipen_licence_info_title">SAI Pen is free, SAI is not</string>
-    <string name="saipen_licence_info_text">SAI Pen is free and open source: a fan project, made with love. It is not made by SYSTEMAX and does not include SAI.\n\nPaintTool SAI is SYSTEMAX\'s program. Without a licence it works as a trial: you can draw, but not save or open files. To save your drawings, buy a SAI licence from SYSTEMAX (one payment, no subscription). It also supports the people who make SAI, so that it keeps getting better.\n\nAlready have a licence for your PC? You don\'t buy it again: make a certificate for this device\'s System ID on systemax.jp (in SAI: Other, System ID).</string>
+    <string name="saipen_licence_info_title">Pen is free, SAI is not</string>
+    <string name="saipen_licence_info_text">Pen is free and open source: a fan project, made with love. It is not made by SYSTEMAX and does not include SAI.\n\nPaintTool SAI is SYSTEMAX\'s program. Without a licence it works as a trial: you can draw, but not save or open files. To save your drawings, buy a SAI licence from SYSTEMAX (one payment, no subscription). It also supports the people who make SAI, so that it keeps getting better.\n\nAlready have a licence for your PC? You don\'t buy it again: make a certificate for this device\'s System ID on systemax.jp (in SAI: Other, System ID).</string>
     <string name="saipen_brushes_replace_q">This is a whole SAI settings folder, from a PC or another device. Its tools, presets, brushes and textures replace the ones SAI has on this device.\n\nThe current ones are kept in Documents/SYSTEMAX Software Development/SAIv2, in a folder named %1$s.</string>
     <string name="saipen_brushes_replace">Replace</string>
     <string name="saipen_brushes_adding">Adding to SAI: %1$d of %2$d</string>
@@ -266,7 +266,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
         <item quantity="other">%d days</item>
     </plurals>
     <string name="saipen_timelapse_note">Saving the frames takes some of the device\'s work, so drawing may be a little slower while recording, most of all with \"after every stroke\".</string>
-    <string name="saipen_version">SAI Pen %1$s</string>
+    <string name="saipen_version">Pen %1$s</string>
     <string name="saipen_find_on_device">Find SAI on the device</string>
     <string name="saipen_change_sai">Change SAI…</string>
     <string name="saipen_pick_title">Which SAI to use?</string>
@@ -312,10 +312,10 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_language_device">As the device (%1$s)</string>
     <string name="saipen_font_off">Off (Wine\'s own, shows boxes)</string>
     <!-- the cheat sheet (CheatSheetDialog) -->
-    <string name="saipen_cheat_link">About SAI Pen: gestures and where your drawings go</string>
-    <string name="saipen_cheat_title">About SAI Pen</string>
+    <string name="saipen_cheat_link">About Pen: gestures and where your drawings go</string>
+    <string name="saipen_cheat_title">About Pen</string>
     <string name="saipen_cheat_done">Got it</string>
-    <string name="saipen_cheat_fan">SAI Pen is an unofficial fan project, made by a SAI fan out of love for it: a wrapper that runs PaintTool SAI Ver.2 on Android with pen pressure. Not made, endorsed or supported by SYSTEMAX. SAI belongs to SYSTEMAX.</string>
+    <string name="saipen_cheat_fan">Pen is an unofficial fan project, made by a SAI fan out of love for it: a wrapper that runs PaintTool SAI Ver.2 on Android with pen pressure. Not made, endorsed or supported by SYSTEMAX. SAI belongs to SYSTEMAX.</string>
     <string name="saipen_cheat_gestures">Gestures</string>
     <string name="saipen_cheat_pen">Pen</string>
     <string name="saipen_cheat_pen_does">Draws, with pressure</string>
@@ -324,31 +324,31 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_cheat_two">Two fingers</string>
     <string name="saipen_cheat_two_does">Move: scroll. Spread or pinch: zoom. Turn: rotate</string>
     <string name="saipen_cheat_four_tap">Four-finger tap</string>
-    <string name="saipen_cheat_four_tap_does">Menu: keyboard, \"SAI Pen: licence and settings\", Exit</string>
+    <string name="saipen_cheat_four_tap_does">Menu: keyboard, \"Pen: licence and settings\", Exit</string>
     <string name="saipen_cheat_four_hold">Four fingers held still</string>
     <string name="saipen_cheat_four_hold_does">Change what each gesture does</string>
-    <string name="saipen_cheat_gestures_note">To type, tap the box in SAI first, then open the keyboard; close it with Android\'s Back. Change the gestures any time: hold four fingers over SAI, or Gestures on SAI Pen\'s screen.</string>
+    <string name="saipen_cheat_gestures_note">To type, tap the box in SAI first, then open the keyboard; close it with Android\'s Back. Change the gestures any time: hold four fingers over SAI, or Gestures on Pen\'s screen.</string>
     <string name="saipen_cheat_files">Where your drawings go</string>
     <string name="saipen_cheat_files_f">F:\\ is Documents/SAI Drawings. Save here: it stays even if you uninstall the app.</string>
     <string name="saipen_cheat_files_g">G:\\ is your gallery (DCIM and Pictures), to open a photo or screenshot in SAI.</string>
     <string name="saipen_cheat_files_e">E:\\ is your whole device. D:\\ is Download. S:\\ is SAI\'s own folder.</string>
     <string name="saipen_cheat_files_c">C:\\ is only inside the app. Don\'t save here: your file manager can\'t see it, and uninstalling deletes it.</string>
-    <string name="saipen_cheat_files_auto">What SAI Pen does by itself:</string>
+    <string name="saipen_cheat_files_auto">What Pen does by itself:</string>
     <string name="saipen_cheat_files_copy">SAI\'s Save As starts on C:\\, so it is easy to save there by mistake. When you close SAI (and before it starts again), drawings in C:\\users\\xuser and its Desktop, Documents and Pictures are copied to Documents/SAI Drawings. The original stays, so SAI\'s Recent list still works, and nothing is overwritten: a taken name becomes \"name (2)\".</string>
     <string name="saipen_cheat_files_gallery">PNG and JPG pictures show up in the Gallery, album SAI Drawings. .sai2 files are in My Files only.</string>
     <string name="saipen_cheat_files_timelapse">Timelapse videos go to Documents/SAI Drawings/Timelapses, album Timelapses.</string>
     <string name="saipen_cheat_good">Good to know</string>
     <string name="saipen_cheat_licence">Without a licence, SAI runs but does not save. The SAI licence is bought on SYSTEMAX\'s official website: &lt;a href="https://www.systemax.jp/en/sai/"&gt;systemax.jp/en/sai&lt;/a&gt;.</string>
-    <string name="saipen_cheat_menu_closes">\"SAI Pen: licence and settings\" in the four-finger menu closes SAI: save your drawing first.</string>
+    <string name="saipen_cheat_menu_closes">\"Pen: licence and settings\" in the four-finger menu closes SAI: save your drawing first.</string>
     <string name="saipen_cheat_exit">SAI keeps your brush settings only when it is closed properly, with File > Exit.</string>
     <string name="saipen_cheat_scaling">Everything too small or too big? In SAI: Window > Scaling of User Interface.</string>
     <string name="saipen_cheat_speed">So that SAI doesn\'t lag</string>
     <string name="saipen_cheat_speed_ram">This device has %1$d GB of memory, so closing other apps matters even more.</string>
     <string name="saipen_cheat_speed_why">SAI is made for PCs. Here its code is translated while it runs, so it needs a lot of memory and a fast processor, most of all on a device that isn\'t one of the most powerful (under 8 GB of memory, a slower processor).</string>
-    <string name="saipen_cheat_speed_apps">While you draw, keep only SAI Pen open. Close the browser, games, videos and other drawing apps: they take memory, SAI slows down, and Android may even close SAI.</string>
+    <string name="saipen_cheat_speed_apps">While you draw, keep only Pen open. Close the browser, games, videos and other drawing apps: they take memory, SAI slows down, and Android may even close SAI.</string>
     <string name="saipen_cheat_speed_killed">If Android closes SAI, anything unsaved is lost and SAI forgets your brushes and layout. Save often.</string>
-    <string name="saipen_cheat_speed_slow">Still slow? Lower \"SAI\'s screen sharpness\" on SAI Pen\'s screen, use a smaller canvas and the plain round brush.</string>
-    <string name="saipen_air_actions">SAI Pen</string>
+    <string name="saipen_cheat_speed_slow">Still slow? Lower \"SAI\'s screen sharpness\" on Pen\'s screen, use a smaller canvas and the plain round brush.</string>
+    <string name="saipen_air_actions">Pen</string>
     <string name="saipen_air_undo">Undo</string>
     <string name="saipen_air_redo">Redo</string>
     <!-- the Drawings card and the Drawings window (DrawingsDialog) -->
@@ -418,14 +418,14 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_tl_has_drawing">has a drawing</string>
     <string name="saipen_tl_not_this">Not this drawing\'s timelapse?</string>
     <string name="saipen_tl_not_this_q">Unlink this timelapse from “%1$s”?</string>
-    <string name="saipen_tl_not_this_what">SAI Pen will not link the two again by itself. The timelapse stays in All timelapses, and you can link it to the right drawing under Without a file.</string>
+    <string name="saipen_tl_not_this_what">Pen will not link the two again by itself. The timelapse stays in All timelapses, and you can link it to the right drawing under Without a file.</string>
     <string name="saipen_tl_unlink">Unlink</string>
     <plurals name="saipen_lost_row">
         <item quantity="one">1 thing has no drawing file</item>
         <item quantity="other">%d things have no drawing file</item>
     </plurals>
     <string name="saipen_lost_title">Without a file</string>
-    <string name="saipen_lost_intro">These have time on them or a timelapse, but their drawing is not in Documents/SAI Drawings under that name any more: renamed, moved elsewhere, or deleted. Tell SAI Pen which file it is now, or forget it.</string>
+    <string name="saipen_lost_intro">These have time on them or a timelapse, but their drawing is not in Documents/SAI Drawings under that name any more: renamed, moved elsewhere, or deleted. Tell Pen which file it is now, or forget it.</string>
     <string name="saipen_lost_none">Everything has its drawing file.</string>
     <string name="saipen_lost_time">Time: %1$s</string>
     <string name="saipen_lost_timelapse">Timelapse: %1$s, last %2$s</string>
@@ -526,7 +526,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_pressure_start_wait_note">Only if every stroke starts with a grey dot the size of the brush: SAI took the pen\'s first touch for a mouse click. This happens on some tablets. Raise this a little at a time until the dots are gone. Each stroke then waits this long before it starts, so SAI knows a pen is coming, and nothing you draw meanwhile is lost. Leave it Off if your strokes start cleanly.</string>
     <string name="saipen_home_tap_page">Show a drawing before opening it</string>
     <string name="saipen_home_fade">Fade from Starting SAI into SAI when it is ready</string>
-    <string name="saipen_home_close_fade">Fade from SAI closed into SAI Pen\'s screen</string>
+    <string name="saipen_home_close_fade">Fade from SAI closed into Pen\'s screen</string>
     <string name="saipen_recovery_title">SAI\'s recovery data</string>
     <string name="saipen_recovery_value">%1$d · %2$d MB</string>
     <string name="saipen_recovery_none">None</string>
@@ -550,21 +550,21 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
 
     <!-- SAI did not close by itself last time (SaiEnded, SaiEndedNotice) -->
     <string name="saipen_ended_title">SAI didn\'t close by itself last time</string>
-    <string name="saipen_ended_low_memory">Android closed SAI Pen to free memory for other apps, while SAI was open.</string>
-    <string name="saipen_ended_background">Android ended SAI while SAI Pen was in the background, after you switched to another app.</string>
-    <string name="saipen_ended_swiped">SAI Pen was swiped away in the recent apps (or stopped in Settings) while SAI was open. Next time close SAI with its own red ✕ or File > Exit.</string>
+    <string name="saipen_ended_low_memory">Android closed Pen to free memory for other apps, while SAI was open.</string>
+    <string name="saipen_ended_background">Android ended SAI while Pen was in the background, after you switched to another app.</string>
+    <string name="saipen_ended_swiped">Pen was swiped away in the recent apps (or stopped in Settings) while SAI was open. Next time close SAI with its own red ✕ or File > Exit.</string>
     <string name="saipen_ended_sai_crashed">SAI itself stopped with an error while it was open (error code %1$s). Sorry! If it happens again, please tell me: More, Report a problem, on this screen, shows what to send.</string>
-    <string name="saipen_ended_crashed">SAI Pen stopped with an error while SAI was open. Sorry! If it happens again, please tell me: More, Report a problem, on this screen, shows what to send.</string>
-    <string name="saipen_ended_updated">A new SAI Pen was installed while SAI was open, and installing closes SAI at once. Next time, save your drawing and close SAI before you update.</string>
+    <string name="saipen_ended_crashed">Pen stopped with an error while SAI was open. Sorry! If it happens again, please tell me: More, Report a problem, on this screen, shows what to send.</string>
+    <string name="saipen_ended_updated">A new Pen was installed while SAI was open, and installing closes SAI at once. Next time, save your drawing and close SAI before you update.</string>
     <string name="saipen_ended_restarted">The device was turned off or restarted while SAI was open.</string>
-    <string name="saipen_ended_unknown">SAI Pen was closed while SAI was open, most likely by Android to free memory.</string>
+    <string name="saipen_ended_unknown">Pen was closed while SAI was open, most likely by Android to free memory.</string>
     <string name="saipen_ended_lost">What you hadn\'t saved in SAI is lost, and so are SAI\'s own settings changed since it started (new tools, the panel layout): SAI keeps them only when it closes itself.</string>
-    <string name="saipen_ended_battery_help">What helps: in Android\'s settings for SAI Pen, Battery: Unrestricted, and keep SAI Pen off the Sleeping apps lists. Close other apps before drawing. Save often.</string>
-    <string name="saipen_ended_open_app_settings">SAI Pen\'s settings</string>
+    <string name="saipen_ended_battery_help">What helps: in Android\'s settings for Pen, Battery: Unrestricted, and keep Pen off the Sleeping apps lists. Close other apps before drawing. Save often.</string>
+    <string name="saipen_ended_open_app_settings">Pen\'s settings</string>
 
     <!-- Report a problem (BugReport) -->
     <string name="saipen_report">Report a problem</string>
-    <string name="saipen_report_intro">Paste this with your report (on Reddit or GitHub): the device, SAI Pen\'s and SAI\'s settings and how fast SAI drew. No licence, System ID or file names are in it, and nothing is sent: it is only copied.</string>
+    <string name="saipen_report_intro">Paste this with your report (on Reddit or GitHub): the device, Pen\'s and SAI\'s settings and how fast SAI drew. No licence, System ID or file names are in it, and nothing is sent: it is only copied.</string>
     <string name="saipen_report_copy">Copy</string>
     <string name="saipen_report_copied">Copied. Paste it into your report.</string>
 
@@ -574,8 +574,8 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
          line: saipen_whats_new_pictures, item N = under line N (@null for
          none; fewer items than lines is fine). Pictures go in
          drawable-nodpi, EXIF stripped, private-guard checked. -->
-    <string name="saipen_whats_new_title">What\'s new in SAI Pen %1$s</string>
-    <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout SAI Pen\u201d on this screen.</string>
+    <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
+    <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
         <item>The pen draws again on drawing tablets with their own pen, such as the Huion Kamvas Slate 11, where it did nothing since 0.5.8. Typing Japanese, Chinese or Korean on a hardware keyboard: open typing with a three-finger tap first.</item>
         <item>SAI should no longer stay deaf to the pen and taps after it starts (seen after One UI updates). If it still happens, please send me the text from here: More, Report a problem, Copy. It now shows the order in which SAI started.</item>
@@ -615,19 +615,19 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_buy_licence_sub">On SYSTEMAX\'s site, the makers of SAI</string>
     <string name="saipen_tl_unnamed">Untitled drawing</string>
     <string name="saipen_support">Support the developer</string>
-    <string name="saipen_support_sub">SAI Pen is free and made by one person. If you like it, you can support it on Ko-fi.</string>
+    <string name="saipen_support_sub">Pen is free and made by one person. If you like it, you can support it on Ko-fi.</string>
     <string name="saipen_pad_input_hint">The tablet\'s keyboard is open. Switch its language there: with its globe key, or by swiping the space bar. Android lets no app switch it.</string>
     <string name="saipen_tile_drawings">Drawings</string>
     <string name="saipen_all_drawings_sub">Search, sort, see the time and the timelapse of each</string>
     <string name="saipen_cpu_meter_title">SAI\'s cores</string>
     <string name="saipen_map_cards">SD cards and USB drives: open from them, save to F:</string>
     <string name="saipen_map_c">Only inside the app: don\'t save here</string>
-    <string name="saipen_map_more">SD cards and USB drives get H:, I: and on, each one plugged in when SAI starts. SAI can open drawings from them, but on most tablets Android doesn\'t let it save there: save to F: and copy the file over afterwards.\n\nC: lives inside SAI Pen. Your file manager can\'t see it, the start screen and All drawings don\'t show what is there, and uninstalling SAI Pen deletes it. SAI\'s Save As starts on C:, so it is easy to save there by mistake: when SAI closes, drawings in C:\\users\\xuser and its Desktop, Documents and Pictures are copied to F: (Documents/SAI Drawings). Drawings anywhere else on C: are not.</string>
+    <string name="saipen_map_more">SD cards and USB drives get H:, I: and on, each one plugged in when SAI starts. SAI can open drawings from them, but on most tablets Android doesn\'t let it save there: save to F: and copy the file over afterwards.\n\nC: lives inside Pen. Your file manager can\'t see it, the start screen and All drawings don\'t show what is there, and uninstalling Pen deletes it. SAI\'s Save As starts on C:, so it is easy to save there by mistake: when SAI closes, drawings in C:\\users\\xuser and its Desktop, Documents and Pictures are copied to F: (Documents/SAI Drawings). Drawings anywhere else on C: are not.</string>
 
     <!-- the Language page: three rows, each opens a short list (AppLanguage, SaiLanguage, FontLink) -->
-    <string name="saipen_lang_app_title">SAI Pen</string>
+    <string name="saipen_lang_app_title">Pen</string>
     <string name="saipen_lang_app_sub">This app: its screens, and its keys over SAI</string>
-    <string name="saipen_lang_app_pick">SAI Pen\'s language</string>
+    <string name="saipen_lang_app_pick">Pen\'s language</string>
     <string name="saipen_lang_sai_title">SAI Ver.2 by Systemax</string>
     <string name="saipen_lang_sai_sub">The drawing program: its menus and windows</string>
     <string name="saipen_lang_sai_pick">Language of SAI Ver.2 by Systemax</string>

@@ -94,7 +94,7 @@
 
     <!-- pictures for recaps (PictureDiary): only after a yes -->
     <string name="saipen_recap_pics_q">まとめに絵の画像を使いますか？</string>
-    <string name="saipen_recap_pics_body">毎年1月1日に1年のまとめが届きます。「統計」からいつでもまとめを作ることもできます。\n\nSAI Pen は、描いた絵ごとに小さな画像を保存することもできます。ファイルを移動したり削除したりしても、まとめにその絵を表示できます。保存しない場合も、ファイルが残っている絵はまとめに表示されます。\n\n画像はこの端末の SAI Pen 専用フォルダーにだけ保存されます。どこにもアップロード・送信されません。\n\n「統計 › まとめ」でいつでも変更でき、オフにすると画像は削除されます。</string>
+    <string name="saipen_recap_pics_body">毎年1月1日に1年のまとめが届きます。「統計」からいつでもまとめを作ることもできます。\n\nPen は、描いた絵ごとに小さな画像を保存することもできます。ファイルを移動したり削除したりしても、まとめにその絵を表示できます。保存しない場合も、ファイルが残っている絵はまとめに表示されます。\n\n画像はこの端末の Pen 専用フォルダーにだけ保存されます。どこにもアップロード・送信されません。\n\n「統計 › まとめ」でいつでも変更でき、オフにすると画像は削除されます。</string>
     <string name="saipen_recap_pics_yes">画像を保存する</string>
     <string name="saipen_recap_pics_no">保存しない</string>
     <string name="saipen_recap_pics_switch">まとめ用に小さな画像を保存</string>
@@ -117,7 +117,7 @@
     <string name="saipen_recap_thin">%1$d年は、まとめを作るほど描いていません</string>
     <string name="saipen_recap_thin_drew">描いた時間: %1$s</string>
     <string name="saipen_recap_thin_hint">「統計 › 今すぐまとめる」で、好きな期間のまとめを作れます。</string>
-    <string name="saipen_recap_brand">SAI Pen by ametrien（GitHub）</string>
+    <string name="saipen_recap_brand">Pen by ametrien（GitHub）</string>
     <plurals name="saipen_recap_hide_n">
         <item quantity="other">%d 枚を非表示</item>
     </plurals>

@@ -20,7 +20,7 @@
     <string name="saipen_gestures_pinch_reverse_note">SAI で「マウスホイールでのビューの拡大と縮小の向きを逆にする」をオンにしている場合はオンにしてください。SAI はピンチも逆にしてしまいます。</string>
     <string name="saipen_gestures_edge_note">端からのスワイプは各辺の中央部分で使えます。それ以外は Android の「戻る」ジェスチャー用です。</string>
     <string name="saipen_gestures_air_note">空中でのボタン：タブレット独自のペンメニューが開く場合は、タブレットのペン設定でそれをオフにしてください。</string>
-    <string name="saipen_gestures_bluetooth_note">Bluetooth とエアアクションに対応した S ペンのみ（Samsung の S ペン設定に表示されます。例えば Galaxy S24 Ultra のペンは対応しています）。カーソルが追従しないくらい画面から離して、ボタンを1回押すと元に戻す、2回押すとやり直しです。設定 → 便利な機能 → S ペン → エアアクション →「アプリのアクション」で SAI Pen をオンにしてください（Samsung の初期設定ではオフです）。画面の近くでは、ボタンはこのページで選んだ動作をします。</string>
+    <string name="saipen_gestures_bluetooth_note">Bluetooth とエアアクションに対応した S ペンのみ（Samsung の S ペン設定に表示されます。例えば Galaxy S24 Ultra のペンは対応しています）。カーソルが追従しないくらい画面から離して、ボタンを1回押すと元に戻す、2回押すとやり直しです。設定 → 便利な機能 → S ペン → エアアクション →「アプリのアクション」で Pen をオンにしてください（Samsung の初期設定ではオフです）。画面の近くでは、ボタンはこのページで選んだ動作をします。</string>
     <!-- 入力 -->
     <string name="saipen_gesture_two_tap">2本指タップ</string>
     <string name="saipen_gesture_two_double_tap">2本指ダブルタップ</string>
@@ -64,9 +64,9 @@
     <string name="saipen_action_left">左クリック</string>
     <string name="saipen_action_right">右クリック（色を拾う）</string>
     <string name="saipen_action_keyboard">タブレットのキーボード</string>
-    <string name="saipen_action_pad_keyboard">SAI Pen のキーボードを表示／非表示</string>
+    <string name="saipen_action_pad_keyboard">Pen のキーボードを表示／非表示</string>
     <string name="saipen_action_bring_back">SAI を全画面に戻す</string>
-    <string name="saipen_action_settings">SAI Pen の設定を開く（4本指長押しと同じ）</string>
+    <string name="saipen_action_settings">Pen の設定を開く（4本指長押しと同じ）</string>
     <string name="saipen_action_pen_panel">筆圧パネルを表示／非表示</string>
     <string name="saipen_action_keys">画面上のキーを表示／非表示</string>
     <string name="saipen_action_menu">メニュー</string>

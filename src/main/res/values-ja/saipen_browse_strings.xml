@@ -14,7 +14,7 @@
     <string name="saipen_try_scatter">ペンで描いてみてください：これらの形が初期値（間隔、散布、数、サイズ、角度と色のゆらぎ）でストロークに沿って散らばります。ペンの傾きは読み取らないので、ここでは「ペンの向き」はストロークの向きに従います。SAI に近いですが、完全に同じではありません。</string>
     <string name="saipen_sample_paper_texture">紙全体に見える用紙の質感です。SAI ではこのテクスチャを持つレイヤーの塗った部分に現れます。下で試してみてください。</string>
 
-    <string name="saipen_colours_intro">これは SAI の設定フォルダにある SAI 自身の色ファイルです。描いている間に SAI が自分で書き込み、起動時に読み込みます。SAI Pen は表示するだけです。このページから SAI に何かが入ることはなく、ここで変更されることもありません。</string>
+    <string name="saipen_colours_intro">これは SAI の設定フォルダにある SAI 自身の色ファイルです。描いている間に SAI が自分で書き込み、起動時に読み込みます。Pen は表示するだけです。このページから SAI に何かが入ることはなく、ここで変更されることもありません。</string>
     <string name="saipen_colours_recent_about">最後に使った色、新しい順：SAI のカラーパネルにある履歴の列です。SAI が自動で追加します（ファイル colhis.saichis）。</string>
     <string name="saipen_colours_swatches_about">SAI のスウォッチパネルに保存している色（swatch フォルダ）。SAI で保存し、PC から設定を持ってくると一緒に入ります。</string>
     <string name="saipen_colours_swatch_empty">%1$s · 空：SAI がこのセットを作りましたが、まだ色が保存されていません。</string>
@@ -27,7 +27,7 @@
     <string name="saipen_scratch_none">まだありません。SAI が最初の起動時に作ります。</string>
     <string name="saipen_scratch_empty">まだ何も描かれていません。SAI のスクラッチパッドに描くと、ここに保存されます。</string>
     <string name="saipen_scratch_drawn">何か描かれていますが、ここでは表示できません。普通の絵と違ってスクラッチパッドには小さなプレビュー画像がなく、レイヤーは SAI 独自の形式（中身は不明）で保存されています。見るには SAI を開いてください。</string>
-    <string name="saipen_scratch_unreadable">このファイルは SAI Pen が知っている形になっていないので、何も表示できません。SAI 自身は読み込めます。</string>
+    <string name="saipen_scratch_unreadable">このファイルは Pen が知っている形になっていないので、何も表示できません。SAI 自身は読み込めます。</string>
     <string name="saipen_scratch_layers">レイヤー</string>
     <string name="saipen_scratch_file">ファイル</string>
     <string name="saipen_scratch_changed">更新</string>
@@ -125,9 +125,9 @@
     <string name="saipen_bd_sai_backups_about">SAI は一覧を保存するとき、ここに古いコピーを残します。</string>
     <string name="saipen_bd_before_imports">取り込み前</string>
     <string name="saipen_bd_before_imports_none">まだありません。PC から設定を持ってくると作られます</string>
-    <string name="saipen_bd_before_imports_sub">SAI Pen が SAIv2 に保存 · %1$d</string>
+    <string name="saipen_bd_before_imports_sub">Pen が SAIv2 に保存 · %1$d</string>
     <string name="saipen_bd_before_imports_about">PC から取り込むたびに、その前の設定を設定フォルダの隣に残しています。</string>
-    <string name="saipen_bd_backups_text">%1$s SAI Pen は表示するだけで、ここから元に戻すことはありません。</string>
+    <string name="saipen_bd_backups_text">%1$s Pen は表示するだけで、ここから元に戻すことはありません。</string>
     <string name="saipen_bd_every_file_button">フォルダ内のすべてのファイルを表示</string>
     <string name="saipen_bd_starting_values">初期値</string>
     <plurals name="saipen_bd_files_n">
@@ -164,7 +164,7 @@
     <!-- 統計ウィンドウ (StatisticsDialog) -->
     <string name="saipen_st_title">統計</string>
     <string name="saipen_st_intro">SAI が前面にある間を数えます。録画しているかどうかは関係ありません。</string>
-    <string name="saipen_st_intro_drawing">この絵だけ：SAI Pen 0.5.0 以降、SAI がこの絵を表示していた時間を数えています。</string>
+    <string name="saipen_st_intro_drawing">この絵だけ：Pen 0.5.0 以降、SAI がこの絵を表示していた時間を数えています。</string>
     <string name="saipen_st_week">週</string>
     <string name="saipen_st_month">月</string>
     <string name="saipen_st_year">年</string>
