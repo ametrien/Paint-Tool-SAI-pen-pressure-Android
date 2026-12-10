@@ -50,6 +50,8 @@ public final class SaiPenRequests {
      */
     public static void bringBackSai(WinHandler h) {
         send(h, BRING_BACK_SAI);
+        /* and active, if Wine left it without the foreground (SaiWake, #14, #18) */
+        com.winlator.saipen.SaiWake.later("Bring SAI back", 500, com.winlator.saipen.SpeedSession::note);
     }
 
     /** The same for this SAI session's winhandler.exe (gestures). */

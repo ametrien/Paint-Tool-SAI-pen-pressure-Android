@@ -30,6 +30,8 @@ public final class DesktopWatch {
 
     private final SharedPreferences prefs;
     private final Context context;
+    /** for SaiWake; null if not started from Winlator's display activity */
+    private final com.winlator.xserver.XServer xServer;
     private final long startMs = SystemClock.uptimeMillis();
     private final String stamp = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ROOT).format(new Date());
     private final List<String> parts = new ArrayList<>();
@@ -39,6 +41,8 @@ public final class DesktopWatch {
     public DesktopWatch(Context context) {
         prefs = PreferenceManager.getDefaultSharedPreferences(context);
         this.context = context.getApplicationContext();
+        xServer = context instanceof com.winlator.XServerDisplayActivity
+            ? ((com.winlator.XServerDisplayActivity) context).getXServer() : null;
     }
 
     /** Winlator's desktop rule (XServerDisplayActivity): an explorer.exe window shown for the first time. */
@@ -50,6 +54,8 @@ public final class DesktopWatch {
         /* Wine's taskbar and tray are explorer.exe windows too: only the
          * first one is noted, the others only if they had SAI's windows */
         if (first || r.kept > 0) note(DesktopInput.desktopText(after, r));
+        /* shown after SAI's window: it may have taken the foreground from SAI (SaiWake) */
+        if (saiSeen && xServer != null) SaiWake.later("1 s after a window of Wine's desktop came after SAI's", 1000, this::noteFromElsewhere);
     }
 
     /** Any window shown: the first time it is SAI's main window, the order is noted. */
@@ -61,6 +67,13 @@ public final class DesktopWatch {
         note(DesktopInput.saiText(SystemClock.uptimeMillis() - startMs, insideDesktop(window), desktopAfterMs));
         /* the speed log: what SAI and the app run on at the start (AppSwitch, #19) */
         AppSwitch.noteSoon(context, "a second after SAI's window came");
+        /* SAI with a licence goes straight to this window, and if nothing
+         * makes it active it eats every click (SaiWake, #14, #18). What was
+         * done goes into the start order, so Report a problem shows it. */
+        if (xServer != null) {
+            SaiWake.saiShown(xServer, window);
+            SaiWake.later("3 s after SAI's window", 3000, this::noteFromElsewhere, 5000);
+        }
     }
 
     private static boolean insideDesktop(Window window) {
@@ -68,6 +81,11 @@ public final class DesktopWatch {
             if (w.isDesktopWindow()) return true;
         }
         return false;
+    }
+
+    /** note() from another thread (SaiWake's) */
+    private synchronized void noteFromElsewhere(String text) {
+        note(text);
     }
 
     private void note(String text) {
