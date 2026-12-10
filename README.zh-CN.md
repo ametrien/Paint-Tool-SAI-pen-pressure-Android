@@ -524,7 +524,8 @@ Pen 告诉它做什么，它会：
 **APK 里两个 Windows 文件的源码：**
 
 - `winhandler.exe`：本仓库的 [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler)。每次构建都由这些代码编译而成。
-- 为 SAI 提供压感的 `wintab32.dll`：本项目 Mac 版的 [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src)。每个版本里 DLL 的确切源码也在该版本的 `sources.tar` 里。
+- `wintab32.dll`，本项目的核心。Android 上的 Wine 本身拿不到笔的压感，没有这个 DLL，SAI 画的每条线都是同样的力度。
+  源码：本项目 Mac 版的 [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src)。每个版本里 DLL 的确切源码也在该版本的 `sources.tar` 里。
 
 **您的 APK 是真的吗？** 请只从 [Releases](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases) 下载。它的签名证书（SHA-256）是：
 

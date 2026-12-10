@@ -625,7 +625,8 @@ Winlator, на основе которого сделан Pen, кладёт св
 **Исходный код обоих файлов Windows в APK:**
 
 - `winhandler.exe`: [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler) в этом репозитории. Он собирается из этого кода при каждой сборке.
-- `wintab32.dll`, который даёт SAI нажим пера: [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src) в версии этого проекта для Mac.
+- `wintab32.dll`, сердце проекта. Сам по себе Wine на Android нажима пера не получает, и без этой DLL
+  SAI рисовал бы каждую линию с одной силой. Её код: [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src) в версии этого проекта для Mac.
   Точный код DLL каждого выпуска есть и в `sources.tar` этого выпуска.
 
 **Ваш APK настоящий?** Скачивайте его только со страницы [Releases](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases). Его сертификат подписи

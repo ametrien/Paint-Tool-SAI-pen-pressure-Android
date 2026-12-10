@@ -584,7 +584,8 @@ Winlator は、ソースが公開されていない `winhandler.exe` を同梱�
 **APK 内の 2 つの Windows ファイルのソース：**
 
 - `winhandler.exe`：このリポジトリの [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler)。ビルドのたびにこのコードからコンパイルされます。
-- SAI に筆圧を伝える `wintab32.dll`：このプロジェクトの Mac 版の [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src)。各リリースの DLL の
+- `wintab32.dll`、このプロジェクトの中心です。Android 上の Wine はそのままでは筆圧を受け取れないため、この DLL がないと
+  SAI はどの線も同じ強さで描きます。ソース：このプロジェクトの Mac 版の [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src)。各リリースの DLL の
   正確なソースは、そのリリースの `sources.tar` にも入っています。
 
 **お手元の APK は本物ですか？** [Releases](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases) からだけダウンロードしてください。署名証明書
