@@ -4,13 +4,31 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.TemporaryFolder;
 
 public class SaiWakeTest {
+    @Rule
+    public TemporaryFolder tmp = new TemporaryFolder();
+
+    @Test
+    public void wakeLogLastLines() throws IOException {
+        File f = tmp.newFile("wt_wakelog.txt");
+        Files.write(f.toPath(), "[1] a\r\n[2] b\n\n[3] c\n".getBytes(StandardCharsets.UTF_8));
+        assertEquals(Arrays.asList("[2] b", "[3] c"), SaiWake.lastLines(f, 2));
+        assertEquals(Arrays.asList("[1] a", "[2] b", "[3] c"), SaiWake.lastLines(f, 12));
+        assertTrue(SaiWake.lastLines(new File(tmp.getRoot(), "none.txt"), 12).isEmpty());
+    }
+
     /** A fake X window: its class, whether it is shown, its children. */
     private static final class W implements SaiWake.Node {
         final String cls;

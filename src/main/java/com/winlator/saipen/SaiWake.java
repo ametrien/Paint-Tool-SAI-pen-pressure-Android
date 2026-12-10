@@ -102,6 +102,25 @@ public final class SaiWake {
         return "K w" + Long.toString(nowMs, 36) + Long.toString(count, 36);
     }
 
+    /** The DLL's own wake log, C:\\wt_wakelog.txt (it notes the window that had
+     *  the foreground before each wake: SAI's, or another, as when it was
+     *  inactive). For Report a problem. */
+    public static final String WAKE_LOG = ".wine/drive_c/wt_wakelog.txt";
+
+    /** The last `n` lines of a file, oldest first; none if it cannot be read. */
+    public static List<String> lastLines(java.io.File f, int n) {
+        List<String> out = new ArrayList<>();
+        try {
+            for (String l : new String(java.nio.file.Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8).split("\n")) {
+                if (!l.trim().isEmpty()) out.add(l.trim());
+            }
+        }
+        catch (java.io.IOException | RuntimeException e) {
+            return new ArrayList<>();
+        }
+        return new ArrayList<>(out.subList(Math.max(0, out.size() - n), out.size()));
+    }
+
     static String words(State s, boolean sent) {
         switch (s) {
             case READY: return sent ? "SAI made active" : "SAI not made active (not sent)";
