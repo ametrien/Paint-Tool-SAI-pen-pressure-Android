@@ -1502,7 +1502,7 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 
 - **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（慢速线条会抖动，原因是平板自带的笔，不是 SAI）
-- **Lenovo:** Legion Tab Gen 3, Yoga Tab Plus Gen 2
+- **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX（还没有关于笔的反馈）
 - **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
@@ -1510,7 +1510,7 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad
 
-SAI 能在以上所有设备上运行（共 25 个型号，下表按厂商排序），除 NEC LAVIE Tab EX 外都能带笔压绘画：那份反馈里还没有提到笔。
+SAI 能在以上所有设备上运行（共 26 个型号，下表按厂商排序），除 NEC LAVIE Tab EX 外都能带笔压绘画：那份反馈里还没有提到笔。
 
 | 设备和笔 | Android | SAI 版本 | 结果 | 反馈 |
 |---|---|---|---|---|
@@ -1519,6 +1519,7 @@ SAI 能在以上所有设备上运行（共 25 个型号，下表按厂商排序
 | Huion Kamvas Pad 12, Huion 笔 |  |  | 目前运行稳定，笔压完美。这是一款还没有任何反馈的新平板，用户抱着试试看的心态装上，结果直接就能用 | [1](https://x.com/rin5sao2/status/2126494673028124926) |
 | Huion Kamvas Slate 11 |  |  | 能用，有一些输入延迟。Pen 自己找到了下载好的 SAI，用户自己的笔刷也顺利添加。慢速线条抖动很明显：用户说这是平板本身和它的笔的问题，不是 SAI | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4pkpibg3cz/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tfkrglkouf6/) |
 | Lenovo Legion Tab Gen 3, Lenovo Precision Pen 2（主动笔） |  |  | 能用，目前没有问题。同一个授权在两台 Lenovo 平板上都能用；电脑上的纹理文件很容易添加 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
+| Lenovo Yoga Tab (TB710FU) |  |  | 能用。A4 画布上滚动等操作响应较慢，防手掌误触也还不够好。用户觉得为 Android 优化的 Clip Studio Paint 更强 | [1](https://x.com/tikasitu/status/2129894175982440488), [2](https://x.com/tikasitu/status/2130238731311599838) |
 | Lenovo Yoga Tab Plus Gen 2, Lenovo Precision Pen 3（主动笔） |  |  | 能用，目前没有问题（与 Legion Tab Gen 3 是同一位用户） | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | NEC LAVIE Tab EX |  |  | SAI 2 能运行，许可证也激活成功了。反馈里还没有提到笔和压感 | [1](https://x.com/kagamin/status/2130462039604900183) |
 | Samsung Galaxy Tab S6 Lite (2022), SM-P613, S Pen | 14 | Alpha.2026.10.19 | 笔、笔压、手势、带授权保存、延时视频：都正常。能用，但感觉有点慢（Snapdragon 720G，4 GB） | 作者本人 |

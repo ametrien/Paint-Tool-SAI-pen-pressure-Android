@@ -1630,7 +1630,7 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 
 - **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11 (медленные линии дрожат из-за собственного пера планшета, а не из-за SAI)
-- **Lenovo:** Legion Tab Gen 3, Yoga Tab Plus Gen 2
+- **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX (про перо пока не сообщали)
 - **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
@@ -1638,7 +1638,7 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad
 
-SAI работает на всех этих устройствах (25 моделей, ниже по производителям) и рисует с нажимом на всех, кроме NEC LAVIE Tab EX: про перо в том отзыве пока ничего нет.
+SAI работает на всех этих устройствах (26 моделей, ниже по производителям) и рисует с нажимом на всех, кроме NEC LAVIE Tab EX: про перо в том отзыве пока ничего нет.
 
 | Устройство и перо | Android | Сборка SAI | Результат | Отзывы |
 |---|---|---|---|---|
@@ -1647,6 +1647,7 @@ SAI работает на всех этих устройствах (25 моде�
 | Huion Kamvas Pad 12, перо Huion |  |  | пока работает стабильно, нажим пера работает отлично. Планшет новый, отзывов о нём ещё не было, поэтому пользователь рискнул, и всё просто заработало | [1](https://x.com/rin5sao2/status/2126494673028124926) |
 | Huion Kamvas Slate 11 |  |  | работает, с небольшой задержкой ввода. Pen сам нашёл скачанный SAI, свои кисти пользователь добавил без проблем. Медленные линии сильно дрожат: по словам пользователя, дело в самом планшете и его пере, а не в SAI | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4pkpibg3cz/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tfkrglkouf6/) |
 | Lenovo Legion Tab Gen 3, Lenovo Precision Pen 2 (активное) |  |  | работает, проблем пока нет. Одна и та же лицензия работает на обоих планшетах Lenovo; файлы текстур с ПК добавились легко | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
+| Lenovo Yoga Tab (TB710FU) |  |  | работает. На холсте A4 прокрутка отзывается медленно, и защита от ладони могла бы быть лучше. Clip Studio Paint, сделанный для Android, пользователю кажется сильнее | [1](https://x.com/tikasitu/status/2129894175982440488), [2](https://x.com/tikasitu/status/2130238731311599838) |
 | Lenovo Yoga Tab Plus Gen 2, Lenovo Precision Pen 3 (активное) |  |  | работает, проблем пока нет (тот же пользователь, что и с Legion Tab Gen 3) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | NEC LAVIE Tab EX |  |  | SAI 2 запускается, лицензия активировалась. Про перо и нажим в отзыве пока ничего нет | [1](https://x.com/kagamin/status/2130462039604900183) |
 | Samsung Galaxy Tab S6 Lite (2022), SM-P613, S Pen | 14 | Alpha.2026.10.19 | перо, нажим, жесты, сохранение с лицензией, таймлапс: работают. Работает, но немного медленно (Snapdragon 720G, 4 ГБ) | от автора |
