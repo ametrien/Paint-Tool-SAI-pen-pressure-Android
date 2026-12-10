@@ -320,7 +320,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.7.0</summary>
+> <summary>What's new, 0.4.19 to 0.7.1</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -449,6 +449,12 @@ is Winlator (Wine and Box64), which runs SAI.
 >   and every button with those keys shows it, in every group; the buttons show the keys, the
 >   names or both, switched with Aa on the open keys. Hold a button to repeat it, symbols for
 >   names, small, medium or large keys, and groups as a row or a column.
+> - **0.7.1:** The app is renamed to just **Pen** (formerly SAI Pen). Bug fixes only, no new
+>   features: the pen draws again on drawing tablets with their own pen (Huion Kamvas Slate 11,
+>   [#16](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/16)), and SAI should
+>   no longer stay deaf to the pen and taps after it starts
+>   ([#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14)). An opt-in
+>   Stroke start wait for tablets whose strokes start with a dot, and more detail in Report a problem.
 >
 > </details>
 

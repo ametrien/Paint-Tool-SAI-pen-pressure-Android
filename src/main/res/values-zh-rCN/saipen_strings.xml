@@ -545,6 +545,7 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
+        <item>应用改名为 Pen（原名 SAI Pen）。这个版本只修复问题，没有新功能。</item>
         <item>在带有自己笔的数位屏上（例如 Huion Kamvas Slate 11），从 0.5.8 起没有反应的笔现在又能画了。用外接键盘输入中文、日文或韩文时，请先用三指轻点打开输入。</item>
         <item>SAI 启动后应该不会再对笔和点击没有反应（曾在 One UI 更新后出现）。如果还是发生了，请把这里“更多”>“报告问题”>“复制”的文字发给我。现在里面也会显示 SAI 启动的顺序。</item>
         <item>如果每一笔开头都有一个与笔刷同样大小的灰点：笔 → 笔压 → 更多 → 笔画开始等待。一点一点调高，直到灰点消失。</item>

@@ -577,6 +577,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
+        <item>The app is renamed to just Pen (formerly SAI Pen). This version only fixes problems, it adds no new features.</item>
         <item>The pen draws again on drawing tablets with their own pen, such as the Huion Kamvas Slate 11, where it did nothing since 0.5.8. Typing Japanese, Chinese or Korean on a hardware keyboard: open typing with a three-finger tap first.</item>
         <item>SAI should no longer stay deaf to the pen and taps after it starts (seen after One UI updates). If it still happens, please send me the text from here: More, Report a problem, Copy. It now shows the order in which SAI started.</item>
         <item>If every stroke starts with a grey dot the size of the brush: Pen → Pen pressure → More → Stroke start wait. Raise it a little at a time until the dots are gone.</item>
