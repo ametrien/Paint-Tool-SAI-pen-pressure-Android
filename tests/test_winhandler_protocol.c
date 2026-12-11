@@ -437,6 +437,35 @@ static void test_layout(void)
     CHECK(!moves(WH_WIN_OTHER, 0, 0, 2400, 1500, 0, 0, &on, o), "a dialog bigger than the tablet, at 0,0: no endless move");
 }
 
+static void test_hidden_question(void)
+{
+    /* front first: what the author's tablet had, 2026-12-11 */
+    struct wh_top seen[] = { { 1, 0, 0 }, { 0, 1, 1 }, { 0, 1, 0 } };   /* main (disabled), "Aborted Works", tray */
+    CHECK(wh_hidden_question(seen, 3, 0) == 1, "question behind SAI's disabled window: brought to the front");
+    CHECK(wh_hidden_question(seen, 3, 1) == 1, "question behind, Bring SAI back: the same one");
+    struct wh_top fine[] = { { 0, 1, 1 }, { 1, 0, 0 } };
+    CHECK(wh_hidden_question(fine, 2, 0) == -1, "question in front already: left alone");
+    CHECK(wh_hidden_question(fine, 2, 1) == 0, "question in front, Bring SAI back: given the focus");
+    struct wh_top enabled[] = { { 1, 1, 0 }, { 0, 1, 1 } };
+    CHECK(wh_hidden_question(enabled, 2, 0) == -1, "SAI's window enabled (no question open): nothing, even with a window behind");
+    CHECK(wh_hidden_question(enabled, 2, 1) == -1, "SAI's window enabled, Bring SAI back: nothing more");
+    struct wh_top hidden_tool[] = { { 1, 0, 0 }, { 0, 0, 1 }, { 0, 1, 0 } };
+    CHECK(wh_hidden_question(hidden_tool, 3, 1) == -1, "behind it only a disabled owned window and an unowned one: nothing");
+    struct wh_top nested[] = { { 0, 0, 1 }, { 1, 0, 0 }, { 0, 1, 1 } };
+    CHECK(wh_hidden_question(nested, 3, 0) == 2, "a question's question behind (the first one disabled in front): that one");
+    struct wh_top two[] = { { 1, 0, 0 }, { 0, 1, 1 }, { 0, 1, 1 } };
+    CHECK(wh_hidden_question(two, 3, 0) == 1, "two behind: the frontmost");
+    struct wh_top none[] = { { 0, 1, 1 } };
+    CHECK(wh_hidden_question(none, 1, 1) == -1 && wh_hidden_question(none, 0, 1) == -1, "no SAI window in the list: nothing");
+
+    int32_t o[2], in[4] = { 700, 524, 600, 151 }, right[4] = { 1766, 524, 600, 151 }, left[4] = { -50, -9, 600, 151 },
+            big[4] = { 100, 100, 2400, 1500 };
+    CHECK(!wh_into_screen(in, 2000, 1200, o), "question on the screen: stays");
+    CHECK(wh_into_screen(right, 2000, 1200, o) && o[0] == 1400 && o[1] == 524, "question past the right edge: moved in");
+    CHECK(wh_into_screen(left, 2000, 1200, o) && o[0] == 0 && o[1] == 0, "question past the left and top: moved in");
+    CHECK(wh_into_screen(big, 2000, 1200, o) && o[0] == 0 && o[1] == 0, "question bigger than the screen: its top left shown");
+}
+
 int main(void)
 {
     test_layout();
@@ -451,6 +480,7 @@ int main(void)
     test_maximize();
     test_bring_back_sai();
     test_close_sai();
+    test_hidden_question();
     test_restore_sai();
     test_program_exit();
     test_type_text();
