@@ -16,7 +16,7 @@ index 5a2f248..8696ec3 100644
 -        versionCode 33
 -        versionName "11.2"
 +        versionCode 80
-+        versionName "0.7.2-pretest2"
++        versionName "0.7.2-pretest2-tv"
 +    }
 +
 +    /* SAI Pen: the release key lives outside the repository (build.sh says
