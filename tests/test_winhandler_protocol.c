@@ -398,6 +398,14 @@ static void test_layout(void)
           "front canvas's view, not foreground: to the strip's top left, size kept");
     CHECK(!moves(WH_WIN_VIEW_ACTIVE, 39, 39, 664, 951, 1, 0, &on, o), "front canvas's view, foreground: left with the artist");
     CHECK(!moves(WH_WIN_VIEW_ACTIVE, 2000, 0, 664, 951, 0, 0, &on, o), "front canvas's view: already in the strip");
+    CHECK(moves(WH_WIN_VIEW_ACTIVE, 2000, 0, 664, 951, 1, 0, &on, o) && o[0] == 668 && o[1] == 124 && o[2] == 664 && o[3] == 951,
+          "front canvas's view switched to (its tab) while in the strip: onto the tablet, in the middle");
+    CHECK(moves(WH_WIN_VIEW_ACTIVE, 2000, 0, 2132, 1200, 1, 0, &on, o) && o[0] == 0 && o[2] == 2000 && o[3] == 1200,
+          "front canvas's view switched to, wider than the tablet: made as wide as the tablet");
+    CHECK(!moves(WH_WIN_VIEW_ACTIVE, 668, 124, 664, 951, 1, 0, &on, o), "front canvas's view, foreground on the tablet: stays");
+    CHECK(moves(WH_WIN_VIEW_ACTIVE, 668, 124, 664, 951, 0, 0, &on, o) && o[0] == 2000 && o[1] == 0,
+          "front canvas's view, artist back in the main window: into the strip again");
+    CHECK(!moves(WH_WIN_VIEW_OTHER, park, 0, 664, 951, 1, 0, &on, o), "another canvas's view, foreground but parked: stays parked");
     CHECK(moves(WH_WIN_VIEW_ACTIVE, 2000, 1, 664, 951, 0, 0, &on, o) && o[1] == 0, "front canvas's view: one pixel off is moved");
     CHECK(moves(WH_WIN_VIEW_ACTIVE, park, 0, 664, 951, 0, 0, &on, o) && o[0] == 2000, "front canvas's view, parked: into the strip");
     CHECK(moves(WH_WIN_VIEW_ACTIVE, 10, 10, 2400, 1500, 0, 0, &on, o) && o[0] == 2000 && o[2] == 2134 && o[3] == 1200,

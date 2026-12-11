@@ -423,8 +423,9 @@ static inline void wh_view_canvas(const char *view_title, char *out, size_t size
  * - the main window not maximized and reaching past the tablet's part: as wide
  *   as the tablet at most, with its overhang shared on both sides;
  * - the front canvas's view, mode 1: to the strip's top left, made smaller only
- *   if it is bigger than the strip; left where it is while the artist works in it
- *   (it is the foreground window: just opened, zoom being set);
+ *   if it is bigger than the strip; while the artist works in it (it is the
+ *   foreground window: just opened, or switched to with its tab to set the zoom)
+ *   it stays on the tablet, or comes onto it, in the middle, from the strip;
  * - another canvas's view, mode 1: if it is in the strip, parked right of the
  *   desktop; a view on the tablet stays there, as in SAI;
  * - any view in mode 0 that is in the strip or parked: back on the tablet,
@@ -445,14 +446,14 @@ static inline int wh_layout_target(int kind, const int32_t rect[4], int front, i
         if (x + w <= l->shown_w + WH_FRAME) return 0;
         if (nw > l->shown_w + 2 * WH_FRAME) nw = l->shown_w + 2 * WH_FRAME;
         nx = nw > l->shown_w ? -(nw - l->shown_w) / 2 : l->shown_w - nw;
-    } else if ((kind == WH_WIN_VIEW_ACTIVE || kind == WH_WIN_VIEW_OTHER) && l->mode == 0) {
+    } else if ((kind == WH_WIN_VIEW_ACTIVE || kind == WH_WIN_VIEW_OTHER)
+               && (l->mode == 0 || (kind == WH_WIN_VIEW_ACTIVE && front))) {
         if (x < l->shown_w) return 0;
         if (nw > l->shown_w) nw = l->shown_w;
         if (nh > l->shown_h) nh = l->shown_h;
         nx = (l->shown_w - nw) / 2;
         ny = (l->shown_h - nh) / 2;
     } else if (kind == WH_WIN_VIEW_ACTIVE) {
-        if (front) return 0;
         nx = l->strip_x;
         ny = 0;
         if (nw > l->strip_w) nw = l->strip_w;

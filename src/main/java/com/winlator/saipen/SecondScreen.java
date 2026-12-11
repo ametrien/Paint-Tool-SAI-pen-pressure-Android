@@ -62,7 +62,7 @@ public final class SecondScreen {
     /** at most this often a new picture on the second screen */
     static final long FRAME_MS = 66;
     /** SAI_LAYOUT this often */
-    static final long LAYOUT_MS = 1000;
+    static final long LAYOUT_MS = 500;
 
     /**
      * The strip's width for a second display of displayW x displayH beside a
@@ -234,12 +234,34 @@ public final class SecondScreen {
     // ---- copying the view in the strip --------------------------------------
 
     private final WindowManager.OnWindowModificationListener windowEvents = new WindowManager.OnWindowModificationListener() {
-        @Override public void onUpdateWindowContent(Window w) { if (inStrip(w)) changed(); }
+        @Override public void onUpdateWindowContent(Window w) { if (inStrip(w) || isPartOf(w, following)) changed(); }
         @Override public void onMapWindow(Window w) { changed(); }
         @Override public void onUnmapWindow(Window w) { changed(); }
         @Override public void onUpdateWindowGeometry(Window w, boolean resized) { changed(); }
         @Override public void onChangeWindowZOrder(Window w) { changed(); }
     };
+
+    /** The window the TV shows. When the artist switches to the view (its tab),
+     *  winhandler brings it onto the tablet to set its zoom: the TV keeps showing
+     *  it there, until a window is in the strip again. */
+    private volatile Window following;
+
+    /** w is win or one of its children */
+    private static boolean isPartOf(Window w, Window win) {
+        for (; win != null && w != null; w = w.getParent()) if (w == win) return true;
+        return false;
+    }
+
+    /** Still shown and still in the window tree (not destroyed). */
+    private boolean stillShown(Window w) {
+        if (w == null) return false;
+        Window root = xServer.windowManager.rootWindow;
+        for (Window p = w; p != null; p = p.getParent()) {
+            if (!p.attributes.isMapped() && p != root) return false;
+            if (p == root) return true;
+        }
+        return false;
+    }
 
     private boolean inStrip(Window w) {
         int x = w.getRootX();
@@ -282,6 +304,8 @@ public final class SecondScreen {
         int w = 0, h = 0;
         try (XLock l = xServer.lock(XServer.Lockable.WINDOW_MANAGER, XServer.Lockable.DRAWABLE_MANAGER)) {
             Window win = stripWindow(xServer.windowManager.rootWindow);
+            if (win == null && stillShown(following)) win = following;
+            following = win;
             Drawable d = win != null ? win.getContent() : null;
             if (d != null) {
                 synchronized (d.renderLock) {
