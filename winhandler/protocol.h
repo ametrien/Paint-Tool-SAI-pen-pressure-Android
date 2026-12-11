@@ -44,7 +44,12 @@ enum {
     WH_TYPE_TEXT = 104,
     /* app -> us: where SAI's windows go when the X screen is wider than the
      * tablet (a second screen, saipen/SecondScreen): see SAI_LAYOUT below */
-    WH_SAI_LAYOUT = 105
+    WH_SAI_LAYOUT = 105,
+    /* app -> us: Gather SAI's windows (the Windows tab over SAI): each of
+     * SAI's windows back on the screen, none bigger than it, a maximized one
+     * made normal; then Bring SAI back, its question in front
+     * (wh_gather_target). */
+    WH_GATHER_SAI = 106
 };
 
 /* TYPE_TEXT: int n, then n UTF-16LE units. The app's 256-byte buffer holds
@@ -334,6 +339,25 @@ static inline int wh_into_screen(const int32_t rect[4], int32_t sw, int32_t sh, 
     if (x == rect[0] && y == rect[1]) return 0;
     out[0] = x;
     out[1] = y;
+    return 1;
+}
+
+/*
+ * GATHER_SAI: where one of SAI's other windows (a floating view, a question, a
+ * tool window; not its main window) goes when the person asks to see them all:
+ * no bigger than the screen (sw x sh), and wholly on it. A maximized one is
+ * made normal first, by the caller (a maximized window can't be moved).
+ * Returns 1 and the new x, y, w, h in out if it must change.
+ */
+static inline int wh_gather_target(const int32_t rect[4], int32_t sw, int32_t sh, int32_t out[4])
+{
+    int32_t r[4] = { rect[0], rect[1], rect[2] < sw ? rect[2] : sw, rect[3] < sh ? rect[3] : sh }, xy[2];
+    if (wh_into_screen(r, sw, sh, xy)) {
+        r[0] = xy[0];
+        r[1] = xy[1];
+    }
+    if (r[0] == rect[0] && r[1] == rect[1] && r[2] == rect[2] && r[3] == rect[3]) return 0;
+    memcpy(out, r, sizeof r);
     return 1;
 }
 

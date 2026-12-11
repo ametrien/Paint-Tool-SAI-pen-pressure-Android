@@ -169,4 +169,10 @@
     <string name="saipen_keys_size_note">Размер кнопок (кнопки точки и группы):</string>
     <string name="saipen_keys_group_to_column">⇅ Столбцом</string>
     <string name="saipen_keys_group_to_row">⇄ Строкой</string>
+    <!-- the Windows tab over SAI (WindowsTab) -->
+    <string name="saipen_windows_tab">Окна</string>
+    <string name="saipen_windows_intro">Если окно SAI ушло туда, где его не достать, или SAI не реагирует на нажатия:</string>
+    <string name="saipen_windows_gather">Собрать окна SAI</string>
+    <string name="saipen_windows_gather_note">Все окна SAI снова на экране, ни одно не больше него. Вопрос, которого ждёт SAI, выходит вперёд.</string>
+    <string name="saipen_windows_back_note">Окно SAI снова на весь экран и впереди.</string>
 </resources>

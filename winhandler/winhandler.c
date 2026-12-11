@@ -40,6 +40,7 @@
  *     CLOSE_SAI 100          nothing more: SAI Pen's own, closes SAI the way
  *                            its red cross does (close_sai below)
  *     TYPE_TEXT 104          int n, n UTF-16LE units: typed as Unicode
+ *     GATHER_SAI 106         -: each of SAI's windows back on the screen
  *                            characters (type_text below); 0x08 is a
  *                            Backspace key press
  *     SAI_LAYOUT 105         int shown width, int shown height, int strip x,
@@ -305,6 +306,7 @@ static DWORD WINAPI watch_program(LPVOID process)
 static void close_sai(void);
 static void restore_sai(void);
 static void bring_back_sai(void);
+static void gather_sai(void);
 static void type_text(const uint16_t *text, int n);
 static void sai_layout(const struct wh_layout *l);
 static int main_zoomed(HWND w);
@@ -419,6 +421,9 @@ static void handle(const unsigned char *d, int n)
         break;
     case WH_BRING_BACK_SAI:
         bring_back_sai();
+        break;
+    case WH_GATHER_SAI:
+        gather_sai();
         break;
     case WH_TYPE_TEXT: {
         uint16_t text[WH_TEXT_MAX];
@@ -701,6 +706,43 @@ static void bring_back_sai(void)
     if (m.w) show_question(m.w, m.pid, 1);   /* SAI waiting on a question: that in front, with the focus */
 }
 
+/* GATHER_SAI (wh_gather_target, protocol.h): the Windows tab over SAI, for a
+ * window that went where nobody can reach it (a floating view maximized past
+ * the screen, a question off it). Each of SAI's shown windows that it owns:
+ * made normal if maximized, then no bigger than the screen and on it; then
+ * Bring SAI back (its window to the whole screen, a question in front). Only
+ * ShowWindow and SetWindowPos: no keys, no clicks. */
+static void tablet_part(int32_t *sw, int32_t *sh);
+
+static void gather_screen(int32_t *sw, int32_t *sh)
+{
+    *sw = GetSystemMetrics(SM_CXSCREEN);
+    *sh = GetSystemMetrics(SM_CYSCREEN);
+    tablet_part(sw, sh);   /* with a second screen: the tablet's part, not the strip */
+}
+
+static void gather_sai(void)
+{
+    struct sai_main m = { NULL, 0 };
+    EnumWindows(find_sai_main, (LPARAM)&m);
+    if (!m.w) return;
+    struct sai_tops s;
+    list_sai(&s, m.w, m.pid);
+    int32_t sw, sh;
+    gather_screen(&sw, &sh);
+    for (int i = 0; i < s.n; i++) {
+        HWND w = s.w[i];
+        if (s.t[i].is_main || !s.t[i].owned) continue;
+        if (IsZoomed(w)) ShowWindow(w, SW_SHOWNOACTIVATE);   /* normal again, its own size */
+        RECT r;
+        if (!GetWindowRect(w, &r)) continue;
+        int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top }, to[4];
+        if (wh_gather_target(rect, sw, sh, to))
+            SetWindowPos(w, NULL, to[0], to[1], to[2], to[3], SWP_NOZORDER | SWP_NOACTIVATE);
+    }
+    bring_back_sai();
+}
+
 /* TYPE_TEXT: each UTF-16 unit as a Unicode key press and release
  * (KEYEVENTF_UNICODE), the way Windows' own on-screen keyboard and IMEs
  * type: the window with the keyboard focus gets WM_CHAR with that
@@ -781,6 +823,14 @@ static void fit_main(HWND w)
     wp.rcNormalPosition.right = to[0] + to[2];
     wp.rcNormalPosition.bottom = to[1] + to[3];
     SetWindowPlacement(w, &wp);
+}
+
+/* the tablet's part, for Gather SAI's windows: not the strip too */
+static void tablet_part(int32_t *sw, int32_t *sh)
+{
+    if (!have_layout) return;
+    *sw = last_layout.shown_w;
+    *sh = last_layout.shown_h;
 }
 
 struct layout {

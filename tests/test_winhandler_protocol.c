@@ -513,6 +513,20 @@ static void test_window_log(void)
     CHECK(strlen(tiny) == 7, "short buffer: cut, ended");
 }
 
+static void test_gather(void)
+{
+    int32_t o[4];
+    int32_t fine[4] = { 187, 187, 1710, 901 }, wide[4] = { -6, -6, 4144, 1205 }, off[4] = { 2500, 100, 800, 600 },
+            up[4] = { 100, -300, 800, 600 };
+    CHECK(!wh_gather_target(fine, 2000, 1200, o), "floating view on the screen: stays");
+    CHECK(wh_gather_target(wide, 2000, 1200, o) && o[0] == 0 && o[1] == 0 && o[2] == 2000 && o[3] == 1200,
+          "a view wider and taller than the screen: made its size, at 0,0");
+    CHECK(wh_gather_target(off, 2000, 1200, o) && o[0] == 1200 && o[1] == 100 && o[2] == 800 && o[3] == 600,
+          "a window off the right edge: moved onto the screen, size kept");
+    CHECK(wh_gather_target(up, 2000, 1200, o) && o[0] == 100 && o[1] == 0, "a window above the top: moved down");
+    CHECK(sizeof(int32_t) * 4 == sizeof o, "out holds x, y, w, h");
+}
+
 int main(void)
 {
     test_layout();
@@ -529,6 +543,7 @@ int main(void)
     test_close_sai();
     test_hidden_question();
     test_window_log();
+    test_gather();
     test_restore_sai();
     test_program_exit();
     test_type_text();
