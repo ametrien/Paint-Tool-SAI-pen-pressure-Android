@@ -42,6 +42,9 @@
  *     TYPE_TEXT 104          int n, n UTF-16LE units: typed as Unicode
  *                            characters (type_text below); 0x08 is a
  *                            Backspace key press
+ *     SAI_LAYOUT 105         int shown width, int shown height, int strip x,
+ *                            int strip width, int mode: SAI Pen's own, a
+ *                            second screen (sai_layout below)
  *
  *   us -> app
  *     INIT 1                 nothing more; until it comes the app sends nothing
@@ -302,6 +305,7 @@ static void close_sai(void);
 static void restore_sai(void);
 static void bring_back_sai(void);
 static void type_text(const uint16_t *text, int n);
+static void sai_layout(const struct wh_layout *l);
 
 static void handle(const unsigned char *d, int n)
 {
@@ -417,6 +421,11 @@ static void handle(const unsigned char *d, int n)
         uint16_t text[WH_TEXT_MAX];
         int n = wh_read_text(&r, text);
         if (n > 0) type_text(text, n);
+        break;
+    }
+    case WH_SAI_LAYOUT: {
+        struct wh_layout l;
+        if (wh_read_layout(&r, &l)) sai_layout(&l);
         break;
     }
     default:
@@ -568,6 +577,88 @@ static void type_text(const uint16_t *text, int n)
         }
     }
     SendInput((UINT)(2 * n), in, sizeof(INPUT));
+}
+
+/*
+ * SAI_LAYOUT (saipen/SecondScreen.java): the X screen is wider than the tablet,
+ * and a second screen (a TV) shows the strip right of the tablet's part. We do
+ * what a window manager or a taskbar does, nothing more: Windows' work area
+ * becomes the tablet's part, so SAI's main window and dialogs stay where the
+ * artist sees them, and the floating view of the canvas in front goes into the
+ * strip once the artist is back in the main window. SAI draws that view itself,
+ * as it draws any view that nothing covers. Only window positions and sizes
+ * (SystemParametersInfo SPI_SETWORKAREA, SetWindowPos): no keys, no clicks, no
+ * messages to SAI, nothing of its memory or code. wh_layout_target (protocol.h)
+ * decides where each window goes.
+ */
+struct layout {
+    struct wh_layout l;
+    DWORD sai;                /* SAI's process */
+    HWND front;               /* the foreground window */
+    char canvas[300];         /* the canvas named in the main window's title */
+};
+
+static void window_text_utf8(HWND w, char *out, int size)
+{
+    wchar_t t[256];
+    int n = GetWindowTextW(w, t, 256);
+    int k = n > 0 ? WideCharToMultiByte(CP_UTF8, 0, t, n, out, size - 1, NULL, NULL) : 0;
+    out[k > 0 ? k : 0] = 0;
+}
+
+static BOOL CALLBACK place_sai_window(HWND w, LPARAM p)
+{
+    struct layout *y = (struct layout *)p;
+    DWORD pid = 0;
+    GetWindowThreadProcessId(w, &pid);
+    if (pid != y->sai || !IsWindowVisible(w)) return TRUE;
+    char t[600];
+    window_text_utf8(w, t, sizeof t);
+    RECT r;
+    if (!GetWindowRect(w, &r)) return TRUE;
+    int kind = WH_WIN_OTHER;
+    if (GetWindow(w, GW_OWNER) == NULL && strncmp(t, "PaintTool SAI", 13) == 0) kind = WH_WIN_MAIN;
+    if (kind == WH_WIN_OTHER && wh_is_view_text(t)) {
+        char c[300];
+        wh_view_canvas(t, c, sizeof c);
+        kind = c[0] && strcmp(c, y->canvas) == 0 ? WH_WIN_VIEW_ACTIVE : WH_WIN_VIEW_OTHER;
+    }
+    int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top }, to[4];
+    if (!wh_layout_target(kind, rect, w == y->front, IsZoomed(w), &y->l, to)) return TRUE;
+    UINT flags = SWP_NOACTIVATE | SWP_NOZORDER;
+    if (to[2] == rect[2] && to[3] == rect[3]) flags |= SWP_NOSIZE;
+    SetWindowPos(w, NULL, to[0], to[1], to[2], to[3], flags);
+    return TRUE;
+}
+
+static BOOL CALLBACK find_main_canvas(HWND w, LPARAM p)
+{
+    struct layout *y = (struct layout *)p;
+    DWORD pid = 0;
+    GetWindowThreadProcessId(w, &pid);
+    if (pid != y->sai || !IsWindowVisible(w) || GetWindow(w, GW_OWNER) != NULL) return TRUE;
+    char t[600];
+    window_text_utf8(w, t, sizeof t);
+    if (strncmp(t, "PaintTool SAI", 13) != 0) return TRUE;
+    wh_main_canvas(t, y->canvas, sizeof y->canvas);
+    return FALSE;
+}
+
+static void sai_layout(const struct wh_layout *l)
+{
+    RECT want = { 0, 0, l->shown_w, l->shown_h }, cur;
+    if (!SystemParametersInfoW(SPI_GETWORKAREA, 0, &cur, 0) || !EqualRect(&cur, &want))
+        SystemParametersInfoW(SPI_SETWORKAREA, 0, &want, SPIF_SENDCHANGE);
+    struct sai_main m = { NULL, 0 };
+    EnumWindows(find_sai_main, (LPARAM)&m);
+    if (!m.w) return;
+    static struct layout y;
+    memset(&y, 0, sizeof y);
+    y.l = *l;
+    y.sai = m.pid;
+    y.front = GetForegroundWindow();
+    EnumWindows(find_main_canvas, (LPARAM)&y);
+    EnumWindows(place_sai_window, (LPARAM)&y);
 }
 
 static DWORD WINAPI maximize_sai(LPVOID unused)

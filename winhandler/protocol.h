@@ -40,7 +40,10 @@ enum {
     WH_BRING_BACK_SAI = 103,
     /* app -> us: text the tablet's keyboard has finished (Japanese, Chinese,
      * accents...), typed into SAI as Unicode characters (wh_read_text) */
-    WH_TYPE_TEXT = 104
+    WH_TYPE_TEXT = 104,
+    /* app -> us: where SAI's windows go when the X screen is wider than the
+     * tablet (a second screen, saipen/SecondScreen): see SAI_LAYOUT below */
+    WH_SAI_LAYOUT = 105
 };
 
 /* TYPE_TEXT: int n, then n UTF-16LE units. The app's 256-byte buffer holds
@@ -318,6 +321,143 @@ static inline int wh_close_step(int found, int enabled, int has_dialog)
     if (!found) return WH_CLOSE_NOTHING;
     if (enabled) return WH_CLOSE_POST;
     return has_dialog ? WH_CLOSE_SHOW_DIALOG : WH_CLOSE_NOTHING;
+}
+
+/* ---- SAI_LAYOUT: SAI's floating view on a second screen ------------------- */
+/*
+ * The X screen is wider than the tablet (saipen/SecondScreen): the tablet shows
+ * its own part (shown_w x shown_h, from 0,0); to its right is a strip of
+ * strip_w x shown_h at strip_x, which a second screen (a TV) shows. We act as a
+ * window manager would, nothing more: Windows' work area becomes the tablet's
+ * part, SAI's main window and its dialogs stay in it, and the floating view
+ * (View > New Floating View) of the canvas in front goes into the strip, once the
+ * artist has gone back to the main window. Only window positions and sizes;
+ * nothing of SAI's memory or code.
+ *   app -> us: int shown_w, int shown_h, int strip_x, int strip_w, int mode
+ * mode 1: a second screen is there; 0: none (views come back to the tablet).
+ */
+struct wh_layout { int32_t shown_w, shown_h, strip_x, strip_w, mode; };
+
+enum { WH_WIN_MAIN, WH_WIN_VIEW_ACTIVE, WH_WIN_VIEW_OTHER, WH_WIN_OTHER };
+
+/* where a view goes when it is parked: right of the desktop, so Windows paints nothing of it */
+#define WH_PARK_GAP 64
+
+static inline int wh_read_layout(struct wh_reader *r, struct wh_layout *l)
+{
+    l->shown_w = wh_read_i32(r);
+    l->shown_h = wh_read_i32(r);
+    l->strip_x = wh_read_i32(r);
+    l->strip_w = wh_read_i32(r);
+    l->mode = wh_read_i32(r);
+    return r->pos <= r->len && l->shown_w > 0 && l->shown_h > 0 && l->strip_x >= l->shown_w
+           && l->strip_w > 0 && (l->mode == 0 || l->mode == 1);
+}
+
+/* A name cut to fit in size - 1 bytes, never in the middle of a UTF-8 character. */
+static inline void wh_copy_cut(char *out, size_t size, const char *s, size_t n)
+{
+    if (size == 0) return;
+    if (n > size - 1) {
+        n = size - 1;
+        while (n > 0 && ((unsigned char)s[n] & 0xC0) == 0x80) n--;
+    }
+    memcpy(out, s, n);
+    out[n] = 0;
+}
+
+/* the name without a trailing " (*)" (SAI's mark for unsaved changes) */
+static inline void wh_copy_name(char *out, size_t size, const char *s, size_t n)
+{
+    if (n >= 4 && memcmp(s + n - 4, " (*)", 4) == 0) n -= 4;
+    wh_copy_cut(out, size, s, n);
+}
+
+/* "PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19 - art (*)" -> "art"; "" if there is no " - " */
+static inline void wh_main_canvas(const char *main_title, char *out, size_t size)
+{
+    if (size == 0) return;
+    const char *d = strstr(main_title, " - ");
+    if (!d) { out[0] = 0; return; }
+    d += 3;
+    wh_copy_name(out, size, d, strlen(d));
+}
+
+/* A canvas view's title as SAI writes it: "NewCanvas1 (*) (25%)", the name and
+ * then " (" + a number, maybe with one decimal point, + "%)" */
+static inline int wh_is_view_text(const char *s)
+{
+    size_t n = strlen(s);
+    if (n < 5 || s[n - 1] != ')' || s[n - 2] != '%') return 0;
+    size_t end = n - 2, start = end;     /* the number is s[start..end) */
+    while (start > 0 && ((s[start - 1] >= '0' && s[start - 1] <= '9') || s[start - 1] == '.')) start--;
+    if (start == end || s[start] == '.' || s[end - 1] == '.') return 0;
+    int dots = 0;
+    for (size_t k = start; k < end; k++) dots += s[k] == '.';
+    return dots <= 1 && start >= 2 && s[start - 1] == '(' && s[start - 2] == ' ';
+}
+
+/* "art (*) (25%)" -> "art"; "" if it is no view's title */
+static inline void wh_view_canvas(const char *view_title, char *out, size_t size)
+{
+    if (size == 0) return;
+    out[0] = 0;
+    if (!wh_is_view_text(view_title)) return;
+    size_t k = strlen(view_title) - 2;        /* the end of the number */
+    while (k > 0 && view_title[k - 1] != '(') k--;
+    /* view_title[k - 1] is the "(", view_title[k - 2] the space before it */
+    wh_copy_name(out, size, view_title, k - 2);
+}
+
+/*
+ * Where one of SAI's windows should be. rect = x, y, w, h as GetWindowRect gives
+ * them; front: it is the foreground window; zoomed: it is maximized. Returns 1
+ * and the new x, y, w, h in out if it must move or change size, else 0.
+ * - the main window, maximized and reaching into the strip (Wine maximized it
+ *   over the whole X screen): as wide as the tablet's part, with the same
+ *   frame overhang on both sides as a maximized window has;
+ * - the front canvas's view, mode 1: to the strip's top left, made smaller only
+ *   if it is bigger than the strip; left where it is while the artist works in it
+ *   (it is the foreground window: just opened, zoom being set);
+ * - another canvas's view, mode 1: if it is in the strip, parked right of the
+ *   desktop; a view on the tablet stays there, as in SAI;
+ * - any view in mode 0 that is in the strip or parked: back on the tablet,
+ *   in the middle;
+ * - anything else (dialogs, menus, the main window made smaller) that reaches
+ *   past the tablet's part: moved back into it, never past its left or top edge.
+ */
+static inline int wh_layout_target(int kind, const int32_t rect[4], int front, int zoomed,
+                                   const struct wh_layout *l, int32_t out[4])
+{
+    int32_t x = rect[0], y = rect[1], w = rect[2], h = rect[3];
+    int32_t nx = x, ny = y, nw = w, nh = h;
+    int32_t park_x = l->strip_x + l->strip_w + WH_PARK_GAP;
+    if (kind == WH_WIN_MAIN && zoomed) {
+        if (x + w <= l->shown_w + 16) return 0;
+        nw = x < 0 ? l->shown_w - 2 * x : l->shown_w - x;
+    } else if ((kind == WH_WIN_VIEW_ACTIVE || kind == WH_WIN_VIEW_OTHER) && l->mode == 0) {
+        if (x < l->shown_w) return 0;
+        if (nw > l->shown_w) nw = l->shown_w;
+        if (nh > l->shown_h) nh = l->shown_h;
+        nx = (l->shown_w - nw) / 2;
+        ny = (l->shown_h - nh) / 2;
+    } else if (kind == WH_WIN_VIEW_ACTIVE) {
+        if (front) return 0;
+        nx = l->strip_x;
+        ny = 0;
+        if (nw > l->strip_w) nw = l->strip_w;
+        if (nh > l->shown_h) nh = l->shown_h;
+    } else if (kind == WH_WIN_VIEW_OTHER) {
+        if (x < l->strip_x || x == park_x) return 0;
+        nx = park_x;
+        ny = 0;
+    } else {
+        if (x + w > l->shown_w) { nx = l->shown_w - w; if (nx < 0) nx = 0; }
+        if (y + h > l->shown_h) { ny = l->shown_h - h; if (ny < 0) ny = 0; }
+    }
+    if (nx == x && ny == y && nw == w && nh == h) return 0;
+    out[0] = nx; out[1] = ny; out[2] = nw; out[3] = nh;
+    return 1;
 }
 
 #endif

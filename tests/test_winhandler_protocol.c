@@ -295,8 +295,133 @@ static void test_program_exit(void)
     CHECK(!clash && WH_PROGRAM_EXIT != WH_CLOSE_SAI && WH_PROGRAM_EXIT != WH_RESTORE_SAI, "PROGRAM_EXIT: none of Winlator's codes");
 }
 
+static int moves(int kind, int32_t x, int32_t y, int32_t w, int32_t h, int front, int zoomed,
+                 const struct wh_layout *l, int32_t o[4])
+{
+    int32_t rect[4] = { x, y, w, h };
+    return wh_layout_target(kind, rect, front, zoomed, l, o);
+}
+
+static void test_layout(void)
+{
+    /* SaiPenRequests.layout(shownW, shownH, stripX, stripW, mode): five putInt */
+    struct req q; r_start(&q, WH_SAI_LAYOUT);
+    r_i32(&q, 2000); r_i32(&q, 1200); r_i32(&q, 2000); r_i32(&q, 2134); r_i32(&q, 1);
+    struct wh_reader r = reader(&q);
+    struct wh_layout l;
+    CHECK(wh_read_layout(&r, &l) && l.shown_w == 2000 && l.shown_h == 1200 && l.strip_x == 2000
+          && l.strip_w == 2134 && l.mode == 1, "SAI_LAYOUT: the five numbers read back");
+    CHECK(WH_SAI_LAYOUT == 105, "SAI_LAYOUT: code 105, as SaiPenRequests.SAI_LAYOUT");
+
+    struct wh_layout bad;
+    r_start(&q, WH_SAI_LAYOUT); r_i32(&q, 0); r_i32(&q, 1200); r_i32(&q, 2000); r_i32(&q, 2134); r_i32(&q, 1);
+    r = reader(&q);
+    CHECK(!wh_read_layout(&r, &bad), "SAI_LAYOUT: a zero shown width is refused");
+    r_start(&q, WH_SAI_LAYOUT); r_i32(&q, 2000); r_i32(&q, 0); r_i32(&q, 2000); r_i32(&q, 2134); r_i32(&q, 1);
+    r = reader(&q);
+    CHECK(!wh_read_layout(&r, &bad), "SAI_LAYOUT: a zero shown height is refused");
+    r_start(&q, WH_SAI_LAYOUT); r_i32(&q, 2000); r_i32(&q, 1200); r_i32(&q, 2000); r_i32(&q, 0); r_i32(&q, 1);
+    r = reader(&q);
+    CHECK(!wh_read_layout(&r, &bad), "SAI_LAYOUT: a zero strip width is refused");
+    r_start(&q, WH_SAI_LAYOUT); r_i32(&q, 2000); r_i32(&q, 1200); r_i32(&q, 1999); r_i32(&q, 2134); r_i32(&q, 1);
+    r = reader(&q);
+    CHECK(!wh_read_layout(&r, &bad), "SAI_LAYOUT: a strip inside the tablet's part is refused");
+    r_start(&q, WH_SAI_LAYOUT); r_i32(&q, 2000); r_i32(&q, 1200); r_i32(&q, 2000); r_i32(&q, 2134); r_i32(&q, 2);
+    r = reader(&q);
+    CHECK(!wh_read_layout(&r, &bad), "SAI_LAYOUT: a mode other than 0 and 1 is refused");
+    r_start(&q, WH_SAI_LAYOUT); r_i32(&q, 2000); r_i32(&q, 1200);
+    struct wh_reader cut = { q.d, 9, 1 };   /* the datagram ends after two numbers */
+    CHECK(!wh_read_layout(&cut, &bad), "SAI_LAYOUT: a short request is refused");
+
+    char name[64];
+    wh_main_canvas("PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19 - art (*)", name, sizeof name);
+    CHECK(strcmp(name, "art") == 0, "main title: the canvas name without the unsaved mark");
+    wh_main_canvas("PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19 - NewCanvas2", name, sizeof name);
+    CHECK(strcmp(name, "NewCanvas2") == 0, "main title: a saved canvas");
+    wh_main_canvas("PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19", name, sizeof name);
+    CHECK(name[0] == 0, "main title: no canvas open, empty");
+    wh_main_canvas("PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19 - a - b (*)", name, sizeof name);
+    CHECK(strcmp(name, "a - b") == 0, "main title: a name with ' - ' in it");
+    wh_main_canvas("PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19 - \xd1\x80\xd0\xb8\xd1\x81 (*)", name, sizeof name);
+    CHECK(strcmp(name, "\xd1\x80\xd0\xb8\xd1\x81") == 0, "main title: a non-ASCII name");
+
+    wh_view_canvas("art (*) (25%)", name, sizeof name);
+    CHECK(strcmp(name, "art") == 0, "view title: unsaved");
+    wh_view_canvas("art (25%)", name, sizeof name);
+    CHECK(strcmp(name, "art") == 0, "view title: saved");
+    wh_view_canvas("art (12.5%)", name, sizeof name);
+    CHECK(strcmp(name, "art") == 0, "view title: a decimal zoom");
+    wh_view_canvas("art (2) (*) (100%)", name, sizeof name);
+    CHECK(strcmp(name, "art (2)") == 0, "view title: a name with brackets");
+    wh_view_canvas("\xd1\x80\xd0\xb8\xd1\x81 (1600%)", name, sizeof name);
+    CHECK(strcmp(name, "\xd1\x80\xd0\xb8\xd1\x81") == 0, "view title: a non-ASCII name");
+    wh_view_canvas("25%", name, sizeof name);
+    CHECK(name[0] == 0, "view title: not a view, empty");
+    wh_view_canvas("art (1.2.5%)", name, sizeof name);
+    CHECK(name[0] == 0, "view title: two decimal points, not a view");
+    wh_view_canvas("Layer (%)", name, sizeof name);
+    CHECK(name[0] == 0, "view title: no number, not a view");
+    char tiny[4];
+    wh_view_canvas("abcdef (25%)", tiny, sizeof tiny);
+    CHECK(strcmp(tiny, "abc") == 0, "view title: a long name is cut to fit");
+    wh_view_canvas("ab\xd0\xb0\xd0\xb0 (25%)", tiny, sizeof tiny);
+    CHECK(strcmp(tiny, "ab") == 0, "view title: a cut never splits a UTF-8 character");
+
+    int32_t o[4] = { 9, 9, 9, 9 };
+    struct wh_layout on = { 2000, 1200, 2000, 2134, 1 }, off = { 2000, 1200, 2000, 2134, 0 };
+    const int32_t park = 2000 + 2134 + WH_PARK_GAP;
+
+    /* the main window */
+    CHECK(moves(WH_WIN_MAIN, -6, -6, 4146, 1212, 1, 1, &on, o) && o[0] == -6 && o[1] == -6 && o[2] == 2012 && o[3] == 1212,
+          "main window maximized over the whole X screen: as wide as the tablet, same overhang");
+    CHECK(!moves(WH_WIN_MAIN, -6, -6, 2012, 1212, 1, 1, &on, o), "main window maximized into the tablet: left alone");
+    CHECK(!moves(WH_WIN_MAIN, -6, -6, 2022, 1212, 1, 1, &on, o), "main window maximized, right edge 16 px past the tablet: left alone");
+    CHECK(moves(WH_WIN_MAIN, -6, -6, 2023, 1212, 1, 1, &off, o) && o[2] == 2012, "main window, 17 px past: fitted, also in mode 0");
+    CHECK(moves(WH_WIN_MAIN, 0, 0, 4134, 1200, 1, 1, &on, o) && o[0] == 0 && o[2] == 2000,
+          "main window maximized without overhang: the tablet's width");
+    CHECK(moves(WH_WIN_MAIN, 1500, 100, 800, 600, 1, 0, &on, o) && o[0] == 1200 && o[1] == 100 && o[2] == 800 && o[3] == 600,
+          "main window made smaller, half in the strip: moved back, size kept");
+    CHECK(!moves(WH_WIN_MAIN, 100, 100, 800, 600, 1, 0, &on, o), "main window made smaller, on the tablet: left alone");
+
+    /* the front canvas's view */
+    CHECK(moves(WH_WIN_VIEW_ACTIVE, 39, 39, 664, 951, 0, 0, &on, o) && o[0] == 2000 && o[1] == 0 && o[2] == 664 && o[3] == 951,
+          "front canvas's view, not foreground: to the strip's top left, size kept");
+    CHECK(!moves(WH_WIN_VIEW_ACTIVE, 39, 39, 664, 951, 1, 0, &on, o), "front canvas's view, foreground: left with the artist");
+    CHECK(!moves(WH_WIN_VIEW_ACTIVE, 2000, 0, 664, 951, 0, 0, &on, o), "front canvas's view: already in the strip");
+    CHECK(moves(WH_WIN_VIEW_ACTIVE, 2000, 1, 664, 951, 0, 0, &on, o) && o[1] == 0, "front canvas's view: one pixel off is moved");
+    CHECK(moves(WH_WIN_VIEW_ACTIVE, park, 0, 664, 951, 0, 0, &on, o) && o[0] == 2000, "front canvas's view, parked: into the strip");
+    CHECK(moves(WH_WIN_VIEW_ACTIVE, 10, 10, 2400, 1500, 0, 0, &on, o) && o[0] == 2000 && o[2] == 2134 && o[3] == 1200,
+          "front canvas's view bigger than the strip: made the strip's size");
+
+    /* another canvas's view */
+    CHECK(moves(WH_WIN_VIEW_OTHER, 2000, 0, 458, 659, 0, 0, &on, o) && o[0] == park && o[1] == 0 && o[2] == 458 && o[3] == 659,
+          "another canvas's view in the strip: parked, size kept");
+    CHECK(!moves(WH_WIN_VIEW_OTHER, park, 0, 458, 659, 0, 0, &on, o), "another canvas's view: already parked");
+    CHECK(!moves(WH_WIN_VIEW_OTHER, 39, 39, 458, 659, 0, 0, &on, o), "another canvas's view on the tablet: left there");
+
+    /* no second screen */
+    CHECK(moves(WH_WIN_VIEW_ACTIVE, 2000, 0, 664, 950, 0, 0, &off, o) && o[0] == 668 && o[1] == 125 && o[2] == 664 && o[3] == 950,
+          "mode 0: the view in the strip comes back to the middle of the tablet");
+    CHECK(moves(WH_WIN_VIEW_OTHER, park, 0, 458, 660, 0, 0, &off, o) && o[0] == 771 && o[1] == 270, "mode 0: a parked view comes back");
+    CHECK(moves(WH_WIN_VIEW_ACTIVE, 2000, 0, 2134, 1200, 0, 0, &off, o) && o[0] == 0 && o[1] == 0 && o[2] == 2000 && o[3] == 1200,
+          "mode 0: a view wider than the tablet comes back as wide as the tablet");
+    CHECK(!moves(WH_WIN_VIEW_ACTIVE, 39, 39, 664, 951, 0, 0, &off, o), "mode 0: a view on the tablet stays");
+
+    /* dialogs, menus */
+    CHECK(!moves(WH_WIN_OTHER, 400, 300, 800, 600, 0, 0, &on, o), "a dialog inside the tablet's part: left alone");
+    CHECK(!moves(WH_WIN_OTHER, 1200, 600, 800, 600, 0, 0, &on, o), "a dialog touching the edges exactly: left alone");
+    CHECK(moves(WH_WIN_OTHER, 1201, 300, 800, 600, 0, 0, &on, o) && o[0] == 1200 && o[1] == 300 && o[2] == 800 && o[3] == 600,
+          "a dialog one pixel into the strip: shifted by one");
+    CHECK(moves(WH_WIN_OTHER, 2500, 300, 800, 600, 0, 0, &on, o) && o[0] == 1200, "a menu wholly in the strip: shifted into sight");
+    CHECK(moves(WH_WIN_OTHER, 400, 1000, 800, 600, 0, 0, &on, o) && o[0] == 400 && o[1] == 600, "a dialog below the tablet: shifted up");
+    CHECK(moves(WH_WIN_OTHER, 100, 100, 2400, 600, 0, 0, &on, o) && o[0] == 0 && o[1] == 100,
+          "a dialog wider than the tablet: left edge at 0, never past it");
+    CHECK(!moves(WH_WIN_OTHER, 0, 0, 2400, 1500, 0, 0, &on, o), "a dialog bigger than the tablet, at 0,0: no endless move");
+}
+
 int main(void)
 {
+    test_layout();
     test_exec();
     test_bad_lengths();
     test_kill();

@@ -15,6 +15,8 @@ public final class SaiPenRequests {
     static final byte BRING_BACK_SAI = 103;
     /** protocol.h WH_TYPE_TEXT */
     static final byte TYPE_TEXT = 104;
+    /** protocol.h WH_SAI_LAYOUT */
+    static final byte SAI_LAYOUT = 105;
     /** WinHandler.CLIENT_PORT: winhandler.exe listens here */
     private static final int CLIENT_PORT = 7946;
 
@@ -71,6 +73,27 @@ public final class SaiPenRequests {
                 h.sendPacket(CLIENT_PORT);
             });
         }
+    }
+
+    /**
+     * Where SAI's windows go when the X screen is wider than the tablet
+     * (saipen.SecondScreen): the tablet's part, the strip right of it, and
+     * whether a second screen shows the strip (mode 1) or not (0).
+     * winhandler.exe only moves windows, as a window manager would.
+     */
+    public static void layout(int shownW, int shownH, int stripX, int stripW, int mode) {
+        WinHandler h = current.get();
+        if (h == null || !h.initReceived) return;
+        h.addAction(() -> {
+            h.sendData.rewind();
+            h.sendData.put(SAI_LAYOUT);
+            h.sendData.putInt(shownW);
+            h.sendData.putInt(shownH);
+            h.sendData.putInt(stripX);
+            h.sendData.putInt(stripW);
+            h.sendData.putInt(mode);
+            h.sendPacket(CLIENT_PORT);
+        });
     }
 
     /** This SAI session's: set when the session starts (SaiSession). */
