@@ -780,12 +780,12 @@ public class SaiLauncherActivity extends AppCompatActivity {
         if (wakes.isEmpty()) r.line(2, "nothing noted yet");
         for (String s : wakes) r.line(2, s);
 
-        /* SAI's questions that were hidden behind its window (HiddenQuestions, winhandler) */
-        r.heading("SAI's questions found behind its window, last ones");
-        java.util.List<String> questions = container == null ? java.util.Collections.emptyList()
-            : HiddenQuestions.last(new File(container.getRootDir(), ".wine/drive_c"), HiddenQuestions.REPORT_LINES);
-        if (questions.isEmpty()) r.line(2, "none");
-        for (String q : questions) r.line(2, q);
+        /* SAI's windows when they changed: a question hidden behind SAI's window, the focus (SaiWindowLog) */
+        r.heading("SAI's windows, last changes (a question behind SAI's window? the focus?)");
+        java.util.List<String> windows = container == null ? java.util.Collections.emptyList()
+            : SaiWindowLog.last(new File(container.getRootDir(), ".wine/drive_c"), SaiWindowLog.REPORT_LINES);
+        if (windows.isEmpty()) r.line(2, "nothing noted yet");
+        for (String w : windows) r.line(2, w);
 
         /* how fast SAI drew here */
         r.heading("Speed (this device's speed logs)");

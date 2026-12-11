@@ -324,6 +324,50 @@ static void test_hidden_question(void)
     CHECK(wh_into_screen(big, 2000, 1200, o) && o[0] == 0 && o[1] == 0, "question bigger than the screen: its top left shown");
 }
 
+static void test_window_log(void)
+{
+    struct wh_sai_state st, st2;
+    int q;
+    char line[300];
+    /* the author's tablet, 2026-12-11: main disabled, question behind, no focus */
+    struct wh_top seen[] = { { 1, 0, 0 }, { 0, 1, 1 }, { 0, 1, 0 } };
+    wh_sai_state_of(seen, 3, -2, &st, &q);
+    CHECK(st.found && st.windows == 2 && !st.main_enabled && st.question == WH_Q_BEHIND && q == 1
+          && st.focus == WH_FOCUS_NONE, "hidden question: two windows, waits, question behind, no focus");
+    wh_sai_state_text(&st, "Aborted Works", line, sizeof line);
+    CHECK(strcmp(line, "SAI: 2 windows; SAI's window waits for an answer; question \"Aborted Works\" BEHIND SAI's window; "
+                       "focus: none") == 0, "hidden question: the log line");
+    /* after the fix: question in front with the focus */
+    struct wh_top fixed[] = { { 0, 1, 1 }, { 1, 0, 0 } };
+    wh_sai_state_of(fixed, 2, 0, &st2, &q);
+    CHECK(st2.question == WH_Q_FRONT && st2.focus == WH_FOCUS_QUESTION && !wh_sai_state_same(&st, &st2),
+          "question brought out: in front, focus on it, a new line");
+    /* the other cause (#18): SAI takes input but has no focus */
+    struct wh_top plain[] = { { 1, 1, 0 } };
+    wh_sai_state_of(plain, 1, -2, &st, &q);
+    wh_sai_state_text(&st, NULL, line, sizeof line);
+    CHECK(strcmp(line, "SAI: 1 window; SAI's window takes input; focus: none") == 0, "inactive SAI: the log line");
+    wh_sai_state_of(plain, 1, 0, &st2, &q);
+    CHECK(st2.focus == WH_FOCUS_MAIN && !wh_sai_state_same(&st, &st2), "SAI gets the focus: a new line");
+    wh_sai_state_of(plain, 1, -1, &st2, &q);
+    CHECK(st2.focus == WH_FOCUS_NOT_SAI, "another program's window has the focus");
+    wh_sai_state_of(plain, 1, 0, &st, &q);
+    CHECK(wh_sai_state_same(&st, &st2) == 0 && wh_sai_state_same(&st, &st), "same state: no new line");
+    /* waits, but nothing found to answer */
+    struct wh_top lost[] = { { 1, 0, 0 }, { 0, 0, 1 }, { 0, 1, 0 } };
+    wh_sai_state_of(lost, 3, 2, &st, &q);
+    wh_sai_state_text(&st, NULL, line, sizeof line);
+    CHECK(strcmp(line, "SAI: 2 windows; SAI's window waits for an answer; no question found; focus: another of SAI's windows") == 0,
+          "waits, no question: said so; a menu (unowned) not counted");
+    struct wh_top gone[] = { { 0, 1, 0 } };
+    wh_sai_state_of(gone, 1, -2, &st, &q);
+    wh_sai_state_text(&st, NULL, line, sizeof line);
+    CHECK(!st.found && strcmp(line, "SAI: no window") == 0, "SAI closed: no window");
+    char tiny[8];
+    wh_sai_state_text(&st2, NULL, tiny, sizeof tiny);
+    CHECK(strlen(tiny) == 7, "short buffer: cut, ended");
+}
+
 int main(void)
 {
     test_exec();
@@ -338,6 +382,7 @@ int main(void)
     test_bring_back_sai();
     test_close_sai();
     test_hidden_question();
+    test_window_log();
     test_restore_sai();
     test_program_exit();
     test_type_text();
