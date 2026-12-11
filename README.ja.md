@@ -1,4 +1,4 @@
-# Pen：S Pen の筆圧に対応した Android 版 PaintTool SAI
+# Pen：Android で PaintTool SAI を S Pen の筆圧付きで動かす、Winlator ベースのエミュレーター（SAI のファイルは含まれていません）
 
 [English](README.md) · [Русский](README.ru.md) · [中文](README.zh-CN.md) · **日本語**
 

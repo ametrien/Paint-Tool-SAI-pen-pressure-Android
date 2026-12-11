@@ -1,4 +1,4 @@
-# Pen：支持 S Pen 压感的安卓版 PaintTool SAI
+# Pen：基于 Winlator 的模拟器，在安卓上运行 PaintTool SAI，支持 S Pen 压感（不含 SAI 文件）
 
 [English](README.md) · [Русский](README.ru.md) · **中文** · [日本語](README.ja.md)
 

@@ -1,4 +1,4 @@
-# Pen: PaintTool SAI on Android, with S Pen pressure
+# Pen: an emulator built on Winlator to run PaintTool SAI on Android, with S Pen pressure (no SAI files included)
 
 **English** · [Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md)
 

@@ -1,4 +1,4 @@
-# Pen: PaintTool SAI на Android с нажимом S Pen
+# Pen: эмулятор на основе Winlator для запуска PaintTool SAI на Android с нажимом S Pen (файлы SAI не прилагаются)
 
 [English](README.md) · **Русский** · [中文](README.zh-CN.md) · [日本語](README.ja.md)
 
