@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include <stdio.h>
 
 #define WH_CLIENT_PORT 7946   /* we listen here (WinHandler.CLIENT_PORT) */
 #define WH_SERVER_PORT 7947   /* the app listens here (WinHandler.SERVER_PORT) */
@@ -334,6 +335,81 @@ static inline int wh_into_screen(const int32_t rect[4], int32_t sw, int32_t sh, 
     out[0] = x;
     out[1] = y;
     return 1;
+}
+
+/*
+ * The window log (C:\saipen_windows.txt, in Report a problem): one line each
+ * time the state of SAI's windows changes, seen at each look, so that a "SAI
+ * doesn't react" report says what SAI showed then. Two causes are known: a
+ * question hidden behind SAI's window (above), and SAI started inactive, so
+ * that it eats clicks (#18; the Tab key woke it). The log tells them apart:
+ * - how many windows: SAI's window and the windows it owns, shown;
+ * - SAI's window takes input, or waits for an answer (disabled);
+ * - the question (as wh_hidden_question picks it, wherever it is): in front of
+ *   SAI's window or behind it, with its title (SAI's own text);
+ * - the focus (the foreground window): SAI's window, the question, another of
+ *   SAI's windows, a window that is not SAI's, or none.
+ * Never the title of SAI's window or of a view: they hold drawing names.
+ *
+ * list as for wh_hidden_question; fg: the foreground window's index in it,
+ * -1 if it is not SAI's, -2 if there is none. *question: its index, or -1.
+ */
+enum { WH_Q_NONE, WH_Q_FRONT, WH_Q_BEHIND };
+enum { WH_FOCUS_NONE, WH_FOCUS_MAIN, WH_FOCUS_QUESTION, WH_FOCUS_OTHER_SAI, WH_FOCUS_NOT_SAI };
+
+struct wh_sai_state { int found, windows, main_enabled, question, focus; };
+
+static inline void wh_sai_state_of(const struct wh_top *list, int n, int fg, struct wh_sai_state *st, int *question)
+{
+    int main_at = -1;
+    memset(st, 0, sizeof *st);
+    *question = -1;
+    for (int i = 0; i < n; i++)
+        if (list[i].is_main) { main_at = i; break; }
+    if (main_at < 0) return;
+    st->found = 1;
+    st->main_enabled = list[main_at].enabled;
+    for (int i = 0; i < n; i++)
+        if (list[i].is_main || list[i].owned) st->windows++;
+    if (!st->main_enabled)
+        for (int i = 0; i < n; i++)
+            if (!list[i].is_main && list[i].enabled && list[i].owned) {
+                *question = i;
+                st->question = i > main_at ? WH_Q_BEHIND : WH_Q_FRONT;
+                break;
+            }
+    st->focus = fg == -2 ? WH_FOCUS_NONE
+              : fg < 0 || fg >= n ? WH_FOCUS_NOT_SAI
+              : fg == main_at ? WH_FOCUS_MAIN
+              : fg == *question ? WH_FOCUS_QUESTION
+              : WH_FOCUS_OTHER_SAI;
+}
+
+static inline int wh_sai_state_same(const struct wh_sai_state *a, const struct wh_sai_state *b)
+{
+    return a->found == b->found && a->windows == b->windows && a->main_enabled == b->main_enabled
+        && a->question == b->question && a->focus == b->focus;
+}
+
+/* The log line, without the time: "SAI: 2 windows; SAI's window waits for an
+ * answer; question "Aborted Works" behind SAI's window; focus: none". */
+static inline void wh_sai_state_text(const struct wh_sai_state *st, const char *question_title, char *out, size_t size)
+{
+    static const char *const focus[] = { "none", "SAI's window", "the question", "another of SAI's windows", "not SAI" };
+    if (size == 0) return;
+    if (!st->found) {
+        snprintf(out, size, "SAI: no window");
+        return;
+    }
+    char q[160] = "";
+    if (st->question != WH_Q_NONE)
+        snprintf(q, sizeof q, "; question \"%.100s\" %s", question_title ? question_title : "",
+                 st->question == WH_Q_BEHIND ? "BEHIND SAI's window" : "in front");
+    else if (!st->main_enabled)
+        snprintf(q, sizeof q, "; no question found");
+    snprintf(out, size, "SAI: %d window%s; SAI's window %s%s; focus: %s", st->windows, st->windows == 1 ? "" : "s",
+             st->main_enabled ? "takes input" : "waits for an answer", q,
+             st->focus >= 0 && st->focus <= WH_FOCUS_NOT_SAI ? focus[st->focus] : "?");
 }
 
 /*

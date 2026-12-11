@@ -511,8 +511,9 @@ static BOOL CALLBACK find_sai_main(HWND w, LPARAM p)
 
 /*
  * SAI's question behind its own window (wh_hidden_question, protocol.h):
- * brought to the front, given the focus once, and noted in
- * C:\saipen_questions.txt for Report a problem (HiddenQuestions.java). Only
+ * brought to the front and given the focus once. And the window log
+ * (wh_sai_state_of): a line in C:\saipen_windows.txt each time the state of
+ * SAI's windows changes, for Report a problem (SaiWindowLog.java). Only
  * SetWindowPos and SetForegroundWindow on SAI's question: no keys, no clicks.
  */
 #define WH_TOPS_MAX 64
@@ -541,46 +542,53 @@ static BOOL CALLBACK list_sai_tops(HWND w, LPARAM p)
     return TRUE;
 }
 
-static void note_question(HWND q, const char *what)
+static void list_sai(struct sai_tops *s, HWND main, DWORD pid)
+{
+    s->main = main;
+    s->pid = pid;
+    s->n = 0;
+    if (main) EnumWindows(list_sai_tops, (LPARAM)s);
+}
+
+/* a question's title (SAI's own text), one line, no quotes */
+static void question_title(HWND q, char *u, int size)
 {
     wchar_t t[64] = L"";
-    char u[200];
     GetWindowTextW(q, t, 64);
-    if (WideCharToMultiByte(CP_UTF8, 0, t, -1, u, sizeof u, NULL, NULL) <= 0) u[0] = 0;
+    if (WideCharToMultiByte(CP_UTF8, 0, t, -1, u, size, NULL, NULL) <= 0) u[0] = 0;
     for (char *c = u; *c; c++)
         if (*c == '"' || *c == '\n' || *c == '\r') *c = ' ';
-    FILE *f = _wfopen(L"C:\\saipen_questions.txt", L"a");
+}
+
+/* a line of the window log, with the time; the file kept small */
+static void log_line(const char *text)
+{
+    FILE *f = _wfopen(L"C:\\saipen_windows.txt", L"a");
     if (!f) return;
-    /* a few lines a year; kept small all the same */
-    if (fseek(f, 0, SEEK_END) == 0 && ftell(f) > 8192) {
+    if (fseek(f, 0, SEEK_END) == 0 && ftell(f) > 16384) {
         fclose(f);
-        f = _wfopen(L"C:\\saipen_questions.txt", L"w");
+        f = _wfopen(L"C:\\saipen_windows.txt", L"w");
         if (!f) return;
     }
     SYSTEMTIME st;
     GetLocalTime(&st);
-    fprintf(f, "%04u-%02u-%02u %02u:%02u:%02u \"%s\" %s\n", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute,
-            st.wSecond, u, what);
+    fprintf(f, "%04u-%02u-%02u %02u:%02u:%02u %s\n", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond,
+            text);
     fclose(f);
 }
 
 /* the last question given the focus by the look: once each, not on every look */
 static HWND question_focused;
 
-static void show_question(HWND main, DWORD pid, int always)
+static void bring_out_question(const struct sai_tops *s, int always)
 {
-    if (!main || IsWindowEnabled(main)) return;   /* no question open: the usual case, one call */
-    struct sai_tops s;
-    s.main = main;
-    s.pid = pid;
-    s.n = 0;
-    EnumWindows(list_sai_tops, (LPARAM)&s);
-    int i = wh_hidden_question(s.t, s.n, always);
+    if (!s->main || IsWindowEnabled(s->main)) return;
+    int i = wh_hidden_question(s->t, s->n, always);
     if (i < 0) return;
-    HWND q = s.w[i];
+    HWND q = s->w[i];
     int behind = 0;
     for (int k = 0; k < i; k++)
-        if (s.t[k].is_main) behind = 1;
+        if (s->t[k].is_main) behind = 1;
     RECT r;
     int32_t to[2];
     int moved = 0;
@@ -594,9 +602,49 @@ static void show_question(HWND main, DWORD pid, int always)
         SetForegroundWindow(q);
         question_focused = q;
     }
-    if (behind) note_question(q, always ? "was behind SAI's window: brought to the front (Bring SAI back)"
-                                        : "was behind SAI's window: brought to the front");
-    else if (moved) note_question(q, "was off the screen: moved onto it (Bring SAI back)");
+    if (behind || moved) {
+        char u[200], line[300];
+        question_title(q, u, sizeof u);
+        snprintf(line, sizeof line, "question \"%s\" %s%s", u,
+                 behind ? "was behind SAI's window: brought to the front" : "was off the screen: moved onto it",
+                 always ? " (Bring SAI back or Exit SAI)" : "");
+        log_line(line);
+    }
+}
+
+/* Bring SAI back, Exit SAI: SAI waiting on a question brings that out, with the focus */
+static void show_question(HWND main, DWORD pid, int always)
+{
+    if (!main || IsWindowEnabled(main)) return;   /* no question open: the usual case, one call */
+    struct sai_tops s;
+    list_sai(&s, main, pid);
+    bring_out_question(&s, always);
+}
+
+static struct wh_sai_state logged;
+static int have_logged;
+
+/* every look: the window log, then a question behind SAI's window to the front */
+static void look_at_sai(HWND main, DWORD pid)
+{
+    struct sai_tops s;
+    list_sai(&s, main, pid);
+    HWND fg = GetForegroundWindow();
+    int fgi = fg ? -1 : -2;
+    for (int k = 0; k < s.n; k++)
+        if (s.w[k] == fg) fgi = k;
+    struct wh_sai_state st;
+    int q;
+    wh_sai_state_of(s.t, s.n, fgi, &st, &q);
+    if (have_logged ? !wh_sai_state_same(&st, &logged) : st.found) {
+        char u[200] = "", line[300];
+        if (q >= 0) question_title(s.w[q], u, sizeof u);
+        wh_sai_state_text(&st, u, line, sizeof line);
+        log_line(line);
+        logged = st;
+        have_logged = 1;
+    }
+    bring_out_question(&s, 0);
 }
 
 /*
@@ -814,7 +862,7 @@ static DWORD WINAPI maximize_sai(LPVOID unused)
         default:
             break;
         }
-        if (m.w) show_question(m.w, m.pid, 0);   /* a question behind SAI's window: in front */
+        look_at_sai(m.w, m.pid);   /* the window log; a question behind SAI's window: in front */
         Sleep((DWORD)wh_maximize_next_ms(&state, (int64_t)GetTickCount64()));
     }
     return 0;
