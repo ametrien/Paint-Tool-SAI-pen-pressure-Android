@@ -757,6 +757,11 @@ static int main_zoomed(HWND w)
 /* A maximized main window that reaches into the strip: un-maximized first (SAI
  * snaps a maximized window back to the whole screen), then made as wide as the
  * tablet's part, as a maximized window would be. */
+/* A maximized window of SAI's (its main window, or a floating view the artist
+ * maximized, 2026-12-11) that reaches into the strip: made normal again with
+ * the tablet's part as its size, in one step (SetWindowPlacement), neither
+ * activated nor raised. Restoring first and moving after left SAI's window a
+ * little lower at times (a black strip above it). */
 static void fit_main(HWND w)
 {
     if (!have_layout || !IsZoomed(w)) return;
@@ -764,8 +769,18 @@ static void fit_main(HWND w)
     if (!GetWindowRect(w, &r)) return;
     int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top }, to[4];
     if (!wh_layout_target(WH_WIN_MAIN, rect, 0, 1, &last_layout, to)) return;
-    ShowWindow(w, SW_RESTORE);
-    SetWindowPos(w, NULL, to[0], to[1], to[2], to[3], SWP_NOACTIVATE | SWP_NOZORDER);
+    WINDOWPLACEMENT wp;
+    memset(&wp, 0, sizeof wp);
+    wp.length = sizeof wp;
+    if (!GetWindowPlacement(w, &wp)) return;
+    wp.flags = 0;
+    wp.showCmd = SW_SHOWNOACTIVATE;
+    /* workspace coordinates: the work area starts at 0,0 here */
+    wp.rcNormalPosition.left = to[0];
+    wp.rcNormalPosition.top = to[1];
+    wp.rcNormalPosition.right = to[0] + to[2];
+    wp.rcNormalPosition.bottom = to[1] + to[3];
+    SetWindowPlacement(w, &wp);
 }
 
 struct layout {
@@ -800,7 +815,7 @@ static BOOL CALLBACK place_sai_window(HWND w, LPARAM p)
         wh_view_canvas(t, c, sizeof c);
         kind = c[0] && strcmp(c, y->canvas) == 0 ? WH_WIN_VIEW_ACTIVE : WH_WIN_VIEW_OTHER;
     }
-    if (kind == WH_WIN_MAIN && IsZoomed(w)) {
+    if (IsZoomed(w)) {   /* the main window, or a view the artist maximized */
         fit_main(w);
         return TRUE;
     }

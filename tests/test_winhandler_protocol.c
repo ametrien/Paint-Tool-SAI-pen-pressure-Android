@@ -391,6 +391,9 @@ static void test_layout(void)
             small[4] = { 100, 100, 800, 600 }, exact[4] = { 0, 0, 2000, 1200 };
     CHECK(wh_main_fitted(fit, &on) && wh_main_fitted(exact, &on), "fitted: -6 2012 wide, or exactly the tablet");
     CHECK(!wh_main_fitted(pushed, &on), "not fitted: pushed right, its right edge past the tablet");
+    int32_t lower[4] = { -6, 64, 2012, 1205 }, short_[4] = { -6, -6, 2012, 900 };
+    CHECK(!wh_main_fitted(lower, &on), "not fitted: left lower, a black strip above it");
+    CHECK(!wh_main_fitted(short_, &on), "not fitted: not as tall as the tablet");
     CHECK(!wh_main_fitted(wide, &on) && !wh_main_fitted(small, &on), "not fitted: over the strip, or made smaller");
 
     /* the front canvas's view */

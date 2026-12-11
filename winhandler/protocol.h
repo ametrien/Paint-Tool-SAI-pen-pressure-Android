@@ -544,7 +544,7 @@ static inline void wh_view_canvas(const char *view_title, char *out, size_t size
  * Where one of SAI's windows should be. rect = x, y, w, h as GetWindowRect gives
  * them; front: it is the foreground window; zoomed: it is maximized. Returns 1
  * and the new x, y, w, h in out if it must move or change size, else 0.
- * - the main window, maximized over the whole X screen (Wine's work area cannot
+ * - the main window or any other, maximized over the whole X screen (Wine's work area cannot
  *   be made smaller from outside: it is kept per process): as wide as the
  *   tablet's part, with the same frame overhang on both sides as a maximized
  *   window has. SAI snaps a maximized window back to the whole screen, so the
@@ -605,8 +605,11 @@ static inline int wh_layout_target(int kind, const int32_t rect[4], int front, i
  * SAI back count it as maximized, or they would spread it over the strip again. */
 static inline int wh_main_fitted(const int32_t rect[4], const struct wh_layout *l)
 {
-    int32_t x = rect[0], w = rect[2];
-    return x <= 0 && x >= -WH_FRAME && x + w >= l->shown_w && x + w <= l->shown_w + WH_FRAME;
+    int32_t x = rect[0], y = rect[1], w = rect[2], h = rect[3];
+    /* the top too: a window left a little lower (a black strip above it,
+     * 2026-12-11) is not fitted, so the start maximize does it again */
+    return x <= 0 && x >= -WH_FRAME && x + w >= l->shown_w && x + w <= l->shown_w + WH_FRAME
+        && y <= 0 && y >= -WH_FRAME && y + h >= l->shown_h - WH_FRAME && y + h <= l->shown_h + WH_FRAME;
 }
 
 #endif
