@@ -545,8 +545,9 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>测试版：如果 SAI 启动后对笔或手指的点击没有反应（光标会动，但点不下去），请告诉我现在是否有反应。如果还是没有，请把这里“更多”>“报告问题”>“复制”的文字发给我。</item>
-        <item>如果之后 SAI 又没有反应，“让 SAI 回到全屏”（手势或屏幕按键）现在也会让 SAI 重新成为活动窗口。</item>
+        <item>测试版：如果 SAI 启动后对笔或手指的点击没有反应（光标会动，但点不下去），请告诉我现在是否有反应。如果还是没有，请把这里“更多”>“报告问题”>“复制”的文字发给我。现在那里也会显示 SAI 的窗口当时的状态。</item>
+        <item>SAI 自己的提问窗口（例如滑动关闭 SAI 后出现的“Aborted Works”）有时会藏在它的窗口后面打开，让 SAI 看起来像卡住了。现在 Pen 会把这样的提问窗口放到最前面。</item>
+        <item>四指长按，“窗口”标签：“收拢 SAI 的窗口”会把 SAI 的所有窗口放回屏幕内且都不超过屏幕大小，用于某个窗口已经够不着的时候。“让 SAI 回到全屏”也在这里，现在它还会把 SAI 正在等待回答的提问窗口放到最前面，并让 SAI 重新成为活动窗口。</item>
         <item>测试版：如果 SAI 一直卡顿，直到切换到别的应用再回来才好，请打开“保存速度日志”，并把卡顿那次的速度日志（“文档”里的“SAI Pen logs”文件夹）发给我。现在每次切换都会记录下来。</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
