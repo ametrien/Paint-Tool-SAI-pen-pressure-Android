@@ -375,13 +375,23 @@ static void test_layout(void)
     CHECK(moves(WH_WIN_MAIN, -6, -6, 4146, 1212, 1, 1, &on, o) && o[0] == -6 && o[1] == -6 && o[2] == 2012 && o[3] == 1212,
           "main window maximized over the whole X screen: as wide as the tablet, same overhang");
     CHECK(!moves(WH_WIN_MAIN, -6, -6, 2012, 1212, 1, 1, &on, o), "main window maximized into the tablet: left alone");
-    CHECK(!moves(WH_WIN_MAIN, -6, -6, 2022, 1212, 1, 1, &on, o), "main window maximized, right edge 16 px past the tablet: left alone");
-    CHECK(moves(WH_WIN_MAIN, -6, -6, 2023, 1212, 1, 1, &off, o) && o[2] == 2012, "main window, 17 px past: fitted, also in mode 0");
+    CHECK(!moves(WH_WIN_MAIN, -6, -6, 2012, 1212, 1, 1, &on, o), "main window maximized into the tablet, 6 px frame: left alone");
+    CHECK(moves(WH_WIN_MAIN, -6, -6, 2013, 1212, 1, 1, &off, o) && o[2] == 2012, "main window maximized, 7 px past: fitted, also in mode 0");
     CHECK(moves(WH_WIN_MAIN, 0, 0, 4134, 1200, 1, 1, &on, o) && o[0] == 0 && o[2] == 2000,
           "main window maximized without overhang: the tablet's width");
     CHECK(moves(WH_WIN_MAIN, 1500, 100, 800, 600, 1, 0, &on, o) && o[0] == 1200 && o[1] == 100 && o[2] == 800 && o[3] == 600,
           "main window made smaller, half in the strip: moved back, size kept");
     CHECK(!moves(WH_WIN_MAIN, 100, 100, 800, 600, 1, 0, &on, o), "main window made smaller, on the tablet: left alone");
+    CHECK(!moves(WH_WIN_MAIN, -6, -6, 2012, 1205, 1, 0, &on, o), "main window fitted (un-maximized, tablet-wide): left alone");
+    CHECK(moves(WH_WIN_MAIN, 0, -6, 2012, 1205, 1, 0, &on, o) && o[0] == -6 && o[1] == -6 && o[2] == 2012 && o[3] == 1205,
+          "fitted main window pushed 6 px right (its right edge cut off): back to -6");
+    CHECK(moves(WH_WIN_MAIN, 0, 0, 4132, 1200, 1, 0, &on, o) && o[0] == -6 && o[2] == 2012,
+          "main window not maximized but over the whole X screen: fitted to the tablet");
+    int32_t fit[4] = { -6, -6, 2012, 1205 }, pushed[4] = { 0, -6, 2012, 1205 }, wide[4] = { -6, -6, 4144, 1205 },
+            small[4] = { 100, 100, 800, 600 }, exact[4] = { 0, 0, 2000, 1200 };
+    CHECK(wh_main_fitted(fit, &on) && wh_main_fitted(exact, &on), "fitted: -6 2012 wide, or exactly the tablet");
+    CHECK(!wh_main_fitted(pushed, &on), "not fitted: pushed right, its right edge past the tablet");
+    CHECK(!wh_main_fitted(wide, &on) && !wh_main_fitted(small, &on), "not fitted: over the strip, or made smaller");
 
     /* the front canvas's view */
     CHECK(moves(WH_WIN_VIEW_ACTIVE, 39, 39, 664, 951, 0, 0, &on, o) && o[0] == 2000 && o[1] == 0 && o[2] == 664 && o[3] == 951,

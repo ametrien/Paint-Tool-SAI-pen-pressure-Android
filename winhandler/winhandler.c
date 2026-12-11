@@ -306,6 +306,8 @@ static void restore_sai(void);
 static void bring_back_sai(void);
 static void type_text(const uint16_t *text, int n);
 static void sai_layout(const struct wh_layout *l);
+static int main_zoomed(HWND w);
+static void fit_main(HWND w);
 
 static void handle(const unsigned char *d, int n)
 {
@@ -546,9 +548,12 @@ static void bring_back_sai(void)
 {
     struct sai_main m = { NULL, 0 };
     EnumWindows(find_sai_main, (LPARAM)&m);
-    int what = wh_bring_back_step(m.w != NULL, m.w && IsIconic(m.w), m.w && IsZoomed(m.w));
+    int what = wh_bring_back_step(m.w != NULL, m.w && IsIconic(m.w), m.w && main_zoomed(m.w));
     if (what & WH_BACK_RESTORE) ShowWindow(m.w, SW_RESTORE);
-    if (what & WH_BACK_MAXIMIZE) ShowWindow(m.w, SW_MAXIMIZE);
+    if (what & WH_BACK_MAXIMIZE) {
+        ShowWindow(m.w, SW_MAXIMIZE);
+        fit_main(m.w);   /* with a second screen: the tablet's part, not the strip too */
+    }
     if (what & WH_BACK_FRONT) SetForegroundWindow(m.w);
 }
 
@@ -582,15 +587,43 @@ static void type_text(const uint16_t *text, int n)
 /*
  * SAI_LAYOUT (saipen/SecondScreen.java): the X screen is wider than the tablet,
  * and a second screen (a TV) shows the strip right of the tablet's part. We do
- * what a window manager or a taskbar does, nothing more: Windows' work area
- * becomes the tablet's part, so SAI's main window and dialogs stay where the
- * artist sees them, and the floating view of the canvas in front goes into the
- * strip once the artist is back in the main window. SAI draws that view itself,
- * as it draws any view that nothing covers. Only window positions and sizes
- * (SystemParametersInfo SPI_SETWORKAREA, SetWindowPos): no keys, no clicks, no
- * messages to SAI, nothing of its memory or code. wh_layout_target (protocol.h)
- * decides where each window goes.
+ * what a window manager does, nothing more: SAI's main window fills the
+ * tablet's part as if maximized there, dialogs stay where the artist sees them,
+ * and the floating view of the canvas in front goes into the strip once the
+ * artist is back in the main window. SAI draws that view itself, as it draws
+ * any view that nothing covers. Only window positions and sizes (ShowWindow,
+ * SetWindowPos): no keys, no clicks, no messages to SAI, nothing of its memory
+ * or code. wh_layout_target (protocol.h) decides where each window goes.
  */
+/* the last SAI_LAYOUT, for the maximize at SAI's start and Bring SAI back */
+static struct wh_layout last_layout;
+static volatile LONG have_layout;
+
+/* SAI's main window is maximized, or fitted to the tablet's part in its place */
+static int main_zoomed(HWND w)
+{
+    if (IsZoomed(w)) return 1;
+    if (!have_layout) return 0;
+    RECT r;
+    if (!GetWindowRect(w, &r)) return 0;
+    int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top };
+    return wh_main_fitted(rect, &last_layout);
+}
+
+/* A maximized main window that reaches into the strip: un-maximized first (SAI
+ * snaps a maximized window back to the whole screen), then made as wide as the
+ * tablet's part, as a maximized window would be. */
+static void fit_main(HWND w)
+{
+    if (!have_layout || !IsZoomed(w)) return;
+    RECT r;
+    if (!GetWindowRect(w, &r)) return;
+    int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top }, to[4];
+    if (!wh_layout_target(WH_WIN_MAIN, rect, 0, 1, &last_layout, to)) return;
+    ShowWindow(w, SW_RESTORE);
+    SetWindowPos(w, NULL, to[0], to[1], to[2], to[3], SWP_NOACTIVATE | SWP_NOZORDER);
+}
+
 struct layout {
     struct wh_layout l;
     DWORD sai;                /* SAI's process */
@@ -623,8 +656,12 @@ static BOOL CALLBACK place_sai_window(HWND w, LPARAM p)
         wh_view_canvas(t, c, sizeof c);
         kind = c[0] && strcmp(c, y->canvas) == 0 ? WH_WIN_VIEW_ACTIVE : WH_WIN_VIEW_OTHER;
     }
+    if (kind == WH_WIN_MAIN && IsZoomed(w)) {
+        fit_main(w);
+        return TRUE;
+    }
     int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top }, to[4];
-    if (!wh_layout_target(kind, rect, w == y->front, IsZoomed(w), &y->l, to)) return TRUE;
+    if (!wh_layout_target(kind, rect, w == y->front, 0, &y->l, to)) return TRUE;
     UINT flags = SWP_NOACTIVATE | SWP_NOZORDER;
     if (to[2] == rect[2] && to[3] == rect[3]) flags |= SWP_NOSIZE;
     SetWindowPos(w, NULL, to[0], to[1], to[2], to[3], flags);
@@ -646,9 +683,10 @@ static BOOL CALLBACK find_main_canvas(HWND w, LPARAM p)
 
 static void sai_layout(const struct wh_layout *l)
 {
-    RECT want = { 0, 0, l->shown_w, l->shown_h }, cur;
-    if (!SystemParametersInfoW(SPI_GETWORKAREA, 0, &cur, 0) || !EqualRect(&cur, &want))
-        SystemParametersInfoW(SPI_SETWORKAREA, 0, &want, SPIF_SENDCHANGE);
+    /* (SPI_SETWORKAREA would be the window manager's way, but Wine keeps the work
+     * area per process: SAI would never see it. Hence fit_main.) */
+    last_layout = *l;
+    have_layout = 1;
     struct sai_main m = { NULL, 0 };
     EnumWindows(find_sai_main, (LPARAM)&m);
     if (!m.w) return;
@@ -668,10 +706,11 @@ static DWORD WINAPI maximize_sai(LPVOID unused)
     for (;;) {
         struct sai_main m = { NULL, 0 };
         EnumWindows(find_sai_main, (LPARAM)&m);
-        switch (m.w ? wh_maximize_step(&state, m.pid, IsZoomed(m.w), IsIconic(m.w), (int64_t)GetTickCount64())
+        switch (m.w ? wh_maximize_step(&state, m.pid, main_zoomed(m.w), IsIconic(m.w), (int64_t)GetTickCount64())
                     : WH_SHOW_NOTHING) {
         case WH_SHOW_MAXIMIZE:
             ShowWindow(m.w, SW_MAXIMIZE);
+            fit_main(m.w);   /* with a second screen: the tablet's part, not the strip too */
             break;
         case WH_SHOW_RESTORE:
             ShowWindow(m.w, SW_RESTORE);

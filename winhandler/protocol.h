@@ -328,8 +328,8 @@ static inline int wh_close_step(int found, int enabled, int has_dialog)
  * The X screen is wider than the tablet (saipen/SecondScreen): the tablet shows
  * its own part (shown_w x shown_h, from 0,0); to its right is a strip of
  * strip_w x shown_h at strip_x, which a second screen (a TV) shows. We act as a
- * window manager would, nothing more: Windows' work area becomes the tablet's
- * part, SAI's main window and its dialogs stay in it, and the floating view
+ * window manager would, nothing more: SAI's main window fills the tablet's
+ * part as if maximized there, its dialogs stay in it, and the floating view
  * (View > New Floating View) of the canvas in front goes into the strip, once the
  * artist has gone back to the main window. Only window positions and sizes;
  * nothing of SAI's memory or code.
@@ -342,6 +342,8 @@ enum { WH_WIN_MAIN, WH_WIN_VIEW_ACTIVE, WH_WIN_VIEW_OTHER, WH_WIN_OTHER };
 
 /* where a view goes when it is parked: right of the desktop, so Windows paints nothing of it */
 #define WH_PARK_GAP 64
+/* how far a maximized window's frame reaches past the screen on each side (Wine: -6,-6 2012x1205 on 2000x1200) */
+#define WH_FRAME 6
 
 static inline int wh_read_layout(struct wh_reader *r, struct wh_layout *l)
 {
@@ -413,9 +415,13 @@ static inline void wh_view_canvas(const char *view_title, char *out, size_t size
  * Where one of SAI's windows should be. rect = x, y, w, h as GetWindowRect gives
  * them; front: it is the foreground window; zoomed: it is maximized. Returns 1
  * and the new x, y, w, h in out if it must move or change size, else 0.
- * - the main window, maximized and reaching into the strip (Wine maximized it
- *   over the whole X screen): as wide as the tablet's part, with the same
- *   frame overhang on both sides as a maximized window has;
+ * - the main window, maximized over the whole X screen (Wine's work area cannot
+ *   be made smaller from outside: it is kept per process): as wide as the
+ *   tablet's part, with the same frame overhang on both sides as a maximized
+ *   window has. SAI snaps a maximized window back to the whole screen, so the
+ *   caller un-maximizes it first (wh_main_fitted then counts it as maximized);
+ * - the main window not maximized and reaching past the tablet's part: as wide
+ *   as the tablet at most, with its overhang shared on both sides;
  * - the front canvas's view, mode 1: to the strip's top left, made smaller only
  *   if it is bigger than the strip; left where it is while the artist works in it
  *   (it is the foreground window: just opened, zoom being set);
@@ -433,8 +439,12 @@ static inline int wh_layout_target(int kind, const int32_t rect[4], int front, i
     int32_t nx = x, ny = y, nw = w, nh = h;
     int32_t park_x = l->strip_x + l->strip_w + WH_PARK_GAP;
     if (kind == WH_WIN_MAIN && zoomed) {
-        if (x + w <= l->shown_w + 16) return 0;
+        if (x + w <= l->shown_w + WH_FRAME) return 0;
         nw = x < 0 ? l->shown_w - 2 * x : l->shown_w - x;
+    } else if (kind == WH_WIN_MAIN) {
+        if (x + w <= l->shown_w + WH_FRAME) return 0;
+        if (nw > l->shown_w + 2 * WH_FRAME) nw = l->shown_w + 2 * WH_FRAME;
+        nx = nw > l->shown_w ? -(nw - l->shown_w) / 2 : l->shown_w - nw;
     } else if ((kind == WH_WIN_VIEW_ACTIVE || kind == WH_WIN_VIEW_OTHER) && l->mode == 0) {
         if (x < l->shown_w) return 0;
         if (nw > l->shown_w) nw = l->shown_w;
@@ -458,6 +468,15 @@ static inline int wh_layout_target(int kind, const int32_t rect[4], int front, i
     if (nx == x && ny == y && nw == w && nh == h) return 0;
     out[0] = nx; out[1] = ny; out[2] = nw; out[3] = nh;
     return 1;
+}
+
+/* The main window as wh_layout_target fits it: not maximized, but filling the
+ * tablet's part as a maximized one would. The maximize at SAI's start and Bring
+ * SAI back count it as maximized, or they would spread it over the strip again. */
+static inline int wh_main_fitted(const int32_t rect[4], const struct wh_layout *l)
+{
+    int32_t x = rect[0], w = rect[2];
+    return x <= 0 && x >= -WH_FRAME && x + w >= l->shown_w && x + w <= l->shown_w + WH_FRAME;
 }
 
 #endif
