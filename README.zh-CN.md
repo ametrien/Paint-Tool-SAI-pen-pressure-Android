@@ -1517,7 +1517,7 @@ SAI 能在以上所有设备上运行（共 26 个型号，下表按厂商排序
 |---|---|---|---|---|
 | Huawei MatePad 11.5 PaperMatte |  |  | 一切正常 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxnbcop9ngk/) |
 | Huawei MatePad 11.5 S, Magic Pen Pro（据用户报告） |  |  | 运行完美。用户希望加一个开关，让手指不画线 | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19t5ko27l3dpd/) |
-| Huion Kamvas Pad 12, Huion 笔 |  |  | 目前运行稳定，笔压完美。这是一款还没有任何反馈的新平板，用户抱着试试看的心态装上，结果直接就能用 | [1](https://x.com/rin5sao2/status/2126494673028124926) |
+| Huion Kamvas Pad 12, Huion 笔 |  |  | 目前运行稳定，笔压完美。这是一款还没有任何反馈的新平板，用户抱着试试看的心态装上，结果直接就能用。之后：600dpi 的原稿文件也能很快打开，勾线看起来也没问题。左手拿着 8BitDo 手柄，按住按键就能在笔悬空时用吸管取色，画起来几乎和电脑上一样 | [1](https://x.com/rin5sao2/status/2126494673028124926), [2](https://x.com/rin5sao2/status/2131409532459122898) |
 | Huion Kamvas Slate 11 |  |  | 能用，有一些输入延迟。Pen 自己找到了下载好的 SAI，用户自己的笔刷也顺利添加。慢速线条抖动很明显：用户说这是平板本身和它的笔的问题，不是 SAI | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4pkpibg3cz/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tfkrglkouf6/) |
 | Lenovo Legion Tab Gen 3, Lenovo Precision Pen 2（主动笔） |  |  | 能用，目前没有问题。同一个授权在两台 Lenovo 平板上都能用；电脑上的纹理文件很容易添加 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | Lenovo Yoga Tab (TB710FU) |  |  | 能用。A4 画布上滚动等操作响应较慢，防手掌误触也还不够好。用户觉得为 Android 优化的 Clip Studio Paint 更强 | [1](https://x.com/tikasitu/status/2129894175982440488), [2](https://x.com/tikasitu/status/2130238731311599838) |

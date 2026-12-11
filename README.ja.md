@@ -1589,7 +1589,7 @@ SAI はこの 26 機種で動作します（下の表はメーカー順です）
 |---|---|---|---|---|
 | Huawei MatePad 11.5 PaperMatte |  |  | すべて動作します | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxnbcop9ngk/) |
 | Huawei MatePad 11.5 S, Magic Pen Pro（報告による） |  |  | 完璧に動作します。指で描かないようにするスイッチの要望がありました | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19t5ko27l3dpd/) |
-| Huion Kamvas Pad 12, Huion のペン |  |  | 今のところしっかり動作し、筆圧も完璧です。まだ報告のない新しいタブレットだったので、ユーザーさんは賭けで試したそうですが、そのまま動きました | [1](https://x.com/rin5sao2/status/2126494673028124926) |
+| Huion Kamvas Pad 12, Huion のペン |  |  | 今のところしっかり動作し、筆圧も完璧です。まだ報告のない新しいタブレットだったので、ユーザーさんは賭けで試したそうですが、そのまま動きました。その後：600dpi の原稿データもサクッと開け、ペン入れも普通にできそうとのこと。左手デバイスの 8BitDo のボタンを押しながら、ペンが空中にあるままスポイトが使え、ほぼ PC と同じ感覚で描けるそうです | [1](https://x.com/rin5sao2/status/2126494673028124926), [2](https://x.com/rin5sao2/status/2131409532459122898) |
 | Huion Kamvas Slate 11 |  |  | 動作しますが、入力に少し遅延があります。Pen はダウンロードした SAI を自動で見つけ、ユーザーさん自身のブラシも問題なく追加できました。ゆっくり引いた線が大きく揺れますが、ユーザーさんによると SAI ではなくタブレット自体とそのペンが原因です | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4pkpibg3cz/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tfkrglkouf6/) |
 | Lenovo Legion Tab Gen 3, Lenovo Precision Pen 2 (active) |  |  | 動作します。今のところ問題なし。同じライセンスが 2 台の Lenovo タブレットの両方で使えます。PC のテクスチャファイルも簡単に追加できました | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | Lenovo Yoga Tab (TB710FU) |  |  | 動作します。A4 サイズだとスクロールなどの反応が重く、パームリジェクションもいまひとつ。Android 向けに最適化されたクリスタのほうが強い印象とのこと | [1](https://x.com/tikasitu/status/2129894175982440488), [2](https://x.com/tikasitu/status/2130238731311599838) |
