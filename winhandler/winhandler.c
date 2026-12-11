@@ -71,6 +71,7 @@
 #include <wchar.h>
 
 #include "protocol.h"
+#include <stdio.h>
 
 static SOCKET sock = INVALID_SOCKET;
 static struct sockaddr_in app_addr;
@@ -498,6 +499,96 @@ static BOOL CALLBACK find_sai_main(HWND w, LPARAM p)
 }
 
 /*
+ * SAI's question behind its own window (wh_hidden_question, protocol.h):
+ * brought to the front, given the focus once, and noted in
+ * C:\saipen_questions.txt for Report a problem (HiddenQuestions.java). Only
+ * SetWindowPos and SetForegroundWindow on SAI's question: no keys, no clicks.
+ */
+#define WH_TOPS_MAX 64
+
+struct sai_tops {
+    HWND main;
+    DWORD pid;
+    int n;
+    HWND w[WH_TOPS_MAX];
+    struct wh_top t[WH_TOPS_MAX];
+};
+
+/* SAI's shown top-level windows, front first (EnumWindows goes in that order) */
+static BOOL CALLBACK list_sai_tops(HWND w, LPARAM p)
+{
+    struct sai_tops *s = (struct sai_tops *)p;
+    DWORD pid = 0;
+    if (s->n >= WH_TOPS_MAX) return FALSE;
+    GetWindowThreadProcessId(w, &pid);
+    if (pid != s->pid || !IsWindowVisible(w)) return TRUE;
+    s->w[s->n] = w;
+    s->t[s->n].is_main = w == s->main;
+    s->t[s->n].enabled = IsWindowEnabled(w) ? 1 : 0;
+    s->t[s->n].owned = GetWindow(w, GW_OWNER) != NULL;
+    s->n++;
+    return TRUE;
+}
+
+static void note_question(HWND q, const char *what)
+{
+    wchar_t t[64] = L"";
+    char u[200];
+    GetWindowTextW(q, t, 64);
+    if (WideCharToMultiByte(CP_UTF8, 0, t, -1, u, sizeof u, NULL, NULL) <= 0) u[0] = 0;
+    for (char *c = u; *c; c++)
+        if (*c == '"' || *c == '\n' || *c == '\r') *c = ' ';
+    FILE *f = _wfopen(L"C:\\saipen_questions.txt", L"a");
+    if (!f) return;
+    /* a few lines a year; kept small all the same */
+    if (fseek(f, 0, SEEK_END) == 0 && ftell(f) > 8192) {
+        fclose(f);
+        f = _wfopen(L"C:\\saipen_questions.txt", L"w");
+        if (!f) return;
+    }
+    SYSTEMTIME st;
+    GetLocalTime(&st);
+    fprintf(f, "%04u-%02u-%02u %02u:%02u:%02u \"%s\" %s\n", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute,
+            st.wSecond, u, what);
+    fclose(f);
+}
+
+/* the last question given the focus by the look: once each, not on every look */
+static HWND question_focused;
+
+static void show_question(HWND main, DWORD pid, int always)
+{
+    if (!main || IsWindowEnabled(main)) return;   /* no question open: the usual case, one call */
+    struct sai_tops s;
+    s.main = main;
+    s.pid = pid;
+    s.n = 0;
+    EnumWindows(list_sai_tops, (LPARAM)&s);
+    int i = wh_hidden_question(s.t, s.n, always);
+    if (i < 0) return;
+    HWND q = s.w[i];
+    int behind = 0;
+    for (int k = 0; k < i; k++)
+        if (s.t[k].is_main) behind = 1;
+    RECT r;
+    int32_t to[2];
+    int moved = 0;
+    if (always && GetWindowRect(q, &r)) {
+        int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top };
+        moved = wh_into_screen(rect, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), to);
+    }
+    if (moved) SetWindowPos(q, HWND_TOP, to[0], to[1], 0, 0, SWP_NOSIZE | SWP_NOACTIVATE);
+    else SetWindowPos(q, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+    if (always || q != question_focused) {
+        SetForegroundWindow(q);
+        question_focused = q;
+    }
+    if (behind) note_question(q, always ? "was behind SAI's window: brought to the front (Bring SAI back)"
+                                        : "was behind SAI's window: brought to the front");
+    else if (moved) note_question(q, "was off the screen: moved onto it (Bring SAI back)");
+}
+
+/*
  * Exit SAI on the on-screen keys (wh_close_step, protocol.h): the message
  * SAI's red cross sends, posted to SAI's main window. SAI then does what it
  * always does on its red cross: asks about unsaved drawings, and stays open
@@ -516,8 +607,12 @@ static void close_sai(void)
         break;
     case WH_CLOSE_SHOW_DIALOG:
         SetForegroundWindow(dialog);
+        show_question(m.w, m.pid, 1);   /* behind SAI's window, or never active (GetLastActivePopup misses it) */
         break;
     default:
+        /* disabled, and GetLastActivePopup knows no question: one that never
+         * became active (2026-12-11), still brought out */
+        show_question(m.w, m.pid, 1);
         break;
     }
 }
@@ -541,6 +636,7 @@ static void bring_back_sai(void)
     if (what & WH_BACK_RESTORE) ShowWindow(m.w, SW_RESTORE);
     if (what & WH_BACK_MAXIMIZE) ShowWindow(m.w, SW_MAXIMIZE);
     if (what & WH_BACK_FRONT) SetForegroundWindow(m.w);
+    if (m.w) show_question(m.w, m.pid, 1);   /* SAI waiting on a question: that in front, with the focus */
 }
 
 /* TYPE_TEXT: each UTF-16 unit as a Unicode key press and release
@@ -588,6 +684,7 @@ static DWORD WINAPI maximize_sai(LPVOID unused)
         default:
             break;
         }
+        if (m.w) show_question(m.w, m.pid, 0);   /* a question behind SAI's window: in front */
         Sleep((DWORD)wh_maximize_next_ms(&state, (int64_t)GetTickCount64()));
     }
     return 0;

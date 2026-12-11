@@ -281,6 +281,59 @@ static inline int wh_bring_back_step(int found, int iconic, int zoomed)
 }
 
 /*
+ * SAI's question behind its own window (2026-12-11, on the author's tablet):
+ * SAI had been swiped away, and at the next start its "Aborted Works" question
+ * came 16 s after its main window, stayed BEHIND it and never became the
+ * active window. While a question is open SAI's main window is disabled and
+ * takes no taps, so SAI looked frozen; its red cross stayed red (SAI greys it
+ * only when its window loses the focus, and nothing had it). Whether this is
+ * what others see as "SAI doesn't react" (#14, #18) is not known yet.
+ * Windows keeps a window in front of the window that owns it; where that did
+ * not happen, we do it, as a window manager would: the window's place in
+ * front and the focus, nothing else.
+ *
+ * list: SAI's shown top-level windows, front first (EnumWindows' order).
+ * Returns the index of the question to bring to the front, or -1:
+ * - only while SAI's main window is disabled (SAI waits for an answer);
+ * - a question: an enabled window that has an owner (SAI's question, or a
+ *   question's own question); the frontmost of those behind the main window;
+ * - with always (Bring SAI back, Exit SAI: the person asked): if none is
+ *   behind, the frontmost one wherever it is, to give it the focus.
+ */
+struct wh_top { int is_main, enabled, owned; };
+
+static inline int wh_hidden_question(const struct wh_top *list, int n, int always)
+{
+    int main_at = -1, front = -1;
+    for (int i = 0; i < n; i++)
+        if (list[i].is_main) { main_at = i; break; }
+    if (main_at < 0 || list[main_at].enabled) return -1;
+    for (int i = 0; i < n; i++) {
+        if (list[i].is_main || !list[i].enabled || !list[i].owned) continue;
+        if (i > main_at) return i;
+        if (front < 0) front = i;
+    }
+    return always ? front : -1;
+}
+
+/* A question brought out by the person (Bring SAI back) must also be where
+ * they can see it: moved, its size kept, to lie inside a screen of sw x sh
+ * (its left and top edge win if it is bigger). Returns 1 and the new x, y in
+ * out if it moves. */
+static inline int wh_into_screen(const int32_t rect[4], int32_t sw, int32_t sh, int32_t out[2])
+{
+    int32_t x = rect[0], y = rect[1];
+    if (x + rect[2] > sw) x = sw - rect[2];
+    if (y + rect[3] > sh) y = sh - rect[3];
+    if (x < 0) x = 0;
+    if (y < 0) y = 0;
+    if (x == rect[0] && y == rect[1]) return 0;
+    out[0] = x;
+    out[1] = y;
+    return 1;
+}
+
+/*
  * How long winhandler.exe sleeps before it looks for SAI's window again.
  * Each look is EnumWindows plus a few calls per window, all emulated and each
  * a round trip to wineserver: ten a second for the whole session took CPU
