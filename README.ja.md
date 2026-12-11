@@ -42,7 +42,7 @@
 > [!CAUTION]
 > **⛔ Pen を使うためだけに Android のタブレットやスマホを購入しないでください！ ⛔**
 >
-> **お使いの端末で動く保証はありません。** Pen は私が一人で開発しており、**私の** S Pen 付きの Samsung 端末2台（Galaxy Tab S6 Lite とスマホの Galaxy S26 Ultra）と、**その端末の** Android・One UI のバージョンで動くように作っています。
+> **お使いの端末で動く保証はありません。** Pen は私が一人で開発しており、**私の** S Pen 付きの Samsung 端末2台（Galaxy Tab S6 Lite (2022) とスマホの Galaxy S26 Ultra）と、**その端末の** Android・One UI のバージョンで動くように作っています。
 > 使ってみたい方、主に新しいことを試すのが好きな技術に詳しい方にも使っていただけるよう、無料で公開しています。
 >
 > - ❗ 私の端末で動いても、お使いの端末で動くとは**限りません**。端末や Android・One UI のバージョン（他社の端末ならそのシステム）が違えば、動作が変わることがあります。
@@ -695,7 +695,7 @@ SAI 自体にも同じ設定があります：**Other > Options > Environment** 
 設定は **A**（初期値）のままにしておきます。
 
 0.4.34 以前では、SAI で設定してください：**C** を選び、端末の **高速** コアの数を設定し
-（最低2つ。プロセッサー名と「cores」でウェブ検索してください。Galaxy Tab S6 Lite は2つです）、
+（最低2つ。プロセッサー名と「cores」でウェブ検索してください。Galaxy Tab S6 Lite (2022) は2つ、2020年モデルは4つです）、
 **OK** を押して SAI を再起動します。Pen の画面の *速度 > 高速コア*（Speed > Fast cores）では **描画**（Drawing）を
 選んだままにしてください。
 
@@ -769,7 +769,7 @@ Samsung 端末2台で作っており、ほかの方の端末で動いた機種�
 | **快適** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 以降、Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓、Galaxy S25 Ultra ✓ (?)、Galaxy Tab S9 / S9+ / S9 Ultra ✓（FE 以外）、Galaxy Tab S10+ ✓ / S10 Ultra、Galaxy Tab S11 ✓、Lenovo Legion Tab Gen 3 ✓、OnePlus Pad 2 | S26 Ultra：すべてが速い |
 | **良好、重いブラシで少し遅延** | Snapdragon 8 Gen 1、8s Gen 3、870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓、Xiaomi Pad 7 Pro ✓、Xiaomi Pad 6 ✓、Wacom MovinkPad 14 ✓ | 動く、わずかに遅延あり |
 | **普通、重いブラシで遅延** | Exynos 1380 / 1580、Snapdragon 7 シリーズ | Galaxy Tab S9 FE / FE+ ✓、Galaxy Tab S10 FE / FE+、Xiaomi Pad 7（Pro 以外）、Huawei MatePad 11.5 PaperMatte ✓ | 丸いブラシは問題なし、形のあるブラシは速いストロークで遅れる |
-| **遅い** | Snapdragon 720G 以下、Helio、Unisoc | Galaxy Tab S6 Lite ✓、Ugee UT2 ✓（Helio G99）、Galaxy Tab A などの格安タブレット | 動くが、ときどき遅くなる。大きなキャンバスや 4 GB ではさらに |
+| **遅い** | Snapdragon 720G 以下、Exynos 9611、Helio、Unisoc | Galaxy Tab S6 Lite (2022) ✓、Galaxy Tab S6 Lite (2020) ✓（Exynos 9611、2022年モデルより遅い）、Ugee UT2 ✓（Helio G99）、Galaxy Tab A などの格安タブレット | 動くが、ときどき遅くなる。大きなキャンバスや 4 GB ではさらに |
 
 ✓ は、誰かがその端末で Pen を動かしたことを表します。ほかはプロセッサーだけで分類しています。どの端末を
 使うにしても、筆圧のあるペンが必要です：[1分でペンを確認](#sai-なしで1-分でペンをチェック)。
@@ -782,8 +782,9 @@ Samsung 端末2台で作っており、ほかの方の端末で動いた機種�
 よく聞かれるのですが、正直なところ、どれがいちばんかは言えません：私自身が描いたことがあるのは Samsung の
 端末だけです。自分の端末についてわかることは：
 
-- **Galaxy Tab S6 Lite：** 少し遅いですが、Pen の初期設定どおり SAI に高速コアだけを見せていれば問題ありません
-  （*速度 > SAI に見せるコア*（Speed > Cores SAI sees））。
+- **Galaxy Tab S6 Lite (2022)：** 少し遅いですが、Pen の初期設定どおり SAI に高速コアだけを見せていれば問題ありません
+  （*速度 > SAI に見せるコア*（Speed > Cores SAI sees））。ご注意ください：同じ名前の2020年モデルはプロセッサが古く遅いため（Exynos 9611）、
+  SAI もさらに遅くなります（[動作確認済みの端末](#動作確認済みの端末)）。
 - **Galaxy S24 Ultra：** SAI がサクサク動きます。
 
 古い端末でもよく動くように、コードの中でできるところはどこでも Pen を速くし続けています。
@@ -1576,7 +1577,7 @@ Pen は、純正の S Pen が付いた自分の端末2台、**Galaxy Tab S6 Lite
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（ゆっくり引いた線が揺れるのは SAI ではなく、タブレット自体のペンが原因です）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX（ペンについてはまだ報告がありません）
-- **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10+, Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
@@ -1595,6 +1596,7 @@ SAI はこの 26 機種で動作します（下の表はメーカー順です）
 | Lenovo Yoga Tab Plus Gen 2, Lenovo Precision Pen 3 (active) |  |  | 動作します。今のところ問題なし（Legion Tab Gen 3 と同じユーザーさん） | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | NEC LAVIE Tab EX |  |  | SAI 2 が動作し、ライセンスの認証もできました。ペンと筆圧についてはまだ報告にありません | [1](https://x.com/kagamin/status/2130462039604900183) |
 | Samsung Galaxy Tab S6 Lite (2022), SM-P613, S Pen | 14 | Alpha.2026.10.19 | ペン、筆圧、ジェスチャー、ライセンスありでの保存、タイムラプス：動作します。動きますが、少し遅く感じます（Snapdragon 720G、4 GB） | 作者 |
+| Samsung Galaxy Tab S6 Lite (2020), SM-P610 / SM-P615, S Pen |  |  | 動作しますが遅く、SAI は最初、全画面で開きませんでした。2022年モデルより古く遅いプロセッサです（Snapdragon 720G ではなく Exynos 9611）。同じ報告によると、2022年モデルでは SAI がすぐ全画面で開き、快適に描けたそうです | ユーザー |
 | Samsung Galaxy S26 Ultra, S Pen |  | Alpha.2026.10.19 | ライセンスなし：SAI を自動で見つけ、起動し、ペンが筆圧付きで描けます。精細さ 1080、拡大率 200% できれいに見えます | 作者 |
 | Samsung Galaxy S26 Ultra, Wacom Intuos (USB) |  | Alpha.2026.10.19 | Winlator の設定で *Capture pointer on external mouse* のチェックを外すと、筆圧付きで描けます（外す前はペンが何も反応しませんでした）。パッドの隅、約 5 分の 1 だけが画面全体に対応します。これは SAI だけでなく、Android がスマホ全体でこうしています | 作者 |
 | Samsung Galaxy S24 Ultra, S Pen |  |  | すべてとても滑らかで速く動き、SAI の読み込みもとても速く、Windows の SAI とまったく同じ感覚です。S Pen のエアアクションも使えて楽しいです | 作者 |

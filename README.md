@@ -38,7 +38,7 @@ open source.
 > **⛔ Please don't buy an Android tablet or phone just to use Pen! ⛔**
 >
 > **There is no guarantee that it will work for you.** I make Pen alone, so that it works on
-> **my own** two Samsung devices with an S Pen, a Galaxy Tab S6 Lite and a Galaxy S26 Ultra (a phone),
+> **my own** two Samsung devices with an S Pen, a Galaxy Tab S6 Lite (2022) and a Galaxy S26 Ultra (a phone),
 > with **their** Android and One UI versions. I share it for free so that anyone who wants it, mostly
 > tech enthusiasts who like to try things, can use it too.
 >
@@ -747,7 +747,7 @@ and *Number of CPU Cores Used*. Use one or the other: with Pen 0.4.35 or newer, 
 own setting on **A** (its default).
 
 With 0.4.34 or older, set it in SAI: choose **C**, set the number of **fast** cores your device
-has (at least 2; search the web for your processor and "cores", the Galaxy Tab S6 Lite has 2),
+has (at least 2; search the web for your processor and "cores", the Galaxy Tab S6 Lite (2022) has 2, the 2020 model 4),
 press **OK** and restart SAI. Keep **Drawing** under *Speed > Fast cores* on SAI
 Pen's screen.
 
@@ -824,7 +824,7 @@ chip matters very little.
 | **Great** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite and newer, Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓, Galaxy S25 Ultra ✓ (?), Galaxy Tab S9 / S9+ / S9 Ultra ✓ (not FE), Galaxy Tab S10+ ✓ / S10 Ultra, Galaxy Tab S11 ✓, Lenovo Legion Tab Gen 3 ✓, OnePlus Pad 2 | S26 Ultra: everything is fast |
 | **Good, a little lag on heavy brushes** | Snapdragon 8 Gen 1, 8s Gen 3, 870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓, Xiaomi Pad 7 Pro ✓, Xiaomi Pad 6 ✓, Wacom MovinkPad 14 ✓ | works, a slight lag |
 | **Medium, heavy brushes lag** | Exynos 1380 / 1580, Snapdragon 7 series | Galaxy Tab S9 FE / FE+ ✓, Galaxy Tab S10 FE / FE+, Xiaomi Pad 7 (not Pro), Huawei MatePad 11.5 PaperMatte ✓ | the round brush is fine, shaped brushes lag on fast strokes |
-| **Slow** | Snapdragon 720G and slower, Helio, Unisoc | Galaxy Tab S6 Lite ✓, Ugee UT2 ✓ (Helio G99), budget tablets like the Galaxy Tab A | works, but slows down now and then, more on big canvases and with 4 GB |
+| **Slow** | Snapdragon 720G and slower, Exynos 9611, Helio, Unisoc | Galaxy Tab S6 Lite (2022) ✓, Galaxy Tab S6 Lite (2020) ✓ (Exynos 9611, slower than the 2022 model), Ugee UT2 ✓ (Helio G99), budget tablets like the Galaxy Tab A | works, but slows down now and then, more on big canvases and with 4 GB |
 
 ✓ means someone has run Pen on it. The others are placed only by their processor. Whichever device
 you use, it needs a pen with pressure: [check a pen in a minute](#check-a-pen-in-a-minute-without-sai).
@@ -837,8 +837,9 @@ you use, it needs a pen with pressure: [check a pen in a minute](#check-a-pen-in
 People ask me this, and honestly I can't say which one is best: I've only drawn on Samsung
 devices myself. What I can tell from my own:
 
-- **Galaxy Tab S6 Lite:** a little slow, but fine when SAI sees only the fast cores, as Pen
-  sets it by default (*Speed > Cores SAI sees*).
+- **Galaxy Tab S6 Lite (2022):** a little slow, but fine when SAI sees only the fast cores, as Pen
+  sets it by default (*Speed > Cores SAI sees*). Careful: the 2020 model with the same name has an
+  older, slower processor (Exynos 9611), and SAI is slower on it ([Tested on](#tested-on)).
 - **Galaxy S24 Ultra:** SAI flies.
 
 I keep making Pen faster wherever I can in the code, so that older devices work better too.
@@ -1635,7 +1636,7 @@ I make and test Pen on two devices of my own, both with Samsung's own S Pen: a *
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11 (slow lines wobble because of the tablet's own pen, not SAI)
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX (the pen not reported yet)
-- **Samsung:** Galaxy Tab S6 Lite, Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10+, Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
@@ -1657,6 +1658,7 @@ And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-i
 | Lenovo Yoga Tab Plus Gen 2, Lenovo Precision Pen 3 (active) |  |  | works, no issues so far (same user as the Legion Tab Gen 3) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
 | NEC LAVIE Tab EX |  |  | SAI 2 runs, and the licence was activated. The report doesn't mention the pen or pressure yet | [1](https://x.com/kagamin/status/2130462039604900183) |
 | Samsung Galaxy Tab S6 Lite (2022), SM-P613, S Pen | 14 | Alpha.2026.10.19 | pen, pressure, gestures, saving with a licence, timelapse: work. Works but feels a little slow (Snapdragon 720G, 4 GB) | the author's |
+| Samsung Galaxy Tab S6 Lite (2020), SM-P610 / SM-P615, S Pen |  |  | works, but slowly, and SAI did not open full screen at first. An older, slower processor than the 2022 model (Exynos 9611 instead of Snapdragon 720G). In the same report, a 2022 model opened SAI full screen right away and was comfortable to draw on | a user |
 | Samsung Galaxy S26 Ultra, S Pen |  | Alpha.2026.10.19 | without a licence: SAI found by itself, starts, the pen draws with pressure. Looks good at sharpness 1080 and 200% scaling | the author's |
 | Samsung Galaxy S26 Ultra, Wacom Intuos (USB) |  | Alpha.2026.10.19 | draws with pressure once *Capture pointer on external mouse* is unticked in Winlator settings (before that the pen did nothing). Only a corner of the pad, about a fifth of it, covers the whole screen: Android does this on the whole phone, not only in SAI | the author's |
 | Samsung Galaxy S24 Ultra, S Pen |  |  | everything works super smooth and fast, SAI loads very quickly, feels just like SAI on Windows. The S Pen's Air actions work too, which is fun | the author's |
