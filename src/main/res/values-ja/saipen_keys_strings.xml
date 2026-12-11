@@ -159,4 +159,10 @@
     <string name="saipen_keys_size_note">ボタンの大きさ（点のボタンとグループ）：</string>
     <string name="saipen_keys_group_to_column">⇅ 縦に並べる</string>
     <string name="saipen_keys_group_to_row">⇄ 横に並べる</string>
+    <!-- the Windows tab over SAI (WindowsTab) -->
+    <string name="saipen_windows_tab">ウィンドウ</string>
+    <string name="saipen_windows_intro">SAI のウィンドウが手の届かない場所に行ってしまったときや、SAI がタップに反応しないとき：</string>
+    <string name="saipen_windows_gather">SAI のウィンドウを集める</string>
+    <string name="saipen_windows_gather_note">SAI のすべてのウィンドウを画面内に戻し、画面より大きいものは画面の大きさにします。SAI が答えを待っている質問は前面に出ます。</string>
+    <string name="saipen_windows_back_note">SAI のウィンドウを全画面にして前面に出します。</string>
 </resources>

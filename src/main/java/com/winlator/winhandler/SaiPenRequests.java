@@ -15,6 +15,8 @@ public final class SaiPenRequests {
     static final byte BRING_BACK_SAI = 103;
     /** protocol.h WH_TYPE_TEXT */
     static final byte TYPE_TEXT = 104;
+    /** protocol.h WH_GATHER_SAI */
+    static final byte GATHER_SAI = 106;
     /** WinHandler.CLIENT_PORT: winhandler.exe listens here */
     private static final int CLIENT_PORT = 7946;
 
@@ -54,6 +56,17 @@ public final class SaiPenRequests {
     public static void bringBackSai() {
         WinHandler h = current.get();
         if (h != null) bringBackSai(h);
+    }
+
+    /**
+     * Gathers SAI's windows (the Windows tab over SAI): each of SAI's windows
+     * back on the screen, none bigger than it, then Bring SAI back, its
+     * question in front. For a floating view maximized past the screen or a
+     * window nobody can reach.
+     */
+    public static void gatherSai() {
+        WinHandler h = current.get();
+        if (h != null) send(h, GATHER_SAI);
     }
 
     /**

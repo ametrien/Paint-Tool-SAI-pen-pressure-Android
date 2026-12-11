@@ -167,4 +167,10 @@
     <string name="saipen_keys_size_note">按钮大小（圆点的按钮和分组）：</string>
     <string name="saipen_keys_group_to_column">⇅ 竖排</string>
     <string name="saipen_keys_group_to_row">⇄ 横排</string>
+    <!-- the Windows tab over SAI (WindowsTab) -->
+    <string name="saipen_windows_tab">窗口</string>
+    <string name="saipen_windows_intro">当 SAI 的某个窗口跑到够不着的地方，或 SAI 对点按没有反应时：</string>
+    <string name="saipen_windows_gather">收拢 SAI 的窗口</string>
+    <string name="saipen_windows_gather_note">把 SAI 的所有窗口放回屏幕内，且都不超过屏幕大小。SAI 正在等待回答的提问窗口会显示在最前面。</string>
+    <string name="saipen_windows_back_note">让 SAI 的窗口回到全屏并显示在最前面。</string>
 </resources>
