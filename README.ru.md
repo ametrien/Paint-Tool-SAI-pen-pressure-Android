@@ -1,4 +1,4 @@
-# Pen: эмулятор на основе Winlator для запуска PaintTool SAI с нажимом S Pen на Android-планшетах и телефонах Samsung (файлы SAI не прилагаются)
+# Pen: эмулятор на основе Winlator для запуска PaintTool SAI с нажимом S Pen на Android-планшетах и телефонах Samsung (файлы SAI не прилагаются, на других Android-устройствах может работать, а может и не работать)
 
 [English](README.md) · **Русский** · [中文](README.zh-CN.md) · [日本語](README.ja.md)
 

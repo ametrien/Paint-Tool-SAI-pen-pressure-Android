@@ -1,4 +1,4 @@
-# Pen：Samsung の Android タブレット・スマホで PaintTool SAI を S Pen の筆圧付きで動かす、Winlator ベースのエミュレーター（SAI のファイルは含まれていません）
+# Pen：Samsung の Android タブレット・スマホで PaintTool SAI を S Pen の筆圧付きで動かす、Winlator ベースのエミュレーター（SAI のファイルは含まれていません。他の Android 端末では動く場合も、動かない場合もあります）
 
 [English](README.md) · [Русский](README.ru.md) · [中文](README.zh-CN.md) · **日本語**
 
