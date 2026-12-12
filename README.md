@@ -37,8 +37,8 @@ open source.
 > [!IMPORTANT]
 > **Pen is developed for Samsung tablets and phones with the S Pen.** It is **not** developed for
 > Samsung DeX, screen mirroring, or external pen tablets and pen displays (by USB or Bluetooth).
-> Other devices and setups may work, and you're welcome to try them yourself, but I don't test them
-> and can't promise to fix problems there.
+> Other devices and setups may work, but I don't test them and can't promise to fix problems there,
+> so use Pen on them at your own risk.
 >
 > Pen is a hobby project made by one person, so that I can draw on my own Samsung devices. Time is
 > limited, and I don't have your devices and setups either, so I have no way to test whether or how
@@ -66,8 +66,8 @@ open source.
 > pick your device and get an answer (English, 日本語, Русский, 中文).
 >
 > Pen is developed for Samsung tablets and phones with the S Pen, not for Samsung DeX or an external
-> pen tablet plugged into a phone. Other setups may work, but Pen isn't developed for them: please
-> test them yourself.
+> pen tablet plugged into a phone. Other setups may work, but Pen isn't developed for them: use it
+> at your own risk.
 
 > [!NOTE]
 > 🌱 **Before you ask me a question, please read this page.** I make Pen alone, for free, in my
