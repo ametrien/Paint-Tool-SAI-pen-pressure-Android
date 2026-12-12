@@ -1,4 +1,4 @@
-# Pen: an emulator built on Winlator to run PaintTool SAI on Android, with S Pen pressure (no SAI files included)
+# Pen: an emulator built on Winlator to run PaintTool SAI with S Pen pressure on Samsung Android tablets and phones (no SAI files included)
 
 **English** · [Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md)
 
@@ -34,6 +34,17 @@ pressure** and **touch gestures**: pinch to zoom, two fingers to move and rotate
 right click and the keyboard. Record a **timelapse of your canvas** too (experimental). Free and
 open source.
 
+> [!IMPORTANT]
+> **Pen is developed for Samsung tablets and phones with the S Pen.** It is **not** developed for
+> Samsung DeX, screen mirroring, or external pen tablets and pen displays (by USB or Bluetooth).
+> Other devices and setups may work, and you're welcome to try them yourself, but I don't test them
+> and can't promise to fix problems there.
+>
+> Pen is a hobby project made by one person, so that I can draw on my own Samsung devices. Time is
+> limited, and I don't have your devices and setups either, so I have no way to test whether or how
+> it works on them. That's why I have to say no to feature requests for other setups. You're welcome
+> to make your own fork and change it for yours (see [Using this code?](#using-this-code-how-to-credit-it)).
+
 > [!CAUTION]
 > **⛔ Please don't buy an Android tablet or phone just to use Pen! ⛔**
 >
@@ -53,6 +64,10 @@ open source.
 > [!TIP]
 > **Will it work on your tablet, phone or pen?** [Check it in a minute](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=en):
 > pick your device and get an answer (English, 日本語, Русский, 中文).
+>
+> Pen is developed for Samsung tablets and phones with the S Pen, not for Samsung DeX or an external
+> pen tablet plugged into a phone. Other setups may work, but Pen isn't developed for them: please
+> test them yourself.
 
 > [!NOTE]
 > 🌱 **Before you ask me a question, please read this page.** I make Pen alone, for free, in my
