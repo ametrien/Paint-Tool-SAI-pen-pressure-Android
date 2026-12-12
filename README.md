@@ -35,15 +35,24 @@ right click and the keyboard. Record a **timelapse of your canvas** too (experim
 open source.
 
 > [!IMPORTANT]
-> **Pen is developed for Samsung tablets and phones with the S Pen.** It is **not** developed for
-> Samsung DeX, screen mirroring, or external pen tablets and pen displays (by USB or Bluetooth).
-> Other devices and setups may work, but I don't test them and can't promise to fix problems there,
-> so use Pen on them at your own risk.
+> **Pen is developed for Samsung tablets and phones with the S Pen**, because they are the only
+> devices I can test it on. **Out of scope:**
 >
-> Pen is a hobby project made by one person, so that I can draw on my own Samsung devices. Time is
-> limited, and I don't have your devices and setups either, so I have no way to test whether or how
-> it works on them. That's why I have to say no to feature requests for other setups. You're welcome
-> to make your own fork and change it for yours (see [Using this code?](#using-this-code-how-to-credit-it)).
+> - Samsung DeX, external screens and monitors, and screen mirroring
+> - external pen tablets and pen displays (by USB or Bluetooth)
+> - Android on an Intel or AMD (x86) processor, such as a PC with Android-x86 or Googlebook OS, or
+>   an Android emulator on a PC. There is no x86 support for now: maybe there will be one day,
+>   maybe not. Virtually every Android device today has an ARM processor.
+>
+> Pen isn't developed or tested for these, and they probably won't work properly. Other Android
+> devices may or may not work: I don't test them and can't promise to fix problems there, so use
+> Pen on them at your own risk.
+>
+> I get many feature requests for other devices and setups, but they are **out of scope**, so I
+> have to say no. Pen is a hobby project made by one person, so that I can draw on my own Samsung
+> devices. Time is limited, and I don't have your devices and setups, so I have no way to test
+> whether or how it works on them. You're welcome to make your own fork and change it for yours
+> (see [Using this code?](#using-this-code-how-to-credit-it)).
 
 > [!CAUTION]
 > **⛔ Please don't buy an Android tablet or phone just to use Pen! ⛔**
@@ -65,9 +74,8 @@ open source.
 > **Will it work on your tablet, phone or pen?** [Check it in a minute](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=en):
 > pick your device and get an answer (English, 日本語, Русский, 中文).
 >
-> Pen is developed for Samsung tablets and phones with the S Pen, not for Samsung DeX or an external
-> pen tablet plugged into a phone. Other setups may work, but Pen isn't developed for them: use it
-> at your own risk.
+> Pen is developed for Samsung tablets and phones with the S Pen. Samsung DeX, external screens,
+> external pen tablets and x86 processors are out of scope (see above).
 
 > [!NOTE]
 > 🌱 **Before you ask me a question, please read this page.** I make Pen alone, for free, in my
@@ -1595,15 +1603,17 @@ A new certificate for the device's System ID is all it takes, with the licence y
 - **Other pens should work in theory** if they give Android their pressure: the app uses only
   Android's own pen events. Expect some problems: I only have Samsung devices, so I can't easily
   fix problems that show up only on other ones.
-- **Will not work yet: Android on an Intel or AMD (x86) processor**, such as a Surface or another PC
+- **Out of scope for now: Android on an Intel or AMD (x86) processor**, such as a Surface or another PC
   with Googlebook OS or Android-x86. Box64 inside Pen is built for ARM, so SAI doesn't start
-  there (a user's Surface Pro 7). I want to work on x86 support next year (2027).
+  there (a user's Surface Pro 7). There is no x86 support for now: maybe there will be one day,
+  maybe not. For now Pen is developed for Samsung devices with the S Pen, the only ones I can test
+  it on.
   This rarely matters: almost every Android phone and tablet uses ARM, drawing tablets with Android
   inside too (Wacom MovinkPad, Huion Kamvas Pad, XP-Pen Magic Note Pad). x86 is mostly in Windows PCs
   and laptops, Surfaces and some Chromebooks.
 - **Will not work: passive styluses** (rubber, mesh or clear disc tips, or an "active" stylus that
   is never paired with the device). Android sees them as a finger, with no pressure.
-- **A Wacom Intuos plugged in by USB works after one setting.** Without it the pen does nothing in
+- **Out of scope, but a Wacom Intuos plugged in by USB may work after one setting.** Without it the pen does nothing in
   SAI. Close SAI first (**File > Exit**), then on Pen's screen tap **More** > **Winlator
   settings**, tap **☰** > **Settings**, untick **Capture pointer on external mouse** and tap the blue
   **✓** to save. Close Pen completely (swipe it away from recent apps) and open it again. The
