@@ -159,4 +159,19 @@ public class ShortcutTest {
         assertEquals("buttons changed by hand stay as they are",
                      "[Ctrl+Z, Exit SAI]", Shortcut.buttonsOf("Ctrl+Z\nExit SAI").toString());
     }
+
+    @Test
+    public void referenceInTheList() {
+        List<Shortcut> l = Shortcut.parseList("Ctrl+Z\nReference\nreference\nKeyboard");
+        assertEquals(3, l.size());
+        Shortcut r = l.get(1);
+        assertTrue(r.reference);
+        assertTrue(r.special());
+        assertFalse(r.keyboard);
+        assertTrue(r.xKeys().isEmpty());
+        assertEquals(Shortcut.reference(), r);
+        assertFalse(Shortcut.keyboard().equals(r));
+        assertEquals("Ctrl+Z\nReference\nKeyboard", Shortcut.joinList(l));
+        assertNull(Shortcut.parse("Reference"));
+    }
 }

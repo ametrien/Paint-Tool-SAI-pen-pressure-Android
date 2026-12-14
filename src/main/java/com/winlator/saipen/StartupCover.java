@@ -136,6 +136,8 @@ public final class StartupCover {
                 PadKeyboard.attach(activity, root, xServer);
                 /* the pen pressure floating over SAI, shown from the Pen tab or a gesture */
                 PenPanel.attach(activity, root);
+                /* the reference picture floating over SAI, shown by its key or a gesture */
+                ReferencePanel.attach(activity, root);
                 /* four fingers held still: the gestures' settings over SAI */
                 GesturesOverlay.attach(activity);
             }

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saipen_keys_reference">Реф</string>
+    <string name="saipen_keys_reference_long">Реф: картинка-референс</string>
+    <string name="saipen_keys_add_reference">+ Реф: окно с референсом (показать или скрыть)</string>
+    <string name="saipen_action_reference">Показать или скрыть референс</string>
+    <string name="saipen_ref_title">Референс</string>
+    <string name="saipen_ref_empty">Скопируйте картинку и нажмите «Вставить» (или Ctrl+V), перетащите её сюда из другого приложения или нажмите «Открыть». Картинки из F:\\References (SAI Drawings/References) тоже видны здесь.</string>
+    <string name="saipen_ref_loading">Открываю картинку…</string>
+    <string name="saipen_ref_paste">Вставить</string>
+    <string name="saipen_ref_open">Открыть…</string>
+    <string name="saipen_ref_recent">Папка</string>
+    <string name="saipen_ref_grey">Ч/Б</string>
+    <string name="saipen_ref_flip">Отразить</string>
+    <string name="saipen_ref_fit">Целиком</string>
+    <string name="saipen_ref_blur">Размытие</string>
+    <string name="saipen_ref_values">Тона</string>
+    <string name="saipen_ref_off">Выкл.</string>
+    <string name="saipen_ref_tones">Тонов: %d</string>
+    <string name="saipen_ref_tools">Инструменты</string>
+    <string name="saipen_ref_close">Закрыть</string>
+    <string name="saipen_ref_no_picture">В буфере обмена нет картинки. Сначала скопируйте её, например через «Копировать» в Галерее или браузере.</string>
+    <string name="saipen_ref_cant_read">Не получилось открыть эту картинку.</string>
+    <string name="saipen_ref_remove_q">Удалить эту картинку из F:\\References? Вернуть её будет нельзя.</string>
+    <string name="saipen_ref_remove">Удалить</string>
+    <string name="saipen_ref_alpha">Прозрачность</string>
+    <string name="saipen_ref_balance">Светлее / темнее</string>
+    <string name="saipen_ref_balance_even">Ровно</string>
+    <string name="saipen_ref_balance_light">Светлее на %d</string>
+    <string name="saipen_ref_balance_dark">Темнее на %d</string>
+    <string name="saipen_ref_own">Отдельная кнопка «Реф»</string>
+    <string name="saipen_ref_own_info">Своя кнопка окна с референсом, отдельно от клавиш: одно касание показывает или скрывает окно, перетаскивание двигает кнопку.</string>
+    <string name="saipen_ref_newer">Картинка новее</string>
+    <string name="saipen_ref_older">Картинка старее</string>
+</resources>

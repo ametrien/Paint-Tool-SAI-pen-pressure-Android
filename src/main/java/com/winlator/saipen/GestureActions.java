@@ -121,6 +121,9 @@ public final class GestureActions {
             case PEN_PANEL:
                 PenPanel.toggle();
                 break;
+            case REFERENCE:
+                ReferencePanel.toggle();
+                break;
             case KEY:
                 KeyPresses.pressOnce(xServer, KeyPresses.keys(a.keys), null);
                 break;

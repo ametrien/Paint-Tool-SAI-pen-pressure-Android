@@ -29,6 +29,9 @@ import java.util.Locale;
  *   it was minimized, made smaller or moved with its title bar
  *   (SaiPenRequests.bringBackSai), kept in the list as "Bring SAI back".
  *
+ * - REFERENCE: no keys; shows or hides the reference picture window
+ *   (ReferencePanel), kept in the list as "Reference".
+ *
  * Each person picks their own buttons, up to MAX. Written the way people
  * write keys ("Ctrl+Shift+T", modifiers in the order Ctrl, Alt, Shift; a
  * modifier alone is fine for a held button), and kept in the preferences
@@ -51,6 +54,8 @@ public final class Shortcut {
     public static final String KEYBOARD = "Keyboard";
     /** The Bring SAI back button, as kept in the list and as its label. */
     public static final String BRING_BACK = "Bring SAI back";
+    /** The reference window's button, as kept in the list and as its label. */
+    public static final String REFERENCE = "Reference";
 
     /** The first time: Ctrl to hold, undo and redo next to it, copy and
      *  paste, transform, select all and deselect, Hue and Saturation, Enter
@@ -116,6 +121,8 @@ public final class Shortcut {
     public final boolean keyboard;
     /** The Bring SAI back button: no keys, never held. */
     public final boolean bringBack;
+    /** The reference window's button: no keys, never held. */
+    public final boolean reference;
 
     public Shortcut(int modifiers, String key, boolean held) {
         this.modifiers = modifiers & (CTRL | ALT | SHIFT);
@@ -125,9 +132,10 @@ public final class Shortcut {
         this.exitSai = false;
         this.keyboard = false;
         this.bringBack = false;
+        this.reference = false;
     }
 
-    private static final int EXIT = 0, KEYBOARD_BUTTON = 1, BRING_BACK_BUTTON = 2;
+    private static final int EXIT = 0, KEYBOARD_BUTTON = 1, BRING_BACK_BUTTON = 2, REFERENCE_BUTTON = 3;
 
     private Shortcut(int which) {
         modifiers = 0;
@@ -136,6 +144,7 @@ public final class Shortcut {
         this.exitSai = which == EXIT;
         this.keyboard = which == KEYBOARD_BUTTON;
         this.bringBack = which == BRING_BACK_BUTTON;
+        this.reference = which == REFERENCE_BUTTON;
     }
 
     /** The Exit SAI button. */
@@ -153,9 +162,14 @@ public final class Shortcut {
         return new Shortcut(BRING_BACK_BUTTON);
     }
 
-    /** Exit SAI, the keyboard or Bring SAI back: a button with no keys of its own. */
+    /** The button that shows or hides the reference window. */
+    public static Shortcut reference() {
+        return new Shortcut(REFERENCE_BUTTON);
+    }
+
+    /** Exit SAI, the keyboard, Bring SAI back or the reference: a button with no keys of its own. */
     public boolean special() {
-        return exitSai || keyboard || bringBack;
+        return exitSai || keyboard || bringBack || reference;
     }
 
     /** "Ctrl+Shift+T", "hold Ctrl" -> the button; null for anything that is
@@ -208,6 +222,7 @@ public final class Shortcut {
         if (exitSai) return EXIT_SAI;
         if (keyboard) return KEYBOARD;
         if (bringBack) return BRING_BACK;
+        if (reference) return REFERENCE;
         StringBuilder sb = new StringBuilder();
         if ((modifiers & CTRL) != 0) sb.append("Ctrl+");
         if ((modifiers & ALT) != 0) sb.append("Alt+");
@@ -223,12 +238,14 @@ public final class Shortcut {
         if (exitSai) return EXIT_SAI;
         if (keyboard) return KEYBOARD;
         if (bringBack) return BRING_BACK;
+        if (reference) return REFERENCE;
         return (held ? HOLD : "") + label();
     }
 
     /** The same keys, held or not: a list has each combination once. */
     public boolean sameKeys(Shortcut o) {
-        if (o.special() || special()) return o.exitSai == exitSai && o.keyboard == keyboard && o.bringBack == bringBack;
+        if (o.special() || special()) return o.exitSai == exitSai && o.keyboard == keyboard && o.bringBack == bringBack
+            && o.reference == reference;
         return o.modifiers == modifiers && (key == null ? o.key == null : key.equals(o.key));
     }
 
@@ -236,12 +253,12 @@ public final class Shortcut {
     public boolean equals(Object o) {
         return o instanceof Shortcut && sameKeys((Shortcut) o) && ((Shortcut) o).held == held
             && ((Shortcut) o).exitSai == exitSai && ((Shortcut) o).keyboard == keyboard
-            && ((Shortcut) o).bringBack == bringBack;
+            && ((Shortcut) o).bringBack == bringBack && ((Shortcut) o).reference == reference;
     }
 
     @Override
     public int hashCode() {
-        return modifiers * 31 + (key == null ? 0 : key.hashCode()) + (held ? 7 : 0) + (exitSai ? 101 : 0) + (keyboard ? 211 : 0) + (bringBack ? 307 : 0);
+        return modifiers * 31 + (key == null ? 0 : key.hashCode()) + (held ? 7 : 0) + (exitSai ? 101 : 0) + (keyboard ? 211 : 0) + (bringBack ? 307 : 0) + (reference ? 401 : 0);
     }
 
     /** Buttons per row for n buttons when at most `fit` fit side by side
@@ -263,7 +280,8 @@ public final class Shortcut {
         for (String line : saved.split("\n")) {
             String t = line.trim();
             Shortcut s = EXIT_SAI.equalsIgnoreCase(t) ? exitSai() : KEYBOARD.equalsIgnoreCase(t) ? keyboard()
-                : BRING_BACK.equalsIgnoreCase(t) ? bringBack() : parse(line);
+                : BRING_BACK.equalsIgnoreCase(t) ? bringBack()
+                : REFERENCE.equalsIgnoreCase(t) ? reference() : parse(line);
             if (s == null || out.size() >= MAX) continue;
             boolean repeat = false;
             for (Shortcut o : out) repeat |= o.sameKeys(s);

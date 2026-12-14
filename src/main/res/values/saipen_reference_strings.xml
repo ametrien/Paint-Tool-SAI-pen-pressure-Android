@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The reference picture window over SAI (ReferencePanel) -->
+<resources>
+    <string name="saipen_keys_reference">Ref</string>
+    <string name="saipen_keys_reference_long">Ref: reference picture</string>
+    <string name="saipen_keys_add_reference">+ Ref: a reference picture window (shows or hides it)</string>
+    <string name="saipen_action_reference">Show or hide the reference picture</string>
+    <string name="saipen_ref_title">Reference</string>
+    <string name="saipen_ref_empty">Copy a picture and tap Paste (or Ctrl+V), drop one here from another app, or tap Open. Pictures in F:\\References (SAI Drawings/References) show here too.</string>
+    <string name="saipen_ref_loading">Opening the picture…</string>
+    <string name="saipen_ref_paste">Paste</string>
+    <string name="saipen_ref_open">Open…</string>
+    <string name="saipen_ref_recent">Folder</string>
+    <string name="saipen_ref_grey">B/W</string>
+    <string name="saipen_ref_flip">Flip</string>
+    <string name="saipen_ref_fit">Fit</string>
+    <string name="saipen_ref_blur">Blur</string>
+    <string name="saipen_ref_values">Values</string>
+    <string name="saipen_ref_off">Off</string>
+    <string name="saipen_ref_tones">%d tones</string>
+    <string name="saipen_ref_tools">Tools</string>
+    <string name="saipen_ref_close">Close</string>
+    <string name="saipen_ref_no_picture">No picture on the clipboard. Copy one first, for example with Copy in the Gallery or a browser.</string>
+    <string name="saipen_ref_cant_read">This picture could not be opened.</string>
+    <string name="saipen_ref_remove_q">Delete this picture from F:\\References? It cannot be undone.</string>
+    <string name="saipen_ref_remove">Delete</string>
+    <string name="saipen_ref_alpha">See-through</string>
+    <string name="saipen_ref_balance">Light / dark</string>
+    <string name="saipen_ref_balance_even">Even</string>
+    <string name="saipen_ref_balance_light">%d lighter</string>
+    <string name="saipen_ref_balance_dark">%d darker</string>
+    <string name="saipen_ref_own">Ref button of its own</string>
+    <string name="saipen_ref_own_info">The reference picture window\'s own button, apart from the keys: one tap shows or hides the window, a drag moves the button.</string>
+    <string name="saipen_ref_newer">Newer picture</string>
+    <string name="saipen_ref_older">Older picture</string>
+</resources>

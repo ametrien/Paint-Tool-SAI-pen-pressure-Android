@@ -278,7 +278,7 @@ index 3bb2d01..02d6a4f 100644
              cbEnableBackgroundWakelock.setVisibility(isChecked ? View.VISIBLE : View.GONE);
              if (!isChecked) cbEnableBackgroundWakelock.setChecked(false);
 diff --git a/app/src/main/java/com/winlator/XServerDisplayActivity.java b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-index 18acd68..a3d37bf 100644
+index 18acd68..d085cda 100644
 --- a/app/src/main/java/com/winlator/XServerDisplayActivity.java
 +++ b/app/src/main/java/com/winlator/XServerDisplayActivity.java
 @@ -110,11 +110,17 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
@@ -363,7 +363,28 @@ index 18acd68..a3d37bf 100644
  
                  if (win32AppWorkarounds != null) win32AppWorkarounds.applyWindowWorkarounds(window);
                  changeFrameRatingVisibility(window, true);
-@@ -318,6 +344,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -285,6 +311,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+     @Override
+     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+         super.onActivityResult(requestCode, resultCode, data);
++        /* SAI Pen: a picture chosen for the reference window (ReferencePanel) */
++        if (com.winlator.saipen.ReferencePanel.onActivityResult(requestCode, resultCode, data)) return;
+         if (requestCode == MainActivity.EDIT_INPUT_CONTROLS_REQUEST_CODE && resultCode == Activity.RESULT_OK) {
+             if (editInputControlsCallback != null) {
+                 editInputControlsCallback.run();
+@@ -307,7 +335,10 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+             if (winHandler != null && clipboardManager != null && clipboardManager.hasPrimaryClip()) {
+                 ClipData primaryClip = clipboardManager.getPrimaryClip();
+                 if (primaryClip != null && primaryClip.getItemCount() > 0) {
+-                    winHandler.setClipboardData(primaryClip.getItemAt(0).getText().toString());
++                    /* SAI Pen: a copied picture has no text: getText() is null
++                     * (and was a crash here); only text goes to Windows */
++                    CharSequence clipText = primaryClip.getItemAt(0).getText();
++                    if (clipText != null) winHandler.setClipboardData(clipText.toString());
+                 }
+             }
+         }
+@@ -318,6 +349,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          super.onResume();
          if (environment != null) {
              xServerView.onResume();
@@ -371,7 +392,7 @@ index 18acd68..a3d37bf 100644
              environment.onResume();
          }
          ForegroundService.onResumeSession(this);
-@@ -327,8 +354,13 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -327,8 +359,13 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
      public void onPause() {
          ForegroundService.onPauseSession(this);
          super.onPause();
@@ -385,7 +406,7 @@ index 18acd68..a3d37bf 100644
              xServerView.onPause();
          }
      }
-@@ -341,6 +373,15 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -341,6 +378,15 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
      @Override
      protected void onDestroy() {
@@ -401,7 +422,7 @@ index 18acd68..a3d37bf 100644
          winHandler.stop();
          if (environment != null) environment.stopEnvironmentComponents();
          ForegroundService.stopSession(this);
-@@ -362,7 +403,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -362,7 +408,7 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          final GLRenderer renderer = xServerView.getRenderer();
          switch (item.getItemId()) {
              case R.id.menu_item_keyboard:
@@ -410,7 +431,7 @@ index 18acd68..a3d37bf 100644
                  drawerLayout.closeDrawers();
                  break;
              case R.id.menu_item_input_controls:
-@@ -417,17 +458,39 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -417,17 +463,39 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                  showTouchpadHelpDialog();
                  break;
              case R.id.menu_item_exit:
@@ -451,7 +472,7 @@ index 18acd68..a3d37bf 100644
          winHandler.stop();
          if (environment != null) environment.stopEnvironmentComponents();
  
-@@ -436,9 +499,18 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -436,9 +504,18 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
              AppUtils.RestartApplicationOptions options = new AppUtils.RestartApplicationOptions();
              options.containerId = container.id;
              options.startPath = FileUtils.getDirname(intent.getStringExtra("exec_path"));
@@ -471,7 +492,7 @@ index 18acd68..a3d37bf 100644
          ForegroundService.stopSession(this);
      }
  
-@@ -508,6 +580,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -508,6 +585,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
          GuestProgramLauncherComponent guestProgramLauncherComponent = new GuestProgramLauncherComponent();
  
          if (container != null) {
@@ -480,7 +501,7 @@ index 18acd68..a3d37bf 100644
              if (container.getHUDMode() == FrameRating.Mode.FULL.ordinal()) envVars.put("X11_WND_GPU_INFO", "1");
  
              String desktopName = shortcut != null || getIntent().hasExtra("exec_path") ? "nogui" : "shell";
-@@ -590,12 +664,27 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -590,12 +669,27 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          xServer.setRenderer(renderer);
          rootView.addView(xServerView);
@@ -509,7 +530,7 @@ index 18acd68..a3d37bf 100644
          touchpadView.setFourFingersTapCallback(() -> {
              if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
          });
-@@ -629,6 +718,33 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -629,6 +723,33 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          if (MainActivity.DEBUG_MODE) rootView.addView(AppUtils.createDebugMsgTextView(this));
          AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
@@ -543,7 +564,7 @@ index 18acd68..a3d37bf 100644
      }
  
      private void showInputControlsDialog() {
-@@ -792,11 +908,32 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -792,11 +913,42 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
      @Override
      public boolean dispatchGenericMotionEvent(MotionEvent event) {
@@ -552,8 +573,18 @@ index 18acd68..a3d37bf 100644
          return !winHandler.onGenericMotionEvent(event) && !touchpadView.onExternalMouseEvent(event) && super.dispatchGenericMotionEvent(event);
      }
  
++    /* SAI Pen: whether the last touch was on the reference window, so that
++     * Ctrl+V pastes a picture there and not into SAI (ReferencePanel) */
++    @Override
++    public boolean dispatchTouchEvent(MotionEvent event) {
++        com.winlator.saipen.ReferencePanel.onAnyTouch(event);
++        return super.dispatchTouchEvent(event);
++    }
++
      @Override
      public boolean dispatchKeyEvent(KeyEvent event) {
++        /* SAI Pen: Ctrl+V with the reference window chosen pastes a picture into it */
++        if (com.winlator.saipen.ReferencePanel.onKey(event)) return true;
 +        /* SAI Pen: a typing keyboard's keys go to SAI, also from a keyboard
 +         * Android calls a gamepad as well; before, the gamepad code took its
 +         * arrows and dropped the rest (KeyboardKeys, issue #5) */
@@ -576,7 +607,7 @@ index 18acd68..a3d37bf 100644
          return (!inputControlsView.onKeyEvent(event) && !winHandler.onKeyEvent(event) && xServer.keyboard.onKeyEvent(event)) ||
                 (!ExternalController.isGameController(event.getDevice()) && super.dispatchKeyEvent(event));
      }
-@@ -972,6 +1109,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -972,6 +1124,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                      execPath = null;
                  }
              }

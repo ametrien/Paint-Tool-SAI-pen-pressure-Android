@@ -353,6 +353,7 @@ public final class GesturesSettings {
             case BRING_BACK: return a.getString(R.string.saipen_action_bring_back);
             case SETTINGS: return a.getString(R.string.saipen_action_settings);
             case PEN_PANEL: return a.getString(R.string.saipen_action_pen_panel);
+            case REFERENCE: return a.getString(R.string.saipen_action_reference);
             case SAI_WHEEL: return a.getString(R.string.saipen_action_sai_wheel);
             case ZOOM: return a.getString(R.string.saipen_action_zoom);
             case MOVE_CANVAS: return a.getString(R.string.saipen_action_move_canvas);

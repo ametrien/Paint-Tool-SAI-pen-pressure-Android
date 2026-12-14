@@ -112,10 +112,13 @@ public final class FloatingKeysSettings {
         /* Bring SAI back: SAI's window minimized, made smaller or moved */
         final TextView addBringBack = link(a, dp, R.string.saipen_keys_add_bring_back);
         body.addView(addBringBack);
+        /* the reference picture window (ReferencePanel) */
+        final TextView addReference = link(a, dp, R.string.saipen_keys_add_reference);
+        body.addView(addReference);
         /* grey while the keys are hidden, still to be changed */
         keysGrey[0] = () -> {
             float alpha = mainEye.shown ? 1f : DIM_ALPHA;
-            for (View v : new View[] {list, actions, addExit, addKeyboard, addTab, addBringBack}) v.setAlpha(alpha);
+            for (View v : new View[] {list, actions, addExit, addKeyboard, addTab, addBringBack, addReference}) v.setAlpha(alpha);
         };
         keysGrey[0].run();
         /* SAI Pen's keyboard as a button of its own, to reach it in one tap:
@@ -149,6 +152,14 @@ public final class FloatingKeysSettings {
             });
         addInfo(a, dp, dialogTheme, setEye, R.string.saipen_keys_set_info);
         body.addView(setEye.row);
+        /* the reference window's own Ref button, apart from the keys (ReferencePanel) */
+        final Eye refEye = eye(a, dp, textColor, dimColor, a.getString(R.string.saipen_ref_own),
+            prefs.getBoolean(ReferencePanel.PREF_OWN, ReferencePanel.OWN_BY_DEFAULT), true, on -> {
+                prefs.edit().putBoolean(ReferencePanel.PREF_OWN, on).apply();
+                ReferencePanel.ownButtonChanged();
+            });
+        addInfo(a, dp, dialogTheme, refEye, R.string.saipen_ref_own_info);
+        body.addView(refEye.row);
         /* groups of keys of their own, each floating apart (KeyGroups) */
         body.addView(withInfo(a, dp, dialogTheme, heading(a, textColor, R.string.saipen_keys_groups_title),
             R.string.saipen_keys_groups_title, R.string.saipen_keys_groups_info));
@@ -588,6 +599,11 @@ public final class FloatingKeysSettings {
             addBringBack.setVisibility(hasBringBack ? View.GONE : View.VISIBLE);
             addBringBack.setEnabled(room);
             addBringBack.setAlpha(room ? 1f : 0.4f);
+            boolean hasReference = false;
+            for (Shortcut s : now) hasReference |= s.reference;
+            addReference.setVisibility(hasReference ? View.GONE : View.VISIBLE);
+            addReference.setEnabled(room);
+            addReference.setAlpha(room ? 1f : 0.4f);
             if (fillNames[0] != null) fillNames[0].run();
         };
         fill[0].run();
@@ -625,6 +641,15 @@ public final class FloatingKeysSettings {
             boolean repeat = false;
             for (Shortcut o : l) repeat |= o.bringBack;
             if (!repeat && l.size() < Shortcut.MAX) l.add(Shortcut.bringBack());
+            save(prefs, l);
+            fill[0].run();
+            changed.run();
+        });
+        addReference.setOnClickListener(v -> {
+            List<Shortcut> l = FloatingKeys.buttons(prefs);
+            boolean repeat = false;
+            for (Shortcut o : l) repeat |= o.reference;
+            if (!repeat && l.size() < Shortcut.MAX) l.add(Shortcut.reference());
             save(prefs, l);
             fill[0].run();
             changed.run();
@@ -861,7 +886,8 @@ public final class FloatingKeysSettings {
     private static String buttonName(Activity a, Shortcut s) {
         return s.exitSai ? a.getString(R.string.saipen_keys_exit)
             : s.keyboard ? a.getString(R.string.saipen_keys_keyboard_long)
-            : s.bringBack ? a.getString(R.string.saipen_keys_bring_back_long) : s.label();
+            : s.bringBack ? a.getString(R.string.saipen_keys_bring_back_long)
+            : s.reference ? a.getString(R.string.saipen_keys_reference_long) : s.label();
     }
 
     /** The symbols under a name, to tap in: undo, redo, cut, copy, paste,
