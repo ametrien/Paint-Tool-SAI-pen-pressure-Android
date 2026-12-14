@@ -1678,9 +1678,9 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
-- **XP-Pen:** Magic Note Pad
+- **XP-Pen:** Magic Note Pad, Magic Drawing Pad (в SAI перо ничего не делает)
 
-SAI работает на всех этих устройствах (26 моделей, ниже по производителям) и рисует с нажимом на всех, кроме NEC LAVIE Tab EX: про перо в том отзыве пока ничего нет.
+Из этих 27 моделей (ниже по производителям) SAI рисует с нажимом на 25. На XP-Pen Magic Drawing Pad перо в SAI пока ничего не делает, а в отзыве про NEC LAVIE Tab EX сказано, что SAI работает, но про перо пока ничего нет.
 
 | Устройство и перо | Android | Сборка SAI | Результат | Отзывы |
 |---|---|---|---|---|
@@ -1711,6 +1711,7 @@ SAI работает на всех этих устройствах (26 моде�
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | перо рисует с нажимом (2024.11.23 и 2019.08.12: без нажима). До 0.4.19 ладонь иногда рисовала случайные линии; в 0.4.19 появились переключатели защиты от ладони. Небольшая задержка | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 ГБ, 128 ГБ), Xiaomi Smart Pen 2-го поколения | 14 | Alpha.2026.10.19 | перо рисует с нажимом, работает довольно хорошо (проверено меньше, чем Pad 7 Pro) | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Redmi Pad 2, перо Redmi |  | Preview.2026.07.02b | работает отлично: первый рисунок в SAI 2, контур и цвет на многих слоях (скриншот в отзыве) | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
+| XP-Pen Magic Drawing Pad (2024) |  |  | в SAI перо ничего не делает. Ещё у двух человек то же самое: у одного и с пером дисплея XP-Pen X3, хотя другие программы для рисования работают, у другого (на YouTube) SAI не видит перо. Пока не решено: [issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
 | XP-Pen Magic Note Pad |  |  | работает нормально | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | Устройство с японским языком (модель пока не названа), перо |  | Alpha.2026.11.20 | SAI на японском с 0.4.33: меню, панели и текст отображаются правильно. Одно касание пера считалось несколькими щелчками, пока в SAI параметр *Pen Tablet Control API* стоял на *Use WinTab API with Ver.1 Compatible Method*; выбор *Use WinTab API* это исправил | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
 
