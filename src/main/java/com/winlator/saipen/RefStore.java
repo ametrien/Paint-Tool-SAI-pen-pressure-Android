@@ -1,74 +1,120 @@
 package com.winlator.saipen;
 
 import java.io.File;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 /**
- * The reference pictures kept on the tablet (ReferencePanel), in SAI Pen's
- * own folder (files/reference): never shared, never in a bug report. The
- * newest is the one shown; the few before it are under Recent, one tap to
- * go back to one. A picture picked again becomes the newest.
+ * The reference pictures (ReferencePanel): the artist's own folder
+ * F:\References, on the tablet Documents/SAI Drawings/References. Whatever
+ * is in it can be shown, newest first; the arrows step through them. A
+ * picture pasted, dropped or opened is saved there too, so it is there next
+ * time and SAI can open it as well. Nothing is ever deleted by itself: it
+ * is the artist's folder.
  *
- * Only java.io: the JVM tests check the order and the trimming.
+ * Only java.io: the JVM tests check the order and the steps.
  */
 public final class RefStore {
-    /** How many pictures are kept, the one shown included. */
-    public static final int KEEP = 8;
-    static final String PREFIX = "ref-", SUFFIX = ".png";
+    /** What can be shown: what Android can read. */
+    private static final String[] KINDS = {".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".heic", ".heif"};
+    /** Pictures kept inside the app by the first test builds (files/reference). */
+    static final String OLD_PREFIX = "ref-";
 
     private final File dir;
 
-    public RefStore(File filesDir) {
-        this.dir = new File(filesDir, "reference");
+    public RefStore(File dir) {
+        this.dir = dir;
     }
 
     public File dir() {
         return dir;
     }
 
-    /** A new file for a picture, not there yet. */
+    public static boolean isPicture(String name) {
+        String n = name.toLowerCase(Locale.ROOT);
+        if (n.startsWith(".")) return false;
+        for (String k : KINDS) if (n.endsWith(k)) return true;
+        return false;
+    }
+
+    /** A new file for a pasted picture, not there yet: "pasted 2026-12-14 23-10-05.png". */
     public File newFile(long now) {
         dir.mkdirs();
-        File f = new File(dir, PREFIX + now + SUFFIX);
-        for (int i = 1; f.exists(); i++) f = new File(dir, PREFIX + now + "-" + i + SUFFIX);
+        String at = new SimpleDateFormat("yyyy-MM-dd HH-mm-ss", Locale.ROOT).format(new Date(now));
+        File f = new File(dir, "pasted " + at + ".png");
+        for (int i = 2; f.exists(); i++) f = new File(dir, "pasted " + at + " (" + i + ").png");
         return f;
     }
 
-    /** The pictures, newest (the one shown) first. */
+    /** The pictures, newest first (by when the file was last written). */
     public List<File> pictures() {
-        File[] all = dir.listFiles((d, n) -> n.startsWith(PREFIX) && n.endsWith(SUFFIX));
+        File[] all = dir.listFiles((d, n) -> isPicture(n));
         if (all == null) return new ArrayList<>();
-        List<File> l = new ArrayList<>(Arrays.asList(all));
+        List<File> l = new ArrayList<>();
+        for (File f : all) if (f.isFile()) l.add(f);
         l.sort((a, b) -> {
             int c = Long.compare(b.lastModified(), a.lastModified());
-            return c != 0 ? c : b.getName().compareTo(a.getName());
+            return c != 0 ? c : a.getName().compareToIgnoreCase(b.getName());
         });
         return l;
     }
 
-    /** The one shown, or null for none yet. */
-    public File current() {
+    /** The one to show: the one shown last time if it is still there,
+     *  else the newest; null for an empty folder. */
+    public File shown(String lastName) {
         List<File> l = pictures();
-        return l.isEmpty() ? null : l.get(0);
+        if (l.isEmpty()) return null;
+        if (lastName != null) for (File f : l) if (f.getName().equals(lastName)) return f;
+        return l.get(0);
     }
 
-    /** `f` picked again: it becomes the newest. */
-    public void pick(File f, long now) {
+    /** The picture one step from `from`: +1 older (right arrow), -1 newer
+     *  (left arrow); null past either end. */
+    public File step(File from, int by) {
         List<File> l = pictures();
-        long newest = l.isEmpty() ? 0 : l.get(0).lastModified();
-        /* past the newest even if the clock is coarse or went back */
-        f.setLastModified(Math.max(now, newest + 1000));
+        int i = from == null ? -1 : l.indexOf(from);
+        if (i < 0) return l.isEmpty() ? null : l.get(0);
+        int j = i + by;
+        return j >= 0 && j < l.size() ? l.get(j) : null;
     }
 
-    /** The oldest gone past KEEP. */
-    public void trim() {
+    /** Where `f` is, 1 = newest, and how many there are. */
+    public int[] place(File f) {
         List<File> l = pictures();
-        for (int i = KEEP; i < l.size(); i++) l.get(i).delete();
+        return new int[] {l.indexOf(f) + 1, l.size()};
     }
 
+    /** Deleted from the folder: only when the artist says so. */
     public void remove(File f) {
         if (f != null && dir.equals(f.getParentFile())) f.delete();
+    }
+
+    /** The pictures the first test builds kept inside the app go to the
+     *  folder, keeping their dates; the old folder goes. */
+    public void takeOld(File oldDir) {
+        File[] old = oldDir.listFiles((d, n) -> n.startsWith(OLD_PREFIX) && n.endsWith(".png"));
+        if (old == null) return;
+        dir.mkdirs();
+        for (File f : old) {
+            long at = f.lastModified();
+            File to = newFile(at);
+            if (f.renameTo(to) || copy(f, to)) to.setLastModified(at);
+        }
+        oldDir.delete();
+    }
+
+    private static boolean copy(File from, File to) {
+        try (java.io.InputStream in = new java.io.FileInputStream(from);
+             java.io.OutputStream out = new java.io.FileOutputStream(to)) {
+            byte[] buf = new byte[65536];
+            for (int n; (n = in.read(buf)) > 0; ) out.write(buf, 0, n);
+        } catch (java.io.IOException e) {
+            to.delete();
+            return false;
+        }
+        return from.delete();
     }
 }

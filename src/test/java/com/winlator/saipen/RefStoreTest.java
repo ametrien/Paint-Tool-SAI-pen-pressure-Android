@@ -1,6 +1,8 @@
 package com.winlator.saipen;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -14,51 +16,93 @@ import java.util.List;
 public class RefStoreTest {
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
 
-    private File add(RefStore s, long at) throws Exception {
-        File f = s.newFile(at);
+    private File put(File dir, String name, long at) throws Exception {
+        dir.mkdirs();
+        File f = new File(dir, name);
         assertTrue(f.createNewFile());
         f.setLastModified(at);
         return f;
     }
 
     @Test
-    public void newestFirstAndAPickedOneComesFirst() throws Exception {
-        RefStore s = new RefStore(tmp.getRoot());
-        assertNull(s.current());
-        File a = add(s, 1_000_000);
-        File b = add(s, 2_000_000);
-        assertEquals(b, s.current());
-        s.pick(a, 1_500_000);   /* a clock behind the newest still wins */
-        assertEquals(a, s.current());
-        assertEquals(2, s.pictures().size());
-    }
-
-    @Test
-    public void keepsOnlyTheNewest() throws Exception {
-        RefStore s = new RefStore(tmp.getRoot());
-        for (int i = 0; i < RefStore.KEEP + 3; i++) add(s, 1_000_000L + i * 1000L);
-        s.trim();
+    public void onlyPicturesNewestFirst() throws Exception {
+        File dir = tmp.newFolder("References");
+        RefStore s = new RefStore(dir);
+        assertNull(s.shown(null));
+        File a = put(dir, "IMG_1.jpg", 1_000_000);
+        File b = put(dir, "cat.PNG", 3_000_000);
+        File c = put(dir, "pose.webp", 2_000_000);
+        put(dir, "notes.txt", 4_000_000);
+        put(dir, ".hidden.png", 5_000_000);
+        new File(dir, "sub.png").mkdir();
         List<File> l = s.pictures();
-        assertEquals(RefStore.KEEP, l.size());
-        assertEquals(1_000_000L + (RefStore.KEEP + 2) * 1000L, l.get(0).lastModified());
+        assertEquals(3, l.size());
+        assertEquals(b, l.get(0));
+        assertEquals(c, l.get(1));
+        assertEquals(a, l.get(2));
     }
 
     @Test
-    public void sameMomentGetsAnotherName() throws Exception {
-        RefStore s = new RefStore(tmp.getRoot());
-        File a = add(s, 5_000_000);
+    public void showsTheLastOneShownElseTheNewest() throws Exception {
+        File dir = tmp.newFolder("References");
+        RefStore s = new RefStore(dir);
+        File a = put(dir, "a.png", 1_000_000);
+        File b = put(dir, "b.png", 2_000_000);
+        assertEquals(b, s.shown(null));
+        assertEquals(a, s.shown("a.png"));
+        assertEquals(b, s.shown("gone.png"));
+    }
+
+    @Test
+    public void stepsOlderAndNewerAndStopsAtTheEnds() throws Exception {
+        File dir = tmp.newFolder("References");
+        RefStore s = new RefStore(dir);
+        File a = put(dir, "a.png", 1_000_000);
+        File b = put(dir, "b.png", 2_000_000);
+        File c = put(dir, "c.png", 3_000_000);
+        assertEquals(b, s.step(c, 1));
+        assertEquals(a, s.step(b, 1));
+        assertNull(s.step(a, 1));
+        assertEquals(c, s.step(b, -1));
+        assertNull(s.step(c, -1));
+        assertArrayEquals(new int[] {2, 3}, s.place(b));
+    }
+
+    @Test
+    public void aPastedPictureGetsItsOwnDatedName() throws Exception {
+        File dir = tmp.newFolder("References");
+        RefStore s = new RefStore(dir);
+        File a = s.newFile(5_000_000);
+        assertTrue(a.getName().startsWith("pasted ") && a.getName().endsWith(".png"));
+        assertTrue(a.createNewFile());
         File b = s.newFile(5_000_000);
-        assertTrue(!a.equals(b));
+        assertFalse(a.equals(b));
+        assertTrue(b.getName().endsWith(" (2).png"));
     }
 
     @Test
-    public void removesOnlyItsOwn() throws Exception {
-        RefStore s = new RefStore(tmp.getRoot());
+    public void removesOnlyFromItsFolder() throws Exception {
+        File dir = tmp.newFolder("References");
+        RefStore s = new RefStore(dir);
         File other = tmp.newFile("keep.png");
         s.remove(other);
         assertTrue(other.exists());
-        File a = add(s, 1_000_000);
+        File a = put(dir, "a.png", 1_000_000);
         s.remove(a);
-        assertNull(s.current());
+        assertFalse(a.exists());
+    }
+
+    @Test
+    public void takesTheOldInAppPicturesKeepingTheirDates() throws Exception {
+        File dir = tmp.newFolder("References");
+        File old = tmp.newFolder("reference");
+        put(old, "ref-1000000.png", 1_000_000);
+        put(old, "ref-2000000.png", 2_000_000);
+        RefStore s = new RefStore(dir);
+        s.takeOld(old);
+        List<File> l = s.pictures();
+        assertEquals(2, l.size());
+        assertEquals(2_000_000, l.get(0).lastModified());
+        assertFalse(old.exists());
     }
 }

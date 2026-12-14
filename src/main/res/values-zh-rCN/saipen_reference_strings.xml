@@ -5,11 +5,11 @@
     <string name="saipen_keys_add_reference">+ 参考: 参考图窗口（显示或隐藏）</string>
     <string name="saipen_action_reference">显示或隐藏参考图</string>
     <string name="saipen_ref_title">参考图</string>
-    <string name="saipen_ref_empty">复制一张图片后点“粘贴”（或 Ctrl+V），从其他应用拖到这里，或点“打开”。</string>
+    <string name="saipen_ref_empty">复制一张图片后点“粘贴”（或 Ctrl+V），从其他应用拖到这里，或点“打开”。F:\\References（SAI Drawings/References）里的图片也会显示在这里。</string>
     <string name="saipen_ref_loading">正在打开图片…</string>
     <string name="saipen_ref_paste">粘贴</string>
     <string name="saipen_ref_open">打开…</string>
-    <string name="saipen_ref_recent">最近</string>
+    <string name="saipen_ref_recent">文件夹</string>
     <string name="saipen_ref_grey">黑白</string>
     <string name="saipen_ref_flip">翻转</string>
     <string name="saipen_ref_fit">适合</string>
@@ -21,8 +21,8 @@
     <string name="saipen_ref_close">关闭</string>
     <string name="saipen_ref_no_picture">剪贴板里没有图片。请先复制一张，例如在相册或浏览器里点“复制”。</string>
     <string name="saipen_ref_cant_read">无法打开这张图片。</string>
-    <string name="saipen_ref_remove_q">要把这张图片从“最近”中移除吗？</string>
-    <string name="saipen_ref_remove">移除</string>
+    <string name="saipen_ref_remove_q">要从 F:\\References 删除这张图片吗？删除后无法恢复。</string>
+    <string name="saipen_ref_remove">删除</string>
     <string name="saipen_ref_alpha">透明度</string>
     <string name="saipen_ref_balance">偏亮 / 偏暗</string>
     <string name="saipen_ref_balance_even">均衡</string>
@@ -30,4 +30,6 @@
     <string name="saipen_ref_balance_dark">偏暗 %d</string>
     <string name="saipen_ref_own">单独的“参考”按钮</string>
     <string name="saipen_ref_own_info">参考图窗口自己的按钮，与按键分开：点一下显示或隐藏窗口，拖动可移动按钮。</string>
+    <string name="saipen_ref_newer">较新的图片</string>
+    <string name="saipen_ref_older">较旧的图片</string>
 </resources>

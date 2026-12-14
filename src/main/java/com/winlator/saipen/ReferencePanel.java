@@ -84,6 +84,10 @@ public final class ReferencePanel {
     private static final String PREF_BLUR = "saipen_ref_blur", PREF_GREY = "saipen_ref_grey";
     private static final String PREF_VALUES = "saipen_ref_values", PREF_FLIP = "saipen_ref_flip";
     private static final String PREF_TOOLS = "saipen_ref_tools";
+    /* the name of the picture shown last, opened again next time */
+    private static final String PREF_SHOWN = "saipen_ref_shown";
+    /* the Folder strip shows at most this many small pictures, newest first */
+    private static final int STRIP_MAX = 40;
     private static final String PREF_BALANCE = "saipen_ref_balance", PREF_ALPHA = "saipen_ref_alpha";
     /** The Ref button of its own, floating apart from the keys. */
     public static final String PREF_OWN = "saipen_ref_own";
@@ -123,6 +127,9 @@ public final class ReferencePanel {
     private static boolean chosen;
     private static boolean ctrlVTaken;
     private static RefStore store;
+    /* the picture shown now, in F:\References; and the arrows round it */
+    private static File shownFile;
+    private static TextView prevArrow, nextArrow, counter;
     private static RefLook look = RefLook.PLAIN;
     /* the picture as kept, and as shown with its look */
     private static Bitmap source;
@@ -149,7 +156,13 @@ public final class ReferencePanel {
         paintControls = null;
         hiddenForClosing = false;
         chosen = false;
-        store = new RefStore(a.getFilesDir());
+        store = new RefStore(new File(SaiPenSetup.drawingsFolder(), RecentDrawings.REFERENCES));
+        shownFile = null;
+        prevArrow = nextArrow = counter = null;
+        /* the first test builds kept pictures inside the app: they go to the folder */
+        final RefStore st0 = store;
+        final File old = new File(a.getFilesDir(), "reference");
+        if (old.isDirectory()) worker.execute(() -> st0.takeOld(old));
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(a);
         look = new RefLook(prefs.getInt(PREF_BLUR, 0), prefs.getBoolean(PREF_GREY, false),
             prefs.getInt(PREF_VALUES, 0), prefs.getInt(PREF_BALANCE, 0), prefs.getBoolean(PREF_FLIP, false));
@@ -310,6 +323,7 @@ public final class ReferencePanel {
         if (image != null) image.setHint(a.getString(R.string.saipen_ref_loading));
         worker.execute(() -> {
             Bitmap b = null;
+            final File[] saved = {null};
             try {
                 b = read(a, uri);
                 if (b != null) {
@@ -317,8 +331,7 @@ public final class ReferencePanel {
                     try (OutputStream out = new FileOutputStream(f)) {
                         b.compress(Bitmap.CompressFormat.PNG, 100, out);
                     }
-                    st.pick(f, System.currentTimeMillis());
-                    st.trim();
+                    saved[0] = f;
                 }
             } catch (Exception | OutOfMemoryError ex) {
                 Log.w(TAG, "reference: could not read a picture", ex);
@@ -333,29 +346,88 @@ public final class ReferencePanel {
                 }
                 if (gen != loadGen) return;
                 setSource(got, false);
+                remember(saved[0]);
+                showPlace();
                 fillRecent();
             });
         });
     }
 
-    /** The newest kept picture, if there is one (the window just opened). */
+    /** The picture shown last time, else the newest in F:\References (the window just opened). */
     private static void loadCurrent() {
+        showFile(null);
+    }
+
+    /** `want` from F:\References, or with null the one shown last time (else the newest). */
+    private static void showFile(final File want) {
+        final Activity a = activity;
         final RefStore st = store;
+        if (a == null || st == null) return;
         final int gen = ++loadGen;
+        final String last = PreferenceManager.getDefaultSharedPreferences(a).getString(PREF_SHOWN, null);
         worker.execute(() -> {
-            File f = st.current();
+            File f = want != null ? want : st.shown(last);
             Bitmap b = null;
             try {
-                if (f != null) b = BitmapFactory.decodeFile(f.getPath());
-            } catch (OutOfMemoryError ex) {
-                Log.w(TAG, "reference: no memory for the picture", ex);
+                if (f != null) b = read(a, Uri.fromFile(f));
+            } catch (Exception | OutOfMemoryError ex) {
+                Log.w(TAG, "reference: could not read a picture in the folder", ex);
             }
-            final Bitmap got = b;
+            final File got = f;
+            final Bitmap pic = b;
             ui.post(() -> {
                 if (gen != loadGen || !isShown()) return;
-                if (got != null) setSource(got, false);
-                else if (image != null) image.setHint(activity.getString(R.string.saipen_ref_empty));
+                remember(got);
+                if (pic != null) setSource(pic, false);
+                else {
+                    lookGen++;
+                    source = null;
+                    if (image != null) {
+                        image.setBitmap(null, false);
+                        image.setHint(a.getString(got == null ? R.string.saipen_ref_empty : R.string.saipen_ref_cant_read));
+                    }
+                }
+                showPlace();
                 fillRecent();
+            });
+        });
+    }
+
+    /** The one shown now: opened again next time. */
+    private static void remember(File f) {
+        shownFile = f;
+        if (activity == null) return;
+        SharedPreferences.Editor e = PreferenceManager.getDefaultSharedPreferences(activity).edit();
+        if (f != null) e.putString(PREF_SHOWN, f.getName());
+        else e.remove(PREF_SHOWN);
+        e.apply();
+    }
+
+    /** One picture older (+1, the right arrow) or newer (-1, the left one). */
+    private static void stepBy(int by) {
+        final RefStore st = store;
+        final File from = shownFile;
+        if (st == null) return;
+        worker.execute(() -> {
+            File to = st.step(from, by);
+            if (to != null) ui.post(() -> showFile(to));
+        });
+    }
+
+    /** The arrows and "2 / 5" for the picture shown: only with more than one. */
+    private static void showPlace() {
+        final RefStore st = store;
+        final File f = shownFile;
+        if (st == null || counter == null) return;
+        worker.execute(() -> {
+            final int[] at = f == null ? new int[] {0, st.pictures().size()} : st.place(f);
+            ui.post(() -> {
+                if (counter == null) return;
+                boolean many = at[1] > 1;
+                counter.setText(at[0] > 0 ? at[0] + " / " + at[1] : "");
+                counter.setVisibility(many && at[0] > 0 ? View.VISIBLE : View.GONE);
+                prevArrow.setVisibility(many && at[0] > 1 ? View.VISIBLE : View.INVISIBLE);
+                nextArrow.setVisibility(many && (at[0] == 0 || at[0] < at[1]) ? View.VISIBLE : View.INVISIBLE);
             });
         });
     }
@@ -522,6 +594,24 @@ public final class ReferencePanel {
         grip.setGravity(Gravity.BOTTOM | Gravity.END);
         grip.setPadding(0, 0, (int) (3 * dp), 0);
         frame.addView(grip, new FrameLayout.LayoutParams((int) (40 * dp), (int) (40 * dp), Gravity.BOTTOM | Gravity.END));
+        /* ‹ › through F:\References, newest on the left; where we are under them */
+        prevArrow = arrow(a, dp, "‹", R.string.saipen_ref_newer);
+        prevArrow.setOnClickListener(v -> stepBy(-1));
+        frame.addView(prevArrow, new FrameLayout.LayoutParams((int) (36 * dp), (int) (60 * dp), Gravity.CENTER_VERTICAL | Gravity.START));
+        nextArrow = arrow(a, dp, "›", R.string.saipen_ref_older);
+        nextArrow.setOnClickListener(v -> stepBy(1));
+        frame.addView(nextArrow, new FrameLayout.LayoutParams((int) (36 * dp), (int) (60 * dp), Gravity.CENTER_VERTICAL | Gravity.END));
+        counter = text(a, "", 12, Color.WHITE);
+        counter.setGravity(Gravity.CENTER);
+        counter.setPadding((int) (8 * dp), (int) (2 * dp), (int) (8 * dp), (int) (2 * dp));
+        counter.setBackground(FloatingKeys.rounded(Color.argb(0x99, 0x18, 0x18, 0x1B), 9 * dp));
+        FrameLayout.LayoutParams counterLp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+            Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+        counterLp.bottomMargin = (int) (6 * dp);
+        frame.addView(counter, counterLp);
+        prevArrow.setVisibility(View.INVISIBLE);
+        nextArrow.setVisibility(View.INVISIBLE);
+        counter.setVisibility(View.GONE);
         int w = (int) (prefs.getInt(PREF_W, DEFAULT_W_DP) * dp), h = (int) (prefs.getInt(PREF_H, DEFAULT_H_DP) * dp);
         final LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h);
         box.addView(frame, flp);
@@ -711,7 +801,8 @@ public final class ReferencePanel {
         final RefStore st = store;
         final LinearLayout row = recentRow;
         worker.execute(() -> {
-            List<File> files = st.pictures();
+            List<File> all = st.pictures();
+            List<File> files = all.size() > STRIP_MAX ? all.subList(0, STRIP_MAX) : all;
             Bitmap[] thumbs = new Bitmap[files.size()];
             int px = (int) (56 * dp);
             for (int i = 0; i < files.size(); i++) {
@@ -736,32 +827,39 @@ public final class ReferencePanel {
                     GradientDrawable g = new GradientDrawable();
                     g.setCornerRadius(6 * dp);
                     g.setColor(CHIP_FILL);
-                    if (i == 0) g.setStroke((int) (2 * dp), FloatingKeys.COLORS_LIT[0]);
+                    final boolean shown = f.equals(shownFile);
+                    if (shown) g.setStroke((int) (2 * dp), FloatingKeys.COLORS_LIT[0]);
                     iv.setBackground(g);
                     int pad = (int) (2 * dp);
                     iv.setPadding(pad, pad, pad, pad);
                     iv.setClipToOutline(true);
-                    final boolean shown = i == 0;
                     iv.setOnClickListener(v -> {
-                        if (shown) return;
-                        st.pick(f, System.currentTimeMillis());
-                        loadCurrent();
+                        if (!shown) showFile(f);
                     });
                     iv.setOnLongClickListener(v -> {
                         new AlertDialog.Builder(a, SaiLauncherActivity.DIALOG_THEME)
                             .setMessage(R.string.saipen_ref_remove_q)
                             .setNegativeButton(android.R.string.cancel, null)
-                            .setPositiveButton(R.string.saipen_ref_remove, (dlg, which) -> {
+                            .setPositiveButton(R.string.saipen_ref_remove, (dlg, which) -> worker.execute(() -> {
+                                /* the one shown goes: the next older one comes, else the newer */
+                                File next = shown ? st.step(f, 1) : null;
+                                if (shown && next == null) next = st.step(f, -1);
                                 st.remove(f);
-                                if (shown) {
+                                final File then = next;
+                                ui.post(() -> {
+                                    if (!shown) { showPlace(); fillRecent(); return; }
+                                    if (then != null) { showFile(then); return; }
+                                    remember(null);
                                     lookGen++;
                                     source = null;
-                                    if (image != null) image.setBitmap(null, false);
-                                    loadCurrent();
-                                } else {
+                                    if (image != null) {
+                                        image.setBitmap(null, false);
+                                        image.setHint(a.getString(R.string.saipen_ref_empty));
+                                    }
+                                    showPlace();
                                     fillRecent();
-                                }
-                            })
+                                });
+                            }))
                             .show();
                         return true;
                     });
@@ -884,6 +982,16 @@ public final class ReferencePanel {
     }
 
     // --- small parts ---------------------------------------------------------
+
+    /** ‹ or › on the picture's edge: big enough for a finger, see-through. */
+    private static TextView arrow(Activity a, float dp, String face, int description) {
+        TextView t = text(a, face, 28, Color.WHITE);
+        t.setGravity(Gravity.CENTER);
+        t.setIncludeFontPadding(false);
+        t.setContentDescription(a.getString(description));
+        t.setBackground(FloatingKeys.rounded(Color.argb(0x80, 0x18, 0x18, 0x1B), 10 * dp));
+        return t;
+    }
 
     private static TextView text(Activity a, String s, int sp, int color) {
         TextView t = new TextView(a);
