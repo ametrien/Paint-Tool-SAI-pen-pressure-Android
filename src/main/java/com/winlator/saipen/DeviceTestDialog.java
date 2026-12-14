@@ -284,8 +284,9 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
                 default: what = "?"; break;
             }
             if (air) what += " \u00b7 " + c.getString(R.string.saipen_devtest_in_air);
-            if (PenInput.sideButtonIn(buttons)) what += " \u00b7 " + c.getString(R.string.saipen_devtest_button_n, 1);
-            if (PenInput.secondButtonIn(buttons)) what += " \u00b7 " + c.getString(R.string.saipen_devtest_button_n, 2);
+            /* one colour and one word for any pen button (owner, 2026-12-14) */
+            if (PenInput.sideButtonIn(buttons) || PenInput.secondButtonIn(buttons))
+                what += " \u00b7 " + c.getString(R.string.saipen_devtest_pen_button);
             label = what.substring(0, 1).toUpperCase(java.util.Locale.getDefault()) + what.substring(1);
             labelColor = color(tool, buttons);
         }
