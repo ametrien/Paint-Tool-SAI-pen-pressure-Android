@@ -1670,7 +1670,7 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 
 Я делаю и проверяю Pen на двух своих устройствах, оба с родным S Pen: **Galaxy Tab S6 Lite (2022)** и **Galaxy S26 Ultra** (телефон). Ошибку, которая проявляется только на других устройствах, мне трудно воспроизвести, поэтому пока планшеты и телефоны Samsung с S Pen проверены больше всего, и известных ошибок на них меньше всего. Остальное ниже прислали люди, которые попробовали его на своих устройствах.
 
-- **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
+- **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S, MatePad 12 X (2025) (точки в начале штрихов)
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11 (медленные линии дрожат из-за собственного пера планшета, а не из-за SAI)
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX (про перо пока не сообщали)
@@ -1680,12 +1680,13 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad (в SAI перо ничего не делает)
 
-Из этих 27 моделей (ниже по производителям) SAI рисует с нажимом на 25. На XP-Pen Magic Drawing Pad перо в SAI пока ничего не делает, а в отзыве про NEC LAVIE Tab EX сказано, что SAI работает, но про перо пока ничего нет.
+Из этих 28 моделей (ниже по производителям) SAI рисует с нажимом на 26. На XP-Pen Magic Drawing Pad перо в SAI пока ничего не делает, а в отзыве про NEC LAVIE Tab EX сказано, что SAI работает, но про перо пока ничего нет.
 
 | Устройство и перо | Android | Сборка SAI | Результат | Отзывы |
 |---|---|---|---|---|
 | Huawei MatePad 11.5 PaperMatte |  |  | всё работает | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxnbcop9ngk/) |
 | Huawei MatePad 11.5 S, Magic Pen Pro (со слов пользователя) |  |  | работает безупречно. Пользователь попросил переключатель, чтобы пальцы не рисовали | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19t5ko27l3dpd/) |
+| Huawei MatePad 12 X (2025), LRT-W09 |  |  | рисует с нажимом, но в начале каждого штриха остаётся серая точка (фото в отзыве); пока не решено | [1](https://www.reddit.com/r/PaintToolSAI/comments/1ygmauw/sai_for_android_help/) |
 | Huion Kamvas Pad 12, перо Huion |  |  | пока работает стабильно, нажим пера работает отлично. Планшет новый, отзывов о нём ещё не было, поэтому пользователь рискнул, и всё просто заработало. Позже: страницы в 600 dpi открываются быстро, и обводить линии на них, похоже, можно без проблем. С контроллером 8BitDo в левой руке пипетка берёт цвет, пока зажата его кнопка и перо над экраном, так что рисовать почти как на ПК | [1](https://x.com/rin5sao2/status/2126494673028124926), [2](https://x.com/rin5sao2/status/2131409532459122898) |
 | Huion Kamvas Slate 11 |  |  | работает, с небольшой задержкой ввода. Pen сам нашёл скачанный SAI, свои кисти пользователь добавил без проблем. Медленные линии сильно дрожат: по словам пользователя, дело в самом планшете и его пере, а не в SAI | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4pkpibg3cz/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tfkrglkouf6/) |
 | Lenovo Legion Tab Gen 3, Lenovo Precision Pen 2 (активное) |  |  | работает, проблем пока нет. Одна и та же лицензия работает на обоих планшетах Lenovo; файлы текстур с ПК добавились легко | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |

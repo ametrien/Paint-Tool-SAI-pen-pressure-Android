@@ -1524,7 +1524,7 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 
 我在自己的两台设备上开发和测试 Pen，都配有三星原装 S Pen：**Galaxy Tab S6 Lite (2022)** 和 **Galaxy S26 Ultra**（手机）。只在其他设备上出现的问题我很难复现，所以目前带 S Pen 的三星平板和手机测试得最多，已知的问题也最少。下面其余的结果来自在自己设备上试用过的用户。
 
-- **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S
+- **Huawei:** MatePad 11.5 PaperMatte, MatePad 11.5 S, MatePad 12 X (2025）（笔画起点留下小点）
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（慢速线条会抖动，原因是平板自带的笔，不是 SAI）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX（还没有关于笔的反馈）
@@ -1534,12 +1534,13 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad（在 SAI 里触控笔没有反应）
 
-在这 27 个型号中（下表按厂商排序），SAI 能在 25 个上带笔压绘画。XP-Pen Magic Drawing Pad 上触控笔在 SAI 里暂时没有反应；NEC LAVIE Tab EX 的反馈说 SAI 能运行，但还没有提到笔。
+在这 28 个型号中（下表按厂商排序），SAI 能在 26 个上带笔压绘画。XP-Pen Magic Drawing Pad 上触控笔在 SAI 里暂时没有反应；NEC LAVIE Tab EX 的反馈说 SAI 能运行，但还没有提到笔。
 
 | 设备和笔 | Android | SAI 版本 | 结果 | 反馈 |
 |---|---|---|---|---|
 | Huawei MatePad 11.5 PaperMatte |  |  | 一切正常 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxnbcop9ngk/) |
 | Huawei MatePad 11.5 S, Magic Pen Pro（据用户报告） |  |  | 运行完美。用户希望加一个开关，让手指不画线 | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19t5ko27l3dpd/) |
+| Huawei MatePad 12 X (2025), LRT-W09 |  |  | 能带笔压绘画，但每一笔的起点都会留下一个灰点（反馈里有照片）；尚未解决 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1ygmauw/sai_for_android_help/) |
 | Huion Kamvas Pad 12, Huion 笔 |  |  | 目前运行稳定，笔压完美。这是一款还没有任何反馈的新平板，用户抱着试试看的心态装上，结果直接就能用。之后：600dpi 的原稿文件也能很快打开，勾线看起来也没问题。左手拿着 8BitDo 手柄，按住按键就能在笔悬空时用吸管取色，画起来几乎和电脑上一样 | [1](https://x.com/rin5sao2/status/2126494673028124926), [2](https://x.com/rin5sao2/status/2131409532459122898) |
 | Huion Kamvas Slate 11 |  |  | 能用，有一些输入延迟。Pen 自己找到了下载好的 SAI，用户自己的笔刷也顺利添加。慢速线条抖动很明显：用户说这是平板本身和它的笔的问题，不是 SAI | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4pkpibg3cz/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tfkrglkouf6/) |
 | Lenovo Legion Tab Gen 3, Lenovo Precision Pen 2（主动笔） |  |  | 能用，目前没有问题。同一个授权在两台 Lenovo 平板上都能用；电脑上的纹理文件很容易添加 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t8neucgwsg1/) |
