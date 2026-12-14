@@ -13,7 +13,9 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #18181b; color: var(--text);
     font: 13px/1.35 system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
-  .well { position: fixed; inset: 0; touch-action: none; }
+  /* the body on top, the picked part's panel under it: never over the body (owner, 2026-12-14) */
+  body { display: flex; flex-direction: column; }
+  .well { position: relative; flex: 1 1 auto; min-height: 0; touch-action: none; }
   .well canvas { display: block; width: 100%; height: 100%; }
   .state { position: fixed; left: 0; right: 0; top: 40%; text-align: center; color: var(--dim); pointer-events: none; }
   .menuBtn { position: fixed; top: 6px; left: 6px; z-index: 3; width: 34px; height: 30px; border: 0; border-radius: 8px;
@@ -26,14 +28,15 @@
   .chip { border: 0; background: var(--chip); color: var(--text); border-radius: 14px; min-height: 28px;
     padding: 0 10px; font: inherit; }
   .chip.on { background: var(--lit); color: #000; }
-  .slider { display: grid; grid-template-columns: 92px 1fr 40px; align-items: center; gap: 6px; margin-top: 3px; }
+  .slider { display: grid; grid-template-columns: 84px 1fr 38px; align-items: center; gap: 6px; margin-top: 1px; font-size: 12px; }
   .slider output { color: var(--dim); text-align: right; font-size: 11px; }
   input[type=range] { width: 100%; accent-color: var(--lit); }
-  .partBox { position: fixed; left: 6px; right: 6px; bottom: 6px; z-index: 2; background: var(--panel);
-    border-radius: 10px; padding: 6px 10px 8px; max-height: 55%; overflow-y: auto; display: none; }
+  .partBox { flex: none; background: #202124; border-top: 1px solid rgba(255,255,255,.08);
+    padding: 4px 10px 6px; max-height: 48%; overflow-y: auto; display: none; }
   .partBox.open { display: block; }
   .part { font-weight: 600; }
-  .hint { color: var(--dim); font-size: 11px; margin-top: 3px; }
+  .hint { color: var(--dim); font-size: 11px; margin-top: 2px; }
+  .partBox .chip { min-height: 26px; }
   select { background: #2a2b2f; color: var(--text); border: 0; border-radius: 8px; padding: 4px; font: inherit; max-width: 100%; }
   .tapHint { position: fixed; right: 8px; top: 10px; z-index: 1; color: var(--dim); font-size: 11px; pointer-events: none; }
 </style>
