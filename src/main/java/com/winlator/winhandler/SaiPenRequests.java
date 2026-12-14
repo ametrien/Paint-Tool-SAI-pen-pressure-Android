@@ -15,6 +15,10 @@ public final class SaiPenRequests {
     static final byte BRING_BACK_SAI = 103;
     /** protocol.h WH_TYPE_TEXT */
     static final byte TYPE_TEXT = 104;
+    /** protocol.h WH_SAI_LAYOUT */
+    static final byte SAI_LAYOUT = 105;
+    /** protocol.h WH_GATHER_SAI */
+    static final byte GATHER_SAI = 106;
     /** WinHandler.CLIENT_PORT: winhandler.exe listens here */
     private static final int CLIENT_PORT = 7946;
 
@@ -46,12 +50,25 @@ public final class SaiPenRequests {
      */
     public static void bringBackSai(WinHandler h) {
         send(h, BRING_BACK_SAI);
+        /* and active, if Wine left it without the foreground (SaiWake, #14, #18) */
+        com.winlator.saipen.SaiWake.later("Bring SAI back", 500, com.winlator.saipen.SpeedSession::note);
     }
 
     /** The same for this SAI session's winhandler.exe (gestures). */
     public static void bringBackSai() {
         WinHandler h = current.get();
         if (h != null) bringBackSai(h);
+    }
+
+    /**
+     * Gathers SAI's windows (the Windows tab over SAI): each of SAI's windows
+     * back on the screen, none bigger than it, then Bring SAI back, its
+     * question in front. For a floating view maximized past the screen or a
+     * window nobody can reach.
+     */
+    public static void gatherSai() {
+        WinHandler h = current.get();
+        if (h != null) send(h, GATHER_SAI);
     }
 
     /**
@@ -71,6 +88,27 @@ public final class SaiPenRequests {
                 h.sendPacket(CLIENT_PORT);
             });
         }
+    }
+
+    /**
+     * Where SAI's windows go when the X screen is wider than the tablet
+     * (saipen.SecondScreen): the tablet's part, the strip right of it, and
+     * whether a second screen shows the strip (mode 1) or not (0).
+     * winhandler.exe only moves windows, as a window manager would.
+     */
+    public static void layout(int shownW, int shownH, int stripX, int stripW, int mode) {
+        WinHandler h = current.get();
+        if (h == null || !h.initReceived) return;
+        h.addAction(() -> {
+            h.sendData.rewind();
+            h.sendData.put(SAI_LAYOUT);
+            h.sendData.putInt(shownW);
+            h.sendData.putInt(shownH);
+            h.sendData.putInt(stripX);
+            h.sendData.putInt(stripW);
+            h.sendData.putInt(mode);
+            h.sendPacket(CLIENT_PORT);
+        });
     }
 
     /** This SAI session's: set when the session starts (SaiSession). */

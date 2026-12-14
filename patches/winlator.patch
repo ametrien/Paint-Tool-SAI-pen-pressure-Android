@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 5a2f248..0162911 100644
+index 5a2f248..8696ec3 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -5,14 +5,45 @@ android {
@@ -278,7 +278,7 @@ index 3bb2d01..02d6a4f 100644
              cbEnableBackgroundWakelock.setVisibility(isChecked ? View.VISIBLE : View.GONE);
              if (!isChecked) cbEnableBackgroundWakelock.setChecked(false);
 diff --git a/app/src/main/java/com/winlator/XServerDisplayActivity.java b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-index 18acd68..e74b4a2 100644
+index 18acd68..a3d37bf 100644
 --- a/app/src/main/java/com/winlator/XServerDisplayActivity.java
 +++ b/app/src/main/java/com/winlator/XServerDisplayActivity.java
 @@ -110,11 +110,17 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
@@ -585,6 +585,18 @@ index 18acd68..e74b4a2 100644
          }
  
          if (execPath != null) {
+@@ -1036,6 +1175,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+     }
+ 
+     private ScreenInfo resolveScreenInfo(String value) {
++        /* SAI Pen: a strip on the right for a second screen, if that is turned on */
++        return com.winlator.saipen.SecondScreen.widen(this, resolveShownScreen(value));
++    }
++
++    private ScreenInfo resolveShownScreen(String value) {
+         if (!value.equals("native")) return new ScreenInfo(value);
+ 
+         int width = AppUtils.getScreenWidth();
 diff --git a/app/src/main/java/com/winlator/contentdialog/AboutDialog.java b/app/src/main/java/com/winlator/contentdialog/AboutDialog.java
 index 84f2567..7fa1760 100644
 --- a/app/src/main/java/com/winlator/contentdialog/AboutDialog.java
@@ -705,7 +717,7 @@ index 014c54c..68f0bf4 100644
  
      public static void setEnvVars(EnvVars envVars) {
 diff --git a/app/src/main/java/com/winlator/renderer/GLRenderer.java b/app/src/main/java/com/winlator/renderer/GLRenderer.java
-index b144c9f..4b8e63d 100644
+index b144c9f..bf3228e 100644
 --- a/app/src/main/java/com/winlator/renderer/GLRenderer.java
 +++ b/app/src/main/java/com/winlator/renderer/GLRenderer.java
 @@ -59,11 +59,24 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
@@ -1054,7 +1066,17 @@ index b144c9f..4b8e63d 100644
          try (XLock lock = xServer.lock(XServer.Lockable.WINDOW_MANAGER, XServer.Lockable.DRAWABLE_MANAGER)) {
              renderableWindows.clear();
              collectRenderableWindows(xServer.windowManager.rootWindow, xServer.windowManager.rootWindow.getX(), xServer.windowManager.rootWindow.getY());
-@@ -339,6 +586,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -293,6 +540,9 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+ 
+     private void collectRenderableWindows(Window window, int x, int y) {
+         if (!window.isRenderable()) return;
++        /* SAI Pen: a window in the strip right of the tablet's part is for the
++         * second screen only (saipen/SecondScreen): never drawn or uploaded here */
++        if (x >= xServer.screenInfo.width && xServer.screenInfo.fullWidth > xServer.screenInfo.width) return;
+         if (window != xServer.windowManager.rootWindow && window.attributes.isViewable()) {
+             Window parent = window.getParent();
+             boolean transparent = window.attributes.isTransparent() || parent.attributes.isTransparent() || parent.isLayered() || window.isLayered();
+@@ -339,6 +589,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      }
  
      private void updateWindowPosition(Window window) {
@@ -1062,7 +1084,7 @@ index b144c9f..4b8e63d 100644
          for (RenderableWindow renderableWindow : renderableWindows) {
              if (renderableWindow.content == window.getContent()) {
                  renderableWindow.rootX = window.getRootX();
-@@ -350,6 +598,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -350,6 +601,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setCursorVisible(boolean cursorVisible) {
          this.cursorVisible = cursorVisible;
@@ -1070,7 +1092,7 @@ index b144c9f..4b8e63d 100644
          xServerView.requestRender();
      }
  
-@@ -363,6 +612,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -363,6 +615,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setCursorScale(float cursorScale) {
          this.cursorScale = cursorScale;
@@ -1078,7 +1100,7 @@ index b144c9f..4b8e63d 100644
      }
  
      public int getCursorColor() {
-@@ -372,14 +622,24 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -372,14 +625,24 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
      public void setCursorColor(int cursorColor) {
          this.cursorBackColor = cursorColor;
          this.cursorForeColor = ColorUtils.calculateLuminance(cursorColor) < 0.5f ? 0xffffff : 0x000000;
@@ -1103,7 +1125,7 @@ index b144c9f..4b8e63d 100644
          xServerView.requestRender();
      }
  
-@@ -389,6 +649,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -389,6 +652,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setForceWindowsFullscreen(boolean forceWindowsFullscreen) {
          this.forceWindowsFullscreen = forceWindowsFullscreen;
@@ -1111,7 +1133,7 @@ index b144c9f..4b8e63d 100644
      }
  
      public boolean isFullscreen() {
-@@ -401,6 +662,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
+@@ -401,6 +665,7 @@ public class GLRenderer implements GLSurfaceView.Renderer, WindowManager.OnWindo
  
      public void setMagnifierZoom(float magnifierZoom) {
          this.magnifierZoom = magnifierZoom;
@@ -1224,7 +1246,7 @@ index 0940581..888c6ad 100644
          sessionActive.set(false);
          isSessionInBackground = false;
 diff --git a/app/src/main/java/com/winlator/widget/TouchpadView.java b/app/src/main/java/com/winlator/widget/TouchpadView.java
-index 89dd3fe..32b4331 100644
+index 89dd3fe..e0788b4 100644
 --- a/app/src/main/java/com/winlator/widget/TouchpadView.java
 +++ b/app/src/main/java/com/winlator/widget/TouchpadView.java
 @@ -2,8 +2,12 @@ package com.winlator.widget;
@@ -1267,7 +1289,7 @@ index 89dd3fe..32b4331 100644
  import com.winlator.xserver.XServer;
  
  public class TouchpadView extends View implements View.OnCapturedPointerListener {
-@@ -39,18 +60,290 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -39,18 +60,291 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private boolean scrolling = false;
      private final XServer xServer;
      private Runnable fourFingersTapCallback;
@@ -1425,7 +1447,8 @@ index 89dd3fe..32b4331 100644
 +        edgePx = 24 * dp;
 +        edgeSwipe = new EdgeSwipe(edgePx, 60 * dp);
 +
-+        penSender = new PenSampleSender(xServer.screenInfo.width, xServer.screenInfo.height);
++        /* SAI Pen: the DLL spreads the samples over Windows' whole screen, strip included */
++        penSender = new PenSampleSender(xServer.screenInfo.fullWidth, xServer.screenInfo.fullHeight);
 +        penInput = new PenInput(new PenInput.Sink() {
 +            @Override
 +            public void movePointer(int x, int y) {
@@ -1558,7 +1581,7 @@ index 89dd3fe..32b4331 100644
          if (capturePointerOnExternalMouse) {
              setOnCapturedPointerListener(this);
              setOnClickListener(view -> {
-@@ -73,6 +366,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -73,6 +367,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      protected void onSizeChanged(int w, int h, int oldw, int oldh) {
          super.onSizeChanged(w, h, oldw, oldh);
          updateXform(w, h, xServer.screenInfo.width, xServer.screenInfo.height);
@@ -1566,7 +1589,7 @@ index 89dd3fe..32b4331 100644
      }
  
      private void updateXform(int outerWidth, int outerHeight, int innerWidth, int innerHeight) {
-@@ -87,6 +381,14 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -87,6 +382,14 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          else XForm.makeScale(xform, invAspect, invAspect);
      }
  
@@ -1581,7 +1604,7 @@ index 89dd3fe..32b4331 100644
      private class Finger {
          private int x;
          private int y;
-@@ -97,7 +399,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -97,7 +400,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          private final long touchTime;
  
          public Finger(float x, float y) {
@@ -1590,7 +1613,7 @@ index 89dd3fe..32b4331 100644
              this.x = this.startX = this.lastX = (int)transformedPoint[0];
              this.y = this.startY = this.lastY = (int)transformedPoint[1];
              touchTime = System.currentTimeMillis();
-@@ -106,7 +408,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -106,7 +409,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          public void update(float x, float y) {
              lastX = this.x;
              lastY = this.y;
@@ -1599,7 +1622,7 @@ index 89dd3fe..32b4331 100644
              this.x = (int)transformedPoint[0];
              this.y = (int)transformedPoint[1];
          }
-@@ -127,37 +429,189 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -127,37 +430,189 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
              return Mathf.roundPoint(dy);
          }
  
@@ -1791,7 +1814,7 @@ index 89dd3fe..32b4331 100644
                      for (byte i = 0; i < MAX_FINGERS; i++) {
                          if (fingers[i] != null) {
                              int pointerIndex = event.findPointerIndex(i);
-@@ -172,6 +626,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -172,6 +627,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                              }
                          }
                      }
@@ -1800,7 +1823,7 @@ index 89dd3fe..32b4331 100644
                  }
                  break;
              case MotionEvent.ACTION_UP:
-@@ -192,23 +648,287 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -192,23 +649,287 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return true;
      }
  
@@ -2091,7 +2114,7 @@ index 89dd3fe..32b4331 100644
                      fourFingersTapCallback.run();
                  }
                  break;
-@@ -224,29 +944,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -224,29 +945,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
  
          Finger finger2 = numFingers == 2 ? findSecondFinger(finger1) : null;
          if (finger2 != null) {
@@ -2127,7 +2150,7 @@ index 89dd3fe..32b4331 100644
          }
  
          if (!scrolling && numFingers <= 2 && !skipPointerMove) {
-@@ -295,19 +998,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -295,19 +999,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          if (isEnabled() && pointerButtonLeftEnabled && !xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT)) {
              xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
              fingerPointerButtonLeft = finger;
@@ -2160,7 +2183,7 @@ index 89dd3fe..32b4331 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
                  fingerPointerButtonLeft = null;
              }, 30);
-@@ -317,6 +1033,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -317,6 +1034,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private void releasePointerButtonRight(final Finger finger) {
          if (isEnabled() && pointerButtonRightEnabled && finger == fingerPointerButtonRight && xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_RIGHT)) {
              postDelayed(() -> {
@@ -2170,7 +2193,7 @@ index 89dd3fe..32b4331 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_RIGHT);
                  fingerPointerButtonRight = null;
              }, 30);
-@@ -343,6 +1062,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -343,6 +1063,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          this.pointerButtonRightEnabled = pointerButtonRightEnabled;
      }
  
@@ -2181,7 +2204,7 @@ index 89dd3fe..32b4331 100644
      public void setFourFingersTapCallback(Runnable fourFingersTapCallback) {
          this.fourFingersTapCallback = fourFingersTapCallback;
      }
-@@ -356,6 +1079,26 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -356,6 +1080,26 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      }
  
      public boolean onExternalMouseEvent(MotionEvent event) {
@@ -2208,7 +2231,7 @@ index 89dd3fe..32b4331 100644
          boolean handled = false;
          if (isEnabled() && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
              int actionButton = event.getActionButton();
-@@ -379,20 +1122,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -379,20 +1123,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                      handled = true;
                      break;
                  case MotionEvent.ACTION_HOVER_MOVE:
@@ -2523,6 +2546,90 @@ index 3039610..a90ee53 100644
              }
          }
          else if (action == KeyEvent.ACTION_MULTIPLE) {
+diff --git a/app/src/main/java/com/winlator/xserver/ScreenInfo.java b/app/src/main/java/com/winlator/xserver/ScreenInfo.java
+index 4bc7937..aa43624 100644
+--- a/app/src/main/java/com/winlator/xserver/ScreenInfo.java
++++ b/app/src/main/java/com/winlator/xserver/ScreenInfo.java
+@@ -7,26 +7,39 @@ import com.winlator.math.Mathf;
+ public class ScreenInfo {
+     public static final short MIN_WIDTH = 320;
+     public static final short MIN_HEIGHT = 160;
++    /* SAI Pen: the part the tablet shows, from 0,0 */
+     public final short width;
+     public final short height;
++    /* SAI Pen: the whole X screen (= Wine's desktop); wider than width when a
++     * strip on the right is shown on a second screen (saipen/SecondScreen) */
++    public final short fullWidth;
++    public final short fullHeight;
+ 
+     public ScreenInfo(String value) {
+         String[] parts = value.split("x");
+         width = Short.parseShort(parts[0]);
+         height = Short.parseShort(parts[1]);
++        fullWidth = width;
++        fullHeight = height;
+     }
+ 
+     public ScreenInfo(int width, int height) {
++        this(width, height, width, height);
++    }
++
++    public ScreenInfo(int width, int height, int fullWidth, int fullHeight) {
+         this.width = (short)width;
+         this.height = (short)height;
++        this.fullWidth = (short)fullWidth;
++        this.fullHeight = (short)fullHeight;
+     }
+ 
+     public short getWidthInMillimeters() {
+-        return (short)(width / 10);
++        return (short)(fullWidth / 10);
+     }
+ 
+     public short getHeightInMillimeters() {
+-        return (short)(height / 10);
++        return (short)(fullHeight / 10);
+     }
+ 
+     public Rational aspectRatio() {
+@@ -35,6 +48,6 @@ public class ScreenInfo {
+ 
+     @Override
+     public String toString() {
+-        return width+"x"+height;
++        return fullWidth+"x"+fullHeight;   /* SAI Pen: Wine's desktop is the whole X screen */
+     }
+ }
+diff --git a/app/src/main/java/com/winlator/xserver/WindowManager.java b/app/src/main/java/com/winlator/xserver/WindowManager.java
+index 497288c..2991944 100644
+--- a/app/src/main/java/com/winlator/xserver/WindowManager.java
++++ b/app/src/main/java/com/winlator/xserver/WindowManager.java
+@@ -49,8 +49,8 @@ public class WindowManager extends XResourceManager {
+     public WindowManager(ScreenInfo screenInfo, DrawableManager drawableManager) {
+         this.drawableManager = drawableManager;
+         int id = IDGenerator.generate();
+-        Drawable drawable = drawableManager.createDrawable(id, screenInfo.width, screenInfo.height, drawableManager.getVisual());
+-        rootWindow = new Window(id, drawable, 0, 0, screenInfo.width, screenInfo.height, null);
++        Drawable drawable = drawableManager.createDrawable(id, screenInfo.fullWidth, screenInfo.fullHeight, drawableManager.getVisual());
++        rootWindow = new Window(id, drawable, 0, 0, screenInfo.fullWidth, screenInfo.fullHeight, null);
+         rootWindow.attributes.setMapped(true);
+         windows.put(id, rootWindow);
+     }
+diff --git a/app/src/main/java/com/winlator/xserver/XClientRequestHandler.java b/app/src/main/java/com/winlator/xserver/XClientRequestHandler.java
+index 1d237b0..13b5d9a 100644
+--- a/app/src/main/java/com/winlator/xserver/XClientRequestHandler.java
++++ b/app/src/main/java/com/winlator/xserver/XClientRequestHandler.java
+@@ -81,8 +81,8 @@ public class XClientRequestHandler implements RequestHandler {
+             outputStream.writeInt(0xffffff);
+             outputStream.writeInt(0x000000);
+             outputStream.writeInt(client.xServer.windowManager.rootWindow.getAllEventMasks().getBits());
+-            outputStream.writeShort(client.xServer.screenInfo.width);
+-            outputStream.writeShort(client.xServer.screenInfo.height);
++            outputStream.writeShort(client.xServer.screenInfo.fullWidth);
++            outputStream.writeShort(client.xServer.screenInfo.fullHeight);
+             outputStream.writeShort(client.xServer.screenInfo.getWidthInMillimeters());
+             outputStream.writeShort(client.xServer.screenInfo.getHeightInMillimeters());
+             outputStream.writeShort((short)1);
 diff --git a/app/src/main/java/com/winlator/xserver/extensions/MITSHMExtension.java b/app/src/main/java/com/winlator/xserver/extensions/MITSHMExtension.java
 index 45617d2..1534e35 100644
 --- a/app/src/main/java/com/winlator/xserver/extensions/MITSHMExtension.java
@@ -2583,7 +2690,7 @@ index 81fd492..4ffa457 100644
          <item android:icon="@drawable/icon_input_controls" android:id="@+id/menu_item_input_controls" android:title="@string/input_controls" />
          <item android:icon="@drawable/icon_fullscreen" android:id="@+id/menu_item_toggle_fullscreen" android:title="@string/toggle_fullscreen" />
 diff --git a/app/src/main/res/values-pt/strings.xml b/app/src/main/res/values-pt/strings.xml
-index e2d342c..0d6ddf5 100644
+index e2d342c..b027f8a 100644
 --- a/app/src/main/res/values-pt/strings.xml
 +++ b/app/src/main/res/values-pt/strings.xml
 @@ -1,6 +1,6 @@
@@ -2595,7 +2702,7 @@ index e2d342c..0d6ddf5 100644
      <string name="edit">Editar</string>
      <string name="remove">Remover</string>
 diff --git a/app/src/main/res/values-ru/strings.xml b/app/src/main/res/values-ru/strings.xml
-index 3475814..4d9e953 100644
+index 3475814..aef30e2 100644
 --- a/app/src/main/res/values-ru/strings.xml
 +++ b/app/src/main/res/values-ru/strings.xml
 @@ -1,6 +1,6 @@
@@ -2607,7 +2714,7 @@ index 3475814..4d9e953 100644
      <string name="edit">Редактировать</string>
      <string name="remove">Удалить</string>
 diff --git a/app/src/main/res/values/strings.xml b/app/src/main/res/values/strings.xml
-index 7470b18..dd4f0f9 100644
+index 7470b18..d325f86 100644
 --- a/app/src/main/res/values/strings.xml
 +++ b/app/src/main/res/values/strings.xml
 @@ -1,6 +1,6 @@

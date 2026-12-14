@@ -176,4 +176,10 @@
     <!-- a group's head: what a tap makes it -->
     <string name="saipen_keys_group_to_column">⇅ Column</string>
     <string name="saipen_keys_group_to_row">⇄ Row</string>
+    <!-- the Windows tab over SAI (WindowsTab) -->
+    <string name="saipen_windows_tab">Windows</string>
+    <string name="saipen_windows_intro">When a SAI window went where you can\'t reach it, or SAI doesn\'t react to taps:</string>
+    <string name="saipen_windows_gather">Gather SAI\'s windows</string>
+    <string name="saipen_windows_gather_note">Every SAI window back on the screen, none bigger than it. A question SAI is waiting for comes to the front.</string>
+    <string name="saipen_windows_back_note">SAI\'s window to the whole screen, in front.</string>
 </resources>

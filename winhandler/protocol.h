@@ -13,6 +13,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include <stdio.h>
 
 #define WH_CLIENT_PORT 7946   /* we listen here (WinHandler.CLIENT_PORT) */
 #define WH_SERVER_PORT 7947   /* the app listens here (WinHandler.SERVER_PORT) */
@@ -40,7 +41,15 @@ enum {
     WH_BRING_BACK_SAI = 103,
     /* app -> us: text the tablet's keyboard has finished (Japanese, Chinese,
      * accents...), typed into SAI as Unicode characters (wh_read_text) */
-    WH_TYPE_TEXT = 104
+    WH_TYPE_TEXT = 104,
+    /* app -> us: where SAI's windows go when the X screen is wider than the
+     * tablet (a second screen, saipen/SecondScreen): see SAI_LAYOUT below */
+    WH_SAI_LAYOUT = 105,
+    /* app -> us: Gather SAI's windows (the Windows tab over SAI): each of
+     * SAI's windows back on the screen, none bigger than it, a maximized one
+     * made normal; then Bring SAI back, its question in front
+     * (wh_gather_target). */
+    WH_GATHER_SAI = 106
 };
 
 /* TYPE_TEXT: int n, then n UTF-16LE units. The app's 256-byte buffer holds
@@ -281,6 +290,153 @@ static inline int wh_bring_back_step(int found, int iconic, int zoomed)
 }
 
 /*
+ * SAI's question behind its own window (2026-12-11, on the author's tablet):
+ * SAI had been swiped away, and at the next start its "Aborted Works" question
+ * came 16 s after its main window, stayed BEHIND it and never became the
+ * active window. While a question is open SAI's main window is disabled and
+ * takes no taps, so SAI looked frozen; its red cross stayed red (SAI greys it
+ * only when its window loses the focus, and nothing had it). Whether this is
+ * what others see as "SAI doesn't react" (#14, #18) is not known yet.
+ * Windows keeps a window in front of the window that owns it; where that did
+ * not happen, we do it, as a window manager would: the window's place in
+ * front and the focus, nothing else.
+ *
+ * list: SAI's shown top-level windows, front first (EnumWindows' order).
+ * Returns the index of the question to bring to the front, or -1:
+ * - only while SAI's main window is disabled (SAI waits for an answer);
+ * - a question: an enabled window that has an owner (SAI's question, or a
+ *   question's own question); the frontmost of those behind the main window;
+ * - with always (Bring SAI back, Exit SAI: the person asked): if none is
+ *   behind, the frontmost one wherever it is, to give it the focus.
+ */
+struct wh_top { int is_main, enabled, owned; };
+
+static inline int wh_hidden_question(const struct wh_top *list, int n, int always)
+{
+    int main_at = -1, front = -1;
+    for (int i = 0; i < n; i++)
+        if (list[i].is_main) { main_at = i; break; }
+    if (main_at < 0 || list[main_at].enabled) return -1;
+    for (int i = 0; i < n; i++) {
+        if (list[i].is_main || !list[i].enabled || !list[i].owned) continue;
+        if (i > main_at) return i;
+        if (front < 0) front = i;
+    }
+    return always ? front : -1;
+}
+
+/* A question brought out by the person (Bring SAI back) must also be where
+ * they can see it: moved, its size kept, to lie inside a screen of sw x sh
+ * (its left and top edge win if it is bigger). Returns 1 and the new x, y in
+ * out if it moves. */
+static inline int wh_into_screen(const int32_t rect[4], int32_t sw, int32_t sh, int32_t out[2])
+{
+    int32_t x = rect[0], y = rect[1];
+    if (x + rect[2] > sw) x = sw - rect[2];
+    if (y + rect[3] > sh) y = sh - rect[3];
+    if (x < 0) x = 0;
+    if (y < 0) y = 0;
+    if (x == rect[0] && y == rect[1]) return 0;
+    out[0] = x;
+    out[1] = y;
+    return 1;
+}
+
+/*
+ * GATHER_SAI: where one of SAI's other windows (a floating view, a question, a
+ * tool window; not its main window) goes when the person asks to see them all:
+ * no bigger than the screen (sw x sh), and wholly on it. A maximized one is
+ * made normal first, by the caller (a maximized window can't be moved).
+ * Returns 1 and the new x, y, w, h in out if it must change.
+ */
+static inline int wh_gather_target(const int32_t rect[4], int32_t sw, int32_t sh, int32_t out[4])
+{
+    int32_t r[4] = { rect[0], rect[1], rect[2] < sw ? rect[2] : sw, rect[3] < sh ? rect[3] : sh }, xy[2];
+    if (wh_into_screen(r, sw, sh, xy)) {
+        r[0] = xy[0];
+        r[1] = xy[1];
+    }
+    if (r[0] == rect[0] && r[1] == rect[1] && r[2] == rect[2] && r[3] == rect[3]) return 0;
+    memcpy(out, r, sizeof r);
+    return 1;
+}
+
+/*
+ * The window log (C:\saipen_windows.txt, in Report a problem): one line each
+ * time the state of SAI's windows changes, seen at each look, so that a "SAI
+ * doesn't react" report says what SAI showed then. Two causes are known: a
+ * question hidden behind SAI's window (above), and SAI started inactive, so
+ * that it eats clicks (#18; the Tab key woke it). The log tells them apart:
+ * - how many windows: SAI's window and the windows it owns, shown;
+ * - SAI's window takes input, or waits for an answer (disabled);
+ * - the question (as wh_hidden_question picks it, wherever it is): in front of
+ *   SAI's window or behind it, with its title (SAI's own text);
+ * - the focus (the foreground window): SAI's window, the question, another of
+ *   SAI's windows, a window that is not SAI's, or none.
+ * Never the title of SAI's window or of a view: they hold drawing names.
+ *
+ * list as for wh_hidden_question; fg: the foreground window's index in it,
+ * -1 if it is not SAI's, -2 if there is none. *question: its index, or -1.
+ */
+enum { WH_Q_NONE, WH_Q_FRONT, WH_Q_BEHIND };
+enum { WH_FOCUS_NONE, WH_FOCUS_MAIN, WH_FOCUS_QUESTION, WH_FOCUS_OTHER_SAI, WH_FOCUS_NOT_SAI };
+
+struct wh_sai_state { int found, windows, main_enabled, question, focus; };
+
+static inline void wh_sai_state_of(const struct wh_top *list, int n, int fg, struct wh_sai_state *st, int *question)
+{
+    int main_at = -1;
+    memset(st, 0, sizeof *st);
+    *question = -1;
+    for (int i = 0; i < n; i++)
+        if (list[i].is_main) { main_at = i; break; }
+    if (main_at < 0) return;
+    st->found = 1;
+    st->main_enabled = list[main_at].enabled;
+    for (int i = 0; i < n; i++)
+        if (list[i].is_main || list[i].owned) st->windows++;
+    if (!st->main_enabled)
+        for (int i = 0; i < n; i++)
+            if (!list[i].is_main && list[i].enabled && list[i].owned) {
+                *question = i;
+                st->question = i > main_at ? WH_Q_BEHIND : WH_Q_FRONT;
+                break;
+            }
+    st->focus = fg == -2 ? WH_FOCUS_NONE
+              : fg < 0 || fg >= n ? WH_FOCUS_NOT_SAI
+              : fg == main_at ? WH_FOCUS_MAIN
+              : fg == *question ? WH_FOCUS_QUESTION
+              : WH_FOCUS_OTHER_SAI;
+}
+
+static inline int wh_sai_state_same(const struct wh_sai_state *a, const struct wh_sai_state *b)
+{
+    return a->found == b->found && a->windows == b->windows && a->main_enabled == b->main_enabled
+        && a->question == b->question && a->focus == b->focus;
+}
+
+/* The log line, without the time: "SAI: 2 windows; SAI's window waits for an
+ * answer; question "Aborted Works" behind SAI's window; focus: none". */
+static inline void wh_sai_state_text(const struct wh_sai_state *st, const char *question_title, char *out, size_t size)
+{
+    static const char *const focus[] = { "none", "SAI's window", "the question", "another of SAI's windows", "not SAI" };
+    if (size == 0) return;
+    if (!st->found) {
+        snprintf(out, size, "SAI: no window");
+        return;
+    }
+    char q[160] = "";
+    if (st->question != WH_Q_NONE)
+        snprintf(q, sizeof q, "; question \"%.100s\" %s", question_title ? question_title : "",
+                 st->question == WH_Q_BEHIND ? "BEHIND SAI's window" : "in front");
+    else if (!st->main_enabled)
+        snprintf(q, sizeof q, "; no question found");
+    snprintf(out, size, "SAI: %d window%s; SAI's window %s%s; focus: %s", st->windows, st->windows == 1 ? "" : "s",
+             st->main_enabled ? "takes input" : "waits for an answer", q,
+             st->focus >= 0 && st->focus <= WH_FOCUS_NOT_SAI ? focus[st->focus] : "?");
+}
+
+/*
  * How long winhandler.exe sleeps before it looks for SAI's window again.
  * Each look is EnumWindows plus a few calls per window, all emulated and each
  * a round trip to wineserver: ten a second for the whole session took CPU
@@ -318,6 +474,166 @@ static inline int wh_close_step(int found, int enabled, int has_dialog)
     if (!found) return WH_CLOSE_NOTHING;
     if (enabled) return WH_CLOSE_POST;
     return has_dialog ? WH_CLOSE_SHOW_DIALOG : WH_CLOSE_NOTHING;
+}
+
+/* ---- SAI_LAYOUT: SAI's floating view on a second screen ------------------- */
+/*
+ * The X screen is wider than the tablet (saipen/SecondScreen): the tablet shows
+ * its own part (shown_w x shown_h, from 0,0); to its right is a strip of
+ * strip_w x shown_h at strip_x, which a second screen (a TV) shows. We act as a
+ * window manager would, nothing more: SAI's main window fills the tablet's
+ * part as if maximized there, its dialogs stay in it, and the floating view
+ * (View > New Floating View) of the canvas in front goes into the strip, once the
+ * artist has gone back to the main window. Only window positions and sizes;
+ * nothing of SAI's memory or code.
+ *   app -> us: int shown_w, int shown_h, int strip_x, int strip_w, int mode
+ * mode 1: a second screen is there; 0: none (views come back to the tablet).
+ */
+struct wh_layout { int32_t shown_w, shown_h, strip_x, strip_w, mode; };
+
+enum { WH_WIN_MAIN, WH_WIN_VIEW_ACTIVE, WH_WIN_VIEW_OTHER, WH_WIN_OTHER };
+
+/* where a view goes when it is parked: right of the desktop, so Windows paints nothing of it */
+#define WH_PARK_GAP 64
+/* how far a maximized window's frame reaches past the screen on each side (Wine: -6,-6 2012x1205 on 2000x1200) */
+#define WH_FRAME 6
+
+static inline int wh_read_layout(struct wh_reader *r, struct wh_layout *l)
+{
+    l->shown_w = wh_read_i32(r);
+    l->shown_h = wh_read_i32(r);
+    l->strip_x = wh_read_i32(r);
+    l->strip_w = wh_read_i32(r);
+    l->mode = wh_read_i32(r);
+    return r->pos <= r->len && l->shown_w > 0 && l->shown_h > 0 && l->strip_x >= l->shown_w
+           && l->strip_w > 0 && (l->mode == 0 || l->mode == 1);
+}
+
+/* A name cut to fit in size - 1 bytes, never in the middle of a UTF-8 character. */
+static inline void wh_copy_cut(char *out, size_t size, const char *s, size_t n)
+{
+    if (size == 0) return;
+    if (n > size - 1) {
+        n = size - 1;
+        while (n > 0 && ((unsigned char)s[n] & 0xC0) == 0x80) n--;
+    }
+    memcpy(out, s, n);
+    out[n] = 0;
+}
+
+/* the name without a trailing " (*)" (SAI's mark for unsaved changes) */
+static inline void wh_copy_name(char *out, size_t size, const char *s, size_t n)
+{
+    if (n >= 4 && memcmp(s + n - 4, " (*)", 4) == 0) n -= 4;
+    wh_copy_cut(out, size, s, n);
+}
+
+/* "PaintTool SAI Ver.2 (64bit) Alpha.2026.10.19 - art (*)" -> "art"; "" if there is no " - " */
+static inline void wh_main_canvas(const char *main_title, char *out, size_t size)
+{
+    if (size == 0) return;
+    const char *d = strstr(main_title, " - ");
+    if (!d) { out[0] = 0; return; }
+    d += 3;
+    wh_copy_name(out, size, d, strlen(d));
+}
+
+/* A canvas view's title as SAI writes it: "NewCanvas1 (*) (25%)", the name and
+ * then " (" + a number, maybe with one decimal point, + "%)" */
+static inline int wh_is_view_text(const char *s)
+{
+    size_t n = strlen(s);
+    if (n < 5 || s[n - 1] != ')' || s[n - 2] != '%') return 0;
+    size_t end = n - 2, start = end;     /* the number is s[start..end) */
+    while (start > 0 && ((s[start - 1] >= '0' && s[start - 1] <= '9') || s[start - 1] == '.')) start--;
+    if (start == end || s[start] == '.' || s[end - 1] == '.') return 0;
+    int dots = 0;
+    for (size_t k = start; k < end; k++) dots += s[k] == '.';
+    return dots <= 1 && start >= 2 && s[start - 1] == '(' && s[start - 2] == ' ';
+}
+
+/* "art (*) (25%)" -> "art"; "" if it is no view's title */
+static inline void wh_view_canvas(const char *view_title, char *out, size_t size)
+{
+    if (size == 0) return;
+    out[0] = 0;
+    if (!wh_is_view_text(view_title)) return;
+    size_t k = strlen(view_title) - 2;        /* the end of the number */
+    while (k > 0 && view_title[k - 1] != '(') k--;
+    /* view_title[k - 1] is the "(", view_title[k - 2] the space before it */
+    wh_copy_name(out, size, view_title, k - 2);
+}
+
+/*
+ * Where one of SAI's windows should be. rect = x, y, w, h as GetWindowRect gives
+ * them; front: it is the foreground window; zoomed: it is maximized. Returns 1
+ * and the new x, y, w, h in out if it must move or change size, else 0.
+ * - the main window or any other, maximized over the whole X screen (Wine's work area cannot
+ *   be made smaller from outside: it is kept per process): as wide as the
+ *   tablet's part, with the same frame overhang on both sides as a maximized
+ *   window has. SAI snaps a maximized window back to the whole screen, so the
+ *   caller un-maximizes it first (wh_main_fitted then counts it as maximized);
+ * - the main window not maximized and reaching past the tablet's part: as wide
+ *   as the tablet at most, with its overhang shared on both sides;
+ * - the front canvas's view, mode 1: to the strip's top left, made smaller only
+ *   if it is bigger than the strip; while the artist works in it (it is the
+ *   foreground window: just opened, or switched to with its tab to set the zoom)
+ *   it stays on the tablet, or comes onto it, in the middle, from the strip;
+ * - another canvas's view, mode 1: if it is in the strip, parked right of the
+ *   desktop; a view on the tablet stays there, as in SAI;
+ * - any view in mode 0 that is in the strip or parked: back on the tablet,
+ *   in the middle;
+ * - anything else (dialogs, menus, the main window made smaller) that reaches
+ *   past the tablet's part: moved back into it, never past its left or top edge.
+ */
+static inline int wh_layout_target(int kind, const int32_t rect[4], int front, int zoomed,
+                                   const struct wh_layout *l, int32_t out[4])
+{
+    int32_t x = rect[0], y = rect[1], w = rect[2], h = rect[3];
+    int32_t nx = x, ny = y, nw = w, nh = h;
+    int32_t park_x = l->strip_x + l->strip_w + WH_PARK_GAP;
+    if (kind == WH_WIN_MAIN && zoomed) {
+        if (x + w <= l->shown_w + WH_FRAME) return 0;
+        nw = x < 0 ? l->shown_w - 2 * x : l->shown_w - x;
+    } else if (kind == WH_WIN_MAIN) {
+        if (x + w <= l->shown_w + WH_FRAME) return 0;
+        if (nw > l->shown_w + 2 * WH_FRAME) nw = l->shown_w + 2 * WH_FRAME;
+        nx = nw > l->shown_w ? -(nw - l->shown_w) / 2 : l->shown_w - nw;
+    } else if ((kind == WH_WIN_VIEW_ACTIVE || kind == WH_WIN_VIEW_OTHER)
+               && (l->mode == 0 || (kind == WH_WIN_VIEW_ACTIVE && front))) {
+        if (x < l->shown_w) return 0;
+        if (nw > l->shown_w) nw = l->shown_w;
+        if (nh > l->shown_h) nh = l->shown_h;
+        nx = (l->shown_w - nw) / 2;
+        ny = (l->shown_h - nh) / 2;
+    } else if (kind == WH_WIN_VIEW_ACTIVE) {
+        nx = l->strip_x;
+        ny = 0;
+        if (nw > l->strip_w) nw = l->strip_w;
+        if (nh > l->shown_h) nh = l->shown_h;
+    } else if (kind == WH_WIN_VIEW_OTHER) {
+        if (x < l->strip_x || x == park_x) return 0;
+        nx = park_x;
+        ny = 0;
+    } else {
+        if (x + w > l->shown_w) { nx = l->shown_w - w; if (nx < 0) nx = 0; }
+        if (y + h > l->shown_h) { ny = l->shown_h - h; if (ny < 0) ny = 0; }
+    }
+    if (nx == x && ny == y && nw == w && nh == h) return 0;
+    out[0] = nx; out[1] = ny; out[2] = nw; out[3] = nh;
+    return 1;
+}
+
+/* The main window as wh_layout_target fits it: not maximized, but filling the
+ * tablet's part as a maximized one would. The maximize at SAI's start and Bring
+ * SAI back count it as maximized, or they would spread it over the strip again. */
+static inline int wh_main_fitted(const int32_t rect[4], const struct wh_layout *l)
+{
+    int32_t x = rect[0], y = rect[1], w = rect[2], h = rect[3];
+    /* the top too: a window left a little lower (a black strip above it,
+     * 2026-12-11) is not fitted, so the start maximize does it again */
+    return x <= 0 && x >= -WH_FRAME && x + w >= l->shown_w && x + w <= l->shown_w + WH_FRAME
+        && y <= 0 && y >= -WH_FRAME && y + h >= l->shown_h - WH_FRAME && y + h <= l->shown_h + WH_FRAME;
 }
 
 #endif

@@ -72,6 +72,8 @@ public final class SaiSession {
      */
     public static void watch(Activity activity, FrameLayout root, XServer xServer, String exeName,
                              Runnable exitSession) {
+        /* a second screen, if the X screen has a strip for it (prototype) */
+        SecondScreen.attach(activity, xServer);
         final SaiProcessWatch watch = new SaiProcessWatch();
         final SaiClosing closing = new SaiClosing();
         final View[] cover = {null};

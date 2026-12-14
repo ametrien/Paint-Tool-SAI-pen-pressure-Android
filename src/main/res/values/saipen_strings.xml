@@ -577,11 +577,10 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>The app is renamed to just Pen (formerly SAI Pen). This version only fixes problems, it adds no new features.</item>
-        <item>The pen draws again on drawing tablets with their own pen, such as the Huion Kamvas Slate 11, where it did nothing since 0.5.8. Typing Japanese, Chinese or Korean on a hardware keyboard: open typing with a three-finger tap first.</item>
-        <item>SAI should no longer stay deaf to the pen and taps after it starts (seen after One UI updates). If it still happens, please send me the text from here: More, Report a problem, Copy. It now shows the order in which SAI started.</item>
-        <item>If every stroke starts with a grey dot the size of the brush: Pen → Pen pressure → More → Stroke start wait. Raise it a little at a time until the dots are gone.</item>
-        <item>Report a problem now also notes how zooming, scrolling and turning with two fingers go, so a lag report tells me where the time went.</item>
+        <item>Test version: if SAI ignores taps with the pen or a finger after it starts (the cursor moves, but nothing clicks), please tell me whether it reacts now. If it still doesn\'t, send me the text from here: More, Report a problem, Copy. It now also shows what SAI\'s windows were doing.</item>
+        <item>SAI could freeze when one of its own questions (such as \u201cAborted Works\u201d after SAI was swiped away) opened hidden behind its window. Pen now brings such a question to the front.</item>
+        <item>Hold four fingers, Windows tab: \u201cGather SAI\'s windows\u201d puts every SAI window back on the screen, none bigger than it, when you can\'t reach one any more. \u201cBring SAI back to the whole screen\u201d is there too; it now also brings out a question SAI is waiting for and makes SAI the active window again.</item>
+        <item>Test version: if SAI lags until you switch to another app and back, turn on \u201cKeep speed logs\u201d, and send me the speed log of a laggy session (the SAI Pen logs folder in Documents). It now notes every switch.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->

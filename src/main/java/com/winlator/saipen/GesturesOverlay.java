@@ -28,10 +28,11 @@ import com.winlator.R;
  * hold is no tap, so the menu does not open as well. Changes are in use at
  * once (GestureActions listens to the preferences).
  *
- * Five tabs: Gestures, the On-screen keys (FloatingKeysSettings), Cores,
+ * Six tabs: Gestures, the On-screen keys (FloatingKeysSettings), Cores,
  * the processor meter (CpuMeterSettings), Palm, palm rejection
- * (PalmSettings), and Pen, the pen pressure (PenSettings, the same controls
- * as on SAI Pen's Pen page), to try them while drawing. The ⚙ on the keys'
+ * (PalmSettings), Pen, the pen pressure (PenSettings, the same controls
+ * as on SAI Pen's Pen page), to try them while drawing, and Windows
+ * (WindowsTab): SAI's windows back where they can be reached. The ⚙ on the keys'
  * panel opens the keys' tab straight away; four fingers and the settings
  * gesture open the tab used last since SAI started, so after Done a pen
  * change can be tried on the canvas and the window is back at Pen in one
@@ -44,7 +45,7 @@ import com.winlator.R;
  */
 public final class GesturesOverlay {
     public static final int FINGERS = 4;
-    public static final int TAB_GESTURES = 0, TAB_KEYS = 1, TAB_CORES = 2, TAB_PALM = 3, TAB_PEN = 4;
+    public static final int TAB_GESTURES = 0, TAB_KEYS = 1, TAB_CORES = 2, TAB_PALM = 3, TAB_PEN = 4, TAB_WINDOWS = 5;
 
     private GesturesOverlay() {}
 
@@ -111,7 +112,7 @@ public final class GesturesOverlay {
     }
 
     /** The settings in a dark window over SAI, as on SAI Pen's screen,
-     *  open at `tab` (TAB_GESTURES, TAB_KEYS, TAB_CORES, TAB_PALM, TAB_PEN). */
+     *  open at `tab` (TAB_GESTURES, TAB_KEYS, TAB_CORES, TAB_PALM, TAB_PEN, TAB_WINDOWS). */
     static Dialog show(Activity activity, int tab) {
         /* one window at a time: a ⚙ or a gesture while it is open shows the same one */
         if (open != null && open.isShowing()) return open;
@@ -137,14 +138,14 @@ public final class GesturesOverlay {
         final TextView[] tabViews = {
             tab(activity, dp, R.string.saipen_gestures_title), tab(activity, dp, R.string.saipen_keys_title),
             tab(activity, dp, R.string.saipen_cores_tab), tab(activity, dp, R.string.saipen_palm_tab),
-            tab(activity, dp, R.string.saipen_pen_tab)};
+            tab(activity, dp, R.string.saipen_pen_tab), tab(activity, dp, R.string.saipen_windows_tab)};
         for (TextView t : tabViews) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.setMarginEnd((int) (24 * dp));
             tabs.addView(t, lp);
         }
-        /* five tabs are wider than the window in some languages: they scroll */
+        /* six tabs are wider than the window in some languages: they scroll */
         android.widget.HorizontalScrollView tabsScroll = new android.widget.HorizontalScrollView(activity);
         tabsScroll.setHorizontalScrollBarEnabled(false);
         tabsScroll.addView(tabs);
@@ -177,6 +178,8 @@ public final class GesturesOverlay {
                 CpuMeterSettings.build(activity, body, prefs, () -> {});
             } else if (chosen[0] == TAB_PALM) {
                 PalmSettings.build(activity, body, prefs, () -> {});
+            } else if (chosen[0] == TAB_WINDOWS) {
+                WindowsTab.build(activity, body, d::dismiss);
             } else if (chosen[0] == TAB_PEN) {
                 PenSettings.build(activity, body, prefs, SaiLauncherActivity.DIALOG_THEME, () -> {
                     d.dismiss();

@@ -40,8 +40,12 @@
  *     CLOSE_SAI 100          nothing more: SAI Pen's own, closes SAI the way
  *                            its red cross does (close_sai below)
  *     TYPE_TEXT 104          int n, n UTF-16LE units: typed as Unicode
+ *     GATHER_SAI 106         -: each of SAI's windows back on the screen
  *                            characters (type_text below); 0x08 is a
  *                            Backspace key press
+ *     SAI_LAYOUT 105         int shown width, int shown height, int strip x,
+ *                            int strip width, int mode: SAI Pen's own, a
+ *                            second screen (sai_layout below)
  *
  *   us -> app
  *     INIT 1                 nothing more; until it comes the app sends nothing
@@ -71,6 +75,7 @@
 #include <wchar.h>
 
 #include "protocol.h"
+#include <stdio.h>
 
 static SOCKET sock = INVALID_SOCKET;
 static struct sockaddr_in app_addr;
@@ -301,7 +306,11 @@ static DWORD WINAPI watch_program(LPVOID process)
 static void close_sai(void);
 static void restore_sai(void);
 static void bring_back_sai(void);
+static void gather_sai(void);
 static void type_text(const uint16_t *text, int n);
+static void sai_layout(const struct wh_layout *l);
+static int main_zoomed(HWND w);
+static void fit_main(HWND w);
 
 static void handle(const unsigned char *d, int n)
 {
@@ -413,10 +422,18 @@ static void handle(const unsigned char *d, int n)
     case WH_BRING_BACK_SAI:
         bring_back_sai();
         break;
+    case WH_GATHER_SAI:
+        gather_sai();
+        break;
     case WH_TYPE_TEXT: {
         uint16_t text[WH_TEXT_MAX];
         int n = wh_read_text(&r, text);
         if (n > 0) type_text(text, n);
+        break;
+    }
+    case WH_SAI_LAYOUT: {
+        struct wh_layout l;
+        if (wh_read_layout(&r, &l)) sai_layout(&l);
         break;
     }
     default:
@@ -498,6 +515,144 @@ static BOOL CALLBACK find_sai_main(HWND w, LPARAM p)
 }
 
 /*
+ * SAI's question behind its own window (wh_hidden_question, protocol.h):
+ * brought to the front and given the focus once. And the window log
+ * (wh_sai_state_of): a line in C:\saipen_windows.txt each time the state of
+ * SAI's windows changes, for Report a problem (SaiWindowLog.java). Only
+ * SetWindowPos and SetForegroundWindow on SAI's question: no keys, no clicks.
+ */
+#define WH_TOPS_MAX 64
+
+struct sai_tops {
+    HWND main;
+    DWORD pid;
+    int n;
+    HWND w[WH_TOPS_MAX];
+    struct wh_top t[WH_TOPS_MAX];
+};
+
+/* SAI's shown top-level windows, front first (EnumWindows goes in that order) */
+static BOOL CALLBACK list_sai_tops(HWND w, LPARAM p)
+{
+    struct sai_tops *s = (struct sai_tops *)p;
+    DWORD pid = 0;
+    if (s->n >= WH_TOPS_MAX) return FALSE;
+    GetWindowThreadProcessId(w, &pid);
+    if (pid != s->pid || !IsWindowVisible(w)) return TRUE;
+    s->w[s->n] = w;
+    s->t[s->n].is_main = w == s->main;
+    s->t[s->n].enabled = IsWindowEnabled(w) ? 1 : 0;
+    s->t[s->n].owned = GetWindow(w, GW_OWNER) != NULL;
+    s->n++;
+    return TRUE;
+}
+
+static void list_sai(struct sai_tops *s, HWND main, DWORD pid)
+{
+    s->main = main;
+    s->pid = pid;
+    s->n = 0;
+    if (main) EnumWindows(list_sai_tops, (LPARAM)s);
+}
+
+/* a question's title (SAI's own text), one line, no quotes */
+static void question_title(HWND q, char *u, int size)
+{
+    wchar_t t[64] = L"";
+    GetWindowTextW(q, t, 64);
+    if (WideCharToMultiByte(CP_UTF8, 0, t, -1, u, size, NULL, NULL) <= 0) u[0] = 0;
+    for (char *c = u; *c; c++)
+        if (*c == '"' || *c == '\n' || *c == '\r') *c = ' ';
+}
+
+/* a line of the window log, with the time; the file kept small */
+static void log_line(const char *text)
+{
+    FILE *f = _wfopen(L"C:\\saipen_windows.txt", L"a");
+    if (!f) return;
+    if (fseek(f, 0, SEEK_END) == 0 && ftell(f) > 16384) {
+        fclose(f);
+        f = _wfopen(L"C:\\saipen_windows.txt", L"w");
+        if (!f) return;
+    }
+    SYSTEMTIME st;
+    GetLocalTime(&st);
+    fprintf(f, "%04u-%02u-%02u %02u:%02u:%02u %s\n", st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute, st.wSecond,
+            text);
+    fclose(f);
+}
+
+/* the last question given the focus by the look: once each, not on every look */
+static HWND question_focused;
+
+static void bring_out_question(const struct sai_tops *s, int always)
+{
+    if (!s->main || IsWindowEnabled(s->main)) return;
+    int i = wh_hidden_question(s->t, s->n, always);
+    if (i < 0) return;
+    HWND q = s->w[i];
+    int behind = 0;
+    for (int k = 0; k < i; k++)
+        if (s->t[k].is_main) behind = 1;
+    RECT r;
+    int32_t to[2];
+    int moved = 0;
+    if (always && GetWindowRect(q, &r)) {
+        int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top };
+        moved = wh_into_screen(rect, GetSystemMetrics(SM_CXSCREEN), GetSystemMetrics(SM_CYSCREEN), to);
+    }
+    if (moved) SetWindowPos(q, HWND_TOP, to[0], to[1], 0, 0, SWP_NOSIZE | SWP_NOACTIVATE);
+    else SetWindowPos(q, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+    if (always || q != question_focused) {
+        SetForegroundWindow(q);
+        question_focused = q;
+    }
+    if (behind || moved) {
+        char u[200], line[300];
+        question_title(q, u, sizeof u);
+        snprintf(line, sizeof line, "question \"%s\" %s%s", u,
+                 behind ? "was behind SAI's window: brought to the front" : "was off the screen: moved onto it",
+                 always ? " (Bring SAI back or Exit SAI)" : "");
+        log_line(line);
+    }
+}
+
+/* Bring SAI back, Exit SAI: SAI waiting on a question brings that out, with the focus */
+static void show_question(HWND main, DWORD pid, int always)
+{
+    if (!main || IsWindowEnabled(main)) return;   /* no question open: the usual case, one call */
+    struct sai_tops s;
+    list_sai(&s, main, pid);
+    bring_out_question(&s, always);
+}
+
+static struct wh_sai_state logged;
+static int have_logged;
+
+/* every look: the window log, then a question behind SAI's window to the front */
+static void look_at_sai(HWND main, DWORD pid)
+{
+    struct sai_tops s;
+    list_sai(&s, main, pid);
+    HWND fg = GetForegroundWindow();
+    int fgi = fg ? -1 : -2;
+    for (int k = 0; k < s.n; k++)
+        if (s.w[k] == fg) fgi = k;
+    struct wh_sai_state st;
+    int q;
+    wh_sai_state_of(s.t, s.n, fgi, &st, &q);
+    if (have_logged ? !wh_sai_state_same(&st, &logged) : st.found) {
+        char u[200] = "", line[300];
+        if (q >= 0) question_title(s.w[q], u, sizeof u);
+        wh_sai_state_text(&st, u, line, sizeof line);
+        log_line(line);
+        logged = st;
+        have_logged = 1;
+    }
+    bring_out_question(&s, 0);
+}
+
+/*
  * Exit SAI on the on-screen keys (wh_close_step, protocol.h): the message
  * SAI's red cross sends, posted to SAI's main window. SAI then does what it
  * always does on its red cross: asks about unsaved drawings, and stays open
@@ -516,8 +671,12 @@ static void close_sai(void)
         break;
     case WH_CLOSE_SHOW_DIALOG:
         SetForegroundWindow(dialog);
+        show_question(m.w, m.pid, 1);   /* behind SAI's window, or never active (GetLastActivePopup misses it) */
         break;
     default:
+        /* disabled, and GetLastActivePopup knows no question: one that never
+         * became active (2026-12-11), still brought out */
+        show_question(m.w, m.pid, 1);
         break;
     }
 }
@@ -537,10 +696,51 @@ static void bring_back_sai(void)
 {
     struct sai_main m = { NULL, 0 };
     EnumWindows(find_sai_main, (LPARAM)&m);
-    int what = wh_bring_back_step(m.w != NULL, m.w && IsIconic(m.w), m.w && IsZoomed(m.w));
+    int what = wh_bring_back_step(m.w != NULL, m.w && IsIconic(m.w), m.w && main_zoomed(m.w));
     if (what & WH_BACK_RESTORE) ShowWindow(m.w, SW_RESTORE);
-    if (what & WH_BACK_MAXIMIZE) ShowWindow(m.w, SW_MAXIMIZE);
+    if (what & WH_BACK_MAXIMIZE) {
+        ShowWindow(m.w, SW_MAXIMIZE);
+        fit_main(m.w);   /* with a second screen: the tablet's part, not the strip too */
+    }
     if (what & WH_BACK_FRONT) SetForegroundWindow(m.w);
+    if (m.w) show_question(m.w, m.pid, 1);   /* SAI waiting on a question: that in front, with the focus */
+}
+
+/* GATHER_SAI (wh_gather_target, protocol.h): the Windows tab over SAI, for a
+ * window that went where nobody can reach it (a floating view maximized past
+ * the screen, a question off it). Each of SAI's shown windows that it owns:
+ * made normal if maximized, then no bigger than the screen and on it; then
+ * Bring SAI back (its window to the whole screen, a question in front). Only
+ * ShowWindow and SetWindowPos: no keys, no clicks. */
+static void tablet_part(int32_t *sw, int32_t *sh);
+
+static void gather_screen(int32_t *sw, int32_t *sh)
+{
+    *sw = GetSystemMetrics(SM_CXSCREEN);
+    *sh = GetSystemMetrics(SM_CYSCREEN);
+    tablet_part(sw, sh);   /* with a second screen: the tablet's part, not the strip */
+}
+
+static void gather_sai(void)
+{
+    struct sai_main m = { NULL, 0 };
+    EnumWindows(find_sai_main, (LPARAM)&m);
+    if (!m.w) return;
+    struct sai_tops s;
+    list_sai(&s, m.w, m.pid);
+    int32_t sw, sh;
+    gather_screen(&sw, &sh);
+    for (int i = 0; i < s.n; i++) {
+        HWND w = s.w[i];
+        if (s.t[i].is_main || !s.t[i].owned) continue;
+        if (IsZoomed(w)) ShowWindow(w, SW_SHOWNOACTIVATE);   /* normal again, its own size */
+        RECT r;
+        if (!GetWindowRect(w, &r)) continue;
+        int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top }, to[4];
+        if (wh_gather_target(rect, sw, sh, to))
+            SetWindowPos(w, NULL, to[0], to[1], to[2], to[3], SWP_NOZORDER | SWP_NOACTIVATE);
+    }
+    bring_back_sai();
 }
 
 /* TYPE_TEXT: each UTF-16 unit as a Unicode key press and release
@@ -570,6 +770,146 @@ static void type_text(const uint16_t *text, int n)
     SendInput((UINT)(2 * n), in, sizeof(INPUT));
 }
 
+/*
+ * SAI_LAYOUT (saipen/SecondScreen.java): the X screen is wider than the tablet,
+ * and a second screen (a TV) shows the strip right of the tablet's part. We do
+ * what a window manager does, nothing more: SAI's main window fills the
+ * tablet's part as if maximized there, dialogs stay where the artist sees them,
+ * and the floating view of the canvas in front goes into the strip once the
+ * artist is back in the main window. SAI draws that view itself, as it draws
+ * any view that nothing covers. Only window positions and sizes (ShowWindow,
+ * SetWindowPos): no keys, no clicks, no messages to SAI, nothing of its memory
+ * or code. wh_layout_target (protocol.h) decides where each window goes.
+ */
+/* the last SAI_LAYOUT, for the maximize at SAI's start and Bring SAI back */
+static struct wh_layout last_layout;
+static volatile LONG have_layout;
+
+/* SAI's main window is maximized, or fitted to the tablet's part in its place */
+static int main_zoomed(HWND w)
+{
+    if (IsZoomed(w)) return 1;
+    if (!have_layout) return 0;
+    RECT r;
+    if (!GetWindowRect(w, &r)) return 0;
+    int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top };
+    return wh_main_fitted(rect, &last_layout);
+}
+
+/* A maximized window of SAI's (its main window, or a floating view the artist
+ * maximized) that reaches into the strip: made normal again, then given the
+ * tablet's part as its size, neither activated nor raised.
+ * - Not SetWindowPlacement: Wine refuses it for another program's window
+ *   (returns 0), so the window stayed over the strip (tablet, 2026-12-11).
+ * - SAI handles the restore by itself and puts its window back where it was
+ *   last (70 px lower on the tablet: the black strip above it). Hence a short
+ *   wait before the move, and the move once more if SAI moved it after. */
+static int fit_rect_is(HWND w, const int32_t to[4])
+{
+    RECT r;
+    return GetWindowRect(w, &r) && r.left == to[0] && r.top == to[1] && r.right - r.left == to[2]
+        && r.bottom - r.top == to[3];
+}
+
+static void fit_main(HWND w)
+{
+    if (!have_layout || !IsZoomed(w)) return;
+    RECT r;
+    if (!GetWindowRect(w, &r)) return;
+    int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top }, to[4];
+    if (!wh_layout_target(WH_WIN_MAIN, rect, 0, 1, &last_layout, to)) return;
+    ShowWindow(w, SW_RESTORE);
+    for (int i = 0; i < 3; i++) {
+        Sleep(150);
+        if (IsZoomed(w)) return;   /* maximized again meanwhile: the next look sees to it */
+        if (fit_rect_is(w, to)) return;
+        SetWindowPos(w, NULL, to[0], to[1], to[2], to[3], SWP_NOACTIVATE | SWP_NOZORDER);
+    }
+}
+
+/* the tablet's part, for Gather SAI's windows: not the strip too */
+static void tablet_part(int32_t *sw, int32_t *sh)
+{
+    if (!have_layout) return;
+    *sw = last_layout.shown_w;
+    *sh = last_layout.shown_h;
+}
+
+struct layout {
+    struct wh_layout l;
+    DWORD sai;                /* SAI's process */
+    HWND front;               /* the foreground window */
+    char canvas[300];         /* the canvas named in the main window's title */
+};
+
+static void window_text_utf8(HWND w, char *out, int size)
+{
+    wchar_t t[256];
+    int n = GetWindowTextW(w, t, 256);
+    int k = n > 0 ? WideCharToMultiByte(CP_UTF8, 0, t, n, out, size - 1, NULL, NULL) : 0;
+    out[k > 0 ? k : 0] = 0;
+}
+
+static BOOL CALLBACK place_sai_window(HWND w, LPARAM p)
+{
+    struct layout *y = (struct layout *)p;
+    DWORD pid = 0;
+    GetWindowThreadProcessId(w, &pid);
+    if (pid != y->sai || !IsWindowVisible(w)) return TRUE;
+    char t[600];
+    window_text_utf8(w, t, sizeof t);
+    RECT r;
+    if (!GetWindowRect(w, &r)) return TRUE;
+    int kind = WH_WIN_OTHER;
+    if (GetWindow(w, GW_OWNER) == NULL && strncmp(t, "PaintTool SAI", 13) == 0) kind = WH_WIN_MAIN;
+    if (kind == WH_WIN_OTHER && wh_is_view_text(t)) {
+        char c[300];
+        wh_view_canvas(t, c, sizeof c);
+        kind = c[0] && strcmp(c, y->canvas) == 0 ? WH_WIN_VIEW_ACTIVE : WH_WIN_VIEW_OTHER;
+    }
+    if (IsZoomed(w)) {   /* the main window, or a view the artist maximized */
+        fit_main(w);
+        return TRUE;
+    }
+    int32_t rect[4] = { r.left, r.top, r.right - r.left, r.bottom - r.top }, to[4];
+    if (!wh_layout_target(kind, rect, w == y->front, 0, &y->l, to)) return TRUE;
+    UINT flags = SWP_NOACTIVATE | SWP_NOZORDER;
+    if (to[2] == rect[2] && to[3] == rect[3]) flags |= SWP_NOSIZE;
+    SetWindowPos(w, NULL, to[0], to[1], to[2], to[3], flags);
+    return TRUE;
+}
+
+static BOOL CALLBACK find_main_canvas(HWND w, LPARAM p)
+{
+    struct layout *y = (struct layout *)p;
+    DWORD pid = 0;
+    GetWindowThreadProcessId(w, &pid);
+    if (pid != y->sai || !IsWindowVisible(w) || GetWindow(w, GW_OWNER) != NULL) return TRUE;
+    char t[600];
+    window_text_utf8(w, t, sizeof t);
+    if (strncmp(t, "PaintTool SAI", 13) != 0) return TRUE;
+    wh_main_canvas(t, y->canvas, sizeof y->canvas);
+    return FALSE;
+}
+
+static void sai_layout(const struct wh_layout *l)
+{
+    /* (SPI_SETWORKAREA would be the window manager's way, but Wine keeps the work
+     * area per process: SAI would never see it. Hence fit_main.) */
+    last_layout = *l;
+    have_layout = 1;
+    struct sai_main m = { NULL, 0 };
+    EnumWindows(find_sai_main, (LPARAM)&m);
+    if (!m.w) return;
+    static struct layout y;
+    memset(&y, 0, sizeof y);
+    y.l = *l;
+    y.sai = m.pid;
+    y.front = GetForegroundWindow();
+    EnumWindows(find_main_canvas, (LPARAM)&y);
+    EnumWindows(place_sai_window, (LPARAM)&y);
+}
+
 static DWORD WINAPI maximize_sai(LPVOID unused)
 {
     (void)unused;
@@ -577,10 +917,11 @@ static DWORD WINAPI maximize_sai(LPVOID unused)
     for (;;) {
         struct sai_main m = { NULL, 0 };
         EnumWindows(find_sai_main, (LPARAM)&m);
-        switch (m.w ? wh_maximize_step(&state, m.pid, IsZoomed(m.w), IsIconic(m.w), (int64_t)GetTickCount64())
+        switch (m.w ? wh_maximize_step(&state, m.pid, main_zoomed(m.w), IsIconic(m.w), (int64_t)GetTickCount64())
                     : WH_SHOW_NOTHING) {
         case WH_SHOW_MAXIMIZE:
             ShowWindow(m.w, SW_MAXIMIZE);
+            fit_main(m.w);   /* with a second screen: the tablet's part, not the strip too */
             break;
         case WH_SHOW_RESTORE:
             ShowWindow(m.w, SW_RESTORE);
@@ -588,6 +929,7 @@ static DWORD WINAPI maximize_sai(LPVOID unused)
         default:
             break;
         }
+        look_at_sai(m.w, m.pid);   /* the window log; a question behind SAI's window: in front */
         Sleep((DWORD)wh_maximize_next_ms(&state, (int64_t)GetTickCount64()));
     }
     return 0;

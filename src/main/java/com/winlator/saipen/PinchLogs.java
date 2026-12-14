@@ -120,7 +120,9 @@ public final class PinchLogs {
             String first = head;
             String line = now + " " + text;
             writer.execute(() -> {
-                List<String> lines = lines(file);
+                /* the file itself (lines() takes the folder: given the file, it
+                 * read nothing, and every gesture wrote over the ones before) */
+                List<String> lines = read(file);
                 if (first != null) lines = PinchLog.appended(lines, first, PinchLog.MAX_LINES);
                 lines = PinchLog.appended(lines, line, PinchLog.MAX_LINES);
                 try {

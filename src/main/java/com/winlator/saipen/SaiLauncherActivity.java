@@ -772,6 +772,21 @@ public class SaiLauncherActivity extends AppCompatActivity {
         if (starts.isEmpty()) r.line(2, "nothing noted yet");
         for (String s : starts) r.line(2, s);
 
+        /* our DLL making SAI active (SaiWake, #14, #18): fgBefore is the window
+         * that had the foreground before, the target is SAI's main window */
+        r.heading("SAI made active (our DLL's wake log, last lines)");
+        java.util.List<String> wakes = container == null ? new java.util.ArrayList<>()
+            : SaiWake.lastLines(new File(container.getRootDir(), SaiWake.WAKE_LOG), 12);
+        if (wakes.isEmpty()) r.line(2, "nothing noted yet");
+        for (String s : wakes) r.line(2, s);
+
+        /* SAI's windows when they changed: a question hidden behind SAI's window, the focus (SaiWindowLog) */
+        r.heading("SAI's windows, last changes (a question behind SAI's window? the focus?)");
+        java.util.List<String> windows = container == null ? java.util.Collections.emptyList()
+            : SaiWindowLog.last(new File(container.getRootDir(), ".wine/drive_c"), SaiWindowLog.REPORT_LINES);
+        if (windows.isEmpty()) r.line(2, "nothing noted yet");
+        for (String w : windows) r.line(2, w);
+
         /* how fast SAI drew here */
         r.heading("Speed (this device's speed logs)");
         SpeedHistory history = SpeedHistory.fromFolder(new File(
