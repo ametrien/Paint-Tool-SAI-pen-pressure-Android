@@ -68,8 +68,12 @@ import java.util.concurrent.Executors;
  * fingers, double tap to fit; ◢ in the corner makes the window bigger or
  * smaller; the bar drags it. Nothing runs while SAI is drawn on.
  *
- * Opened by its key among the floating keys (Shortcut.reference) or a
- * gesture set to it (Gestures.Type.REFERENCE). Main thread only, but for
+ * See-through: the picture and the window round it, down to a fifth, so
+ * the canvas shows through; the bar and the tools stay readable.
+ *
+ * Opened by its own "Ref" button floating over SAI (on at first, an eye in
+ * the keys' settings), by its key among the floating keys
+ * (Shortcut.reference) or by a gesture set to it (Gestures.Type.REFERENCE). Main thread only, but for
  * the reading and the look.
  */
 public final class ReferencePanel {
@@ -80,6 +84,15 @@ public final class ReferencePanel {
     private static final String PREF_BLUR = "saipen_ref_blur", PREF_GREY = "saipen_ref_grey";
     private static final String PREF_VALUES = "saipen_ref_values", PREF_FLIP = "saipen_ref_flip";
     private static final String PREF_TOOLS = "saipen_ref_tools";
+    private static final String PREF_BALANCE = "saipen_ref_balance", PREF_ALPHA = "saipen_ref_alpha";
+    /** The Ref button of its own, floating apart from the keys. */
+    public static final String PREF_OWN = "saipen_ref_own";
+    public static final boolean OWN_BY_DEFAULT = true;
+    private static final String PREF_OWN_X = "saipen_ref_own_x", PREF_OWN_Y = "saipen_ref_own_y";
+    /* where the Ref button is the first time: the left edge, a little down */
+    private static final float DEFAULT_OWN_X = 0f, DEFAULT_OWN_Y = 0.55f;
+    /** See-through, in per cent of solid: ALPHA_MIN to 100. */
+    static final int ALPHA_MIN = 20;
     private static final float DEFAULT_X = 0.02f, DEFAULT_Y = 0.12f;
     private static final int DEFAULT_W_DP = 360, DEFAULT_H_DP = 280, MIN_W_DP = 200, MIN_H_DP = 120;
     /** The longest side a picture is kept at, and its look worked out at. */
@@ -101,6 +114,9 @@ public final class ReferencePanel {
     private static View recentScroll;
     private static Runnable paintControls;
     private static boolean hiddenForClosing;
+    private static TextView ownButton;
+    private static View well;
+    private static int alphaPercent = 100;
     /* the last touch was on the window: Ctrl+V pastes here */
     private static boolean chosen;
     private static boolean ctrlVTaken;
@@ -134,7 +150,12 @@ public final class ReferencePanel {
         store = new RefStore(a.getFilesDir());
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(a);
         look = new RefLook(prefs.getInt(PREF_BLUR, 0), prefs.getBoolean(PREF_GREY, false),
-            prefs.getInt(PREF_VALUES, 0), prefs.getBoolean(PREF_FLIP, false));
+            prefs.getInt(PREF_VALUES, 0), prefs.getInt(PREF_BALANCE, 0), prefs.getBoolean(PREF_FLIP, false));
+        alphaPercent = Math.max(ALPHA_MIN, Math.min(100, prefs.getInt(PREF_ALPHA, 100)));
+        if (ownButton != null && ownButton.getParent() instanceof ViewGroup) ((ViewGroup) ownButton.getParent()).removeView(ownButton);
+        ownButton = null;
+        well = null;
+        ownButtonChanged();
         /* a picture dropped anywhere over SAI opens here */
         r.setOnDragListener(ReferencePanel::onDrag);
     }
@@ -152,12 +173,14 @@ public final class ReferencePanel {
         if (activity == null || root == null || activity.isFinishing()) return;
         if (panel == null) build();
         panel.setVisibility(View.VISIBLE);
+        paintOwn();
         panel.post(() -> keepInside(panel));
         if (source == null) loadCurrent();
     }
 
     public static void hide() {
         if (panel != null) panel.setVisibility(View.GONE);
+        paintOwn();
         setChosen(false);
         /* the big picture is let go while the window is away */
         loadGen++;
@@ -170,10 +193,12 @@ public final class ReferencePanel {
     public static void hideForClosing() {
         hiddenForClosing = isShown();
         if (hiddenForClosing && panel != null) panel.setVisibility(View.GONE);
+        if (ownButton != null) ownButton.setVisibility(View.GONE);
     }
 
     /** SAI did not close after all: the window back if it was up. */
     public static void showAfterClosing() {
+        if (ownButton != null) ownButton.setVisibility(View.VISIBLE);
         if (!hiddenForClosing) return;
         hiddenForClosing = false;
         show();
@@ -430,7 +455,7 @@ public final class ReferencePanel {
         look = l;
         PreferenceManager.getDefaultSharedPreferences(activity).edit()
             .putInt(PREF_BLUR, l.blur).putBoolean(PREF_GREY, l.grey)
-            .putInt(PREF_VALUES, l.values).putBoolean(PREF_FLIP, l.flip).apply();
+            .putInt(PREF_VALUES, l.values).putInt(PREF_BALANCE, l.balance).putBoolean(PREF_FLIP, l.flip).apply();
         if (paintControls != null) paintControls.run();
         if (before.samePixels(l)) {
             if (image != null) image.setFlip(l.flip);
@@ -474,13 +499,15 @@ public final class ReferencePanel {
         TextView close = barButton(a, "×", R.string.saipen_ref_close);
         bar.addView(close, new LinearLayout.LayoutParams((int) (40 * dp), barH));
         box.addView(bar);
+        bar.setBackground(FloatingKeys.rounded(BACK, 8 * dp));
 
         /* the picture, ◢ in its corner */
         FrameLayout frame = new FrameLayout(a);
-        GradientDrawable well = new GradientDrawable();
-        well.setColor(Color.rgb(0x18, 0x18, 0x1B));
-        well.setCornerRadius(8 * dp);
-        frame.setBackground(well);
+        GradientDrawable wellBack = new GradientDrawable();
+        wellBack.setColor(Color.rgb(0x18, 0x18, 0x1B));
+        wellBack.setCornerRadius(8 * dp);
+        frame.setBackground(wellBack);
+        well = frame;
         frame.setClipToOutline(true);
         image = new RefImageView(a);
         image.setHint(a.getString(R.string.saipen_ref_empty));
@@ -526,21 +553,63 @@ public final class ReferencePanel {
         looks.addView(fit, chipParams(dp));
         t.addView(looks, topMargin(dp, 6));
 
-        TextView[] values = new TextView[2];
+        TextView[] values = new TextView[4];
+        SeekBar see = slider(a, dp, t, R.string.saipen_ref_alpha, values, 3);
+        see.setMin(ALPHA_MIN);
+        see.setMax(100);
         SeekBar blur = slider(a, dp, t, R.string.saipen_ref_blur, values, 0);
         blur.setMax(RefLook.BLUR_MAX);
-        SeekBar tones = slider(a, dp, t, R.string.saipen_ref_values, values, 1);
-        /* 0 off, then 2..5: the bar's steps 0..4 */
-        tones.setMax(RefLook.VALUES_MAX - 1);
+        /* values: Off, 2, 3 ... VALUES_MAX, one tap each */
+        LinearLayout valuesHead = new LinearLayout(a);
+        valuesHead.setOrientation(LinearLayout.HORIZONTAL);
+        valuesHead.addView(text(a, a.getString(R.string.saipen_ref_values), 13, TEXT),
+            new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        values[1] = text(a, "", 13, TEXT_DIM);
+        valuesHead.addView(values[1]);
+        t.addView(valuesHead, topMargin(dp, 6));
+        HorizontalScrollView toneScroll = new HorizontalScrollView(a);
+        toneScroll.setHorizontalScrollBarEnabled(false);
+        LinearLayout toneRow = new LinearLayout(a);
+        toneRow.setOrientation(LinearLayout.HORIZONTAL);
+        toneScroll.addView(toneRow);
+        t.addView(toneScroll, topMargin(dp, 4));
+        final int[] toneSteps = new int[RefLook.VALUES_MAX];
+        final TextView[] toneChips = new TextView[RefLook.VALUES_MAX];
+        for (int i = 0; i < toneSteps.length; i++) {
+            final int n = i == 0 ? 0 : i + 1;
+            toneSteps[i] = n;
+            TextView c = text(a, n == 0 ? a.getString(R.string.saipen_ref_off) : String.valueOf(n), 13, TEXT);
+            c.setGravity(Gravity.CENTER);
+            c.setMinWidth((int) (36 * dp));
+            c.setMinHeight((int) (32 * dp));
+            c.setPadding((int) (8 * dp), 0, (int) (8 * dp), 0);
+            c.setOnClickListener(v -> changeLook(look.withValues(n)));
+            LinearLayout.LayoutParams clp = chipParams(dp);
+            clp.setMarginEnd((int) (4 * dp));
+            toneRow.addView(c, clp);
+            toneChips[i] = c;
+        }
+        SeekBar balance = slider(a, dp, t, R.string.saipen_ref_balance, values, 2);
+        balance.setMax(2 * RefLook.BALANCE_MAX);
+        t.setBackground(FloatingKeys.rounded(BACK, 8 * dp));
+        t.setPadding((int) (4 * dp), 0, (int) (4 * dp), (int) (4 * dp));
         box.addView(t);
         t.setVisibility(prefs.getBoolean(PREF_TOOLS, true) ? View.VISIBLE : View.GONE);
 
         paintControls = () -> {
             blur.setProgress(look.blur);
-            tones.setProgress(look.values == 0 ? 0 : look.values - 1);
+            for (int i = 0; i < toneChips.length; i++) lightChip(toneChips[i], toneSteps[i] == look.values, lit, dp);
             values[0].setText(look.blur == 0 ? a.getString(R.string.saipen_ref_off) : String.valueOf(look.blur));
             values[1].setText(look.values == 0 ? a.getString(R.string.saipen_ref_off)
                 : a.getString(R.string.saipen_ref_tones, look.values));
+            balance.setProgress(look.balance + RefLook.BALANCE_MAX);
+            balance.setEnabled(look.values > 0);
+            balance.setAlpha(look.values > 0 ? 1f : 0.4f);
+            values[2].setText(look.balance == 0 ? a.getString(R.string.saipen_ref_balance_even)
+                : look.balance > 0 ? a.getString(R.string.saipen_ref_balance_light, look.balance)
+                : a.getString(R.string.saipen_ref_balance_dark, -look.balance));
+            see.setProgress(alphaPercent);
+            values[3].setText(alphaPercent + " %");
             lightChip(grey, look.grey || look.values > 0, lit, dp);
             lightChip(flip, look.flip, lit, dp);
             flipTop.setTextColor(look.flip ? lit : TEXT_DIM);
@@ -556,12 +625,24 @@ public final class ReferencePanel {
             @Override public void onStartTrackingTouch(SeekBar s) {}
             @Override public void onStopTrackingTouch(SeekBar s) {}
         });
-        tones.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+        balance.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar s, int v, boolean user) {
-                if (user) changeLook(look.withValues(v == 0 ? 0 : v + 1));
+                if (user) changeLook(look.withBalance(v - RefLook.BALANCE_MAX));
             }
             @Override public void onStartTrackingTouch(SeekBar s) {}
             @Override public void onStopTrackingTouch(SeekBar s) {}
+        });
+        see.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override public void onProgressChanged(SeekBar s, int v, boolean user) {
+                if (!user) return;
+                alphaPercent = Math.max(ALPHA_MIN, Math.min(100, v));
+                paintBorder();
+                paintControls.run();
+            }
+            @Override public void onStartTrackingTouch(SeekBar s) {}
+            @Override public void onStopTrackingTouch(SeekBar s) {
+                prefs.edit().putInt(PREF_ALPHA, alphaPercent).apply();
+            }
         });
         grey.setOnClickListener(v -> {
             /* values are grey anyway: B/W off takes them off too */
@@ -684,10 +765,103 @@ public final class ReferencePanel {
         if (panel == null) return;
         float dp = activity.getResources().getDisplayMetrics().density;
         GradientDrawable g = new GradientDrawable();
-        g.setColor(BACK);
+        /* see-through: the window round the picture and the picture itself */
+        float k = alphaPercent / 100f;
+        g.setColor(Color.argb(Math.round(Color.alpha(BACK) * k), Color.red(BACK), Color.green(BACK), Color.blue(BACK)));
         g.setCornerRadius(12 * dp);
         if (chosen) g.setStroke((int) (2 * dp), FloatingKeys.COLORS_LIT[0]);
         panel.setBackground(g);
+        if (well != null) well.setAlpha(k);
+        /* no shadow under a see-through window: it would grey the canvas */
+        panel.setElevation(alphaPercent < 100 ? 0 : 8 * dp);
+    }
+
+    // --- the Ref button of its own ----------------------------------------
+
+    /** The Ref button there or not, as set (PREF_OWN); also after the eye
+     *  in the keys' settings changes. */
+    public static void ownButtonChanged() {
+        if (activity == null || root == null) return;
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
+        boolean on = prefs.getBoolean(PREF_OWN, OWN_BY_DEFAULT);
+        if (!on) {
+            if (ownButton != null) root.removeView(ownButton);
+            ownButton = null;
+            return;
+        }
+        if (ownButton != null) return;
+        final Activity a = activity;
+        final float dp = a.getResources().getDisplayMetrics().density;
+        final TextView b = text(a, a.getString(R.string.saipen_keys_reference), 15, TEXT);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setGravity(Gravity.CENTER);
+        b.setContentDescription(a.getString(R.string.saipen_action_reference));
+        b.setElevation(6 * dp);
+        ownButton = b;
+        paintOwn();
+        b.setOnTouchListener(ownDragger(a, b, prefs));
+        root.addView(b, new FrameLayout.LayoutParams((int) (64 * dp), (int) (44 * dp), Gravity.TOP | Gravity.START));
+        b.post(() -> {
+            b.setX(prefs.getFloat(PREF_OWN_X, DEFAULT_OWN_X) * Math.max(0, root.getWidth() - b.getWidth()));
+            b.setY(prefs.getFloat(PREF_OWN_Y, DEFAULT_OWN_Y) * Math.max(0, root.getHeight() - b.getHeight()));
+            keepInside(b);
+        });
+    }
+
+    /** Lit while the window is shown, like the ⌨ of its own. */
+    private static void paintOwn() {
+        if (ownButton == null || activity == null) return;
+        float dp = activity.getResources().getDisplayMetrics().density;
+        boolean on = isShown();
+        ownButton.setBackground(FloatingKeys.rounded(on ? FloatingKeys.COLORS_LIT[0] : BACK, 10 * dp));
+        ownButton.setTextColor(on ? Color.BLACK : TEXT);
+    }
+
+    /** A tap shows or hides the window; a drag moves the button and remembers where. */
+    @SuppressLint("ClickableViewAccessibility")
+    private static View.OnTouchListener ownDragger(Activity a, View b, SharedPreferences prefs) {
+        final int slop = ViewConfiguration.get(a).getScaledTouchSlop();
+        return new View.OnTouchListener() {
+            float startRawX, startRawY, startX, startY;
+            boolean dragging;
+
+            @Override
+            public boolean onTouch(View v, MotionEvent e) {
+                switch (e.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN:
+                        startRawX = e.getRawX();
+                        startRawY = e.getRawY();
+                        startX = b.getX();
+                        startY = b.getY();
+                        dragging = false;
+                        return true;
+                    case MotionEvent.ACTION_MOVE: {
+                        float dx = e.getRawX() - startRawX, dy = e.getRawY() - startRawY;
+                        if (!dragging && Math.hypot(dx, dy) > slop) dragging = true;
+                        if (dragging) {
+                            b.setX(startX + dx);
+                            b.setY(startY + dy);
+                            keepInside(b);
+                        }
+                        return true;
+                    }
+                    case MotionEvent.ACTION_UP:
+                        if (dragging && root != null) {
+                            float roomX = Math.max(1, root.getWidth() - b.getWidth());
+                            float roomY = Math.max(1, root.getHeight() - b.getHeight());
+                            prefs.edit()
+                                .putFloat(PREF_OWN_X, Math.max(0f, Math.min(1f, b.getX() / roomX)))
+                                .putFloat(PREF_OWN_Y, Math.max(0f, Math.min(1f, b.getY() / roomY)))
+                                .apply();
+                        } else if (!dragging) {
+                            toggle();
+                        }
+                        return true;
+                    default:
+                        return true;
+                }
+            }
+        };
     }
 
     // --- small parts ---------------------------------------------------------

@@ -51,10 +51,11 @@ public class RefLookTest {
 
     @Test
     public void valuesOutOfRangeAreKeptInside() {
-        assertEquals(0, new RefLook(0, false, 1, false).values);
-        assertEquals(RefLook.VALUES_MAX, new RefLook(0, false, 99, false).values);
-        assertEquals(RefLook.BLUR_MAX, new RefLook(999, false, 0, false).blur);
-        assertEquals(0, new RefLook(-3, false, 0, false).blur);
+        assertEquals(0, new RefLook(0, false, 1, 0, false).values);
+        assertEquals(RefLook.VALUES_MAX, new RefLook(0, false, 99, 0, false).values);
+        assertEquals(RefLook.BLUR_MAX, new RefLook(999, false, 0, 99, false).blur);
+        assertEquals(0, new RefLook(-3, false, 0, 0, false).blur);
+        assertEquals(RefLook.BALANCE_MAX, new RefLook(0, false, 2, 99, false).balance);
     }
 
     @Test
@@ -100,5 +101,53 @@ public class RefLookTest {
         assertEquals(4, RefLook.sampleSize(5000, 3000, 2048));
         assertEquals(0.5f, RefLook.fit(100, 400, 200, 100), 1e-6);
         assertEquals(2f, RefLook.fit(400, 200, 100, 100), 1e-6);
+    }
+
+    @Test
+    public void aDimPictureStillSplitsIntoAllItsValues() {
+        /* a dark photo: lightness 20 to 80 only */
+        int[] px = new int[61];
+        for (int i = 0; i < 61; i++) px[i] = rgb(20 + i, 20 + i, 20 + i);
+        RefLook.apply(px, 61, 1, RefLook.PLAIN.withValues(3));
+        java.util.Set<Integer> seen = new java.util.TreeSet<>();
+        for (int c : px) seen.add(c & 0xFF);
+        assertEquals(new java.util.TreeSet<>(Arrays.asList(0, 128, 255)), seen);
+    }
+
+    @Test
+    public void rangeLeavesOutSpecksAndClearPixels() {
+        int[] px = new int[200];
+        Arrays.fill(px, rgb(100, 100, 100));
+        for (int i = 0; i < 100; i++) px[i] = rgb(150, 150, 150);
+        px[0] = rgb(0, 0, 0);
+        px[1] = rgb(255, 255, 255);
+        px[2] = 0x00FFFFFF;
+        int[] r = RefLook.range(px, px.length);
+        assertEquals(100, r[0]);
+        assertEquals(150, r[1]);
+        int[] flat = new int[10];
+        Arrays.fill(flat, rgb(90, 90, 90));
+        assertTrue(Arrays.equals(new int[] {0, 255}, RefLook.range(flat, flat.length)));
+    }
+
+    @Test
+    public void balanceMovesHalfTonesAndKeepsBlackAndWhite() {
+        assertEquals(128, RefLook.balanced(128, 0));
+        assertTrue(RefLook.balanced(128, 5) > 128);
+        assertTrue(RefLook.balanced(128, -5) < 128);
+        for (int b : new int[] {-10, -3, 4, 10}) {
+            assertEquals(0, RefLook.balanced(0, b));
+            assertEquals(255, RefLook.balanced(255, b));
+        }
+        int[] grey = {rgb(128, 128, 128), rgb(0, 0, 0), rgb(255, 255, 255)};
+        int[] lighter = grey.clone();
+        RefLook.apply(lighter, 3, 1, RefLook.PLAIN.withValues(2).withBalance(6));
+        assertEquals(255, lighter[0] & 0xFF);
+        int[] darker = grey.clone();
+        RefLook.apply(darker, 3, 1, RefLook.PLAIN.withValues(2).withBalance(-6));
+        assertEquals(0, darker[0] & 0xFF);
+        assertFalse(RefLook.PLAIN.withValues(3).samePixels(RefLook.PLAIN.withValues(3).withBalance(2)));
+        assertTrue("balance alone does nothing without values",
+            RefLook.PLAIN.samePixels(RefLook.PLAIN.withBalance(2)));
     }
 }

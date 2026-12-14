@@ -23,4 +23,11 @@
     <string name="saipen_ref_cant_read">Не получилось открыть эту картинку.</string>
     <string name="saipen_ref_remove_q">Убрать эту картинку из недавних?</string>
     <string name="saipen_ref_remove">Убрать</string>
+    <string name="saipen_ref_alpha">Прозрачность</string>
+    <string name="saipen_ref_balance">Светлее / темнее</string>
+    <string name="saipen_ref_balance_even">Ровно</string>
+    <string name="saipen_ref_balance_light">Светлее на %d</string>
+    <string name="saipen_ref_balance_dark">Темнее на %d</string>
+    <string name="saipen_ref_own">Отдельная кнопка «Реф»</string>
+    <string name="saipen_ref_own_info">Своя кнопка окна с референсом, отдельно от клавиш: одно касание показывает или скрывает окно, перетаскивание двигает кнопку.</string>
 </resources>

@@ -152,6 +152,14 @@ public final class FloatingKeysSettings {
             });
         addInfo(a, dp, dialogTheme, setEye, R.string.saipen_keys_set_info);
         body.addView(setEye.row);
+        /* the reference window's own Ref button, apart from the keys (ReferencePanel) */
+        final Eye refEye = eye(a, dp, textColor, dimColor, a.getString(R.string.saipen_ref_own),
+            prefs.getBoolean(ReferencePanel.PREF_OWN, ReferencePanel.OWN_BY_DEFAULT), true, on -> {
+                prefs.edit().putBoolean(ReferencePanel.PREF_OWN, on).apply();
+                ReferencePanel.ownButtonChanged();
+            });
+        addInfo(a, dp, dialogTheme, refEye, R.string.saipen_ref_own_info);
+        body.addView(refEye.row);
         /* groups of keys of their own, each floating apart (KeyGroups) */
         body.addView(withInfo(a, dp, dialogTheme, heading(a, textColor, R.string.saipen_keys_groups_title),
             R.string.saipen_keys_groups_title, R.string.saipen_keys_groups_info));

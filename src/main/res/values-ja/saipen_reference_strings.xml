@@ -23,4 +23,11 @@
     <string name="saipen_ref_cant_read">この画像は開けませんでした。</string>
     <string name="saipen_ref_remove_q">この画像を「最近」から消しますか？</string>
     <string name="saipen_ref_remove">消す</string>
+    <string name="saipen_ref_alpha">透明度</string>
+    <string name="saipen_ref_balance">明るく／暗く</string>
+    <string name="saipen_ref_balance_even">標準</string>
+    <string name="saipen_ref_balance_light">明るく %d</string>
+    <string name="saipen_ref_balance_dark">暗く %d</string>
+    <string name="saipen_ref_own">「資料」ボタンを単独で表示</string>
+    <string name="saipen_ref_own_info">参考画像ウィンドウ専用のボタン（キーとは別）。タップで表示／非表示、ドラッグで移動。</string>
 </resources>

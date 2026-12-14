@@ -16,13 +16,16 @@ import android.view.View;
 
 /**
  * The reference picture in its window (ReferencePanel): fitted whole at
- * first; two fingers zoom and move it, one finger (or the pen) moves it, a
- * double tap fits it again. Drawn only when something changes: nothing runs
+ * first; two fingers zoom, turn and move it, one finger (or the pen) moves
+ * it, a double tap fits it again, straight. A turn close to straight (or a
+ * quarter turn) snaps to it. Drawn only when something changes: nothing runs
  * while the artist draws in SAI.
  */
 @SuppressLint("ViewConstructor")
 final class RefImageView extends View {
     private static final float MIN_ZOOM = 0.25f, MAX_ZOOM = 24f;
+    /** Within this many degrees of a quarter turn, it is shown straight. */
+    private static final float SNAP_DEG = 4f;
 
     private final Paint paint = new Paint(Paint.FILTER_BITMAP_FLAG | Paint.ANTI_ALIAS_FLAG);
     private final TextPaint hintPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
@@ -34,7 +37,9 @@ final class RefImageView extends View {
     private StaticLayout hintLayout;
     /* the user's zoom over the fit, and how far the middle moved, in view pixels */
     private float zoom = 1f, panX, panY;
-    private float lastX, lastY;
+    /* the turn the fingers made, in degrees, before any snap */
+    private float turn;
+    private float lastX, lastY, lastAngle;
     private int lastPointers;
 
     RefImageView(Context c) {
@@ -59,7 +64,7 @@ final class RefImageView extends View {
     /** The picture to show, or null for the hint; the zoom kept when only
      *  its look changed (`sameAspect`). */
     void setBitmap(Bitmap b, boolean keepZoom) {
-        if (!keepZoom) { zoom = 1f; panX = 0; panY = 0; }
+        if (!keepZoom) { zoom = 1f; panX = 0; panY = 0; turn = 0; }
         bitmap = b;
         invalidate();
     }
@@ -86,6 +91,26 @@ final class RefImageView extends View {
         zoom = 1f;
         panX = 0;
         panY = 0;
+        turn = 0;
+        invalidate();
+    }
+
+    /** The turn as shown: snapped to the nearest quarter turn when close. */
+    static float shownTurn(float deg) {
+        float q = Math.round(deg / 90f) * 90f;
+        return Math.abs(deg - q) <= SNAP_DEG ? q : deg;
+    }
+
+    private void turnAt(float deg, float fx, float fy) {
+        float before = shownTurn(turn);
+        turn += deg;
+        float d = (float) Math.toRadians(shownTurn(turn) - before);
+        if (d == 0) return;
+        /* the point between the fingers stays under them */
+        float cx = getWidth() / 2f + panX - fx, cy = getHeight() / 2f + panY - fy;
+        float cos = (float) Math.cos(d), sin = (float) Math.sin(d);
+        panX = fx + cx * cos - cy * sin - getWidth() / 2f;
+        panY = fy + cx * sin + cy * cos - getHeight() / 2f;
         invalidate();
     }
 
@@ -118,6 +143,7 @@ final class RefImageView extends View {
         c.save();
         c.clipRect(0, 0, w, h);
         c.translate(w / 2f + panX, h / 2f + panY);
+        c.rotate(shownTurn(turn));
         c.scale(flip ? -s : s, s);
         c.drawBitmap(bitmap, -bitmap.getWidth() / 2f, -bitmap.getHeight() / 2f, paint);
         c.restore();
@@ -140,19 +166,30 @@ final class RefImageView extends View {
         int counted = e.getActionMasked() == MotionEvent.ACTION_POINTER_UP ? n - 1 : n;
         x /= Math.max(1, counted);
         y /= Math.max(1, counted);
-        switch (e.getActionMasked()) {
-            case MotionEvent.ACTION_MOVE:
-                if (counted == lastPointers && bitmap != null) {
-                    panX += x - lastX;
-                    panY += y - lastY;
-                    invalidate();
-                }
-                break;
-            default:
-                break;
+        /* the angle between the first two fingers still down */
+        float angle = Float.NaN;
+        if (counted >= 2) {
+            int a = -1, b = -1;
+            for (int i = 0; i < n && b < 0; i++) {
+                if (e.getActionMasked() == MotionEvent.ACTION_POINTER_UP && i == e.getActionIndex()) continue;
+                if (a < 0) a = i; else b = i;
+            }
+            if (b >= 0) angle = (float) Math.toDegrees(Math.atan2(e.getY(b) - e.getY(a), e.getX(b) - e.getX(a)));
+        }
+        if (e.getActionMasked() == MotionEvent.ACTION_MOVE && counted == lastPointers && bitmap != null) {
+            panX += x - lastX;
+            panY += y - lastY;
+            if (!Float.isNaN(angle) && !Float.isNaN(lastAngle)) {
+                float d = angle - lastAngle;
+                if (d > 180) d -= 360;
+                if (d < -180) d += 360;
+                turnAt(d, x, y);
+            }
+            invalidate();
         }
         lastX = x;
         lastY = y;
+        lastAngle = angle;
         lastPointers = counted;
         return true;
     }

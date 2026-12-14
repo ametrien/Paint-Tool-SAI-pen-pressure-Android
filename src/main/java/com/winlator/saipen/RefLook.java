@@ -10,7 +10,12 @@ package com.winlator.saipen;
  *           picture. Close to a Gaussian blur (three box blurs in a row).
  *   grey:   black and white, by how light each colour looks.
  *   values: 0 (off) or 2 to VALUES_MAX flat greys, darkest to lightest: a
- *           value (notan) study. Always grey.
+ *           value (notan) study. Always grey. The picture's own darkest and
+ *           lightest (its 2 % and 98 % points) become black and white first,
+ *           so a dim photo still splits into all its values, not one or two.
+ *   balance: where the values split, -BALANCE_MAX (more dark) to
+ *           BALANCE_MAX (more light), 0 even: moves every cut at once, as
+ *           one decides which half tones go with the lights or the shadows.
  *   flip:   mirrored left to right; done when drawing, not here.
  *
  * Blur first, then grey and values: a blurred picture's values are its big
@@ -20,28 +25,32 @@ package com.winlator.saipen;
  */
 public final class RefLook {
     public static final int BLUR_MAX = 20;
-    public static final int VALUES_MAX = 5;
+    public static final int VALUES_MAX = 8;
+    public static final int BALANCE_MAX = 10;
     /** The blur at BLUR_MAX: this share of the picture's long side. */
     static final float BLUR_AT_MAX = 0.05f;
 
-    public static final RefLook PLAIN = new RefLook(0, false, 0, false);
+    public static final RefLook PLAIN = new RefLook(0, false, 0, 0, false);
 
     public final int blur;
     public final boolean grey;
     public final int values;
+    public final int balance;
     public final boolean flip;
 
-    public RefLook(int blur, boolean grey, int values, boolean flip) {
+    public RefLook(int blur, boolean grey, int values, int balance, boolean flip) {
         this.blur = Math.max(0, Math.min(BLUR_MAX, blur));
         this.grey = grey;
         this.values = values < 2 ? 0 : Math.min(VALUES_MAX, values);
+        this.balance = Math.max(-BALANCE_MAX, Math.min(BALANCE_MAX, balance));
         this.flip = flip;
     }
 
-    public RefLook withBlur(int b) { return new RefLook(b, grey, values, flip); }
-    public RefLook withGrey(boolean g) { return new RefLook(blur, g, values, flip); }
-    public RefLook withValues(int v) { return new RefLook(blur, grey, v, flip); }
-    public RefLook withFlip(boolean f) { return new RefLook(blur, grey, values, f); }
+    public RefLook withBlur(int b) { return new RefLook(b, grey, values, balance, flip); }
+    public RefLook withGrey(boolean g) { return new RefLook(blur, g, values, balance, flip); }
+    public RefLook withValues(int v) { return new RefLook(blur, grey, v, balance, flip); }
+    public RefLook withBalance(int b) { return new RefLook(blur, grey, values, b, flip); }
+    public RefLook withFlip(boolean f) { return new RefLook(blur, grey, values, balance, f); }
 
     /** Whether the pixels change (flip does not: it is done when drawing). */
     public boolean changesPixels() {
@@ -50,7 +59,8 @@ public final class RefLook {
 
     /** The same pixels as `o`: no new picture needed for a flip alone. */
     public boolean samePixels(RefLook o) {
-        return o != null && o.blur == blur && o.grey == grey && o.values == values;
+        return o != null && o.blur == blur && o.grey == grey && o.values == values
+            && (values == 0 || o.balance == balance);
     }
 
     /** The blur radius in pixels for a picture this big; 0 for none. */
@@ -78,12 +88,60 @@ public final class RefLook {
         int r = blurRadius(look.blur, w, h);
         if (r > 0) gaussian(px, w, h, r);
         if (!look.grey && look.values == 0) return;
+        int[] map = null;
+        if (look.values > 0) {
+            /* the picture's own range, then the balance, then the cut */
+            int[] range = range(px, w * h);
+            map = new int[256];
+            for (int l = 0; l < 256; l++) map[l] = band(balanced(stretch(l, range[0], range[1]), look.balance), look.values);
+        }
         for (int i = 0; i < w * h; i++) {
             int c = px[i];
             int l = lightness(c);
-            if (look.values > 0) l = band(l, look.values);
+            if (map != null) l = map[l];
             px[i] = (c & 0xFF000000) | (l << 16) | (l << 8) | l;
         }
+    }
+
+    /** The lightness 2 % and 98 % of the way up, clear pixels left out:
+     *  a few specks of black or white do not count as the picture's range. */
+    static int[] range(int[] px, int n) {
+        int[] hist = new int[256];
+        int seen = 0;
+        for (int i = 0; i < n; i++) {
+            if ((px[i] >>> 24) < 16) continue;
+            hist[lightness(px[i])]++;
+            seen++;
+        }
+        if (seen == 0) return new int[] {0, 255};
+        int cut = seen / 50, lo = 0, hi = 255, sum = 0;
+        for (int l = 0; l < 256; l++) {
+            sum += hist[l];
+            if (sum > cut) { lo = l; break; }
+        }
+        sum = 0;
+        for (int l = 255; l >= 0; l--) {
+            sum += hist[l];
+            if (sum > cut) { hi = l; break; }
+        }
+        /* a nearly flat picture is left as it is */
+        if (hi - lo < 16) return new int[] {0, 255};
+        return new int[] {lo, hi};
+    }
+
+    /** lo becomes black, hi white, the rest in between. */
+    static int stretch(int l, int lo, int hi) {
+        if (l <= lo) return 0;
+        if (l >= hi) return 255;
+        return Math.round((l - lo) * 255f / (hi - lo));
+    }
+
+    /** More light (balance up) or more dark (down): the half tones lifted
+     *  or lowered, black and white kept. */
+    static int balanced(int l, int balance) {
+        if (balance == 0) return l;
+        double gamma = Math.pow(2, -balance / (double) (BALANCE_MAX / 2));
+        return (int) Math.round(255 * Math.pow(l / 255.0, gamma));
     }
 
     /** Close to a Gaussian blur of about `r` pixels: three box blurs each

@@ -23,4 +23,11 @@
     <string name="saipen_ref_cant_read">无法打开这张图片。</string>
     <string name="saipen_ref_remove_q">要把这张图片从“最近”中移除吗？</string>
     <string name="saipen_ref_remove">移除</string>
+    <string name="saipen_ref_alpha">透明度</string>
+    <string name="saipen_ref_balance">偏亮 / 偏暗</string>
+    <string name="saipen_ref_balance_even">均衡</string>
+    <string name="saipen_ref_balance_light">偏亮 %d</string>
+    <string name="saipen_ref_balance_dark">偏暗 %d</string>
+    <string name="saipen_ref_own">单独的“参考”按钮</string>
+    <string name="saipen_ref_own_info">参考图窗口自己的按钮，与按键分开：点一下显示或隐藏窗口，拖动可移动按钮。</string>
 </resources>

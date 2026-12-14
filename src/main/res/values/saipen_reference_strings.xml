@@ -24,4 +24,11 @@
     <string name="saipen_ref_cant_read">This picture could not be opened.</string>
     <string name="saipen_ref_remove_q">Remove this picture from Recent?</string>
     <string name="saipen_ref_remove">Remove</string>
+    <string name="saipen_ref_alpha">See-through</string>
+    <string name="saipen_ref_balance">Light / dark</string>
+    <string name="saipen_ref_balance_even">Even</string>
+    <string name="saipen_ref_balance_light">%d lighter</string>
+    <string name="saipen_ref_balance_dark">%d darker</string>
+    <string name="saipen_ref_own">Ref button of its own</string>
+    <string name="saipen_ref_own_info">The reference picture window\'s own button, apart from the keys: one tap shows or hides the window, a drag moves the button.</string>
 </resources>
