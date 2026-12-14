@@ -5,6 +5,7 @@
 [![release](https://img.shields.io/github/v/release/ametrien/Paint-Tool-SAI-pen-pressure-Android?include_prereleases&sort=semver)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/ametrien/Paint-Tool-SAI-pen-pressure-Android/total)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases)
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20me-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/ametrien)
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="在平板上用 SAI 作画：带压感的笔触，然后是 Pen 的键盘、Ctrl+U 和更换颜色（3 倍速）"></p>
 
@@ -23,6 +24,13 @@
 在带 **S Pen** 的三星平板或手机上运行 **PaintTool SAI Ver.2**，支持**真实笔压**和**触控手势**：
 双指捏合缩放，双指移动和旋转画布，轻点实现右键和键盘。还可以录制**画布的延时视频**（实验性功能）。
 免费、开源。
+
+> [!TIP]
+> 🍵 **软件工程师，也画画。** 如果您想支持 Pen，欢迎在 Ko-fi 上
+> **[请我喝杯抹茶](https://ko-fi.com/ametrien)**！它是免费的，由一个人利用业余时间制作，
+> 每一杯抹茶都是很大的鼓励。
+>
+> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
 
 > [!IMPORTANT]
 > **Pen 是为带 S Pen 的三星平板和手机开发的**，因为我只能在这些设备上测试。**以下不在项目范围内：**
@@ -218,9 +226,6 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 
 使用 Mac？同样是我做的：
 **[SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)**。
-
-软件工程师，也画画。如果您想支持我，欢迎在 Ko-fi 上
-**[请我喝杯抹茶 🍵](https://ko-fi.com/ametrien)**！
 
 ▶ **[在 YouTube 上观看演示](https://www.youtube.com/watch?v=5Gq2pFAc1_M)**（英文）：
 [0:00](https://www.youtube.com/watch?v=5Gq2pFAc1_M) Pen 的界面（视频中还是旧名 SAI Pen） ·

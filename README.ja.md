@@ -5,6 +5,7 @@
 [![release](https://img.shields.io/github/v/release/ametrien/Paint-Tool-SAI-pen-pressure-Android?include_prereleases&sort=semver)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/ametrien/Paint-Tool-SAI-pen-pressure-Android/total)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases)
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20me-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/ametrien)
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="タブレット上の SAI で描画：筆圧のあるストローク、Pen のキーボード、Ctrl+U と色の変更（3倍速）"></p>
 
@@ -38,6 +39,13 @@
 **S Pen** 付きの Samsung のタブレットやスマホで **PaintTool SAI Ver.2** を動かします。**本物の筆圧**と
 **タッチジェスチャー**に対応しています：ピンチでズーム、2本指でキャンバスの移動と回転、タップで右クリックと
 キーボード。**キャンバスのタイムラプス**も録画できます（試験的な機能）。無料・オープンソースです。
+
+> [!TIP]
+> 🍵 **ソフトウェアエンジニアで、絵も描きます。** Pen を応援していただけるなら、Ko-fi で
+> **[抹茶を一杯ごちそうしてください](https://ko-fi.com/ametrien)**！無料で、一人で空いた時間に作っているので、
+> 抹茶一杯でも大きな励みになります。
+>
+> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
 
 > [!IMPORTANT]
 > **Pen は、S Pen 付きの Samsung のタブレットとスマホ向けに開発しています。** テストできるのがこれらの端末だけだからです。**次のものは対象外です：**
@@ -256,9 +264,6 @@ Pen は何かを見る前に必ず確認し、SAI とライセンスについて
 
 Mac をお使いですか？同じものを私が作っています：
 **[SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)**。
-
-ソフトウェアエンジニアで、絵も描きます。応援していただけるなら、Ko-fi で
-**[抹茶を一杯ごちそうしてください 🍵](https://ko-fi.com/ametrien)**！
 
 ▶ **[YouTube のデモ動画](https://www.youtube.com/watch?v=5Gq2pFAc1_M)**（英語）：
 [0:00](https://www.youtube.com/watch?v=5Gq2pFAc1_M) Pen の画面（動画では旧名の SAI Pen） ·

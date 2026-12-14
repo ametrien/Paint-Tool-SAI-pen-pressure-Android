@@ -5,6 +5,7 @@
 [![release](https://img.shields.io/github/v/release/ametrien/Paint-Tool-SAI-pen-pressure-Android?include_prereleases&sort=semver)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/ametrien/Paint-Tool-SAI-pen-pressure-Android/total)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases)
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20me-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/ametrien)
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Drawing in SAI on the tablet: strokes with pressure, then Pen's keyboard, Ctrl+U and the colour changed (3 times faster)"></p>
 
@@ -33,6 +34,13 @@ Run **PaintTool SAI Ver.2** on a Samsung tablet or phone with the **S Pen**, wit
 pressure** and **touch gestures**: pinch to zoom, two fingers to move and rotate the canvas, taps for
 right click and the keyboard. Record a **timelapse of your canvas** too (experimental). Free and
 open source.
+
+> [!TIP]
+> 🍵 **A software engineer & artist.** If you'd like to support Pen, feel free to
+> **[buy me a matcha on Ko-fi](https://ko-fi.com/ametrien)**! It's free, and one person makes it
+> in their free time, so every matcha really helps.
+>
+> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
 
 > [!IMPORTANT]
 > **Pen is developed for Samsung tablets and phones with the S Pen**, because they are the only
@@ -267,9 +275,6 @@ screen with the settings.
 
 On a Mac? The same, also by me:
 **[SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)**.
-
-A software engineer & artist. If you'd like to support me, feel free to
-**[buy me a matcha 🍵](https://ko-fi.com/ametrien)** on Ko-fi!
 
 ▶ **[Watch the demo on YouTube](https://www.youtube.com/watch?v=5Gq2pFAc1_M)**:
 [0:00](https://www.youtube.com/watch?v=5Gq2pFAc1_M) Pen's screen (still called SAI Pen in the video) ·

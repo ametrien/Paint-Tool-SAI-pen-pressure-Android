@@ -5,6 +5,7 @@
 [![release](https://img.shields.io/github/v/release/ametrien/Paint-Tool-SAI-pen-pressure-Android?include_prereleases&sort=semver)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest)
 [![downloads](https://img.shields.io/github/downloads/ametrien/Paint-Tool-SAI-pen-pressure-Android/total)](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases)
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20me-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/ametrien)
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Рисование в SAI на планшете: штрихи с нажимом, затем клавиатура Pen, Ctrl+U и смена цвета (в 3 раза быстрее)"></p>
 
@@ -24,6 +25,13 @@
 нажимом пера** и **жестами**: щипок для масштаба, два пальца, чтобы двигать и поворачивать холст,
 касания для правого клика и клавиатуры. А ещё можно записывать **таймлапс холста** (экспериментально).
 Бесплатно и с открытым исходным кодом.
+
+> [!TIP]
+> 🍵 **Пишу код и рисую.** Если хотите поддержать Pen, можно
+> **[угостить меня матчей на Ko-fi](https://ko-fi.com/ametrien)**! Он бесплатный, его делает один
+> человек в свободное время, так что каждая чашка матчи очень помогает.
+>
+> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
 
 > [!IMPORTANT]
 > **Pen разрабатывается для планшетов и телефонов Samsung с S Pen**, потому что только на них я могу
@@ -267,9 +275,6 @@ Pen спрашивает, прежде чем что-то смотреть, и �
 
 На Mac? То же самое, тоже от меня:
 **[SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)**.
-
-Пишу код и рисую. Если хотите меня поддержать, можно
-**[угостить меня матчей 🍵](https://ko-fi.com/ametrien)** на Ko-fi!
 
 ▶ **[Демо на YouTube](https://www.youtube.com/watch?v=5Gq2pFAc1_M)** (на английском):
 [0:00](https://www.youtube.com/watch?v=5Gq2pFAc1_M) экран Pen (в видео ещё под старым названием SAI Pen) ·
