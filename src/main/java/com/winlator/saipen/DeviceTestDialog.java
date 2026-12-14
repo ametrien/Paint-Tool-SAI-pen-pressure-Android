@@ -132,6 +132,7 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         /* the rest of the buttons */
         LinearLayout buttons = new LinearLayout(c);
         buttons.setOrientation(LinearLayout.HORIZONTAL);
+        buttons.addView(button(c, R.string.saipen_devtest_clear, v -> touchPad.clear()));
         buttons.addView(button(c, R.string.saipen_devtest_nothing, v -> {
             test.nothingShowed(SystemClock.uptimeMillis() - opened);
             refresh();
@@ -159,9 +160,17 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         touchPad.setTextColor(0xFF5C6570);
         touchPad.setTextSize(15);
         touchPad.setPadding(pad, pad, pad, pad);
+        LinearLayout left = new LinearLayout(c);
+        left.setOrientation(LinearLayout.VERTICAL);
+        left.addView(touchPad, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        /* the colour key: blue pen, purple pen button, red eraser end... */
+        TextView legend = text(c, 0, 13, 0xFF9AA3AD);
+        legend.setText(legendText(c));
+        legend.setPadding(0, pad / 3, 0, 0);
+        left.addView(legend);
         LinearLayout.LayoutParams padLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
         padLp.rightMargin = pad / 2;
-        body.addView(touchPad, padLp);
+        body.addView(left, padLp);
 
         LinearLayout right = new LinearLayout(c);
         right.setOrientation(LinearLayout.VERTICAL);
@@ -170,6 +179,9 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         ScrollView devicesScroll = new ScrollView(c);
         devicesScroll.addView(devicesView);
         right.addView(devicesScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 0.6f));
+        TextView logTitle = text(c, R.string.saipen_devtest_log, 13, 0xFF9AA3AD);
+        logTitle.setPadding(0, pad / 2, 0, pad / 4);
+        right.addView(logTitle);
         logView = text(c, 0, 11, 0xFFFFFFFF);
         logView.setTypeface(Typeface.MONOSPACE);
         logView.setTextIsSelectable(false);
@@ -212,8 +224,12 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         private final android.util.SparseArray<float[]> last = new android.util.SparseArray<>();
         private final float dp;
         private float hoverX, hoverY;
-        private boolean hovering = false;
+        private boolean hovering = false, hoverButton = false;
         private int hoverColor;
+        /* what touches or hovers right now, in the top left corner */
+        private String label = null;
+        private int labelColor;
+        private final android.graphics.Paint labelPaint = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
 
         Pad(Context c) {
             super(c);
@@ -222,6 +238,8 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
             line.setStyle(android.graphics.Paint.Style.STROKE);
             ring.setStyle(android.graphics.Paint.Style.STROKE);
             ring.setStrokeWidth(2 * dp);
+            labelPaint.setTextSize(16 * dp);
+            labelPaint.setTypeface(Typeface.DEFAULT_BOLD);
         }
 
         @Override
@@ -237,10 +255,14 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         void clear() {
             if (ink != null) ink.eraseColor(0);
             last.clear();
+            label = null;
             invalidate();
         }
 
-        private int color(int tool) {
+        /** A pen with a side button held draws purple: the button shows. */
+        private int color(int tool, int buttons) {
+            if (tool == MotionEvent.TOOL_TYPE_STYLUS
+                && (PenInput.sideButtonIn(buttons) || PenInput.secondButtonIn(buttons))) return 0xFFC58AF9;
             switch (tool) {
                 case MotionEvent.TOOL_TYPE_STYLUS: return 0xFF6EA8FE;
                 case MotionEvent.TOOL_TYPE_ERASER: return 0xFFFF6B6B;
@@ -250,9 +272,27 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
             }
         }
 
-        private void segment(float[] from, float x, float y, float pressure, int tool) {
+        /** "Pen \u00b7 button 1", "Eraser end", "Finger": what the corner says. */
+        private void say(int tool, int buttons, boolean air) {
+            Context c = getContext();
+            String what;
+            switch (tool) {
+                case MotionEvent.TOOL_TYPE_STYLUS: what = c.getString(R.string.saipen_devtest_kind_pen); break;
+                case MotionEvent.TOOL_TYPE_ERASER: what = c.getString(R.string.saipen_devtest_eraser_end); break;
+                case MotionEvent.TOOL_TYPE_FINGER: what = c.getString(R.string.saipen_devtest_finger); break;
+                case MotionEvent.TOOL_TYPE_MOUSE: what = c.getString(R.string.saipen_devtest_kind_mouse); break;
+                default: what = "?"; break;
+            }
+            if (air) what += " \u00b7 " + c.getString(R.string.saipen_devtest_in_air);
+            if (PenInput.sideButtonIn(buttons)) what += " \u00b7 " + c.getString(R.string.saipen_devtest_button_n, 1);
+            if (PenInput.secondButtonIn(buttons)) what += " \u00b7 " + c.getString(R.string.saipen_devtest_button_n, 2);
+            label = what.substring(0, 1).toUpperCase(java.util.Locale.getDefault()) + what.substring(1);
+            labelColor = color(tool, buttons);
+        }
+
+        private void segment(float[] from, float x, float y, float pressure, int tool, int buttons) {
             if (inkCanvas == null) return;
-            line.setColor(color(tool));
+            line.setColor(color(tool, buttons));
             line.setStrokeWidth(dp * (1f + 10f * Math.max(0f, Math.min(1f, pressure))));
             if (from == null) inkCanvas.drawPoint(x, y, line);
             else inkCanvas.drawLine(from[0], from[1], x, y, line);
@@ -264,9 +304,10 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
             hovering = false;
             int action = e.getActionMasked();
             int index = e.getActionIndex();
+            say(e.getToolType(index), e.getButtonState(), false);
             if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
                 float x = e.getX(index), y = e.getY(index);
-                segment(null, x, y, e.getPressure(index), e.getToolType(index));
+                segment(null, x, y, e.getPressure(index), e.getToolType(index), e.getButtonState());
                 last.put(e.getPointerId(index), new float[]{x, y});
             } else if (action == MotionEvent.ACTION_MOVE) {
                 for (int p = 0; p < e.getPointerCount(); p++) {
@@ -274,11 +315,11 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
                     float[] from = last.get(id);
                     for (int h = 0; h < e.getHistorySize(); h++) {
                         float x = e.getHistoricalX(p, h), y = e.getHistoricalY(p, h);
-                        segment(from, x, y, e.getHistoricalPressure(p, h), e.getToolType(p));
+                        segment(from, x, y, e.getHistoricalPressure(p, h), e.getToolType(p), e.getButtonState());
                         from = new float[]{x, y};
                     }
                     float x = e.getX(p), y = e.getY(p);
-                    segment(from, x, y, e.getPressure(p), e.getToolType(p));
+                    segment(from, x, y, e.getPressure(p), e.getToolType(p), e.getButtonState());
                     last.put(id, new float[]{x, y});
                 }
             } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP) {
@@ -300,7 +341,9 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
             hoverX = e.getX() - at[0];
             hoverY = e.getY() - at[1];
             hovering = over && hoverX >= 0 && hoverY >= 0 && hoverX < getWidth() && hoverY < getHeight();
-            hoverColor = color(e.getToolType(0));
+            hoverColor = color(e.getToolType(0), e.getButtonState());
+            hoverButton = PenInput.sideButtonIn(e.getButtonState()) || PenInput.secondButtonIn(e.getButtonState());
+            if (hovering) say(e.getToolType(0), e.getButtonState(), true);
             invalidate();
         }
 
@@ -310,7 +353,13 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
             if (ink != null) canvas.drawBitmap(ink, 0, 0, null);
             if (hovering) {
                 ring.setColor(hoverColor);
+                /* filled while a pen button is held in the air */
+                ring.setStyle(hoverButton ? android.graphics.Paint.Style.FILL_AND_STROKE : android.graphics.Paint.Style.STROKE);
                 canvas.drawCircle(hoverX, hoverY, 10 * dp, ring);
+            }
+            if (label != null) {
+                labelPaint.setColor(labelColor);
+                canvas.drawText(label, 12 * dp, 26 * dp, labelPaint);
             }
         }
     }
@@ -383,7 +432,6 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         DeviceTest.Step from = test.step();
         if (!test.goTo(to)) return;
         visited[from.ordinal()] = true;
-        touchPad.clear();
         showStep();
     }
 
@@ -404,8 +452,23 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         }
         boolean first = s.ordinal() == 0, last = s.ordinal() == n - 1;
         backButton.setVisibility(first ? View.GONE : View.VISIBLE);
-        nextButton.setText(last ? R.string.saipen_report_copy : R.string.saipen_devtest_next);
+        nextButton.setText(last ? R.string.saipen_devtest_copy_report : R.string.saipen_devtest_next);
         refresh();
+    }
+
+    private static CharSequence legendText(Context c) {
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+        int[] colors = {0xFF6EA8FE, 0xFFC58AF9, 0xFFFF6B6B, 0xFFB0B8C0, 0xFFFFC857};
+        int[] names = {R.string.saipen_devtest_kind_pen, R.string.saipen_devtest_pen_button, R.string.saipen_devtest_eraser_end,
+            R.string.saipen_devtest_finger, R.string.saipen_devtest_kind_mouse};
+        for (int i = 0; i < colors.length; i++) {
+            if (i > 0) b.append("   ");
+            int at = b.length();
+            b.append("\u25cf ");
+            b.setSpan(new android.text.style.ForegroundColorSpan(colors[i]), at, b.length(), 0);
+            b.append(c.getString(names[i]));
+        }
+        return b;
     }
 
     private static android.graphics.drawable.GradientDrawable rounded(int color, float dp) {
@@ -510,8 +573,8 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
             for (DeviceTest.Kind k : s.kinds) kinds.add(word(k));
             b.append("\n").append(word(s.connection)).append(" · ")
              .append(c.getString(R.string.saipen_devtest_seen_as, String.join(" + ", kinds)));
-            if (s.kinds.contains(DeviceTest.Kind.PEN) || s.kinds.contains(DeviceTest.Kind.TOUCHSCREEN)
-                || s.kinds.contains(DeviceTest.Kind.TOUCHPAD)) {
+            /* a finger's "pressure" is only how much skin touches: pens only */
+            if (s.kinds.contains(DeviceTest.Kind.PEN)) {
                 b.append(" · ").append(c.getString(s.pressure ? R.string.saipen_devtest_pressure_yes : R.string.saipen_devtest_pressure_no));
             }
         }

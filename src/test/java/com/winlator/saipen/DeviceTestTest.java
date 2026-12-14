@@ -419,12 +419,70 @@ public class DeviceTestTest {
     }
 
     @Test
+    public void theSummarySaysWhenThePenNeverCameAsAPen() {
+        /* #17's case: the pen draws, but Android calls it a finger */
+        DeviceTest t = new DeviceTest();
+        t.start();
+        t.motion(touch(0, 2, DeviceTest.TOOL_FINGER, DeviceTest.ACTION_DOWN, 1f));
+        t.motion(touch(5, 2, DeviceTest.TOOL_FINGER, DeviceTest.ACTION_MOVE, 1f));
+        List<String> s = t.summary();
+        assertTrue(s.get(0), s.get(0).startsWith("! No touch came as a pen") && s.get(0).contains("finger"));
+        assertTrue(s.contains("! No pen in the air (hover) in any step."));
+        assertTrue(s.toString(), s.contains("step 1 (draw a line with the pen): 2 finger touches"));
+        assertTrue(s.get(s.size() - 1), s.get(s.size() - 1).startsWith("not done: 2 hold the pen in the air"));
+    }
+
+    @Test
+    public void theSummaryCountsEachStep() {
+        DeviceTest t = new DeviceTest();
+        t.start();
+        t.motion(touch(0, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_DOWN, 0.1f));
+        t.motion(touch(5, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_MOVE, 0.6f));
+        t.motion(touch(9, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_UP, 0f));
+        t.goTo(DeviceTest.Step.PEN_BUTTONS);
+        DeviceTest.Motion b = touch(20, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_DOWN, 0.3f);
+        b.buttons = DeviceTest.BUTTON_STYLUS_PRIMARY;
+        t.motion(b);
+        DeviceTest.Motion air = touch(30, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_HOVER_MOVE, 0f);
+        air.touch = false;
+        t.motion(air);
+        t.goTo(DeviceTest.Step.KEYS);
+        DeviceTest.Key k = new DeviceTest.Key();
+        k.keyCode = SPACE;
+        k.keyboardType = ALPHA;
+        k.mappedToX = true;
+        t.key(k);
+        k.action = DeviceTest.KEY_UP;
+        t.key(k);   /* an up is not a second key */
+        t.nothingShowed(40);
+        List<String> s = t.summary();
+        assertEquals("The pen came as a pen, pressure 0.10 to 0.60.", s.get(0));
+        assertTrue(s.toString(), s.contains("! \"Nothing showed up\" was pressed 1 time."));
+        assertTrue(s.toString(), s.contains("step 1 (draw a line with the pen): 3 pen touches, pressure 0.10 to 0.60"));
+        assertTrue(s.toString(), s.contains("step 3 (press the pen's buttons, in the air and while touching): "
+            + "1 pen touches with a button held, pressure 0.30 to 0.30, 1 pen in the air"));
+        assertTrue(s.toString(), s.contains("step 6 (press each key or button, one at a time): 1 keys to SAI, 1 NOTHING showed up"));
+        assertTrue(s.toString(), s.get(s.size() - 1).startsWith("not done: 2 hold"));
+        assertFalse(s.toString(), s.toString().contains("No pen in the air"));
+    }
+
+    @Test
+    public void aPenWhosePressureNeverChangesIsFlagged() {
+        DeviceTest t = new DeviceTest();
+        t.start();
+        t.motion(touch(0, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_DOWN, 1f));
+        t.motion(touch(5, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_MOVE, 1f));
+        assertEquals("! The pen came as a pen, but its pressure never changed (always 1.00).", t.summary().get(0));
+    }
+
+    @Test
     public void theTextHasTheHeaderDevicesAndLines() {
         DeviceTest t = new DeviceTest();
         t.start();
         String text = t.text(Arrays.asList("Pen 0.7.2-pretest3 (81)", "Device: XPPen MagicDrawingPad"), Collections.emptyList());
         assertTrue(text.startsWith("Pen: Test a device\nPen 0.7.2-pretest3 (81)\nDevice: XPPen MagicDrawingPad\n"));
         assertTrue(text.contains("\nInput devices:\n- none\n"));
+        assertTrue(text.contains("\nSummary:\n! No touch came as a pen"));
         assertTrue(text.contains("== step 1 of"));
     }
 }

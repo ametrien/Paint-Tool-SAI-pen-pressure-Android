@@ -359,6 +359,28 @@ public final class DeviceTest {
 
     private final List<String> lines = new ArrayList<>();
     private int dropped = 0;
+
+    /** What came in during one step, counted for the summary (never cut
+     *  off like the lines are). */
+    static final class Tally {
+        boolean visited;
+        int pen, penButton, eraser, finger, mouse, penAir, mouseAir, controller, keysToSai, keysOther, other, nothing;
+        float minPressure = Float.MAX_VALUE, maxPressure = -1f;
+
+        boolean empty() {
+            return pen + penButton + eraser + finger + mouse + penAir + mouseAir + controller + keysToSai + keysOther + other + nothing == 0;
+        }
+    }
+
+    private final Tally[] tallies = new Tally[Step.values().length];
+
+    {
+        for (int i = 0; i < tallies.length; i++) tallies[i] = new Tally();
+    }
+
+    private Tally tally() {
+        return tallies[step.ordinal()];
+    }
     private Step step = Step.values()[0];
 
     /* the line being merged into: moves of one device and tool in a row */
@@ -405,6 +427,7 @@ public final class DeviceTest {
 
     private void heading() {
         endMerge();
+        tally().visited = true;
         add(String.format(Locale.ROOT, "== step %d of %d: %s ==", step.ordinal() + 1, Step.values().length, step.english));
     }
 
@@ -412,6 +435,7 @@ public final class DeviceTest {
     public void nothingShowed(long ms) {
         endMerge();
         add(String.format(Locale.ROOT, "%s  (the user pressed or touched something here: NOTHING showed up)", time(ms)));
+        tally().nothing++;
     }
 
     /** A device was connected or disconnected while the screen was open. */
@@ -421,6 +445,7 @@ public final class DeviceTest {
     }
 
     public void motion(Motion m) {
+        count(m);
         boolean moving = m.action == ACTION_MOVE || m.action == ACTION_HOVER_MOVE;
         String route = m.touch ? touchRoute(m.toolType, (m.source & SOURCE_MOUSE) == SOURCE_MOUSE, m.action)
             : motionRoute(m.toolType, (m.source & SOURCE_MOUSE) == SOURCE_MOUSE,
@@ -468,12 +493,104 @@ public final class DeviceTest {
     public void key(Key k) {
         endMerge();
         if (k.repeat > 0) return;   /* a held key: its first press is enough */
+        if (k.action == KEY_DOWN) {
+            String route = keyRoute(k.keyboardType, k.keyCode, k.gamepad, k.mappedToX);
+            if (route.equals("key to SAI")) tally().keysToSai++;
+            else if (k.gamepad) tally().controller++;
+            else tally().keysOther++;
+        }
         String name = k.keyName == null || k.keyName.isEmpty() ? "code " + k.keyCode : cleanName(k.keyName);
         add(time(k.ms) + "  " + cleanName(k.device) + ": key " + name + " "
             + (k.action == KEY_DOWN ? "down" : k.action == KEY_UP ? "up" : "other")
             + String.format(Locale.ROOT, " (code %d, scan %d), ", k.keyCode, k.scanCode)
             + keyboardTypeName(k.keyboardType) + (k.gamepad ? ", controller" : "")
             + "  -> " + keyRoute(k.keyboardType, k.keyCode, k.gamepad, k.mappedToX));
+    }
+
+    private void count(Motion m) {
+        Tally t = tally();
+        boolean mouseSource = (m.source & SOURCE_MOUSE) == SOURCE_MOUSE;
+        if (!m.touch) {
+            if ((m.source & SOURCE_JOYSTICK) == SOURCE_JOYSTICK && m.action == ACTION_MOVE) t.controller++;
+            else if (PenInput.isPenTool(m.toolType)) t.penAir++;
+            else if (mouseSource) t.mouseAir++;
+            else t.other++;
+            return;
+        }
+        if (m.toolType == TOOL_STYLUS) {
+            if (PenInput.sideButtonIn(m.buttons) || PenInput.secondButtonIn(m.buttons)) t.penButton++;
+            else t.pen++;
+        } else if (m.toolType == TOOL_ERASER) t.eraser++;
+        else if (m.toolType == TOOL_MOUSE || mouseSource) t.mouse++;
+        else if (m.toolType == TOOL_FINGER) t.finger++;
+        else t.other++;
+        if (PenInput.isPenTool(m.toolType) && m.action != ACTION_UP && m.action != ACTION_CANCEL) {
+            t.minPressure = Math.min(t.minPressure, m.pressure);
+            t.maxPressure = Math.max(t.maxPressure, m.pressure);
+        }
+    }
+
+    /**
+     * The summary at the top of the text: per step what came in, in counts,
+     * and above it whatever matters most for a pen that does not work.
+     */
+    public List<String> summary() {
+        List<String> out = new ArrayList<>();
+        int penTouches = 0, fingerTouches = 0, penAir = 0, nothing = 0;
+        float minP = Float.MAX_VALUE, maxP = -1f;
+        for (Tally t : tallies) {
+            penTouches += t.pen + t.penButton + t.eraser;
+            fingerTouches += t.finger;
+            penAir += t.penAir;
+            nothing += t.nothing;
+            minP = Math.min(minP, t.minPressure);
+            maxP = Math.max(maxP, t.maxPressure);
+        }
+        if (penTouches == 0) {
+            out.add(fingerTouches > 0
+                ? "! No touch came as a pen (stylus or eraser) in any step: every touch was a finger or something else, so SAI cannot get pressure."
+                : "! No touch came as a pen (stylus or eraser) in any step.");
+        } else if (maxP - minP < 0.01f) {
+            out.add(String.format(Locale.ROOT, "! The pen came as a pen, but its pressure never changed (always %.2f).", maxP));
+        } else {
+            out.add(String.format(Locale.ROOT, "The pen came as a pen, pressure %.2f to %.2f.", minP, maxP));
+        }
+        if (penAir == 0) out.add("! No pen in the air (hover) in any step.");
+        if (nothing > 0) out.add("! \"Nothing showed up\" was pressed " + nothing + (nothing == 1 ? " time." : " times."));
+        List<String> skipped = new ArrayList<>();
+        for (Step s : Step.values()) {
+            Tally t = tallies[s.ordinal()];
+            if (!t.visited) {
+                skipped.add((s.ordinal() + 1) + " " + s.english);
+                continue;
+            }
+            out.add(String.format(Locale.ROOT, "step %d (%s): %s", s.ordinal() + 1, s.english, tallyText(t)));
+        }
+        if (!skipped.isEmpty()) out.add("not done: " + String.join("; ", skipped));
+        return out;
+    }
+
+    private static String tallyText(Tally t) {
+        if (t.empty()) return "nothing came in";
+        List<String> parts = new ArrayList<>();
+        part(parts, t.pen, "pen touches");
+        part(parts, t.penButton, "pen touches with a button held");
+        part(parts, t.eraser, "eraser-end touches");
+        if (t.maxPressure >= 0f) parts.add(String.format(Locale.ROOT, "pressure %.2f to %.2f", t.minPressure, t.maxPressure));
+        part(parts, t.penAir, "pen in the air");
+        part(parts, t.finger, "finger touches");
+        part(parts, t.mouse, "mouse touches");
+        part(parts, t.mouseAir, "mouse moves/buttons");
+        part(parts, t.keysToSai, "keys to SAI");
+        part(parts, t.keysOther, "keys SAI does not get");
+        part(parts, t.controller, "controller input");
+        part(parts, t.other, "other");
+        part(parts, t.nothing, "NOTHING showed up");
+        return String.join(", ", parts);
+    }
+
+    private static void part(List<String> parts, int n, String what) {
+        if (n > 0) parts.add(n + " " + what);
     }
 
     /** The line of the moves merged so far (merging must be true). */
@@ -522,6 +639,8 @@ public final class DeviceTest {
         StringBuilder b = new StringBuilder();
         b.append("Pen: Test a device\n");
         for (String h : header) b.append(h).append('\n');
+        b.append("\nSummary:\n");
+        for (String s : summary()) b.append(s).append('\n');
         b.append("\nInput devices:\n");
         if (devices.isEmpty()) b.append("- none\n");
         for (String d : devices) b.append("- ").append(d).append('\n');

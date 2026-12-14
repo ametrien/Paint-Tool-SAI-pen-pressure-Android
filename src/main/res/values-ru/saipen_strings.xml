@@ -689,7 +689,7 @@
     <string name="saipen_devtest_step_eraser">если у пера есть ластик на обратном конце, коснитесь им серой области.</string>
     <string name="saipen_devtest_step_finger">коснитесь серой области пальцем и проведите по ней.</string>
     <string name="saipen_devtest_step_keys">нажмите по очереди каждую клавишу или кнопку, которая не работает (пробел, Ctrl+Z, кнопки контроллера).</string>
-    <string name="saipen_devtest_step_free">всё остальное, что не работает. Затем «Копировать» или «Поделиться».</string>
+    <string name="saipen_devtest_step_free">всё остальное, что не работает. Затем нажмите «Копировать отчёт» и пришлите текст вместе с сообщением о проблеме.</string>
     <string name="saipen_devtest_next">Следующий шаг ›</string>
     <string name="saipen_devtest_nothing">Ничего не появилось</string>
     <string name="saipen_devtest_share">Поделиться</string>
@@ -697,6 +697,14 @@
     <string name="saipen_devtest_pad">Касайтесь, рисуйте и держите перо над этой областью</string>
     <string name="saipen_devtest_devices">Подключённые устройства:</string>
     <string name="saipen_devtest_back">‹ Назад</string>
+    <string name="saipen_devtest_clear">Очистить</string>
+    <string name="saipen_devtest_copy_report">Копировать отчёт</string>
+    <string name="saipen_devtest_eraser_end">ластик</string>
+    <string name="saipen_devtest_finger">палец</string>
+    <string name="saipen_devtest_pen_button">с кнопкой пера</string>
+    <string name="saipen_devtest_in_air">в воздухе</string>
+    <string name="saipen_devtest_button_n">кнопка %1$d</string>
+    <string name="saipen_devtest_log">Что пришло (новое внизу):</string>
     <string name="saipen_devtest_tab_draw">Линия</string>
     <string name="saipen_devtest_tab_hover">Над экраном</string>
     <string name="saipen_devtest_tab_buttons">Кнопки пера</string>

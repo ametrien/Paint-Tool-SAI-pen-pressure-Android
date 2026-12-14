@@ -551,7 +551,7 @@
     <string name="saipen_devtest_step_eraser">如果笔有橡皮擦端，用它接触灰色区域。</string>
     <string name="saipen_devtest_step_finger">用手指在灰色区域点按并滑动。</string>
     <string name="saipen_devtest_step_keys">逐个按下不起作用的按键或按钮（空格、Ctrl+Z、手柄按钮）。</string>
-    <string name="saipen_devtest_step_free">其他任何不起作用的操作。然后点“复制”或“分享”。</string>
+    <string name="saipen_devtest_step_free">其他任何不起作用的操作。然后点“复制报告”，把文字随报告一起发送。</string>
     <string name="saipen_devtest_next">下一步 ›</string>
     <string name="saipen_devtest_nothing">没有任何显示</string>
     <string name="saipen_devtest_share">分享</string>
@@ -559,6 +559,14 @@
     <string name="saipen_devtest_pad">在这里触摸、绘画和悬停</string>
     <string name="saipen_devtest_devices">已连接的设备：</string>
     <string name="saipen_devtest_back">‹ 上一步</string>
+    <string name="saipen_devtest_clear">清除</string>
+    <string name="saipen_devtest_copy_report">复制报告</string>
+    <string name="saipen_devtest_eraser_end">橡皮擦端</string>
+    <string name="saipen_devtest_finger">手指</string>
+    <string name="saipen_devtest_pen_button">按住笔按键</string>
+    <string name="saipen_devtest_in_air">悬停</string>
+    <string name="saipen_devtest_button_n">按键 %1$d</string>
+    <string name="saipen_devtest_log">收到的输入（最新的在下面）：</string>
     <string name="saipen_devtest_tab_draw">画线</string>
     <string name="saipen_devtest_tab_hover">悬停</string>
     <string name="saipen_devtest_tab_buttons">笔按键</string>

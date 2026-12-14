@@ -547,7 +547,7 @@
     <string name="saipen_devtest_step_eraser">ペンに消しゴム側があれば、それで灰色の場所に触れてください。</string>
     <string name="saipen_devtest_step_finger">灰色の場所を指でタップし、なぞってください。</string>
     <string name="saipen_devtest_step_keys">動かないキーやボタンを一つずつ押してください（スペース、Ctrl+Z、コントローラーのボタンなど）。</string>
-    <string name="saipen_devtest_step_free">ほかに動かないものがあれば試してください。そのあと「コピー」か「共有」。</string>
+    <string name="saipen_devtest_step_free">ほかに動かないものがあれば試してください。そのあと「レポートをコピー」を押して、文章を報告に添えて送ってください。</string>
     <string name="saipen_devtest_next">次の手順 ›</string>
     <string name="saipen_devtest_nothing">何も表示されない</string>
     <string name="saipen_devtest_share">共有</string>
@@ -555,6 +555,14 @@
     <string name="saipen_devtest_pad">ここに触れる・描く・ペンを浮かせる</string>
     <string name="saipen_devtest_devices">接続中のデバイス：</string>
     <string name="saipen_devtest_back">‹ 戻る</string>
+    <string name="saipen_devtest_clear">消去</string>
+    <string name="saipen_devtest_copy_report">レポートをコピー</string>
+    <string name="saipen_devtest_eraser_end">消しゴム側</string>
+    <string name="saipen_devtest_finger">指</string>
+    <string name="saipen_devtest_pen_button">ペンのボタンを押しながら</string>
+    <string name="saipen_devtest_in_air">浮かせた状態</string>
+    <string name="saipen_devtest_button_n">ボタン %1$d</string>
+    <string name="saipen_devtest_log">届いた入力（新しいものが下）：</string>
     <string name="saipen_devtest_tab_draw">線</string>
     <string name="saipen_devtest_tab_hover">浮かせる</string>
     <string name="saipen_devtest_tab_buttons">ペンのボタン</string>

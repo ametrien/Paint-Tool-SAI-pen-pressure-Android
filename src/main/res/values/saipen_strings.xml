@@ -579,7 +579,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_devtest_step_eraser">if the pen has an eraser end, touch the grey area with it.</string>
     <string name="saipen_devtest_step_finger">tap and draw on the grey area with a finger.</string>
     <string name="saipen_devtest_step_keys">press each key or button that doesn\'t work, one at a time (Space, Ctrl+Z, a controller\'s buttons).</string>
-    <string name="saipen_devtest_step_free">anything else that doesn\'t work. Then Copy or Share.</string>
+    <string name="saipen_devtest_step_free">anything else that doesn\'t work. Then tap Copy report and send the text with your report.</string>
     <string name="saipen_devtest_next">Next step ›</string>
     <string name="saipen_devtest_nothing">Nothing showed up</string>
     <string name="saipen_devtest_share">Share</string>
@@ -587,6 +587,14 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_devtest_pad">Touch, draw and hover here</string>
     <string name="saipen_devtest_devices">Connected devices:</string>
     <string name="saipen_devtest_back">‹ Back</string>
+    <string name="saipen_devtest_clear">Clear</string>
+    <string name="saipen_devtest_copy_report">Copy report</string>
+    <string name="saipen_devtest_eraser_end">eraser end</string>
+    <string name="saipen_devtest_finger">finger</string>
+    <string name="saipen_devtest_pen_button">pen button held</string>
+    <string name="saipen_devtest_in_air">in the air</string>
+    <string name="saipen_devtest_button_n">button %1$d</string>
+    <string name="saipen_devtest_log">What came in (newest at the bottom):</string>
     <string name="saipen_devtest_tab_draw">Draw</string>
     <string name="saipen_devtest_tab_hover">Hover</string>
     <string name="saipen_devtest_tab_buttons">Pen buttons</string>
