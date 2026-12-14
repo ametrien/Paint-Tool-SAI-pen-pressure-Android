@@ -69,6 +69,20 @@ public class RefStoreTest {
     }
 
     @Test
+    public void theArrowsGoRoundTheEnds() throws Exception {
+        File dir = tmp.newFolder("References");
+        RefStore s = new RefStore(dir);
+        assertNull(s.around(null, 1));
+        File a = put(dir, "a.png", 1_000_000);
+        File b = put(dir, "b.png", 2_000_000);
+        File c = put(dir, "c.png", 3_000_000);
+        assertEquals(a, s.around(c, -1));   /* newest, left: to the oldest */
+        assertEquals(c, s.around(a, 1));    /* oldest, right: to the newest */
+        assertEquals(b, s.around(c, 1));
+        assertEquals(c, s.around(c, 0));
+    }
+
+    @Test
     public void aPastedPictureGetsItsOwnDatedName() throws Exception {
         File dir = tmp.newFolder("References");
         RefStore s = new RefStore(dir);

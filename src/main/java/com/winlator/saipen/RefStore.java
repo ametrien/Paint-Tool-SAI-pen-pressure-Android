@@ -81,6 +81,17 @@ public final class RefStore {
         return j >= 0 && j < l.size() ? l.get(j) : null;
     }
 
+    /** The arrows: one step from `from`, round the ends (past the oldest
+     *  comes the newest again, and the other way); null for an empty folder. */
+    public File around(File from, int by) {
+        List<File> l = pictures();
+        if (l.isEmpty()) return null;
+        int i = from == null ? -1 : l.indexOf(from);
+        if (i < 0) return l.get(0);
+        int n = l.size();
+        return l.get(((i + by) % n + n) % n);
+    }
+
     /** Where `f` is, 1 = newest, and how many there are. */
     public int[] place(File f) {
         List<File> l = pictures();

@@ -49,6 +49,7 @@
 <div class="state" id="state">Loading…</div>
 <div class="tapHint">Tap or drag the body</div>
 <button class="menuBtn" id="menuBtn" aria-label="Menu">☰</button>
+<button class="menuBtn" id="flipBtn" style="left:46px" aria-label="Flip left and right" title="Flip left and right">⇋</button>
 <div class="menu" id="menu">
   <h3>Body</h3><div class="row" id="models"></div>
   <h3>Ready poses</h3><div class="row" id="poses"></div>
@@ -56,6 +57,7 @@
   <div class="row" id="values" style="margin-top:5px"></div>
   <h3>Light</h3><div id="light"></div>
   <h3>View</h3><div class="row" id="views"></div>
+  <h3>Lens</h3><div class="row" id="lens"></div>
   <h3>Part</h3>
   <select id="partList" style="width:100%"></select>
 </div>
@@ -180,6 +182,26 @@ const POSES = {
     spine3: { f: 6 }, neck: { f: -12 }, head: { f: -10 }, upperArm: { u: -70, f: 40 }, forearm: { f: 60 } },
   Kneel: { thigh: { f: 2 }, shin: { f: -92 }, foot: { f: -30 }, thighR: { f: 88, o: 8 }, shinR: { f: -84 },
     upperArm: { u: -72, f: 10 }, forearm: { f: 30 }, upperArmR: { u: -66, f: 28 }, forearmR: { f: 70 }, spine2: { f: 6 } },
+  Run: { thigh: { f: 62 }, shin: { f: -72 }, foot: { f: -8 }, thighR: { f: -28 }, shinR: { f: -84 }, footR: { f: 20 },
+    upperArm: { u: -70, f: -42 }, forearm: { f: 92 }, upperArmR: { u: -70, f: 48 }, forearmR: { f: 96 },
+    spine1: { f: 10 }, spine2: { f: 6 }, spine3: { t: -8 }, hips: { t: 6 }, head: { f: -8 }, _hand: 'Fist' },
+  Jump: { thigh: { f: 72 }, shin: { f: -110 }, foot: { f: 20 }, thighR: { f: 38 }, shinR: { f: -104 }, footR: { f: 24 },
+    upperArm: { u: 62, f: 24 }, forearm: { f: 14 }, upperArmR: { u: 58, f: 30 }, forearmR: { f: 20 },
+    spine2: { f: -6 }, head: { f: -12 }, _hand: 'Open' },
+  Lunge: { thigh: { f: 82, o: 4 }, shin: { f: -84 }, foot: { f: 4 }, thighR: { f: -34, o: 3 }, shinR: { f: -24 }, footR: { f: 26 },
+    upperArm: { u: -70, f: 8 }, forearm: { f: 16 }, upperArmR: { u: -70, f: -6 }, forearmR: { f: 12 }, spine2: { f: 4 } },
+  'Hands on hips': { upperArm: { u: -38, f: -2, t: 95 }, forearm: { f: 105 },
+    thigh: { o: 4 }, thighR: { o: 4 }, spine3: { f: -3 }, head: { f: -4 } },
+  Wave: { upperArm: { u: 5, f: 4, t: -85 }, forearm: { f: 95 }, upperArmR: { u: -72, f: 4 }, forearmR: { f: 14 },
+    head: { s: 6 }, spine3: { s: -3 }, thighR: { f: 6, o: 4 }, shinR: { f: -10 }, _hand: 'Open' },
+  'Look back': { spine1: { t: 10 }, spine2: { t: 16 }, spine3: { t: 16 }, neck: { t: 18 }, head: { t: 24, f: -4 },
+    upperArm: { u: -72, f: -10 }, forearm: { f: 16 }, upperArmR: { u: -68, f: 14 }, forearmR: { f: 22 },
+    thighR: { f: 6 }, shinR: { f: -12 } },
+  Thinking: { upperArm: { u: -62, f: 44 }, forearm: { f: 138 }, hand: { f: -20 }, upperArmR: { u: -70, f: 34 }, forearmR: { f: 94 },
+    head: { f: 10, s: -4 }, spine2: { f: 4 }, thigh: { o: 3 }, thighR: { f: 6, o: 5 }, shinR: { f: -10 } },
+  'Fight stance': { hips: { t: 22 }, spine3: { t: -14 }, head: { t: -18, f: 6 },
+    thigh: { f: 22, o: 8 }, shin: { f: -28 }, thighR: { f: -14, o: 8 }, shinR: { f: -18 }, footR: { f: 10 },
+    upperArm: { u: -50, f: 62 }, forearm: { f: 122 }, upperArmR: { u: -56, f: 46 }, forearmR: { f: 128 }, _hand: 'Fist' },
 };
 
 /* ---------- the scene ---------- */
@@ -209,6 +231,13 @@ const ground = new THREE.Mesh(new THREE.CircleGeometry(2.2, 64), groundPlain);
 ground.rotation.x = -Math.PI / 2;
 ground.receiveShadow = true;
 scene.add(ground);
+/* from under the ground: its edge, so it is clear where the floor is */
+const groundEdge = new THREE.LineLoop(
+  new THREE.BufferGeometry().setFromPoints(Array.from({ length: 96 }, (_, i) =>
+    new THREE.Vector3(Math.cos(i / 96 * Math.PI * 2) * 2.2, 0, Math.sin(i / 96 * Math.PI * 2) * 2.2))),
+  new THREE.LineBasicMaterial({ color: 0x8a8c92 }));
+groundEdge.visible = false;
+scene.add(groundEdge);
 /* a stool, only under a sitting body */
 const stool = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 1, 32), groundPlain);
 stool.castShadow = stool.receiveShadow = true;
@@ -219,7 +248,18 @@ let pending = false;
 function draw() {
   if (pending) return;
   pending = true;
-  requestAnimationFrame(() => { pending = false; renderer.render(scene, camera); });
+  requestAnimationFrame(() => {
+    pending = false;
+    /* under the ground: it stays, faint, so the body shows through it */
+    const below = camera.position.y < 0;
+    for (const m of [groundPlain, groundToon]) {
+      if (m.transparent !== below) { m.transparent = below; m.needsUpdate = true; }
+      m.opacity = below ? 0.4 : 1;
+      m.side = THREE.DoubleSide;
+    }
+    groundEdge.visible = below;
+    renderer.render(scene, camera);
+  });
 }
 new ResizeObserver(() => {
   const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -382,7 +422,7 @@ function setPose(name) {
     p.angles = { ...((right && pose[p.role + 'R']) || pose[p.role] || {}) };
     p.extra.identity();
   }
-  setHand(name === 'T-pose' ? 'Open' : 'Relaxed');
+  setHand(pose._hand || (name === 'T-pose' ? 'Open' : 'Relaxed'));
   refresh();
   showPart();
   for (const b of document.querySelectorAll('#poses .chip')) b.classList.toggle('on', b.textContent === name);
@@ -655,6 +695,45 @@ document.getElementById('mirror').addEventListener('click', () => {
   refresh();
 });
 
+/* the whole picture the other way round (owner, 2026-12-14): every part
+ * swapped with its other side and mirrored, the view and the light too; the
+ * bodies are near enough symmetric for this to look like a flipped picture
+ * while the body stays posable */
+function mirrorQ(p) {
+  const w = p.parentRest.clone().multiply(p.extra).multiply(p.parentRest.clone().invert());
+  w.set(w.x, -w.y, -w.z, w.w);
+  return w;
+}
+function flipAll() {
+  if (!body) return;
+  const was = new Map(body.parts.map(p => [p, { angles: { ...p.angles }, w: mirrorQ(p) }]));
+  for (const p of body.parts) {
+    const src = p.side ? body.parts.find(o => o.role === p.role && o.side === -p.side) || p : p;
+    const from = was.get(src);
+    const a = { ...from.angles };
+    /* a middle part: sideways and twist the other way */
+    if (!p.side) { if (a.s) a.s = -a.s; if (a.t) a.t = -a.t; }
+    p.angles = a;
+    p.extra.copy(p.parentRest.clone().invert().multiply(from.w).multiply(p.parentRest));
+  }
+  camera.position.x = -camera.position.x;
+  controls.target.x = -controls.target.x;
+  controls.update();
+  look.az = -look.az;
+  const turn = document.querySelector('#light input');
+  if (turn) { turn.value = look.az; turn.nextElementSibling.textContent = look.az + '°'; }
+  setLight();
+  flipped = !flipped;
+  document.getElementById('flipBtn').classList.toggle('on', flipped);
+  refresh();
+  showPart();
+}
+let flipped = false;
+window.flipAll = flipAll;
+/* for trying poses from the console */
+window.__pose = { POSES, setPose, camera, controls, get body() { return body; } };
+document.getElementById('flipBtn').addEventListener('click', flipAll);
+
 function chips(id, items, onPick, current) {
   const box = document.getElementById(id), all = [];
   for (const it of items) {
@@ -746,13 +825,32 @@ for (const [key, name, min, max] of [['az', 'Turn', -180, 180], ['el', 'Height',
 }
 setLight();
 
-const VIEWS = { Front: [0, 1.0, 3.9], 'Three quarter': [2.7, 1.1, 2.8], Side: [3.9, 1.0, 0], Back: [0, 1.0, -3.9],
-  'From above': [1.7, 3.4, 2.0], 'From below': [2.0, 0.12, 3.2] };
+/* where the camera stands and what it looks at (default: the middle of the body) */
+const VIEWS = { Front: [0, 1.0, 3.9], 'Three quarter': [2.7, 1.1, 2.8], Side: [3.9, 1.0, 0],
+  'Three quarter back': [2.7, 1.2, -2.8], Back: [0, 1.0, -3.9],
+  'From above': [1.7, 3.4, 2.0], "Bird's eye": [0.05, 5.2, 0.6, 0, 0.5, 0],
+  'From below': [2.0, 0.12, 3.2], "Worm's eye": [0.9, 0.04, 1.7, 0, 1.0, 0], 'Low front': [0, 0.35, 3.4],
+  Face: [0.55, 1.6, 1.15, 0, 1.55, 0], 'Upper body': [1.0, 1.35, 2.0, 0, 1.25, 0], Hands: [1.1, 1.0, 1.6, 0, 0.9, 0],
+  Feet: [1.0, 0.35, 1.5, 0, 0.12, 0] };
 chips('views', Object.keys(VIEWS), k => {
-  camera.position.set(...VIEWS[k]);
-  controls.target.set(0, 0.85, 0);
+  const v = VIEWS[k], f = flipped ? -1 : 1;
+  controls.target.set((v[3] || 0) * f, v.length > 3 ? v[4] : 0.85, v[5] || 0);
+  camera.position.set(v[0] * f, v[1], v[2]);
+  /* the same framing whatever the lens */
+  const k0 = Math.tan(THREE.MathUtils.degToRad(30) / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
+  camera.position.sub(controls.target).multiplyScalar(k0).add(controls.target);
   controls.update();
 });
+/* the lens: wide shows strong perspective, long nearly none (camera moves to keep the framing) */
+const LENSES = { Wide: 55, Normal: 30, Long: 14 };
+chips('lens', Object.keys(LENSES), k => {
+  const fov = LENSES[k];
+  const scale = Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / Math.tan(THREE.MathUtils.degToRad(fov) / 2);
+  camera.position.sub(controls.target).multiplyScalar(scale).add(controls.target);
+  camera.fov = fov;
+  camera.updateProjectionMatrix();
+  controls.update();
+}, 'Normal');
 
 load(MODELS[0]);
 

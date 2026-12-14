@@ -416,14 +416,16 @@ public final class ReferencePanel {
         e.apply();
     }
 
-    /** One picture older (+1, the right arrow) or newer (-1, the left one). */
+    /** One picture older (+1, the right arrow) or newer (-1, the left one),
+     *  round the ends. */
     private static void stepBy(int by) {
         final RefStore st = store;
         final File from = shownFile;
         if (st == null) return;
         worker.execute(() -> {
-            File to = st.step(from, by);
-            if (to != null) ui.post(() -> showFile(to));
+            /* round the ends: from the first straight to the last (owner, 2026-12-14) */
+            File to = st.around(from, by);
+            if (to != null && !to.equals(from)) ui.post(() -> showFile(to));
         });
     }
 
@@ -445,8 +447,8 @@ public final class ReferencePanel {
                 boolean many = at[1] > 1;
                 counter.setText(at[0] > 0 ? at[0] + " / " + at[1] : "");
                 counter.setVisibility(many && at[0] > 0 ? View.VISIBLE : View.GONE);
-                prevArrow.setVisibility(many && at[0] > 1 ? View.VISIBLE : View.INVISIBLE);
-                nextArrow.setVisibility(many && (at[0] == 0 || at[0] < at[1]) ? View.VISIBLE : View.INVISIBLE);
+                prevArrow.setVisibility(many ? View.VISIBLE : View.INVISIBLE);
+                nextArrow.setVisibility(many ? View.VISIBLE : View.INVISIBLE);
             });
         });
     }
@@ -785,7 +787,11 @@ public final class ReferencePanel {
             if (look.values > 0) changeLook(look.withValues(0).withGrey(false));
             else changeLook(look.withGrey(!look.grey));
         });
-        View.OnClickListener flipIt = v -> changeLook(look.withFlip(!look.flip));
+        /* in 3D the body itself is turned the other way round (the page's ⇋) */
+        View.OnClickListener flipIt = v -> {
+            if (mode3d && body3d != null) body3d.evaluateJavascript("window.flipAll && flipAll()", null);
+            else changeLook(look.withFlip(!look.flip));
+        };
         flip.setOnClickListener(flipIt);
         flipTop.setOnClickListener(flipIt);
         fit.setOnClickListener(v -> image.fitAgain());
@@ -862,7 +868,7 @@ public final class ReferencePanel {
             if (isShown()) loadCurrent();
         }
         if (titleView != null) titleView.setText(on ? R.string.saipen_ref_3d_title : R.string.saipen_ref_title);
-        if (flipTopView != null) flipTopView.setVisibility(on ? View.GONE : View.VISIBLE);
+        if (flipTopView != null) flipTopView.setTextColor(on ? TEXT_DIM : (look.flip ? FloatingKeys.COLORS_LIT[0] : TEXT_DIM));
         if (toolsButtonView != null) toolsButtonView.setVisibility(on ? View.GONE : View.VISIBLE);
         if (button3d != null) button3d.setTextColor(on ? FloatingKeys.COLORS_LIT[0] : TEXT_DIM);
         showPlace();
