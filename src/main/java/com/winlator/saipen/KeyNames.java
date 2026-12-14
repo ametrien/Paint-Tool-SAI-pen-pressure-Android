@@ -38,7 +38,7 @@ public final class KeyNames {
      *  not), Shortcut.EXIT_SAI, Shortcut.BRING_BACK; null for the keyboard,
      *  which has no name. */
     public static String keyOf(Shortcut s) {
-        if (s == null || s.keyboard) return null;
+        if (s == null || s.keyboard || s.reference) return null;
         if (s.exitSai) return Shortcut.EXIT_SAI;
         if (s.bringBack) return Shortcut.BRING_BACK;
         return s.label();

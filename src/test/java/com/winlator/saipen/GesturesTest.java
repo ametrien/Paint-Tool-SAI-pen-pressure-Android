@@ -301,4 +301,14 @@ public class GesturesTest {
         assertEquals(Gestures.Type.PEN_PANEL, a("pen_panel").type);
         assertEquals(Gestures.PEN_NOTHING, Gestures.penTouch(a("pen_panel")));
     }
+
+    @Test
+    public void theReferenceIsAChoiceWhereverThePenPanelIs() {
+        for (Gestures.Input in : Gestures.Input.values()) {
+            assertEquals(in.id, Gestures.choices(in).contains(Gestures.Type.PEN_PANEL),
+                Gestures.choices(in).contains(Gestures.Type.REFERENCE));
+        }
+        assertEquals("reference", a("reference").toString());
+        assertEquals(Gestures.Type.REFERENCE, a("reference").type);
+    }
 }

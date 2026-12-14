@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saipen_keys_reference">資料</string>
+    <string name="saipen_keys_reference_long">資料: 参考画像</string>
+    <string name="saipen_keys_add_reference">+ 資料: 参考画像のウィンドウ（表示／非表示）</string>
+    <string name="saipen_action_reference">参考画像を表示／非表示</string>
+    <string name="saipen_ref_title">参考画像</string>
+    <string name="saipen_ref_empty">画像をコピーして「貼り付け」（または Ctrl+V）、ほかのアプリからここへドロップ、または「開く」をタップ。</string>
+    <string name="saipen_ref_loading">画像を開いています…</string>
+    <string name="saipen_ref_paste">貼り付け</string>
+    <string name="saipen_ref_open">開く…</string>
+    <string name="saipen_ref_recent">最近</string>
+    <string name="saipen_ref_grey">白黒</string>
+    <string name="saipen_ref_flip">左右反転</string>
+    <string name="saipen_ref_fit">全体</string>
+    <string name="saipen_ref_blur">ぼかし</string>
+    <string name="saipen_ref_values">明暗</string>
+    <string name="saipen_ref_off">オフ</string>
+    <string name="saipen_ref_tones">%d 段階</string>
+    <string name="saipen_ref_tools">ツール</string>
+    <string name="saipen_ref_close">閉じる</string>
+    <string name="saipen_ref_no_picture">クリップボードに画像がありません。ギャラリーやブラウザの「コピー」で先にコピーしてください。</string>
+    <string name="saipen_ref_cant_read">この画像は開けませんでした。</string>
+    <string name="saipen_ref_remove_q">この画像を「最近」から消しますか？</string>
+    <string name="saipen_ref_remove">消す</string>
+</resources>
