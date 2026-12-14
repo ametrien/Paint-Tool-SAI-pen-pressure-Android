@@ -48,7 +48,10 @@ open source.
 >
 > - Samsung DeX, external screens and monitors, and screen mirroring
 > - external pen tablets and pen displays (by USB or Bluetooth)
-> - TourBox: it is not supported
+> - left-hand devices (shortcut remotes, keypads, game controllers): only the **8BitDo Micro** is
+>   supported, because a friend could test it. All its buttons work except the Star button, which
+>   doesn't work due to 8BitDo Micro limitations on Android. Others, such as TourBox, are not
+>   supported: I don't have any to test, and I don't plan to add them.
 > - Android on an Intel or AMD (x86) processor, such as a PC with Android-x86 or Googlebook OS, or
 >   an Android emulator on a PC. There is no x86 support for now: maybe there will be one day,
 >   maybe not. Virtually every Android device today has an ARM processor.
