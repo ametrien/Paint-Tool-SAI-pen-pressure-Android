@@ -259,11 +259,10 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
             invalidate();
         }
 
-        /** A pen with a side button held draws purple (button 1) or teal
-         *  (button 2): which button came shows. */
+        /** A pen with a side button held draws purple: the button shows. */
         private int color(int tool, int buttons) {
-            if (tool == MotionEvent.TOOL_TYPE_STYLUS && PenInput.secondButtonIn(buttons)) return 0xFF4FD1C5;
-            if (tool == MotionEvent.TOOL_TYPE_STYLUS && PenInput.sideButtonIn(buttons)) return 0xFFC58AF9;
+            if (tool == MotionEvent.TOOL_TYPE_STYLUS
+                && (PenInput.sideButtonIn(buttons) || PenInput.secondButtonIn(buttons))) return 0xFFC58AF9;
             switch (tool) {
                 case MotionEvent.TOOL_TYPE_STYLUS: return 0xFF6EA8FE;
                 case MotionEvent.TOOL_TYPE_ERASER: return 0xFFFF6B6B;
@@ -459,16 +458,15 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
 
     private static CharSequence legendText(Context c) {
         android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
-        int[] colors = {0xFF6EA8FE, 0xFFC58AF9, 0xFF4FD1C5, 0xFFFF6B6B, 0xFFB0B8C0, 0xFFFFC857};
-        String[] names = {c.getString(R.string.saipen_devtest_kind_pen), c.getString(R.string.saipen_devtest_button_n, 1),
-            c.getString(R.string.saipen_devtest_button_n, 2), c.getString(R.string.saipen_devtest_eraser_end),
-            c.getString(R.string.saipen_devtest_finger), c.getString(R.string.saipen_devtest_kind_mouse)};
+        int[] colors = {0xFF6EA8FE, 0xFFC58AF9, 0xFFFF6B6B, 0xFFB0B8C0, 0xFFFFC857};
+        int[] names = {R.string.saipen_devtest_kind_pen, R.string.saipen_devtest_pen_button, R.string.saipen_devtest_eraser_end,
+            R.string.saipen_devtest_finger, R.string.saipen_devtest_kind_mouse};
         for (int i = 0; i < colors.length; i++) {
             if (i > 0) b.append("   ");
             int at = b.length();
             b.append("\u25cf ");
             b.setSpan(new android.text.style.ForegroundColorSpan(colors[i]), at, b.length(), 0);
-            b.append(names[i]);
+            b.append(c.getString(names[i]));
         }
         return b;
     }

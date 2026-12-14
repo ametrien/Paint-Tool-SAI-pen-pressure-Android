@@ -701,6 +701,7 @@
     <string name="saipen_devtest_copy_report">Копировать отчёт</string>
     <string name="saipen_devtest_eraser_end">ластик</string>
     <string name="saipen_devtest_finger">палец</string>
+    <string name="saipen_devtest_pen_button">с кнопкой пера</string>
     <string name="saipen_devtest_in_air">в воздухе</string>
     <string name="saipen_devtest_button_n">кнопка %1$d</string>
     <string name="saipen_devtest_log">Что пришло (новое внизу):</string>

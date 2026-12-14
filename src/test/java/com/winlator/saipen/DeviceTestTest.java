@@ -443,9 +443,6 @@ public class DeviceTestTest {
         DeviceTest.Motion b = touch(20, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_DOWN, 0.3f);
         b.buttons = DeviceTest.BUTTON_STYLUS_PRIMARY;
         t.motion(b);
-        DeviceTest.Motion b2 = touch(25, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_DOWN, 0.3f);
-        b2.buttons = DeviceTest.BUTTON_STYLUS_SECONDARY;
-        t.motion(b2);
         DeviceTest.Motion air = touch(30, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_HOVER_MOVE, 0f);
         air.touch = false;
         t.motion(air);
@@ -463,7 +460,7 @@ public class DeviceTestTest {
         assertTrue(s.toString(), s.contains("! \"Nothing showed up\" was pressed 1 time."));
         assertTrue(s.toString(), s.contains("step 1 (draw a line with the pen): 3 pen touches, pressure 0.10 to 0.60"));
         assertTrue(s.toString(), s.contains("step 3 (press the pen's buttons, in the air and while touching): "
-            + "1 pen touches with button 1 held, 1 pen touches with button 2 held, pressure 0.30 to 0.30, 1 pen in the air"));
+            + "1 pen touches with a button held, pressure 0.30 to 0.30, 1 pen in the air"));
         assertTrue(s.toString(), s.contains("step 6 (press each key or button, one at a time): 1 keys to SAI, 1 NOTHING showed up"));
         assertTrue(s.toString(), s.get(s.size() - 1).startsWith("not done: 2 hold"));
         assertFalse(s.toString(), s.toString().contains("No pen in the air"));

@@ -563,6 +563,7 @@
     <string name="saipen_devtest_copy_report">复制报告</string>
     <string name="saipen_devtest_eraser_end">橡皮擦端</string>
     <string name="saipen_devtest_finger">手指</string>
+    <string name="saipen_devtest_pen_button">按住笔按键</string>
     <string name="saipen_devtest_in_air">悬停</string>
     <string name="saipen_devtest_button_n">按键 %1$d</string>
     <string name="saipen_devtest_log">收到的输入（最新的在下面）：</string>

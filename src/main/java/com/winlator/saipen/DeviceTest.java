@@ -364,11 +364,11 @@ public final class DeviceTest {
      *  off like the lines are). */
     static final class Tally {
         boolean visited;
-        int pen, penButton1, penButton2, eraser, finger, mouse, penAir, mouseAir, controller, keysToSai, keysOther, other, nothing;
+        int pen, penButton, eraser, finger, mouse, penAir, mouseAir, controller, keysToSai, keysOther, other, nothing;
         float minPressure = Float.MAX_VALUE, maxPressure = -1f;
 
         boolean empty() {
-            return pen + penButton1 + penButton2 + eraser + finger + mouse + penAir + mouseAir + controller + keysToSai + keysOther + other + nothing == 0;
+            return pen + penButton + eraser + finger + mouse + penAir + mouseAir + controller + keysToSai + keysOther + other + nothing == 0;
         }
     }
 
@@ -518,10 +518,7 @@ public final class DeviceTest {
             return;
         }
         if (m.toolType == TOOL_STYLUS) {
-            /* a pen may have two side buttons: counted apart, so one that
-             * never comes is seen (both held counts as the second) */
-            if (PenInput.secondButtonIn(m.buttons)) t.penButton2++;
-            else if (PenInput.sideButtonIn(m.buttons)) t.penButton1++;
+            if (PenInput.sideButtonIn(m.buttons) || PenInput.secondButtonIn(m.buttons)) t.penButton++;
             else t.pen++;
         } else if (m.toolType == TOOL_ERASER) t.eraser++;
         else if (m.toolType == TOOL_MOUSE || mouseSource) t.mouse++;
@@ -542,7 +539,7 @@ public final class DeviceTest {
         int penTouches = 0, fingerTouches = 0, penAir = 0, nothing = 0;
         float minP = Float.MAX_VALUE, maxP = -1f;
         for (Tally t : tallies) {
-            penTouches += t.pen + t.penButton1 + t.penButton2 + t.eraser;
+            penTouches += t.pen + t.penButton + t.eraser;
             fingerTouches += t.finger;
             penAir += t.penAir;
             nothing += t.nothing;
@@ -577,8 +574,7 @@ public final class DeviceTest {
         if (t.empty()) return "nothing came in";
         List<String> parts = new ArrayList<>();
         part(parts, t.pen, "pen touches");
-        part(parts, t.penButton1, "pen touches with button 1 held");
-        part(parts, t.penButton2, "pen touches with button 2 held");
+        part(parts, t.penButton, "pen touches with a button held");
         part(parts, t.eraser, "eraser-end touches");
         if (t.maxPressure >= 0f) parts.add(String.format(Locale.ROOT, "pressure %.2f to %.2f", t.minPressure, t.maxPressure));
         part(parts, t.penAir, "pen in the air");
