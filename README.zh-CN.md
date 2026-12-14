@@ -1528,13 +1528,15 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（慢速线条会抖动，原因是平板自带的笔，不是 SAI）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX（还没有关于笔的反馈）
-- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 FE+（部分键盘按键不灵）, Galaxy Tab S10+, Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad（在 SAI 里触控笔没有反应）
 
 在这 29 个型号中（下表按厂商排序），SAI 能在 27 个上带笔压绘画。XP-Pen Magic Drawing Pad 上触控笔在 SAI 里暂时没有反应；NEC LAVIE Tab EX 的反馈说 SAI 能运行，但还没有提到笔。
+
+**键盘：** Itbit（部分按键不灵：空格键没反应，Ctrl+Z / Ctrl+Y 有时要按几次才生效），搭配 Galaxy Tab S10 FE+。
 
 | 设备和笔 | Android | SAI 版本 | 结果 | 反馈 |
 |---|---|---|---|---|

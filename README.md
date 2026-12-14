@@ -1675,13 +1675,15 @@ I make and test Pen on two devices of my own, both with Samsung's own S Pen: a *
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11 (slow lines wobble because of the tablet's own pen, not SAI)
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX (the pen not reported yet)
-- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 FE+ (some keyboard keys unreliable), Galaxy Tab S10+, Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad (the pen does nothing in SAI)
 
 Of these 29 models (sorted by company below), SAI draws with pressure on 27. On the XP-Pen Magic Drawing Pad the pen does nothing in SAI so far, and the NEC LAVIE Tab EX report says SAI runs but not yet how the pen does.
+
+**Keyboards:** Itbit (some keys unreliable: the space bar does nothing, Ctrl+Z / Ctrl+Y sometimes take a few presses), with a Galaxy Tab S10 FE+.
 
 And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-it-but-it-works)).
 

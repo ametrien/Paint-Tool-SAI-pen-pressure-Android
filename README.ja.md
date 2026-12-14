@@ -1600,13 +1600,15 @@ Pen は、純正の S Pen が付いた自分の端末2台、**Galaxy Tab S6 Lite
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（ゆっくり引いた線が揺れるのは SAI ではなく、タブレット自体のペンが原因です）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX（ペンについてはまだ報告がありません）
-- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 FE+（キーボードの一部のキーが効きにくい）, Galaxy Tab S10+, Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad（SAI の中でペンが反応しません）
 
 この 29 機種のうち（下の表はメーカー順です）、27 機種で SAI が筆圧付きで描けます。XP-Pen Magic Drawing Pad ではまだ SAI の中でペンが反応せず、NEC LAVIE Tab EX は SAI が動くという報告で、ペンについてはまだ報告がありません。
+
+**キーボード：** Itbit（一部のキーが効きにくい：スペースキーが効かず、Ctrl+Z / Ctrl+Y は何度か押さないと効かないことがあります）、Galaxy Tab S10 FE+ で使用。
 
 | 端末とペン | Android | SAI のビルド | 結果 | 報告 |
 |---|---|---|---|---|

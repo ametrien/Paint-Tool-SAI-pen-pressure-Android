@@ -1674,13 +1674,15 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11 (медленные линии дрожат из-за собственного пера планшета, а не из-за SAI)
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX (про перо пока не сообщали)
-- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 FE+ (некоторые клавиши клавиатуры срабатывают ненадёжно), Galaxy Tab S10+, Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad (в SAI перо ничего не делает)
 
 Из этих 29 моделей (ниже по производителям) SAI рисует с нажимом на 27. На XP-Pen Magic Drawing Pad перо в SAI пока ничего не делает, а в отзыве про NEC LAVIE Tab EX сказано, что SAI работает, но про перо пока ничего нет.
+
+**Клавиатуры:** Itbit (некоторые клавиши срабатывают ненадёжно: пробел ничего не делает, Ctrl+Z / Ctrl+Y иногда срабатывают только с нескольких нажатий), с Galaxy Tab S10 FE+.
 
 | Устройство и перо | Android | Сборка SAI | Результат | Отзывы |
 |---|---|---|---|---|
