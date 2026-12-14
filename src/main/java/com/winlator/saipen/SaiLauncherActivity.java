@@ -334,6 +334,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             .setPositiveButton(android.R.string.ok, null).show());
         findViewById(R.id.SaiPenCheatSheet).setOnClickListener(v -> CheatSheetDialog.show(this, prefs));
         findViewById(R.id.SaiPenReport).setOnClickListener(v -> showBugReport());
+        findViewById(R.id.SaiPenDeviceTest).setOnClickListener(v -> showDeviceTest());
         findViewById(R.id.SaiPenSettings).setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)));
 
         TextView tvVersion = findViewById(R.id.SaiPenVersion);
@@ -828,6 +829,21 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private boolean backgroundUnrestricted() {
         android.os.PowerManager pm = (android.os.PowerManager) getSystemService(POWER_SERVICE);
         return pm == null || pm.isIgnoringBatteryOptimizations(getPackageName());
+    }
+
+    /** Test a device: what a pen, tablet, keyboard or controller sends,
+     *  headed by which Pen and which device (as Report a problem says it). */
+    private void showDeviceTest() {
+        java.util.List<String> header = new java.util.ArrayList<>();
+        String versionName = "?";
+        try {
+            versionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception ignored) {
+        }
+        header.add("Pen " + versionName + " (" + SaiEndedNotice.versionCode(this) + ")");
+        header.add("Device: " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL);
+        header.add("Android " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")");
+        new DeviceTestDialog(this, header).show();
     }
 
     /** The report, to read before copying it: nothing is sent anywhere. */

@@ -67,6 +67,45 @@ public class PenInputTest {
         assertFalse(PenInput.isPenTool(PenInput.TOOL_TYPE_MOUSE));
     }
 
+    /* The copies of Android's numbers are Android's numbers: these are
+     * compile-time constants of android.jar, so no Android is needed to run. */
+    @Test
+    public void theCopiedToolTypesAndButtonBitsAreAndroids() {
+        assertEquals(android.view.MotionEvent.TOOL_TYPE_FINGER, PenInput.TOOL_TYPE_FINGER);
+        assertEquals(android.view.MotionEvent.TOOL_TYPE_STYLUS, PenInput.TOOL_TYPE_STYLUS);
+        assertEquals(android.view.MotionEvent.TOOL_TYPE_MOUSE, PenInput.TOOL_TYPE_MOUSE);
+        assertEquals(android.view.MotionEvent.TOOL_TYPE_ERASER, PenInput.TOOL_TYPE_ERASER);
+        assertEquals(android.view.MotionEvent.BUTTON_SECONDARY, PenInput.MOTION_BUTTON_SECONDARY);
+        assertEquals(android.view.MotionEvent.BUTTON_TERTIARY, PenInput.MOTION_BUTTON_TERTIARY);
+        assertEquals(android.view.MotionEvent.BUTTON_STYLUS_PRIMARY, PenInput.MOTION_BUTTON_STYLUS_PRIMARY);
+        assertEquals(android.view.MotionEvent.BUTTON_STYLUS_SECONDARY, PenInput.MOTION_BUTTON_STYLUS_SECONDARY);
+    }
+
+    @Test
+    public void onlyTheEraserEndIsTheEraser() {
+        assertTrue(PenInput.isEraserTool(PenInput.TOOL_TYPE_ERASER));
+        assertFalse(PenInput.isEraserTool(PenInput.TOOL_TYPE_STYLUS));
+        assertFalse(PenInput.isEraserTool(PenInput.TOOL_TYPE_FINGER));
+        assertFalse(PenInput.isEraserTool(PenInput.TOOL_TYPE_MOUSE));
+    }
+
+    @Test
+    public void theSideButtonsAreReadFromTheButtonState() {
+        assertFalse(PenInput.sideButtonIn(0));
+        assertFalse(PenInput.secondButtonIn(0));
+        /* the S Pen's button, and the right button some pens send instead */
+        assertTrue(PenInput.sideButtonIn(PenInput.MOTION_BUTTON_STYLUS_PRIMARY));
+        assertTrue(PenInput.sideButtonIn(PenInput.MOTION_BUTTON_SECONDARY));
+        assertFalse(PenInput.secondButtonIn(PenInput.MOTION_BUTTON_STYLUS_PRIMARY));
+        /* a second button, by Android's name or as a middle button */
+        assertTrue(PenInput.secondButtonIn(PenInput.MOTION_BUTTON_STYLUS_SECONDARY));
+        assertTrue(PenInput.secondButtonIn(PenInput.MOTION_BUTTON_TERTIARY));
+        assertFalse(PenInput.sideButtonIn(PenInput.MOTION_BUTTON_STYLUS_SECONDARY));
+        /* a plain left button (a pen some driver calls a mouse) is neither */
+        assertFalse(PenInput.sideButtonIn(1));
+        assertFalse(PenInput.secondButtonIn(1));
+    }
+
     /** An S Pen: it hovers at the point before it touches there. */
     private void hoverAt(float x, float y, long t) {
         pen.onHover(PenInput.ACTION_HOVER_MOVE, ev(false, pt(x, y, 0f, t)));
