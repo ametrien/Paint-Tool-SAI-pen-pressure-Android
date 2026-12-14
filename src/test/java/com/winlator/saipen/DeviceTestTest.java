@@ -366,14 +366,56 @@ public class DeviceTestTest {
     @Test
     public void devicesAreDescribedWithoutIds() {
         String d = DeviceTest.describeDevice("XPPen Pen", 0x28bd, 0x0914,
-            DeviceTest.SOURCE_TOUCHSCREEN | DeviceTest.SOURCE_STYLUS, 0, false, false,
+            DeviceTest.SOURCE_TOUCHSCREEN | DeviceTest.SOURCE_STYLUS, 0, DeviceTest.Connection.PLUGGED_IN, false,
             Arrays.asList(DeviceTest.axis("PRESSURE", 0f, 1f), DeviceTest.axis("X", 0f, 2159f)));
-        assertEquals("XPPen Pen [28bd:0914]: stylus+touchscreen, no keys, axes: pressure 0..1, x 0..2159", d);
+        assertEquals("XPPen Pen [28bd:0914], plugged in or wireless, seen as pen + touchscreen: stylus+touchscreen, no keys, axes: pressure 0..1, x 0..2159", d);
         String k = DeviceTest.describeDevice("8BitDo Micro", 0x2dc8, 0x9020,
-            DeviceTest.SOURCE_KEYBOARD | DeviceTest.SOURCE_GAMEPAD, KeyboardKeys.KEYBOARD_TYPE_NON_ALPHABETIC, false, true,
-            Collections.emptyList());
-        assertEquals("8BitDo Micro [2dc8:9020]: keyboard+gamepad, keys, no letters, Pen takes it for a controller", k);
+            DeviceTest.SOURCE_KEYBOARD | DeviceTest.SOURCE_GAMEPAD, KeyboardKeys.KEYBOARD_TYPE_NON_ALPHABETIC,
+            DeviceTest.Connection.BLUETOOTH, true, Collections.emptyList());
+        assertEquals("8BitDo Micro [2dc8:9020], Bluetooth, seen as controller: keyboard+gamepad, keys, no letters, Pen takes it for a controller", k);
         assertEquals("tilt 0..1.57", DeviceTest.axis("TILT", 0f, 1.5708f));
+    }
+
+    @Test
+    public void connections() {
+        assertEquals(DeviceTest.Connection.VIRTUAL, DeviceTest.connection(true, true, true));
+        assertEquals(DeviceTest.Connection.BLUETOOTH, DeviceTest.connection(false, true, true));
+        assertEquals(DeviceTest.Connection.PLUGGED_IN, DeviceTest.connection(false, true, false));
+        assertEquals(DeviceTest.Connection.BUILT_IN, DeviceTest.connection(false, false, false));
+    }
+
+    @Test
+    public void kindsInPlainWords() {
+        /* the S Pen (sec_e-pen on a Tab S6 Lite): pen + touchscreen, its button keys not listed */
+        assertEquals(Arrays.asList(DeviceTest.Kind.PEN, DeviceTest.Kind.TOUCHSCREEN),
+            DeviceTest.kinds(DeviceTest.SOURCE_STYLUS | DeviceTest.SOURCE_TOUCHSCREEN | DeviceTest.SOURCE_KEYBOARD,
+                KeyboardKeys.KEYBOARD_TYPE_NON_ALPHABETIC, false));
+        assertEquals(Arrays.asList(DeviceTest.Kind.KEYBOARD),
+            DeviceTest.kinds(DeviceTest.SOURCE_KEYBOARD, KeyboardKeys.KEYBOARD_TYPE_ALPHABETIC, false));
+        /* a typing keyboard Android also calls a gamepad (issue #5) */
+        assertEquals(Arrays.asList(DeviceTest.Kind.KEYBOARD, DeviceTest.Kind.CONTROLLER),
+            DeviceTest.kinds(DeviceTest.SOURCE_KEYBOARD | DeviceTest.SOURCE_GAMEPAD, KeyboardKeys.KEYBOARD_TYPE_ALPHABETIC, true));
+        assertEquals(Arrays.asList(DeviceTest.Kind.MOUSE), DeviceTest.kinds(DeviceTest.SOURCE_MOUSE, 0, false));
+        assertEquals(Arrays.asList(DeviceTest.Kind.TOUCHPAD), DeviceTest.kinds(DeviceTest.SOURCE_TOUCHPAD, 0, false));
+        /* the volume keys */
+        assertEquals(Arrays.asList(DeviceTest.Kind.BUTTONS),
+            DeviceTest.kinds(DeviceTest.SOURCE_KEYBOARD, KeyboardKeys.KEYBOARD_TYPE_NON_ALPHABETIC, false));
+        assertTrue(DeviceTest.kinds(0x80000000, 0, false).isEmpty());
+    }
+
+    @Test
+    public void stepsCanGoBackAndJump() {
+        DeviceTest t = new DeviceTest();
+        t.start();
+        assertFalse(t.previousStep());
+        assertTrue(t.goTo(DeviceTest.Step.KEYS));
+        assertFalse(t.goTo(DeviceTest.Step.KEYS));
+        assertTrue(t.previousStep());
+        assertEquals(DeviceTest.Step.FINGER, t.step());
+        List<String> l = t.lines();
+        assertEquals(3, l.size());
+        assertTrue(l.get(1), l.get(1).startsWith("== step 6 of 7"));
+        assertTrue(l.get(2), l.get(2).startsWith("== step 5 of 7"));
     }
 
     @Test

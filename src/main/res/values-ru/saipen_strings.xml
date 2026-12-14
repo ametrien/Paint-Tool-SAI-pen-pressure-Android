@@ -690,12 +690,40 @@
     <string name="saipen_devtest_step_finger">коснитесь серой области пальцем и проведите по ней.</string>
     <string name="saipen_devtest_step_keys">нажмите по очереди каждую клавишу или кнопку, которая не работает (пробел, Ctrl+Z, кнопки контроллера).</string>
     <string name="saipen_devtest_step_free">всё остальное, что не работает. Затем «Копировать» или «Поделиться».</string>
-    <string name="saipen_devtest_next">Следующий шаг</string>
+    <string name="saipen_devtest_next">Следующий шаг ›</string>
     <string name="saipen_devtest_nothing">Ничего не появилось</string>
     <string name="saipen_devtest_share">Поделиться</string>
     <string name="saipen_devtest_close">Закрыть</string>
     <string name="saipen_devtest_pad">Касайтесь, рисуйте и держите перо над этой областью</string>
     <string name="saipen_devtest_devices">Подключённые устройства:</string>
+    <string name="saipen_devtest_back">‹ Назад</string>
+    <string name="saipen_devtest_tab_draw">Линия</string>
+    <string name="saipen_devtest_tab_hover">Над экраном</string>
+    <string name="saipen_devtest_tab_buttons">Кнопки пера</string>
+    <string name="saipen_devtest_tab_eraser">Ластик</string>
+    <string name="saipen_devtest_tab_finger">Палец</string>
+    <string name="saipen_devtest_tab_keys">Клавиши</string>
+    <string name="saipen_devtest_tab_free">Другое</string>
+    <string name="saipen_devtest_conn_bluetooth">Bluetooth</string>
+    <string name="saipen_devtest_conn_plugged">Подключено или беспроводное</string>
+    <string name="saipen_devtest_conn_builtin">Встроено в планшет</string>
+    <string name="saipen_devtest_conn_virtual">Виртуальное</string>
+    <string name="saipen_devtest_kind_pen">перо</string>
+    <string name="saipen_devtest_kind_touchscreen">сенсорный экран</string>
+    <string name="saipen_devtest_kind_mouse">мышь</string>
+    <string name="saipen_devtest_kind_touchpad">тачпад</string>
+    <string name="saipen_devtest_kind_keyboard">клавиатура</string>
+    <string name="saipen_devtest_kind_controller">контроллер</string>
+    <string name="saipen_devtest_kind_buttons">кнопки</string>
+    <string name="saipen_devtest_seen_as">видится как: %1$s</string>
+    <string name="saipen_devtest_pressure_yes">нажим: есть</string>
+    <string name="saipen_devtest_pressure_no">нажим: нет</string>
+    <plurals name="saipen_devtest_hidden">
+        <item quantity="one">ещё %d встроенное (датчики, кнопки громкости): есть в скопированном тексте</item>
+        <item quantity="few">ещё %d встроенных (датчики, кнопки громкости): есть в скопированном тексте</item>
+        <item quantity="many">ещё %d встроенных (датчики, кнопки громкости): есть в скопированном тексте</item>
+        <item quantity="other">ещё %d встроенных (датчики, кнопки громкости): есть в скопированном тексте</item>
+    </plurals>
 
     <!-- страница «Язык»: три строки, каждая открывает короткий список (AppLanguage, SaiLanguage, FontLink) -->
     <string name="saipen_lang_app_title">Pen</string>

@@ -43,14 +43,23 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         R.string.saipen_devtest_step_draw, R.string.saipen_devtest_step_hover, R.string.saipen_devtest_step_buttons,
         R.string.saipen_devtest_step_eraser, R.string.saipen_devtest_step_finger, R.string.saipen_devtest_step_keys,
         R.string.saipen_devtest_step_free};
+    private static final int[] STEP_TAB = {
+        R.string.saipen_devtest_tab_draw, R.string.saipen_devtest_tab_hover, R.string.saipen_devtest_tab_buttons,
+        R.string.saipen_devtest_tab_eraser, R.string.saipen_devtest_tab_finger, R.string.saipen_devtest_tab_keys,
+        R.string.saipen_devtest_tab_free};
+    private static final int ACCENT = 0xFF2B8CE6;
 
     private final DeviceTest test = new DeviceTest();
     private final long opened = SystemClock.uptimeMillis();
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final List<String> header;
     private InputManager inputManager;
-    private TextView stepView, devicesView, logView, nextButton;
+    private TextView stepView, devicesView, logView, nextButton, backButton;
+    private final TextView[] tabs = new TextView[DeviceTest.Step.values().length];
+    /* the steps seen and left: their tabs get a tick */
+    private final boolean[] visited = new boolean[DeviceTest.Step.values().length];
     private ScrollView logScroll;
+    private Pad touchPad;
     private boolean refreshPosted = false;
 
     /** header: the lines that say which Pen this is (version and device). */
@@ -76,17 +85,53 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         root.addView(title);
         TextView intro = text(c, R.string.saipen_devtest_intro, 13, 0xFF9AA3AD);
         root.addView(intro);
-        stepView = text(c, 0, 16, 0xFF6EA8FE);
-        stepView.setPadding(0, pad / 2, 0, pad / 2);
-        root.addView(stepView);
+        /* the steps as tabs: tap one to go there */
+        LinearLayout tabRow = new LinearLayout(c);
+        tabRow.setOrientation(LinearLayout.HORIZONTAL);
+        for (DeviceTest.Step s : DeviceTest.Step.values()) {
+            TextView tab = text(c, 0, 14, 0xFFFFFFFF);
+            tab.setPadding((int) (12 * dp), (int) (8 * dp), (int) (12 * dp), (int) (8 * dp));
+            tab.setFocusable(false);
+            tab.setOnClickListener(v -> moveTo(s));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = (int) (6 * dp);
+            tabRow.addView(tab, lp);
+            tabs[s.ordinal()] = tab;
+        }
+        android.widget.HorizontalScrollView tabScroll = new android.widget.HorizontalScrollView(c);
+        tabScroll.setHorizontalScrollBarEnabled(false);
+        tabScroll.addView(tabRow);
+        LinearLayout.LayoutParams tabLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tabLp.topMargin = pad;
+        root.addView(tabScroll, tabLp);
 
-        /* the buttons */
+        /* what to do now, big, with Back and Next right beside it */
+        LinearLayout stepRow = new LinearLayout(c);
+        stepRow.setOrientation(LinearLayout.HORIZONTAL);
+        stepRow.setGravity(Gravity.CENTER_VERTICAL);
+        stepView = text(c, 0, 19, 0xFFFFFFFF);
+        stepRow.addView(stepView, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        backButton = button(c, R.string.saipen_devtest_back, v -> {
+            if (test.step().ordinal() > 0) moveTo(DeviceTest.Step.values()[test.step().ordinal() - 1]);
+        });
+        stepRow.addView(backButton);
+        nextButton = button(c, R.string.saipen_devtest_next, v -> {
+            DeviceTest.Step[] all = DeviceTest.Step.values();
+            if (test.step().ordinal() + 1 < all.length) moveTo(all[test.step().ordinal() + 1]);
+            else copy();   /* the last step's Next is Copy */
+        });
+        nextButton.setBackground(rounded(ACCENT, dp));
+        nextButton.setTextSize(16);
+        nextButton.setTypeface(Typeface.DEFAULT_BOLD);
+        nextButton.setPadding((int) (22 * dp), (int) (12 * dp), (int) (22 * dp), (int) (12 * dp));
+        stepRow.addView(nextButton);
+        LinearLayout.LayoutParams stepLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        stepLp.topMargin = pad;
+        root.addView(stepRow, stepLp);
+
+        /* the rest of the buttons */
         LinearLayout buttons = new LinearLayout(c);
         buttons.setOrientation(LinearLayout.HORIZONTAL);
-        nextButton = button(c, R.string.saipen_devtest_next, v -> {
-            if (test.nextStep()) showStep();
-        });
-        buttons.addView(nextButton);
         buttons.addView(button(c, R.string.saipen_devtest_nothing, v -> {
             test.nothingShowed(SystemClock.uptimeMillis() - opened);
             refresh();
@@ -96,7 +141,9 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         buttons.addView(button(c, R.string.saipen_devtest_close, v -> dismiss()));
         android.widget.HorizontalScrollView buttonScroll = new android.widget.HorizontalScrollView(c);
         buttonScroll.addView(buttons);
-        root.addView(buttonScroll);
+        LinearLayout.LayoutParams buttonsLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        buttonsLp.topMargin = pad / 2;
+        root.addView(buttonScroll, buttonsLp);
 
         /* the pad and what came in, side by side */
         LinearLayout body = new LinearLayout(c);
@@ -105,7 +152,7 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         bodyLp.topMargin = pad / 2;
         root.addView(body, bodyLp);
 
-        Pad touchPad = new Pad(c);
+        touchPad = new Pad(c);
         touchPad.setBackgroundColor(0xFF22262B);
         touchPad.setGravity(Gravity.CENTER);
         touchPad.setText(R.string.saipen_devtest_pad);
@@ -119,11 +166,10 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         LinearLayout right = new LinearLayout(c);
         right.setOrientation(LinearLayout.VERTICAL);
         body.addView(right, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1.3f));
-        devicesView = text(c, 0, 11, 0xFFCFD6DD);
-        devicesView.setTypeface(Typeface.MONOSPACE);
+        devicesView = text(c, 0, 13, 0xFFCFD6DD);
         ScrollView devicesScroll = new ScrollView(c);
         devicesScroll.addView(devicesView);
-        right.addView(devicesScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 0.35f));
+        right.addView(devicesScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 0.6f));
         logView = text(c, 0, 11, 0xFFFFFFFF);
         logView.setTypeface(Typeface.MONOSPACE);
         logView.setTextIsSelectable(false);
@@ -151,22 +197,128 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
 
     /* ---- what comes in ---- */
 
-    /** The touch pad: every touch on it goes into the record. */
+    /**
+     * The touch pad: every touch on it goes into the record, and is drawn,
+     * as thick as it is pressed and in the colour of what touched (pen
+     * blue, eraser end red, finger grey, mouse yellow); a ring follows a
+     * pen in the air. Seeing the line tells at once whether the pen came
+     * through, and with how much pressure (owner, 2026-12-14).
+     */
     private final class Pad extends TextView {
+        private android.graphics.Bitmap ink;
+        private android.graphics.Canvas inkCanvas;
+        private final android.graphics.Paint line = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint ring = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.util.SparseArray<float[]> last = new android.util.SparseArray<>();
+        private final float dp;
+        private float hoverX, hoverY;
+        private boolean hovering = false;
+        private int hoverColor;
+
         Pad(Context c) {
             super(c);
+            dp = c.getResources().getDisplayMetrics().density;
+            line.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            line.setStyle(android.graphics.Paint.Style.STROKE);
+            ring.setStyle(android.graphics.Paint.Style.STROKE);
+            ring.setStrokeWidth(2 * dp);
+        }
+
+        @Override
+        protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+            super.onSizeChanged(w, h, oldw, oldh);
+            if (w <= 0 || h <= 0) return;
+            android.graphics.Bitmap old = ink;
+            ink = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888);
+            inkCanvas = new android.graphics.Canvas(ink);
+            if (old != null) inkCanvas.drawBitmap(old, 0, 0, null);
+        }
+
+        void clear() {
+            if (ink != null) ink.eraseColor(0);
+            last.clear();
+            invalidate();
+        }
+
+        private int color(int tool) {
+            switch (tool) {
+                case MotionEvent.TOOL_TYPE_STYLUS: return 0xFF6EA8FE;
+                case MotionEvent.TOOL_TYPE_ERASER: return 0xFFFF6B6B;
+                case MotionEvent.TOOL_TYPE_FINGER: return 0xFFB0B8C0;
+                case MotionEvent.TOOL_TYPE_MOUSE: return 0xFFFFC857;
+                default: return 0xFFFFFFFF;
+            }
+        }
+
+        private void segment(float[] from, float x, float y, float pressure, int tool) {
+            if (inkCanvas == null) return;
+            line.setColor(color(tool));
+            line.setStrokeWidth(dp * (1f + 10f * Math.max(0f, Math.min(1f, pressure))));
+            if (from == null) inkCanvas.drawPoint(x, y, line);
+            else inkCanvas.drawLine(from[0], from[1], x, y, line);
         }
 
         @Override
         public boolean onTouchEvent(MotionEvent e) {
             record(e, true);
+            hovering = false;
+            int action = e.getActionMasked();
+            int index = e.getActionIndex();
+            if (action == MotionEvent.ACTION_DOWN || action == MotionEvent.ACTION_POINTER_DOWN) {
+                float x = e.getX(index), y = e.getY(index);
+                segment(null, x, y, e.getPressure(index), e.getToolType(index));
+                last.put(e.getPointerId(index), new float[]{x, y});
+            } else if (action == MotionEvent.ACTION_MOVE) {
+                for (int p = 0; p < e.getPointerCount(); p++) {
+                    int id = e.getPointerId(p);
+                    float[] from = last.get(id);
+                    for (int h = 0; h < e.getHistorySize(); h++) {
+                        float x = e.getHistoricalX(p, h), y = e.getHistoricalY(p, h);
+                        segment(from, x, y, e.getHistoricalPressure(p, h), e.getToolType(p));
+                        from = new float[]{x, y};
+                    }
+                    float x = e.getX(p), y = e.getY(p);
+                    segment(from, x, y, e.getPressure(p), e.getToolType(p));
+                    last.put(id, new float[]{x, y});
+                }
+            } else if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_POINTER_UP) {
+                last.remove(e.getPointerId(index));
+            } else if (action == MotionEvent.ACTION_CANCEL) {
+                last.clear();
+            }
+            invalidate();
             return true;
+        }
+
+        /** A hover from the whole screen, in window coordinates. */
+        void hover(MotionEvent e) {
+            int action = e.getActionMasked();
+            boolean over = action == MotionEvent.ACTION_HOVER_ENTER || action == MotionEvent.ACTION_HOVER_MOVE;
+            if (action != MotionEvent.ACTION_HOVER_EXIT && !over) return;
+            int[] at = new int[2];
+            getLocationInWindow(at);
+            hoverX = e.getX() - at[0];
+            hoverY = e.getY() - at[1];
+            hovering = over && hoverX >= 0 && hoverY >= 0 && hoverX < getWidth() && hoverY < getHeight();
+            hoverColor = color(e.getToolType(0));
+            invalidate();
+        }
+
+        @Override
+        protected void onDraw(android.graphics.Canvas canvas) {
+            super.onDraw(canvas);
+            if (ink != null) canvas.drawBitmap(ink, 0, 0, null);
+            if (hovering) {
+                ring.setColor(hoverColor);
+                canvas.drawCircle(hoverX, hoverY, 10 * dp, ring);
+            }
         }
     }
 
     @Override
     public boolean dispatchGenericMotionEvent(MotionEvent e) {
         record(e, false);
+        if (touchPad != null) touchPad.hover(e);
         return true;
     }
 
@@ -226,20 +378,145 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
 
     /* ---- the screen ---- */
 
+    /** To a step: a heading in the text, a clean pad, the tabs updated. */
+    private void moveTo(DeviceTest.Step to) {
+        DeviceTest.Step from = test.step();
+        if (!test.goTo(to)) return;
+        visited[from.ordinal()] = true;
+        touchPad.clear();
+        showStep();
+    }
+
     private void showStep() {
+        Context c = getContext();
+        float dp = c.getResources().getDisplayMetrics().density;
         DeviceTest.Step s = test.step();
-        stepView.setText(getContext().getString(R.string.saipen_devtest_step_n, s.ordinal() + 1,
-            DeviceTest.Step.values().length, getContext().getString(STEP_TEXT[s.ordinal()])));
-        boolean last = s.ordinal() == DeviceTest.Step.values().length - 1;
-        nextButton.setEnabled(!last);
-        nextButton.setAlpha(last ? 0.4f : 1f);
+        int n = DeviceTest.Step.values().length;
+        stepView.setText(c.getString(R.string.saipen_devtest_step_n, s.ordinal() + 1, n, c.getString(STEP_TEXT[s.ordinal()])));
+        for (int i = 0; i < n; i++) {
+            String label = (i + 1) + " " + c.getString(STEP_TAB[i]);
+            if (visited[i] && i != s.ordinal()) label = "✓ " + label;
+            tabs[i].setText(label);
+            boolean now = i == s.ordinal();
+            tabs[i].setBackground(rounded(now ? ACCENT : 0xFF2A2F35, dp));
+            tabs[i].setTextColor(now ? 0xFFFFFFFF : visited[i] ? 0xFFB8E0B0 : 0xFF9AA3AD);
+            tabs[i].setTypeface(now ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        }
+        boolean first = s.ordinal() == 0, last = s.ordinal() == n - 1;
+        backButton.setVisibility(first ? View.GONE : View.VISIBLE);
+        nextButton.setText(last ? R.string.saipen_report_copy : R.string.saipen_devtest_next);
         refresh();
     }
 
+    private static android.graphics.drawable.GradientDrawable rounded(int color, float dp) {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(10 * dp);
+        return g;
+    }
+
+    /** One device as Android sees it, for the list and the text. */
+    private static final class Seen {
+        String name, report;
+        DeviceTest.Connection connection;
+        List<DeviceTest.Kind> kinds;
+        boolean pressure;
+    }
+
+    private List<Seen> seen() {
+        List<Seen> all = new ArrayList<>();
+        for (int id : InputDevice.getDeviceIds()) {
+            InputDevice d = InputDevice.getDevice(id);
+            if (d == null) continue;
+            Seen s = new Seen();
+            List<String> axes = new ArrayList<>();
+            for (InputDevice.MotionRange r : d.getMotionRanges()) {
+                String name = MotionEvent.axisToString(r.getAxis());
+                if (name.startsWith("AXIS_")) name = name.substring(5);
+                String a = DeviceTest.axis(name, r.getMin(), r.getMax());
+                if (!axes.contains(a)) axes.add(a);
+                if (r.getAxis() == MotionEvent.AXIS_PRESSURE && r.getMax() > r.getMin()) s.pressure = true;
+            }
+            boolean external = android.os.Build.VERSION.SDK_INT >= 29 && d.isExternal();
+            boolean bluetooth = false;
+            if (external) {
+                /* only whether there is one: the address itself is never
+                 * kept. Hidden in the SDK (Android 14+), so asked by name;
+                 * where Android refuses, the device stays "plugged in or
+                 * wireless", which is still true. */
+                try {
+                    bluetooth = InputDevice.class.getMethod("getBluetoothAddress").invoke(d) != null;
+                } catch (Throwable ignored) {
+                }
+            }
+            boolean gamepad = ExternalController.isGameController(d);
+            s.name = DeviceTest.cleanName(d.getName());
+            s.connection = DeviceTest.connection(d.isVirtual(), external, bluetooth);
+            s.kinds = DeviceTest.kinds(d.getSources(), d.getKeyboardType(), gamepad);
+            s.report = DeviceTest.describeDevice(d.getName(), d.getVendorId(), d.getProductId(), d.getSources(),
+                d.getKeyboardType(), s.connection, gamepad, axes);
+            all.add(s);
+        }
+        /* plugged in and Bluetooth first: the device a report is about */
+        java.util.Collections.sort(all, (a, b) -> Integer.compare(order(a.connection), order(b.connection)));
+        return all;
+    }
+
+    private static int order(DeviceTest.Connection c) {
+        switch (c) {
+            case BLUETOOTH: return 0;
+            case PLUGGED_IN: return 1;
+            case BUILT_IN: return 2;
+            default: return 3;
+        }
+    }
+
+    private String word(DeviceTest.Connection c) {
+        switch (c) {
+            case BLUETOOTH: return getContext().getString(R.string.saipen_devtest_conn_bluetooth);
+            case PLUGGED_IN: return getContext().getString(R.string.saipen_devtest_conn_plugged);
+            case BUILT_IN: return getContext().getString(R.string.saipen_devtest_conn_builtin);
+            default: return getContext().getString(R.string.saipen_devtest_conn_virtual);
+        }
+    }
+
+    private String word(DeviceTest.Kind k) {
+        int[] res = {R.string.saipen_devtest_kind_pen, R.string.saipen_devtest_kind_touchscreen, R.string.saipen_devtest_kind_mouse,
+            R.string.saipen_devtest_kind_touchpad, R.string.saipen_devtest_kind_keyboard, R.string.saipen_devtest_kind_controller,
+            R.string.saipen_devtest_kind_buttons};
+        return getContext().getString(res[k.ordinal()]);
+    }
+
+    /** The list: what each device is, where it is connected, whether it
+     *  has pressure. The tablet's own sensors and buttons (nothing to
+     *  draw or type with) are only counted here; the text keeps them all. */
     private void showDevices() {
-        StringBuilder b = new StringBuilder(getContext().getString(R.string.saipen_devtest_devices)).append('\n');
-        for (String d : devices()) b.append("• ").append(d).append('\n');
-        devicesView.setText(b.toString().trim());
+        Context c = getContext();
+        android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
+        b.append(c.getString(R.string.saipen_devtest_devices));
+        int hidden = 0;
+        for (Seen s : seen()) {
+            if (s.kinds.isEmpty() || (s.connection == DeviceTest.Connection.BUILT_IN && s.kinds.equals(
+                    java.util.Collections.singletonList(DeviceTest.Kind.BUTTONS)))) {
+                hidden++;
+                continue;
+            }
+            b.append("\n\n");
+            int at = b.length();
+            b.append(s.name);
+            b.setSpan(new android.text.style.StyleSpan(Typeface.BOLD), at, b.length(), 0);
+            b.setSpan(new android.text.style.ForegroundColorSpan(0xFFFFFFFF), at, b.length(), 0);
+            List<String> kinds = new ArrayList<>();
+            for (DeviceTest.Kind k : s.kinds) kinds.add(word(k));
+            b.append("\n").append(word(s.connection)).append(" · ")
+             .append(c.getString(R.string.saipen_devtest_seen_as, String.join(" + ", kinds)));
+            if (s.kinds.contains(DeviceTest.Kind.PEN) || s.kinds.contains(DeviceTest.Kind.TOUCHSCREEN)
+                || s.kinds.contains(DeviceTest.Kind.TOUCHPAD)) {
+                b.append(" · ").append(c.getString(s.pressure ? R.string.saipen_devtest_pressure_yes : R.string.saipen_devtest_pressure_no));
+            }
+        }
+        if (hidden > 0) b.append("\n\n").append(c.getResources().getQuantityString(R.plurals.saipen_devtest_hidden, hidden, hidden));
+        devicesView.setText(b);
     }
 
     /** At most ten times a second: a pen sends a hundred events or more. */
@@ -248,38 +525,18 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         refreshPosted = true;
         ui.postDelayed(() -> {
             refreshPosted = false;
-            List<String> lines = test.lines();
             /* the newest at the bottom, as the text reads */
             StringBuilder b = new StringBuilder();
-            for (String l : lines) b.append(l).append('\n');
+            for (String l : test.lines()) b.append(l).append('\n');
             logView.setText(b.toString());
             logScroll.post(() -> logScroll.fullScroll(View.FOCUS_DOWN));
         }, 100);
     }
 
-    /** Every input device, real ones first. */
-    private List<String> devices() {
-        List<String> real = new ArrayList<>(), virtual = new ArrayList<>();
-        for (int id : InputDevice.getDeviceIds()) {
-            InputDevice d = InputDevice.getDevice(id);
-            if (d == null) continue;
-            List<String> axes = new ArrayList<>();
-            for (InputDevice.MotionRange r : d.getMotionRanges()) {
-                String name = MotionEvent.axisToString(r.getAxis());
-                if (name.startsWith("AXIS_")) name = name.substring(5);
-                String a = DeviceTest.axis(name, r.getMin(), r.getMax());
-                if (!axes.contains(a)) axes.add(a);
-            }
-            String line = DeviceTest.describeDevice(d.getName(), d.getVendorId(), d.getProductId(), d.getSources(),
-                d.getKeyboardType(), d.isVirtual(), ExternalController.isGameController(d), axes);
-            (d.isVirtual() ? virtual : real).add(line);
-        }
-        real.addAll(virtual);
-        return real;
-    }
-
     private String fullText() {
-        return test.text(header, devices());
+        List<String> lines = new ArrayList<>();
+        for (Seen s : seen()) lines.add(s.report);
+        return test.text(header, lines);
     }
 
     private void copy() {

@@ -580,12 +580,38 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_devtest_step_finger">tap and draw on the grey area with a finger.</string>
     <string name="saipen_devtest_step_keys">press each key or button that doesn\'t work, one at a time (Space, Ctrl+Z, a controller\'s buttons).</string>
     <string name="saipen_devtest_step_free">anything else that doesn\'t work. Then Copy or Share.</string>
-    <string name="saipen_devtest_next">Next step</string>
+    <string name="saipen_devtest_next">Next step ›</string>
     <string name="saipen_devtest_nothing">Nothing showed up</string>
     <string name="saipen_devtest_share">Share</string>
     <string name="saipen_devtest_close">Close</string>
     <string name="saipen_devtest_pad">Touch, draw and hover here</string>
     <string name="saipen_devtest_devices">Connected devices:</string>
+    <string name="saipen_devtest_back">‹ Back</string>
+    <string name="saipen_devtest_tab_draw">Draw</string>
+    <string name="saipen_devtest_tab_hover">Hover</string>
+    <string name="saipen_devtest_tab_buttons">Pen buttons</string>
+    <string name="saipen_devtest_tab_eraser">Eraser</string>
+    <string name="saipen_devtest_tab_finger">Finger</string>
+    <string name="saipen_devtest_tab_keys">Keys</string>
+    <string name="saipen_devtest_tab_free">Other</string>
+    <string name="saipen_devtest_conn_bluetooth">Bluetooth</string>
+    <string name="saipen_devtest_conn_plugged">Plugged in or wireless</string>
+    <string name="saipen_devtest_conn_builtin">Built into the tablet</string>
+    <string name="saipen_devtest_conn_virtual">Virtual</string>
+    <string name="saipen_devtest_kind_pen">pen</string>
+    <string name="saipen_devtest_kind_touchscreen">touchscreen</string>
+    <string name="saipen_devtest_kind_mouse">mouse</string>
+    <string name="saipen_devtest_kind_touchpad">touchpad</string>
+    <string name="saipen_devtest_kind_keyboard">typing keyboard</string>
+    <string name="saipen_devtest_kind_controller">controller</string>
+    <string name="saipen_devtest_kind_buttons">buttons</string>
+    <string name="saipen_devtest_seen_as">seen as %1$s</string>
+    <string name="saipen_devtest_pressure_yes">pressure: yes</string>
+    <string name="saipen_devtest_pressure_no">pressure: no</string>
+    <plurals name="saipen_devtest_hidden">
+        <item quantity="one">%d more of the tablet\'s own (sensors, volume keys): in the copied text</item>
+        <item quantity="other">%d more of the tablet\'s own (sensors, volume keys): in the copied text</item>
+    </plurals>
 
     <!-- What's new (WhatsNew): opens once after an update. FOR EACH RELEASE
          replace the lines of saipen_whats_new with that release's (here and

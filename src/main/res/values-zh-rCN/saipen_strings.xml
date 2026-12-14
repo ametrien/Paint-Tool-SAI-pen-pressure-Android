@@ -552,12 +552,37 @@
     <string name="saipen_devtest_step_finger">用手指在灰色区域点按并滑动。</string>
     <string name="saipen_devtest_step_keys">逐个按下不起作用的按键或按钮（空格、Ctrl+Z、手柄按钮）。</string>
     <string name="saipen_devtest_step_free">其他任何不起作用的操作。然后点“复制”或“分享”。</string>
-    <string name="saipen_devtest_next">下一步</string>
+    <string name="saipen_devtest_next">下一步 ›</string>
     <string name="saipen_devtest_nothing">没有任何显示</string>
     <string name="saipen_devtest_share">分享</string>
     <string name="saipen_devtest_close">关闭</string>
     <string name="saipen_devtest_pad">在这里触摸、绘画和悬停</string>
     <string name="saipen_devtest_devices">已连接的设备：</string>
+    <string name="saipen_devtest_back">‹ 上一步</string>
+    <string name="saipen_devtest_tab_draw">画线</string>
+    <string name="saipen_devtest_tab_hover">悬停</string>
+    <string name="saipen_devtest_tab_buttons">笔按键</string>
+    <string name="saipen_devtest_tab_eraser">橡皮擦</string>
+    <string name="saipen_devtest_tab_finger">手指</string>
+    <string name="saipen_devtest_tab_keys">按键</string>
+    <string name="saipen_devtest_tab_free">其他</string>
+    <string name="saipen_devtest_conn_bluetooth">蓝牙</string>
+    <string name="saipen_devtest_conn_plugged">外接或无线</string>
+    <string name="saipen_devtest_conn_builtin">平板内置</string>
+    <string name="saipen_devtest_conn_virtual">虚拟</string>
+    <string name="saipen_devtest_kind_pen">笔</string>
+    <string name="saipen_devtest_kind_touchscreen">触摸屏</string>
+    <string name="saipen_devtest_kind_mouse">鼠标</string>
+    <string name="saipen_devtest_kind_touchpad">触控板</string>
+    <string name="saipen_devtest_kind_keyboard">键盘</string>
+    <string name="saipen_devtest_kind_controller">手柄</string>
+    <string name="saipen_devtest_kind_buttons">按钮</string>
+    <string name="saipen_devtest_seen_as">识别为：%1$s</string>
+    <string name="saipen_devtest_pressure_yes">压感：有</string>
+    <string name="saipen_devtest_pressure_no">压感：无</string>
+    <plurals name="saipen_devtest_hidden">
+        <item quantity="other">另有 %d 个平板内置设备（传感器、音量键）：在复制的文字中</item>
+    </plurals>
 
     <!-- What's new (WhatsNew): opens once after an update. -->
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>

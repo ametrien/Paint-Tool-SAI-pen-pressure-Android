@@ -548,12 +548,37 @@
     <string name="saipen_devtest_step_finger">灰色の場所を指でタップし、なぞってください。</string>
     <string name="saipen_devtest_step_keys">動かないキーやボタンを一つずつ押してください（スペース、Ctrl+Z、コントローラーのボタンなど）。</string>
     <string name="saipen_devtest_step_free">ほかに動かないものがあれば試してください。そのあと「コピー」か「共有」。</string>
-    <string name="saipen_devtest_next">次の手順</string>
+    <string name="saipen_devtest_next">次の手順 ›</string>
     <string name="saipen_devtest_nothing">何も表示されない</string>
     <string name="saipen_devtest_share">共有</string>
     <string name="saipen_devtest_close">閉じる</string>
     <string name="saipen_devtest_pad">ここに触れる・描く・ペンを浮かせる</string>
     <string name="saipen_devtest_devices">接続中のデバイス：</string>
+    <string name="saipen_devtest_back">‹ 戻る</string>
+    <string name="saipen_devtest_tab_draw">線</string>
+    <string name="saipen_devtest_tab_hover">浮かせる</string>
+    <string name="saipen_devtest_tab_buttons">ペンのボタン</string>
+    <string name="saipen_devtest_tab_eraser">消しゴム</string>
+    <string name="saipen_devtest_tab_finger">指</string>
+    <string name="saipen_devtest_tab_keys">キー</string>
+    <string name="saipen_devtest_tab_free">その他</string>
+    <string name="saipen_devtest_conn_bluetooth">Bluetooth</string>
+    <string name="saipen_devtest_conn_plugged">接続機器・ワイヤレス</string>
+    <string name="saipen_devtest_conn_builtin">タブレット内蔵</string>
+    <string name="saipen_devtest_conn_virtual">仮想</string>
+    <string name="saipen_devtest_kind_pen">ペン</string>
+    <string name="saipen_devtest_kind_touchscreen">タッチスクリーン</string>
+    <string name="saipen_devtest_kind_mouse">マウス</string>
+    <string name="saipen_devtest_kind_touchpad">タッチパッド</string>
+    <string name="saipen_devtest_kind_keyboard">キーボード</string>
+    <string name="saipen_devtest_kind_controller">コントローラー</string>
+    <string name="saipen_devtest_kind_buttons">ボタン</string>
+    <string name="saipen_devtest_seen_as">認識：%1$s</string>
+    <string name="saipen_devtest_pressure_yes">筆圧：あり</string>
+    <string name="saipen_devtest_pressure_no">筆圧：なし</string>
+    <plurals name="saipen_devtest_hidden">
+        <item quantity="other">ほか内蔵 %d 個（センサー、音量キー）：コピーした文章に含まれます</item>
+    </plurals>
 
     <!-- 新機能 (WhatsNew)：更新後に1回だけ表示 -->
     <string name="saipen_whats_new_title">Pen %1$s の新機能</string>

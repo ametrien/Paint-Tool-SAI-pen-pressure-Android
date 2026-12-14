@@ -246,18 +246,72 @@ public final class DeviceTest {
         return mappedToX ? "key to SAI" : "not a key SAI gets (stays with Android)";
     }
 
+    // ------------------------------------------- what a device is, in words
+
+    /** Where a device is connected. */
+    public enum Connection {
+        PLUGGED_IN("plugged in or wireless"), BLUETOOTH("Bluetooth"), BUILT_IN("built in"), VIRTUAL("virtual");
+
+        public final String english;
+
+        Connection(String english) {
+            this.english = english;
+        }
+    }
+
+    /**
+     * external: InputDevice.isExternal (Android 10+; false before, so all
+     * look built in there); bluetooth: it has a Bluetooth address (Android
+     * 14+, only asked, never written down). A USB dongle of a wireless pad
+     * is "plugged in", as Android cannot tell it from a cable.
+     */
+    public static Connection connection(boolean virtual, boolean external, boolean bluetooth) {
+        if (virtual) return Connection.VIRTUAL;
+        if (bluetooth) return Connection.BLUETOOTH;
+        return external ? Connection.PLUGGED_IN : Connection.BUILT_IN;
+    }
+
+    /** What Android takes a device for, in plain words. */
+    public enum Kind {
+        PEN("pen"), TOUCHSCREEN("touchscreen"), MOUSE("mouse"), TOUCHPAD("touchpad"),
+        KEYBOARD("typing keyboard"), CONTROLLER("controller"), BUTTONS("buttons");
+
+        public final String english;
+
+        Kind(String english) {
+            this.english = english;
+        }
+    }
+
+    public static List<Kind> kinds(int sources, int keyboardType, boolean gamepad) {
+        List<Kind> k = new ArrayList<>();
+        if ((sources & SOURCE_STYLUS) == SOURCE_STYLUS) k.add(Kind.PEN);
+        if ((sources & SOURCE_TOUCHSCREEN) == SOURCE_TOUCHSCREEN) k.add(Kind.TOUCHSCREEN);
+        if ((sources & SOURCE_MOUSE) == SOURCE_MOUSE || (sources & SOURCE_MOUSE_RELATIVE) == SOURCE_MOUSE_RELATIVE
+            || (sources & SOURCE_TRACKBALL) == SOURCE_TRACKBALL) k.add(Kind.MOUSE);
+        if ((sources & SOURCE_TOUCHPAD) == SOURCE_TOUCHPAD) k.add(Kind.TOUCHPAD);
+        if (keyboardType == KeyboardKeys.KEYBOARD_TYPE_ALPHABETIC) k.add(Kind.KEYBOARD);
+        if (gamepad || (sources & SOURCE_JOYSTICK) == SOURCE_JOYSTICK) k.add(Kind.CONTROLLER);
+        /* a pen or screen also says "keys": its own buttons, nothing to list */
+        if (k.isEmpty() && keyboardType == KeyboardKeys.KEYBOARD_TYPE_NON_ALPHABETIC) k.add(Kind.BUTTONS);
+        return k;
+    }
+
     // ----------------------------------------------------------- the record
 
     /** One input device, as the text describes it. */
     public static String describeDevice(String name, int vendorId, int productId, int sources, int keyboardType,
-                                        boolean virtual, boolean gamepad, List<String> axes) {
+                                        Connection connection, boolean gamepad, List<String> axes) {
         StringBuilder b = new StringBuilder();
         b.append(cleanName(name));
         b.append(String.format(Locale.ROOT, " [%04x:%04x]", vendorId & 0xFFFF, productId & 0xFFFF));
+        b.append(", ").append(connection.english);
+        List<String> seen = new ArrayList<>();
+        for (Kind k : kinds(sources, keyboardType, gamepad)) seen.add(k.english);
+        if (!seen.isEmpty()) b.append(", seen as ").append(String.join(" + ", seen));
         b.append(": ").append(sourcesName(sources));
         b.append(", ").append(keyboardTypeName(keyboardType));
         if (gamepad) b.append(", Pen takes it for a controller");
-        if (virtual) b.append(", virtual");
         if (axes != null && !axes.isEmpty()) b.append(", axes: ").append(String.join(", ", axes));
         return b.toString();
     }
@@ -324,6 +378,22 @@ public final class DeviceTest {
         Step[] all = Step.values();
         if (step.ordinal() + 1 >= all.length) return false;
         step = all[step.ordinal() + 1];
+        heading();
+        return true;
+    }
+
+    /** The step before, as a new heading; false on the first one. */
+    public boolean previousStep() {
+        if (step.ordinal() == 0) return false;
+        step = Step.values()[step.ordinal() - 1];
+        heading();
+        return true;
+    }
+
+    /** Straight to a step (its tab tapped); false if already there. */
+    public boolean goTo(Step to) {
+        if (to == step) return false;
+        step = to;
         heading();
         return true;
     }
