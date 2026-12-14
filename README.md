@@ -48,6 +48,7 @@ open source.
 >
 > - Samsung DeX, external screens and monitors, and screen mirroring
 > - external pen tablets and pen displays (by USB or Bluetooth)
+> - TourBox: it is not supported
 > - Android on an Intel or AMD (x86) processor, such as a PC with Android-x86 or Googlebook OS, or
 >   an Android emulator on a PC. There is no x86 support for now: maybe there will be one day,
 >   maybe not. Virtually every Android device today has an ARM processor.
