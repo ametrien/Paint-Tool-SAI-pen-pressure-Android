@@ -559,7 +559,6 @@
     <string name="saipen_devtest_copy_report">レポートをコピー</string>
     <string name="saipen_devtest_eraser_end">消しゴム側</string>
     <string name="saipen_devtest_finger">指</string>
-    <string name="saipen_devtest_pen_button">ペンのボタンを押しながら</string>
     <string name="saipen_devtest_in_air">浮かせた状態</string>
     <string name="saipen_devtest_button_n">ボタン %1$d</string>
     <string name="saipen_devtest_log">届いた入力（新しいものが下）：</string>

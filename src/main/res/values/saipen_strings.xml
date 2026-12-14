@@ -591,7 +591,6 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_devtest_copy_report">Copy report</string>
     <string name="saipen_devtest_eraser_end">eraser end</string>
     <string name="saipen_devtest_finger">finger</string>
-    <string name="saipen_devtest_pen_button">pen button held</string>
     <string name="saipen_devtest_in_air">in the air</string>
     <string name="saipen_devtest_button_n">button %1$d</string>
     <string name="saipen_devtest_log">What came in (newest at the bottom):</string>
