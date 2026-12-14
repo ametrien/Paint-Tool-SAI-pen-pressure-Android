@@ -35,9 +35,10 @@ pressure** and **touch gestures**: pinch to zoom, two fingers to move and rotate
 right click and the keyboard. Record a **timelapse of your canvas** too (experimental). Free and
 open source.
 
-Pen solves the main problem, **pen pressure in SAI on Android**, but it isn't perfect: expect some
-lag, bugs and rough edges. It's a hobby project made by one person in their free time, not a
-finished product.
+Pen solves the main problem, **pen pressure in SAI on Android**, but it isn't perfect. It's still in
+development (a beta, which is why its version starts with 0): expect some lag, bugs and rough edges,
+and things may change between versions. It's a hobby project made by one person in their free time,
+not a finished product.
 
 > [!TIP]
 > 🍵 **A software engineer & artist.** If you'd like to support Pen, feel free to
