@@ -32,4 +32,8 @@
     <string name="saipen_ref_own_info">参考画像ウィンドウ専用のボタン（キーとは別）。タップで表示／非表示、ドラッグで移動。</string>
     <string name="saipen_ref_newer">新しい画像</string>
     <string name="saipen_ref_older">古い画像</string>
+    <string name="saipen_ref_3d">3D</string>
+    <string name="saipen_ref_3d_long">画像の代わりに、ポーズをつけられる3Dの人体</string>
+    <string name="saipen_ref_3d_title">3D人体</string>
+    <string name="saipen_ref_3d_none">3D人体には Android System WebView が必要ですが、この端末では無効か入っていません。</string>
 </resources>

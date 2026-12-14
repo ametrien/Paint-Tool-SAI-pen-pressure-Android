@@ -33,4 +33,8 @@
     <string name="saipen_ref_own_info">The reference picture window\'s own button, apart from the keys: one tap shows or hides the window, a drag moves the button.</string>
     <string name="saipen_ref_newer">Newer picture</string>
     <string name="saipen_ref_older">Older picture</string>
+    <string name="saipen_ref_3d">3D</string>
+    <string name="saipen_ref_3d_long">A 3D body to pose, in place of the picture</string>
+    <string name="saipen_ref_3d_title">3D body</string>
+    <string name="saipen_ref_3d_none">The 3D body needs Android System WebView, which is off or missing on this device.</string>
 </resources>

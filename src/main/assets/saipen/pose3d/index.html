@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<!-- Pen: the 3D body in the reference window (ReferencePanel, 3D).
+     Served from the APK's assets by the WebView itself: nothing is fetched.
+     Bodies: Quaternius, Universal Base Characters (CC0), without textures.
+     three.js r160 (MIT, three/LICENSE). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>
+  :root { --text: #f5f4fd; --dim: rgba(245,244,253,.62); --chip: rgba(255,255,255,.14); --lit: #b39ddb;
+    --panel: rgba(32,33,36,.94); }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #18181b; color: var(--text);
+    font: 13px/1.35 system-ui, sans-serif; user-select: none; -webkit-user-select: none; }
+  .well { position: fixed; inset: 0; touch-action: none; }
+  .well canvas { display: block; width: 100%; height: 100%; }
+  .state { position: fixed; left: 0; right: 0; top: 40%; text-align: center; color: var(--dim); pointer-events: none; }
+  .menuBtn { position: fixed; top: 6px; left: 6px; z-index: 3; width: 34px; height: 30px; border: 0; border-radius: 8px;
+    background: var(--panel); color: var(--text); font-size: 16px; }
+  .menu { position: fixed; top: 42px; left: 6px; bottom: 6px; z-index: 3; width: min(270px, calc(100% - 12px));
+    overflow-y: auto; background: var(--panel); border-radius: 10px; padding: 2px 10px 10px; display: none; }
+  .menu.open { display: block; }
+  h3 { font-size: 12px; color: var(--dim); font-weight: 600; margin: 10px 0 5px; }
+  .row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .chip { border: 0; background: var(--chip); color: var(--text); border-radius: 14px; min-height: 28px;
+    padding: 0 10px; font: inherit; }
+  .chip.on { background: var(--lit); color: #000; }
+  .slider { display: grid; grid-template-columns: 92px 1fr 40px; align-items: center; gap: 6px; margin-top: 3px; }
+  .slider output { color: var(--dim); text-align: right; font-size: 11px; }
+  input[type=range] { width: 100%; accent-color: var(--lit); }
+  .partBox { position: fixed; left: 6px; right: 6px; bottom: 6px; z-index: 2; background: var(--panel);
+    border-radius: 10px; padding: 6px 10px 8px; max-height: 55%; overflow-y: auto; display: none; }
+  .partBox.open { display: block; }
+  .part { font-weight: 600; }
+  .hint { color: var(--dim); font-size: 11px; margin-top: 3px; }
+  select { background: #2a2b2f; color: var(--text); border: 0; border-radius: 8px; padding: 4px; font: inherit; max-width: 100%; }
+  .tapHint { position: fixed; right: 8px; top: 10px; z-index: 1; color: var(--dim); font-size: 11px; pointer-events: none; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./three/build/three.module.min.js", "three/addons/": "./three/addons/" } }
+</script>
+</head>
+<body>
+<div class="well" id="well"><canvas id="canvas"></canvas></div>
+<div class="state" id="state">Loading…</div>
+<div class="tapHint">Tap or drag the body</div>
+<button class="menuBtn" id="menuBtn" aria-label="Menu">☰</button>
+<div class="menu" id="menu">
+  <h3>Body</h3><div class="row" id="models"></div>
+  <h3>Ready poses</h3><div class="row" id="poses"></div>
+  <h3>Look</h3><div class="row" id="look"></div>
+  <div class="row" id="values" style="margin-top:5px"></div>
+  <h3>Light</h3><div id="light"></div>
+  <h3>View</h3><div class="row" id="views"></div>
+  <h3>Part</h3>
+  <select id="partList" style="width:100%"></select>
+</div>
+<div class="partBox" id="partBox">
+  <div class="row" style="justify-content:space-between">
+    <span class="part" id="part"></span>
+    <button class="chip" id="partDone">Done</button>
+  </div>
+  <div id="sliders"></div>
+  <div class="hint">Drag a coloured ring to turn the part only that way.</div>
+  <div class="row" style="margin-top:6px">
+    <button class="chip" id="resetPart">Reset part</button>
+    <button class="chip" id="mirror">Same on other side</button>
+  </div>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/* CC0 only (Quaternius, Universal Base Characters), without textures: ~96 KB each */
+const MODELS = [
+  { name: 'Woman', file: 'woman.glb' },
+  { name: 'Man', file: 'man.glb' },
+];
+
+/* ---------- body parts: found by bone name, sides by where they are ---------- */
+const ROLES = [
+  ['hips', /^(pelvis|mixamorighips)$/], ['spine1', /^(spine_01|mixamorigspine)$/],
+  ['spine2', /^(spine_02|mixamorigspine1)$/], ['spine3', /^(spine_03|mixamorigspine2)$/],
+  ['neck', /^(neck_01|mixamorigneck)$/], ['head', /^(head|mixamorighead)$/],
+  ['clavicle', /^(clavicle_[lr]|mixamorig(left|right)shoulder)$/],
+  ['upperArm', /^(upperarm_[lr]|mixamorig(left|right)arm)$/],
+  ['forearm', /^(lowerarm_[lr]|mixamorig(left|right)forearm)$/],
+  ['hand', /^(hand_[lr]|mixamorig(left|right)hand)$/],
+  ['thigh', /^(thigh_[lr]|mixamorig(left|right)upleg)$/],
+  ['shin', /^(calf_[lr]|mixamorig(left|right)leg)$/],
+  ['foot', /^(foot_[lr]|mixamorig(left|right)foot)$/],
+  ['toes', /^ball_[lr]$/],
+  ['thumb1', /^thumb_01_[lr]$/], ['thumb2', /^thumb_02_[lr]$/], ['thumb3', /^thumb_03_[lr]$/],
+  ...['index', 'middle', 'ring', 'pinky'].flatMap(f => [1, 2, 3].map(i => [f + i, new RegExp('^' + f + '_0' + i + '_[lr]$')])),
+];
+const FINGERS = ['index', 'middle', 'ring', 'pinky'];
+const KIND = { hips: 'trunk', spine1: 'trunk', spine2: 'trunk', spine3: 'trunk', neck: 'trunk', head: 'trunk',
+  clavicle: 'arm', upperArm: 'arm', forearm: 'arm', hand: 'arm', thigh: 'leg', shin: 'leg', foot: 'leg', toes: 'leg',
+  thumb1: 'thumb', thumb2: 'thumb', thumb3: 'thumb' };
+for (const f of FINGERS) for (const i of [1, 2, 3]) KIND[f + i] = 'finger';
+const NAMES = { hips: 'Hips', spine1: 'Lower back', spine2: 'Middle back', spine3: 'Chest', neck: 'Neck', head: 'Head',
+  clavicle: 'Shoulder', upperArm: 'Upper arm', forearm: 'Forearm (elbow)', hand: 'Hand (wrist)',
+  thigh: 'Thigh (hip joint)', shin: 'Shin (knee)', foot: 'Foot (ankle)', toes: 'Toes',
+  thumb1: 'Thumb, base', thumb2: 'Thumb, middle', thumb3: 'Thumb, tip' };
+const JOINT = ['', 'base', 'middle', 'tip'];
+for (const f of FINGERS) for (const i of [1, 2, 3]) NAMES[f + i] = f[0].toUpperCase() + f.slice(1) + ' finger, ' + JOINT[i];
+/* the three sliders for each kind: what they mean, as seen from the front */
+const SLIDERS = {
+  arm: [['u', 'Up / down'], ['f', 'Forward / back'], ['t', 'Twist']],
+  leg: [['f', 'Forward / back'], ['o', 'Out / in'], ['t', 'Twist']],
+  trunk: [['f', 'Bend fwd / back'], ['s', 'Lean side'], ['t', 'Turn']],
+  finger: [['f', 'Curl'], ['s', 'Spread']],
+  thumb: [['f', 'Curl'], ['s', 'Across the palm'], ['t', 'Twist']],
+};
+
+/* elbow and knee only bend (and turn a little) */
+const HINGES = { forearm: [['f', 'Bend'], ['t', 'Twist']], shin: [['f', 'Bend'], ['t', 'Twist']], toes: [['f', 'Bend']] };
+for (const f of FINGERS) { HINGES[f + '2'] = [['f', 'Curl']]; HINGES[f + '3'] = [['f', 'Curl']]; }
+HINGES.thumb2 = HINGES.thumb3 = [['f', 'Curl']];
+/* how far a joint can go, [min, max] per slider; anything not listed: -180..180.
+ * The knee keeps its old sign (minus = bend) so the poses read the same. */
+const LIMITS = {
+  forearm: { f: [0, 150], t: [-90, 90] }, shin: { f: [-150, 0], t: [-30, 30] }, toes: { f: [-40, 60] },
+  hand: { u: [-80, 80], f: [-40, 40], t: [-90, 90] }, foot: { f: [-50, 40], o: [-30, 30], t: [-20, 20] },
+  neck: { f: [-50, 60], s: [-40, 40], t: [-70, 70] }, head: { f: [-40, 40], s: [-30, 30], t: [-60, 60] },
+  thumb1: { f: [-20, 70], s: [-40, 40], t: [-40, 40] }, thumb2: { f: [-10, 70] }, thumb3: { f: [-10, 80] },
+};
+for (const f of FINGERS) { LIMITS[f + '1'] = { f: [-20, 90], s: [-25, 25] }; LIMITS[f + '2'] = { f: [0, 110] }; LIMITS[f + '3'] = { f: [0, 80] }; }
+function limit(role, key) { return (LIMITS[role] && LIMITS[role][key]) || [-180, 180]; }
+function clampAngles(p) {
+  for (const k of Object.keys(p.angles)) {
+    const [lo, hi] = limit(p.role, k);
+    p.angles[k] = Math.max(lo, Math.min(hi, p.angles[k]));
+  }
+}
+
+/* hands: curl per joint */
+const HANDS = {
+  Open: { f: [0, 0, 0], t: [0, 0, 0], s: 0 },
+  Relaxed: { f: [14, 22, 14], t: [6, 14, 10], s: 3 },
+  Fist: { f: [85, 100, 70], t: [45, 35, 40], s: 0 },
+  Point: { f: [85, 100, 70], t: [45, 35, 40], s: 0, straight: ['index'] },
+  Grip: { f: [45, 55, 35], t: [35, 25, 20], s: 0 },
+};
+function setHand(name, side) {
+  const h = HANDS[name];
+  for (const p of body.parts) {
+    if (side && p.side !== side) continue;
+    const m = /^(index|middle|ring|pinky|thumb)(\d)$/.exec(p.role);
+    if (!m) continue;
+    const i = +m[2] - 1;
+    if (m[1] === 'thumb') { p.angles = { f: h.t[i] }; continue; }
+    const straight = h.straight && h.straight.includes(m[1]);
+    const spread = { index: 1, middle: 0, ring: -0.6, pinky: -1.4 }[m[1]] * h.s;
+    p.angles = { f: straight ? 0 : h.f[i] + (m[1] === 'pinky' && i === 0 ? 6 : 0), s: i === 0 ? spread : 0 };
+  }
+}
+
+/* the ready poses, for the body's left side (+x); the right side is mirrored
+ * unless it has its own entry (key with "R") */
+const POSES = {
+  'T-pose': {},
+  Relaxed: { upperArm: { u: -72, f: 4 }, forearm: { f: 12 }, hand: { f: 6 } },
+  Contrapposto: { hips: { s: -5, t: 6 }, spine2: { s: 4 }, spine3: { s: 3, t: -6 }, head: { s: -4, t: 12 },
+    upperArm: { u: -74, f: -4 }, upperArmR: { u: -66, f: 12 }, forearm: { f: 8 }, forearmR: { f: 38, t: 20 },
+    thigh: { o: -3 }, thighR: { f: 8, o: 6 }, shinR: { f: -18 }, footR: { f: 8 } },
+  Walk: { thigh: { f: 26 }, shin: { f: -8 }, foot: { f: -6 }, thighR: { f: -18 }, shinR: { f: -32 }, footR: { f: 14 },
+    upperArm: { u: -76, f: -22 }, upperArmR: { u: -76, f: 24 }, forearm: { f: 12 }, forearmR: { f: 34 },
+    spine3: { t: 8 }, hips: { t: -6 } },
+  Sit: { thigh: { f: 86, o: 5 }, shin: { f: -88 }, upperArm: { u: -70, f: 22 }, forearm: { f: 54 },
+    spine2: { f: 6 }, spine3: { f: 4 }, head: { f: 6 } },
+  'Reach up': { upperArm: { u: 78, f: 8 }, forearm: { f: 6 }, upperArmR: { u: -70, f: -6 }, forearmR: { f: 14 },
+    spine2: { s: -6, f: -4 }, spine3: { s: -4 }, head: { f: -18 }, thighR: { o: 4 }, shinR: { f: -6 } },
+  Crouch: { thigh: { f: 104, o: 14 }, shin: { f: -126 }, foot: { f: 22 }, spine1: { f: 14 }, spine2: { f: 12 },
+    spine3: { f: 6 }, neck: { f: -12 }, head: { f: -10 }, upperArm: { u: -70, f: 40 }, forearm: { f: 60 } },
+  Kneel: { thigh: { f: 2 }, shin: { f: -92 }, foot: { f: -30 }, thighR: { f: 88, o: 8 }, shinR: { f: -84 },
+    upperArm: { u: -72, f: 10 }, forearm: { f: 30 }, upperArmR: { u: -66, f: 28 }, forearmR: { f: 70 }, spine2: { f: 6 } },
+};
+
+/* ---------- the scene ---------- */
+const canvas = document.getElementById('canvas'), well = document.getElementById('well');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x18181b);
+const camera = new THREE.PerspectiveCamera(30, 1, 0.05, 50);
+camera.position.set(2.4, 1.3, 3.2);
+const controls = new OrbitControls(camera, canvas);
+controls.target.set(0, 0.85, 0);
+controls.update();
+controls.addEventListener('change', draw);
+const ambient = new THREE.HemisphereLight(0xffffff, 0x444444, 0.35);
+const sun = new THREE.DirectionalLight(0xffffff, 2.4);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 2.2, bottom: -0.6, near: 0.1, far: 12 });
+sun.shadow.bias = -0.0004;
+scene.add(ambient, sun, sun.target);
+const groundPlain = new THREE.MeshStandardMaterial({ color: 0x3a3b3f, roughness: 1 });
+const ground = new THREE.Mesh(new THREE.CircleGeometry(2.2, 64), groundPlain);
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+/* a stool, only under a sitting body */
+const stool = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 1, 32), groundPlain);
+stool.castShadow = stool.receiveShadow = true;
+stool.visible = false;
+scene.add(stool);
+
+let pending = false;
+function draw() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => { pending = false; renderer.render(scene, camera); });
+}
+new ResizeObserver(() => {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  draw();
+}).observe(well);
+
+/* ---------- looks ---------- */
+const look = { kind: 'Clay', values: 3, az: 40, el: 40 };
+function toneMap(n) {
+  const size = 256, data = new Uint8Array(size * 4);
+  for (let i = 0; i < size; i++) {
+    const v = Math.round(Math.min(n - 1, Math.floor(i / 256 * n)) * 255 / (n - 1));
+    data.set([v, v, v, 255], i * 4);
+  }
+  const t = new THREE.DataTexture(data, size, 1, THREE.RGBAFormat);
+  t.minFilter = t.magFilter = THREE.NearestFilter;
+  t.needsUpdate = true;
+  return t;
+}
+const clay = new THREE.MeshStandardMaterial({ color: 0xbdbdbd, roughness: 0.85 });
+const toon = new THREE.MeshToonMaterial({ color: 0xffffff, gradientMap: toneMap(3) });
+const groundToon = new THREE.MeshToonMaterial({ color: 0x777777, gradientMap: toon.gradientMap });
+const pickedColor = new THREE.Color(0xb39ddb);
+
+/* ---------- the body ---------- */
+const loader = new GLTFLoader();
+
+let body = null;     /* { root, meshes, own, parts, bySide, footBones, baseY } */
+let chosen = null;   /* a part */
+
+function sideOf(bone) {
+  const p = bone.getWorldPosition(new THREE.Vector3());
+  return Math.abs(p.x) < 0.02 ? 0 : p.x > 0 ? 1 : -1;
+}
+
+function load(model) {
+  document.getElementById('state').textContent = 'Loading…';
+  loader.load(model.file, gltf => {
+    if (body) scene.remove(body.root);
+    const root = gltf.scene;
+    const meshes = [], own = new Map();
+    root.traverse(o => {
+      if (o.isMesh) {
+        o.castShadow = o.receiveShadow = true;
+        o.frustumCulled = false;
+        meshes.push(o);
+        own.set(o, o.material);
+      }
+    });
+    /* 1.70 m, on the ground, in the middle (in its rest pose) */
+    root.updateMatrixWorld(true);
+    let box = new THREE.Box3().setFromObject(root);
+    root.scale.multiplyScalar(1.7 / box.getSize(new THREE.Vector3()).y);
+    root.updateMatrixWorld(true);
+    box = new THREE.Box3().setFromObject(root);
+    const c = box.getCenter(new THREE.Vector3());
+    root.position.sub(new THREE.Vector3(c.x, box.min.y, c.z));
+    scene.add(root);
+    root.updateMatrixWorld(true);
+
+    /* the parts, with what they were at rest */
+    const parts = [], boneToPart = new Map();
+    root.traverse(o => {
+      if (!o.isBone) return;
+      const n = o.name.toLowerCase();
+      for (const [role, re] of ROLES) {
+        if (!re.test(n)) continue;
+        const side = KIND[role] === 'trunk' ? 0 : sideOf(o);
+        const child = o.children.find(k => k.isBone);
+        const from = o.getWorldPosition(new THREE.Vector3());
+        const to = child ? child.getWorldPosition(new THREE.Vector3()) : from.clone().add(new THREE.Vector3(0, 0.1, 0));
+        const part = { role, side, bone: o, kind: KIND[role],
+          restLocal: o.quaternion.clone(),
+          parentRest: o.parent.getWorldQuaternion(new THREE.Quaternion()),
+          axis: to.sub(from).normalize(),
+          extra: new THREE.Quaternion(), /* what dragging added, in the parent's own frame */
+          angles: {} };
+        parts.push(part);
+        boneToPart.set(o, part);
+        break;
+      }
+    });
+    const feet = parts.filter(p => p.role === 'foot').map(p => p.bone);
+    /* each hand's frame at rest: along the fingers, across the knuckles, out of the palm */
+    const handFrame = {};
+    for (const side of [1, -1]) {
+      const at = role => parts.find(p => p.role === role && p.side === side).bone.getWorldPosition(new THREE.Vector3());
+      const along = at('middle2').sub(at('middle1')).normalize();
+      const across0 = at('index1').sub(at('pinky1'));
+      const normal = new THREE.Vector3().crossVectors(along, across0).normalize();
+      const across = new THREE.Vector3().crossVectors(normal, along).normalize();
+      handFrame[side] = { along, across, normal };
+    }
+    const baseY = Math.min(...feet.map(b => b.getWorldPosition(new THREE.Vector3()).y));
+    body = { root, meshes, own, parts, boneToPart, feet, baseY, handFrame, rootY: root.position.y, model };
+    chosen = null;
+    fillPartList();
+    applyLook();
+    setPose(currentPose);
+    showPart();
+    document.getElementById('state').textContent = '';
+  }, undefined, e => { document.getElementById('state').textContent = 'Could not open'; console.warn(e); });
+}
+
+/* a part's angles -> its bone, in the frame its parent had at rest:
+ * "forward" stays forward for the body, whatever bends above it */
+const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(0, 0, 1);
+function q(axis, deg) { return new THREE.Quaternion().setFromAxisAngle(axis, THREE.MathUtils.degToRad(deg || 0)); }
+/* how a part moves: [slider key, axis at rest, which way], outermost first.
+ * The same list places the bone and draws the rings, so they always agree. */
+function motions(p) {
+  const s = p.side || 1;
+  if (p.kind === 'finger' || p.kind === 'thumb') {
+    const h = body.handFrame[p.side];
+    return p.kind === 'thumb'
+      ? [['f', h.along, s], ['s', h.normal, s], ['t', p.axis, s]]
+      : [['f', h.across, -s], ['s', h.normal, s], ['t', p.axis, s]];
+  }
+  if (p.kind === 'arm') return [['f', Y, -s], ['u', Z, s], ['t', p.axis, s]];
+  if (p.kind === 'leg') return [['f', X, -1], ['o', Z, s], ['t', p.axis, s]];
+  return [['f', X, 1], ['s', Z, 1], ['t', Y, 1]];
+}
+function placePart(p) {
+  const w = new THREE.Quaternion();
+  for (const [key, axis, way] of motions(p)) w.multiply(q(axis, (p.angles[key] || 0) * way));
+  const inv = p.parentRest.clone().invert();
+  p.bone.quaternion.copy(p.extra).multiply(inv.multiply(w).multiply(p.parentRest).multiply(p.restLocal));
+}
+/* the feet back on the ground after a pose */
+function ground_() {
+  body.root.position.y = body.rootY;
+  body.root.updateMatrixWorld(true);
+  const low = Math.min(...body.feet.map(b => b.getWorldPosition(new THREE.Vector3()).y));
+  body.root.position.y += body.baseY - low;
+}
+function refresh() {
+  for (const p of body.parts) placePart(p);
+  ground_();
+  stool.visible = currentPose === 'Sit';
+  if (stool.visible) {
+    body.root.updateMatrixWorld(true);
+    const hips = body.parts.find(p => p.role === 'hips').bone.getWorldPosition(new THREE.Vector3());
+    const top = Math.max(0.2, hips.y - 0.09);
+    stool.scale.y = top;
+    stool.position.set(hips.x, top / 2, hips.z - 0.04);
+  }
+  updateRings();
+}
+
+let currentPose = 'Relaxed';
+function setPose(name) {
+  currentPose = name;
+  const pose = POSES[name];
+  for (const p of body.parts) {
+    const right = p.side === -1;
+    p.angles = { ...((right && pose[p.role + 'R']) || pose[p.role] || {}) };
+    p.extra.identity();
+  }
+  setHand(name === 'T-pose' ? 'Open' : 'Relaxed');
+  refresh();
+  showPart();
+  for (const b of document.querySelectorAll('#poses .chip')) b.classList.toggle('on', b.textContent === name);
+}
+
+/* ---------- touching the body: tap picks a part, drag bends it ---------- */
+const ray = new THREE.Raycaster(), at = new THREE.Vector2();
+let drag = null;  /* { id, part, pivot (screen), last angle, moved } */
+
+function partAt(x, y) {
+  const r = canvas.getBoundingClientRect();
+  at.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(at, camera);
+  for (const m of body.meshes) if (m.isSkinnedMesh) m.computeBoundingSphere();
+  const hit = ray.intersectObjects(body.meshes, false).find(h => h.object.isSkinnedMesh);
+  if (!hit) return null;
+  /* the bone that moves this spot most, then up to the nearest part */
+  const g = hit.object.geometry, si = g.attributes.skinIndex, sw = g.attributes.skinWeight;
+  let best = -1, bw = -1;
+  for (const v of [hit.face.a, hit.face.b, hit.face.c]) {
+    for (let k = 0; k < 4; k++) {
+      const w = sw.getComponent(v, k);
+      if (w > bw) { bw = w; best = si.getComponent(v, k); }
+    }
+  }
+  let bone = hit.object.skeleton.bones[best];
+  while (bone && !body.boneToPart.has(bone)) bone = bone.parent;
+  return bone ? body.boneToPart.get(bone) : null;
+}
+function screenOf(v) {
+  const p = v.clone().project(camera), r = canvas.getBoundingClientRect();
+  return [r.left + (p.x + 1) / 2 * r.width, r.top + (1 - p.y) / 2 * r.height];
+}
+function angleAround(c, x, y) { return Math.atan2(y - c[1], x - c[0]); }
+
+/* capture: before OrbitControls, so a drag on the body bends it instead of turning the view */
+canvas.addEventListener('pointerdown', e => {
+  if (!body || e.button !== 0 || drag) return;
+  const ring = chosen && ringAt(e.clientX, e.clientY);
+  if (ring) {
+    e.stopImmediatePropagation();
+    canvas.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, part: chosen, ring: ring.key, track: ringTrack(ring), x: e.clientX, y: e.clientY, moved: true };
+    updateRings();
+    return;
+  }
+  const part = partAt(e.clientX, e.clientY);
+  if (!part) { if (chosen) { chosen = null; showPart(); applyLook(); } return; }
+  e.stopImmediatePropagation();
+  canvas.setPointerCapture(e.pointerId);
+  /* the hips turn the whole body around its middle */
+  const pivot = screenOf(part.bone.getWorldPosition(new THREE.Vector3()));
+  drag = { id: e.pointerId, part, pivot, last: angleAround(pivot, e.clientX, e.clientY),
+    x: e.clientX, y: e.clientY, moved: false };
+  if (chosen !== part) { chosen = part; showPart(); applyLook(); }
+}, { capture: true });
+
+canvas.addEventListener('pointermove', e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (drag.ring) {
+    const t = drag.track, along = (e.clientX - drag.x) * t.tx + (e.clientY - drag.y) * t.ty;
+    drag.x = e.clientX; drag.y = e.clientY;
+    turnAbout(drag.part, drag.ring, THREE.MathUtils.radToDeg(along / t.px));
+    refresh();
+    syncSliders();
+    return;
+  }
+  if (!drag.moved && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4) return;
+  drag.moved = true;
+  /* too close to the joint, the angle jumps about: wait until the finger is away from it */
+  if (Math.hypot(e.clientX - drag.pivot[0], e.clientY - drag.pivot[1]) < 12) return;
+  const now = angleAround(drag.pivot, e.clientX, e.clientY);
+  let d = now - drag.last;
+  if (d > Math.PI) d -= 2 * Math.PI;
+  if (d < -Math.PI) d += 2 * Math.PI;
+  drag.last = now;
+  bendOnScreen(drag.part, d);
+});
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  drag = null;
+  showPart();
+  updateRings();
+}
+canvas.addEventListener('pointerup', endDrag);
+canvas.addEventListener('pointercancel', endDrag);
+
+/* turn a part about the line of sight through its joint, by d (screen radians, clockwise = plus) */
+const viewDir = new THREE.Vector3();
+function bendOnScreen(p, d) {
+  camera.getWorldDirection(viewDir);
+  const D = new THREE.Quaternion().setFromAxisAngle(viewDir, d);
+  const P = p.bone.parent.getWorldQuaternion(new THREE.Quaternion());
+  const inParent = P.clone().invert().multiply(D).multiply(P);
+  const before = p.extra.clone();
+  p.extra.premultiply(inParent);
+  /* hinge joints (elbow, knee, finger joints) only go their own way: keep what bending
+   * did along the hinge, as an angle with its limit, and drop the rest */
+  if (HINGES[p.role]) {
+    p.extra.copy(before);
+    const m = axesNow(p).find(a => a.key === 'f');
+    const along = viewDir.dot(m.axis);
+    if (Math.abs(along) > 0.2) turnAbout(p, 'f', THREE.MathUtils.radToDeg(d) * along);
+  }
+  refresh();
+}
+/* each motion's axis in the world now, where its ring is drawn */
+function axesNow(p) {
+  const P = p.bone.parent.getWorldQuaternion(new THREE.Quaternion());
+  const R = P.multiply(p.extra).multiply(p.parentRest.clone().invert());
+  const out = [];
+  for (const [key, axis, way] of motions(p)) {
+    out.push({ key, way, axis: axis.clone().applyQuaternion(R).normalize() });
+    R.multiply(q(axis, (p.angles[key] || 0) * way));
+  }
+  return out;
+}
+/* turn a part by deg about one of its own axes, within what the joint allows */
+function turnAbout(p, key, deg) {
+  const way = motions(p).find(m => m[0] === key)[2];
+  const [lo, hi] = limit(p.role, key);
+  p.angles[key] = Math.max(lo, Math.min(hi, (p.angles[key] || 0) + deg * way));
+}
+
+/* ---------- the rings: one per way the picked joint can turn ---------- */
+const RING_COLORS = [0xef6f6f, 0x7bd389, 0x6fa8ef];
+const rings = new THREE.Group();
+rings.renderOrder = 10;
+scene.add(rings);
+function keysOf(p) { return (HINGES[p.role] || SLIDERS[p.kind]).map(k => k[0]); }
+function colorOf(p, key) { return RING_COLORS[motions(p).findIndex(m => m[0] === key)]; }
+function ringSize(p) {
+  const child = p.bone.children.find(k => k.isBone);
+  const len = child ? p.bone.getWorldPosition(new THREE.Vector3()).distanceTo(child.getWorldPosition(new THREE.Vector3())) : 0.08;
+  const min = p.kind === 'finger' || p.kind === 'thumb' ? 0.03 : p.kind === 'trunk' ? 0.16 : 0.09;
+  return Math.max(min, Math.min(0.2, len * 0.7));
+}
+function updateRings() {
+  rings.clear();
+  if (!chosen || !body) { draw(); return; }
+  body.root.updateMatrixWorld(true);
+  const center = chosen.bone.getWorldPosition(new THREE.Vector3());
+  const r = ringSize(chosen), keys = keysOf(chosen);
+  for (const a of axesNow(chosen)) {
+    if (!keys.includes(a.key)) continue;
+    const active = drag && drag.ring === a.key;
+    const look = new THREE.Mesh(new THREE.TorusGeometry(r, Math.max(0.0015, r * (active ? 0.07 : 0.045)), 8, 72),
+      new THREE.MeshBasicMaterial({ color: colorOf(chosen, a.key), depthTest: false, transparent: true, opacity: active ? 1 : 0.9 }));
+    /* a fatter, unseen ring to catch the finger */
+    const grab = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.2, 6, 48),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthTest: false, depthWrite: false }));
+    for (const m of [look, grab]) {
+      m.position.copy(center);
+      m.quaternion.setFromUnitVectors(Z, a.axis);
+      m.renderOrder = 10;
+      m.userData = { key: a.key, axis: a.axis, center, r };
+      rings.add(m);
+    }
+  }
+  draw();
+}
+function ringAt(x, y) {
+  if (!rings.children.length) return null;
+  const r = canvas.getBoundingClientRect();
+  at.set((x - r.left) / r.width * 2 - 1, -(y - r.top) / r.height * 2 + 1);
+  ray.setFromCamera(at, camera);
+  const hit = ray.intersectObjects(rings.children, false)[0];
+  return hit ? { ...hit.object.userData, point: hit.point } : null;
+}
+/* where a drag along a ring goes: the ring's direction under the finger, on screen,
+ * and how many pixels one radian along it is */
+function ringTrack(ring) {
+  const tangent = new THREE.Vector3().crossVectors(ring.axis, ring.point.clone().sub(ring.center)).normalize();
+  const a = screenOf(ring.point), b = screenOf(ring.point.clone().addScaledVector(tangent, ring.r * 0.05));
+  const dx = (b[0] - a[0]) / 0.05, dy = (b[1] - a[1]) / 0.05, len = Math.hypot(dx, dy);
+  /* a ring seen edge on: its direction is the one across the screen from its middle */
+  if (len < 25) {
+    const c = screenOf(ring.center), side = [a[0] - c[0], a[1] - c[1]], l2 = Math.hypot(...side) || 1;
+    return { tx: -side[1] / l2, ty: side[0] / l2, px: 60 };
+  }
+  return { tx: dx / len, ty: dy / len, px: len };
+}
+
+/* ---------- the panel ---------- */
+const sliderBox = document.getElementById('sliders');
+const partList = document.getElementById('partList');
+partList.addEventListener('change', () => {
+  chosen = body.parts[+partList.value] || null;
+  showPart();
+  applyLook();
+});
+function fillPartList() {
+  partList.innerHTML = '<option value="">Or pick from the list…</option>' + body.parts.map((p, i) =>
+    `<option value="${i}">${NAMES[p.role]}${p.side === 1 ? ', left' : p.side === -1 ? ', right' : ''}</option>`).join('');
+}
+function showPart() {
+  const label = document.getElementById('part');
+  document.getElementById('partBox').classList.toggle('open', !!chosen);
+  partList.value = chosen ? String(body.parts.indexOf(chosen)) : '';
+  sliderBox.innerHTML = '';
+  if (!chosen) { label.textContent = 'Tap the body to pick a part'; updateRings(); return; }
+  label.textContent = NAMES[chosen.role] + (chosen.side === 1 ? ', left' : chosen.side === -1 ? ', right' : '');
+  if (chosen.kind === 'finger' || chosen.kind === 'thumb' || chosen.role === 'hand') {
+    const row = document.createElement('div');
+    row.className = 'row';
+    row.style.margin = '6px 0';
+    for (const name of Object.keys(HANDS)) {
+      const b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = name;
+      b.addEventListener('click', () => { setHand(name, chosen.side); refresh(); showPart(); });
+      row.append(b);
+    }
+    sliderBox.append(row);
+  }
+  const list = HINGES[chosen.role] || SLIDERS[chosen.kind];
+  if (!HINGES[chosen.role] && !chosen.extra.equals(new THREE.Quaternion())) {
+    const note = document.createElement('div');
+    note.className = 'hint';
+    note.textContent = 'Dragged by hand: the sliders add to that. Reset this part to start over.';
+    sliderBox.append(note);
+  }
+  for (const [key, name] of list) {
+    const row = document.createElement('label');
+    row.className = 'slider';
+    const [lo, hi] = limit(chosen.role, key);
+    const input = Object.assign(document.createElement('input'), { type: 'range', min: lo, max: hi, step: 1,
+      value: chosen.angles[key] || 0 });
+    const out = document.createElement('output');
+    out.textContent = Math.round(chosen.angles[key] || 0) + '°';
+    input.addEventListener('input', () => {
+      chosen.angles[key] = +input.value;
+      out.textContent = input.value + '°';
+      placePart(chosen);
+      refresh();
+    });
+    const span = document.createElement('span');
+    const dot = document.createElement('i');
+    dot.style.cssText = `display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:#${colorOf(chosen, key).toString(16)}`;
+    span.append(dot, name);
+    row.append(span, input, out);
+    row.dataset.key = key;
+    sliderBox.append(row);
+  }
+  updateRings();
+}
+function syncSliders() {
+  for (const row of sliderBox.querySelectorAll('.slider')) {
+    const v = Math.round(chosen.angles[row.dataset.key] || 0);
+    row.querySelector('input').value = v;
+    row.querySelector('output').textContent = v + '°';
+  }
+}
+document.getElementById('resetPart').addEventListener('click', () => {
+  if (!chosen) return;
+  chosen.angles = {};
+  chosen.extra.identity();
+  refresh();
+  showPart();
+});
+document.getElementById('mirror').addEventListener('click', () => {
+  if (!chosen || !chosen.side) return;
+  const other = body.parts.find(p => p.role === chosen.role && p.side === -chosen.side);
+  if (!other) return;
+  other.angles = { ...chosen.angles };
+  /* the dragged part mirrored across the body's middle (x -> -x) */
+  const w = chosen.parentRest.clone().multiply(chosen.extra).multiply(chosen.parentRest.clone().invert());
+  w.set(w.x, -w.y, -w.z, w.w);
+  other.extra.copy(other.parentRest.clone().invert().multiply(w).multiply(other.parentRest));
+  refresh();
+});
+
+function chips(id, items, onPick, current) {
+  const box = document.getElementById(id), all = [];
+  for (const it of items) {
+    const b = document.createElement('button');
+    b.className = 'chip';
+    b.textContent = typeof it === 'string' || typeof it === 'number' ? it : it.name;
+    b.addEventListener('click', () => { for (const x of all) x.classList.toggle('on', x === b); onPick(it); });
+    if (current === it || current === b.textContent) b.classList.add('on');
+    all.push(b);
+    box.append(b);
+  }
+  return all;
+}
+chips('models', MODELS, load, MODELS[0]);
+chips('poses', Object.keys(POSES), setPose, currentPose);
+
+function applyLook() {
+  if (!body) return;
+  for (const m of body.meshes) {
+    const base = look.kind === 'Values' ? toon : clay;
+    m.material = base;
+  }
+  ground.material = stool.material = look.kind === 'Values' ? groundToon : groundPlain;
+  ambient.intensity = look.kind === 'Values' ? 0.05 : 0.35;
+  sun.intensity = look.kind === 'Values' ? 1.0 : 2.4;
+  /* the picked part lit: a see-through copy of the body, only where that bone moves it */
+  highlight();
+  draw();
+}
+let glow = [];
+function highlight() {
+  for (const g of glow) g.parent.remove(g);
+  glow = [];
+  if (!chosen || !body) return;
+  const idxOf = (mesh) => mesh.skeleton.bones.indexOf(chosen.bone);
+  for (const m of body.meshes) {
+    if (!m.isSkinnedMesh) continue;
+    const i = idxOf(m);
+    if (i < 0) continue;
+    const mat = new THREE.MeshBasicMaterial({ color: pickedColor, transparent: true, opacity: 0.55, depthTest: true });
+    mat.onBeforeCompile = sh => {
+      sh.uniforms.picked = { value: i };
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float picked;\nvarying float vPicked;')
+        .replace('#include <skinning_vertex>', `#include <skinning_vertex>
+          vPicked = (abs(skinIndex.x - picked) < 0.5 ? skinWeight.x : 0.0) + (abs(skinIndex.y - picked) < 0.5 ? skinWeight.y : 0.0)
+                  + (abs(skinIndex.z - picked) < 0.5 ? skinWeight.z : 0.0) + (abs(skinIndex.w - picked) < 0.5 ? skinWeight.w : 0.0);`);
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vPicked;')
+        .replace('vec4 diffuseColor = vec4( diffuse, opacity );', 'if (vPicked < 0.35) discard;\nvec4 diffuseColor = vec4( diffuse, opacity * vPicked );');
+    };
+    const copy = new THREE.SkinnedMesh(m.geometry, mat);
+    copy.bind(m.skeleton, m.bindMatrix);
+    copy.frustumCulled = false;
+    copy.renderOrder = 2;
+    m.parent.add(copy);
+    copy.position.copy(m.position); copy.quaternion.copy(m.quaternion); copy.scale.copy(m.scale);
+    glow.push(copy);
+  }
+}
+
+chips('look', ['Clay', 'Values'], k => { look.kind = k; applyLook(); }, 'Clay');
+chips('values', [2, 3, 4, 5, 6], n => {
+  look.values = n;
+  toon.gradientMap = groundToon.gradientMap = toneMap(n);
+  toon.needsUpdate = groundToon.needsUpdate = true;
+  if (look.kind !== 'Values') {
+    look.kind = 'Values';
+    for (const b of document.querySelectorAll('#look .chip')) b.classList.toggle('on', b.textContent === 'Values');
+  }
+  applyLook();
+}, '3');
+
+function setLight() {
+  const a = THREE.MathUtils.degToRad(look.az), e = THREE.MathUtils.degToRad(look.el), r = 5;
+  sun.position.set(Math.sin(a) * Math.cos(e) * r, Math.sin(e) * r + 0.01, Math.cos(a) * Math.cos(e) * r);
+  sun.target.position.set(0, 0.8, 0);
+  draw();
+}
+for (const [key, name, min, max] of [['az', 'Turn', -180, 180], ['el', 'Height', 5, 90]]) {
+  const row = document.createElement('label');
+  row.className = 'slider';
+  const input = Object.assign(document.createElement('input'), { type: 'range', min, max, value: look[key] });
+  const out = document.createElement('output');
+  out.textContent = look[key] + '°';
+  input.addEventListener('input', () => { look[key] = +input.value; out.textContent = input.value + '°'; setLight(); });
+  const span = document.createElement('span');
+  span.textContent = name;
+  row.append(span, input, out);
+  document.getElementById('light').append(row);
+}
+setLight();
+
+const VIEWS = { Front: [0, 1.0, 3.9], 'Three quarter': [2.7, 1.1, 2.8], Side: [3.9, 1.0, 0], Back: [0, 1.0, -3.9],
+  'From above': [1.7, 3.4, 2.0], 'From below': [2.0, 0.12, 3.2] };
+chips('views', Object.keys(VIEWS), k => {
+  camera.position.set(...VIEWS[k]);
+  controls.target.set(0, 0.85, 0);
+  controls.update();
+});
+
+load(MODELS[0]);
+
+
+const menu = document.getElementById('menu');
+document.getElementById('menuBtn').addEventListener('click', () => menu.classList.toggle('open'));
+canvas.addEventListener('pointerdown', () => menu.classList.remove('open'), { capture: true });
+document.getElementById('partDone').addEventListener('click', () => { chosen = null; showPart(); applyLook(); });
+</script>
+</body>
+</html>

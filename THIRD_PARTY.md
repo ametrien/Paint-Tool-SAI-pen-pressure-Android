@@ -18,6 +18,9 @@ licence certificate.
 | Eye icons of the settings (`src/main/res/drawable/ic_saipen_eye.xml`, `ic_saipen_eye_off.xml`) | ISC, "eye" and "eye-off" from [Lucide](https://lucide.dev), Copyright (c) 2026 Lucide Icons and Contributors; redrawn as Android vector drawables from their SVG paths | <https://github.com/lucide-icons/lucide> (`icons/eye.svg`, `icons/eye-off.svg`) |
 | `winhandler.exe` (`winhandler/`), in place of Winlator's | GNU GPL 3 with the same additional terms | this repository; written from the protocol in Winlator's `WinHandler.java`, built with MinGW-w64 by `build.sh` |
 | `wintab32.dll` (`third_party/wintab/`) | GNU GPL 3 with the same additional terms | [SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix), commit `c1c5e36`, `wintab-src/`; built with MinGW-w64, whose runtime is linked in (its notices are in `LICENSES.txt`) |
+| 3D body of the reference window: three.js (`src/main/assets/saipen/pose3d/three/`: `three.module.min.js`, `OrbitControls.js`, `GLTFLoader.js`, `BufferGeometryUtils.js`) | MIT, Copyright © 2010-2023 three.js authors (`three/LICENSE`) | <https://github.com/mrdoob/three.js>, release r160 (npm `three@0.160.0`), files as published |
+| 3D body of the reference window: the two bodies (`src/main/assets/saipen/pose3d/woman.glb`, `man.glb`) | CC0 1.0 (public domain), by Quaternius; textures, eyebrows and a helper sphere taken out, exported again with Blender 4.5 | "Universal Base Characters", free Standard version: <https://quaternius.com/packs/universalbasecharacters.html> |
+| 3D body page (`src/main/assets/saipen/pose3d/index.html`) | GNU GPL 3 with the same additional terms | this repository |
 
 ## The Android app it is built on
 

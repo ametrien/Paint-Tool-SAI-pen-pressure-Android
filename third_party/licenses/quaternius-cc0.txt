@@ -1,0 +1,16 @@
+The two bodies of the 3D body in the reference window (woman.glb, man.glb)
+are from "Universal Base Characters" (free Standard version) by Quaternius,
+https://quaternius.com/packs/universalbasecharacters.html
+
+Its licence file says:
+
+  License:
+  CC0 1.0 Universal (CC0 1.0)
+  Public Domain Dedication
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+  Models by @Quaternius
+
+Changed for Pen: textures, eyebrows and a helper sphere taken out, exported
+again as glTF binary with Blender 4.5. No licence is needed for them; the
+credit is given with thanks.

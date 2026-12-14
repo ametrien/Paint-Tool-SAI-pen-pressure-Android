@@ -29,6 +29,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.webkit.WebView;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
@@ -86,6 +87,8 @@ public final class ReferencePanel {
     private static final String PREF_TOOLS = "saipen_ref_tools";
     /* the name of the picture shown last, opened again next time */
     private static final String PREF_SHOWN = "saipen_ref_shown";
+    /* the window shows the 3D body instead of a picture */
+    private static final String PREF_3D = "saipen_ref_3d";
     /* the Folder strip shows at most this many small pictures, newest first */
     private static final int STRIP_MAX = 40;
     private static final String PREF_BALANCE = "saipen_ref_balance", PREF_ALPHA = "saipen_ref_alpha";
@@ -130,6 +133,10 @@ public final class ReferencePanel {
     /* the picture shown now, in F:\References; and the arrows round it */
     private static File shownFile;
     private static TextView prevArrow, nextArrow, counter;
+    /* 3D: a posable body in place of the picture (Pose3dView), made when asked for */
+    private static boolean mode3d;
+    private static WebView body3d;
+    private static TextView titleView, flipTopView, toolsButtonView, button3d;
     private static RefLook look = RefLook.PLAIN;
     /* the picture as kept, and as shown with its look */
     private static Bitmap source;
@@ -159,6 +166,8 @@ public final class ReferencePanel {
         store = new RefStore(new File(SaiPenSetup.drawingsFolder(), RecentDrawings.REFERENCES));
         shownFile = null;
         prevArrow = nextArrow = counter = null;
+        drop3d();
+        titleView = flipTopView = toolsButtonView = button3d = null;
         /* the first test builds kept pictures inside the app: they go to the folder */
         final RefStore st0 = store;
         final File old = new File(a.getFilesDir(), "reference");
@@ -192,11 +201,14 @@ public final class ReferencePanel {
         panel.setVisibility(View.VISIBLE);
         paintOwn();
         panel.post(() -> keepInside(panel));
-        if (source == null) loadCurrent();
+        if (mode3d) { if (body3d != null) body3d.onResume(); }
+        else if (source == null) loadCurrent();
     }
 
     public static void hide() {
         if (panel != null) panel.setVisibility(View.GONE);
+        /* the 3D body keeps its pose, but draws nothing while away */
+        if (body3d != null) body3d.onPause();
         paintOwn();
         setChosen(false);
         /* the big picture is let go while the window is away */
@@ -345,6 +357,7 @@ public final class ReferencePanel {
                     return;
                 }
                 if (gen != loadGen) return;
+                if (mode3d) setMode3d(false);
                 setSource(got, false);
                 remember(saved[0]);
                 showPlace();
@@ -423,6 +436,12 @@ public final class ReferencePanel {
             final int[] at = f == null ? new int[] {0, st.pictures().size()} : st.place(f);
             ui.post(() -> {
                 if (counter == null) return;
+                if (mode3d) {
+                    counter.setVisibility(View.GONE);
+                    prevArrow.setVisibility(View.INVISIBLE);
+                    nextArrow.setVisibility(View.INVISIBLE);
+                    return;
+                }
                 boolean many = at[1] > 1;
                 counter.setText(at[0] > 0 ? at[0] + " / " + at[1] : "");
                 counter.setVisibility(many && at[0] > 0 ? View.VISIBLE : View.GONE);
@@ -570,9 +589,17 @@ public final class ReferencePanel {
         title.setGravity(Gravity.CENTER_VERTICAL);
         title.setPadding((int) (4 * dp), 0, 0, 0);
         bar.addView(title, new LinearLayout.LayoutParams(0, barH, 1));
+        titleView = title;
+        TextView threeD = barButton(a, a.getString(R.string.saipen_ref_3d), R.string.saipen_ref_3d_long);
+        threeD.setTextSize(13);
+        threeD.setTypeface(Typeface.DEFAULT_BOLD);
+        bar.addView(threeD, new LinearLayout.LayoutParams((int) (44 * dp), barH));
+        button3d = threeD;
         TextView flipTop = barButton(a, "⇋", R.string.saipen_ref_flip);
         bar.addView(flipTop, new LinearLayout.LayoutParams((int) (40 * dp), barH));
+        flipTopView = flipTop;
         TextView toolsButton = barButton(a, "◐", R.string.saipen_ref_tools);
+        toolsButtonView = toolsButton;
         bar.addView(toolsButton, new LinearLayout.LayoutParams((int) (40 * dp), barH));
         TextView close = barButton(a, "×", R.string.saipen_ref_close);
         bar.addView(close, new LinearLayout.LayoutParams((int) (40 * dp), barH));
@@ -778,6 +805,7 @@ public final class ReferencePanel {
             box.post(() -> keepInside(box));
         });
         close.setOnClickListener(v -> hide());
+        threeD.setOnClickListener(v -> setMode3d(!mode3d));
         bar.setOnTouchListener(dragger(a, box, prefs));
         title.setOnTouchListener(dragger(a, box, prefs));
         grip.setOnTouchListener(resizer(a, box, flp, frame, prefs));
@@ -790,6 +818,62 @@ public final class ReferencePanel {
             box.setY(prefs.getFloat(PREF_Y, DEFAULT_Y) * Math.max(0, root.getHeight() - box.getHeight()));
             keepInside(box);
         });
+        if (prefs.getBoolean(PREF_3D, false)) setMode3d(true);
+    }
+
+    /** The window between a picture and the 3D body. The body is made the
+     *  first time and let go when the picture comes back (it is heavy). */
+    private static void setMode3d(boolean on) {
+        Activity a = activity;
+        if (a == null || panel == null || !(well instanceof FrameLayout)) return;
+        mode3d = on;
+        PreferenceManager.getDefaultSharedPreferences(a).edit().putBoolean(PREF_3D, on).apply();
+        FrameLayout frame = (FrameLayout) well;
+        if (on) {
+            if (body3d == null) {
+                try {
+                    body3d = Pose3dView.make(a);
+                } catch (RuntimeException ex) {
+                    /* no WebView on this device (turned off, or being updated) */
+                    Log.w(TAG, "3D body: no WebView", ex);
+                    Toast.makeText(a, R.string.saipen_ref_3d_none, Toast.LENGTH_LONG).show();
+                    mode3d = false;
+                    PreferenceManager.getDefaultSharedPreferences(a).edit().putBoolean(PREF_3D, false).apply();
+                    return;
+                }
+                /* under the ◢ grip and the arrows */
+                frame.addView(body3d, 0, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            }
+            body3d.setVisibility(View.VISIBLE);
+            body3d.onResume();
+            /* the picture is let go meanwhile */
+            loadGen++;
+            lookGen++;
+            source = null;
+            if (image != null) {
+                image.setBitmap(null, false);
+                image.setVisibility(View.GONE);
+            }
+            if (tools != null) tools.setVisibility(View.GONE);
+        } else {
+            drop3d();
+            if (image != null) image.setVisibility(View.VISIBLE);
+            if (tools != null) tools.setVisibility(PreferenceManager.getDefaultSharedPreferences(a).getBoolean(PREF_TOOLS, true) ? View.VISIBLE : View.GONE);
+            if (isShown()) loadCurrent();
+        }
+        if (titleView != null) titleView.setText(on ? R.string.saipen_ref_3d_title : R.string.saipen_ref_title);
+        if (flipTopView != null) flipTopView.setVisibility(on ? View.GONE : View.VISIBLE);
+        if (toolsButtonView != null) toolsButtonView.setVisibility(on ? View.GONE : View.VISIBLE);
+        if (button3d != null) button3d.setTextColor(on ? FloatingKeys.COLORS_LIT[0] : TEXT_DIM);
+        showPlace();
+        panel.post(() -> keepInside(panel));
+    }
+
+    private static void drop3d() {
+        if (body3d == null) return;
+        if (body3d.getParent() instanceof ViewGroup) ((ViewGroup) body3d.getParent()).removeView(body3d);
+        body3d.destroy();
+        body3d = null;
     }
 
     /** Recent: small pictures of those kept, the one shown first and lit;

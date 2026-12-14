@@ -32,4 +32,8 @@
     <string name="saipen_ref_own_info">参考图窗口自己的按钮，与按键分开：点一下显示或隐藏窗口，拖动可移动按钮。</string>
     <string name="saipen_ref_newer">较新的图片</string>
     <string name="saipen_ref_older">较旧的图片</string>
+    <string name="saipen_ref_3d">3D</string>
+    <string name="saipen_ref_3d_long">可摆姿势的 3D 人体，代替图片</string>
+    <string name="saipen_ref_3d_title">3D 人体</string>
+    <string name="saipen_ref_3d_none">3D 人体需要 Android System WebView，但此设备上它已关闭或没有安装。</string>
 </resources>

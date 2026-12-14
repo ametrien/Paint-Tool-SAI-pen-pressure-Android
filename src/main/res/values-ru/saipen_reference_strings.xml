@@ -32,4 +32,8 @@
     <string name="saipen_ref_own_info">Своя кнопка окна с референсом, отдельно от клавиш: одно касание показывает или скрывает окно, перетаскивание двигает кнопку.</string>
     <string name="saipen_ref_newer">Картинка новее</string>
     <string name="saipen_ref_older">Картинка старее</string>
+    <string name="saipen_ref_3d">3D</string>
+    <string name="saipen_ref_3d_long">3D-фигура, которую можно ставить в позу, вместо картинки</string>
+    <string name="saipen_ref_3d_title">3D-фигура</string>
+    <string name="saipen_ref_3d_none">Для 3D-фигуры нужен Android System WebView, а на этом устройстве он выключен или его нет.</string>
 </resources>
