@@ -117,6 +117,8 @@ public final class ReferencePanel {
     private static TextView ownButton;
     private static View well;
     private static int alphaPercent = 100;
+    /* what the Off/on switch in the Blur and Values headings goes back to */
+    private static int lastValues = 3, lastBlur = 6;
     /* the last touch was on the window: Ctrl+V pastes here */
     private static boolean chosen;
     private static boolean ctrlVTaken;
@@ -152,6 +154,8 @@ public final class ReferencePanel {
         look = new RefLook(prefs.getInt(PREF_BLUR, 0), prefs.getBoolean(PREF_GREY, false),
             prefs.getInt(PREF_VALUES, 0), prefs.getInt(PREF_BALANCE, 0), prefs.getBoolean(PREF_FLIP, false));
         alphaPercent = Math.max(ALPHA_MIN, Math.min(100, prefs.getInt(PREF_ALPHA, 100)));
+        if (look.values > 0) lastValues = look.values;
+        if (look.blur > 0) lastBlur = look.blur;
         if (ownButton != null && ownButton.getParent() instanceof ViewGroup) ((ViewGroup) ownButton.getParent()).removeView(ownButton);
         ownButton = null;
         well = null;
@@ -456,6 +460,8 @@ public final class ReferencePanel {
         PreferenceManager.getDefaultSharedPreferences(activity).edit()
             .putInt(PREF_BLUR, l.blur).putBoolean(PREF_GREY, l.grey)
             .putInt(PREF_VALUES, l.values).putInt(PREF_BALANCE, l.balance).putBoolean(PREF_FLIP, l.flip).apply();
+        if (l.values > 0) lastValues = l.values;
+        if (l.blur > 0) lastBlur = l.blur;
         if (paintControls != null) paintControls.run();
         if (before.samePixels(l)) {
             if (image != null) image.setFlip(l.flip);
@@ -596,12 +602,25 @@ public final class ReferencePanel {
         box.addView(t);
         t.setVisibility(prefs.getBoolean(PREF_TOOLS, true) ? View.VISIBLE : View.GONE);
 
+        /* the state at the end of the Blur and Values headings is a switch
+         * too, as it looks like one (owner, 2026-12-14): off, or back to the
+         * last setting */
+        for (TextView v : new TextView[] {values[0], values[1]}) {
+            v.setPadding((int) (10 * dp), (int) (2 * dp), (int) (10 * dp), (int) (2 * dp));
+            v.setMinHeight((int) (28 * dp));
+            v.setGravity(Gravity.CENTER);
+        }
+        values[0].setOnClickListener(v -> changeLook(look.withBlur(look.blur > 0 ? 0 : lastBlur)));
+        values[1].setOnClickListener(v -> changeLook(look.withValues(look.values > 0 ? 0 : lastValues)));
+
         paintControls = () -> {
             blur.setProgress(look.blur);
             for (int i = 0; i < toneChips.length; i++) lightChip(toneChips[i], toneSteps[i] == look.values, lit, dp);
             values[0].setText(look.blur == 0 ? a.getString(R.string.saipen_ref_off) : String.valueOf(look.blur));
             values[1].setText(look.values == 0 ? a.getString(R.string.saipen_ref_off)
                 : a.getString(R.string.saipen_ref_tones, look.values));
+            lightChip(values[0], look.blur > 0, lit, dp);
+            lightChip(values[1], look.values > 0, lit, dp);
             balance.setProgress(look.balance + RefLook.BALANCE_MAX);
             balance.setEnabled(look.values > 0);
             balance.setAlpha(look.values > 0 ? 1f : 0.4f);
