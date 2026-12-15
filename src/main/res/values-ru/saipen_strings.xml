@@ -550,6 +550,8 @@
     <string name="saipen_whats_new_title">Что нового в Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Все жесты и многое другое: «Ещё», «О Pen» на этом экране.</string>
     <string-array name="saipen_whats_new">
+        <item>Тестовая версия, новое в «Ещё»: «Проверить устройство». Если ваше перо, графический планшет, клавиатура или контроллер работают в SAI не так, как надо, пройдите шаги и пришлите мне текст («Копировать» или «Поделиться»). В нём видно, что присылает устройство и куда Pen это отправляет, и я смогу понять, что идёт не так.</item>
+        <item>«Жесты», «Ластик на обратном конце пера»: этот пункт ничего не делал, обратный конец всегда рисовал. Теперь он делает то, что выбрано.</item>
         <item>Тестовая версия: если после запуска SAI не реагирует на касания пером или пальцем (курсор двигается, но ничего не нажимается), напишите мне, пожалуйста, реагирует ли он теперь. Если всё ещё нет, пришлите текст отсюда: «Ещё», «Сообщить о проблеме», «Копировать». Теперь там видно и то, что было с окнами SAI.</item>
         <item>SAI мог замирать, если его собственный вопрос (например, Aborted Works после того, как SAI закрыли смахиванием) открывался спрятанным за его окном. Теперь Pen выводит такой вопрос вперёд.</item>
         <item>Четыре пальца, вкладка «Окна»: «Собрать окна SAI» возвращает все окна SAI на экран, ни одно не больше него, если какое-то окно уже не достать. Там же «Вернуть SAI на весь экран»: теперь эта команда ещё и выводит вперёд вопрос, которого ждёт SAI, и снова делает SAI активным окном.</item>
@@ -676,6 +678,59 @@
     <string name="saipen_report_intro">Вставьте это в своё сообщение (на Reddit или GitHub): устройство, настройки Pen и SAI и то, как быстро рисовал SAI. Лицензии, System ID и названий файлов здесь нет, и ничего не отправляется: текст только копируется.</string>
     <string name="saipen_report_copy">Копировать</string>
     <string name="saipen_report_copied">Скопировано. Вставьте это в своё сообщение.</string>
+
+    <!-- Test a device (DeviceTestDialog) -->
+    <string name="saipen_devtest">Проверить устройство</string>
+    <string name="saipen_devtest_intro">Для пера, планшета, клавиатуры или контроллера, которые не работают в SAI: пройдите шаги, затем «Копировать» или «Поделиться» и пришлите текст вместе с сообщением о проблеме. В нём видно, что присылает Android и куда Pen отправил бы это в SAI. Только названия клавиш, а не то, что вы печатаете; сам по себе текст никуда не отправляется.</string>
+    <string name="saipen_devtest_step_n">Шаг %1$d из %2$d: %3$s</string>
+    <string name="saipen_devtest_step_draw">проведите пером линию по серой области.</string>
+    <string name="saipen_devtest_step_hover">подержите перо в воздухе прямо над серой областью, не касаясь.</string>
+    <string name="saipen_devtest_step_buttons">нажмите каждую кнопку пера: один раз в воздухе и один раз касаясь экрана.</string>
+    <string name="saipen_devtest_step_eraser">если у пера есть ластик на обратном конце, коснитесь им серой области.</string>
+    <string name="saipen_devtest_step_finger">коснитесь серой области пальцем и проведите по ней.</string>
+    <string name="saipen_devtest_step_keys">нажмите по очереди каждую клавишу или кнопку, которая не работает (пробел, Ctrl+Z, кнопки контроллера).</string>
+    <string name="saipen_devtest_step_free">всё остальное, что не работает. Затем нажмите «Копировать отчёт» и пришлите текст вместе с сообщением о проблеме.</string>
+    <string name="saipen_devtest_next">Следующий шаг ›</string>
+    <string name="saipen_devtest_nothing">Ничего не появилось</string>
+    <string name="saipen_devtest_share">Поделиться</string>
+    <string name="saipen_devtest_close">Закрыть</string>
+    <string name="saipen_devtest_pad">Касайтесь, рисуйте и держите перо над этой областью</string>
+    <string name="saipen_devtest_devices">Подключённые устройства:</string>
+    <string name="saipen_devtest_back">‹ Назад</string>
+    <string name="saipen_devtest_clear">Очистить</string>
+    <string name="saipen_devtest_copy_report">Копировать отчёт</string>
+    <string name="saipen_devtest_eraser_end">ластик</string>
+    <string name="saipen_devtest_finger">палец</string>
+    <string name="saipen_devtest_pen_button">с кнопкой пера</string>
+    <string name="saipen_devtest_in_air">в воздухе</string>
+    <string name="saipen_devtest_log">Что пришло (новое внизу):</string>
+    <string name="saipen_devtest_tab_draw">Линия</string>
+    <string name="saipen_devtest_tab_hover">Над экраном</string>
+    <string name="saipen_devtest_tab_buttons">Кнопки пера</string>
+    <string name="saipen_devtest_tab_eraser">Ластик</string>
+    <string name="saipen_devtest_tab_finger">Палец</string>
+    <string name="saipen_devtest_tab_keys">Клавиши</string>
+    <string name="saipen_devtest_tab_free">Другое</string>
+    <string name="saipen_devtest_conn_bluetooth">Bluetooth</string>
+    <string name="saipen_devtest_conn_plugged">Подключено или беспроводное</string>
+    <string name="saipen_devtest_conn_builtin">Встроено в планшет</string>
+    <string name="saipen_devtest_conn_virtual">Виртуальное</string>
+    <string name="saipen_devtest_kind_pen">перо</string>
+    <string name="saipen_devtest_kind_touchscreen">сенсорный экран</string>
+    <string name="saipen_devtest_kind_mouse">мышь</string>
+    <string name="saipen_devtest_kind_touchpad">тачпад</string>
+    <string name="saipen_devtest_kind_keyboard">клавиатура</string>
+    <string name="saipen_devtest_kind_controller">контроллер</string>
+    <string name="saipen_devtest_kind_buttons">кнопки</string>
+    <string name="saipen_devtest_seen_as">видится как: %1$s</string>
+    <string name="saipen_devtest_pressure_yes">нажим: есть</string>
+    <string name="saipen_devtest_pressure_no">нажим: нет</string>
+    <plurals name="saipen_devtest_hidden">
+        <item quantity="one">ещё %d встроенное (датчики, кнопки громкости): есть в скопированном тексте</item>
+        <item quantity="few">ещё %d встроенных (датчики, кнопки громкости): есть в скопированном тексте</item>
+        <item quantity="many">ещё %d встроенных (датчики, кнопки громкости): есть в скопированном тексте</item>
+        <item quantity="other">ещё %d встроенных (датчики, кнопки громкости): есть в скопированном тексте</item>
+    </plurals>
 
     <!-- страница «Язык»: три строки, каждая открывает короткий список (AppLanguage, SaiLanguage, FontLink) -->
     <string name="saipen_lang_app_title">Pen</string>

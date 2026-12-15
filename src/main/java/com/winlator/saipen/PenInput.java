@@ -219,6 +219,39 @@ public final class PenInput {
         return toolType == TOOL_TYPE_STYLUS || toolType == TOOL_TYPE_ERASER;
     }
 
+    /* MotionEvent.getButtonState() bits (android.view.MotionEvent), copied
+     * so the button decisions below run in the JVM tests too */
+    public static final int MOTION_BUTTON_SECONDARY = 2;
+    public static final int MOTION_BUTTON_TERTIARY = 4;
+    public static final int MOTION_BUTTON_STYLUS_PRIMARY = 32;
+    public static final int MOTION_BUTTON_STYLUS_SECONDARY = 64;
+
+    /**
+     * The pen's other end, on pens that have an eraser end: the Gestures row
+     * "the eraser end" (Gestures.Input.PEN_ERASER) acts on it.
+     *
+     * THE TRAP: this is decided here, not in TouchpadView's MotionEvent
+     * wrapper alone. That wrapper is in the Winlator patch, which the JVM
+     * tests cannot reach; until 2026-12-14 it never said "eraser", so the
+     * eraser end always drew, whatever its Gestures row said, while every
+     * test here passed with a made-up event that did.
+     */
+    public static boolean isEraserTool(int toolType) {
+        return toolType == TOOL_TYPE_ERASER;
+    }
+
+    /** The pen's (first) side button in a MotionEvent's button state:
+     *  Android's own name for it, or the right button some pens send. */
+    public static boolean sideButtonIn(int buttonState) {
+        return (buttonState & (MOTION_BUTTON_STYLUS_PRIMARY | MOTION_BUTTON_SECONDARY)) != 0;
+    }
+
+    /** The pen's second side button: Android's own name for it, or the
+     *  middle button that some tablets' drivers send instead. */
+    public static boolean secondButtonIn(int buttonState) {
+        return (buttonState & (MOTION_BUTTON_STYLUS_SECONDARY | MOTION_BUTTON_TERTIARY)) != 0;
+    }
+
     /** Testing only (PROP_TEST_NO_HOVER): drop every hover event. */
     public void setIgnoreHover(boolean ignoreHover) {
         this.ignoreHover = ignoreHover;

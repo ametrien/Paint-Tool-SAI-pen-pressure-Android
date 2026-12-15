@@ -568,6 +568,58 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_report_copy">Copy</string>
     <string name="saipen_report_copied">Copied. Paste it into your report.</string>
 
+    <!-- Test a device (DeviceTestDialog): what a pen, tablet, keyboard or
+         controller sends, for a report; the text itself stays English -->
+    <string name="saipen_devtest">Test a device</string>
+    <string name="saipen_devtest_intro">For a pen, tablet, keyboard or controller that doesn\'t work in SAI: follow the steps, then Copy or Share the text and send it with your report. It shows what Android sends and where Pen would send it in SAI. Key names only, never what you type; nothing is sent by itself.</string>
+    <string name="saipen_devtest_step_n">Step %1$d of %2$d: %3$s</string>
+    <string name="saipen_devtest_step_draw">draw a line on the grey area with the pen.</string>
+    <string name="saipen_devtest_step_hover">hold the pen in the air just above the grey area, without touching.</string>
+    <string name="saipen_devtest_step_buttons">press each of the pen\'s buttons, once in the air and once while touching.</string>
+    <string name="saipen_devtest_step_eraser">if the pen has an eraser end, touch the grey area with it.</string>
+    <string name="saipen_devtest_step_finger">tap and draw on the grey area with a finger.</string>
+    <string name="saipen_devtest_step_keys">press each key or button that doesn\'t work, one at a time (Space, Ctrl+Z, a controller\'s buttons).</string>
+    <string name="saipen_devtest_step_free">anything else that doesn\'t work. Then tap Copy report and send the text with your report.</string>
+    <string name="saipen_devtest_next">Next step ›</string>
+    <string name="saipen_devtest_nothing">Nothing showed up</string>
+    <string name="saipen_devtest_share">Share</string>
+    <string name="saipen_devtest_close">Close</string>
+    <string name="saipen_devtest_pad">Touch, draw and hover here</string>
+    <string name="saipen_devtest_devices">Connected devices:</string>
+    <string name="saipen_devtest_back">‹ Back</string>
+    <string name="saipen_devtest_clear">Clear</string>
+    <string name="saipen_devtest_copy_report">Copy report</string>
+    <string name="saipen_devtest_eraser_end">eraser end</string>
+    <string name="saipen_devtest_finger">finger</string>
+    <string name="saipen_devtest_pen_button">pen button held</string>
+    <string name="saipen_devtest_in_air">in the air</string>
+    <string name="saipen_devtest_log">What came in (newest at the bottom):</string>
+    <string name="saipen_devtest_tab_draw">Draw</string>
+    <string name="saipen_devtest_tab_hover">Hover</string>
+    <string name="saipen_devtest_tab_buttons">Pen buttons</string>
+    <string name="saipen_devtest_tab_eraser">Eraser</string>
+    <string name="saipen_devtest_tab_finger">Finger</string>
+    <string name="saipen_devtest_tab_keys">Keys</string>
+    <string name="saipen_devtest_tab_free">Other</string>
+    <string name="saipen_devtest_conn_bluetooth">Bluetooth</string>
+    <string name="saipen_devtest_conn_plugged">Plugged in or wireless</string>
+    <string name="saipen_devtest_conn_builtin">Built into the tablet</string>
+    <string name="saipen_devtest_conn_virtual">Virtual</string>
+    <string name="saipen_devtest_kind_pen">pen</string>
+    <string name="saipen_devtest_kind_touchscreen">touchscreen</string>
+    <string name="saipen_devtest_kind_mouse">mouse</string>
+    <string name="saipen_devtest_kind_touchpad">touchpad</string>
+    <string name="saipen_devtest_kind_keyboard">typing keyboard</string>
+    <string name="saipen_devtest_kind_controller">controller</string>
+    <string name="saipen_devtest_kind_buttons">buttons</string>
+    <string name="saipen_devtest_seen_as">seen as %1$s</string>
+    <string name="saipen_devtest_pressure_yes">pressure: yes</string>
+    <string name="saipen_devtest_pressure_no">pressure: no</string>
+    <plurals name="saipen_devtest_hidden">
+        <item quantity="one">%d more of the tablet\'s own (sensors, volume keys): in the copied text</item>
+        <item quantity="other">%d more of the tablet\'s own (sensors, volume keys): in the copied text</item>
+    </plurals>
+
     <!-- What's new (WhatsNew): opens once after an update. FOR EACH RELEASE
          replace the lines of saipen_whats_new with that release's (here and
          in values-ru); an empty array shows nothing. A picture under a
@@ -577,6 +629,8 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
+        <item>Test version, new under More: \u201cTest a device\u201d. If your pen, drawing tablet, keyboard or controller doesn\'t work right in SAI, follow its steps and send me the text (Copy or Share). It shows what your device sends and where Pen sends it, so I can see what goes wrong.</item>
+        <item>Gestures, \u201cPen\'s eraser end\u201d: this row did nothing, the eraser end always drew. It now does what the row says.</item>
         <item>Test version: if SAI ignores taps with the pen or a finger after it starts (the cursor moves, but nothing clicks), please tell me whether it reacts now. If it still doesn\'t, send me the text from here: More, Report a problem, Copy. It now also shows what SAI\'s windows were doing.</item>
         <item>SAI could freeze when one of its own questions (such as \u201cAborted Works\u201d after SAI was swiped away) opened hidden behind its window. Pen now brings such a question to the front.</item>
         <item>Hold four fingers, Windows tab: \u201cGather SAI\'s windows\u201d puts every SAI window back on the screen, none bigger than it, when you can\'t reach one any more. \u201cBring SAI back to the whole screen\u201d is there too; it now also brings out a question SAI is waiting for and makes SAI the active window again.</item>

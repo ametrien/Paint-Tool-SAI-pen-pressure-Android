@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 5a2f248..8696ec3 100644
+index 5a2f248..eea3f20 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -5,14 +5,45 @@ android {
@@ -278,7 +278,7 @@ index 3bb2d01..02d6a4f 100644
              cbEnableBackgroundWakelock.setVisibility(isChecked ? View.VISIBLE : View.GONE);
              if (!isChecked) cbEnableBackgroundWakelock.setChecked(false);
 diff --git a/app/src/main/java/com/winlator/XServerDisplayActivity.java b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-index 18acd68..d085cda 100644
+index 18acd68..e76799b 100644
 --- a/app/src/main/java/com/winlator/XServerDisplayActivity.java
 +++ b/app/src/main/java/com/winlator/XServerDisplayActivity.java
 @@ -110,11 +110,17 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
@@ -616,7 +616,7 @@ index 18acd68..d085cda 100644
          }
  
          if (execPath != null) {
-@@ -1036,6 +1175,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -1036,6 +1190,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
      }
  
      private ScreenInfo resolveScreenInfo(String value) {
@@ -1277,7 +1277,7 @@ index 0940581..888c6ad 100644
          sessionActive.set(false);
          isSessionInBackground = false;
 diff --git a/app/src/main/java/com/winlator/widget/TouchpadView.java b/app/src/main/java/com/winlator/widget/TouchpadView.java
-index 89dd3fe..e0788b4 100644
+index 89dd3fe..e1b6c90 100644
 --- a/app/src/main/java/com/winlator/widget/TouchpadView.java
 +++ b/app/src/main/java/com/winlator/widget/TouchpadView.java
 @@ -2,8 +2,12 @@ package com.winlator.widget;
@@ -1653,7 +1653,7 @@ index 89dd3fe..e0788b4 100644
              this.x = (int)transformedPoint[0];
              this.y = (int)transformedPoint[1];
          }
-@@ -127,37 +430,189 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -127,37 +430,194 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
              return Mathf.roundPoint(dy);
          }
  
@@ -1749,14 +1749,19 @@ index 89dd3fe..e0788b4 100644
 +
 +        @Override
 +        public boolean sideButton() {
-+            return (event.getButtonState() & (MotionEvent.BUTTON_STYLUS_PRIMARY | MotionEvent.BUTTON_SECONDARY)) != 0;
++            return PenInput.sideButtonIn(event.getButtonState());
 +        }
 +
-+        /* a pen's second side button: Android's own name for it, or the
-+         * middle button that some tablets' drivers send instead */
 +        @Override
 +        public boolean secondButton() {
-+            return (event.getButtonState() & (MotionEvent.BUTTON_STYLUS_SECONDARY | MotionEvent.BUTTON_TERTIARY)) != 0;
++            return PenInput.secondButtonIn(event.getButtonState());
++        }
++
++        /* the eraser end: without this the Gestures row "the eraser end"
++         * never acted, it always drew (PenInput.isEraserTool) */
++        @Override
++        public boolean eraser() {
++            return PenInput.isEraserTool(event.getToolType(index));
 +        }
 +    }
 +
@@ -1845,7 +1850,7 @@ index 89dd3fe..e0788b4 100644
                      for (byte i = 0; i < MAX_FINGERS; i++) {
                          if (fingers[i] != null) {
                              int pointerIndex = event.findPointerIndex(i);
-@@ -172,6 +627,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -172,6 +632,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                              }
                          }
                      }
@@ -1854,7 +1859,7 @@ index 89dd3fe..e0788b4 100644
                  }
                  break;
              case MotionEvent.ACTION_UP:
-@@ -192,23 +649,287 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -192,23 +654,287 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return true;
      }
  
@@ -2145,7 +2150,7 @@ index 89dd3fe..e0788b4 100644
                      fourFingersTapCallback.run();
                  }
                  break;
-@@ -224,29 +945,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -224,29 +950,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
  
          Finger finger2 = numFingers == 2 ? findSecondFinger(finger1) : null;
          if (finger2 != null) {
@@ -2181,7 +2186,7 @@ index 89dd3fe..e0788b4 100644
          }
  
          if (!scrolling && numFingers <= 2 && !skipPointerMove) {
-@@ -295,19 +999,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -295,19 +1004,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          if (isEnabled() && pointerButtonLeftEnabled && !xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT)) {
              xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
              fingerPointerButtonLeft = finger;
@@ -2214,7 +2219,7 @@ index 89dd3fe..e0788b4 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
                  fingerPointerButtonLeft = null;
              }, 30);
-@@ -317,6 +1034,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -317,6 +1039,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private void releasePointerButtonRight(final Finger finger) {
          if (isEnabled() && pointerButtonRightEnabled && finger == fingerPointerButtonRight && xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_RIGHT)) {
              postDelayed(() -> {
@@ -2224,7 +2229,7 @@ index 89dd3fe..e0788b4 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_RIGHT);
                  fingerPointerButtonRight = null;
              }, 30);
-@@ -343,6 +1063,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -343,6 +1068,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          this.pointerButtonRightEnabled = pointerButtonRightEnabled;
      }
  
@@ -2235,7 +2240,7 @@ index 89dd3fe..e0788b4 100644
      public void setFourFingersTapCallback(Runnable fourFingersTapCallback) {
          this.fourFingersTapCallback = fourFingersTapCallback;
      }
-@@ -356,6 +1080,26 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -356,6 +1085,26 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      }
  
      public boolean onExternalMouseEvent(MotionEvent event) {
@@ -2262,7 +2267,7 @@ index 89dd3fe..e0788b4 100644
          boolean handled = false;
          if (isEnabled() && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
              int actionButton = event.getActionButton();
-@@ -379,20 +1123,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -379,20 +1128,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                      handled = true;
                      break;
                  case MotionEvent.ACTION_HOVER_MOVE:
@@ -2522,7 +2527,7 @@ index 2680054..f59c1b5 100644
              texture.setNeedsUpdate(true);
              if (onDrawListener != null) onDrawListener.run();
 diff --git a/app/src/main/java/com/winlator/xserver/Keyboard.java b/app/src/main/java/com/winlator/xserver/Keyboard.java
-index 3039610..a90ee53 100644
+index 3039610..1aef73b 100644
 --- a/app/src/main/java/com/winlator/xserver/Keyboard.java
 +++ b/app/src/main/java/com/winlator/xserver/Keyboard.java
 @@ -21,6 +21,8 @@ public class Keyboard {
@@ -2577,6 +2582,21 @@ index 3039610..a90ee53 100644
              }
          }
          else if (action == KeyEvent.ACTION_MULTIPLE) {
+@@ -142,6 +161,14 @@ public class Keyboard {
+         return XKeycode.KEY_CUSTOM_1;
+     }
+ 
++    /* SAI Pen: Test a device (DeviceTestDialog) says whether a key code
++     * has an X key here, the same table onKeyEvent reads */
++    private static final XKeycode[] KNOWN_KEYS = createKeycodeMap();
++
++    public static boolean isMappedKey(int keyCode) {
++        return keyCode >= 0 && keyCode < KNOWN_KEYS.length && KNOWN_KEYS[keyCode] != null;
++    }
++
+     private static XKeycode[] createKeycodeMap() {
+         XKeycode[] keycodeMap = new XKeycode[159];
+         keycodeMap[KeyEvent.KEYCODE_ENTER] = XKeycode.KEY_ENTER;
 diff --git a/app/src/main/java/com/winlator/xserver/ScreenInfo.java b/app/src/main/java/com/winlator/xserver/ScreenInfo.java
 index 4bc7937..aa43624 100644
 --- a/app/src/main/java/com/winlator/xserver/ScreenInfo.java
