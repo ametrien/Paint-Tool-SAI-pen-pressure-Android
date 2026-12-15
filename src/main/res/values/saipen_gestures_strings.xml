@@ -85,6 +85,6 @@
     <string name="saipen_gestures_done">Done</string>
     <string name="saipen_gestures_cancel">Cancel</string>
     <string name="saipen_gestures_hold_note">While drawing, hold four fingers still for a moment to change them over SAI.</string>
-    <string name="saipen_gestures_pen_tablet">External pen tablet (experimental)</string>
+    <string name="saipen_gestures_pen_tablet">External pen tablet (restart SAI)</string>
     <string name="saipen_gestures_pen_tablet_note">Turn this on for a pen tablet or drawing pad connected by USB, such as a Wacom Intuos or an XP-Pen: Winlator then lets go of the pointer and the pen works 1:1. It is the same setting as \"Capture pointer on external mouse\" in Winlator\'s settings, turned the other way round. It takes effect the next time SAI starts. Leave it off for a mouse.</string>
 </resources>

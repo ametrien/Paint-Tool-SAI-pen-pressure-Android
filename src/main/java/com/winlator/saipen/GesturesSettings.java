@@ -99,7 +99,7 @@ public final class GesturesSettings {
             section(a, dp, textColor, penBody, prefs, dialogTheme, "controller", R.drawable.ic_saipen_controller,
                 R.string.saipen_gestures_controller, R.string.saipen_gestures_controller_note,
                 Gestures.controllerInputs(), again);
-            addPenTablet(a, dp, textColor, penBody);
+            addPenTablet(a, dp, textColor, penBody, dialogTheme);
             /* all of them at once, once anything was changed */
             if (Gestures.changed(Gestures.actions(prefs.getAll())) > 0) {
                 TextView reset = link(a, dp, a.getString(R.string.saipen_gestures_reset_all));
@@ -209,7 +209,7 @@ public final class GesturesSettings {
      *  checkbox follows. Read when SAI starts, so it takes effect the next time. */
     static final String CAPTURE_POINTER_PREF = "capture_pointer_on_external_mouse";
 
-    private static void addPenTablet(Activity a, float dp, int textColor, LinearLayout body) {
+    private static void addPenTablet(Activity a, float dp, int textColor, LinearLayout body, int dialogTheme) {
         SharedPreferences wp = PreferenceManager.getDefaultSharedPreferences(a);
         android.widget.Switch tablet = new android.widget.Switch(a);
         tablet.setText(R.string.saipen_gestures_pen_tablet);
@@ -217,8 +217,25 @@ public final class GesturesSettings {
         tablet.setMinHeight((int) (48 * dp));
         tablet.setChecked(!wp.getBoolean(CAPTURE_POINTER_PREF, true));
         tablet.setOnCheckedChangeListener((b, on) -> wp.edit().putBoolean(CAPTURE_POINTER_PREF, !on).apply());
-        body.addView(tablet);
-        body.addView(note(a, a.getString(R.string.saipen_gestures_pen_tablet_note)));
+        /* the long note behind an (i), as the pen's heading has it (owner, 2026-12-15) */
+        LinearLayout line = new LinearLayout(a);
+        line.setOrientation(LinearLayout.HORIZONTAL);
+        line.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView info = new ImageView(a);
+        info.setImageResource(R.drawable.ic_saipen_info);
+        int ip = (int) (6 * dp);
+        info.setPadding(ip, ip, ip, ip);
+        info.setBackgroundResource(R.drawable.saipen_row);
+        info.setContentDescription(a.getString(R.string.saipen_gestures_pen_tablet));
+        info.setOnClickListener(v -> new AlertDialog.Builder(a, dialogTheme)
+            .setTitle(R.string.saipen_gestures_pen_tablet)
+            .setMessage(R.string.saipen_gestures_pen_tablet_note)
+            .setPositiveButton(android.R.string.ok, null).show());
+        line.addView(tablet, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams((int) (36 * dp), (int) (36 * dp));
+        ilp.setMarginStart((int) (8 * dp));
+        line.addView(info, ilp);
+        body.addView(line);
     }
 
     /** "Back to standard" under a part's rows, only when one of them was changed. */
