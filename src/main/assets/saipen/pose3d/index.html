@@ -818,7 +818,9 @@ let flipped = false;
 window.flipAll = flipAll;
 /* for trying poses from the console */
 window.__pose = { POSES, setPose, camera, controls, get body() { return body; } };
-document.getElementById('flipBtn').addEventListener('click', flipAll);
+/* only outside the app: in the app the window's bar has ⇋ */
+const flipBtn = document.getElementById('flipBtn');
+if (flipBtn) flipBtn.addEventListener('click', flipAll);
 
 function chips(id, items, onPick, current) {
   const box = document.getElementById(id), all = [];
