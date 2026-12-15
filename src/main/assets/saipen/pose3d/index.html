@@ -155,6 +155,14 @@ HINGES.thumb2 = HINGES.thumb3 = [['f', 'Curl']];
 /* how far a joint can go, [min, max] per slider; anything not listed: -180..180.
  * The knee keeps its old sign (minus = bend) so the poses read the same. */
 const LIMITS = {
+  /* every joint has its range, so none turns round further than a body can (owner, 2026-12-15).
+   * Signs as the ready poses use them: arm u+ up, f+ forward; leg f+ forward, o+ out; trunk f+ forward. */
+  hips: { f: [-90, 90], s: [-45, 45], t: [-180, 180] },
+  spine1: { f: [-25, 40], s: [-25, 25], t: [-35, 35] }, spine2: { f: [-25, 40], s: [-25, 25], t: [-35, 35] },
+  spine3: { f: [-25, 40], s: [-25, 25], t: [-35, 35] },
+  clavicle: { u: [-20, 30], f: [-25, 25], t: [-15, 15] },
+  upperArm: { u: [-95, 100], f: [-60, 150], t: [-100, 100] },
+  thigh: { f: [-40, 125], o: [-25, 60], t: [-45, 45] },
   forearm: { f: [0, 150], t: [-90, 90] }, shin: { f: [-150, 0], t: [-30, 30] }, toes: { f: [-40, 60] },
   hand: { u: [-80, 80], f: [-40, 40], t: [-90, 90] }, foot: { f: [-50, 40], o: [-30, 30], t: [-20, 20] },
   neck: { f: [-50, 60], s: [-40, 40], t: [-70, 70] }, head: { f: [-40, 40], s: [-30, 30], t: [-60, 60] },
@@ -590,18 +598,15 @@ canvas.addEventListener('pointercancel', endDrag);
 const viewDir = new THREE.Vector3();
 function bendOnScreen(p, d) {
   camera.getWorldDirection(viewDir);
-  const D = new THREE.Quaternion().setFromAxisAngle(viewDir, d);
-  const P = p.bone.parent.getWorldQuaternion(new THREE.Quaternion());
-  const inParent = P.clone().invert().multiply(D).multiply(P);
-  const before = p.extra.clone();
-  p.extra.premultiply(inParent);
-  /* hinge joints (elbow, knee, finger joints) only go their own way: keep what bending
-   * did along the hinge, as an angle with its limit, and drop the rest */
-  if (HINGES[p.role]) {
-    p.extra.copy(before);
-    const m = axesNow(p).find(a => a.key === 'f');
+  /* the turn on screen shared out over the ways this joint can turn, each within
+   * its limits (LIMITS): no free turn any more, so nothing twists round unlike a
+   * body. Hinges (elbow, knee, finger joints) only bend, as before. */
+  const keys = HINGES[p.role] ? ['f'] : keysOf(p);
+  const deg = THREE.MathUtils.radToDeg(d);
+  for (const m of axesNow(p)) {
+    if (!keys.includes(m.key)) continue;
     const along = viewDir.dot(m.axis);
-    if (Math.abs(along) > 0.2) turnAbout(p, 'f', THREE.MathUtils.radToDeg(d) * along);
+    if (Math.abs(along) > 0.15) turnAbout(p, m.key, deg * along);
   }
   refresh();
 }
