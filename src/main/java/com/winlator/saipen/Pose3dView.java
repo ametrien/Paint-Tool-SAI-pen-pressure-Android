@@ -33,7 +33,7 @@ final class Pose3dView {
     private Pose3dView() {}
 
     @SuppressLint("SetJavaScriptEnabled")
-    static WebView make(Activity a) {
+    static WebView make(Activity a, Object bridge) {
         WebView w = new WebView(a);
         WebSettings s = w.getSettings();
         s.setJavaScriptEnabled(true);
@@ -59,6 +59,9 @@ final class Pose3dView {
                 return true;
             }
         });
+        /* the page's only way out: ReferencePanel's PenBridge (keep the pose, the
+         * window's height, ⇋, a picture of the view); no other page ever loads */
+        if (bridge != null) w.addJavascriptInterface(bridge, "PenBridge");
         w.loadUrl(HOST + "index.html");
         return w;
     }

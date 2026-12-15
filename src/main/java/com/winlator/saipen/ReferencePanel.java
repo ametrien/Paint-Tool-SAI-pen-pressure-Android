@@ -29,6 +29,8 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
+import android.util.Base64;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
@@ -89,6 +91,8 @@ public final class ReferencePanel {
     private static final String PREF_SHOWN = "saipen_ref_shown";
     /* the window shows the 3D body instead of a picture */
     private static final String PREF_3D = "saipen_ref_3d";
+    /* the 3D body's pose, view and light, kept by its page (PenBridge) */
+    private static final String PREF_3D_STATE = "saipen_ref_3d_state";
     /* the Folder strip shows at most this many small pictures, newest first */
     private static final int STRIP_MAX = 40;
     private static final String PREF_BALANCE = "saipen_ref_balance", PREF_ALPHA = "saipen_ref_alpha";
@@ -137,6 +141,10 @@ public final class ReferencePanel {
     private static boolean mode3d;
     private static WebView body3d;
     private static TextView titleView, flipTopView, toolsButtonView, button3d;
+    /* the picture's height as set, and what the 3D part's panel adds under the body */
+    private static LinearLayout.LayoutParams frameLp;
+    private static int frameExtra;
+    private static boolean flipped3d;
     private static RefLook look = RefLook.PLAIN;
     /* the picture as kept, and as shown with its look */
     private static Bitmap source;
@@ -168,6 +176,8 @@ public final class ReferencePanel {
         prevArrow = nextArrow = counter = null;
         drop3d();
         titleView = flipTopView = toolsButtonView = button3d = null;
+        frameLp = null;
+        frameExtra = 0;
         /* the first test builds kept pictures inside the app: they go to the folder */
         final RefStore st0 = store;
         final File old = new File(a.getFilesDir(), "reference");
@@ -584,7 +594,7 @@ public final class ReferencePanel {
         LinearLayout bar = new LinearLayout(a);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        int barH = (int) (36 * dp);
+        int barH = (int) (40 * dp);
         TextView title = text(a, a.getString(R.string.saipen_ref_title), 14, TEXT);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         title.setSingleLine(true);
@@ -598,13 +608,14 @@ public final class ReferencePanel {
         bar.addView(threeD, new LinearLayout.LayoutParams((int) (44 * dp), barH));
         button3d = threeD;
         TextView flipTop = barButton(a, "⇋", R.string.saipen_ref_flip);
-        bar.addView(flipTop, new LinearLayout.LayoutParams((int) (40 * dp), barH));
+        bar.addView(flipTop, new LinearLayout.LayoutParams((int) (44 * dp), barH));
         flipTopView = flipTop;
-        TextView toolsButton = barButton(a, "◐", R.string.saipen_ref_tools);
+        /* the tools fold under the picture: ▾ to open them, ▴ to fold them */
+        TextView toolsButton = barButton(a, "▾", R.string.saipen_ref_tools);
         toolsButtonView = toolsButton;
-        bar.addView(toolsButton, new LinearLayout.LayoutParams((int) (40 * dp), barH));
+        bar.addView(toolsButton, new LinearLayout.LayoutParams((int) (44 * dp), barH));
         TextView close = barButton(a, "×", R.string.saipen_ref_close);
-        bar.addView(close, new LinearLayout.LayoutParams((int) (40 * dp), barH));
+        bar.addView(close, new LinearLayout.LayoutParams((int) (44 * dp), barH));
         box.addView(bar);
         bar.setBackground(FloatingKeys.rounded(BACK, 8 * dp));
 
@@ -643,6 +654,8 @@ public final class ReferencePanel {
         counter.setVisibility(View.GONE);
         int w = (int) (prefs.getInt(PREF_W, DEFAULT_W_DP) * dp), h = (int) (prefs.getInt(PREF_H, DEFAULT_H_DP) * dp);
         final LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h);
+        frameLp = flp;
+        frameExtra = 0;
         box.addView(frame, flp);
 
         /* the tools, folded away with ◐ */
@@ -671,10 +684,8 @@ public final class ReferencePanel {
         LinearLayout looks = new LinearLayout(a);
         looks.setOrientation(LinearLayout.HORIZONTAL);
         TextView grey = chip(a, dp, R.string.saipen_ref_grey);
-        TextView flip = chip(a, dp, R.string.saipen_ref_flip);
         TextView fit = chip(a, dp, R.string.saipen_ref_fit);
         looks.addView(grey, chipParams(dp));
-        looks.addView(flip, chipParams(dp));
         looks.addView(fit, chipParams(dp));
         t.addView(looks, topMargin(dp, 6));
 
@@ -749,9 +760,10 @@ public final class ReferencePanel {
             see.setProgress(alphaPercent);
             values[3].setText(alphaPercent + " %");
             lightChip(grey, look.grey || look.values > 0, lit, dp);
-            lightChip(flip, look.flip, lit, dp);
-            flipTop.setTextColor(look.flip ? lit : TEXT_DIM);
-            toolsButton.setTextColor(tools.getVisibility() == View.VISIBLE ? lit : TEXT_DIM);
+            if (!mode3d) flipTop.setTextColor(look.flip ? lit : TEXT_DIM);
+            boolean toolsOpen = tools.getVisibility() == View.VISIBLE;
+            toolsButton.setText(toolsOpen ? "▴" : "▾");
+            toolsButton.setTextColor(toolsOpen ? lit : TEXT_DIM);
             lightChip(recent, recentScroll.getVisibility() == View.VISIBLE, lit, dp);
         };
         paintControls.run();
@@ -792,7 +804,6 @@ public final class ReferencePanel {
             if (mode3d && body3d != null) body3d.evaluateJavascript("window.flipAll && flipAll()", null);
             else changeLook(look.withFlip(!look.flip));
         };
-        flip.setOnClickListener(flipIt);
         flipTop.setOnClickListener(flipIt);
         fit.setOnClickListener(v -> image.fitAgain());
         paste.setOnClickListener(v -> paste());
@@ -838,7 +849,7 @@ public final class ReferencePanel {
         if (on) {
             if (body3d == null) {
                 try {
-                    body3d = Pose3dView.make(a);
+                    body3d = Pose3dView.make(a, new Bridge());
                 } catch (RuntimeException ex) {
                     /* no WebView on this device (turned off, or being updated) */
                     Log.w(TAG, "3D body: no WebView", ex);
@@ -868,7 +879,7 @@ public final class ReferencePanel {
             if (isShown()) loadCurrent();
         }
         if (titleView != null) titleView.setText(on ? R.string.saipen_ref_3d_title : R.string.saipen_ref_title);
-        if (flipTopView != null) flipTopView.setTextColor(on ? TEXT_DIM : (look.flip ? FloatingKeys.COLORS_LIT[0] : TEXT_DIM));
+        if (flipTopView != null) flipTopView.setTextColor((on ? flipped3d : look.flip) ? FloatingKeys.COLORS_LIT[0] : TEXT_DIM);
         if (toolsButtonView != null) toolsButtonView.setVisibility(on ? View.GONE : View.VISIBLE);
         if (button3d != null) button3d.setTextColor(on ? FloatingKeys.COLORS_LIT[0] : TEXT_DIM);
         showPlace();
@@ -876,6 +887,8 @@ public final class ReferencePanel {
     }
 
     private static void drop3d() {
+        growFor3d(0);
+        flipped3d = false;
         if (body3d == null) return;
         if (body3d.getParent() instanceof ViewGroup) ((ViewGroup) body3d.getParent()).removeView(body3d);
         body3d.destroy();
@@ -1007,7 +1020,14 @@ public final class ReferencePanel {
         ownButton = b;
         paintOwn();
         b.setOnTouchListener(ownDragger(a, b, prefs));
-        root.addView(b, new FrameLayout.LayoutParams((int) (64 * dp), (int) (44 * dp), Gravity.TOP | Gravity.START));
+        root.addView(b, new FrameLayout.LayoutParams((int) (64 * dp), (int) (FloatingKeys.KBD_HEIGHT * dp), Gravity.TOP | Gravity.START));
+        /* the keys' colour or see-through changed over SAI: painted again */
+        if (colorWatch == null) {
+            colorWatch = (p, key) -> {
+                if (FloatingKeys.PREF_COLOR.equals(key) || KeysOpacity.PREF.equals(key)) paintOwn();
+            };
+            prefs.registerOnSharedPreferenceChangeListener(colorWatch);
+        }
         b.post(() -> {
             b.setX(prefs.getFloat(PREF_OWN_X, DEFAULT_OWN_X) * Math.max(0, root.getWidth() - b.getWidth()));
             b.setY(prefs.getFloat(PREF_OWN_Y, DEFAULT_OWN_Y) * Math.max(0, root.getHeight() - b.getHeight()));
@@ -1015,12 +1035,20 @@ public final class ReferencePanel {
         });
     }
 
-    /** Lit while the window is shown, like the ⌨ of its own. */
+    /* kept: SharedPreferences holds its listeners weakly */
+    private static SharedPreferences.OnSharedPreferenceChangeListener colorWatch;
+
+    /** Lit while the window is shown, like the ⌨ of its own, in the keys'
+     *  own colour and see-through (one family with the ⌨ and ⚙ buttons). */
     private static void paintOwn() {
         if (ownButton == null || activity == null) return;
         float dp = activity.getResources().getDisplayMetrics().density;
         boolean on = isShown();
-        ownButton.setBackground(FloatingKeys.rounded(on ? FloatingKeys.COLORS_LIT[0] : BACK, 10 * dp));
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
+        int color = FloatingKeys.colorIndex(prefs);
+        int opacity = KeysOpacity.of(prefs.getInt(KeysOpacity.PREF, KeysOpacity.BY_DEFAULT));
+        ownButton.setBackground(FloatingKeys.rounded(on ? FloatingKeys.COLORS_LIT[color]
+            : KeysOpacity.apply(FloatingKeys.COLORS_BACK[color], opacity), 10 * dp));
         ownButton.setTextColor(on ? Color.BLACK : TEXT);
     }
 
@@ -1069,6 +1097,80 @@ public final class ReferencePanel {
                 }
             }
         };
+    }
+
+    /** The 3D body's part panel opened (`px` tall) or closed (0): the window
+     *  grows by that much under the body, so the body keeps its size. */
+    private static void growFor3d(int px) {
+        if (frameLp == null || well == null || panel == null || root == null) { frameExtra = 0; return; }
+        /* never past the screen's bottom: the window moves up first */
+        int room = Math.max(0, root.getHeight() - panel.getHeight() + frameExtra);
+        int extra = Math.min(px, room);
+        if (extra == frameExtra) return;
+        frameLp.height += extra - frameExtra;
+        frameExtra = extra;
+        well.setLayoutParams(frameLp);
+        panel.post(() -> keepInside(panel));
+    }
+
+    /** What the 3D body's page may ask of the app (Pose3dView). Called on the
+     *  WebView's own thread: the window is changed on the main one. */
+    private static final class Bridge {
+        @JavascriptInterface
+        public String state() {
+            Activity a = activity;
+            return a == null ? null : PreferenceManager.getDefaultSharedPreferences(a).getString(PREF_3D_STATE, null);
+        }
+
+        @JavascriptInterface
+        public void saveState(String json) {
+            Activity a = activity;
+            if (a == null || json == null || json.length() > 200_000) return;
+            PreferenceManager.getDefaultSharedPreferences(a).edit().putString(PREF_3D_STATE, json).apply();
+        }
+
+        @JavascriptInterface
+        public void panelHeight(float cssPx) {
+            ui.post(() -> {
+                if (activity == null || !mode3d) return;
+                float dp = activity.getResources().getDisplayMetrics().density;
+                growFor3d(Math.max(0, Math.round(cssPx * dp)));
+            });
+        }
+
+        @JavascriptInterface
+        public void flipped(boolean on) {
+            ui.post(() -> {
+                flipped3d = on;
+                if (mode3d && flipTopView != null) flipTopView.setTextColor(on ? FloatingKeys.COLORS_LIT[0] : TEXT_DIM);
+            });
+        }
+
+        /** The view as a PNG (base64): kept in F:\References and shown as the picture. */
+        @JavascriptInterface
+        public void usePicture(String base64) {
+            final RefStore st = store;
+            if (st == null || base64 == null) return;
+            worker.execute(() -> {
+                File saved = null;
+                try {
+                    byte[] png = Base64.decode(base64, Base64.DEFAULT);
+                    File f = st.newFile(System.currentTimeMillis());
+                    try (OutputStream out = new FileOutputStream(f)) {
+                        out.write(png);
+                    }
+                    saved = f;
+                } catch (Exception | OutOfMemoryError ex) {
+                    Log.w(TAG, "3D body: could not keep the picture", ex);
+                }
+                final File got = saved;
+                ui.post(() -> {
+                    if (got == null || activity == null) return;
+                    remember(got);
+                    setMode3d(false);
+                });
+            });
+        }
     }
 
     // --- small parts ---------------------------------------------------------
@@ -1195,24 +1297,24 @@ public final class ReferencePanel {
                         startRawX = e.getRawX();
                         startRawY = e.getRawY();
                         startW = box.getWidth();
-                        startH = frame.getHeight();
+                        startH = frame.getHeight() - frameExtra;
                         return true;
                     case MotionEvent.ACTION_MOVE: {
                         int maxW = (int) (root.getWidth() - box.getX());
-                        int maxH = (int) (root.getHeight() - box.getY() - (box.getHeight() - frame.getHeight()));
+                        int maxH = (int) (root.getHeight() - box.getY() - (box.getHeight() - frame.getHeight())) - frameExtra;
                         int nw = (int) Math.max(MIN_W_DP * dp, Math.min(maxW, startW + e.getRawX() - startRawX));
                         int nh = (int) Math.max(MIN_H_DP * dp, Math.min(maxH, startH + e.getRawY() - startRawY));
                         ViewGroup.LayoutParams lp = box.getLayoutParams();
                         lp.width = nw;
                         box.setLayoutParams(lp);
-                        flp.height = nh;
+                        flp.height = nh + frameExtra;
                         frame.setLayoutParams(flp);
                         return true;
                     }
                     case MotionEvent.ACTION_UP:
                         prefs.edit()
                             .putInt(PREF_W, Math.round(box.getLayoutParams().width / dp))
-                            .putInt(PREF_H, Math.round(flp.height / dp))
+                            .putInt(PREF_H, Math.round((flp.height - frameExtra) / dp))
                             .apply();
                         box.post(() -> savePlace(box, prefs));
                         return true;

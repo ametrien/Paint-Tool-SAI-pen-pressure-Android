@@ -18,9 +18,14 @@
   .well { position: relative; flex: 1 1 auto; min-height: 0; touch-action: none; }
   .well canvas { display: block; width: 100%; height: 100%; }
   .state { position: fixed; left: 0; right: 0; top: 40%; text-align: center; color: var(--dim); pointer-events: none; }
-  .menuBtn { position: fixed; top: 6px; left: 6px; z-index: 3; width: 34px; height: 30px; border: 0; border-radius: 8px;
+  /* ☰, undo, redo (and ⇋ outside the app: in the app the window's bar has it) */
+  .topBar { position: fixed; top: 6px; left: 6px; z-index: 3; display: flex; gap: 6px; }
+  .menuBtn { width: 36px; height: 32px; border: 0; border-radius: 8px; padding: 0;
     background: var(--panel); color: var(--text); font-size: 16px; }
-  .menu { position: fixed; top: 42px; left: 6px; bottom: 6px; z-index: 3; width: min(270px, calc(100% - 12px));
+  .menuBtn.on { background: var(--lit); color: #000; }
+  .menuBtn:disabled { color: rgba(245,244,253,.3); }
+  /* a side sheet, not over the whole body: the view moves aside while it is open */
+  .menu { position: fixed; top: 44px; left: 6px; bottom: 6px; z-index: 3; width: min(232px, calc(62% - 6px));
     overflow-y: auto; background: var(--panel); border-radius: 10px; padding: 2px 10px 10px; display: none; }
   .menu.open { display: block; }
   h3 { font-size: 12px; color: var(--dim); font-weight: 600; margin: 10px 0 5px; }
@@ -33,12 +38,17 @@
   input[type=range] { width: 100%; accent-color: var(--lit); }
   .partBox { flex: none; background: #202124; border-top: 1px solid rgba(255,255,255,.08);
     padding: 4px 10px 6px; max-height: 48%; overflow-y: auto; display: none; }
+  /* in the app the window grows by the panel's height (PenBridge.panelHeight): the body keeps its size */
+  body.inApp .partBox { max-height: 75%; }
   .partBox.open { display: block; }
   .part { font-weight: 600; }
   .hint { color: var(--dim); font-size: 11px; margin-top: 2px; }
   .partBox .chip { min-height: 26px; }
   select { background: #2a2b2f; color: var(--text); border: 0; border-radius: 8px; padding: 4px; font: inherit; max-width: 100%; }
-  .tapHint { position: fixed; right: 8px; top: 10px; z-index: 1; color: var(--dim); font-size: 11px; pointer-events: none; }
+  /* how to touch the body: until the first touch */
+  .tapHint { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 1; color: var(--dim); font-size: 11px;
+    text-align: center; pointer-events: none; transition: opacity .4s; }
+  .tapHint.gone { opacity: 0; }
 </style>
 <script type="importmap">
 { "imports": { "three": "./three/build/three.module.min.js", "three/addons/": "./three/addons/" } }
@@ -47,14 +57,18 @@
 <body>
 <div class="well" id="well"><canvas id="canvas"></canvas></div>
 <div class="state" id="state">Loading…</div>
-<div class="tapHint">Tap or drag the body</div>
-<button class="menuBtn" id="menuBtn" aria-label="Menu">☰</button>
-<button class="menuBtn" id="flipBtn" style="left:46px" aria-label="Flip left and right" title="Flip left and right">⇋</button>
+<div class="tapHint" id="tapHint">Pen: bend a part · Finger: turn the view · Tap: pick a part</div>
+<div class="topBar">
+  <button class="menuBtn" id="menuBtn" aria-label="Menu">☰</button>
+  <button class="menuBtn" id="undoBtn" aria-label="Undo" title="Undo" disabled>↶</button>
+  <button class="menuBtn" id="redoBtn" aria-label="Redo" title="Redo" disabled>↷</button>
+  <button class="menuBtn" id="flipBtn" aria-label="Flip left and right" title="Flip left and right">⇋</button>
+</div>
 <div class="menu" id="menu">
-  <h3>Body</h3><div class="row" id="models"></div>
+  <div id="pictureBox"><h3>Picture</h3><div class="row"><button class="chip" id="usePicture">Use this view as a picture</button></div></div>
   <h3>Ready poses</h3><div class="row" id="poses"></div>
-  <h3>Look</h3><div class="row" id="look"></div>
-  <div class="row" id="values" style="margin-top:5px"></div>
+  <h3>Body</h3><div class="row" id="models"></div>
+  <h3>Values</h3><div class="row" id="values"></div>
   <h3>Light</h3><div id="light"></div>
   <h3>View</h3><div class="row" id="views"></div>
   <h3>Lens</h3><div class="row" id="lens"></div>
@@ -68,7 +82,7 @@
   </div>
   <div id="sliders"></div>
   <div class="hint">Drag a coloured ring to turn the part only that way.</div>
-  <div class="row" style="margin-top:6px">
+  <div class="row" style="margin-top:6px;padding-right:40px">
     <button class="chip" id="resetPart">Reset part</button>
     <button class="chip" id="mirror">Same on other side</button>
   </div>
@@ -77,6 +91,20 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+/* the app (ReferencePanel's PenBridge): keeps the pose, grows the window for
+ * the part's panel, lights its ⇋, takes a picture of the view. Not there when
+ * the page is opened in a browser to try it. */
+const Pen = window.PenBridge || null;
+if (Pen) {
+  document.body.classList.add('inApp');
+  document.getElementById('flipBtn').remove();
+} else {
+  document.getElementById('pictureBox').remove();
+}
+/* what was kept last time: the body, its pose, the view, the light */
+let saved = null;
+try { saved = Pen ? JSON.parse(Pen.state() || 'null') : null; } catch (e) { saved = null; }
 
 /* CC0 only (Quaternius, Universal Base Characters), without textures: ~96 KB each */
 const MODELS = [
@@ -219,6 +247,7 @@ const controls = new OrbitControls(camera, canvas);
 controls.target.set(0, 0.85, 0);
 controls.update();
 controls.addEventListener('change', draw);
+controls.addEventListener('end', () => keep());
 const ambient = new THREE.HemisphereLight(0xffffff, 0x444444, 0.35);
 const sun = new THREE.DirectionalLight(0xffffff, 2.4);
 sun.castShadow = true;
@@ -302,6 +331,8 @@ function sideOf(bone) {
 function load(model) {
   document.getElementById('state').textContent = 'Loading…';
   loader.load(model.file, gltf => {
+    /* the other body takes the same pose (both have the same bones) */
+    const carry = body ? poseSnap() : null;
     if (body) scene.remove(body.root);
     const root = gltf.scene;
     const meshes = [], own = new Map();
@@ -361,9 +392,17 @@ function load(model) {
     body = { root, meshes, own, parts, boneToPart, feet, baseY, handFrame, rootY: root.position.y, model };
     chosen = null;
     fillPartList();
+    if (saved && saved.model === model.name) {
+      putAll(saved);
+      saved = null;
+    } else if (carry) {
+      putPose(carry);
+    } else {
+      setPose(currentPose);
+    }
     applyLook();
-    setPose(currentPose);
     showPart();
+    keep();
     document.getElementById('state').textContent = '';
   }, undefined, e => { document.getElementById('state').textContent = 'Could not open'; console.warn(e); });
 }
@@ -458,17 +497,39 @@ function screenOf(v) {
 }
 function angleAround(c, x, y) { return Math.atan2(y - c[1], x - c[0]); }
 
+/* The pen (or a mouse) bends the body; a finger turns the view, as fingers
+ * move the canvas in a drawing app, and a finger's tap picks a part. In a
+ * small window nearly every drag lands on the body, so one tool for each.
+ * The coloured rings take any touch: they are handles. */
+let fingers = 0, fingerTap = null;
+function pickAt(x, y) {
+  const part = partAt(x, y);
+  if (part === chosen) return;
+  chosen = part;
+  showPart();
+  applyLook();
+}
 /* capture: before OrbitControls, so a drag on the body bends it instead of turning the view */
 canvas.addEventListener('pointerdown', e => {
-  if (!body || e.button !== 0 || drag) return;
-  const ring = chosen && ringAt(e.clientX, e.clientY);
+  if (!body || e.button !== 0) return;
+  hideHint();
+  if (e.pointerType === 'touch') {
+    fingers++;
+    fingerTap = fingers === 1 && !drag ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: e.timeStamp } : null;
+  }
+  if (drag) return;
+  const ring = fingers <= 1 && chosen && ringAt(e.clientX, e.clientY);
   if (ring) {
     e.stopImmediatePropagation();
     canvas.setPointerCapture(e.pointerId);
-    drag = { id: e.pointerId, part: chosen, ring: ring.key, track: ringTrack(ring), x: e.clientX, y: e.clientY, moved: true };
+    fingerTap = null;
+    drag = { id: e.pointerId, part: chosen, ring: ring.key, track: ringTrack(ring), x: e.clientX, y: e.clientY, moved: true,
+      before: poseSnap() };
     updateRings();
     return;
   }
+  /* a finger: on to OrbitControls; a tap without moving picks, at its end */
+  if (e.pointerType === 'touch') return;
   const part = partAt(e.clientX, e.clientY);
   if (!part) { if (chosen) { chosen = null; showPart(); applyLook(); } return; }
   e.stopImmediatePropagation();
@@ -476,8 +537,21 @@ canvas.addEventListener('pointerdown', e => {
   /* the hips turn the whole body around its middle */
   const pivot = screenOf(part.bone.getWorldPosition(new THREE.Vector3()));
   drag = { id: e.pointerId, part, pivot, last: angleAround(pivot, e.clientX, e.clientY),
-    x: e.clientX, y: e.clientY, moved: false };
+    x: e.clientX, y: e.clientY, moved: false, before: poseSnap() };
   if (chosen !== part) { chosen = part; showPart(); applyLook(); }
+}, { capture: true });
+function fingerUp(e) {
+  if (e.pointerType !== 'touch') return;
+  fingers = Math.max(0, fingers - 1);
+  const t = fingerTap;
+  if (!t || t.id !== e.pointerId) return;
+  fingerTap = null;
+  if (e.type === 'pointerup' && Math.hypot(e.clientX - t.x, e.clientY - t.y) < 10 && e.timeStamp - t.t < 450) pickAt(e.clientX, e.clientY);
+}
+canvas.addEventListener('pointerup', fingerUp, { capture: true });
+canvas.addEventListener('pointercancel', fingerUp, { capture: true });
+canvas.addEventListener('pointermove', e => {
+  if (fingerTap && e.pointerId === fingerTap.id && Math.hypot(e.clientX - fingerTap.x, e.clientY - fingerTap.y) >= 10) fingerTap = null;
 }, { capture: true });
 
 canvas.addEventListener('pointermove', e => {
@@ -503,7 +577,9 @@ canvas.addEventListener('pointermove', e => {
 });
 function endDrag(e) {
   if (!drag || e.pointerId !== drag.id) return;
+  const was = drag;
   drag = null;
+  if (was.moved) remember(was.before);
   showPart();
   updateRings();
 }
@@ -623,7 +699,7 @@ function showPart() {
   document.getElementById('partBox').classList.toggle('open', !!chosen);
   partList.value = chosen ? String(body.parts.indexOf(chosen)) : '';
   sliderBox.innerHTML = '';
-  if (!chosen) { label.textContent = 'Tap the body to pick a part'; updateRings(); return; }
+  if (!chosen) { label.textContent = 'Tap the body to pick a part'; updateRings(); reportPanel(); return; }
   label.textContent = NAMES[chosen.role] + (chosen.side === 1 ? ', left' : chosen.side === -1 ? ', right' : '');
   if (chosen.kind === 'finger' || chosen.kind === 'thumb' || chosen.role === 'hand') {
     const row = document.createElement('div');
@@ -633,7 +709,7 @@ function showPart() {
       const b = document.createElement('button');
       b.className = 'chip';
       b.textContent = name;
-      b.addEventListener('click', () => { setHand(name, chosen.side); refresh(); showPart(); });
+      b.addEventListener('click', () => { const was = poseSnap(); setHand(name, chosen.side); refresh(); showPart(); remember(was); });
       row.append(b);
     }
     sliderBox.append(row);
@@ -653,6 +729,9 @@ function showPart() {
       value: chosen.angles[key] || 0 });
     const out = document.createElement('output');
     out.textContent = Math.round(chosen.angles[key] || 0) + '°';
+    let was = null;
+    input.addEventListener('pointerdown', () => { was = poseSnap(); });
+    input.addEventListener('change', () => { if (was) remember(was); was = null; });
     input.addEventListener('input', () => {
       chosen.angles[key] = +input.value;
       out.textContent = input.value + '°';
@@ -668,6 +747,7 @@ function showPart() {
     sliderBox.append(row);
   }
   updateRings();
+  reportPanel();
 }
 function syncSliders() {
   for (const row of sliderBox.querySelectorAll('.slider')) {
@@ -678,21 +758,25 @@ function syncSliders() {
 }
 document.getElementById('resetPart').addEventListener('click', () => {
   if (!chosen) return;
+  const was = poseSnap();
   chosen.angles = {};
   chosen.extra.identity();
   refresh();
   showPart();
+  remember(was);
 });
 document.getElementById('mirror').addEventListener('click', () => {
   if (!chosen || !chosen.side) return;
   const other = body.parts.find(p => p.role === chosen.role && p.side === -chosen.side);
   if (!other) return;
+  const was = poseSnap();
   other.angles = { ...chosen.angles };
   /* the dragged part mirrored across the body's middle (x -> -x) */
   const w = chosen.parentRest.clone().multiply(chosen.extra).multiply(chosen.parentRest.clone().invert());
   w.set(w.x, -w.y, -w.z, w.w);
   other.extra.copy(other.parentRest.clone().invert().multiply(w).multiply(other.parentRest));
   refresh();
+  remember(was);
 });
 
 /* the whole picture the other way round (owner, 2026-12-14): every part
@@ -706,6 +790,7 @@ function mirrorQ(p) {
 }
 function flipAll() {
   if (!body) return;
+  const before = poseSnap();
   const was = new Map(body.parts.map(p => [p, { angles: { ...p.angles }, w: mirrorQ(p) }]));
   for (const p of body.parts) {
     const src = p.side ? body.parts.find(o => o.role === p.role && o.side === -p.side) || p : p;
@@ -724,9 +809,10 @@ function flipAll() {
   if (turn) { turn.value = look.az; turn.nextElementSibling.textContent = look.az + '°'; }
   setLight();
   flipped = !flipped;
-  document.getElementById('flipBtn').classList.toggle('on', flipped);
+  flipLit();
   refresh();
   showPart();
+  remember(before);
 }
 let flipped = false;
 window.flipAll = flipAll;
@@ -747,8 +833,9 @@ function chips(id, items, onPick, current) {
   }
   return all;
 }
-chips('models', MODELS, load, MODELS[0]);
-chips('poses', Object.keys(POSES), setPose, currentPose);
+const startModel = (saved && MODELS.find(m => m.name === saved.model)) || MODELS[0];
+chips('models', MODELS, load, startModel);
+chips('poses', Object.keys(POSES), name => { const b = poseSnap(); setPose(name); remember(b); }, currentPose);
 
 function applyLook() {
   if (!body) return;
@@ -793,17 +880,20 @@ function highlight() {
   }
 }
 
-chips('look', ['Clay', 'Values'], k => { look.kind = k; applyLook(); }, 'Clay');
-chips('values', [2, 3, 4, 5, 6], n => {
-  look.values = n;
-  toon.gradientMap = groundToon.gradientMap = toneMap(n);
-  toon.needsUpdate = groundToon.needsUpdate = true;
-  if (look.kind !== 'Values') {
+/* Off or 2 to 8 tones, as in the picture's Values */
+function setValues(n) {
+  if (n === 'Off') look.kind = 'Clay';
+  else {
     look.kind = 'Values';
-    for (const b of document.querySelectorAll('#look .chip')) b.classList.toggle('on', b.textContent === 'Values');
+    look.values = n;
+    toon.gradientMap = groundToon.gradientMap = toneMap(n);
+    toon.needsUpdate = groundToon.needsUpdate = true;
   }
+  for (const b of document.querySelectorAll('#values .chip'))
+    b.classList.toggle('on', b.textContent === (look.kind === 'Clay' ? 'Off' : String(look.values)));
   applyLook();
-}, '3');
+}
+chips('values', ['Off', 2, 3, 4, 5, 6, 7, 8], n => { setValues(n); keep(); }, 'Off');
 
 function setLight() {
   const a = THREE.MathUtils.degToRad(look.az), e = THREE.MathUtils.degToRad(look.el), r = 5;
@@ -818,6 +908,7 @@ for (const [key, name, min, max] of [['az', 'Turn', -180, 180], ['el', 'Height',
   const out = document.createElement('output');
   out.textContent = look[key] + '°';
   input.addEventListener('input', () => { look[key] = +input.value; out.textContent = input.value + '°'; setLight(); });
+  input.addEventListener('change', () => keep());
   const span = document.createElement('span');
   span.textContent = name;
   row.append(span, input, out);
@@ -840,6 +931,7 @@ chips('views', Object.keys(VIEWS), k => {
   const k0 = Math.tan(THREE.MathUtils.degToRad(30) / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   camera.position.sub(controls.target).multiplyScalar(k0).add(controls.target);
   controls.update();
+  keep();
 });
 /* the lens: wide shows strong perspective, long nearly none (camera moves to keep the framing) */
 const LENSES = { Wide: 55, Normal: 30, Long: 14 };
@@ -850,14 +942,148 @@ chips('lens', Object.keys(LENSES), k => {
   camera.fov = fov;
   camera.updateProjectionMatrix();
   controls.update();
+  keep();
 }, 'Normal');
 
-load(MODELS[0]);
+load(startModel);
 
 
 const menu = document.getElementById('menu');
-document.getElementById('menuBtn').addEventListener('click', () => menu.classList.toggle('open'));
-canvas.addEventListener('pointerdown', () => menu.classList.remove('open'), { capture: true });
+/* the menu is a side sheet: the body moves into the room beside it, so a pose picked shows at once */
+function menuView() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (menu.classList.contains('open') && w && h) camera.setViewOffset(w, h, -Math.round((menu.offsetWidth + 6) / 2), 0, w, h);
+  else camera.clearViewOffset();
+  draw();
+}
+new ResizeObserver(menuView).observe(well);
+document.getElementById('menuBtn').addEventListener('click', () => { menu.classList.toggle('open'); menuView(); });
+canvas.addEventListener('pointerdown', () => { if (menu.classList.contains('open')) { menu.classList.remove('open'); menuView(); } }, { capture: true });
+document.getElementById('undoBtn').addEventListener('click', undo);
+document.getElementById('redoBtn').addEventListener('click', redo);
+const useBtn = document.getElementById('usePicture');
+if (useBtn) useBtn.addEventListener('click', usePicture);
+
+/* ---------- undo, keeping, the hint ---------- */
+function poseSnap() {
+  return { pose: currentPose, flipped, az: look.az,
+    parts: body.parts.map(p => ({ r: p.role, s: p.side, a: { ...p.angles }, e: p.extra.toArray() })) };
+}
+function putPose(s) {
+  if (!!s.flipped !== flipped) {
+    camera.position.x = -camera.position.x;
+    controls.target.x = -controls.target.x;
+    controls.update();
+    flipped = !!s.flipped;
+    flipLit();
+  }
+  if (typeof s.az === 'number') { look.az = s.az; syncLight(); setLight(); }
+  for (const p of body.parts) {
+    const o = s.parts.find(x => x.r === p.role && x.s === p.side);
+    p.angles = o ? { ...o.a } : {};
+    if (o && o.e) p.extra.fromArray(o.e); else p.extra.identity();
+    clampAngles(p);
+  }
+  currentPose = s.pose;
+  for (const b of document.querySelectorAll('#poses .chip')) b.classList.toggle('on', b.textContent === currentPose);
+  refresh();
+  showPart();
+}
+/* the whole state, kept by the app between times */
+function putAll(s) {
+  if (s.look) {
+    look.el = s.look.el;
+    setValues(s.look.kind === 'Clay' ? 'Off' : s.look.values);
+  }
+  if (s.cam && s.cam.length === 6) {
+    if (s.fov) { camera.fov = s.fov; camera.updateProjectionMatrix(); }
+    camera.position.fromArray(s.cam, 0);
+    controls.target.fromArray(s.cam, 3);
+    controls.update();
+    for (const b of document.querySelectorAll('#lens .chip')) b.classList.toggle('on', LENSES[b.textContent] === camera.fov);
+  }
+  putPose(s);
+}
+const undoStack = [], redoStack = [];
+function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+function undoLit() {
+  document.getElementById('undoBtn').disabled = !undoStack.length;
+  document.getElementById('redoBtn').disabled = !redoStack.length;
+}
+function remember(before) {
+  if (!before || !body || same(before, poseSnap())) return;
+  undoStack.push(before);
+  if (undoStack.length > 60) undoStack.shift();
+  redoStack.length = 0;
+  undoLit();
+  keep();
+}
+function undo() {
+  if (!undoStack.length) return;
+  redoStack.push(poseSnap());
+  putPose(undoStack.pop());
+  undoLit();
+  keep();
+}
+function redo() {
+  if (!redoStack.length) return;
+  undoStack.push(poseSnap());
+  putPose(redoStack.pop());
+  undoLit();
+  keep();
+}
+function keep() {
+  if (!Pen || !body) return;
+  const s = poseSnap();
+  s.model = body.model.name;
+  s.cam = [...camera.position.toArray(), ...controls.target.toArray()];
+  s.fov = camera.fov;
+  s.look = { kind: look.kind, values: look.values, el: look.el };
+  try { Pen.saveState(JSON.stringify(s)); } catch (e) { /* the app went */ }
+}
+function flipLit() {
+  const b = document.getElementById('flipBtn');
+  if (b) b.classList.toggle('on', flipped);
+  if (Pen) try { Pen.flipped(flipped); } catch (e) { /* the app went */ }
+}
+function syncLight() {
+  const ins = document.querySelectorAll('#light input');
+  if (ins.length === 2) {
+    ins[0].value = look.az; ins[0].nextElementSibling.textContent = look.az + '°';
+    ins[1].value = look.el; ins[1].nextElementSibling.textContent = look.el + '°';
+  }
+}
+function hideHint() { document.getElementById('tapHint').classList.add('gone'); }
+/* the part's panel: the app makes the window that much taller */
+const partBoxEl = document.getElementById('partBox');
+let panelShown = -1;
+function reportPanel() {
+  if (!Pen) return;
+  const h = partBoxEl.classList.contains('open') ? Math.ceil(partBoxEl.getBoundingClientRect().height) : 0;
+  if (h === panelShown) return;
+  panelShown = h;
+  try { Pen.panelHeight(h); } catch (e) { /* the app went */ }
+}
+new ResizeObserver(reportPanel).observe(partBoxEl);
+/* the view as a picture for the reference window, without the rings and the lit part */
+function usePicture() {
+  if (!Pen || !body) return;
+  menu.classList.remove('open');
+  camera.clearViewOffset();
+  rings.visible = false;
+  for (const g of glow) g.visible = false;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setPixelRatio(Math.min(4, 1600 / Math.max(w, h)));
+  renderer.setSize(w, h, false);
+  renderer.render(scene, camera);
+  const url = canvas.toDataURL('image/png');
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(w, h, false);
+  rings.visible = true;
+  for (const g of glow) g.visible = true;
+  draw();
+  try { Pen.usePicture(url.slice(url.indexOf(',') + 1)); } catch (e) { /* the app went */ }
+}
 document.getElementById('partDone').addEventListener('click', () => { chosen = null; showPart(); applyLook(); });
 </script>
 </body>
