@@ -84,6 +84,6 @@
     <string name="saipen_gestures_done">完了</string>
     <string name="saipen_gestures_cancel">キャンセル</string>
     <string name="saipen_gestures_hold_note">描いている途中でも、4本指を少しのあいだ動かさずに置くと、SAI の上でこれらを変更できます。</string>
-    <string name="saipen_gestures_pen_tablet">外部ペンタブレット（SAI の再起動が必要）</string>
-    <string name="saipen_gestures_pen_tablet_note">Wacom Intuos や XP-Pen など、USB で接続したペンタブレットを使うときはオンにしてください。Winlator がポインターを捕まえなくなり、ペンが 1:1 で動きます。Winlator の設定の「Capture pointer on external mouse」と同じ設定で、オンとオフが逆になっています。次に SAI を起動したときから有効になります。マウスの場合はオフのままにしてください。</string>
+    <string name="saipen_gestures_pen_tablet">外部ペンタブレット（SAI 2 の再起動が必要）</string>
+    <string name="saipen_gestures_pen_tablet_note">Wacom Intuos や XP-Pen など、USB で接続したペンタブレットを使うときはオンにしてください。Winlator がポインターを捕まえなくなり、ペンが 1:1 で動きます。Winlator の設定の「Capture pointer on external mouse」と同じ設定で、オンとオフが逆になっています。次に SAI 2 を起動したときから有効になります。マウスの場合はオフのままにしてください。</string>
 </resources>

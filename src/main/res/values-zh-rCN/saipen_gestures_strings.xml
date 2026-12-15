@@ -84,6 +84,6 @@
     <string name="saipen_gestures_done">完成</string>
     <string name="saipen_gestures_cancel">取消</string>
     <string name="saipen_gestures_hold_note">绘画时，四指按住不动片刻，即可在 SAI 上更改手势。</string>
-    <string name="saipen_gestures_pen_tablet">外接数位板（需重启 SAI）</string>
-    <string name="saipen_gestures_pen_tablet_note">使用通过 USB 连接的数位板（例如 Wacom Intuos 或 XP-Pen）时请打开：Winlator 将不再捕获指针，笔会 1:1 工作。这与 Winlator 设置中的“Capture pointer on external mouse”是同一个设置，只是开关方向相反。下次启动 SAI 时生效。使用鼠标时请保持关闭。</string>
+    <string name="saipen_gestures_pen_tablet">外接数位板（需重启 SAI 2）</string>
+    <string name="saipen_gestures_pen_tablet_note">使用通过 USB 连接的数位板（例如 Wacom Intuos 或 XP-Pen）时请打开：Winlator 将不再捕获指针，笔会 1:1 工作。这与 Winlator 设置中的“Capture pointer on external mouse”是同一个设置，只是开关方向相反。下次启动 SAI 2 时生效。使用鼠标时请保持关闭。</string>
 </resources>
