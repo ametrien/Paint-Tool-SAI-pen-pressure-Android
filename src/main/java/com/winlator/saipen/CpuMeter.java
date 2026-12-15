@@ -118,12 +118,23 @@ public final class CpuMeter {
     }
 
     /** SAI's use this second (SpeedSession, its own thread). */
-    public static void update(int saiPercent, int cores, boolean everyCore) {
+    public static void update(int saiPercent, int cores, boolean everyCore, int saiMb, int freeMb) {
         if (shown.get() == null) return;
         ui().post(() -> {
             Meter m = shown.get();
-            if (m != null) m.set(saiPercent, cores, everyCore);
+            if (m != null) m.set(saiPercent, cores, everyCore, saiMb, freeMb);
         });
+    }
+
+    /** The memory line: "RAM: SAI 820 MB · 1.3 GB free"; null when neither is known. */
+    static String memoryLabel(int saiMb, int freeMb) {
+        if (saiMb < 0 && freeMb < 0) return null;
+        String sai = saiMb < 0 ? "SAI ?" : "SAI " + mb(saiMb);
+        return "RAM: " + sai + (freeMb < 0 ? "" : " · " + mb(freeMb) + " free");
+    }
+
+    static String mb(int mb) {
+        return mb >= 1024 ? String.format(Locale.ROOT, "%.1f GB", mb / 1024.0) : mb + " MB";
     }
 
     private static void hide() {
@@ -139,7 +150,7 @@ public final class CpuMeter {
 
     private static final class Meter {
         final LinearLayout box;
-        final TextView text;
+        final TextView text, memory;
         final View bar;
         final FrameLayout track;
 
@@ -180,6 +191,18 @@ public final class CpuMeter {
             LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams((int) (110 * dp), (int) (4 * dp));
             tl.topMargin = (int) (4 * dp);
             box.addView(track, tl);
+
+            /* how much memory SAI takes, and how much the device has left */
+            memory = new TextView(activity);
+            memory.setTextColor(0xCCFFFFFF);
+            memory.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11);
+            memory.setGravity(Gravity.CENTER);
+            memory.setVisibility(View.GONE);
+            LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
+                                                                          ViewGroup.LayoutParams.WRAP_CONTENT);
+            mlp.topMargin = (int) (4 * dp);
+            mlp.gravity = Gravity.CENTER_HORIZONTAL;
+            box.addView(memory, mlp);
 
             root.addView(box, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                                                            ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -227,8 +250,11 @@ public final class CpuMeter {
             });
         }
 
-        void set(int saiPercent, int cores, boolean everyCore) {
+        void set(int saiPercent, int cores, boolean everyCore, int saiMb, int freeMb) {
             text.setText(label(saiPercent, cores, everyCore));
+            String mem = memoryLabel(saiMb, freeMb);
+            memory.setVisibility(mem == null ? View.GONE : View.VISIBLE);
+            if (mem != null) memory.setText(mem);
             int level = level(Math.max(0, saiPercent), cores);
             bar.setBackground(FloatingKeys.rounded(color(level), bar.getHeight() / 2f));
             bar.setScaleX(fill(saiPercent, cores));

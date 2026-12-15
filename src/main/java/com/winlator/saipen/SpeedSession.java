@@ -81,6 +81,8 @@ public final class SpeedSession {
     private int ticksSinceSave;
     private static final int SAVE_EVERY = 15;
     private long lastSai = -1, lastAll = -1, lastTickAt = -1;
+    /* SAI's memory now (its RSS) and what the device has left, in MB, -1 unknown: for the meter */
+    private int saiMb = -1, freeMb = -1;
 
     private SpeedSession(SpeedLog log, BufferedWriter file, ScheduledExecutorService thread) {
         this.log = log;
@@ -272,6 +274,8 @@ public final class SpeedSession {
         }
         lastSai = cpu[0];
         lastAll = cpu[1];
+        saiMb = cpu[2] < 0 ? -1 : (int) (cpu[2] / 1024);
+        freeMb = MemoryUse.availableMb(new File("/proc/meminfo"));
         lastTickAt = now;
         log.tick(now, sai, all);
         boolean drew = touching || penSinceTick;
@@ -332,7 +336,7 @@ public final class SpeedSession {
             cores.back();
         }
         if (samples != null) samples.tick(now, sai, all, clock());
-        CpuMeter.update(sai, busy.cores(), busy.isOpen());
+        CpuMeter.update(sai, busy.cores(), busy.isOpen(), saiMb, freeMb);
     }
 
     /** One SAI thread stuck at a full core while the pen rests (BusySai.oneCore):
@@ -422,7 +426,7 @@ public final class SpeedSession {
     /** {SAI's ticks or -1, all the app's processes' ticks}. An app sees only
      *  its own processes in /proc, and Wine, Box64 and SAI are the app's. */
     private static long[] cpuNow(String saiComm) {
-        long sai = -1, all = 0;
+        long sai = -1, all = 0, saiKb = -1;
         File[] entries = new File("/proc").listFiles();
         if (entries != null) {
             for (File e : entries) {
@@ -435,14 +439,17 @@ public final class SpeedSession {
                     all += t;
                     String comm = new String(Files.readAllBytes(new File(e, "comm").toPath()),
                                              StandardCharsets.UTF_8).trim();
-                    if (comm.equalsIgnoreCase(saiComm)) sai = t;
+                    if (comm.equalsIgnoreCase(saiComm)) {
+                        sai = t;
+                        saiKb = MemoryUse.rssKb(new File(e, "status"));
+                    }
                 }
                 catch (IOException ignored) {
                     /* the process ended while we looked */
                 }
             }
         }
-        return new long[] {sai, all};
+        return new long[] {sai, all, saiKb};
     }
 
     private void flush() {
