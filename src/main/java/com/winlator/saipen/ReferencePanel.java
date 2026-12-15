@@ -1012,8 +1012,8 @@ public final class ReferencePanel {
         if (ownButton != null) return;
         final Activity a = activity;
         final float dp = a.getResources().getDisplayMetrics().density;
-        final TextView b = text(a, a.getString(R.string.saipen_keys_reference), 15, TEXT);
-        b.setTypeface(Typeface.DEFAULT_BOLD);
+        /* plain, at the keys' own size: one family with them (owner, 2026-12-15) */
+        final TextView b = text(a, a.getString(R.string.saipen_keys_reference), 14, TEXT);
         b.setGravity(Gravity.CENTER);
         b.setContentDescription(a.getString(R.string.saipen_action_reference));
         b.setElevation(6 * dp);
