@@ -65,6 +65,10 @@ not a finished product.
 > devices may or may not work: I don't test them and can't promise to fix problems there, so use
 > Pen on them at your own risk.
 >
+> **Bug reports from other devices are still welcome!** I read every one and fix what I can. I just
+> can't promise a fix will work without testing it on the device myself, so it usually takes lots
+> and lots of back and forth with logs (see [Reporting a problem](#reporting-a-problem)).
+>
 > I get many feature requests for other devices and setups, but they are **out of scope**, so I
 > have to say no. Pen is a hobby project made by one person, so that I can draw on my own Samsung
 > devices. Time is limited, and I don't have your devices and setups, so I have no way to test
