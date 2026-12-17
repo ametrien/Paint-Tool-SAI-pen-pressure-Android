@@ -798,7 +798,7 @@ Winlator 的一个设置会把笔从 SAI 那里拿走。取消勾选它：
 5. 点右下角蓝色的 **✓** 保存。
 6. 完全关闭 Pen（从最近使用的应用中划掉），然后重新打开。
 
-这样笔就能在 SAI 里带压感画画了（目前在 Galaxy S26 Ultra 和 Infinix Note 40 上可以）。
+这样笔就能在 SAI 里带压感画画了（目前在 Galaxy S26 Ultra 和 Infinix Note 40 上可以）。XP-Pen Magic Drawing Pad 用同样的设置也能解决：Android 把它的笔当作通过 USB 连接的数位板。
 
 **数位板可能不是和屏幕 1:1 对应的。** 在 Infinix 上，整个数位板对应整个
 屏幕。在 Galaxy S26 Ultra 上，只有数位板的一部分（大约五分之一）对应。这是手机上的
@@ -1122,7 +1122,7 @@ Pen 是基于 Winlator 制作的，Winlator 自己的一些设置还保留着。
 |---|---|
 | **Cursor Speed**、**Cursor Size**、**Color** | 鼠标光标的外观和移动方式 |
 | **Move Cursor to Touchpoint** | 手指会把光标移到自己下方（Pen 中默认开启） |
-| **Capture pointer on external mouse** | 用于连接到平板的鼠标。用 USB 连接 Wacom Intuos 或其他数位板时请取消勾选，否则它的笔在 SAI 里没有反应 |
+| **Capture pointer on external mouse** | 用于连接到平板的鼠标。用 USB 连接 Wacom Intuos 或其他数位板时，以及 XP-Pen Magic Drawing Pad，请取消勾选，否则笔在 SAI 里没有反应 |
 | **Enable Background Protection** | 切换应用时让 SAI 保持打开（新版本中默认开启） |
 | **Enable wakelock when the device is locked** | 屏幕关闭时让 SAI 继续运行 |
 | **Box64 Preset** | SAI 的 Windows 代码如何运行；除非有什么变慢或出错，否则保持原样 |
@@ -1534,9 +1534,9 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
-- **XP-Pen:** Magic Note Pad, Magic Drawing Pad（在 SAI 里触控笔没有反应）
+- **XP-Pen:** Magic Note Pad, Magic Drawing Pad（改一项设置后可用）
 
-在这 30 个型号中（下表按厂商排序），SAI 能在 28 个上带笔压绘画。XP-Pen Magic Drawing Pad 上触控笔在 SAI 里暂时没有反应；NEC LAVIE Tab EX 的反馈说 SAI 能运行，但还没有提到笔。
+在这 30 个型号中（下表按厂商排序），SAI 能在 29 个上带笔压绘画，其中 XP-Pen Magic Drawing Pad 需要改一项设置。NEC LAVIE Tab EX 的反馈说 SAI 能运行，但还没有提到笔。
 
 **键盘：** Itbit（部分按键不灵：空格键没反应，Ctrl+Z / Ctrl+Y 有时要按几次才生效），搭配 Galaxy Tab S10 FE+。
 
@@ -1572,7 +1572,7 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | 笔能带笔压绘画（2024.11.23 和 2019.08.12：没有笔压）。0.4.19 之前手掌有时会画出多余的线；0.4.19 加入了防误触开关。有一点延迟 | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 GB, 128 GB), Xiaomi Smart Pen 第 2 代 | 14 | Alpha.2026.10.19 | 笔能带笔压绘画，运行相当不错（测试得比 Pad 7 Pro 少） | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Redmi Pad 2, Redmi 笔 |  | Preview.2026.07.02b | 非常好用：在 SAI 2 里画的第一幅画，线稿和上色分了很多图层（反馈里有截图） | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
-| XP-Pen Magic Drawing Pad (2024) |  |  | 在 SAI 里触控笔没有反应。另有两位用户遇到同样的问题：一位用 XP-Pen X3 数位屏的笔也一样，而其他绘画应用正常；另一位在 YouTube 上反馈 SAI 识别不到笔。尚未解决：[issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
+| XP-Pen Magic Drawing Pad (2024) |  |  | 在 Winlator 设置中取消勾选 *Capture pointer on external mouse*（捕获外接鼠标指针）后，可以带笔压绘画（步骤见 FAQ）：Android 把这款平板的笔当作通过 USB 连接的数位板。在此之前三位用户的笔在 SAI 里都没有反应（一位用 XP-Pen X3 数位屏的笔也一样，一位在 YouTube 上反馈）。[issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u8uaiw9htdv/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
 | XP-Pen Magic Note Pad |  |  | 运行良好 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | 一台设为日语的设备（型号尚未报告），笔 |  | Alpha.2026.11.20 | 日语版 SAI 配合 0.4.33：菜单、面板和文字都显示正确。当 SAI 的 *Pen Tablet Control API* 设为 *Use WinTab API with Ver.1 Compatible Method* 时，笔点一下会被算成好几次点击；改成 *Use WinTab API* 后解决 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
 

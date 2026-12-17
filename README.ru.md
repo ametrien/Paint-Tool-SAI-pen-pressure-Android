@@ -933,7 +933,7 @@ SAI.
 5. Нажмите синюю **✓** справа внизу, чтобы сохранить.
 6. Полностью закройте Pen (смахните его из недавних приложений) и откройте снова.
 
-После этого перо рисует в SAI с нажимом (пока на Galaxy S26 Ultra и Infinix Note 40).
+После этого перо рисует в SAI с нажимом (пока на Galaxy S26 Ultra и Infinix Note 40). Та же настройка помогает на XP-Pen Magic Drawing Pad: Android считает его перо графическим планшетом, подключённым по USB.
 
 **Планшет может соответствовать экрану не 1 к 1.** На Infinix весь планшет покрывает весь
 экран. На Galaxy S26 Ultra - только часть планшета, примерно пятая. Это так работает Android на
@@ -1262,7 +1262,7 @@ Pen построен на Winlator, и некоторые собственные
 |---|---|
 | **Cursor Speed**, **Cursor Size**, **Color** | как выглядит и двигается курсор мыши |
 | **Move Cursor to Touchpoint** | палец ставит курсор под себя (в Pen включено по умолчанию) |
-| **Capture pointer on external mouse** | для мыши, подключённой к планшету. Снимите галочку для Wacom Intuos или другого графического планшета, подключённого по USB, иначе его перо ничего не делает в SAI |
+| **Capture pointer on external mouse** | для мыши, подключённой к планшету. Снимите галочку для Wacom Intuos или другого графического планшета, подключённого по USB, и для XP-Pen Magic Drawing Pad, иначе перо ничего не делает в SAI |
 | **Enable Background Protection** | не даёт SAI закрыться, когда вы переключаете приложения (в новых версиях включено по умолчанию) |
 | **Enable wakelock when the device is locked** | SAI продолжает работать, пока экран выключен |
 | **Box64 Preset** | как выполняется Windows-код SAI; оставьте как есть, если ничего не тормозит и не ломается |
@@ -1683,9 +1683,9 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
-- **XP-Pen:** Magic Note Pad, Magic Drawing Pad (в SAI перо ничего не делает)
+- **XP-Pen:** Magic Note Pad, Magic Drawing Pad (работает после одной настройки)
 
-Из этих 30 моделей (ниже по производителям) SAI рисует с нажимом на 28. На XP-Pen Magic Drawing Pad перо в SAI пока ничего не делает, а в отзыве про NEC LAVIE Tab EX сказано, что SAI работает, но про перо пока ничего нет.
+Из этих 30 моделей (ниже по производителям) SAI рисует с нажимом на 29, на XP-Pen Magic Drawing Pad - после одной настройки. В отзыве про NEC LAVIE Tab EX сказано, что SAI работает, но про перо пока ничего нет.
 
 **Клавиатуры:** Itbit (некоторые клавиши срабатывают ненадёжно: пробел ничего не делает, Ctrl+Z / Ctrl+Y иногда срабатывают только с нескольких нажатий), с Galaxy Tab S10 FE+.
 
@@ -1721,7 +1721,7 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | перо рисует с нажимом (2024.11.23 и 2019.08.12: без нажима). До 0.4.19 ладонь иногда рисовала случайные линии; в 0.4.19 появились переключатели защиты от ладони. Небольшая задержка | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 ГБ, 128 ГБ), Xiaomi Smart Pen 2-го поколения | 14 | Alpha.2026.10.19 | перо рисует с нажимом, работает довольно хорошо (проверено меньше, чем Pad 7 Pro) | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Redmi Pad 2, перо Redmi |  | Preview.2026.07.02b | работает отлично: первый рисунок в SAI 2, контур и цвет на многих слоях (скриншот в отзыве) | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
-| XP-Pen Magic Drawing Pad (2024) |  |  | в SAI перо ничего не делает. Ещё у двух человек то же самое: у одного и с пером дисплея XP-Pen X3, хотя другие программы для рисования работают, у другого (на YouTube) SAI не видит перо. Пока не решено: [issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
+| XP-Pen Magic Drawing Pad (2024) |  |  | рисует с нажимом, если в настройках Winlator снять галочку *Capture pointer on external mouse* (шаги в FAQ): Android считает перо этого планшета графическим планшетом, подключённым по USB. До этого перо в SAI ничего не делало у трёх человек (у одного и с пером дисплея XP-Pen X3, у другого на YouTube). [issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u8uaiw9htdv/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
 | XP-Pen Magic Note Pad |  |  | работает нормально | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | Устройство с японским языком (модель пока не названа), перо |  | Alpha.2026.11.20 | SAI на японском с 0.4.33: меню, панели и текст отображаются правильно. Одно касание пера считалось несколькими щелчками, пока в SAI параметр *Pen Tablet Control API* стоял на *Use WinTab API with Ver.1 Compatible Method*; выбор *Use WinTab API* это исправил | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
 

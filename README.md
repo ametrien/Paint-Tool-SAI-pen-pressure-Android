@@ -937,7 +937,7 @@ One setting in Winlator takes the pen away from SAI. Untick it:
 5. Tap the blue **✓** at the bottom right to save.
 6. Close Pen completely (swipe it away from recent apps) and open it again.
 
-The pen then draws in SAI with pressure (a Galaxy S26 Ultra and an Infinix Note 40 so far).
+The pen then draws in SAI with pressure (a Galaxy S26 Ultra and an Infinix Note 40 so far). The same setting fixes the XP-Pen Magic Drawing Pad: Android treats its own pen like a pen tablet plugged in by USB.
 
 **The pad may not map 1 to 1 to the screen.** On the Infinix the whole pad covers the whole
 screen. On the Galaxy S26 Ultra only part of the pad, about a fifth of it, does. That is Android on
@@ -1265,7 +1265,7 @@ What's useful there for SAI:
 |---|---|
 | **Cursor Speed**, **Cursor Size**, **Color** | how the mouse cursor looks and moves |
 | **Move Cursor to Touchpoint** | a finger puts the cursor under itself (on by default in Pen) |
-| **Capture pointer on external mouse** | for a mouse connected to the tablet. Untick it for a Wacom Intuos or another pen tablet plugged in by USB, or its pen does nothing in SAI |
+| **Capture pointer on external mouse** | for a mouse connected to the tablet. Untick it for a Wacom Intuos or another pen tablet plugged in by USB, and for the XP-Pen Magic Drawing Pad, or the pen does nothing in SAI |
 | **Enable Background Protection** | keeps SAI open when you switch apps (on by default in new versions) |
 | **Enable wakelock when the device is locked** | keeps SAI running while the screen is off |
 | **Box64 Preset** | how SAI's Windows code is run; leave it as it is unless something is slow or breaks |
@@ -1684,9 +1684,9 @@ I make and test Pen on two devices of my own, both with Samsung's own S Pen: a *
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
-- **XP-Pen:** Magic Note Pad, Magic Drawing Pad (the pen does nothing in SAI)
+- **XP-Pen:** Magic Note Pad, Magic Drawing Pad (works after one setting)
 
-Of these 30 models (sorted by company below), SAI draws with pressure on 28. On the XP-Pen Magic Drawing Pad the pen does nothing in SAI so far, and the NEC LAVIE Tab EX report says SAI runs but not yet how the pen does.
+Of these 30 models (sorted by company below), SAI draws with pressure on 29, on the XP-Pen Magic Drawing Pad after one setting. The NEC LAVIE Tab EX report says SAI runs but not yet how the pen does.
 
 **Keyboards:** Itbit (some keys unreliable: the space bar does nothing, Ctrl+Z / Ctrl+Y sometimes take a few presses), with a Galaxy Tab S10 FE+.
 
@@ -1724,7 +1724,7 @@ And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-i
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | the pen draws with pressure (2024.11.23 and 2019.08.12: no pressure). Before 0.4.19 the palm sometimes drew stray lines; 0.4.19 added the palm rejection switches. A little lag | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 GB, 128 GB), Xiaomi Smart Pen 2nd gen | 14 | Alpha.2026.10.19 | the pen draws with pressure, runs quite well (tested less than the Pad 7 Pro) | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Redmi Pad 2, Redmi pen |  | Preview.2026.07.02b | works great: a first drawing in SAI 2, line art and colour on many layers (screenshot in the report) | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
-| XP-Pen Magic Drawing Pad (2024) |  |  | the pen does nothing in SAI. Two more users saw the same: one also with the pen of their XP-Pen X3 pen display, while other drawing apps work, and one on YouTube (SAI doesn't detect the pen). Not solved yet: [issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
+| XP-Pen Magic Drawing Pad (2024) |  |  | draws with pressure once *Capture pointer on external mouse* is unticked in Winlator settings (steps in the FAQ): Android treats this tablet's pen like a pen tablet plugged in by USB. Before that the pen did nothing in SAI, for three users (one also with the pen of their XP-Pen X3 pen display, one on YouTube). [issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u8uaiw9htdv/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
 | XP-Pen Magic Note Pad |  |  | works fine | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | A device set to Japanese (model not reported yet), pen |  | Alpha.2026.11.20 | SAI in Japanese with 0.4.33: menus, panels and text show correctly. One pen tap counted as several clicks while SAI's *Pen Tablet Control API* was on *Use WinTab API with Ver.1 Compatible Method*; *Use WinTab API* fixed it | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
 
