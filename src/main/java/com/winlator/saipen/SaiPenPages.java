@@ -39,24 +39,24 @@ public class SaiPenPages {
     static final int[] TILES = {
         R.id.SaiPenTileDrawings, R.id.SaiPenTileBrushes, R.id.SaiPenTileFonts, R.id.SaiPenTileTimelapse, R.id.SaiPenTileStats, R.id.SaiPenTileLicence,
         R.id.SaiPenTilePen, R.id.SaiPenTilePalm, R.id.SaiPenTileSpeed,
-        R.id.SaiPenTileKeys, R.id.SaiPenTileGestures, R.id.SaiPenTileLanguage, R.id.SaiPenTileMore,
+        R.id.SaiPenTileKeys, R.id.SaiPenTileGestures, R.id.SaiPenTileLanguage, R.id.SaiPenTileHelp, R.id.SaiPenTileMore,
     };
     static final int[] PAGES = {
         R.id.SaiPenPageDrawings, R.id.SaiPenPageBrushes, R.id.SaiPenPageFonts, R.id.SaiPenPageTimelapse, R.id.SaiPenPageStats, R.id.SaiPenPageLicence,
         R.id.SaiPenPagePen, R.id.SaiPenPagePalm, R.id.SaiPenPageSpeed,
-        R.id.SaiPenPageKeys, R.id.SaiPenPageGestures, R.id.SaiPenPageLanguage, R.id.SaiPenPageMore,
+        R.id.SaiPenPageKeys, R.id.SaiPenPageGestures, R.id.SaiPenPageLanguage, R.id.SaiPenPageHelp, R.id.SaiPenPageMore,
     };
     static final int[] ICONS = {
         R.drawable.ic_saipen_tile_drawings, R.drawable.ic_saipen_tile_brushes, R.drawable.ic_saipen_tile_fonts, R.drawable.ic_saipen_tile_timelapse, R.drawable.ic_saipen_tile_stats,
         R.drawable.ic_saipen_tile_licence, R.drawable.ic_saipen_tile_pen, R.drawable.ic_saipen_tile_palm,
         R.drawable.ic_saipen_tile_speed, R.drawable.ic_saipen_tile_keys,
-        R.drawable.ic_saipen_tile_gestures, R.drawable.ic_saipen_tile_language, R.drawable.ic_saipen_tile_more,
+        R.drawable.ic_saipen_tile_gestures, R.drawable.ic_saipen_tile_language, R.drawable.ic_saipen_tile_help, R.drawable.ic_saipen_tile_more,
     };
     static final int[] LABELS = {
         R.string.saipen_tile_drawings, R.string.saipen_tile_brushes, R.string.saipen_tile_fonts, R.string.saipen_tile_timelapse, R.string.saipen_tile_stats,
         R.string.saipen_tile_licence, R.string.saipen_tile_pen, R.string.saipen_tile_palm,
         R.string.saipen_tile_speed, R.string.saipen_tile_keys,
-        R.string.saipen_tile_gestures, R.string.saipen_tile_language, R.string.saipen_tile_more,
+        R.string.saipen_tile_gestures, R.string.saipen_tile_language, R.string.saipen_tile_help, R.string.saipen_tile_more,
     };
     static final int BRUSHES = 1, LICENCE = 5;
 

@@ -526,8 +526,8 @@
     <string name="saipen_ended_low_memory">SAI 打开时，Android 为了给其他应用腾出内存而关闭了 Pen。</string>
     <string name="saipen_ended_background">您切换到其他应用后，Pen 在后台时 Android 结束了 SAI。</string>
     <string name="saipen_ended_swiped">SAI 打开时，Pen 在最近使用的应用中被划掉了（或在“设置”中被停止）。下次请用 SAI 自己的红色 ✕ 或 File（文件）> Exit（退出）关闭 SAI。</string>
-    <string name="saipen_ended_sai_crashed">SAI 打开时，SAI 本身出错停止了（错误代码 %1$s）。很抱歉！如果再次发生，请告诉我：本屏幕上的“更多”>“报告问题”会显示需要发送的内容。</string>
-    <string name="saipen_ended_crashed">SAI 打开时，Pen 出错停止了。很抱歉！如果再次发生，请告诉我：本屏幕上的“更多”>“报告问题”会显示需要发送的内容。</string>
+    <string name="saipen_ended_sai_crashed">SAI 打开时，SAI 本身出错停止了（错误代码 %1$s）。很抱歉！如果再次发生，请告诉我：本屏幕上的“帮助”>“报告问题”会显示需要发送的内容。</string>
+    <string name="saipen_ended_crashed">SAI 打开时，Pen 出错停止了。很抱歉！如果再次发生，请告诉我：本屏幕上的“帮助”>“报告问题”会显示需要发送的内容。</string>
     <string name="saipen_ended_updated">SAI 打开时安装了新版 Pen，而安装会立即关闭 SAI。下次更新之前，请先保存作品并关闭 SAI。</string>
     <string name="saipen_ended_restarted">SAI 打开时，设备关机或重启了。</string>
     <string name="saipen_ended_unknown">SAI 打开时 Pen 被关闭了，很可能是 Android 为了释放内存。</string>
@@ -595,9 +595,9 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>测试版，“更多”中新增“测试设备”。如果您的笔、数位板、键盘或手柄在 SAI 中不能正常使用，请按步骤操作并把文字发给我（“复制”或“分享”）。文字中显示设备发送了什么以及 Pen 把它送到哪里，方便我找出问题。</item>
+        <item>测试版，“帮助”中新增“测试设备”。如果您的笔、数位板、键盘或手柄在 SAI 中不能正常使用，请按步骤操作并把文字发给我（“复制”或“分享”）。文字中显示设备发送了什么以及 Pen 把它送到哪里，方便我找出问题。</item>
         <item>“手势”中的“笔的橡皮擦端”：这一项之前不起作用，橡皮擦端总是在画。现在会按设置执行。</item>
-        <item>测试版：如果 SAI 启动后对笔或手指的点击没有反应（光标会动，但点不下去），请告诉我现在是否有反应。如果还是没有，请把这里“更多”>“报告问题”>“复制”的文字发给我。现在那里也会显示 SAI 的窗口当时的状态。</item>
+        <item>测试版：如果 SAI 启动后对笔或手指的点击没有反应（光标会动，但点不下去），请告诉我现在是否有反应。如果还是没有，请把这里“帮助”>“报告问题”>“复制”的文字发给我。现在那里也会显示 SAI 的窗口当时的状态。</item>
         <item>SAI 自己的提问窗口（例如滑动关闭 SAI 后出现的“Aborted Works”）有时会藏在它的窗口后面打开，让 SAI 看起来像卡住了。现在 Pen 会把这样的提问窗口放到最前面。</item>
         <item>四指长按，“窗口”标签：“收拢 SAI 的窗口”会把 SAI 的所有窗口放回屏幕内且都不超过屏幕大小，用于某个窗口已经够不着的时候。“让 SAI 回到全屏”也在这里，现在它还会把 SAI 正在等待回答的提问窗口放到最前面，并让 SAI 重新成为活动窗口。</item>
         <item>测试版：如果 SAI 一直卡顿，直到切换到别的应用再回来才好，请打开“保存速度日志”，并把卡顿那次的速度日志（“文档”里的“SAI Pen logs”文件夹）发给我。现在每次切换都会记录下来。</item>
@@ -690,4 +690,10 @@
     <string name="saipen_fonts_not_truetype">未添加，因为内部不是 TrueType：%1$s。请先转换为 .ttf（见本页的 (i)）。</string>
     <string name="saipen_fonts_none_in_pick">所选内容中没有字体。</string>
     <string name="saipen_fonts_add_failed">无法添加字体。</string>
+    <!-- 帮助 -->
+    <string name="saipen_tile_help">帮助</string>
+    <string name="saipen_section_help">遇到问题？</string>
+    <string name="saipen_devtest_sub">笔、数位板、键盘或手柄在 SAI 中不能正常使用？按步骤操作，然后把文字发给我</string>
+    <string name="saipen_report_sub">出问题时需要发给我的内容</string>
+    <string name="saipen_cheat_sub">首次启动时的简短指南</string>
 </resources>
