@@ -1074,6 +1074,11 @@ Alpha.2026.11.20 时，一旦选中 Text 工具，SAI 还可能在右下角显�
 而且只要它保持选中，每次启动都会显示。SAI 仍能继续正常工作
 （作者在 Galaxy Tab S6 Lite 上见过）。
 
+**在 Text 工具中使用自己的字体：**把 `.ttf` 文件放进 **Documents/SAI Drawings/Fonts**
+（在 SAI 中是 `F:\Fonts`；里面的文件夹也可以，最多两层），然后重新启动 SAI，Text 工具的列表里就会出现它们。
+只支持 TrueType 字体：大多数 `.otf` 文件是 CFF 字体，SAI 不一定能读取，所以 Pen 不会加入它们。
+把文件从文件夹中移走后，下次启动时它也会从 SAI 中消失。
+
 一位用户在设为日语的设备上测试过：SAI 以日文打开，并且
 [一切都显示正常](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/)。谢谢！
 

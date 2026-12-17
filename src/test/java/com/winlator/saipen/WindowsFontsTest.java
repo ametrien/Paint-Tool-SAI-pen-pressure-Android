@@ -194,4 +194,45 @@ public class WindowsFontsTest {
         assertFalse(Files.isSymbolicLink(new File(fonts, "Old.ttf").toPath()));
         assertTrue(Files.isSymbolicLink(new File(fonts, "Theirs.ttf").toPath()));
     }
+
+    @Test
+    public void ownFontsFromSaiDrawingsFonts() throws Exception {
+        /* #20: Documents/SAI Drawings/Fonts, F:\\Fonts in SAI */
+        File device = tmp.newFolder("system", "fonts");
+        File own = tmp.newFolder("SAI Drawings", "Fonts");
+        File fonts = tmp.newFolder("Fonts");
+        write(device, "Roboto-Regular.ttf", font(0x00010000, 0x20, 0x7e, "cmap", "glyf", "head"));
+        File mine = write(own, "Roboto-Regular.ttf", TRUETYPE);          /* same name: own wins */
+        write(own, "JapaneseOnly.ttf", font(0x00010000, 0x3000, 0x9fff, "cmap", "glyf"));   /* no letter check */
+        write(own, "Fancy.otf", CFF);                                     /* SAI can't read CFF */
+        write(own, "readme.txt", "free for personal use".getBytes());
+        File pack = new File(own, "Pack/ttf");
+        pack.mkdirs();
+        write(pack, "Deep.ttf", TRUETYPE);                                /* two folders down: in */
+        File tooDeep = new File(own, "a/b/c");
+        tooDeep.mkdirs();
+        write(tooDeep, "TooDeep.ttf", TRUETYPE);
+
+        WindowsFonts.Result r = WindowsFonts.sync(fonts, device, null, java.util.Arrays.asList("en"), own);
+        assertEquals(3, r.own);
+        assertEquals(2, r.ownSkipped);
+        assertEquals(mine.toPath(), Files.readSymbolicLink(new File(fonts, "Roboto-Regular.ttf").toPath()));
+        assertTrue(Files.isSymbolicLink(new File(fonts, "JapaneseOnly.ttf").toPath()));
+        assertTrue(Files.isSymbolicLink(new File(fonts, "Deep.ttf").toPath()));
+        assertFalse(new File(fonts, "Fancy.otf").exists());
+        assertFalse(new File(fonts, "TooDeep.ttf").exists());
+
+        /* a font taken out of the folder loses its link; the device's Roboto comes back */
+        Files.delete(mine.toPath());
+        r = WindowsFonts.sync(fonts, device, null, java.util.Arrays.asList("en"), own);
+        assertEquals(2, r.own);
+        assertEquals(new File(device, "Roboto-Regular.ttf").toPath(),
+            Files.readSymbolicLink(new File(fonts, "Roboto-Regular.ttf").toPath()));
+
+        /* the Fonts folder gone (moved away): its links go, the device's fonts as before */
+        Files.move(own.toPath(), new File(tmp.getRoot(), "moved away").toPath());
+        r = WindowsFonts.sync(fonts, device, null, java.util.Arrays.asList("en"), own);
+        assertEquals(0, r.own);
+        assertFalse(Files.isSymbolicLink(new File(fonts, "Deep.ttf").toPath()));
+    }
 }
