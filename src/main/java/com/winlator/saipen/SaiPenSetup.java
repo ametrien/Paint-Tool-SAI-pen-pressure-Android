@@ -87,6 +87,8 @@ public final class SaiPenSetup {
         drawings.mkdirs();
         /* a place for reference pictures, F:\References in SAI */
         new File(drawings, RecentDrawings.REFERENCES).mkdirs();
+        /* and for own 3D models (.glb), F:\3D models: the reference window's 3D body offers them */
+        new File(drawings, Pose3dView.OWN_MODELS).mkdirs();
         try {
             PrefixLinks.linkFolder(new File(driveC, "users/xuser/" + DRAWINGS), drawings);
         }
