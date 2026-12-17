@@ -97,7 +97,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
  * the page is opened in a browser to try it. */
 /* ---------- the page in the app's language (Pose3dView puts ?lang=) ---------- */
 const LANG = new URLSearchParams(location.search).get('lang') || 'en';
-const WORDS = {"ja":{"Loading…":"読み込み中…","Could not open":"開けませんでした","Pen: bend a part · Finger: turn the view · Tap: pick a part":"ペン：パーツを曲げる · 指：視点を回す · タップ：パーツを選ぶ","Menu":"メニュー","Undo":"元に戻す","Redo":"やり直す","Flip left and right":"左右反転","Picture":"画像","Use this view as a picture":"この視点を画像にする","Ready poses":"ポーズ","Body":"体型","Values":"明暗","Light":"ライト","View":"視点","Lens":"レンズ","Part":"パーツ","Done":"完了","Drag a coloured ring to turn the part only that way.":"色の付いたリングをドラッグすると、その向きだけに回せます。","Reset part":"パーツをリセット","Same on other side":"反対側も同じに","Tap the body to pick a part":"体をタップしてパーツを選んでください","Or pick from the list…":"またはリストから選ぶ…",", left":"（左）",", right":"（右）","Dragged by hand: the sliders add to that. Reset this part to start over.":"手で動かした分に、スライダーの値が加わります。最初からやり直すにはパーツをリセットしてください。","Woman":"女性","Man":"男性","Hips":"腰","Lower back":"腰椎","Middle back":"背中","Chest":"胸","Neck":"首","Head":"頭","Shoulder":"肩","Upper arm":"上腕","Forearm (elbow)":"前腕（ひじ）","Hand (wrist)":"手（手首）","Thigh (hip joint)":"太もも（股関節）","Shin (knee)":"すね（ひざ）","Foot (ankle)":"足（足首）","Toes":"つま先","Thumb, base":"親指・付け根","Thumb, middle":"親指・中間","Thumb, tip":"親指・先","Up / down":"上 / 下","Forward / back":"前 / 後ろ","Twist":"ひねり","Out / in":"外 / 内","Bend fwd / back":"前屈 / 後屈","Lean side":"横に傾ける","Turn":"回す","Curl":"曲げる","Spread":"開く","Across the palm":"手のひら側へ","Bend":"曲げる","Open":"開く","Relaxed":"自然","Fist":"グー","Point":"指さし","Grip":"握る","T-pose":"Tポーズ","Contrapposto":"コントラポスト","Walk":"歩く","Sit":"座る","Reach up":"手を伸ばす","Crouch":"しゃがむ","Kneel":"ひざまずく","Run":"走る","Jump":"ジャンプ","Lunge":"ランジ","Hands on hips":"腰に手","Wave":"手を振る","Look back":"振り返る","Thinking":"考える","Fight stance":"ファイティングポーズ","Height":"高さ","Off":"オフ","Front":"正面","Three quarter":"斜め前","Side":"横","Three quarter back":"斜め後ろ","Back":"後ろ","From above":"上から","Bird's eye":"真上から","From below":"下から","Worm's eye":"真下から","Low front":"正面・低め","Face":"顔","Upper body":"上半身","Hands":"手","Feet":"足","Wide":"広角","Normal":"標準","Long":"望遠","Index finger, base":"人さし指・付け根","Index finger, middle":"人さし指・中間","Index finger, tip":"人さし指・先","Middle finger, base":"中指・付け根","Middle finger, middle":"中指・中間","Middle finger, tip":"中指・先","Ring finger, base":"薬指・付け根","Ring finger, middle":"薬指・中間","Ring finger, tip":"薬指・先","Pinky finger, base":"小指・付け根","Pinky finger, middle":"小指・中間","Pinky finger, tip":"小指・先","This model has no skeleton Pen knows: it can be turned and lit, but not posed.":"このモデルには Pen が扱える骨格がありません。回したりライトを当てたりはできますが、ポーズは付けられません。"},"ru":{"Loading…":"Загрузка…","Could not open":"Не удалось открыть","Pen: bend a part · Finger: turn the view · Tap: pick a part":"Перо: согнуть часть · Палец: повернуть вид · Касание: выбрать часть","Menu":"Меню","Undo":"Отменить","Redo":"Повторить","Flip left and right":"Отразить слева направо","Picture":"Картинка","Use this view as a picture":"Сделать картинку из этого вида","Ready poses":"Готовые позы","Body":"Тело","Values":"Тона","Light":"Свет","View":"Вид","Lens":"Объектив","Part":"Часть","Done":"Готово","Drag a coloured ring to turn the part only that way.":"Потяните цветное кольцо, чтобы повернуть часть только в эту сторону.","Reset part":"Сбросить часть","Same on other side":"Так же с другой стороны","Tap the body to pick a part":"Коснитесь тела, чтобы выбрать часть","Or pick from the list…":"Или выберите из списка…",", left":", левая",", right":", правая","Dragged by hand: the sliders add to that. Reset this part to start over.":"Часть двигали рукой: ползунки добавляются к этому. Чтобы начать заново, сбросьте часть.","Woman":"Женщина","Man":"Мужчина","Hips":"Таз","Lower back":"Поясница","Middle back":"Середина спины","Chest":"Грудь","Neck":"Шея","Head":"Голова","Shoulder":"Плечо","Upper arm":"Плечо (верх руки)","Forearm (elbow)":"Предплечье (локоть)","Hand (wrist)":"Кисть (запястье)","Thigh (hip joint)":"Бедро (тазобедренный сустав)","Shin (knee)":"Голень (колено)","Foot (ankle)":"Стопа (лодыжка)","Toes":"Пальцы ног","Thumb, base":"Большой палец, основание","Thumb, middle":"Большой палец, середина","Thumb, tip":"Большой палец, кончик","Up / down":"Вверх / вниз","Forward / back":"Вперёд / назад","Twist":"Поворот","Out / in":"Наружу / внутрь","Bend fwd / back":"Наклон вперёд / назад","Lean side":"Наклон вбок","Turn":"Поворот","Curl":"Сгибание","Spread":"Развести","Across the palm":"К ладони","Bend":"Сгиб","Open":"Открытая","Relaxed":"Расслабленно","Fist":"Кулак","Point":"Указать","Grip":"Хват","T-pose":"Т-поза","Contrapposto":"Контрапост","Walk":"Шаг","Sit":"Сидя","Reach up":"Тянуться вверх","Crouch":"Присед","Kneel":"На колене","Run":"Бег","Jump":"Прыжок","Lunge":"Выпад","Hands on hips":"Руки на поясе","Wave":"Машет рукой","Look back":"Взгляд назад","Thinking":"Задумчиво","Fight stance":"Боевая стойка","Height":"Высота","Off":"Выкл.","Front":"Спереди","Three quarter":"Три четверти","Side":"Сбоку","Three quarter back":"Три четверти сзади","Back":"Сзади","From above":"Сверху","Bird's eye":"С высоты птичьего полёта","From below":"Снизу","Worm's eye":"Снизу вверх (с земли)","Low front":"Спереди снизу","Face":"Лицо","Upper body":"Верх тела","Hands":"Руки","Feet":"Ступни","Wide":"Широкий","Normal":"Обычный","Long":"Длинный","Index finger, base":"Указательный палец, основание","Index finger, middle":"Указательный палец, середина","Index finger, tip":"Указательный палец, кончик","Middle finger, base":"Средний палец, основание","Middle finger, middle":"Средний палец, середина","Middle finger, tip":"Средний палец, кончик","Ring finger, base":"Безымянный палец, основание","Ring finger, middle":"Безымянный палец, середина","Ring finger, tip":"Безымянный палец, кончик","Pinky finger, base":"Мизинец, основание","Pinky finger, middle":"Мизинец, середина","Pinky finger, tip":"Мизинец, кончик","This model has no skeleton Pen knows: it can be turned and lit, but not posed.":"У этой модели нет скелета, который Pen знает: её можно поворачивать и освещать, но не ставить в позу."},"zh":{"Loading…":"加载中…","Could not open":"无法打开","Pen: bend a part · Finger: turn the view · Tap: pick a part":"笔：弯曲部位 · 手指：转动视角 · 点按：选择部位","Menu":"菜单","Undo":"撤销","Redo":"重做","Flip left and right":"左右翻转","Picture":"图片","Use this view as a picture":"把这个视角存为图片","Ready poses":"预设姿势","Body":"人体","Values":"明暗","Light":"光源","View":"视角","Lens":"镜头","Part":"部位","Done":"完成","Drag a coloured ring to turn the part only that way.":"拖动彩色圆环，只朝那个方向转动部位。","Reset part":"重置部位","Same on other side":"另一侧相同","Tap the body to pick a part":"点按人体来选择部位","Or pick from the list…":"或从列表中选择…",", left":"（左）",", right":"（右）","Dragged by hand: the sliders add to that. Reset this part to start over.":"已经用手拖动过：滑块会在此基础上叠加。要从头开始，请重置这个部位。","Woman":"女性","Man":"男性","Hips":"髋部","Lower back":"下背部","Middle back":"中背部","Chest":"胸部","Neck":"颈部","Head":"头部","Shoulder":"肩部","Upper arm":"上臂","Forearm (elbow)":"前臂（肘）","Hand (wrist)":"手（腕）","Thigh (hip joint)":"大腿（髋关节）","Shin (knee)":"小腿（膝）","Foot (ankle)":"脚（踝）","Toes":"脚趾","Thumb, base":"拇指，根部","Thumb, middle":"拇指，中节","Thumb, tip":"拇指，指尖","Up / down":"上 / 下","Forward / back":"前 / 后","Twist":"扭转","Out / in":"外 / 内","Bend fwd / back":"前弯 / 后仰","Lean side":"侧倾","Turn":"转动","Curl":"弯曲","Spread":"张开","Across the palm":"向掌心","Bend":"弯曲","Open":"张开","Relaxed":"放松","Fist":"握拳","Point":"指向","Grip":"抓握","T-pose":"T 字姿势","Contrapposto":"对立式平衡","Walk":"走路","Sit":"坐","Reach up":"向上伸手","Crouch":"蹲下","Kneel":"跪","Run":"跑","Jump":"跳跃","Lunge":"弓步","Hands on hips":"双手叉腰","Wave":"挥手","Look back":"回头看","Thinking":"思考","Fight stance":"格斗架势","Height":"高度","Off":"关","Front":"正面","Three quarter":"四分之三侧","Side":"侧面","Three quarter back":"四分之三背面","Back":"背面","From above":"俯视","Bird's eye":"鸟瞰","From below":"仰视","Worm's eye":"虫视","Low front":"低位正面","Face":"脸部","Upper body":"上半身","Hands":"手部","Feet":"脚部","Wide":"广角","Normal":"标准","Long":"长焦","Index finger, base":"食指，根部","Index finger, middle":"食指，中节","Index finger, tip":"食指，指尖","Middle finger, base":"中指，根部","Middle finger, middle":"中指，中节","Middle finger, tip":"中指，指尖","Ring finger, base":"无名指，根部","Ring finger, middle":"无名指，中节","Ring finger, tip":"无名指，指尖","Pinky finger, base":"小指，根部","Pinky finger, middle":"小指，中节","Pinky finger, tip":"小指，指尖","This model has no skeleton Pen knows: it can be turned and lit, but not posed.":"这个模型没有 Pen 能识别的骨骼：可以转动和打光，但不能摆姿势。"}};
+const WORDS = {"ja":{"Loading…":"読み込み中…","Could not open":"開けませんでした","Pen: bend a part · Finger: turn the view · Tap: pick a part":"ペン：パーツを曲げる · 指：視点を回す · タップ：パーツを選ぶ","Menu":"メニュー","Undo":"元に戻す","Redo":"やり直す","Flip left and right":"左右反転","Picture":"画像","Use this view as a picture":"この視点を画像にする","Ready poses":"ポーズ","Body":"体型","Values":"明暗","Light":"ライト","View":"視点","Lens":"レンズ","Part":"パーツ","Done":"完了","Drag a coloured ring to turn the part only that way.":"色の付いたリングをドラッグすると、その向きだけに回せます。","Reset part":"パーツをリセット","Same on other side":"反対側も同じに","Tap the body to pick a part":"体をタップしてパーツを選んでください","Or pick from the list…":"またはリストから選ぶ…",", left":"（左）",", right":"（右）","Dragged by hand: the sliders add to that. Reset this part to start over.":"手で動かした分に、スライダーの値が加わります。最初からやり直すにはパーツをリセットしてください。","Woman":"女性","Man":"男性","Hips":"腰","Lower back":"腰椎","Middle back":"背中","Chest":"胸","Neck":"首","Head":"頭","Shoulder":"肩","Upper arm":"上腕","Forearm (elbow)":"前腕（ひじ）","Hand (wrist)":"手（手首）","Thigh (hip joint)":"太もも（股関節）","Shin (knee)":"すね（ひざ）","Foot (ankle)":"足（足首）","Toes":"つま先","Thumb, base":"親指・付け根","Thumb, middle":"親指・中間","Thumb, tip":"親指・先","Up / down":"上 / 下","Forward / back":"前 / 後ろ","Twist":"ひねり","Out / in":"外 / 内","Bend fwd / back":"前屈 / 後屈","Lean side":"横に傾ける","Turn":"回す","Curl":"曲げる","Spread":"開く","Across the palm":"手のひら側へ","Bend":"曲げる","Open":"開く","Relaxed":"自然","Fist":"グー","Point":"指さし","Grip":"握る","T-pose":"Tポーズ","Contrapposto":"コントラポスト","Walk":"歩く","Sit":"座る","Reach up":"手を伸ばす","Crouch":"しゃがむ","Kneel":"ひざまずく","Run":"走る","Jump":"ジャンプ","Lunge":"ランジ","Hands on hips":"腰に手","Wave":"手を振る","Look back":"振り返る","Thinking":"考える","Fight stance":"ファイティングポーズ","Height":"高さ","Off":"オフ","Front":"正面","Three quarter":"斜め前","Side":"横","Three quarter back":"斜め後ろ","Back":"後ろ","From above":"上から","Bird's eye":"真上から","From below":"下から","Worm's eye":"真下から","Low front":"正面・低め","Face":"顔","Upper body":"上半身","Hands":"手","Feet":"足","Wide":"広角","Normal":"標準","Long":"望遠","Index finger, base":"人さし指・付け根","Index finger, middle":"人さし指・中間","Index finger, tip":"人さし指・先","Middle finger, base":"中指・付け根","Middle finger, middle":"中指・中間","Middle finger, tip":"中指・先","Ring finger, base":"薬指・付け根","Ring finger, middle":"薬指・中間","Ring finger, tip":"薬指・先","Pinky finger, base":"小指・付け根","Pinky finger, middle":"小指・中間","Pinky finger, tip":"小指・先","This model has no skeleton Pen knows: it can be turned and lit, but not posed.":"このモデルには Pen が扱える骨格がありません。回したりライトを当てたりはできますが、ポーズは付けられません。","Lie on back":"仰向け","Lie on side":"横向きに寝る","Lie on front":"うつ伏せ","Sit on floor":"床に座る","Hug knees":"体育座り","Bend down":"前かがみ","Kick":"キック","Sit on heels":"正座","Stretch":"伸び","Queen":"女王"},"ru":{"Loading…":"Загрузка…","Could not open":"Не удалось открыть","Pen: bend a part · Finger: turn the view · Tap: pick a part":"Перо: согнуть часть · Палец: повернуть вид · Касание: выбрать часть","Menu":"Меню","Undo":"Отменить","Redo":"Повторить","Flip left and right":"Отразить слева направо","Picture":"Картинка","Use this view as a picture":"Сделать картинку из этого вида","Ready poses":"Готовые позы","Body":"Тело","Values":"Тона","Light":"Свет","View":"Вид","Lens":"Объектив","Part":"Часть","Done":"Готово","Drag a coloured ring to turn the part only that way.":"Потяните цветное кольцо, чтобы повернуть часть только в эту сторону.","Reset part":"Сбросить часть","Same on other side":"Так же с другой стороны","Tap the body to pick a part":"Коснитесь тела, чтобы выбрать часть","Or pick from the list…":"Или выберите из списка…",", left":", левая",", right":", правая","Dragged by hand: the sliders add to that. Reset this part to start over.":"Часть двигали рукой: ползунки добавляются к этому. Чтобы начать заново, сбросьте часть.","Woman":"Женщина","Man":"Мужчина","Hips":"Таз","Lower back":"Поясница","Middle back":"Середина спины","Chest":"Грудь","Neck":"Шея","Head":"Голова","Shoulder":"Плечо","Upper arm":"Плечо (верх руки)","Forearm (elbow)":"Предплечье (локоть)","Hand (wrist)":"Кисть (запястье)","Thigh (hip joint)":"Бедро (тазобедренный сустав)","Shin (knee)":"Голень (колено)","Foot (ankle)":"Стопа (лодыжка)","Toes":"Пальцы ног","Thumb, base":"Большой палец, основание","Thumb, middle":"Большой палец, середина","Thumb, tip":"Большой палец, кончик","Up / down":"Вверх / вниз","Forward / back":"Вперёд / назад","Twist":"Поворот","Out / in":"Наружу / внутрь","Bend fwd / back":"Наклон вперёд / назад","Lean side":"Наклон вбок","Turn":"Поворот","Curl":"Сгибание","Spread":"Развести","Across the palm":"К ладони","Bend":"Сгиб","Open":"Открытая","Relaxed":"Расслабленно","Fist":"Кулак","Point":"Указать","Grip":"Хват","T-pose":"Т-поза","Contrapposto":"Контрапост","Walk":"Шаг","Sit":"Сидя","Reach up":"Тянуться вверх","Crouch":"Присед","Kneel":"На колене","Run":"Бег","Jump":"Прыжок","Lunge":"Выпад","Hands on hips":"Руки на поясе","Wave":"Машет рукой","Look back":"Взгляд назад","Thinking":"Задумчиво","Fight stance":"Боевая стойка","Height":"Высота","Off":"Выкл.","Front":"Спереди","Three quarter":"Три четверти","Side":"Сбоку","Three quarter back":"Три четверти сзади","Back":"Сзади","From above":"Сверху","Bird's eye":"С высоты птичьего полёта","From below":"Снизу","Worm's eye":"Снизу вверх (с земли)","Low front":"Спереди снизу","Face":"Лицо","Upper body":"Верх тела","Hands":"Руки","Feet":"Ступни","Wide":"Широкий","Normal":"Обычный","Long":"Длинный","Index finger, base":"Указательный палец, основание","Index finger, middle":"Указательный палец, середина","Index finger, tip":"Указательный палец, кончик","Middle finger, base":"Средний палец, основание","Middle finger, middle":"Средний палец, середина","Middle finger, tip":"Средний палец, кончик","Ring finger, base":"Безымянный палец, основание","Ring finger, middle":"Безымянный палец, середина","Ring finger, tip":"Безымянный палец, кончик","Pinky finger, base":"Мизинец, основание","Pinky finger, middle":"Мизинец, середина","Pinky finger, tip":"Мизинец, кончик","This model has no skeleton Pen knows: it can be turned and lit, but not posed.":"У этой модели нет скелета, который Pen знает: её можно поворачивать и освещать, но не ставить в позу.","Lie on back":"Лёжа на спине","Lie on side":"Лёжа на боку","Lie on front":"Лёжа на животе","Sit on floor":"Сидя на полу","Hug knees":"Обнимает колени","Bend down":"Наклон","Kick":"Удар ногой","Sit on heels":"Сидя на пятках","Stretch":"Потягивается","Queen":"Королева"},"zh":{"Loading…":"加载中…","Could not open":"无法打开","Pen: bend a part · Finger: turn the view · Tap: pick a part":"笔：弯曲部位 · 手指：转动视角 · 点按：选择部位","Menu":"菜单","Undo":"撤销","Redo":"重做","Flip left and right":"左右翻转","Picture":"图片","Use this view as a picture":"把这个视角存为图片","Ready poses":"预设姿势","Body":"人体","Values":"明暗","Light":"光源","View":"视角","Lens":"镜头","Part":"部位","Done":"完成","Drag a coloured ring to turn the part only that way.":"拖动彩色圆环，只朝那个方向转动部位。","Reset part":"重置部位","Same on other side":"另一侧相同","Tap the body to pick a part":"点按人体来选择部位","Or pick from the list…":"或从列表中选择…",", left":"（左）",", right":"（右）","Dragged by hand: the sliders add to that. Reset this part to start over.":"已经用手拖动过：滑块会在此基础上叠加。要从头开始，请重置这个部位。","Woman":"女性","Man":"男性","Hips":"髋部","Lower back":"下背部","Middle back":"中背部","Chest":"胸部","Neck":"颈部","Head":"头部","Shoulder":"肩部","Upper arm":"上臂","Forearm (elbow)":"前臂（肘）","Hand (wrist)":"手（腕）","Thigh (hip joint)":"大腿（髋关节）","Shin (knee)":"小腿（膝）","Foot (ankle)":"脚（踝）","Toes":"脚趾","Thumb, base":"拇指，根部","Thumb, middle":"拇指，中节","Thumb, tip":"拇指，指尖","Up / down":"上 / 下","Forward / back":"前 / 后","Twist":"扭转","Out / in":"外 / 内","Bend fwd / back":"前弯 / 后仰","Lean side":"侧倾","Turn":"转动","Curl":"弯曲","Spread":"张开","Across the palm":"向掌心","Bend":"弯曲","Open":"张开","Relaxed":"放松","Fist":"握拳","Point":"指向","Grip":"抓握","T-pose":"T 字姿势","Contrapposto":"对立式平衡","Walk":"走路","Sit":"坐","Reach up":"向上伸手","Crouch":"蹲下","Kneel":"跪","Run":"跑","Jump":"跳跃","Lunge":"弓步","Hands on hips":"双手叉腰","Wave":"挥手","Look back":"回头看","Thinking":"思考","Fight stance":"格斗架势","Height":"高度","Off":"关","Front":"正面","Three quarter":"四分之三侧","Side":"侧面","Three quarter back":"四分之三背面","Back":"背面","From above":"俯视","Bird's eye":"鸟瞰","From below":"仰视","Worm's eye":"虫视","Low front":"低位正面","Face":"脸部","Upper body":"上半身","Hands":"手部","Feet":"脚部","Wide":"广角","Normal":"标准","Long":"长焦","Index finger, base":"食指，根部","Index finger, middle":"食指，中节","Index finger, tip":"食指，指尖","Middle finger, base":"中指，根部","Middle finger, middle":"中指，中节","Middle finger, tip":"中指，指尖","Ring finger, base":"无名指，根部","Ring finger, middle":"无名指，中节","Ring finger, tip":"无名指，指尖","Pinky finger, base":"小指，根部","Pinky finger, middle":"小指，中节","Pinky finger, tip":"小指，指尖","This model has no skeleton Pen knows: it can be turned and lit, but not posed.":"这个模型没有 Pen 能识别的骨骼：可以转动和打光，但不能摆姿势。","Lie on back":"仰卧","Lie on side":"侧卧","Lie on front":"俯卧","Sit on floor":"坐在地上","Hug knees":"抱膝坐","Bend down":"弯腰","Kick":"踢腿","Sit on heels":"跪坐","Stretch":"伸展","Queen":"女王"}};
 function tr(s) { const w = WORDS[LANG]; return (w && w[s]) || String(s); }
 document.documentElement.lang = LANG === 'zh' ? 'zh-Hans' : LANG;
 for (const el of document.querySelectorAll('[data-t]')) el.textContent = tr(el.dataset.t);
@@ -165,7 +165,8 @@ HINGES.thumb2 = HINGES.thumb3 = [['f', 'Curl']];
 const LIMITS = {
   /* every joint has its range, so none turns round further than a body can (owner, 2026-12-15).
    * Signs as the ready poses use them: arm u+ up, f+ forward; leg f+ forward, o+ out; trunk f+ forward. */
-  hips: { f: [-90, 90], s: [-45, 45], t: [-180, 180] },
+  /* the hips turn the whole body: far enough to lie on the back, front or side */
+  hips: { f: [-100, 100], s: [-95, 95], t: [-180, 180] },
   spine1: { f: [-25, 40], s: [-25, 25], t: [-35, 35] }, spine2: { f: [-25, 40], s: [-25, 25], t: [-35, 35] },
   spine3: { f: [-25, 40], s: [-25, 25], t: [-35, 35] },
   clavicle: { u: [-20, 30], f: [-25, 25], t: [-15, 15] },
@@ -246,6 +247,34 @@ const POSES = {
   'Fight stance': { hips: { t: 22 }, spine3: { t: -14 }, head: { t: -18, f: 6 },
     thigh: { f: 22, o: 8 }, shin: { f: -28 }, thighR: { f: -14, o: 8 }, shinR: { f: -18 }, footR: { f: 10 },
     upperArm: { u: -50, f: 62 }, forearm: { f: 122 }, upperArmR: { u: -56, f: 46 }, forearmR: { f: 128 }, _hand: 'Fist' },
+  /* on the floor (owner, 2026-12-17: "lying ones"): the hips turn the whole body */
+  'Lie on back': { _floor: true, hips: { f: -90 }, upperArm: { u: -60, f: 6 }, forearm: { f: 18 }, upperArmR: { u: 80, f: 0, t: 20 }, forearmR: { f: 25 },
+    thighR: { f: 30, o: 6 }, shinR: { f: -60 }, footR: { f: 10 }, head: { t: 18 } },
+  'Lie on side': { _floor: true, hips: { s: 90 }, spine2: { f: 8 }, head: { s: -12, f: 8 },
+    upperArm: { u: 30, f: 40 }, forearm: { f: 100 }, upperArmR: { u: -40, f: 50 }, forearmR: { f: 40 },
+    thigh: { f: 40 }, shin: { f: -60 }, thighR: { f: 60 }, shinR: { f: -80 } },
+  'Lie on front': { _floor: true, hips: { f: 90 }, neck: { f: -30 }, head: { f: -20 },
+    upperArm: { u: 40, f: 80 }, forearm: { f: 120 }, upperArmR: { u: 40, f: 80 }, forearmR: { f: 120 },
+    shin: { f: -70 }, shinR: { f: -40 }, foot: { f: 30 }, footR: { f: 30 } },
+  /* owner, 2026-12-17: "a queen-like pose, a very confident woman sitting, legs crossed" */
+  Queen: { _seat: true, thigh: { f: 96, o: -22, t: 8 }, shin: { f: -72 }, foot: { f: 25 },
+    thighR: { f: 84, o: 8 }, shinR: { f: -96 }, footR: { f: 4 },
+    spine1: { f: -4 }, spine2: { f: -2 }, spine3: { f: -6, t: 6 }, neck: { f: 2 }, head: { f: -5, t: 16, s: 5 },
+    upperArm: { u: -58, f: 34 }, forearm: { f: 44 }, hand: { f: 10 },
+    upperArmR: { u: -40, f: -14, t: 30 }, forearmR: { f: 70 } },
+  'Sit on heels': { thigh: { f: 88, o: 4 }, shin: { f: -150 }, foot: { f: 40 }, spine1: { f: 4 }, head: { f: 4 },
+    upperArm: { u: -72, f: 30 }, forearm: { f: 40 }, hand: { f: 10 } },
+  Stretch: { upperArm: { u: 84, f: 6, t: -20 }, forearm: { f: 8 }, upperArmR: { u: 80, f: 10, t: -20 }, forearmR: { f: 10 },
+    spine2: { s: 8, f: -4 }, spine3: { s: 6 }, head: { s: 4, f: -8 }, thighR: { o: 4 }, _hand: 'Open' },
+  'Sit on floor': { thigh: { f: 90, o: 6 }, shin: { f: -10 }, thighR: { f: 90, o: 6 }, shinR: { f: -10 },
+    spine1: { f: -10 }, upperArm: { u: -60, f: -40 }, forearm: { f: 10 }, head: { f: 6 } },
+  'Hug knees': { hips: { f: -28 }, thigh: { f: 118, o: 8 }, shin: { f: -140 }, foot: { f: 20 }, spine1: { f: 20 }, spine2: { f: 20 },
+    spine3: { f: 10 }, neck: { f: 10 }, head: { f: 6 }, upperArm: { u: -40, f: 70 }, forearm: { f: 80 }, _hand: 'Grip' },
+  'Bend down': { thigh: { f: 30 }, shin: { f: -20 }, thighR: { f: 20 }, shinR: { f: -10 }, spine1: { f: 40 }, spine2: { f: 35 },
+    spine3: { f: 20 }, neck: { f: -20 }, head: { f: -15 }, upperArm: { u: -10, f: 85 }, forearm: { f: 10 },
+    upperArmR: { u: -30, f: 60 }, forearmR: { f: 40 } },
+  Kick: { thigh: { f: 85 }, shin: { f: -10 }, foot: { f: 30 }, thighR: { o: 4 }, shinR: { f: -14 },
+    spine1: { f: -10 }, spine2: { f: -6 }, upperArm: { u: -30, f: -30 }, forearm: { f: 60 }, upperArmR: { u: -30, f: 50 }, forearmR: { f: 90 }, _hand: 'Fist' },
 };
 
 /* ---------- the scene ---------- */
@@ -422,6 +451,9 @@ function load(model) {
       : 'This model has no skeleton Pen knows: it can be turned and lit, but not posed.');
     if (!posable) hint.classList.remove('gone');
     body = { root, meshes, own, parts, boneToPart, feet, baseY, handFrame, rootY: root.position.y, model };
+    /* where the body's lowest point is when it stands: kept there in every
+     * pose, so a lying or kneeling body rests on what touches the floor */
+    body.groundY = lowestY();
     chosen = null;
     fillPartList();
     if (saved && saved.model === model.name) {
@@ -463,9 +495,34 @@ function placePart(p) {
   const inv = p.parentRest.clone().invert();
   p.bone.quaternion.copy(p.extra).multiply(inv.multiply(w).multiply(p.parentRest).multiply(p.restLocal));
 }
-/* the feet back on the ground after a pose */
+/* the body's lowest point, from about 3000 of its skinned points (enough to
+ * a centimetre, quick enough for every pen move); null with no skinned mesh */
+const _low = new THREE.Vector3();
+function lowestY() {
+  if (!body) return null;
+  body.root.updateMatrixWorld(true);
+  const skinned = body.meshes.filter(m => m.isSkinnedMesh && m.visible);
+  if (!skinned.length) return null;
+  const total = skinned.reduce((n, m) => n + m.geometry.attributes.position.count, 0);
+  const step = Math.max(1, Math.floor(total / 3000));
+  let low = Infinity;
+  for (const m of skinned) {
+    const n = m.geometry.attributes.position.count;
+    for (let i = 0; i < n; i += step) {
+      m.getVertexPosition(i, _low).applyMatrix4(m.matrixWorld);
+      if (_low.y < low) low = _low.y;
+    }
+  }
+  return low;
+}
+/* back on the ground after a pose: whatever is lowest (feet standing, the
+ * knee kneeling, the back lying) touches the floor where the soles stood */
 function ground_() {
   body.root.position.y = body.rootY;
+  if (body.groundY != null && body.parts.some(p => p.role === 'hips')) {
+    const low = lowestY();
+    if (low != null) { body.root.position.y += body.groundY - low; return; }
+  }
   if (!body.feet.length) return;
   body.root.updateMatrixWorld(true);
   const low = Math.min(...body.feet.map(b => b.getWorldPosition(new THREE.Vector3()).y));
@@ -474,7 +531,7 @@ function ground_() {
 function refresh() {
   for (const p of body.parts) placePart(p);
   ground_();
-  stool.visible = currentPose === 'Sit' && body.parts.some(p => p.role === 'hips');
+  stool.visible = (currentPose === 'Sit' || !!(POSES[currentPose] && POSES[currentPose]._seat)) && body.parts.some(p => p.role === 'hips');
   if (stool.visible) {
     body.root.updateMatrixWorld(true);
     const hips = body.parts.find(p => p.role === 'hips').bone.getWorldPosition(new THREE.Vector3());
@@ -486,9 +543,22 @@ function refresh() {
 }
 
 let currentPose = 'Relaxed';
+/* lying poses: the view looks lower, and back up when the body stands again */
+let floorAim = false;
+function aimForFloor(low) {
+  if (low === floorAim) return;
+  /* only from where a view puts it, so a view already low stays as it is */
+  if (low && controls.target.y < 0.55) { floorAim = true; return; }
+  const d = low ? -0.5 : 0.5;
+  controls.target.y += d;
+  camera.position.y += d;
+  controls.update();
+  floorAim = low;
+}
 function setPose(name) {
   currentPose = name;
   const pose = POSES[name];
+  aimForFloor(!!pose._floor);
   for (const p of body.parts) {
     const right = p.side === -1;
     p.angles = { ...((right && pose[p.role + 'R']) || pose[p.role] || {}) };
@@ -968,6 +1038,8 @@ chips('views', Object.keys(VIEWS), k => {
   const v = VIEWS[k], f = flipped ? -1 : 1;
   controls.target.set((v[3] || 0) * f, v.length > 3 ? v[4] : 0.85, v[5] || 0);
   camera.position.set(v[0] * f, v[1], v[2]);
+  /* the whole-body views look lower at a lying body */
+  if (floorAim && v.length <= 3) { controls.target.y -= 0.5; camera.position.y = Math.max(0.04, camera.position.y - 0.5); }
   /* the same framing whatever the lens */
   const k0 = Math.tan(THREE.MathUtils.degToRad(30) / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2);
   camera.position.sub(controls.target).multiplyScalar(k0).add(controls.target);
@@ -1026,6 +1098,7 @@ function putPose(s) {
     clampAngles(p);
   }
   currentPose = s.pose;
+  floorAim = !!(POSES[currentPose] && POSES[currentPose]._floor) && controls.target.y < 0.6;
   for (const b of document.querySelectorAll('#poses .chip')) b.classList.toggle('on', b.dataset.key === currentPose);
   refresh();
   showPart();

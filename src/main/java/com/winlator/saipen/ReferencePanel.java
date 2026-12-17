@@ -36,6 +36,7 @@ import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -121,6 +122,14 @@ public final class ReferencePanel {
     private static LinearLayout panel;
     private static RefImageView image;
     private static View tools;
+    /* the tools scroll in what is left of the screen under the bar and the
+     * picture: on a phone they were cut off at the bottom (owner, 2026-12-17) */
+    private static ScrollView toolsScroll;
+    private static View barView;
+    /* ◢ in the picture's corner, or at the window's own corner under the
+     * tools (picture with tools open): only one shows */
+    private static View gripPicture, gripWindow;
+    private static View deleteChip;
     private static LinearLayout recentRow;
     private static View recentScroll;
     private static Runnable paintControls;
@@ -177,6 +186,8 @@ public final class ReferencePanel {
         drop3d();
         titleView = flipTopView = toolsButtonView = button3d = null;
         frameLp = null;
+        toolsScroll = null;
+        barView = gripPicture = gripWindow = deleteChip = null;
         frameExtra = 0;
         /* the first test builds kept pictures inside the app: they go to the folder */
         final RefStore st0 = store;
@@ -419,6 +430,7 @@ public final class ReferencePanel {
     /** The one shown now: opened again next time. */
     private static void remember(File f) {
         shownFile = f;
+        if (paintControls != null) paintControls.run();
         if (activity == null) return;
         SharedPreferences.Editor e = PreferenceManager.getDefaultSharedPreferences(activity).edit();
         if (f != null) e.putString(PREF_SHOWN, f.getName());
@@ -617,6 +629,7 @@ public final class ReferencePanel {
         TextView close = barButton(a, "×", R.string.saipen_ref_close);
         bar.addView(close, new LinearLayout.LayoutParams((int) (44 * dp), barH));
         box.addView(bar);
+        barView = bar;
         bar.setBackground(FloatingKeys.rounded(BACK, 8 * dp));
 
         /* the picture, ◢ in its corner */
@@ -630,10 +643,13 @@ public final class ReferencePanel {
         image = new RefImageView(a);
         image.setHint(a.getString(R.string.saipen_ref_empty));
         frame.addView(image, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        TextView grip = text(a, "◢", 18, TEXT_DIM);
+        /* bright enough to be found (owner, 2026-12-17: "no way to resize") */
+        TextView grip = text(a, "◢", 22, TEXT);
+        grip.setShadowLayer(3 * dp, 0, 0, Color.BLACK);
         grip.setGravity(Gravity.BOTTOM | Gravity.END);
         grip.setPadding(0, 0, (int) (3 * dp), 0);
-        frame.addView(grip, new FrameLayout.LayoutParams((int) (40 * dp), (int) (40 * dp), Gravity.BOTTOM | Gravity.END));
+        frame.addView(grip, new FrameLayout.LayoutParams((int) (48 * dp), (int) (48 * dp), Gravity.BOTTOM | Gravity.END));
+        gripPicture = grip;
         /* ‹ › through F:\References, newest on the left; where we are under them */
         prevArrow = arrow(a, dp, "‹", R.string.saipen_ref_newer);
         prevArrow.setOnClickListener(v -> stepBy(-1));
@@ -687,6 +703,13 @@ public final class ReferencePanel {
         TextView fit = chip(a, dp, R.string.saipen_ref_fit);
         looks.addView(grey, chipParams(dp));
         looks.addView(fit, chipParams(dp));
+        /* a picture made by mistake (the 3D view's "use as a picture", a
+         * paste) goes with one tap and a question; a long press on a small
+         * picture under Folder does the same (owner, 2026-12-17) */
+        TextView delete = chip(a, dp, R.string.saipen_ref_remove);
+        looks.addView(delete, chipParams(dp));
+        deleteChip = delete;
+        delete.setOnClickListener(v -> askToRemove(shownFile));
         t.addView(looks, topMargin(dp, 6));
 
         TextView[] values = new TextView[4];
@@ -729,7 +752,27 @@ public final class ReferencePanel {
         balance.setMax(2 * RefLook.BALANCE_MAX);
         t.setBackground(FloatingKeys.rounded(BACK, 8 * dp));
         t.setPadding((int) (4 * dp), 0, (int) (4 * dp), (int) (4 * dp));
-        box.addView(t);
+        ScrollView ts = new ScrollView(a) {
+            @Override
+            protected void onMeasure(int widthSpec, int heightSpec) {
+                int room = toolsRoom(dp);
+                if (room > 0) heightSpec = MeasureSpec.makeMeasureSpec(room, MeasureSpec.AT_MOST);
+                super.onMeasure(widthSpec, heightSpec);
+            }
+        };
+        ts.setVerticalScrollBarEnabled(true);
+        ts.setScrollbarFadingEnabled(false);
+        ts.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        ts.addView(t);
+        toolsScroll = ts;
+        box.addView(ts);
+        TextView footGrip = text(a, "◢", 22, TEXT);
+        footGrip.setShadowLayer(3 * dp, 0, 0, Color.BLACK);
+        footGrip.setGravity(Gravity.BOTTOM | Gravity.END);
+        LinearLayout.LayoutParams fglp = new LinearLayout.LayoutParams((int) (48 * dp), (int) (30 * dp));
+        fglp.gravity = Gravity.END;
+        box.addView(footGrip, fglp);
+        gripWindow = footGrip;
         t.setVisibility(prefs.getBoolean(PREF_TOOLS, true) ? View.VISIBLE : View.GONE);
 
         /* the state at the end of the Blur and Values headings is a switch
@@ -765,6 +808,8 @@ public final class ReferencePanel {
             toolsButton.setText(toolsOpen ? "▴" : "▾");
             toolsButton.setTextColor(toolsOpen ? lit : TEXT_DIM);
             lightChip(recent, recentScroll.getVisibility() == View.VISIBLE, lit, dp);
+            paintGrips();
+            deleteChip.setVisibility(shownFile != null ? View.VISIBLE : View.GONE);
         };
         paintControls.run();
 
@@ -826,6 +871,7 @@ public final class ReferencePanel {
         bar.setOnTouchListener(dragger(a, box, prefs));
         title.setOnTouchListener(dragger(a, box, prefs));
         grip.setOnTouchListener(resizer(a, box, flp, frame, prefs));
+        footGrip.setOnTouchListener(resizer(a, box, flp, frame, prefs));
 
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(w, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.gravity = Gravity.TOP | Gravity.START;
@@ -872,10 +918,12 @@ public final class ReferencePanel {
                 image.setVisibility(View.GONE);
             }
             if (tools != null) tools.setVisibility(View.GONE);
+            paintGrips();
         } else {
             drop3d();
             if (image != null) image.setVisibility(View.VISIBLE);
             if (tools != null) tools.setVisibility(PreferenceManager.getDefaultSharedPreferences(a).getBoolean(PREF_TOOLS, true) ? View.VISIBLE : View.GONE);
+            paintGrips();
             if (isShown()) loadCurrent();
         }
         if (titleView != null) titleView.setText(on ? R.string.saipen_ref_3d_title : R.string.saipen_ref_title);
@@ -940,30 +988,7 @@ public final class ReferencePanel {
                         if (!shown) showFile(f);
                     });
                     iv.setOnLongClickListener(v -> {
-                        new AlertDialog.Builder(a, SaiLauncherActivity.DIALOG_THEME)
-                            .setMessage(R.string.saipen_ref_remove_q)
-                            .setNegativeButton(android.R.string.cancel, null)
-                            .setPositiveButton(R.string.saipen_ref_remove, (dlg, which) -> worker.execute(() -> {
-                                /* the one shown goes: the next older one comes, else the newer */
-                                File next = shown ? st.step(f, 1) : null;
-                                if (shown && next == null) next = st.step(f, -1);
-                                st.remove(f);
-                                final File then = next;
-                                ui.post(() -> {
-                                    if (!shown) { showPlace(); fillRecent(); return; }
-                                    if (then != null) { showFile(then); return; }
-                                    remember(null);
-                                    lookGen++;
-                                    source = null;
-                                    if (image != null) {
-                                        image.setBitmap(null, false);
-                                        image.setHint(a.getString(R.string.saipen_ref_empty));
-                                    }
-                                    showPlace();
-                                    fillRecent();
-                                });
-                            }))
-                            .show();
+                        askToRemove(f);
                         return true;
                     });
                     LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(px, px);
@@ -1281,6 +1306,55 @@ public final class ReferencePanel {
         };
     }
 
+    /** Delete a picture from F:\\References, after asking: the one shown
+     *  goes and the next older one comes, else the newer, else nothing. */
+    private static void askToRemove(final File f) {
+        final Activity a = activity;
+        final RefStore st = store;
+        if (a == null || st == null || f == null) return;
+        final boolean shown = f.equals(shownFile);
+        new AlertDialog.Builder(a, SaiLauncherActivity.DIALOG_THEME)
+            .setMessage(R.string.saipen_ref_remove_q)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.saipen_ref_remove, (dlg, which) -> worker.execute(() -> {
+                File next = shown ? st.step(f, 1) : null;
+                if (shown && next == null) next = st.step(f, -1);
+                st.remove(f);
+                final File then = next;
+                ui.post(() -> {
+                    if (activity == null) return;
+                    if (!shown) { showPlace(); fillRecent(); return; }
+                    if (then != null) { showFile(then); return; }
+                    remember(null);
+                    lookGen++;
+                    source = null;
+                    if (image != null) {
+                        image.setBitmap(null, false);
+                        image.setHint(activity.getString(R.string.saipen_ref_empty));
+                    }
+                    showPlace();
+                    fillRecent();
+                });
+            }))
+            .show();
+    }
+
+    private static void paintGrips() {
+        if (gripPicture == null || gripWindow == null) return;
+        boolean atWindow = !mode3d && tools != null && tools.getVisibility() == View.VISIBLE;
+        gripWindow.setVisibility(atWindow ? View.VISIBLE : View.GONE);
+        gripPicture.setVisibility(atWindow ? View.GONE : View.VISIBLE);
+    }
+
+    /** The tools' height at most: the screen less the bar, the picture and
+     *  the window's edges, never under two rows; 0 before the screen is laid out. */
+    static int toolsRoom(float dp) {
+        if (root == null || root.getHeight() == 0 || panel == null || barView == null || frameLp == null) return 0;
+        int fixed = panel.getPaddingTop() + panel.getPaddingBottom() + barView.getHeight() + frameLp.height
+            + (gripWindow != null && gripWindow.getVisibility() == View.VISIBLE ? gripWindow.getLayoutParams().height : 0);
+        return Math.max((int) (72 * dp), root.getHeight() - fixed);
+    }
+
     /** ◢ makes the window wider or narrower and the picture taller or shorter. */
     @SuppressLint("ClickableViewAccessibility")
     private static View.OnTouchListener resizer(Activity a, View box, LinearLayout.LayoutParams flp, View frame,
@@ -1301,7 +1375,12 @@ public final class ReferencePanel {
                         return true;
                     case MotionEvent.ACTION_MOVE: {
                         int maxW = (int) (root.getWidth() - box.getX());
-                        int maxH = (int) (root.getHeight() - box.getY() - (box.getHeight() - frame.getHeight())) - frameExtra;
+                        /* the tools scroll, so only the bar and two rows of tools need
+                         * room: the window may sit taller than the screen before */
+                        boolean toolsOpen = tools != null && tools.getVisibility() == View.VISIBLE;
+                        int others = box.getHeight() - frame.getHeight()
+                            - (toolsScroll != null ? toolsScroll.getHeight() : 0) + (toolsOpen ? (int) (72 * dp) : 0);
+                        int maxH = Math.max((int) (MIN_H_DP * dp), (int) (root.getHeight() - Math.max(0, box.getY()) - others) - frameExtra);
                         int nw = (int) Math.max(MIN_W_DP * dp, Math.min(maxW, startW + e.getRawX() - startRawX));
                         int nh = (int) Math.max(MIN_H_DP * dp, Math.min(maxH, startH + e.getRawY() - startRawY));
                         ViewGroup.LayoutParams lp = box.getLayoutParams();
@@ -1316,7 +1395,7 @@ public final class ReferencePanel {
                             .putInt(PREF_W, Math.round(box.getLayoutParams().width / dp))
                             .putInt(PREF_H, Math.round((flp.height - frameExtra) / dp))
                             .apply();
-                        box.post(() -> savePlace(box, prefs));
+                        box.post(() -> { keepInside(box); savePlace(box, prefs); });
                         return true;
                     default:
                         return true;
