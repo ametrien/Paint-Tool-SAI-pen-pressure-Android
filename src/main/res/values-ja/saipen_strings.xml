@@ -522,8 +522,8 @@
     <string name="saipen_ended_low_memory">SAI が開いている間に、Android が他のアプリのメモリを空けるため Pen を閉じました。</string>
     <string name="saipen_ended_background">別のアプリに切り替えたあと、Pen がバックグラウンドにある間に Android が SAI を終了しました。</string>
     <string name="saipen_ended_swiped">SAI が開いている間に、Pen が最近使ったアプリからスワイプで消された（または設定で停止された）ようです。次からは SAI を赤い ✕ か File > Exit で閉じてください。</string>
-    <string name="saipen_ended_sai_crashed">SAI が開いている間に、SAI 自体がエラーで止まりました（エラーコード %1$s）。ごめんなさい！ また起きたら教えてください。この画面の「その他」→「問題を報告」で送る内容が表示されます。</string>
-    <string name="saipen_ended_crashed">SAI が開いている間に、Pen がエラーで止まりました。ごめんなさい！ また起きたら教えてください。この画面の「その他」→「問題を報告」で送る内容が表示されます。</string>
+    <string name="saipen_ended_sai_crashed">SAI が開いている間に、SAI 自体がエラーで止まりました（エラーコード %1$s）。ごめんなさい！ また起きたら教えてください。この画面の「ヘルプ」→「問題を報告」で送る内容が表示されます。</string>
+    <string name="saipen_ended_crashed">SAI が開いている間に、Pen がエラーで止まりました。ごめんなさい！ また起きたら教えてください。この画面の「ヘルプ」→「問題を報告」で送る内容が表示されます。</string>
     <string name="saipen_ended_updated">SAI が開いている間に新しい Pen がインストールされ、インストールで SAI がすぐに閉じました。次からは、更新する前に絵を保存して SAI を閉じてください。</string>
     <string name="saipen_ended_restarted">SAI が開いている間に、デバイスの電源が切れたか再起動しました。</string>
     <string name="saipen_ended_unknown">SAI が開いている間に Pen が閉じました。おそらく Android がメモリを空けるためです。</string>
@@ -591,9 +591,9 @@
     <string name="saipen_whats_new_title">Pen %1$s の新機能</string>
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「Pen について」。</string>
     <string-array name="saipen_whats_new">
-        <item>テスト版、「その他」に新しく「デバイスをテスト」。ペン、ペンタブレット、キーボード、コントローラーがSAIでうまく動かないときは、手順に沿って操作し、文章を送ってください（「コピー」か「共有」）。デバイスが何を送り、Penがそれをどこへ送るかが分かるので、原因を調べられます。</item>
+        <item>テスト版、「ヘルプ」に新しく「デバイスをテスト」。ペン、ペンタブレット、キーボード、コントローラーがSAIでうまく動かないときは、手順に沿って操作し、文章を送ってください（「コピー」か「共有」）。デバイスが何を送り、Penがそれをどこへ送るかが分かるので、原因を調べられます。</item>
         <item>「ジェスチャー」の「ペンの消しゴム側」：この設定は効いておらず、消しゴム側はいつも描いていました。今は設定どおりに動きます。</item>
-        <item>テスト版：起動後に SAI がペンや指のタップに反応しない場合（カーソルは動くのにクリックされない）、今は反応するか教えてください。それでも反応しない場合は、ここで「その他」→「問題を報告」→「コピー」のテキストを送ってください。SAI のウィンドウの状態もそこに表示されるようになりました。</item>
+        <item>テスト版：起動後に SAI がペンや指のタップに反応しない場合（カーソルは動くのにクリックされない）、今は反応するか教えてください。それでも反応しない場合は、ここで「ヘルプ」→「問題を報告」→「コピー」のテキストを送ってください。SAI のウィンドウの状態もそこに表示されるようになりました。</item>
         <item>SAI 自身の質問（たとえば SAI をスワイプで閉じたあとの「Aborted Works」）が SAI のウィンドウの後ろに隠れて開き、SAI が固まったように見えることがありました。Pen がそのような質問を前面に出すようになりました。</item>
         <item>指 4 本を長押し、「ウィンドウ」タブ：「SAI のウィンドウを集める」で、手の届かなくなったウィンドウも含め、SAI のすべてのウィンドウを画面内に戻し、画面より大きいものは画面の大きさにします。「SAI を全画面に戻す」もここにあり、SAI が答えを待っている質問を前面に出して、SAI をまたアクティブなウィンドウにします。</item>
         <item>テスト版：別のアプリに切り替えて戻るまで SAI が重い場合は、「速度ログを記録」をオンにして、重かったときの速度ログ（「ドキュメント」の「SAI Pen logs」フォルダ）を送ってください。切り替えのたびに記録されるようになりました。</item>
@@ -668,4 +668,53 @@
     <string name="saipen_pengrab_fix">直す</string>
     <string name="saipen_pengrab_not_now">今はしない</string>
     <string name="saipen_pengrab_fixed">直しました。ペンで描いてみてください。まだ描けない場合は、絵を保存して SAI を閉じ（File &gt; Exit）、もう一度起動してください。</string>
+    <!-- テキストツール用の自分のフォント (#20) -->
+    <string name="saipen_tile_fonts">フォント</string>
+    <string name="saipen_section_fonts">テキストツール用の自分のフォント</string>
+    <string name="saipen_fonts_none">自分のフォントはまだありません。テキストツールには端末のフォントがあります。</string>
+    <plurals name="saipen_n_own_fonts">
+        <item quantity="other">テキストツールに自分のフォントが %d 個</item>
+    </plurals>
+    <string name="saipen_add_fonts">フォントを追加</string>
+    <string name="saipen_add_fonts_sub">.ttf ファイル、またはそれをまとめた zip</string>
+    <string name="saipen_fonts_folder_sub">Documents/SAI Drawings/Fonts</string>
+    <string name="saipen_fonts_info_title">自分のフォント</string>
+    <string name="saipen_fonts_info_text">ここで追加したフォントは、端末のフォントと一緒に SAI のテキストツールに表示されます。保存先は Documents/SAI Drawings/Fonts（SAI では F:\\Fonts）なので、「マイファイル」などでそこにコピーしたり、そこから削除したりもできます。\n\nSAI はフォントを起動時に読み込みます。追加したら SAI を閉じて、もう一度起動してください。\n\n使えるのは TrueType フォントだけです（.ttf と一部の .otf）。.otf の多くは中身が CFF で、SAI が読めないことがあります。フォントのライセンスが許す場合は、パソコンで .ttf に変換してください。たとえば無料の FontForge で File、Open、次に File、Generate Fonts で TrueType を選びます。</string>
+    <plurals name="saipen_fonts_added">
+        <item quantity="other">フォントを %d 個追加しました。次に SAI を起動したときにテキストツールに表示されます。</item>
+    </plurals>
+    <string name="saipen_fonts_not_truetype">中身が TrueType ではないため追加しませんでした：%1$s。先に .ttf に変換してください（このページの (i) を参照）。</string>
+    <string name="saipen_fonts_none_in_pick">選んだものの中にフォントがありませんでした。</string>
+    <string name="saipen_fonts_add_failed">フォントを追加できませんでした。</string>
+    <!-- ヘルプ -->
+    <string name="saipen_tile_help">ヘルプ</string>
+    <string name="saipen_section_help">うまく動かないときは</string>
+    <string name="saipen_devtest_sub">ペン、ペンタブレット、キーボード、コントローラーが SAI でうまく動かないときに。手順どおりに進めて、テキストを送ってください</string>
+    <string name="saipen_report_sub">問題が起きたときに送ってほしい内容</string>
+    <string name="saipen_cheat_sub">最初の起動時に出る短いガイド</string>
+    <!-- 3Dポーズ -->
+    <string name="saipen_tile_3d">3Dポーズ</string>
+    <string name="saipen_section_3d">3D人体</string>
+    <string name="saipen_3d_how">SAI を起動する前に、ここでポーズ、視点、ライトを決めておけます。メニュー（☰）の「マイポーズ」で「+ このポーズを保存」をタップしてください。保存したポーズは、SAI の上の参考画像ウィンドウ（Ref、3D、☰、マイポーズ）にも出ます。</string>
+    <string name="saipen_3d_info_title">3D人体</string>
+    <string name="saipen_3d_info_text">ポーズを付けられるのは「女性」と「男性」の 2 体だけです。ペンでパーツをドラッグするか、パーツを選んでスライダーを使ってください。\n\n自分の 3D モデル（.glb ファイル。たとえば手や頭蓋骨）は、回したり、ライトを当てたり、好きな視点から見たりできますが、ポーズは付けられません。下から追加するか、Documents/SAI Drawings/3D models（SAI では F:\\3D models）にコピーしてください。\n\n保存したポーズには、体、ポーズ、視点、レンズ、ライトが残ります。ポーズは Documents/SAI Drawings/3D models/My poses にファイルとして保存されるので、別の端末にコピーすることもできます。</string>
+    <string name="saipen_section_my_poses">マイポーズ</string>
+    <string name="saipen_3d_poses_none">保存したポーズはまだありません。3D ビューのメニュー（☰）を開いて「+ このポーズを保存」をタップしてください。</string>
+    <string name="saipen_3d_rename">名前を変更</string>
+    <string name="saipen_3d_rename_failed">その名前はすでにあるか、使えません。</string>
+    <string name="saipen_3d_delete">削除</string>
+    <string name="saipen_3d_delete_ask">ポーズ「%1$s」を削除しますか？</string>
+    <string name="saipen_section_3d_models">自分の 3D モデル</string>
+    <string name="saipen_3d_models_none">自分のモデルはまだありません。回したりライトを当てたりはできますが、ポーズは付けられません。</string>
+    <plurals name="saipen_3d_n_models">
+        <item quantity="other">自分のモデル %d 個（回転とライトのみ、ポーズなし）</item>
+    </plurals>
+    <string name="saipen_3d_add_models">3D モデルを追加</string>
+    <string name="saipen_3d_add_models_sub">.glb ファイル、1 つ 150 MB まで</string>
+    <string name="saipen_3d_models_folder_sub">Documents/SAI Drawings/3D models</string>
+    <string name="saipen_3d_add_failed">モデルを追加できませんでした。</string>
+    <plurals name="saipen_3d_models_added">
+        <item quantity="other">モデルを %d 個追加しました。3D ビューのメニューの「体型」から選んでください。</item>
+    </plurals>
+    <string name="saipen_3d_models_refused">追加しませんでした（150 MB までの .glb ファイルのみ）：%1$s</string>
 </resources>

@@ -526,8 +526,8 @@
     <string name="saipen_ended_low_memory">SAI 打开时，Android 为了给其他应用腾出内存而关闭了 Pen。</string>
     <string name="saipen_ended_background">您切换到其他应用后，Pen 在后台时 Android 结束了 SAI。</string>
     <string name="saipen_ended_swiped">SAI 打开时，Pen 在最近使用的应用中被划掉了（或在“设置”中被停止）。下次请用 SAI 自己的红色 ✕ 或 File（文件）> Exit（退出）关闭 SAI。</string>
-    <string name="saipen_ended_sai_crashed">SAI 打开时，SAI 本身出错停止了（错误代码 %1$s）。很抱歉！如果再次发生，请告诉我：本屏幕上的“更多”>“报告问题”会显示需要发送的内容。</string>
-    <string name="saipen_ended_crashed">SAI 打开时，Pen 出错停止了。很抱歉！如果再次发生，请告诉我：本屏幕上的“更多”>“报告问题”会显示需要发送的内容。</string>
+    <string name="saipen_ended_sai_crashed">SAI 打开时，SAI 本身出错停止了（错误代码 %1$s）。很抱歉！如果再次发生，请告诉我：本屏幕上的“帮助”>“报告问题”会显示需要发送的内容。</string>
+    <string name="saipen_ended_crashed">SAI 打开时，Pen 出错停止了。很抱歉！如果再次发生，请告诉我：本屏幕上的“帮助”>“报告问题”会显示需要发送的内容。</string>
     <string name="saipen_ended_updated">SAI 打开时安装了新版 Pen，而安装会立即关闭 SAI。下次更新之前，请先保存作品并关闭 SAI。</string>
     <string name="saipen_ended_restarted">SAI 打开时，设备关机或重启了。</string>
     <string name="saipen_ended_unknown">SAI 打开时 Pen 被关闭了，很可能是 Android 为了释放内存。</string>
@@ -595,9 +595,9 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>测试版，“更多”中新增“测试设备”。如果您的笔、数位板、键盘或手柄在 SAI 中不能正常使用，请按步骤操作并把文字发给我（“复制”或“分享”）。文字中显示设备发送了什么以及 Pen 把它送到哪里，方便我找出问题。</item>
+        <item>测试版，“帮助”中新增“测试设备”。如果您的笔、数位板、键盘或手柄在 SAI 中不能正常使用，请按步骤操作并把文字发给我（“复制”或“分享”）。文字中显示设备发送了什么以及 Pen 把它送到哪里，方便我找出问题。</item>
         <item>“手势”中的“笔的橡皮擦端”：这一项之前不起作用，橡皮擦端总是在画。现在会按设置执行。</item>
-        <item>测试版：如果 SAI 启动后对笔或手指的点击没有反应（光标会动，但点不下去），请告诉我现在是否有反应。如果还是没有，请把这里“更多”>“报告问题”>“复制”的文字发给我。现在那里也会显示 SAI 的窗口当时的状态。</item>
+        <item>测试版：如果 SAI 启动后对笔或手指的点击没有反应（光标会动，但点不下去），请告诉我现在是否有反应。如果还是没有，请把这里“帮助”>“报告问题”>“复制”的文字发给我。现在那里也会显示 SAI 的窗口当时的状态。</item>
         <item>SAI 自己的提问窗口（例如滑动关闭 SAI 后出现的“Aborted Works”）有时会藏在它的窗口后面打开，让 SAI 看起来像卡住了。现在 Pen 会把这样的提问窗口放到最前面。</item>
         <item>四指长按，“窗口”标签：“收拢 SAI 的窗口”会把 SAI 的所有窗口放回屏幕内且都不超过屏幕大小，用于某个窗口已经够不着的时候。“让 SAI 回到全屏”也在这里，现在它还会把 SAI 正在等待回答的提问窗口放到最前面，并让 SAI 重新成为活动窗口。</item>
         <item>测试版：如果 SAI 一直卡顿，直到切换到别的应用再回来才好，请打开“保存速度日志”，并把卡顿那次的速度日志（“文档”里的“SAI Pen logs”文件夹）发给我。现在每次切换都会记录下来。</item>
@@ -672,4 +672,53 @@
     <string name="saipen_pengrab_fix">修复</string>
     <string name="saipen_pengrab_not_now">以后再说</string>
     <string name="saipen_pengrab_fixed">好了。现在试试用笔画。如果还是画不了，请保存画作，关闭 SAI（File &gt; Exit）后重新启动。</string>
+    <!-- Text 工具的自定义字体 (#20) -->
+    <string name="saipen_tile_fonts">字体</string>
+    <string name="saipen_section_fonts">Text 工具的自定义字体</string>
+    <string name="saipen_fonts_none">还没有自定义字体。Text 工具中有设备自带的字体。</string>
+    <plurals name="saipen_n_own_fonts">
+        <item quantity="other">Text 工具中有 %d 个自定义字体</item>
+    </plurals>
+    <string name="saipen_add_fonts">添加字体</string>
+    <string name="saipen_add_fonts_sub">.ttf 文件，或包含它们的 zip</string>
+    <string name="saipen_fonts_folder_sub">Documents/SAI Drawings/Fonts</string>
+    <string name="saipen_fonts_info_title">自定义字体</string>
+    <string name="saipen_fonts_info_text">在这里添加的字体会和设备字体一起出现在 SAI 的 Text 工具中。它们保存在 Documents/SAI Drawings/Fonts（在 SAI 中是 F:\\Fonts），所以你也可以用“文件”应用把字体复制到那里，或从那里删除。\n\nSAI 在启动时读取字体：添加后请关闭 SAI 并重新启动。\n\n只支持 TrueType 字体（.ttf 和部分 .otf）。大多数 .otf 内部是 CFF，SAI 不一定能读取。如果字体的许可证允许，请在电脑上把它们转换为 .ttf，例如用免费的 FontForge：File、Open，然后 File、Generate Fonts，选择 TrueType。</string>
+    <plurals name="saipen_fonts_added">
+        <item quantity="other">已添加 %d 个字体。下次启动 SAI 时，它们会出现在 Text 工具中。</item>
+    </plurals>
+    <string name="saipen_fonts_not_truetype">未添加，因为内部不是 TrueType：%1$s。请先转换为 .ttf（见本页的 (i)）。</string>
+    <string name="saipen_fonts_none_in_pick">所选内容中没有字体。</string>
+    <string name="saipen_fonts_add_failed">无法添加字体。</string>
+    <!-- 帮助 -->
+    <string name="saipen_tile_help">帮助</string>
+    <string name="saipen_section_help">遇到问题？</string>
+    <string name="saipen_devtest_sub">笔、数位板、键盘或手柄在 SAI 中不能正常使用？按步骤操作，然后把文字发给我</string>
+    <string name="saipen_report_sub">出问题时需要发给我的内容</string>
+    <string name="saipen_cheat_sub">首次启动时的简短指南</string>
+    <!-- 3D 姿势 -->
+    <string name="saipen_tile_3d">3D 姿势</string>
+    <string name="saipen_section_3d">3D 人体</string>
+    <string name="saipen_3d_how">启动 SAI 之前，可以先在这里摆好姿势、视角和光源。在菜单（☰）的“我的姿势”中点按“+ 保存这个姿势”。保存的姿势也会出现在 SAI 上方的参考窗口中：Ref、3D、☰、我的姿势。</string>
+    <string name="saipen_3d_info_title">3D 人体</string>
+    <string name="saipen_3d_info_text">只有“女性”和“男性”两个人体可以摆姿势：用笔拖动部位，或选中部位后使用滑块。\n\n你自己的 3D 模型（.glb 文件，例如一只手或一个头骨）可以转动、打光、从任何视角观看，但不能摆姿势。可以在下面添加，或复制到 Documents/SAI Drawings/3D models（在 SAI 中是 F:\\3D models）。\n\n保存的姿势会记住人体、姿势、视角、镜头和光源。姿势以文件形式保存在 Documents/SAI Drawings/3D models/My poses，所以也可以复制到另一台设备。</string>
+    <string name="saipen_section_my_poses">我的姿势</string>
+    <string name="saipen_3d_poses_none">还没有保存的姿势。打开 3D 视图的菜单（☰），点按“+ 保存这个姿势”。</string>
+    <string name="saipen_3d_rename">重命名</string>
+    <string name="saipen_3d_rename_failed">这个名称已存在或无法使用。</string>
+    <string name="saipen_3d_delete">删除</string>
+    <string name="saipen_3d_delete_ask">删除姿势“%1$s”？</string>
+    <string name="saipen_section_3d_models">你的 3D 模型</string>
+    <string name="saipen_3d_models_none">还没有自己的模型。它们可以转动和打光，但不能摆姿势。</string>
+    <plurals name="saipen_3d_n_models">
+        <item quantity="other">%d 个自己的模型（可转动和打光，不能摆姿势）</item>
+    </plurals>
+    <string name="saipen_3d_add_models">添加 3D 模型</string>
+    <string name="saipen_3d_add_models_sub">.glb 文件，每个最大 150 MB</string>
+    <string name="saipen_3d_models_folder_sub">Documents/SAI Drawings/3D models</string>
+    <string name="saipen_3d_add_failed">无法添加模型。</string>
+    <plurals name="saipen_3d_models_added">
+        <item quantity="other">已添加 %d 个模型。在 3D 视图菜单的“人体”中选择。</item>
+    </plurals>
+    <string name="saipen_3d_models_refused">未添加（只支持最大 150 MB 的 .glb 文件）：%1$s</string>
 </resources>

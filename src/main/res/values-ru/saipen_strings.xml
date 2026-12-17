@@ -550,9 +550,9 @@
     <string name="saipen_whats_new_title">Что нового в Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Все жесты и многое другое: «Ещё», «О Pen» на этом экране.</string>
     <string-array name="saipen_whats_new">
-        <item>Тестовая версия, новое в «Ещё»: «Проверить устройство». Если ваше перо, графический планшет, клавиатура или контроллер работают в SAI не так, как надо, пройдите шаги и пришлите мне текст («Копировать» или «Поделиться»). В нём видно, что присылает устройство и куда Pen это отправляет, и я смогу понять, что идёт не так.</item>
+        <item>Тестовая версия, новое в «Помощи»: «Проверить устройство». Если ваше перо, графический планшет, клавиатура или контроллер работают в SAI не так, как надо, пройдите шаги и пришлите мне текст («Копировать» или «Поделиться»). В нём видно, что присылает устройство и куда Pen это отправляет, и я смогу понять, что идёт не так.</item>
         <item>«Жесты», «Ластик на обратном конце пера»: этот пункт ничего не делал, обратный конец всегда рисовал. Теперь он делает то, что выбрано.</item>
-        <item>Тестовая версия: если после запуска SAI не реагирует на касания пером или пальцем (курсор двигается, но ничего не нажимается), напишите мне, пожалуйста, реагирует ли он теперь. Если всё ещё нет, пришлите текст отсюда: «Ещё», «Сообщить о проблеме», «Копировать». Теперь там видно и то, что было с окнами SAI.</item>
+        <item>Тестовая версия: если после запуска SAI не реагирует на касания пером или пальцем (курсор двигается, но ничего не нажимается), напишите мне, пожалуйста, реагирует ли он теперь. Если всё ещё нет, пришлите текст отсюда: «Помощь», «Сообщить о проблеме», «Копировать». Теперь там видно и то, что было с окнами SAI.</item>
         <item>SAI мог замирать, если его собственный вопрос (например, Aborted Works после того, как SAI закрыли смахиванием) открывался спрятанным за его окном. Теперь Pen выводит такой вопрос вперёд.</item>
         <item>Четыре пальца, вкладка «Окна»: «Собрать окна SAI» возвращает все окна SAI на экран, ни одно не больше него, если какое-то окно уже не достать. Там же «Вернуть SAI на весь экран»: теперь эта команда ещё и выводит вперёд вопрос, которого ждёт SAI, и снова делает SAI активным окном.</item>
         <item>Тестовая версия: если SAI тормозит, пока вы не переключитесь на другое приложение и обратно, включите «Вести журнал скорости» и пришлите журнал такого сеанса (папка «SAI Pen logs» в «Документах»). Теперь в нём отмечается каждое переключение.</item>
@@ -664,8 +664,8 @@
     <string name="saipen_ended_low_memory">Android закрыл Pen, чтобы освободить память для других приложений, пока SAI был открыт.</string>
     <string name="saipen_ended_background">Android закрыл SAI, пока Pen был в фоне, после того как вы переключились на другое приложение.</string>
     <string name="saipen_ended_swiped">Pen смахнули из недавних приложений (или остановили в Настройках), пока SAI был открыт. В следующий раз закрывайте SAI его красным ✕ или через File > Exit.</string>
-    <string name="saipen_ended_sai_crashed">Сам SAI остановился с ошибкой, пока был открыт (код ошибки %1$s). Простите! Если это повторится, напишите мне, пожалуйста: «Ещё», «Сообщить о проблеме» на этом экране покажет, что прислать.</string>
-    <string name="saipen_ended_crashed">Pen остановился с ошибкой, пока SAI был открыт. Простите! Если это повторится, напишите мне, пожалуйста: «Ещё», «Сообщить о проблеме» на этом экране покажет, что прислать.</string>
+    <string name="saipen_ended_sai_crashed">Сам SAI остановился с ошибкой, пока был открыт (код ошибки %1$s). Простите! Если это повторится, напишите мне, пожалуйста: «Помощь», «Сообщить о проблеме» на этом экране покажет, что прислать.</string>
+    <string name="saipen_ended_crashed">Pen остановился с ошибкой, пока SAI был открыт. Простите! Если это повторится, напишите мне, пожалуйста: «Помощь», «Сообщить о проблеме» на этом экране покажет, что прислать.</string>
     <string name="saipen_ended_updated">Новый Pen установили, пока SAI был открыт, а установка сразу закрывает SAI. В следующий раз сохраните рисунок и закройте SAI перед обновлением.</string>
     <string name="saipen_ended_restarted">Устройство выключили или перезагрузили, пока SAI был открыт.</string>
     <string name="saipen_ended_unknown">Pen закрылся, пока SAI был открыт, скорее всего Android освобождал память.</string>
@@ -761,4 +761,65 @@
     <string name="saipen_pengrab_fix">Исправить</string>
     <string name="saipen_pengrab_not_now">Не сейчас</string>
     <string name="saipen_pengrab_fixed">Готово. Попробуйте перо. Если оно всё ещё не рисует, сохраните рисунок, закройте SAI (File &gt; Exit) и запустите снова.</string>
+    <!-- свои шрифты для инструмента Text (#20) -->
+    <string name="saipen_tile_fonts">Шрифты</string>
+    <string name="saipen_section_fonts">Ваши шрифты для инструмента Text</string>
+    <string name="saipen_fonts_none">Своих шрифтов пока нет. В инструменте Text есть шрифты устройства.</string>
+    <plurals name="saipen_n_own_fonts">
+        <item quantity="one">%d свой шрифт в инструменте Text</item>
+        <item quantity="few">%d своих шрифта в инструменте Text</item>
+        <item quantity="many">%d своих шрифтов в инструменте Text</item>
+        <item quantity="other">%d своих шрифта в инструменте Text</item>
+    </plurals>
+    <string name="saipen_add_fonts">Добавить шрифты</string>
+    <string name="saipen_add_fonts_sub">Файлы .ttf или zip с ними</string>
+    <string name="saipen_fonts_folder_sub">Документы/SAI Drawings/Fonts</string>
+    <string name="saipen_fonts_info_title">Свои шрифты</string>
+    <string name="saipen_fonts_info_text">Шрифты, которые вы добавите здесь, появятся в инструменте Text рядом со шрифтами устройства. Они лежат в Документы/SAI Drawings/Fonts (F:\\Fonts в SAI), так что их можно и скопировать туда через приложение «Файлы», и удалить оттуда.\n\nSAI читает шрифты при запуске: после добавления закройте SAI и запустите заново.\n\nРаботают только шрифты TrueType (.ttf и некоторые .otf). Большинство .otf внутри CFF, а их SAI читает не всегда. Переведите такие шрифты в .ttf на компьютере, например в бесплатной FontForge (File, Open, затем File, Generate Fonts, TrueType), если лицензия шрифта это разрешает.</string>
+    <plurals name="saipen_fonts_added">
+        <item quantity="one">Добавлен %d шрифт. Он появится в инструменте Text при следующем запуске SAI.</item>
+        <item quantity="few">Добавлено %d шрифта. Они появятся в инструменте Text при следующем запуске SAI.</item>
+        <item quantity="many">Добавлено %d шрифтов. Они появятся в инструменте Text при следующем запуске SAI.</item>
+        <item quantity="other">Добавлено %d шрифта. Они появятся в инструменте Text при следующем запуске SAI.</item>
+    </plurals>
+    <string name="saipen_fonts_not_truetype">Не добавлены, потому что внутри не TrueType: %1$s. Сначала переведите их в .ttf (см. (i) на этой странице).</string>
+    <string name="saipen_fonts_none_in_pick">В выбранном не нашлось шрифтов.</string>
+    <string name="saipen_fonts_add_failed">Не получилось добавить шрифты.</string>
+    <!-- Помощь -->
+    <string name="saipen_tile_help">Помощь</string>
+    <string name="saipen_section_help">Что-то не работает?</string>
+    <string name="saipen_devtest_sub">Перо, графический планшет, клавиатура или контроллер работают в SAI не так? Пройдите шаги и пришлите мне текст</string>
+    <string name="saipen_report_sub">Что прислать мне, если что-то пошло не так</string>
+    <string name="saipen_cheat_sub">Короткая подсказка с первого запуска</string>
+    <!-- 3D-позы -->
+    <string name="saipen_tile_3d">3D-позы</string>
+    <string name="saipen_section_3d">3D-тело</string>
+    <string name="saipen_3d_how">Настройте здесь позу, вид и свет ещё до запуска SAI. В меню (☰), «Мои позы», нажмите «+ Сохранить эту позу». Ваши позы есть и в окне референсов поверх SAI: Ref, 3D, ☰, «Мои позы».</string>
+    <string name="saipen_3d_info_title">3D-тело</string>
+    <string name="saipen_3d_info_text">Позу можно ставить только двум телам, «Женщина» и «Мужчина»: тяните часть пером или выберите её и двигайте ползунки.\n\nСвои 3D-модели (файлы .glb, например кисть руки или череп) можно поворачивать, освещать и смотреть с любой стороны, но не ставить в позу. Добавьте их ниже или скопируйте в Документы/SAI Drawings/3D models (F:\\3D models в SAI).\n\nСохранённая поза помнит тело, позу, вид, объектив и свет. Позы лежат файлами в Документы/SAI Drawings/3D models/My poses, так что их можно перенести на другое устройство.</string>
+    <string name="saipen_section_my_poses">Мои позы</string>
+    <string name="saipen_3d_poses_none">Сохранённых поз пока нет. Откройте меню (☰) в 3D-виде и нажмите «+ Сохранить эту позу».</string>
+    <string name="saipen_3d_rename">Переименовать</string>
+    <string name="saipen_3d_rename_failed">Такое имя уже есть или его нельзя использовать.</string>
+    <string name="saipen_3d_delete">Удалить</string>
+    <string name="saipen_3d_delete_ask">Удалить позу «%1$s»?</string>
+    <string name="saipen_section_3d_models">Ваши 3D-модели</string>
+    <string name="saipen_3d_models_none">Своих моделей пока нет. Их можно поворачивать и освещать, но не ставить в позу.</string>
+    <plurals name="saipen_3d_n_models">
+        <item quantity="one">%d своя модель (поворот и свет, без позы)</item>
+        <item quantity="few">%d свои модели (поворот и свет, без позы)</item>
+        <item quantity="many">%d своих моделей (поворот и свет, без позы)</item>
+        <item quantity="other">%d своих модели (поворот и свет, без позы)</item>
+    </plurals>
+    <string name="saipen_3d_add_models">Добавить 3D-модели</string>
+    <string name="saipen_3d_add_models_sub">Файлы .glb, до 150 МБ каждый</string>
+    <string name="saipen_3d_models_folder_sub">Документы/SAI Drawings/3D models</string>
+    <string name="saipen_3d_add_failed">Не получилось добавить модели.</string>
+    <plurals name="saipen_3d_models_added">
+        <item quantity="one">Добавлена %d модель. Выберите её в меню 3D-вида, в разделе «Тело».</item>
+        <item quantity="few">Добавлено %d модели. Выберите их в меню 3D-вида, в разделе «Тело».</item>
+        <item quantity="many">Добавлено %d моделей. Выберите их в меню 3D-вида, в разделе «Тело».</item>
+        <item quantity="other">Добавлено %d модели. Выберите их в меню 3D-вида, в разделе «Тело».</item>
+    </plurals>
+    <string name="saipen_3d_models_refused">Не добавлены (только файлы .glb до 150 МБ): %1$s</string>
 </resources>

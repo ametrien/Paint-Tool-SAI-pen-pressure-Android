@@ -553,8 +553,8 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_ended_low_memory">Android closed Pen to free memory for other apps, while SAI was open.</string>
     <string name="saipen_ended_background">Android ended SAI while Pen was in the background, after you switched to another app.</string>
     <string name="saipen_ended_swiped">Pen was swiped away in the recent apps (or stopped in Settings) while SAI was open. Next time close SAI with its own red ✕ or File > Exit.</string>
-    <string name="saipen_ended_sai_crashed">SAI itself stopped with an error while it was open (error code %1$s). Sorry! If it happens again, please tell me: More, Report a problem, on this screen, shows what to send.</string>
-    <string name="saipen_ended_crashed">Pen stopped with an error while SAI was open. Sorry! If it happens again, please tell me: More, Report a problem, on this screen, shows what to send.</string>
+    <string name="saipen_ended_sai_crashed">SAI itself stopped with an error while it was open (error code %1$s). Sorry! If it happens again, please tell me: Help, Report a problem, on this screen, shows what to send.</string>
+    <string name="saipen_ended_crashed">Pen stopped with an error while SAI was open. Sorry! If it happens again, please tell me: Help, Report a problem, on this screen, shows what to send.</string>
     <string name="saipen_ended_updated">A new Pen was installed while SAI was open, and installing closes SAI at once. Next time, save your drawing and close SAI before you update.</string>
     <string name="saipen_ended_restarted">The device was turned off or restarted while SAI was open.</string>
     <string name="saipen_ended_unknown">Pen was closed while SAI was open, most likely by Android to free memory.</string>
@@ -629,9 +629,9 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Test version, new under More: \u201cTest a device\u201d. If your pen, drawing tablet, keyboard or controller doesn\'t work right in SAI, follow its steps and send me the text (Copy or Share). It shows what your device sends and where Pen sends it, so I can see what goes wrong.</item>
+        <item>Test version, new under Help: \u201cTest a device\u201d. If your pen, drawing tablet, keyboard or controller doesn\'t work right in SAI, follow its steps and send me the text (Copy or Share). It shows what your device sends and where Pen sends it, so I can see what goes wrong.</item>
         <item>Gestures, \u201cPen\'s eraser end\u201d: this row did nothing, the eraser end always drew. It now does what the row says.</item>
-        <item>Test version: if SAI ignores taps with the pen or a finger after it starts (the cursor moves, but nothing clicks), please tell me whether it reacts now. If it still doesn\'t, send me the text from here: More, Report a problem, Copy. It now also shows what SAI\'s windows were doing.</item>
+        <item>Test version: if SAI ignores taps with the pen or a finger after it starts (the cursor moves, but nothing clicks), please tell me whether it reacts now. If it still doesn\'t, send me the text from here: Help, Report a problem, Copy. It now also shows what SAI\'s windows were doing.</item>
         <item>SAI could freeze when one of its own questions (such as \u201cAborted Works\u201d after SAI was swiped away) opened hidden behind its window. Pen now brings such a question to the front.</item>
         <item>Hold four fingers, Windows tab: \u201cGather SAI\'s windows\u201d puts every SAI window back on the screen, none bigger than it, when you can\'t reach one any more. \u201cBring SAI back to the whole screen\u201d is there too; it now also brings out a question SAI is waiting for and makes SAI the active window again.</item>
         <item>Test version: if SAI lags until you switch to another app and back, turn on \u201cKeep speed logs\u201d, and send me the speed log of a laggy session (the SAI Pen logs folder in Documents). It now notes every switch.</item>
@@ -707,4 +707,57 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_pengrab_fix">Fix it</string>
     <string name="saipen_pengrab_not_now">Not now</string>
     <string name="saipen_pengrab_fixed">Done. Try the pen now. If it still doesn\'t draw, save your drawing, close SAI (File &gt; Exit) and start it again.</string>
+    <!-- own fonts for SAI's Text tool (#20): the Fonts button and page -->
+    <string name="saipen_tile_fonts">Fonts</string>
+    <string name="saipen_section_fonts">Your fonts for the Text tool</string>
+    <string name="saipen_fonts_none">No fonts of your own yet. SAI\'s Text tool has the device\'s fonts.</string>
+    <plurals name="saipen_n_own_fonts">
+        <item quantity="one">%d font of your own in SAI\'s Text tool</item>
+        <item quantity="other">%d fonts of your own in SAI\'s Text tool</item>
+    </plurals>
+    <string name="saipen_add_fonts">Add fonts</string>
+    <string name="saipen_add_fonts_sub">.ttf files, or a zip of them</string>
+    <string name="saipen_fonts_folder_sub">Documents/SAI Drawings/Fonts</string>
+    <string name="saipen_fonts_info_title">Your own fonts</string>
+    <string name="saipen_fonts_info_text">Fonts you add here show up in SAI\'s Text tool, next to the device\'s fonts. They are kept in Documents/SAI Drawings/Fonts (F:\\Fonts in SAI), so you can also copy them there with the Files app, or delete them there.\n\nSAI reads fonts when it starts: after adding one, close SAI and start it again.\n\nOnly TrueType fonts work (.ttf, and some .otf). Most .otf fonts are CFF inside, which SAI can\'t always read. Convert those to .ttf on a computer, for example with the free FontForge (File, Open, then File, Generate Fonts, TrueType), if the font\'s licence allows it.</string>
+    <plurals name="saipen_fonts_added">
+        <item quantity="one">%d font added. It will be in SAI\'s Text tool the next time SAI starts.</item>
+        <item quantity="other">%d fonts added. They will be in SAI\'s Text tool the next time SAI starts.</item>
+    </plurals>
+    <string name="saipen_fonts_not_truetype">Not added, because they are not TrueType inside: %1$s. Convert them to .ttf first (see the (i) on this page).</string>
+    <string name="saipen_fonts_none_in_pick">There was no font in what you picked.</string>
+    <string name="saipen_fonts_add_failed">Couldn\'t add the fonts.</string>
+    <!-- Help (owner, 2026-12-17): Test a device, Report a problem, the cheat sheet -->
+    <string name="saipen_tile_help">Help</string>
+    <string name="saipen_section_help">Something not working?</string>
+    <string name="saipen_devtest_sub">Pen, drawing tablet, keyboard or controller not working right in SAI? Follow the steps, then send me the text</string>
+    <string name="saipen_report_sub">What to send me when something goes wrong</string>
+    <string name="saipen_cheat_sub">The short guide from the first start</string>
+    <!-- 3D poses (owner, 2026-12-17): the 3D body on Pen's own screen, My poses, own models -->
+    <string name="saipen_tile_3d">3D poses</string>
+    <string name="saipen_section_3d">3D body</string>
+    <string name="saipen_3d_how">Set up a pose, a view and the light here before you start SAI. In the menu (☰), My poses, tap + Save this pose. Your poses are also in the reference window over SAI: Ref, 3D, ☰, My poses.</string>
+    <string name="saipen_3d_info_title">The 3D body</string>
+    <string name="saipen_3d_info_text">Only the two bodies, Woman and Man, can be posed: drag a part with the pen, or pick it and use the sliders.\n\nYour own 3D models (.glb files, a hand or a skull, say) can be turned, lit and seen from any view, but not posed. Add them below, or copy them into Documents/SAI Drawings/3D models (F:\\3D models in SAI).\n\nA saved pose keeps the body, its pose, the view, the lens and the light. Poses are files in Documents/SAI Drawings/3D models/My poses, so you can copy them to another device.</string>
+    <string name="saipen_section_my_poses">My poses</string>
+    <string name="saipen_3d_poses_none">No saved poses yet. Open the menu (☰) in the 3D view and tap + Save this pose.</string>
+    <string name="saipen_3d_rename">Rename</string>
+    <string name="saipen_3d_rename_failed">That name is taken or can\'t be used.</string>
+    <string name="saipen_3d_delete">Delete</string>
+    <string name="saipen_3d_delete_ask">Delete the pose \u201c%1$s\u201d?</string>
+    <string name="saipen_section_3d_models">Your 3D models</string>
+    <string name="saipen_3d_models_none">No models of your own yet. They can be turned and lit, not posed.</string>
+    <plurals name="saipen_3d_n_models">
+        <item quantity="one">%d model of your own (turned and lit, not posed)</item>
+        <item quantity="other">%d models of your own (turned and lit, not posed)</item>
+    </plurals>
+    <string name="saipen_3d_add_models">Add 3D models</string>
+    <string name="saipen_3d_add_models_sub">.glb files, up to 150 MB each</string>
+    <string name="saipen_3d_models_folder_sub">Documents/SAI Drawings/3D models</string>
+    <string name="saipen_3d_add_failed">Couldn\'t add the models.</string>
+    <plurals name="saipen_3d_models_added">
+        <item quantity="one">%d model added. Pick it under Body in the 3D view\'s menu.</item>
+        <item quantity="other">%d models added. Pick them under Body in the 3D view\'s menu.</item>
+    </plurals>
+    <string name="saipen_3d_models_refused">Not added (only .glb files up to 150 MB): %1$s</string>
 </resources>
