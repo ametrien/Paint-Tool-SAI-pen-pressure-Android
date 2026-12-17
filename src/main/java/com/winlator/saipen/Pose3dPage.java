@@ -2,18 +2,15 @@ package com.winlator.saipen;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.os.Handler;
 import android.os.Looper;
 import android.preference.PreferenceManager;
-import android.text.InputType;
 import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
-import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -103,8 +100,8 @@ final class Pose3dPage {
         TextView t = new TextView(activity, null, 0, R.style.SaiPenRowTitle);
         t.setText(name);
         r.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        r.addView(pill(R.string.saipen_3d_rename, v -> rename(name)));
-        r.addView(pill(R.string.saipen_3d_delete, v -> delete(name)));
+        r.addView(pill(R.string.saipen_3d_rename, v -> PoseNames.rename(activity, name, this::changed)));
+        r.addView(pill(R.string.saipen_3d_delete, v -> PoseNames.delete(activity, name, this::changed)));
         return r;
     }
 
@@ -116,32 +113,6 @@ final class Pose3dPage {
         p.setPadding(pad, pad, pad, pad);
         p.setOnClickListener(click);
         return p;
-    }
-
-    private void rename(String name) {
-        EditText field = new EditText(activity);
-        field.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
-        field.setSingleLine(true);
-        field.setText(name);
-        field.setSelectAllOnFocus(true);
-        new AlertDialog.Builder(activity, SaiLauncherActivity.DIALOG_THEME).setTitle(R.string.saipen_3d_rename)
-            .setView(field)
-            .setPositiveButton(android.R.string.ok, (d, w) -> {
-                if (!Pose3dPresets.rename(Pose3dPresets.folder(), name, field.getText().toString()))
-                    android.widget.Toast.makeText(activity, R.string.saipen_3d_rename_failed, android.widget.Toast.LENGTH_SHORT).show();
-                changed();
-            })
-            .setNegativeButton(android.R.string.cancel, null).show();
-    }
-
-    private void delete(String name) {
-        new AlertDialog.Builder(activity, SaiLauncherActivity.DIALOG_THEME)
-            .setMessage(activity.getString(R.string.saipen_3d_delete_ask, name))
-            .setPositiveButton(R.string.saipen_3d_delete, (d, w) -> {
-                Pose3dPresets.delete(Pose3dPresets.folder(), name);
-                changed();
-            })
-            .setNegativeButton(android.R.string.cancel, null).show();
     }
 
     /** A pose renamed, deleted or saved: the rows and the page's chips. */
@@ -220,11 +191,16 @@ final class Pose3dPage {
             return Pose3dPresets.read(Pose3dPresets.folder(), name);
         }
 
+        /** Asks for the name first; the page hears when it is kept. */
         @JavascriptInterface
         public String savePreset(String json, String base) {
-            String n = Pose3dPresets.save(Pose3dPresets.folder(), json, base);
-            ui.post(Pose3dPage.this::refresh);
-            return n;
+            ui.post(() -> PoseNames.askAndSave(activity, json, base, Pose3dPage.this::changed));
+            return null;
+        }
+
+        @JavascriptInterface
+        public void managePreset(String name) {
+            ui.post(() -> PoseNames.manage(activity, name, Pose3dPage.this::changed));
         }
     }
 }

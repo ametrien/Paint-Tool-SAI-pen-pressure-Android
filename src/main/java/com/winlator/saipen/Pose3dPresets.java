@@ -72,22 +72,35 @@ public final class Pose3dPresets {
 
     /** Keeps `json` as a new pose named "`base` 1", "`base` 2"...; its name, or null. */
     public static String save(File dir, String json, String base) {
-        if (json == null || json.isEmpty() || json.length() > MAX_BYTES) return null;
+        String name = nextName(dir, base);
+        return name == null ? null : saveAs(dir, json, name);
+    }
+
+    /** The first free "`base` 1", "`base` 2"...: offered as the name of a new pose. */
+    public static String nextName(File dir, String base) {
         String b = clean(base);
         if (b == null) b = "Pose";
-        dir.mkdirs();
         for (int i = 1; i < 10_000; i++) {
             String name = b + " " + i;
             File f = file(dir, name);
-            if (f == null || f.exists()) continue;
-            try {
-                Files.write(f.toPath(), json.getBytes(StandardCharsets.UTF_8));
-                return name;
-            } catch (IOException e) {
-                return null;
-            }
+            if (f != null && !f.exists()) return name;
         }
         return null;
+    }
+
+    /** Keeps `json` under the name given; null if that name is taken or can't be one. */
+    public static String saveAs(File dir, String json, String name) {
+        if (json == null || json.isEmpty() || json.length() > MAX_BYTES) return null;
+        String n = clean(name);
+        File f = n == null ? null : file(dir, n);
+        if (f == null || f.exists()) return null;
+        dir.mkdirs();
+        try {
+            Files.write(f.toPath(), json.getBytes(StandardCharsets.UTF_8));
+            return n;
+        } catch (IOException e) {
+            return null;
+        }
     }
 
     public static boolean delete(File dir, String name) {

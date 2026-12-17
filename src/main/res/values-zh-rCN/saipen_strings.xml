@@ -704,6 +704,7 @@
     <string name="saipen_section_my_poses">我的姿势</string>
     <string name="saipen_3d_poses_none">还没有保存的姿势。打开 3D 视图的菜单（☰），点按“+ 保存这个姿势”。</string>
     <string name="saipen_3d_rename">重命名</string>
+    <string name="saipen_3d_name_pose">姿势名称</string>
     <string name="saipen_3d_rename_failed">这个名称已存在或无法使用。</string>
     <string name="saipen_3d_delete">删除</string>
     <string name="saipen_3d_delete_ask">删除姿势“%1$s”？</string>

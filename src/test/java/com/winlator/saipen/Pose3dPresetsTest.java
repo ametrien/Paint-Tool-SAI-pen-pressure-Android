@@ -72,4 +72,18 @@ public class Pose3dPresetsTest {
         assertEquals("[]", Pose3dPresets.json(Arrays.<String>asList()));
         assertEquals("[\"a\\\"b\",\"c\\\\d\"]", Pose3dPresets.json(Arrays.asList("a\"b", "c\\d")));
     }
+
+    @Test
+    public void aNewPoseIsOfferedTheNextFreeNameAndKeptUnderTheOneTyped() throws Exception {
+        File dir = tmp.newFolder("named");
+        assertEquals("Pose 1", Pose3dPresets.nextName(dir, "Pose"));
+        assertEquals("Queen on the throne", Pose3dPresets.saveAs(dir, "{\"pose\":\"Queen\"}", "  Queen on the throne "));
+        assertEquals("{\"pose\":\"Queen\"}", Pose3dPresets.read(dir, "Queen on the throne"));
+        assertEquals("Pose 1", Pose3dPresets.save(dir, "{}", "Pose"));
+        assertEquals("Pose 2", Pose3dPresets.nextName(dir, "Pose"));
+        /* taken, or no name at all: nothing kept */
+        assertNull(Pose3dPresets.saveAs(dir, "{}", "Queen on the throne"));
+        assertNull(Pose3dPresets.saveAs(dir, "{}", "  "));
+        assertNull(Pose3dPresets.saveAs(dir, "", "Empty"));
+    }
 }

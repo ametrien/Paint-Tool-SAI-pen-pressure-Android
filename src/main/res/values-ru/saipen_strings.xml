@@ -799,6 +799,7 @@
     <string name="saipen_section_my_poses">Мои позы</string>
     <string name="saipen_3d_poses_none">Сохранённых поз пока нет. Откройте меню (☰) в 3D-виде и нажмите «+ Сохранить эту позу».</string>
     <string name="saipen_3d_rename">Переименовать</string>
+    <string name="saipen_3d_name_pose">Название позы</string>
     <string name="saipen_3d_rename_failed">Такое имя уже есть или его нельзя использовать.</string>
     <string name="saipen_3d_delete">Удалить</string>
     <string name="saipen_3d_delete_ask">Удалить позу «%1$s»?</string>

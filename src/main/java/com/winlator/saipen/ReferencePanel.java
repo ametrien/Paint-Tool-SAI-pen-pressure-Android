@@ -1043,6 +1043,8 @@ public final class ReferencePanel {
         b.setGravity(Gravity.CENTER);
         b.setContentDescription(a.getString(R.string.saipen_action_reference));
         b.setElevation(6 * dp);
+        /* kept above the keys, but with no shadow: the keys have none (owner, 2026-12-17) */
+        b.setOutlineProvider(null);
         ownButton = b;
         paintOwn();
         b.setOnTouchListener(ownDragger(a, b, prefs));
@@ -1139,6 +1141,11 @@ public final class ReferencePanel {
         panel.post(() -> keepInside(panel));
     }
 
+    /** A pose kept, renamed or deleted: the 3D page lists them again. */
+    private static void presetsChanged() {
+        if (body3d != null) body3d.evaluateJavascript("window.penPresetsChanged && window.penPresetsChanged()", null);
+    }
+
     /** What the 3D body's page may ask of the app (Pose3dView). Called on the
      *  WebView's own thread: the window is changed on the main one. */
     private static final class Bridge {
@@ -1166,9 +1173,16 @@ public final class ReferencePanel {
             return Pose3dPresets.read(Pose3dPresets.folder(), name);
         }
 
+        /** Asks for the name first; the page hears when it is kept. */
         @JavascriptInterface
         public String savePreset(String json, String base) {
-            return Pose3dPresets.save(Pose3dPresets.folder(), json, base);
+            ui.post(() -> { if (activity != null) PoseNames.askAndSave(activity, json, base, ReferencePanel::presetsChanged); });
+            return null;
+        }
+
+        @JavascriptInterface
+        public void managePreset(String name) {
+            ui.post(() -> { if (activity != null) PoseNames.manage(activity, name, ReferencePanel::presetsChanged); });
         }
 
         @JavascriptInterface

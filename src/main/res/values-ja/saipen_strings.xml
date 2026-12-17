@@ -700,6 +700,7 @@
     <string name="saipen_section_my_poses">マイポーズ</string>
     <string name="saipen_3d_poses_none">保存したポーズはまだありません。3D ビューのメニュー（☰）を開いて「+ このポーズを保存」をタップしてください。</string>
     <string name="saipen_3d_rename">名前を変更</string>
+    <string name="saipen_3d_name_pose">ポーズの名前</string>
     <string name="saipen_3d_rename_failed">その名前はすでにあるか、使えません。</string>
     <string name="saipen_3d_delete">削除</string>
     <string name="saipen_3d_delete_ask">ポーズ「%1$s」を削除しますか？</string>

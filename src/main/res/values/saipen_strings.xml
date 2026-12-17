@@ -741,6 +741,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_section_my_poses">My poses</string>
     <string name="saipen_3d_poses_none">No saved poses yet. Open the menu (☰) in the 3D view and tap + Save this pose.</string>
     <string name="saipen_3d_rename">Rename</string>
+    <string name="saipen_3d_name_pose">Name this pose</string>
     <string name="saipen_3d_rename_failed">That name is taken or can\'t be used.</string>
     <string name="saipen_3d_delete">Delete</string>
     <string name="saipen_3d_delete_ask">Delete the pose \u201c%1$s\u201d?</string>
