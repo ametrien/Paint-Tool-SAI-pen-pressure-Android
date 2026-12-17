@@ -28,13 +28,6 @@
 Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，但它并不完美。它仍在开发中（测试版，所以版本号以 0 开头）：
 可能会有延迟、bug 和不够完善的地方，不同版本之间也可能有变化。这是一个人利用业余时间做的爱好项目，而不是成熟的产品。
 
-> [!TIP]
-> 🍵 **软件工程师，也画画。** 如果您想支持 Pen，欢迎在 Ko-fi 上
-> **[请我喝杯抹茶](https://ko-fi.com/ametrien)**！它是免费的，由一个人利用业余时间制作，
-> 每一杯抹茶都是很大的鼓励。
->
-> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
-
 > [!IMPORTANT]
 > **Pen 是为带 S Pen 的三星平板和手机开发的**，因为我只能在这些设备上测试。**以下不在项目范围内：**
 >
@@ -1988,3 +1981,10 @@ Winlator 的代码检出放在仓库之外，位于 `~/Documents/sai-android-bui
 | `third_party/wintab/` | 来自 macOS 项目的 `wintab32.dll`（见 `SOURCE.txt`） |
 
 </details>
+
+> [!TIP]
+> 🍵 **软件工程师，也画画。** 如果您想支持 Pen，欢迎在 Ko-fi 上
+> **[请我喝杯抹茶](https://ko-fi.com/ametrien)**！它是免费的，由一个人利用业余时间制作，
+> 每一杯抹茶都是很大的鼓励。
+>
+> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)

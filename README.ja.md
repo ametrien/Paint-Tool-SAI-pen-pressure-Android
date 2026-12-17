@@ -43,13 +43,6 @@
 Pen は一番の課題である **Android の SAI で筆圧を使うこと** を解決していますが、完璧ではありません。
 まだ開発中です（ベータ版のため、バージョンは 0 から始まっています）。遅延やバグ、粗いところがあるかもしれず、バージョンごとに変わる部分もあります。一人で趣味として空き時間に作っているもので、完成された製品ではありません。
 
-> [!TIP]
-> 🍵 **ソフトウェアエンジニアで、絵も描きます。** Pen を応援していただけるなら、Ko-fi で
-> **[抹茶を一杯ごちそうしてください](https://ko-fi.com/ametrien)**！無料で、一人で空いた時間に作っているので、
-> 抹茶一杯でも大きな励みになります。
->
-> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
-
 > [!IMPORTANT]
 > **Pen は、S Pen 付きの Samsung のタブレットとスマホ向けに開発しています。** テストできるのがこれらの端末だけだからです。**次のものは対象外です：**
 >
@@ -2060,3 +2053,10 @@ Winlator のチェックアウトはリポジトリの外、`~/Documents/sai-and
 | `third_party/wintab/` | macOS プロジェクトの `wintab32.dll`（`SOURCE.txt` を参照） |
 
 </details>
+
+> [!TIP]
+> 🍵 **ソフトウェアエンジニアで、絵も描きます。** Pen を応援していただけるなら、Ko-fi で
+> **[抹茶を一杯ごちそうしてください](https://ko-fi.com/ametrien)**！無料で、一人で空いた時間に作っているので、
+> 抹茶一杯でも大きな励みになります。
+>
+> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)

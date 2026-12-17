@@ -40,13 +40,6 @@ development (a beta, which is why its version starts with 0): expect some lag, b
 and things may change between versions. It's a hobby project made by one person in their free time,
 not a finished product.
 
-> [!TIP]
-> 🍵 **A software engineer & artist.** If you'd like to support Pen, feel free to
-> **[buy me a matcha on Ko-fi](https://ko-fi.com/ametrien)**! It's free, and one person makes it
-> in their free time, so every matcha really helps.
->
-> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
-
 > [!IMPORTANT]
 > **Pen is developed for Samsung tablets and phones with the S Pen**, because they are the only
 > devices I can test it on. **Out of scope:**
@@ -2147,3 +2140,10 @@ with `SAIPEN_WORK`). To change a Winlator file, edit it in `winlator-app/` there
 | `third_party/wintab/` | `wintab32.dll` from the macOS project (see `SOURCE.txt`) |
 
 </details>
+
+> [!TIP]
+> 🍵 **A software engineer & artist.** If you'd like to support Pen, feel free to
+> **[buy me a matcha on Ko-fi](https://ko-fi.com/ametrien)**! It's free, and one person makes it
+> in their free time, so every matcha really helps.
+>
+> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
