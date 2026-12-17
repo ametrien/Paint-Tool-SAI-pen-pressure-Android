@@ -85,6 +85,9 @@ public final class ReferencePanel {
     /* not "saipen_pen_…" or "saipen_keys_…": no Cancel over SAI resets them */
     private static final String PREF_X = "saipen_ref_x", PREF_Y = "saipen_ref_y";
     private static final String PREF_W = "saipen_ref_w", PREF_H = "saipen_ref_h";
+    /** the 3D body's own height: a tall 3D window left the picture's tools no
+     *  room when the picture came back (owner, 2026-12-17) */
+    private static final String PREF_H_3D = "saipen_ref_h_3d";
     private static final String PREF_BLUR = "saipen_ref_blur", PREF_GREY = "saipen_ref_grey";
     private static final String PREF_VALUES = "saipen_ref_values", PREF_FLIP = "saipen_ref_flip";
     private static final String PREF_TOOLS = "saipen_ref_tools";
@@ -108,6 +111,8 @@ public final class ReferencePanel {
     static final int ALPHA_MIN = 20;
     private static final float DEFAULT_X = 0.02f, DEFAULT_Y = 0.12f;
     private static final int DEFAULT_W_DP = 360, DEFAULT_H_DP = 280, MIN_W_DP = 200, MIN_H_DP = 120;
+    /** the picture's tools get at least this much when the picture comes back */
+    private static final int TOOLS_MIN_DP = 180;
     /** The longest side a picture is kept at, and its look worked out at. */
     static final int KEEP_MAX = 2048, WORK_MAX = 1280;
     /** The file picker's answer (XServerDisplayActivity.onActivityResult). */
@@ -126,7 +131,7 @@ public final class ReferencePanel {
     /* the tools scroll in what is left of the screen under the bar and the
      * picture: on a phone they were cut off at the bottom (owner, 2026-12-17) */
     private static ScrollView toolsScroll;
-    private static View barView;
+    private static View barView, seeRowView;
     /* ◢ in the picture's corner, or at the window's own corner under the
      * tools (picture with tools open): only one shows */
     private static View gripPicture, gripWindow;
@@ -633,6 +638,24 @@ public final class ReferencePanel {
         barView = bar;
         bar.setBackground(FloatingKeys.rounded(BACK, 8 * dp));
 
+        /* see-through, for the picture and the 3D body alike: one line under
+         * the bar, in both (owner, 2026-12-17: "it refers to both") */
+        LinearLayout seeRow = new LinearLayout(a);
+        seeRow.setOrientation(LinearLayout.HORIZONTAL);
+        seeRow.setGravity(Gravity.CENTER_VERTICAL);
+        seeRow.setBackground(FloatingKeys.rounded(BACK, 8 * dp));
+        seeRow.setPadding((int) (4 * dp), 0, (int) (4 * dp), 0);
+        seeRow.addView(text(a, a.getString(R.string.saipen_ref_alpha), 13, TEXT));
+        SeekBar see = new SeekBar(a);
+        see.setMin(ALPHA_MIN);
+        see.setMax(100);
+        seeRow.addView(see, new LinearLayout.LayoutParams(0, (int) (32 * dp), 1));
+        TextView seeValue = text(a, "", 13, TEXT_DIM);
+        seeValue.setGravity(Gravity.END);
+        seeRow.addView(seeValue, new LinearLayout.LayoutParams((int) (44 * dp), ViewGroup.LayoutParams.WRAP_CONTENT));
+        box.addView(seeRow);
+        seeRowView = seeRow;
+
         /* the picture, ◢ in its corner */
         FrameLayout frame = new FrameLayout(a);
         GradientDrawable wellBack = new GradientDrawable();
@@ -669,7 +692,7 @@ public final class ReferencePanel {
         prevArrow.setVisibility(View.INVISIBLE);
         nextArrow.setVisibility(View.INVISIBLE);
         counter.setVisibility(View.GONE);
-        int w = (int) (prefs.getInt(PREF_W, DEFAULT_W_DP) * dp), h = (int) (prefs.getInt(PREF_H, DEFAULT_H_DP) * dp);
+        int w = (int) (prefs.getInt(PREF_W, DEFAULT_W_DP) * dp), h = (int) (heightDp(prefs, false) * dp);
         final LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, h);
         frameLp = flp;
         frameExtra = 0;
@@ -713,10 +736,7 @@ public final class ReferencePanel {
         delete.setOnClickListener(v -> askToRemove(shownFile));
         t.addView(looks, topMargin(dp, 6));
 
-        TextView[] values = new TextView[4];
-        SeekBar see = slider(a, dp, t, R.string.saipen_ref_alpha, values, 3);
-        see.setMin(ALPHA_MIN);
-        see.setMax(100);
+        TextView[] values = new TextView[3];
         SeekBar blur = slider(a, dp, t, R.string.saipen_ref_blur, values, 0);
         blur.setMax(RefLook.BLUR_MAX);
         /* values: Off, 2, 3 ... VALUES_MAX, one tap each */
@@ -802,7 +822,7 @@ public final class ReferencePanel {
                 : look.balance > 0 ? a.getString(R.string.saipen_ref_balance_light, look.balance)
                 : a.getString(R.string.saipen_ref_balance_dark, -look.balance));
             see.setProgress(alphaPercent);
-            values[3].setText(alphaPercent + " %");
+            seeValue.setText(alphaPercent + " %");
             lightChip(grey, look.grey || look.values > 0, lit, dp);
             if (!mode3d) flipTop.setTextColor(look.flip ? lit : TEXT_DIM);
             boolean toolsOpen = tools.getVisibility() == View.VISIBLE;
@@ -883,6 +903,9 @@ public final class ReferencePanel {
             keepInside(box);
         });
         if (prefs.getBoolean(PREF_3D, false)) setMode3d(true);
+        /* a height kept from before the two were apart may be the 3D body's:
+         * the picture's tools get their room once the screen is laid out */
+        else box.post(() -> { if (!mode3d && activity != null) heightForMode(activity); });
     }
 
     /** The window between a picture and the 3D body. The body is made the
@@ -919,11 +942,13 @@ public final class ReferencePanel {
                 image.setVisibility(View.GONE);
             }
             if (tools != null) tools.setVisibility(View.GONE);
+            heightForMode(a);
             paintGrips();
         } else {
             drop3d();
             if (image != null) image.setVisibility(View.VISIBLE);
             if (tools != null) tools.setVisibility(PreferenceManager.getDefaultSharedPreferences(a).getBoolean(PREF_TOOLS, true) ? View.VISIBLE : View.GONE);
+            heightForMode(a);
             paintGrips();
             if (isShown()) loadCurrent();
         }
@@ -933,6 +958,31 @@ public final class ReferencePanel {
         if (button3d != null) button3d.setTextColor(on ? FloatingKeys.COLORS_LIT[0] : TEXT_DIM);
         showPlace();
         panel.post(() -> keepInside(panel));
+    }
+
+    /** The window's height for the picture or for the 3D body, kept apart;
+     *  the 3D body starts at the picture's. */
+    private static int heightDp(SharedPreferences prefs, boolean for3d) {
+        int pic = prefs.getInt(PREF_H, DEFAULT_H_DP);
+        return for3d ? prefs.getInt(PREF_H_3D, pic) : pic;
+    }
+
+    /** The picture (or the body) at its own height for the mode just chosen;
+     *  with the picture's tools open, never so tall they get no room. */
+    private static void heightForMode(Activity a) {
+        if (frameLp == null || well == null) return;
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(a);
+        float dp = a.getResources().getDisplayMetrics().density;
+        int h = (int) (heightDp(prefs, mode3d) * dp);
+        boolean toolsOpen = !mode3d && tools != null && tools.getVisibility() == View.VISIBLE;
+        if (toolsOpen && root != null && root.getHeight() > 0 && panel != null && barView != null) {
+            int others = panel.getPaddingTop() + panel.getPaddingBottom() + barView.getHeight()
+                + (seeRowView != null ? seeRowView.getHeight() : 0) + (int) (30 * dp);
+            int most = root.getHeight() - others - (int) (TOOLS_MIN_DP * dp);
+            h = Math.max((int) (MIN_H_DP * dp), Math.min(h, most));
+        }
+        frameLp.height = h + frameExtra;
+        well.setLayoutParams(frameLp);
     }
 
     private static void drop3d() {
@@ -1382,6 +1432,7 @@ public final class ReferencePanel {
     static int toolsRoom(float dp) {
         if (root == null || root.getHeight() == 0 || panel == null || barView == null || frameLp == null) return 0;
         int fixed = panel.getPaddingTop() + panel.getPaddingBottom() + barView.getHeight() + frameLp.height
+            + (seeRowView != null ? seeRowView.getHeight() : 0)
             + (gripWindow != null && gripWindow.getVisibility() == View.VISIBLE ? gripWindow.getLayoutParams().height : 0);
         return Math.max((int) (72 * dp), root.getHeight() - fixed);
     }
@@ -1424,7 +1475,7 @@ public final class ReferencePanel {
                     case MotionEvent.ACTION_UP:
                         prefs.edit()
                             .putInt(PREF_W, Math.round(box.getLayoutParams().width / dp))
-                            .putInt(PREF_H, Math.round((flp.height - frameExtra) / dp))
+                            .putInt(mode3d ? PREF_H_3D : PREF_H, Math.round((flp.height - frameExtra) / dp))
                             .apply();
                         box.post(() -> { keepInside(box); savePlace(box, prefs); });
                         return true;
