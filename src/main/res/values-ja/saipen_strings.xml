@@ -668,4 +668,22 @@
     <string name="saipen_pengrab_fix">直す</string>
     <string name="saipen_pengrab_not_now">今はしない</string>
     <string name="saipen_pengrab_fixed">直しました。ペンで描いてみてください。まだ描けない場合は、絵を保存して SAI を閉じ（File &gt; Exit）、もう一度起動してください。</string>
+    <!-- テキストツール用の自分のフォント (#20) -->
+    <string name="saipen_tile_fonts">フォント</string>
+    <string name="saipen_section_fonts">テキストツール用の自分のフォント</string>
+    <string name="saipen_fonts_none">自分のフォントはまだありません。テキストツールには端末のフォントがあります。</string>
+    <plurals name="saipen_n_own_fonts">
+        <item quantity="other">テキストツールに自分のフォントが %d 個</item>
+    </plurals>
+    <string name="saipen_add_fonts">フォントを追加</string>
+    <string name="saipen_add_fonts_sub">.ttf ファイル、またはそれをまとめた zip</string>
+    <string name="saipen_fonts_folder_sub">Documents/SAI Drawings/Fonts</string>
+    <string name="saipen_fonts_info_title">自分のフォント</string>
+    <string name="saipen_fonts_info_text">ここで追加したフォントは、端末のフォントと一緒に SAI のテキストツールに表示されます。保存先は Documents/SAI Drawings/Fonts（SAI では F:\\Fonts）なので、「マイファイル」などでそこにコピーしたり、そこから削除したりもできます。\n\nSAI はフォントを起動時に読み込みます。追加したら SAI を閉じて、もう一度起動してください。\n\n使えるのは TrueType フォントだけです（.ttf と一部の .otf）。.otf の多くは中身が CFF で、SAI が読めないことがあります。フォントのライセンスが許す場合は、パソコンで .ttf に変換してください。たとえば無料の FontForge で File、Open、次に File、Generate Fonts で TrueType を選びます。</string>
+    <plurals name="saipen_fonts_added">
+        <item quantity="other">フォントを %d 個追加しました。次に SAI を起動したときにテキストツールに表示されます。</item>
+    </plurals>
+    <string name="saipen_fonts_not_truetype">中身が TrueType ではないため追加しませんでした：%1$s。先に .ttf に変換してください（このページの (i) を参照）。</string>
+    <string name="saipen_fonts_none_in_pick">選んだものの中にフォントがありませんでした。</string>
+    <string name="saipen_fonts_add_failed">フォントを追加できませんでした。</string>
 </resources>

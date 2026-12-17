@@ -73,6 +73,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private static final int REQUEST_STATS_EXPORT = 5;
     private static final int REQUEST_PC_SETTINGS = 6;
     private static final int REQUEST_SETTINGS_EXPORT = 7;
+    private static final int REQUEST_FONTS = 8;
 
     /** The brushes card's tiles, in SettingsContents' kind order. */
     private static final int[] KIND_TILES = {R.id.SaiPenKind0, R.id.SaiPenKind1, R.id.SaiPenKind2,
@@ -288,6 +289,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
         findViewById(R.id.SaiPenExportSettings).setOnClickListener(v -> exportSettings());
         btnOpenBrushes = findViewById(R.id.SaiPenOpenBrushes);
         findViewById(R.id.SaiPenOpenBrushesRow).setOnClickListener(v -> openBrushesFolder());
+        /* own fonts for SAI's Text tool (#20): their own button and page */
+        findViewById(R.id.SaiPenFontsInfo).setOnClickListener(v -> rowInfo(R.string.saipen_fonts_info_title, R.string.saipen_fonts_info_text));
+        findViewById(R.id.SaiPenAddFonts).setOnClickListener(v -> pickFonts());
+        findViewById(R.id.SaiPenOpenFonts).setOnClickListener(v -> openFontsFolder());
         findViewById(R.id.SaiPenOpenDrawings).setOnClickListener(v -> openDrawingsFolder());
         findViewById(R.id.SaiPenDrivesInfo).setOnClickListener(v -> {
             List<String> cards = removableVolumes();
@@ -426,6 +431,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         showReadiness();
         showRecent();
         showTimelapseRow();
+        showFontsCount();
         /* back from SAI: go on making the browser's previews */
         File settings = SaiPenSetup.settingsFolder();
         if (container != null && BrushImport.hasSaiSettings(settings)) BrowseThumbs.get(this).start(settings, false);
@@ -2450,6 +2456,16 @@ public class SaiLauncherActivity extends AppCompatActivity {
             if (!uris.isEmpty()) readBrushes(pickedFiles(uris), false);
             return;
         }
+        if (requestCode == REQUEST_FONTS) {
+            if (resultCode != RESULT_OK || data == null) return;
+            List<Uri> uris = new ArrayList<>();
+            if (data.getClipData() != null) {
+                for (int i = 0; i < data.getClipData().getItemCount(); i++) uris.add(data.getClipData().getItemAt(i).getUri());
+            }
+            else if (data.getData() != null) uris.add(data.getData());
+            if (!uris.isEmpty()) addFonts(uris);
+            return;
+        }
         if (requestCode == REQUEST_PC_SETTINGS) {
             if (resultCode != RESULT_OK || data == null || data.getData() == null) return;
             readBrushes(pickedFiles(java.util.Collections.singletonList(data.getData())), true);
@@ -3335,6 +3351,80 @@ public class SaiLauncherActivity extends AppCompatActivity {
         SaiPenSetup.scanDrawings(this);
         try {
             startActivity(folderIntent(SaiPenSetup.DRAWINGS));
+        }
+        catch (RuntimeException e) {
+            Toast.makeText(this, R.string.saipen_drawings_where_toast, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Documents/SAI Drawings/Fonts: own fonts for SAI's Text tool (#20). */
+    private static File fontsFolder() {
+        return new File(SaiPenSetup.drawingsFolder(), SaiPenSetup.OWN_FONTS);
+    }
+
+    /** The Fonts page's line: how many own fonts SAI's Text tool gets. */
+    private void showFontsCount() {
+        TextView line = findViewById(R.id.SaiPenFontsCount);
+        if (line == null) return;
+        others.execute(() -> {
+            int n = OwnFonts.count(fontsFolder());
+            ui.post(() -> line.setText(n == 0 ? getString(R.string.saipen_fonts_none)
+                : getResources().getQuantityString(R.plurals.saipen_n_own_fonts, n, n)));
+        });
+    }
+
+    private void pickFonts() {
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        /* fonts come as font/ttf, application/x-font-ttf, octet-stream...: any file, checked inside */
+        intent.setType("*/*");
+        intent.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        try {
+            startActivityForResult(intent, REQUEST_FONTS);
+        }
+        catch (RuntimeException e) {
+            Toast.makeText(this, R.string.saipen_fonts_add_failed, Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** Copies picked fonts (or zips of fonts) into the Fonts folder; CFF ones are named, not copied. */
+    private void addFonts(List<Uri> uris) {
+        List<String> names = new ArrayList<>();
+        for (Uri u : uris) names.add(displayName(u));
+        others.execute(() -> {
+            OwnFonts.Added added = new OwnFonts.Added();
+            boolean failed = false;
+            for (int i = 0; i < uris.size(); i++) {
+                try (InputStream in = open(uris.get(i))) {
+                    OwnFonts.add(fontsFolder(), names.get(i), in, added);
+                }
+                catch (IOException | RuntimeException e) {
+                    android.util.Log.w("SaiPen", "own font", e);
+                    failed = true;
+                }
+            }
+            final boolean anyFailed = failed;
+            ui.post(() -> {
+                showFontsCount();
+                StringBuilder msg = new StringBuilder();
+                if (!added.added.isEmpty())
+                    msg.append(getResources().getQuantityString(R.plurals.saipen_fonts_added, added.added.size(), added.added.size()));
+                else if (added.notTrueType.isEmpty())
+                    msg.append(getString(anyFailed ? R.string.saipen_fonts_add_failed : R.string.saipen_fonts_none_in_pick));
+                if (!added.notTrueType.isEmpty()) {
+                    if (msg.length() > 0) msg.append("\n\n");
+                    msg.append(getString(R.string.saipen_fonts_not_truetype, android.text.TextUtils.join(", ", added.notTrueType)));
+                }
+                new AlertDialog.Builder(this, DIALOG_THEME).setTitle(R.string.saipen_add_fonts)
+                    .setMessage(msg.toString()).setPositiveButton(android.R.string.ok, null).show();
+            });
+        });
+    }
+
+    private void openFontsFolder() {
+        fontsFolder().mkdirs();
+        try {
+            startActivity(folderIntent(SaiPenSetup.DRAWINGS + "/" + SaiPenSetup.OWN_FONTS));
         }
         catch (RuntimeException e) {
             Toast.makeText(this, R.string.saipen_drawings_where_toast, Toast.LENGTH_LONG).show();

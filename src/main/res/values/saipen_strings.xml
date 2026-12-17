@@ -707,4 +707,24 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_pengrab_fix">Fix it</string>
     <string name="saipen_pengrab_not_now">Not now</string>
     <string name="saipen_pengrab_fixed">Done. Try the pen now. If it still doesn\'t draw, save your drawing, close SAI (File &gt; Exit) and start it again.</string>
+    <!-- own fonts for SAI's Text tool (#20): the Fonts button and page -->
+    <string name="saipen_tile_fonts">Fonts</string>
+    <string name="saipen_section_fonts">Your fonts for the Text tool</string>
+    <string name="saipen_fonts_none">No fonts of your own yet. SAI\'s Text tool has the device\'s fonts.</string>
+    <plurals name="saipen_n_own_fonts">
+        <item quantity="one">%d font of your own in SAI\'s Text tool</item>
+        <item quantity="other">%d fonts of your own in SAI\'s Text tool</item>
+    </plurals>
+    <string name="saipen_add_fonts">Add fonts</string>
+    <string name="saipen_add_fonts_sub">.ttf files, or a zip of them</string>
+    <string name="saipen_fonts_folder_sub">Documents/SAI Drawings/Fonts</string>
+    <string name="saipen_fonts_info_title">Your own fonts</string>
+    <string name="saipen_fonts_info_text">Fonts you add here show up in SAI\'s Text tool, next to the device\'s fonts. They are kept in Documents/SAI Drawings/Fonts (F:\\Fonts in SAI), so you can also copy them there with the Files app, or delete them there.\n\nSAI reads fonts when it starts: after adding one, close SAI and start it again.\n\nOnly TrueType fonts work (.ttf, and some .otf). Most .otf fonts are CFF inside, which SAI can\'t always read. Convert those to .ttf on a computer, for example with the free FontForge (File, Open, then File, Generate Fonts, TrueType), if the font\'s licence allows it.</string>
+    <plurals name="saipen_fonts_added">
+        <item quantity="one">%d font added. It will be in SAI\'s Text tool the next time SAI starts.</item>
+        <item quantity="other">%d fonts added. They will be in SAI\'s Text tool the next time SAI starts.</item>
+    </plurals>
+    <string name="saipen_fonts_not_truetype">Not added, because they are not TrueType inside: %1$s. Convert them to .ttf first (see the (i) on this page).</string>
+    <string name="saipen_fonts_none_in_pick">There was no font in what you picked.</string>
+    <string name="saipen_fonts_add_failed">Couldn\'t add the fonts.</string>
 </resources>

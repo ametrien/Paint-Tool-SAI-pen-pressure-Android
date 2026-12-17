@@ -406,6 +406,12 @@
                 </com.winlator.saipen.SquareTile>
                 <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_brushes" />
             </LinearLayout>
+            <LinearLayout android:id="@+id/SaiPenTileFonts" style="@style/SaiPenHomeTile">
+                <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
+                    <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_fonts" />
+                </com.winlator.saipen.SquareTile>
+                <TextView style="@style/SaiPenHomeTileLabel" android:text="@string/saipen_tile_fonts" />
+            </LinearLayout>
             <LinearLayout android:id="@+id/SaiPenTileTimelapse" style="@style/SaiPenHomeTile">
                 <com.winlator.saipen.SquareTile style="@style/SaiPenHomeTileSquare">
                     <ImageView style="@style/SaiPenHomeTileIcon" android:src="@drawable/ic_saipen_tile_timelapse" />
@@ -886,6 +892,76 @@
                                         </LinearLayout>
                                         <TextView style="@style/SaiPenArrow" />
                                     </LinearLayout>
+                                </LinearLayout>
+                            </LinearLayout>
+                        </LinearLayout>
+                </LinearLayout>
+                <LinearLayout android:id="@+id/SaiPenPageFonts" style="@style/SaiPenPage">
+                        <!-- ===== own fonts for SAI's Text tool (#20): Documents/SAI Drawings/Fonts,
+                             linked into C:\windows\Fonts when SAI starts (WindowsFonts, OwnFonts) ===== -->
+                        <LinearLayout
+                            android:id="@+id/SaiPenFontsCard"
+                            style="@style/SaiPenCard">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    style="@style/SaiPenLabel"
+                                    android:layout_width="0dp"
+                                    android:layout_weight="1"
+                                    android:text="@string/saipen_section_fonts" />
+
+                                <ImageView
+                                    android:id="@+id/SaiPenFontsInfo"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:layout_marginEnd="-6dp"
+                                    android:padding="6dp"
+                                    android:background="@drawable/saipen_row"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:contentDescription="@string/saipen_fonts_info_title"
+                                    android:src="@drawable/ic_saipen_info" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:id="@+id/SaiPenFontsCount"
+                                style="@style/SaiPenRowSub"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:orientation="vertical">
+
+                                <View style="@style/SaiPenDivider" />
+                                <LinearLayout android:id="@+id/SaiPenAddFonts" style="@style/SaiPenActionRow">
+                                    <LinearLayout style="@style/SaiPenRowPicture">
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_font" />
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:layout_width="18dp" android:layout_height="18dp" android:src="@drawable/ic_saipen_pic_plus" />
+                                        <ImageView style="@style/SaiPenRowPictureIcon" android:src="@drawable/ic_saipen_pic_tablet" />
+                                    </LinearLayout>
+                                    <LinearLayout style="@style/SaiPenRowText">
+                                        <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_add_fonts" />
+                                        <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_add_fonts_sub" />
+                                    </LinearLayout>
+                                    <TextView style="@style/SaiPenArrow" />
+                                </LinearLayout>
+
+                                <View style="@style/SaiPenDivider" />
+                                <LinearLayout android:id="@+id/SaiPenOpenFonts" style="@style/SaiPenActionRow">
+                                    <LinearLayout style="@style/SaiPenRowText">
+                                        <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_open_folder" />
+                                        <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_fonts_folder_sub" />
+                                    </LinearLayout>
+                                    <TextView style="@style/SaiPenArrow" />
                                 </LinearLayout>
                             </LinearLayout>
                         </LinearLayout>

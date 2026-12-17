@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The start screen's twelve square buttons and the page each one opens over
+ * The start screen's square buttons and the page each one opens over
  * it (design/menu-tiles/MENU-TILES.md). The pages hold the very views the one
  * long settings column had, with the same ids, so the activity sets them up as
  * before: this class only lays the buttons out and shows one page at a time.
@@ -37,28 +37,28 @@ public class SaiPenPages {
     static final int HOME_MAX_DP_WIDE = 1100;
 
     static final int[] TILES = {
-        R.id.SaiPenTileDrawings, R.id.SaiPenTileBrushes, R.id.SaiPenTileTimelapse, R.id.SaiPenTileStats, R.id.SaiPenTileLicence,
+        R.id.SaiPenTileDrawings, R.id.SaiPenTileBrushes, R.id.SaiPenTileFonts, R.id.SaiPenTileTimelapse, R.id.SaiPenTileStats, R.id.SaiPenTileLicence,
         R.id.SaiPenTilePen, R.id.SaiPenTilePalm, R.id.SaiPenTileSpeed,
         R.id.SaiPenTileKeys, R.id.SaiPenTileGestures, R.id.SaiPenTileLanguage, R.id.SaiPenTileMore,
     };
     static final int[] PAGES = {
-        R.id.SaiPenPageDrawings, R.id.SaiPenPageBrushes, R.id.SaiPenPageTimelapse, R.id.SaiPenPageStats, R.id.SaiPenPageLicence,
+        R.id.SaiPenPageDrawings, R.id.SaiPenPageBrushes, R.id.SaiPenPageFonts, R.id.SaiPenPageTimelapse, R.id.SaiPenPageStats, R.id.SaiPenPageLicence,
         R.id.SaiPenPagePen, R.id.SaiPenPagePalm, R.id.SaiPenPageSpeed,
         R.id.SaiPenPageKeys, R.id.SaiPenPageGestures, R.id.SaiPenPageLanguage, R.id.SaiPenPageMore,
     };
     static final int[] ICONS = {
-        R.drawable.ic_saipen_tile_drawings, R.drawable.ic_saipen_tile_brushes, R.drawable.ic_saipen_tile_timelapse, R.drawable.ic_saipen_tile_stats,
+        R.drawable.ic_saipen_tile_drawings, R.drawable.ic_saipen_tile_brushes, R.drawable.ic_saipen_tile_fonts, R.drawable.ic_saipen_tile_timelapse, R.drawable.ic_saipen_tile_stats,
         R.drawable.ic_saipen_tile_licence, R.drawable.ic_saipen_tile_pen, R.drawable.ic_saipen_tile_palm,
         R.drawable.ic_saipen_tile_speed, R.drawable.ic_saipen_tile_keys,
         R.drawable.ic_saipen_tile_gestures, R.drawable.ic_saipen_tile_language, R.drawable.ic_saipen_tile_more,
     };
     static final int[] LABELS = {
-        R.string.saipen_tile_drawings, R.string.saipen_tile_brushes, R.string.saipen_tile_timelapse, R.string.saipen_tile_stats,
+        R.string.saipen_tile_drawings, R.string.saipen_tile_brushes, R.string.saipen_tile_fonts, R.string.saipen_tile_timelapse, R.string.saipen_tile_stats,
         R.string.saipen_tile_licence, R.string.saipen_tile_pen, R.string.saipen_tile_palm,
         R.string.saipen_tile_speed, R.string.saipen_tile_keys,
         R.string.saipen_tile_gestures, R.string.saipen_tile_language, R.string.saipen_tile_more,
     };
-    static final int BRUSHES = 1, LICENCE = 4;
+    static final int BRUSHES = 1, LICENCE = 5;
 
     private final Activity activity;
     private final float density;

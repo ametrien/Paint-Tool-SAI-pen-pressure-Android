@@ -672,4 +672,22 @@
     <string name="saipen_pengrab_fix">修复</string>
     <string name="saipen_pengrab_not_now">以后再说</string>
     <string name="saipen_pengrab_fixed">好了。现在试试用笔画。如果还是画不了，请保存画作，关闭 SAI（File &gt; Exit）后重新启动。</string>
+    <!-- Text 工具的自定义字体 (#20) -->
+    <string name="saipen_tile_fonts">字体</string>
+    <string name="saipen_section_fonts">Text 工具的自定义字体</string>
+    <string name="saipen_fonts_none">还没有自定义字体。Text 工具中有设备自带的字体。</string>
+    <plurals name="saipen_n_own_fonts">
+        <item quantity="other">Text 工具中有 %d 个自定义字体</item>
+    </plurals>
+    <string name="saipen_add_fonts">添加字体</string>
+    <string name="saipen_add_fonts_sub">.ttf 文件，或包含它们的 zip</string>
+    <string name="saipen_fonts_folder_sub">Documents/SAI Drawings/Fonts</string>
+    <string name="saipen_fonts_info_title">自定义字体</string>
+    <string name="saipen_fonts_info_text">在这里添加的字体会和设备字体一起出现在 SAI 的 Text 工具中。它们保存在 Documents/SAI Drawings/Fonts（在 SAI 中是 F:\\Fonts），所以你也可以用“文件”应用把字体复制到那里，或从那里删除。\n\nSAI 在启动时读取字体：添加后请关闭 SAI 并重新启动。\n\n只支持 TrueType 字体（.ttf 和部分 .otf）。大多数 .otf 内部是 CFF，SAI 不一定能读取。如果字体的许可证允许，请在电脑上把它们转换为 .ttf，例如用免费的 FontForge：File、Open，然后 File、Generate Fonts，选择 TrueType。</string>
+    <plurals name="saipen_fonts_added">
+        <item quantity="other">已添加 %d 个字体。下次启动 SAI 时，它们会出现在 Text 工具中。</item>
+    </plurals>
+    <string name="saipen_fonts_not_truetype">未添加，因为内部不是 TrueType：%1$s。请先转换为 .ttf（见本页的 (i)）。</string>
+    <string name="saipen_fonts_none_in_pick">所选内容中没有字体。</string>
+    <string name="saipen_fonts_add_failed">无法添加字体。</string>
 </resources>

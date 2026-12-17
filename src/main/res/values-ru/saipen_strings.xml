@@ -761,4 +761,28 @@
     <string name="saipen_pengrab_fix">Исправить</string>
     <string name="saipen_pengrab_not_now">Не сейчас</string>
     <string name="saipen_pengrab_fixed">Готово. Попробуйте перо. Если оно всё ещё не рисует, сохраните рисунок, закройте SAI (File &gt; Exit) и запустите снова.</string>
+    <!-- свои шрифты для инструмента Text (#20) -->
+    <string name="saipen_tile_fonts">Шрифты</string>
+    <string name="saipen_section_fonts">Ваши шрифты для инструмента Text</string>
+    <string name="saipen_fonts_none">Своих шрифтов пока нет. В инструменте Text есть шрифты устройства.</string>
+    <plurals name="saipen_n_own_fonts">
+        <item quantity="one">%d свой шрифт в инструменте Text</item>
+        <item quantity="few">%d своих шрифта в инструменте Text</item>
+        <item quantity="many">%d своих шрифтов в инструменте Text</item>
+        <item quantity="other">%d своих шрифта в инструменте Text</item>
+    </plurals>
+    <string name="saipen_add_fonts">Добавить шрифты</string>
+    <string name="saipen_add_fonts_sub">Файлы .ttf или zip с ними</string>
+    <string name="saipen_fonts_folder_sub">Документы/SAI Drawings/Fonts</string>
+    <string name="saipen_fonts_info_title">Свои шрифты</string>
+    <string name="saipen_fonts_info_text">Шрифты, которые вы добавите здесь, появятся в инструменте Text рядом со шрифтами устройства. Они лежат в Документы/SAI Drawings/Fonts (F:\\Fonts в SAI), так что их можно и скопировать туда через приложение «Файлы», и удалить оттуда.\n\nSAI читает шрифты при запуске: после добавления закройте SAI и запустите заново.\n\nРаботают только шрифты TrueType (.ttf и некоторые .otf). Большинство .otf внутри CFF, а их SAI читает не всегда. Переведите такие шрифты в .ttf на компьютере, например в бесплатной FontForge (File, Open, затем File, Generate Fonts, TrueType), если лицензия шрифта это разрешает.</string>
+    <plurals name="saipen_fonts_added">
+        <item quantity="one">Добавлен %d шрифт. Он появится в инструменте Text при следующем запуске SAI.</item>
+        <item quantity="few">Добавлено %d шрифта. Они появятся в инструменте Text при следующем запуске SAI.</item>
+        <item quantity="many">Добавлено %d шрифтов. Они появятся в инструменте Text при следующем запуске SAI.</item>
+        <item quantity="other">Добавлено %d шрифта. Они появятся в инструменте Text при следующем запуске SAI.</item>
+    </plurals>
+    <string name="saipen_fonts_not_truetype">Не добавлены, потому что внутри не TrueType: %1$s. Сначала переведите их в .ttf (см. (i) на этой странице).</string>
+    <string name="saipen_fonts_none_in_pick">В выбранном не нашлось шрифтов.</string>
+    <string name="saipen_fonts_add_failed">Не получилось добавить шрифты.</string>
 </resources>
