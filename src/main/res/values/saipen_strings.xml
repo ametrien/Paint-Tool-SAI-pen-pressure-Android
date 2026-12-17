@@ -733,4 +733,31 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_devtest_sub">Pen, drawing tablet, keyboard or controller not working right in SAI? Follow the steps, then send me the text</string>
     <string name="saipen_report_sub">What to send me when something goes wrong</string>
     <string name="saipen_cheat_sub">The short guide from the first start</string>
+    <!-- 3D poses (owner, 2026-12-17): the 3D body on Pen's own screen, My poses, own models -->
+    <string name="saipen_tile_3d">3D poses</string>
+    <string name="saipen_section_3d">3D body</string>
+    <string name="saipen_3d_how">Set up a pose, a view and the light here before you start SAI. In the menu (☰), My poses, tap + Save this pose. Your poses are also in the reference window over SAI: Ref, 3D, ☰, My poses.</string>
+    <string name="saipen_3d_info_title">The 3D body</string>
+    <string name="saipen_3d_info_text">Only the two bodies, Woman and Man, can be posed: drag a part with the pen, or pick it and use the sliders.\n\nYour own 3D models (.glb files, a hand or a skull, say) can be turned, lit and seen from any view, but not posed. Add them below, or copy them into Documents/SAI Drawings/3D models (F:\\3D models in SAI).\n\nA saved pose keeps the body, its pose, the view, the lens and the light. Poses are files in Documents/SAI Drawings/3D models/My poses, so you can copy them to another device.</string>
+    <string name="saipen_section_my_poses">My poses</string>
+    <string name="saipen_3d_poses_none">No saved poses yet. Open the menu (☰) in the 3D view and tap + Save this pose.</string>
+    <string name="saipen_3d_rename">Rename</string>
+    <string name="saipen_3d_rename_failed">That name is taken or can\'t be used.</string>
+    <string name="saipen_3d_delete">Delete</string>
+    <string name="saipen_3d_delete_ask">Delete the pose \u201c%1$s\u201d?</string>
+    <string name="saipen_section_3d_models">Your 3D models</string>
+    <string name="saipen_3d_models_none">No models of your own yet. They can be turned and lit, not posed.</string>
+    <plurals name="saipen_3d_n_models">
+        <item quantity="one">%d model of your own (turned and lit, not posed)</item>
+        <item quantity="other">%d models of your own (turned and lit, not posed)</item>
+    </plurals>
+    <string name="saipen_3d_add_models">Add 3D models</string>
+    <string name="saipen_3d_add_models_sub">.glb files, up to 150 MB each</string>
+    <string name="saipen_3d_models_folder_sub">Documents/SAI Drawings/3D models</string>
+    <string name="saipen_3d_add_failed">Couldn\'t add the models.</string>
+    <plurals name="saipen_3d_models_added">
+        <item quantity="one">%d model added. Pick it under Body in the 3D view\'s menu.</item>
+        <item quantity="other">%d models added. Pick them under Body in the 3D view\'s menu.</item>
+    </plurals>
+    <string name="saipen_3d_models_refused">Not added (only .glb files up to 150 MB): %1$s</string>
 </resources>

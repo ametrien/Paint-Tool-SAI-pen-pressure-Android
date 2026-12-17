@@ -21,15 +21,21 @@ public class SaiPenPagesTest {
         assertEquals(4, SaiPenPages.rows(all(12), 3).size());
     }
 
+    @Test public void fifteenFillFiveRowsOfThreeOnAPhone() {
+        assertEquals(15, SaiPenPages.TILES.length);
+        assertEquals(5, SaiPenPages.rows(all(15), 3).size());
+        for (int[] row : SaiPenPages.rows(all(15), 3)) for (int i : row) org.junit.Assert.assertTrue(i >= 0);
+    }
+
     @Test public void hiddenButtonsLeaveNoHoleAndTheLastRowIsFilledWithGaps() {
         boolean[] shown = all(12);
         shown[SaiPenPages.BRUSHES] = false;
         shown[SaiPenPages.LICENCE] = false;
         List<int[]> rows = SaiPenPages.rows(shown, 4);
         assertEquals(3, rows.size());
-        /* Brushes is 1, Licence 5 (Fonts came in after Brushes) */
+        /* Brushes is 1, Licence 6 (Fonts and 3D came in after Brushes) */
         assertArrayEquals(new int[] {0, 2, 3, 4}, rows.get(0));
-        assertArrayEquals(new int[] {6, 7, 8, 9}, rows.get(1));
+        assertArrayEquals(new int[] {5, 7, 8, 9}, rows.get(1));
         assertArrayEquals(new int[] {10, 11, -1, -1}, rows.get(2));
     }
 

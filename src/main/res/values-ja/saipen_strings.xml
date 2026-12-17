@@ -692,4 +692,29 @@
     <string name="saipen_devtest_sub">ペン、ペンタブレット、キーボード、コントローラーが SAI でうまく動かないときに。手順どおりに進めて、テキストを送ってください</string>
     <string name="saipen_report_sub">問題が起きたときに送ってほしい内容</string>
     <string name="saipen_cheat_sub">最初の起動時に出る短いガイド</string>
+    <!-- 3Dポーズ -->
+    <string name="saipen_tile_3d">3Dポーズ</string>
+    <string name="saipen_section_3d">3D人体</string>
+    <string name="saipen_3d_how">SAI を起動する前に、ここでポーズ、視点、ライトを決めておけます。メニュー（☰）の「マイポーズ」で「+ このポーズを保存」をタップしてください。保存したポーズは、SAI の上の参考画像ウィンドウ（Ref、3D、☰、マイポーズ）にも出ます。</string>
+    <string name="saipen_3d_info_title">3D人体</string>
+    <string name="saipen_3d_info_text">ポーズを付けられるのは「女性」と「男性」の 2 体だけです。ペンでパーツをドラッグするか、パーツを選んでスライダーを使ってください。\n\n自分の 3D モデル（.glb ファイル。たとえば手や頭蓋骨）は、回したり、ライトを当てたり、好きな視点から見たりできますが、ポーズは付けられません。下から追加するか、Documents/SAI Drawings/3D models（SAI では F:\\3D models）にコピーしてください。\n\n保存したポーズには、体、ポーズ、視点、レンズ、ライトが残ります。ポーズは Documents/SAI Drawings/3D models/My poses にファイルとして保存されるので、別の端末にコピーすることもできます。</string>
+    <string name="saipen_section_my_poses">マイポーズ</string>
+    <string name="saipen_3d_poses_none">保存したポーズはまだありません。3D ビューのメニュー（☰）を開いて「+ このポーズを保存」をタップしてください。</string>
+    <string name="saipen_3d_rename">名前を変更</string>
+    <string name="saipen_3d_rename_failed">その名前はすでにあるか、使えません。</string>
+    <string name="saipen_3d_delete">削除</string>
+    <string name="saipen_3d_delete_ask">ポーズ「%1$s」を削除しますか？</string>
+    <string name="saipen_section_3d_models">自分の 3D モデル</string>
+    <string name="saipen_3d_models_none">自分のモデルはまだありません。回したりライトを当てたりはできますが、ポーズは付けられません。</string>
+    <plurals name="saipen_3d_n_models">
+        <item quantity="other">自分のモデル %d 個（回転とライトのみ、ポーズなし）</item>
+    </plurals>
+    <string name="saipen_3d_add_models">3D モデルを追加</string>
+    <string name="saipen_3d_add_models_sub">.glb ファイル、1 つ 150 MB まで</string>
+    <string name="saipen_3d_models_folder_sub">Documents/SAI Drawings/3D models</string>
+    <string name="saipen_3d_add_failed">モデルを追加できませんでした。</string>
+    <plurals name="saipen_3d_models_added">
+        <item quantity="other">モデルを %d 個追加しました。3D ビューのメニューの「体型」から選んでください。</item>
+    </plurals>
+    <string name="saipen_3d_models_refused">追加しませんでした（150 MB までの .glb ファイルのみ）：%1$s</string>
 </resources>

@@ -696,4 +696,29 @@
     <string name="saipen_devtest_sub">笔、数位板、键盘或手柄在 SAI 中不能正常使用？按步骤操作，然后把文字发给我</string>
     <string name="saipen_report_sub">出问题时需要发给我的内容</string>
     <string name="saipen_cheat_sub">首次启动时的简短指南</string>
+    <!-- 3D 姿势 -->
+    <string name="saipen_tile_3d">3D 姿势</string>
+    <string name="saipen_section_3d">3D 人体</string>
+    <string name="saipen_3d_how">启动 SAI 之前，可以先在这里摆好姿势、视角和光源。在菜单（☰）的“我的姿势”中点按“+ 保存这个姿势”。保存的姿势也会出现在 SAI 上方的参考窗口中：Ref、3D、☰、我的姿势。</string>
+    <string name="saipen_3d_info_title">3D 人体</string>
+    <string name="saipen_3d_info_text">只有“女性”和“男性”两个人体可以摆姿势：用笔拖动部位，或选中部位后使用滑块。\n\n你自己的 3D 模型（.glb 文件，例如一只手或一个头骨）可以转动、打光、从任何视角观看，但不能摆姿势。可以在下面添加，或复制到 Documents/SAI Drawings/3D models（在 SAI 中是 F:\\3D models）。\n\n保存的姿势会记住人体、姿势、视角、镜头和光源。姿势以文件形式保存在 Documents/SAI Drawings/3D models/My poses，所以也可以复制到另一台设备。</string>
+    <string name="saipen_section_my_poses">我的姿势</string>
+    <string name="saipen_3d_poses_none">还没有保存的姿势。打开 3D 视图的菜单（☰），点按“+ 保存这个姿势”。</string>
+    <string name="saipen_3d_rename">重命名</string>
+    <string name="saipen_3d_rename_failed">这个名称已存在或无法使用。</string>
+    <string name="saipen_3d_delete">删除</string>
+    <string name="saipen_3d_delete_ask">删除姿势“%1$s”？</string>
+    <string name="saipen_section_3d_models">你的 3D 模型</string>
+    <string name="saipen_3d_models_none">还没有自己的模型。它们可以转动和打光，但不能摆姿势。</string>
+    <plurals name="saipen_3d_n_models">
+        <item quantity="other">%d 个自己的模型（可转动和打光，不能摆姿势）</item>
+    </plurals>
+    <string name="saipen_3d_add_models">添加 3D 模型</string>
+    <string name="saipen_3d_add_models_sub">.glb 文件，每个最大 150 MB</string>
+    <string name="saipen_3d_models_folder_sub">Documents/SAI Drawings/3D models</string>
+    <string name="saipen_3d_add_failed">无法添加模型。</string>
+    <plurals name="saipen_3d_models_added">
+        <item quantity="other">已添加 %d 个模型。在 3D 视图菜单的“人体”中选择。</item>
+    </plurals>
+    <string name="saipen_3d_models_refused">未添加（只支持最大 150 MB 的 .glb 文件）：%1$s</string>
 </resources>

@@ -93,7 +93,8 @@ public final class ReferencePanel {
     /* the window shows the 3D body instead of a picture */
     private static final String PREF_3D = "saipen_ref_3d";
     /* the 3D body's pose, view and light, kept by its page (PenBridge) */
-    private static final String PREF_3D_STATE = "saipen_ref_3d_state";
+    /** The 3D body's last state: shared with the start screen's 3D page. */
+    static final String PREF_3D_STATE = "saipen_ref_3d_state";
     /* the Folder strip shows at most this many small pictures, newest first */
     private static final int STRIP_MAX = 40;
     private static final String PREF_BALANCE = "saipen_ref_balance", PREF_ALPHA = "saipen_ref_alpha";
@@ -1152,6 +1153,22 @@ public final class ReferencePanel {
             Activity a = activity;
             if (a == null || json == null || json.length() > 200_000) return;
             PreferenceManager.getDefaultSharedPreferences(a).edit().putString(PREF_3D_STATE, json).apply();
+        }
+
+        /* My poses (Pose3dPresets): the same files as the start screen's 3D page */
+        @JavascriptInterface
+        public String presetNames() {
+            return Pose3dPresets.json(Pose3dPresets.names(Pose3dPresets.folder()));
+        }
+
+        @JavascriptInterface
+        public String preset(String name) {
+            return Pose3dPresets.read(Pose3dPresets.folder(), name);
+        }
+
+        @JavascriptInterface
+        public String savePreset(String json, String base) {
+            return Pose3dPresets.save(Pose3dPresets.folder(), json, base);
         }
 
         @JavascriptInterface

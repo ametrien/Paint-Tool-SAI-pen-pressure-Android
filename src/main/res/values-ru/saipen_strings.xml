@@ -791,4 +791,35 @@
     <string name="saipen_devtest_sub">Перо, графический планшет, клавиатура или контроллер работают в SAI не так? Пройдите шаги и пришлите мне текст</string>
     <string name="saipen_report_sub">Что прислать мне, если что-то пошло не так</string>
     <string name="saipen_cheat_sub">Короткая подсказка с первого запуска</string>
+    <!-- 3D-позы -->
+    <string name="saipen_tile_3d">3D-позы</string>
+    <string name="saipen_section_3d">3D-тело</string>
+    <string name="saipen_3d_how">Настройте здесь позу, вид и свет ещё до запуска SAI. В меню (☰), «Мои позы», нажмите «+ Сохранить эту позу». Ваши позы есть и в окне референсов поверх SAI: Ref, 3D, ☰, «Мои позы».</string>
+    <string name="saipen_3d_info_title">3D-тело</string>
+    <string name="saipen_3d_info_text">Позу можно ставить только двум телам, «Женщина» и «Мужчина»: тяните часть пером или выберите её и двигайте ползунки.\n\nСвои 3D-модели (файлы .glb, например кисть руки или череп) можно поворачивать, освещать и смотреть с любой стороны, но не ставить в позу. Добавьте их ниже или скопируйте в Документы/SAI Drawings/3D models (F:\\3D models в SAI).\n\nСохранённая поза помнит тело, позу, вид, объектив и свет. Позы лежат файлами в Документы/SAI Drawings/3D models/My poses, так что их можно перенести на другое устройство.</string>
+    <string name="saipen_section_my_poses">Мои позы</string>
+    <string name="saipen_3d_poses_none">Сохранённых поз пока нет. Откройте меню (☰) в 3D-виде и нажмите «+ Сохранить эту позу».</string>
+    <string name="saipen_3d_rename">Переименовать</string>
+    <string name="saipen_3d_rename_failed">Такое имя уже есть или его нельзя использовать.</string>
+    <string name="saipen_3d_delete">Удалить</string>
+    <string name="saipen_3d_delete_ask">Удалить позу «%1$s»?</string>
+    <string name="saipen_section_3d_models">Ваши 3D-модели</string>
+    <string name="saipen_3d_models_none">Своих моделей пока нет. Их можно поворачивать и освещать, но не ставить в позу.</string>
+    <plurals name="saipen_3d_n_models">
+        <item quantity="one">%d своя модель (поворот и свет, без позы)</item>
+        <item quantity="few">%d свои модели (поворот и свет, без позы)</item>
+        <item quantity="many">%d своих моделей (поворот и свет, без позы)</item>
+        <item quantity="other">%d своих модели (поворот и свет, без позы)</item>
+    </plurals>
+    <string name="saipen_3d_add_models">Добавить 3D-модели</string>
+    <string name="saipen_3d_add_models_sub">Файлы .glb, до 150 МБ каждый</string>
+    <string name="saipen_3d_models_folder_sub">Документы/SAI Drawings/3D models</string>
+    <string name="saipen_3d_add_failed">Не получилось добавить модели.</string>
+    <plurals name="saipen_3d_models_added">
+        <item quantity="one">Добавлена %d модель. Выберите её в меню 3D-вида, в разделе «Тело».</item>
+        <item quantity="few">Добавлено %d модели. Выберите их в меню 3D-вида, в разделе «Тело».</item>
+        <item quantity="many">Добавлено %d моделей. Выберите их в меню 3D-вида, в разделе «Тело».</item>
+        <item quantity="other">Добавлено %d модели. Выберите их в меню 3D-вида, в разделе «Тело».</item>
+    </plurals>
+    <string name="saipen_3d_models_refused">Не добавлены (только файлы .glb до 150 МБ): %1$s</string>
 </resources>
