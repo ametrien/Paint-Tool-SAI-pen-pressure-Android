@@ -1781,15 +1781,14 @@
                                 android:orientation="vertical">
                             <!-- one way to a text for the author: What's wrong? first; a pen, keyboard
                                  or controller goes through the device check (DeviceTestDialog) -->
-                            <View style="@style/SaiPenDivider" />
                             <!-- what's wrong, one row each (ProblemKind), filled by the launcher:
                                  a page to pick from instead of a pop-up (owner, 2026-12-17) -->
-                            <LinearLayout android:id="@+id/SaiPenReport" style="@style/SaiPenRowText"
-                                android:layout_width="match_parent" android:layout_weight="0"
-                                android:paddingTop="10dp" android:paddingBottom="4dp">
-                                <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_report" />
-                                <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_report_sub" />
-                            </LinearLayout>
+                            <!-- a plain grey line, not a row: it looked like a button (owner, 2026-12-17) -->
+                            <TextView android:id="@+id/SaiPenReport" style="@style/SaiPenNote"
+                                android:layout_width="match_parent"
+                                android:layout_marginTop="0dp"
+                                android:paddingBottom="8dp"
+                                android:text="@string/saipen_report_sub" />
                             <LinearLayout android:id="@+id/SaiPenReportKinds"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
