@@ -482,12 +482,14 @@ public final class FloatingKeys {
                 g.held.releaseAll();
                 g.view.setVisibility(View.GONE);
             }
-            /* the processor meter goes and comes with them */
+            /* the processor meter and the Ref button go and come with them */
             CpuMeter.setHidden(true);
+            ReferencePanel.setOwnHidden(true);
         };
         final Runnable unhide = () -> {
             shown[0] = true;
             CpuMeter.setHidden(false);
+            ReferencePanel.setOwnHidden(false);
             if (hasKeys) {
                 panel.setVisibility(View.VISIBLE);
                 panel.post(keepInside);
@@ -514,6 +516,8 @@ public final class FloatingKeys {
             else unhide.run();
         };
         toggle = flip;
+        /* the Ref button hidden with the keys from the start */
+        ReferencePanel.setOwnHidden(!shown[0]);
         hiddenForClosing = false;
         hideClosing = () -> {
             if (!shown[0]) return;
@@ -609,7 +613,7 @@ public final class FloatingKeys {
             @Override public void onViewAttachedToWindow(View v) {}
             @Override public void onViewDetachedFromWindow(View v) {
                 held.releaseAll();
-                if (toggle == flip) toggle = null;
+                if (toggle == flip) { toggle = null; ReferencePanel.setOwnHidden(false); }
                 hideClosing = null;
                 showClosing = null;
                 if (repaint == paintAll) repaint = null;

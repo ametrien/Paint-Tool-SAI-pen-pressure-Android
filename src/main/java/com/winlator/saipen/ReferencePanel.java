@@ -246,6 +246,16 @@ public final class ReferencePanel {
     }
 
     /** SAI is closing (SaiSession's closing cover): the window goes at once. */
+    /* hidden with the on-screen keys (their three-finger hold or other
+     * gesture): the Ref button follows the same rule (owner, 2026-12-17) */
+    private static boolean ownHidden;
+
+    /** The keys were hidden or shown by their gesture: the Ref button too. */
+    public static void setOwnHidden(boolean hidden) {
+        ownHidden = hidden;
+        if (ownButton != null) ownButton.setVisibility(hidden ? View.GONE : View.VISIBLE);
+    }
+
     public static void hideForClosing() {
         hiddenForClosing = isShown();
         if (hiddenForClosing && panel != null) panel.setVisibility(View.GONE);
@@ -254,7 +264,7 @@ public final class ReferencePanel {
 
     /** SAI did not close after all: the window back if it was up. */
     public static void showAfterClosing() {
-        if (ownButton != null) ownButton.setVisibility(View.VISIBLE);
+        if (ownButton != null && !ownHidden) ownButton.setVisibility(View.VISIBLE);
         if (!hiddenForClosing) return;
         hiddenForClosing = false;
         show();
@@ -1099,6 +1109,7 @@ public final class ReferencePanel {
         paintOwn();
         b.setOnTouchListener(ownDragger(a, b, prefs));
         root.addView(b, new FrameLayout.LayoutParams((int) (64 * dp), (int) (FloatingKeys.KBD_HEIGHT * dp), Gravity.TOP | Gravity.START));
+        if (ownHidden) b.setVisibility(View.GONE);
         /* the keys' colour or see-through changed over SAI: painted again */
         if (colorWatch == null) {
             colorWatch = (p, key) -> {
