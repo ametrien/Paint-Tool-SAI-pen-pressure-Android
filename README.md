@@ -114,7 +114,7 @@ Five steps to draw in SAI:
    those are source code, not the app.
 2. **Download SAI Ver.2 from SYSTEMAX:** <https://www.systemax.jp/en/sai/devdept.html>.
    - Take the **64bit** version (its file name ends in `64bit-en.zip`).
-   - Use a **2026 build**: **Alpha.2026.12.06**, **Alpha.2026.12.01**, **Alpha.2026.10.19** and **Preview.2026.07.02b** are tested and work.
+   - Use a **2026 build**: **Alpha.2026.12.16**, **Alpha.2026.12.06**, **Alpha.2026.12.01**, **Alpha.2026.10.19** and **Preview.2026.07.02b** are tested and work.
      Older builds draw without pressure (see [SAI versions](#sai-versions)).
    - Leave the zip in Downloads: Pen finds it and unpacks it.
 
@@ -1744,6 +1744,7 @@ Use the **64bit** SAI.
 
 | SAI Ver.2 (64bit) build | Result | Tested on |
 |---|---|---|
+| Alpha.2026.12.16 | works (Pen 0.7.1) | Galaxy S24 Ultra |
 | Alpha.2026.12.06 | works | Galaxy Tab S10+ (by a user) |
 | Alpha.2026.12.01 | works, the pen draws with pressure ([screenshot](docs/images/sai-alpha-2026-12-01.jpg), [drawing, 6 s](docs/images/sai-alpha-2026-12-01-drawing.webp)) | Galaxy Tab S6 Lite (Pen 0.6.4) |
 | Alpha.2026.11.20 | works, also in Japanese (Pen 0.4.33) | a device set to Japanese (by a user) |

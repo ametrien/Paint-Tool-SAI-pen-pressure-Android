@@ -82,7 +82,7 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
    `sources.tar` 和 GitHub 的 “Source code” 文件不需要：那是源代码，不是应用。
 2. **从 SYSTEMAX 官网下载 SAI Ver.2：** <https://www.systemax.jp/en/sai/devdept.html>。
    - 选择 **64bit** 版本（文件名以 `64bit-en.zip` 结尾）。
-   - 请使用 **2026 年的版本**：**Alpha.2026.12.06**、**Alpha.2026.12.01**、**Alpha.2026.10.19** 和 **Preview.2026.07.02b** 已测试可用。
+   - 请使用 **2026 年的版本**：**Alpha.2026.12.16**、**Alpha.2026.12.06**、**Alpha.2026.12.01**、**Alpha.2026.10.19** 和 **Preview.2026.07.02b** 已测试可用。
      更早的版本没有压感（见 [SAI 版本](#sai-版本)）。
    - zip 文件留在“下载”文件夹中即可：Pen 会自动找到并解压。
 
@@ -1584,6 +1584,7 @@ SAI 的标题栏会显示您用的是哪个版本，例如 *PaintTool SAI Ver.2 
 
 | SAI Ver.2 (64bit) 版本 | 结果 | 测试设备 |
 |---|---|---|
+| Alpha.2026.12.16 | 能用（Pen 0.7.1） | Galaxy S24 Ultra |
 | Alpha.2026.12.06 | 能用 | Galaxy Tab S10+（用户测试） |
 | Alpha.2026.12.01 | 能用，笔能带笔压绘画（[截图](docs/images/sai-alpha-2026-12-01.jpg)，[绘画过程，6 秒](docs/images/sai-alpha-2026-12-01-drawing.webp)） | Galaxy Tab S6 Lite（Pen 0.6.4） |
 | Alpha.2026.11.20 | 能用，日语版也可以（Pen 0.4.33） | 一台设为日语的设备（用户测试） |
