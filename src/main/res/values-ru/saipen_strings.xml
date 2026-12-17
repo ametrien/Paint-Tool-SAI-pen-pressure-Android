@@ -788,7 +788,7 @@
     <!-- Помощь -->
     <string name="saipen_tile_help">Помощь</string>
     <string name="saipen_section_help">Что-то не работает?</string>
-    <string name="saipen_report_sub">Перо, клавиатура или контроллер работают не так, SAI падает или зависает: один текст, чтобы прислать мне</string>
+    <string name="saipen_report_sub">Выберите, что не так: для каждого случая свой отчёт, который можно мне отправить</string>
     <string name="saipen_cheat_sub">Короткая подсказка с первого запуска</string>
     <!-- 3D-позы -->
     <string name="saipen_tile_3d">3D-позы</string>
@@ -825,4 +825,22 @@
     <string name="saipen_report_what">Что не так?</string>
     <string name="saipen_report_choice_device">Перо, клавиатура или контроллер работают в SAI не так (сначала короткая проверка)</string>
     <string name="saipen_report_choice_other">Другое: SAI падает, не запускается, зависает или тормозит</string>
+    <string name="saipen_problem_pen">Перо рисует не так</string>
+    <string name="saipen_problem_pen_sub">Нет нажима, линии не там, или перо ничего не делает (сначала короткая проверка)</string>
+    <string name="saipen_problem_keys">Клавиатура или контроллер</string>
+    <string name="saipen_problem_keys_sub">Клавиши или кнопки в SAI ничего не делают или делают не то (сначала короткая проверка)</string>
+    <string name="saipen_problem_not_reacting">SAI не реагирует на нажатия</string>
+    <string name="saipen_problem_not_reacting_sub">SAI открыт, но не отвечает на перо и касания</string>
+    <string name="saipen_problem_crash">SAI вылетает или закрывается</string>
+    <string name="saipen_problem_crash_sub">SAI или Pen закрывается сам или показывает ошибку</string>
+    <string name="saipen_problem_wont_start">SAI не запускается</string>
+    <string name="saipen_problem_wont_start_sub">«Запустить SAI» ничего не делает, или SAI остаётся чёрным или застревает при запуске</string>
+    <string name="saipen_problem_slow">Медленно или лагает</string>
+    <string name="saipen_problem_slow_sub">Линии появляются с опозданием, зум или перемещение холста медленные</string>
+    <string name="saipen_problem_other">Что-то другое</string>
+    <string name="saipen_problem_other_sub">Всё, чего нет выше, или идея</string>
+    <string name="saipen_problem_tip_not_reacting">Сначала попробуйте: задержите четыре пальца на экране, откройте вкладку «Окна» и нажмите «Собрать окна SAI». Ещё SAI может проснуться, если несколько раз нажать Tab на экранных клавишах. Не помогло? Отправьте этот отчёт.</string>
+    <string name="saipen_problem_tip_slow">Сначала попробуйте: на странице «Скорость» есть настройки для этого, а на некоторых планшетах помогает закрыть другие приложения. Всё ещё медленно? Отправьте этот отчёт: в нём видно, как быстро рисовал SAI.</string>
+    <string name="saipen_report_words_hint">Что случилось, своими словами (не обязательно)</string>
+    <string name="saipen_report_share">Поделиться</string>
 </resources>

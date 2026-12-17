@@ -693,7 +693,7 @@
     <!-- 帮助 -->
     <string name="saipen_tile_help">帮助</string>
     <string name="saipen_section_help">遇到问题？</string>
-    <string name="saipen_report_sub">笔、键盘或手柄不能正常使用，SAI 崩溃或卡住：得到一段要发给我的文字</string>
+    <string name="saipen_report_sub">选择遇到的问题：每种问题都有对应的报告可以发给我</string>
     <string name="saipen_cheat_sub">首次启动时的简短指南</string>
     <!-- 3D 姿势 -->
     <string name="saipen_tile_3d">3D 姿势</string>
@@ -724,4 +724,22 @@
     <string name="saipen_report_what">出了什么问题？</string>
     <string name="saipen_report_choice_device">我的笔、键盘或手柄在 SAI 中不能正常使用（先做一个简短检查）</string>
     <string name="saipen_report_choice_other">其他：SAI 崩溃、无法启动、卡住或很慢</string>
+    <string name="saipen_problem_pen">笔画不对</string>
+    <string name="saipen_problem_pen_sub">没有压感、线画在别处，或笔没有反应（先做一个简短检查）</string>
+    <string name="saipen_problem_keys">键盘或手柄</string>
+    <string name="saipen_problem_keys_sub">在 SAI 里按键或按钮没反应，或者效果不对（先做一个简短检查）</string>
+    <string name="saipen_problem_not_reacting">SAI 对点按没有反应</string>
+    <string name="saipen_problem_not_reacting_sub">SAI 已打开，但不响应笔和点按</string>
+    <string name="saipen_problem_crash">SAI 崩溃或自己关闭</string>
+    <string name="saipen_problem_crash_sub">SAI 或 Pen 自己关闭，或显示错误</string>
+    <string name="saipen_problem_wont_start">SAI 无法启动</string>
+    <string name="saipen_problem_wont_start_sub">点“启动 SAI”没反应，或 SAI 一直黑屏、启动时卡住</string>
+    <string name="saipen_problem_slow">慢或卡顿</string>
+    <string name="saipen_problem_slow_sub">线条出来得晚，缩放或移动画布很慢</string>
+    <string name="saipen_problem_other">其他问题</string>
+    <string name="saipen_problem_other_sub">上面没有的问题，或者建议</string>
+    <string name="saipen_problem_tip_not_reacting">请先试试：四指按住屏幕，打开“窗口”标签，点“收拢 SAI 的窗口”。在屏幕按键上点几下 Tab 也可能让 SAI 恢复反应。还是不行？请发送这份报告。</string>
+    <string name="saipen_problem_tip_slow">请先试试：“速度”页面里有相关设置，有些平板关掉其他应用会更快。还是很慢？请发送这份报告：里面有 SAI 的绘画速度。</string>
+    <string name="saipen_report_words_hint">发生了什么，用你自己的话说（可不填）</string>
+    <string name="saipen_report_share">分享</string>
 </resources>

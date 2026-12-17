@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- one kind of problem on the Help page (ProblemKind): a divider, then the row -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+    <View style="@style/SaiPenDivider" />
+    <LinearLayout android:id="@+id/SaiPenProblemRow" style="@style/SaiPenActionRow">
+        <LinearLayout style="@style/SaiPenRowText">
+            <TextView android:id="@+id/SaiPenProblemTitle" style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" />
+            <TextView android:id="@+id/SaiPenProblemSub" style="@style/SaiPenRowSub" />
+        </LinearLayout>
+        <TextView style="@style/SaiPenArrow" />
+    </LinearLayout>
+</LinearLayout>

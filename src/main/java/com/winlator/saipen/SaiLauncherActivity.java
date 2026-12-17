@@ -354,7 +354,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             .setPositiveButton(android.R.string.ok, null).show());
         findViewById(R.id.SaiPenCheatSheet).setOnClickListener(v -> CheatSheetDialog.show(this, prefs));
         /* one way to a text for the author (owner, 2026-12-17): What's wrong? first */
-        findViewById(R.id.SaiPenReport).setOnClickListener(v -> showReport());
+        fillProblemKinds();
         findViewById(R.id.SaiPenSettings).setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)));
 
         TextView tvVersion = findViewById(R.id.SaiPenVersion);
@@ -865,17 +865,51 @@ public class SaiLauncherActivity extends AppCompatActivity {
     /** Report a problem: a pen, keyboard or controller goes through the device
      *  check first (its text with the report under it); anything else gets
      *  the report right away. */
-    private void showReport() {
-        CharSequence[] choices = {getString(R.string.saipen_report_choice_device), getString(R.string.saipen_report_choice_other)};
-        new AlertDialog.Builder(this, DIALOG_THEME).setTitle(R.string.saipen_report_what)
-            .setItems(choices, (d, which) -> {
-                if (which == 0) showDeviceTest();
-                else showBugReport();
-            })
-            .setNegativeButton(android.R.string.cancel, null).show();
+    /** Help lists what can be wrong, one row each (ProblemKind): a page to
+     *  pick from, not a pop-up (owner, 2026-12-17). */
+    private void fillProblemKinds() {
+        LinearLayout box = findViewById(R.id.SaiPenReportKinds);
+        if (box == null) return;
+        box.removeAllViews();
+        for (ProblemKind k : ProblemKind.values()) {
+            View row = getLayoutInflater().inflate(R.layout.saipen_problem_row, box, false);
+            ((TextView) row.findViewById(R.id.SaiPenProblemTitle)).setText(problemTitle(k));
+            ((TextView) row.findViewById(R.id.SaiPenProblemSub)).setText(problemSub(k));
+            row.findViewById(R.id.SaiPenProblemRow).setOnClickListener(v -> report(k));
+            box.addView(row);
+        }
     }
 
-    private void showDeviceTest() {
+    private static int problemTitle(ProblemKind k) {
+        switch (k) {
+            case PEN: return R.string.saipen_problem_pen;
+            case KEYS: return R.string.saipen_problem_keys;
+            case NOT_REACTING: return R.string.saipen_problem_not_reacting;
+            case CRASH: return R.string.saipen_problem_crash;
+            case WONT_START: return R.string.saipen_problem_wont_start;
+            case SLOW: return R.string.saipen_problem_slow;
+            default: return R.string.saipen_problem_other;
+        }
+    }
+
+    private static int problemSub(ProblemKind k) {
+        switch (k) {
+            case PEN: return R.string.saipen_problem_pen_sub;
+            case KEYS: return R.string.saipen_problem_keys_sub;
+            case NOT_REACTING: return R.string.saipen_problem_not_reacting_sub;
+            case CRASH: return R.string.saipen_problem_crash_sub;
+            case WONT_START: return R.string.saipen_problem_wont_start_sub;
+            case SLOW: return R.string.saipen_problem_slow_sub;
+            default: return R.string.saipen_problem_other_sub;
+        }
+    }
+
+    private void report(ProblemKind k) {
+        if (k.deviceCheck) showDeviceTest(k);
+        else showKindReport(k);
+    }
+
+    private void showDeviceTest(ProblemKind k) {
         java.util.List<String> header = new java.util.ArrayList<>();
         String versionName = "?";
         try {
@@ -885,31 +919,76 @@ public class SaiLauncherActivity extends AppCompatActivity {
         header.add("Pen " + versionName + " (" + SaiEndedNotice.versionCode(this) + ")");
         header.add("Device: " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL);
         header.add("Android " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")");
-        new DeviceTestDialog(this, header).withReport(bugReportText()).show();
+        new DeviceTestDialog(this, header).withReport(k.head("") + bugReportText()).show();
     }
 
-    /** The report, to read before copying it: nothing is sent anywhere. */
+    /** After SAI ended by itself (SaiEndedNotice): the crash report. */
     private void showBugReport() {
-        String text = bugReportText();
+        showKindReport(ProblemKind.CRASH);
+    }
+
+    /** One kind's report: a tip to try first for some, their own words, the
+     *  report to read; Copy or Share. Nothing is sent by itself. */
+    private void showKindReport(ProblemKind k) {
+        final String body = bugReportText();
         float dp = getResources().getDisplayMetrics().density;
-        TextView view = new TextView(this);
-        view.setText(text);
+        int pad = (int) (20 * dp);
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(pad, (int) (4 * dp), pad, 0);
+        int tip = k == ProblemKind.NOT_REACTING ? R.string.saipen_problem_tip_not_reacting
+            : k == ProblemKind.SLOW ? R.string.saipen_problem_tip_slow : 0;
         // The screen's theme is dark (white text) but this dialog is light.
+        if (tip != 0) {
+            TextView t = new TextView(this);
+            t.setText(tip);
+            t.setTextColor(0xFF1D1F23);
+            t.setTextSize(14);
+            t.setPadding(0, 0, 0, (int) (10 * dp));
+            box.addView(t);
+        }
+        android.widget.EditText words = new android.widget.EditText(this);
+        words.setHint(R.string.saipen_report_words_hint);
+        words.setTextColor(0xFF1D1F23);
+        words.setHintTextColor(0x991D1F23);
+        words.setMinLines(2);
+        words.setMaxLines(5);
+        words.setInputType(android.text.InputType.TYPE_CLASS_TEXT | android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
+            | android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
+        box.addView(words);
+        TextView intro = new TextView(this);
+        intro.setText(R.string.saipen_report_intro);
+        intro.setTextColor(0xB31D1F23);
+        intro.setTextSize(13);
+        intro.setPadding(0, (int) (10 * dp), 0, (int) (6 * dp));
+        box.addView(intro);
+        TextView view = new TextView(this);
+        view.setText(body);
         view.setTextColor(0xFF1D1F23);
         view.setTextIsSelectable(true);
         view.setTypeface(android.graphics.Typeface.MONOSPACE);
         view.setTextSize(12);
-        view.setPadding((int) (20 * dp), (int) (8 * dp), (int) (20 * dp), (int) (8 * dp));
         android.widget.ScrollView scroll = new android.widget.ScrollView(this);
         scroll.addView(view);
+        box.addView(scroll, new LinearLayout.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, (int) (220 * dp)));
+        android.widget.ScrollView outer = new android.widget.ScrollView(this);
+        outer.addView(box);
         new AlertDialog.Builder(this, DIALOG_THEME)
-            .setTitle(R.string.saipen_report)
-            .setMessage(R.string.saipen_report_intro)
-            .setView(scroll)
+            .setTitle(problemTitle(k))
+            .setView(outer)
             .setPositiveButton(R.string.saipen_report_copy, (d, w) -> {
+                String text = k.head(words.getText().toString()) + body;
                 android.content.ClipboardManager cb = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                 if (cb != null) cb.setPrimaryClip(android.content.ClipData.newPlainText("Pen", text));
                 android.widget.Toast.makeText(this, R.string.saipen_report_copied, android.widget.Toast.LENGTH_LONG).show();
+            })
+            .setNeutralButton(R.string.saipen_report_share, (d, w) -> {
+                String text = k.head(words.getText().toString()) + body;
+                Intent send = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text);
+                try {
+                    startActivity(Intent.createChooser(send, getString(R.string.saipen_report)));
+                } catch (Exception ignored) {
+                }
             })
             .setNegativeButton(android.R.string.cancel, null)
             .show();

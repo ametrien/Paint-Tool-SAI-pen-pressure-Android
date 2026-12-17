@@ -689,7 +689,7 @@
     <!-- ヘルプ -->
     <string name="saipen_tile_help">ヘルプ</string>
     <string name="saipen_section_help">うまく動かないときは</string>
-    <string name="saipen_report_sub">ペン、キーボード、コントローラーがうまく動かない、SAI が落ちる・固まる：送ってほしいテキストを 1 つにまとめます</string>
+    <string name="saipen_report_sub">困っていることを選ぶと、それぞれに合ったレポートを作れます</string>
     <string name="saipen_cheat_sub">最初の起動時に出る短いガイド</string>
     <!-- 3Dポーズ -->
     <string name="saipen_tile_3d">3Dポーズ</string>
@@ -720,4 +720,22 @@
     <string name="saipen_report_what">どうしましたか？</string>
     <string name="saipen_report_choice_device">ペン、キーボード、コントローラーが SAI でうまく動かない（先に短いチェック）</string>
     <string name="saipen_report_choice_other">その他：SAI が落ちる、起動しない、固まる、遅い</string>
+    <string name="saipen_problem_pen">ペンでうまく描けない</string>
+    <string name="saipen_problem_pen_sub">筆圧がない、違う場所に線が出る、ペンが反応しない（先に簡単なチェック）</string>
+    <string name="saipen_problem_keys">キーボード・コントローラー</string>
+    <string name="saipen_problem_keys_sub">SAI でキーやボタンが効かない、または違う動きをする（先に簡単なチェック）</string>
+    <string name="saipen_problem_not_reacting">SAI がタップに反応しない</string>
+    <string name="saipen_problem_not_reacting_sub">SAI は開いているが、ペンやタップを受け付けない</string>
+    <string name="saipen_problem_crash">SAI が落ちる・閉じる</string>
+    <string name="saipen_problem_crash_sub">SAI や Pen が勝手に閉じる、またはエラーが出る</string>
+    <string name="saipen_problem_wont_start">SAI が起動しない</string>
+    <string name="saipen_problem_wont_start_sub">「SAI を起動」で何も起きない、黒い画面のまま、または起動中に止まる</string>
+    <string name="saipen_problem_slow">遅い・ラグがある</string>
+    <string name="saipen_problem_slow_sub">線が遅れて出る、ズームやキャンバスの移動が重い</string>
+    <string name="saipen_problem_other">その他</string>
+    <string name="saipen_problem_other_sub">上にないこと、またはアイデア</string>
+    <string name="saipen_problem_tip_not_reacting">まず試してください：画面を4本指で長押しして「ウィンドウ」タブを開き、「SAI のウィンドウを集める」をタップ。画面上のキーで Tab を何回か押すと SAI が反応するようになることもあります。それでもだめなら、このレポートを送ってください。</string>
+    <string name="saipen_problem_tip_slow">まず試してください：「速度」ページに設定があります。ほかのアプリを閉じると速くなるタブレットもあります。それでも遅ければ、このレポートを送ってください（SAI の描画速度が入っています）。</string>
+    <string name="saipen_report_words_hint">何が起きたか（任意）</string>
+    <string name="saipen_report_share">共有</string>
 </resources>

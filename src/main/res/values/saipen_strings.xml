@@ -730,7 +730,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <!-- Help (owner, 2026-12-17): Test a device, Report a problem, the cheat sheet -->
     <string name="saipen_tile_help">Help</string>
     <string name="saipen_section_help">Something not working?</string>
-    <string name="saipen_report_sub">Pen, keyboard or controller not working right, SAI crashing or freezing: get one text to send me</string>
+    <string name="saipen_report_sub">Pick what\'s wrong: each one gets its own report to send me</string>
     <string name="saipen_cheat_sub">The short guide from the first start</string>
     <!-- 3D poses (owner, 2026-12-17): the 3D body on Pen's own screen, My poses, own models -->
     <string name="saipen_tile_3d">3D poses</string>
@@ -763,4 +763,22 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_report_what">What\'s wrong?</string>
     <string name="saipen_report_choice_device">My pen, keyboard or controller doesn\'t work right in SAI (a short check first)</string>
     <string name="saipen_report_choice_other">Something else: SAI crashes, won\'t start, freezes or is slow</string>
+    <string name="saipen_problem_pen">My pen doesn\'t draw right</string>
+    <string name="saipen_problem_pen_sub">No pressure, lines in the wrong place, or the pen does nothing (a short check first)</string>
+    <string name="saipen_problem_keys">Keyboard or controller</string>
+    <string name="saipen_problem_keys_sub">Keys or buttons do nothing in SAI, or the wrong thing (a short check first)</string>
+    <string name="saipen_problem_not_reacting">SAI doesn\'t react to taps</string>
+    <string name="saipen_problem_not_reacting_sub">SAI is open but ignores the pen and taps</string>
+    <string name="saipen_problem_crash">SAI crashes or closes</string>
+    <string name="saipen_problem_crash_sub">SAI or Pen closes by itself, or shows an error</string>
+    <string name="saipen_problem_wont_start">SAI won\'t start</string>
+    <string name="saipen_problem_wont_start_sub">Start SAI does nothing, or SAI stays black or stops while starting</string>
+    <string name="saipen_problem_slow">Slow or laggy</string>
+    <string name="saipen_problem_slow_sub">Lines come late, zooming or moving the canvas is slow</string>
+    <string name="saipen_problem_other">Something else</string>
+    <string name="saipen_problem_other_sub">Anything not above, or an idea</string>
+    <string name="saipen_problem_tip_not_reacting">Try first: hold four fingers on the screen, open the Windows tab and tap Gather SAI\'s windows. Tapping Tab a few times on the on-screen keys can wake SAI too. Still nothing? Send this report.</string>
+    <string name="saipen_problem_tip_slow">Try first: the Speed page has settings for this, and closing other apps helps on some tablets. Still slow? Send this report: it shows how fast SAI drew.</string>
+    <string name="saipen_report_words_hint">What happened, in your own words (optional)</string>
+    <string name="saipen_report_share">Share</string>
 </resources>

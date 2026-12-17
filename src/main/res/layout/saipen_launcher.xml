@@ -1782,13 +1782,18 @@
                             <!-- one way to a text for the author: What's wrong? first; a pen, keyboard
                                  or controller goes through the device check (DeviceTestDialog) -->
                             <View style="@style/SaiPenDivider" />
-                            <LinearLayout android:id="@+id/SaiPenReport" style="@style/SaiPenActionRow">
-                                <LinearLayout style="@style/SaiPenRowText">
-                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_report" />
-                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_report_sub" />
-                                </LinearLayout>
-                                <TextView style="@style/SaiPenArrow" />
+                            <!-- what's wrong, one row each (ProblemKind), filled by the launcher:
+                                 a page to pick from instead of a pop-up (owner, 2026-12-17) -->
+                            <LinearLayout android:id="@+id/SaiPenReport" style="@style/SaiPenRowText"
+                                android:layout_width="match_parent" android:layout_weight="0"
+                                android:paddingTop="10dp" android:paddingBottom="4dp">
+                                <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_report" />
+                                <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_report_sub" />
                             </LinearLayout>
+                            <LinearLayout android:id="@+id/SaiPenReportKinds"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical" />
                             <!-- the cheat sheet again (CheatSheetDialog): it opens by itself only the first time -->
                             <View style="@style/SaiPenDivider" />
                             <LinearLayout android:id="@+id/SaiPenCheatSheet" style="@style/SaiPenActionRow">
