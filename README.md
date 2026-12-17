@@ -1219,6 +1219,12 @@ once the Text tool is picked, and at every start while it stays picked. SAI keep
 lists them. Only TrueType fonts: most `.otf` files are CFF fonts, which SAI can't always read,
 so Pen leaves them out. Take a file out of the folder and it's gone from SAI at the next start.
 
+> **Have an `.otf` font?** Put it in the folder anyway: some `.otf` files are TrueType inside and
+> work as they are. If it doesn't show up in the Text tool, convert it to `.ttf` on a computer,
+> for example with the free [FontForge](https://fontforge.org): **File → Open** the `.otf`, then
+> **File → Generate Fonts…**, pick **TrueType** and save. Check first that the font's licence
+> allows converting it.
+
 Tested by a user on a device set to Japanese: SAI opened in Japanese and
 [everything showed correctly](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/). Thank you!
 

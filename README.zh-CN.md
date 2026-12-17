@@ -1079,6 +1079,11 @@ Alpha.2026.11.20 时，一旦选中 Text 工具，SAI 还可能在右下角显�
 只支持 TrueType 字体：大多数 `.otf` 文件是 CFF 字体，SAI 不一定能读取，所以 Pen 不会加入它们。
 把文件从文件夹中移走后，下次启动时它也会从 SAI 中消失。
 
+> **只有 `.otf` 字体？** 先直接放进文件夹试试：有些 `.otf` 文件内部是 TrueType，可以直接使用。
+> 如果它没有出现在 Text 工具中，请在电脑上把它转换为 `.ttf`，例如用免费的
+> [FontForge](https://fontforge.org)：**File → Open** 打开 `.otf`，然后 **File → Generate Fonts…**，
+> 选择 **TrueType** 并保存。转换前请先确认字体的许可证允许这样做。
+
 一位用户在设为日语的设备上测试过：SAI 以日文打开，并且
 [一切都显示正常](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/)。谢谢！
 

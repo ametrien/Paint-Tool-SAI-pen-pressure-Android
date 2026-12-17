@@ -1147,6 +1147,11 @@ Alpha.2026.11.20 では、テキストツールを選ぶと、右下に「An exc
 TrueType フォントのみです。`.otf` の多くは CFF フォントで、SAI が読めないことがあるため、Pen は入れません。
 フォルダからファイルを消すと、次の起動で SAI からも消えます。
 
+> **`.otf` のフォントしかないときは？** まずはそのままフォルダに入れてみてください。中身が TrueType の `.otf` もあり、
+> その場合はそのまま使えます。テキストツールに出てこないときは、パソコンで `.ttf` に変換します。たとえば無料の
+> [FontForge](https://fontforge.org) で、**File → Open** で `.otf` を開き、**File → Generate Fonts…** で
+> **TrueType** を選んで保存します。変換してよいか、先にフォントのライセンスを確認してください。
+
 日本語に設定された端末で、ユーザーの方がテストしてくれました：SAI が日本語で開き、
 [すべて正しく表示されました](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/)。ありがとうございます！
 
