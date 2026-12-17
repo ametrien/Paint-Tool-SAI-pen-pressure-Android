@@ -1779,16 +1779,8 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="8dp"
                                 android:orientation="vertical">
-                            <!-- what an unsupported pen, tablet, keyboard or controller sends (DeviceTestDialog) -->
-                            <View style="@style/SaiPenDivider" />
-                            <LinearLayout android:id="@+id/SaiPenDeviceTest" style="@style/SaiPenActionRow">
-                                <LinearLayout style="@style/SaiPenRowText">
-                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_devtest" />
-                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_devtest_sub" />
-                                </LinearLayout>
-                                <TextView style="@style/SaiPenArrow" />
-                            </LinearLayout>
-                            <!-- what to send with a bug report (BugReport) -->
+                            <!-- one way to a text for the author: What's wrong? first; a pen, keyboard
+                                 or controller goes through the device check (DeviceTestDialog) -->
                             <View style="@style/SaiPenDivider" />
                             <LinearLayout android:id="@+id/SaiPenReport" style="@style/SaiPenActionRow">
                                 <LinearLayout style="@style/SaiPenRowText">
