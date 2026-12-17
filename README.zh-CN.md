@@ -28,13 +28,6 @@
 Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，但它并不完美。它仍在开发中（测试版，所以版本号以 0 开头）：
 可能会有延迟、bug 和不够完善的地方，不同版本之间也可能有变化。这是一个人利用业余时间做的爱好项目，而不是成熟的产品。
 
-> [!TIP]
-> 🍵 **软件工程师，也画画。** 如果您想支持 Pen，欢迎在 Ko-fi 上
-> **[请我喝杯抹茶](https://ko-fi.com/ametrien)**！它是免费的，由一个人利用业余时间制作，
-> 每一杯抹茶都是很大的鼓励。
->
-> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
-
 > [!IMPORTANT]
 > **Pen 是为带 S Pen 的三星平板和手机开发的**，因为我只能在这些设备上测试。**以下不在项目范围内：**
 >
@@ -44,6 +37,8 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
 > - Intel 或 AMD（x86）处理器上的 Android，例如装了 Android-x86 或 Googlebook OS 的电脑，或电脑上的安卓模拟器。目前不支持 x86：以后也许会支持，也许不会。如今几乎所有安卓设备都是 ARM 处理器。
 >
 > Pen 没有为这些开发或测试，它们很可能无法正常使用。其他安卓设备不一定能用：我不做测试，也不能保证修复那里出现的问题，使用风险请自负。
+>
+> **仍然欢迎来自任何设备的 bug 报告！** 我会尽量在业余时间查看，但手上没有这台设备，我不能保证一定能回复您或修好问题。我仍然会修能修的，但我的精力有限，可能需要带着日志来回沟通很多次。如果您能接受，欢迎提交 bug 报告（见[报告问题](#报告问题)）。
 >
 > 我收到了很多针对其他设备和配置的功能请求，但它们**不在项目范围内**，所以我只能拒绝。Pen 是一个人做的业余项目，为的是在我自己的三星设备上画画。我的时间有限，手上也没有大家的设备和配置，所以没办法测试它在上面能不能用、用起来怎么样。
 > 欢迎您自己 fork 一份，按您的配置修改（见[使用这些代码？如何署名](#使用这些代码如何署名)）。
@@ -87,7 +82,7 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
    `sources.tar` 和 GitHub 的 “Source code” 文件不需要：那是源代码，不是应用。
 2. **从 SYSTEMAX 官网下载 SAI Ver.2：** <https://www.systemax.jp/en/sai/devdept.html>。
    - 选择 **64bit** 版本（文件名以 `64bit-en.zip` 结尾）。
-   - 请使用 **2026 年的版本**：**Alpha.2026.12.06**、**Alpha.2026.12.01**、**Alpha.2026.10.19** 和 **Preview.2026.07.02b** 已测试可用。
+   - 请使用 **2026 年的版本**：**Alpha.2026.12.16**、**Alpha.2026.12.06**、**Alpha.2026.12.01**、**Alpha.2026.10.19** 和 **Preview.2026.07.02b** 已测试可用。
      更早的版本没有压感（见 [SAI 版本](#sai-版本)）。
    - zip 文件留在“下载”文件夹中即可：Pen 会自动找到并解压。
 
@@ -724,7 +719,7 @@ Android 会挤压 SAI，它就会时不时卡一下。4 GB 能用但会卡顿，
 |---|---|---|---|
 | **很好** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 及更新，Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓，Galaxy S25 Ultra ✓ (?)，Galaxy Tab S9 / S9+ / S9 Ultra ✓（不是 FE），Galaxy Tab S10+ ✓ / S10 Ultra，Galaxy Tab S11 ✓，Lenovo Legion Tab Gen 3 ✓，OnePlus Pad 2 | S26 Ultra：一切都很快 |
 | **不错，重笔刷有一点延迟** | Snapdragon 8 Gen 1，8s Gen 3，870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓，Xiaomi Pad 7 Pro ✓，Xiaomi Pad 6 ✓，Wacom MovinkPad 14 ✓ | 能用，有轻微延迟 |
-| **中等，重笔刷会卡** | Exynos 1380 / 1580，Snapdragon 7 系列 | Galaxy Tab S9 FE / FE+ ✓，Galaxy Tab S10 FE / FE+ ✓，Xiaomi Pad 7（不是 Pro），Huawei MatePad 11.5 PaperMatte ✓ | 圆形笔刷没问题，带形状的笔刷快速画线时会卡 |
+| **中等，重笔刷会卡** | Exynos 1380 / 1580，Snapdragon 7 系列 | Galaxy Tab S9 FE / FE+ ✓，Galaxy Tab S10 Lite ✓, Galaxy Tab S10 FE / FE+ ✓，Xiaomi Pad 7（不是 Pro），Huawei MatePad 11.5 PaperMatte ✓ | 圆形笔刷没问题，带形状的笔刷快速画线时会卡 |
 | **慢** | Snapdragon 720G 及更慢，Exynos 9611，Helio，Unisoc | Galaxy Tab S6 Lite (2022) ✓，Galaxy Tab S6 Lite (2020) ✓（Exynos 9611，比 2022 款更慢），Ugee UT2 ✓ (Helio G99)，Galaxy Tab A 等入门平板 | 能用，但时不时会变慢，大画布和 4 GB 内存时更明显 |
 
 ✓ 表示有人在上面运行过 Pen。其他设备只是按处理器归类的。无论您用哪台设备，
@@ -796,7 +791,7 @@ Winlator 的一个设置会把笔从 SAI 那里拿走。取消勾选它：
 5. 点右下角蓝色的 **✓** 保存。
 6. 完全关闭 Pen（从最近使用的应用中划掉），然后重新打开。
 
-这样笔就能在 SAI 里带压感画画了（目前在 Galaxy S26 Ultra 和 Infinix Note 40 上可以）。
+这样笔就能在 SAI 里带压感画画了（目前在 Galaxy S26 Ultra 和 Infinix Note 40 上可以）。XP-Pen Magic Drawing Pad 用同样的设置也能解决：Android 把它的笔当作通过 USB 连接的数位板。
 
 **数位板可能不是和屏幕 1:1 对应的。** 在 Infinix 上，整个数位板对应整个
 屏幕。在 Galaxy S26 Ultra 上，只有数位板的一部分（大约五分之一）对应。这是手机上的
@@ -1130,7 +1125,7 @@ Pen 是基于 Winlator 制作的，Winlator 自己的一些设置还保留着。
 |---|---|
 | **Cursor Speed**、**Cursor Size**、**Color** | 鼠标光标的外观和移动方式 |
 | **Move Cursor to Touchpoint** | 手指会把光标移到自己下方（Pen 中默认开启） |
-| **Capture pointer on external mouse** | 用于连接到平板的鼠标。用 USB 连接 Wacom Intuos 或其他数位板时请取消勾选，否则它的笔在 SAI 里没有反应 |
+| **Capture pointer on external mouse** | 用于连接到平板的鼠标。用 USB 连接 Wacom Intuos 或其他数位板时，以及 XP-Pen Magic Drawing Pad，请取消勾选，否则笔在 SAI 里没有反应 |
 | **Enable Background Protection** | 切换应用时让 SAI 保持打开（新版本中默认开启） |
 | **Enable wakelock when the device is locked** | 屏幕关闭时让 SAI 继续运行 |
 | **Box64 Preset** | SAI 的 Windows 代码如何运行；除非有什么变慢或出错，否则保持原样 |
@@ -1538,13 +1533,13 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（慢速线条会抖动，原因是平板自带的笔，不是 SAI）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX（还没有关于笔的反馈）
-- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 Lite, Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
-- **XP-Pen:** Magic Note Pad, Magic Drawing Pad（在 SAI 里触控笔没有反应）
+- **XP-Pen:** Magic Note Pad, Magic Drawing Pad（改一项设置后可用）
 
-在这 29 个型号中（下表按厂商排序），SAI 能在 27 个上带笔压绘画。XP-Pen Magic Drawing Pad 上触控笔在 SAI 里暂时没有反应；NEC LAVIE Tab EX 的反馈说 SAI 能运行，但还没有提到笔。
+在这 30 个型号中（下表按厂商排序），SAI 能在 29 个上带笔压绘画，其中 XP-Pen Magic Drawing Pad 需要改一项设置。NEC LAVIE Tab EX 的反馈说 SAI 能运行，但还没有提到笔。
 
 **键盘：** Itbit（部分按键不灵：空格键没反应，Ctrl+Z / Ctrl+Y 有时要按几次才生效），搭配 Galaxy Tab S10 FE+。
 
@@ -1570,6 +1565,7 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 | Samsung Galaxy Tab S8, S Pen (Snapdragon 8 Gen 1) |  | 64bit Alpha | 能用，有非常轻微的延迟。32bit 的 SAI 在添加授权后崩溃了 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t14tbgwe9kx/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t1papotytqb/) |
 | Samsung Galaxy Tab S8 Ultra |  | Preview.2026.07.02b | 能用 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t33xaqqyj9e/) |
 | Samsung Galaxy S25 Ultra (?)（一部手机；很可能是 Ultra，即带 S Pen 的那款） |  | 2024 版，之后是最新版 | 能用。用 SAI 自己的 *save tool settings*（保存工具设置）按钮保存后，笔刷设置会保留。作品在 Documents/SAI Drawings 中找到。蓝牙键盘可用，快捷键也可以；透视工具需要 Ctrl，所以需要键盘。APK 无法直接在手机上安装，是通过电脑安装的 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sx40z5pvegy/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxoy0rei2o2/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxxynt6o4qr/) |
+| Samsung Galaxy Tab S10 Lite |  |  | 一开始很卡，改了几项设置（主要是设为高优先级）之后，运行得几乎完美 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u494mwx5e6d/) |
 | Samsung Galaxy Tab S10 FE+ |  |  | 运行很好。用 Itbit 键盘时空格键完全没反应，Ctrl+Z / Ctrl+Y 有时要按几次，或者把笔从屏幕上方移开才生效 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u3p2z9eh5hh/) |
 | Samsung Galaxy Tab S10+ |  | Alpha.2026.12.06 | 能用：用户在 SAI 2 里重画了自己 2011 年最早的数字绘画作品之一，线稿和上色分了很多图层（反馈里有截图） | [1](https://x.com/Kogameh/status/2130440476646080646), [2](https://x.com/Kogameh/status/2130723014442623126) |
 | Samsung Galaxy Tab S11, S Pen |  |  | 非常好用，感觉就像在电脑上用 SAI（用了最初 15 分钟之后）。 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tao3vw01ssg/) |
@@ -1579,7 +1575,7 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | 笔能带笔压绘画（2024.11.23 和 2019.08.12：没有笔压）。0.4.19 之前手掌有时会画出多余的线；0.4.19 加入了防误触开关。有一点延迟 | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 GB, 128 GB), Xiaomi Smart Pen 第 2 代 | 14 | Alpha.2026.10.19 | 笔能带笔压绘画，运行相当不错（测试得比 Pad 7 Pro 少） | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Redmi Pad 2, Redmi 笔 |  | Preview.2026.07.02b | 非常好用：在 SAI 2 里画的第一幅画，线稿和上色分了很多图层（反馈里有截图） | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
-| XP-Pen Magic Drawing Pad (2024) |  |  | 在 SAI 里触控笔没有反应。另有两位用户遇到同样的问题：一位用 XP-Pen X3 数位屏的笔也一样，而其他绘画应用正常；另一位在 YouTube 上反馈 SAI 识别不到笔。尚未解决：[issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
+| XP-Pen Magic Drawing Pad (2024) |  |  | 在 Winlator 设置中取消勾选 *Capture pointer on external mouse*（捕获外接鼠标指针）后，可以带笔压绘画（步骤见 FAQ）：Android 把这款平板的笔当作通过 USB 连接的数位板。在此之前三位用户的笔在 SAI 里都没有反应（一位用 XP-Pen X3 数位屏的笔也一样，一位在 YouTube 上反馈）。[issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u8uaiw9htdv/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
 | XP-Pen Magic Note Pad |  |  | 运行良好 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | 一台设为日语的设备（型号尚未报告），笔 |  | Alpha.2026.11.20 | 日语版 SAI 配合 0.4.33：菜单、面板和文字都显示正确。当 SAI 的 *Pen Tablet Control API* 设为 *Use WinTab API with Ver.1 Compatible Method* 时，笔点一下会被算成好几次点击；改成 *Use WinTab API* 后解决 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
 
@@ -1598,6 +1594,7 @@ SAI 的标题栏会显示您用的是哪个版本，例如 *PaintTool SAI Ver.2 
 
 | SAI Ver.2 (64bit) 版本 | 结果 | 测试设备 |
 |---|---|---|
+| Alpha.2026.12.16 | 能用（Pen 0.7.1） | Galaxy S24 Ultra |
 | Alpha.2026.12.06 | 能用 | Galaxy Tab S10+（用户测试） |
 | Alpha.2026.12.01 | 能用，笔能带笔压绘画（[截图](docs/images/sai-alpha-2026-12-01.jpg)，[绘画过程，6 秒](docs/images/sai-alpha-2026-12-01-drawing.webp)） | Galaxy Tab S6 Lite（Pen 0.6.4） |
 | Alpha.2026.11.20 | 能用，日语版也可以（Pen 0.4.33） | 一台设为日语的设备（用户测试） |
@@ -1995,3 +1992,10 @@ Winlator 的代码检出放在仓库之外，位于 `~/Documents/sai-android-bui
 | `third_party/wintab/` | 来自 macOS 项目的 `wintab32.dll`（见 `SOURCE.txt`） |
 
 </details>
+
+> [!TIP]
+> 🍵 **软件工程师，也画画。** 如果您想支持 Pen，欢迎在 Ko-fi 上
+> **[请我喝杯抹茶](https://ko-fi.com/ametrien)**！它是免费的，由一个人利用业余时间制作，
+> 每一杯抹茶都是很大的鼓励。
+>
+> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)

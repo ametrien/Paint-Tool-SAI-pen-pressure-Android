@@ -40,13 +40,6 @@ development (a beta, which is why its version starts with 0): expect some lag, b
 and things may change between versions. It's a hobby project made by one person in their free time,
 not a finished product.
 
-> [!TIP]
-> 🍵 **A software engineer & artist.** If you'd like to support Pen, feel free to
-> **[buy me a matcha on Ko-fi](https://ko-fi.com/ametrien)**! It's free, and one person makes it
-> in their free time, so every matcha really helps.
->
-> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
-
 > [!IMPORTANT]
 > **Pen is developed for Samsung tablets and phones with the S Pen**, because they are the only
 > devices I can test it on. **Out of scope:**
@@ -64,6 +57,11 @@ not a finished product.
 > Pen isn't developed or tested for these, and they probably won't work properly. Other Android
 > devices may or may not work: I don't test them and can't promise to fix problems there, so use
 > Pen on them at your own risk.
+>
+> **Bug reports from all devices are still welcome!** I'll try to have a look in my free time, but
+> without the device itself I can't promise to get back to you or to fix the problem. I still fix
+> what I can, but my time is limited and it may take a lot of back and forth with logs. If you're
+> okay with that, please do leave a bug report (see [Reporting a problem](#reporting-a-problem)).
 >
 > I get many feature requests for other devices and setups, but they are **out of scope**, so I
 > have to say no. Pen is a hobby project made by one person, so that I can draw on my own Samsung
@@ -116,7 +114,7 @@ Five steps to draw in SAI:
    those are source code, not the app.
 2. **Download SAI Ver.2 from SYSTEMAX:** <https://www.systemax.jp/en/sai/devdept.html>.
    - Take the **64bit** version (its file name ends in `64bit-en.zip`).
-   - Use a **2026 build**: **Alpha.2026.12.06**, **Alpha.2026.12.01**, **Alpha.2026.10.19** and **Preview.2026.07.02b** are tested and work.
+   - Use a **2026 build**: **Alpha.2026.12.16**, **Alpha.2026.12.06**, **Alpha.2026.12.01**, **Alpha.2026.10.19** and **Preview.2026.07.02b** are tested and work.
      Older builds draw without pressure (see [SAI versions](#sai-versions)).
    - Leave the zip in Downloads: Pen finds it and unpacks it.
 
@@ -860,7 +858,7 @@ chip matters very little.
 |---|---|---|---|
 | **Great** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite and newer, Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓, Galaxy S25 Ultra ✓ (?), Galaxy Tab S9 / S9+ / S9 Ultra ✓ (not FE), Galaxy Tab S10+ ✓ / S10 Ultra, Galaxy Tab S11 ✓, Lenovo Legion Tab Gen 3 ✓, OnePlus Pad 2 | S26 Ultra: everything is fast |
 | **Good, a little lag on heavy brushes** | Snapdragon 8 Gen 1, 8s Gen 3, 870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓, Xiaomi Pad 7 Pro ✓, Xiaomi Pad 6 ✓, Wacom MovinkPad 14 ✓ | works, a slight lag |
-| **Medium, heavy brushes lag** | Exynos 1380 / 1580, Snapdragon 7 series | Galaxy Tab S9 FE / FE+ ✓, Galaxy Tab S10 FE / FE+ ✓, Xiaomi Pad 7 (not Pro), Huawei MatePad 11.5 PaperMatte ✓ | the round brush is fine, shaped brushes lag on fast strokes |
+| **Medium, heavy brushes lag** | Exynos 1380 / 1580, Snapdragon 7 series | Galaxy Tab S9 FE / FE+ ✓, Galaxy Tab S10 Lite ✓, Galaxy Tab S10 FE / FE+ ✓, Xiaomi Pad 7 (not Pro), Huawei MatePad 11.5 PaperMatte ✓ | the round brush is fine, shaped brushes lag on fast strokes |
 | **Slow** | Snapdragon 720G and slower, Exynos 9611, Helio, Unisoc | Galaxy Tab S6 Lite (2022) ✓, Galaxy Tab S6 Lite (2020) ✓ (Exynos 9611, slower than the 2022 model), Ugee UT2 ✓ (Helio G99), budget tablets like the Galaxy Tab A | works, but slows down now and then, more on big canvases and with 4 GB |
 
 ✓ means someone has run Pen on it. The others are placed only by their processor. Whichever device
@@ -932,7 +930,7 @@ One setting in Winlator takes the pen away from SAI. Untick it:
 5. Tap the blue **✓** at the bottom right to save.
 6. Close Pen completely (swipe it away from recent apps) and open it again.
 
-The pen then draws in SAI with pressure (a Galaxy S26 Ultra and an Infinix Note 40 so far).
+The pen then draws in SAI with pressure (a Galaxy S26 Ultra and an Infinix Note 40 so far). The same setting fixes the XP-Pen Magic Drawing Pad: Android treats its own pen like a pen tablet plugged in by USB.
 
 **The pad may not map 1 to 1 to the screen.** On the Infinix the whole pad covers the whole
 screen. On the Galaxy S26 Ultra only part of the pad, about a fifth of it, does. That is Android on
@@ -1271,7 +1269,7 @@ What's useful there for SAI:
 |---|---|
 | **Cursor Speed**, **Cursor Size**, **Color** | how the mouse cursor looks and moves |
 | **Move Cursor to Touchpoint** | a finger puts the cursor under itself (on by default in Pen) |
-| **Capture pointer on external mouse** | for a mouse connected to the tablet. Untick it for a Wacom Intuos or another pen tablet plugged in by USB, or its pen does nothing in SAI |
+| **Capture pointer on external mouse** | for a mouse connected to the tablet. Untick it for a Wacom Intuos or another pen tablet plugged in by USB, and for the XP-Pen Magic Drawing Pad, or the pen does nothing in SAI |
 | **Enable Background Protection** | keeps SAI open when you switch apps (on by default in new versions) |
 | **Enable wakelock when the device is locked** | keeps SAI running while the screen is off |
 | **Box64 Preset** | how SAI's Windows code is run; leave it as it is unless something is slow or breaks |
@@ -1686,13 +1684,13 @@ I make and test Pen on two devices of my own, both with Samsung's own S Pen: a *
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11 (slow lines wobble because of the tablet's own pen, not SAI)
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX (the pen not reported yet)
-- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 Lite, Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
-- **XP-Pen:** Magic Note Pad, Magic Drawing Pad (the pen does nothing in SAI)
+- **XP-Pen:** Magic Note Pad, Magic Drawing Pad (works after one setting)
 
-Of these 29 models (sorted by company below), SAI draws with pressure on 27. On the XP-Pen Magic Drawing Pad the pen does nothing in SAI so far, and the NEC LAVIE Tab EX report says SAI runs but not yet how the pen does.
+Of these 30 models (sorted by company below), SAI draws with pressure on 29, on the XP-Pen Magic Drawing Pad after one setting. The NEC LAVIE Tab EX report says SAI runs but not yet how the pen does.
 
 **Keyboards:** Itbit (some keys unreliable: the space bar does nothing, Ctrl+Z / Ctrl+Y sometimes take a few presses), with a Galaxy Tab S10 FE+.
 
@@ -1720,6 +1718,7 @@ And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-i
 | Samsung Galaxy Tab S8, S Pen (Snapdragon 8 Gen 1) |  | 64bit Alpha | works, with a very slight lag. The 32bit SAI crashed after adding the licence | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t14tbgwe9kx/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t1papotytqb/) |
 | Samsung Galaxy Tab S8 Ultra |  | Preview.2026.07.02b | works | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t33xaqqyj9e/) |
 | Samsung Galaxy S25 Ultra (?) (a phone; probably the Ultra, the one with an S Pen) |  | 2024 build, then the newest | works. Brush settings stay once saved with SAI's own *save tool settings* button. Drawings found in Documents/SAI Drawings. Bluetooth keyboard works, shortcuts too; the perspective tools need Ctrl, so a keyboard. The APK did not install straight on the phone and was installed from a computer | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sx40z5pvegy/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxoy0rei2o2/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxxynt6o4qr/) |
+| Samsung Galaxy Tab S10 Lite |  |  | laggy at first, then it runs near flawlessly after a few changes in the options, mainly setting it to high priority | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u494mwx5e6d/) |
 | Samsung Galaxy Tab S10 FE+ |  |  | works great. With an Itbit keyboard the space bar does nothing, and Ctrl+Z / Ctrl+Y sometimes take a few presses or only work once the pen is moved away from the screen | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u3p2z9eh5hh/) |
 | Samsung Galaxy Tab S10+ |  | Alpha.2026.12.06 | works: the user redrew one of their first digital drawings, from 2011, in SAI 2, with line art and colour on many layers (screenshots in the report) | [1](https://x.com/Kogameh/status/2130440476646080646), [2](https://x.com/Kogameh/status/2130723014442623126) |
 | Samsung Galaxy Tab S11, S Pen |  |  | works great, feels just like SAI on a PC (after the first 15 minutes). A second user (Android 17, One UI 9.0): works, but zooming in on the canvas with two fingers lags a lot | user 1: [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tao3vw01ssg/); user 2: [1](https://www.youtube.com/watch?v=_JpLCZcVsYE&lc=UgwnOPE3K5qG5hewB0Z4AaABAg) |
@@ -1729,7 +1728,7 @@ And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-i
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | the pen draws with pressure (2024.11.23 and 2019.08.12: no pressure). Before 0.4.19 the palm sometimes drew stray lines; 0.4.19 added the palm rejection switches. A little lag | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 GB, 128 GB), Xiaomi Smart Pen 2nd gen | 14 | Alpha.2026.10.19 | the pen draws with pressure, runs quite well (tested less than the Pad 7 Pro) | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Redmi Pad 2, Redmi pen |  | Preview.2026.07.02b | works great: a first drawing in SAI 2, line art and colour on many layers (screenshot in the report) | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
-| XP-Pen Magic Drawing Pad (2024) |  |  | the pen does nothing in SAI. Two more users saw the same: one also with the pen of their XP-Pen X3 pen display, while other drawing apps work, and one on YouTube (SAI doesn't detect the pen). Not solved yet: [issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
+| XP-Pen Magic Drawing Pad (2024) |  |  | draws with pressure once *Capture pointer on external mouse* is unticked in Winlator settings (steps in the FAQ): Android treats this tablet's pen like a pen tablet plugged in by USB. Before that the pen did nothing in SAI, for three users (one also with the pen of their XP-Pen X3 pen display, one on YouTube). [issue #17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17) | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tt1d9utwl4y/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u8uaiw9htdv/), [@azumaxpixiv](https://x.com/azumaxpixiv/status/2130350531214553519), [YouTube](https://www.youtube.com/watch?v=88dX_TE7W-A&lc=Ugz2Kkrz0l9y3UohiXF4AaABAg) |
 | XP-Pen Magic Note Pad |  |  | works fine | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4vb6r1sohs/) |
 | A device set to Japanese (model not reported yet), pen |  | Alpha.2026.11.20 | SAI in Japanese with 0.4.33: menus, panels and text show correctly. One pen tap counted as several clicks while SAI's *Pen Tablet Control API* was on *Use WinTab API with Ver.1 Compatible Method*; *Use WinTab API* fixed it | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4mhaoc2cjo/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4nrfajyb5u/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/) |
 
@@ -1756,6 +1755,7 @@ Use the **64bit** SAI.
 
 | SAI Ver.2 (64bit) build | Result | Tested on |
 |---|---|---|
+| Alpha.2026.12.16 | works (Pen 0.7.1) | Galaxy S24 Ultra |
 | Alpha.2026.12.06 | works | Galaxy Tab S10+ (by a user) |
 | Alpha.2026.12.01 | works, the pen draws with pressure ([screenshot](docs/images/sai-alpha-2026-12-01.jpg), [drawing, 6 s](docs/images/sai-alpha-2026-12-01-drawing.webp)) | Galaxy Tab S6 Lite (Pen 0.6.4) |
 | Alpha.2026.11.20 | works, also in Japanese (Pen 0.4.33) | a device set to Japanese (by a user) |
@@ -2152,3 +2152,10 @@ with `SAIPEN_WORK`). To change a Winlator file, edit it in `winlator-app/` there
 | `third_party/wintab/` | `wintab32.dll` from the macOS project (see `SOURCE.txt`) |
 
 </details>
+
+> [!TIP]
+> 🍵 **A software engineer & artist.** If you'd like to support Pen, feel free to
+> **[buy me a matcha on Ko-fi](https://ko-fi.com/ametrien)**! It's free, and one person makes it
+> in their free time, so every matcha really helps.
+>
+> [![Support me on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ametrien)
