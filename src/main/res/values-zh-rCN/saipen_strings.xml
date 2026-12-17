@@ -654,4 +654,22 @@
     <string name="saipen_font_title">日文字体</string>
     <string name="saipen_font_sub">SAI 中的图层名、文件名和日文菜单</string>
     <string name="saipen_font_off_short">关闭</string>
+    <!-- PenGrab: pens Winlator's pointer capture takes away from SAI (issue #17) -->
+    <string name="saipen_pengrab_check_title">请用笔点一下方框</string>
+    <string name="saipen_pengrab_check_text">有些平板把笔交给应用的方式和通过 USB 连接的数位板一样。这时需要改一项设置，否则笔在 SAI 里没有反应。用笔点一下，就能知道你的平板是不是这样。</string>
+    <string name="saipen_pengrab_square">请用笔点这里</string>
+    <string name="saipen_pengrab_finger">这是手指。请用笔点。</string>
+    <string name="saipen_pengrab_fingers_only">我只用手指</string>
+    <string name="saipen_pengrab_fix_title">要在 SAI 里用笔画画，需要改一项设置</string>
+    <string name="saipen_pengrab_fix_text">Android 把这支笔当作笔和鼠标交给应用，就像通过 USB 连接的数位板。于是 Winlator 的设置 Capture pointer on external mouse（捕获外接鼠标指针）会把笔从 SAI 那里拿走，笔在 SAI 里没有反应。\n\n“修复”会关闭这项设置。关闭后鼠标照样能用。</string>
+    <string name="saipen_pengrab_fix_start">修复并启动</string>
+    <string name="saipen_pengrab_how">查看方法</string>
+    <string name="saipen_pengrab_anyway">仍然启动</string>
+    <string name="saipen_pengrab_how_title">自己修改</string>
+    <string name="saipen_pengrab_how_steps">1. 先关闭 SAI（File &gt; Exit），如果它开着的话。\n2. 在 Pen 的界面点按“更多”，再点按“Winlator 设置”。\n3. 点按左上角的 ☰，再点按 Settings。\n4. 取消勾选 Capture pointer on external mouse。\n5. 点按右下角蓝色的 ✓ 保存。\n6. 完全关闭 Pen（从最近使用的应用中划掉），然后重新打开。</string>
+    <string name="saipen_pengrab_sai_title">笔暂时无法在 SAI 里画画</string>
+    <string name="saipen_pengrab_sai_text">Android 把这支笔当作笔和鼠标交给应用，就像通过 USB 连接的数位板，Winlator 的设置 Capture pointer on external mouse（捕获外接鼠标指针）把笔从 SAI 那里拿走了。\n\n“修复”会立刻关闭这项设置。只是看看画？那点“以后再说”也可以。</string>
+    <string name="saipen_pengrab_fix">修复</string>
+    <string name="saipen_pengrab_not_now">以后再说</string>
+    <string name="saipen_pengrab_fixed">好了。现在试试用笔画。如果还是画不了，请保存画作，关闭 SAI（File &gt; Exit）后重新启动。</string>
 </resources>

@@ -485,4 +485,43 @@ public class DeviceTestTest {
         assertTrue(text.contains("\nSummary:\n! No touch came as a pen"));
         assertTrue(text.contains("== step 1 of"));
     }
+
+    /* ---- a pen that Winlator's pointer capture takes (PenGrab, #17) ---- */
+
+    private static DeviceTest.Motion grabbedPen(long ms, int action, boolean touch) {
+        DeviceTest.Motion m = touch(ms, 2, DeviceTest.TOOL_STYLUS, action, touch ? 0.2f : 0f);
+        m.source = DeviceTest.SOURCE_STYLUS | DeviceTest.SOURCE_MOUSE;
+        m.touch = touch;
+        return m;
+    }
+
+    @Test
+    public void aPenAsPenAndMouseIsTakenWhileTheCaptureIsOn() {
+        DeviceTest t = new DeviceTest();
+        t.setCaptureOn(true);
+        t.motion(grabbedPen(0, DeviceTest.ACTION_DOWN, true));
+        t.motion(grabbedPen(10, DeviceTest.ACTION_HOVER_MOVE, false));
+        String all = String.join("\n", t.lines());
+        assertTrue(all.contains("-> " + DeviceTest.grabbedRoute(true)));
+        assertTrue(all.contains("-> " + DeviceTest.grabbedRoute(false)));
+        assertTrue(DeviceTest.grabbedRoute(true).contains("NOTHING in SAI"));
+        assertTrue(String.join("\n", t.summary()).contains("pen + mouse"));
+    }
+
+    @Test
+    public void theSamePenDrawsWithTheCaptureOff() {
+        DeviceTest t = new DeviceTest();
+        t.setCaptureOn(false);
+        t.motion(grabbedPen(0, DeviceTest.ACTION_DOWN, true));
+        assertTrue(String.join("\n", t.lines()).contains("-> pen (draws in SAI)"));
+        assertFalse(String.join("\n", t.summary()).contains("pen + mouse"));
+    }
+
+    @Test
+    public void anSPenIsNeverTaken() {
+        DeviceTest t = new DeviceTest();
+        t.setCaptureOn(true);
+        t.motion(touch(0, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_DOWN, 0.3f));
+        assertTrue(String.join("\n", t.lines()).contains("-> pen (draws in SAI)"));
+    }
 }

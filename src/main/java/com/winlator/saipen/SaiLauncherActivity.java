@@ -175,6 +175,19 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private Runnable homeFade;
     private String statsCsv;
 
+    /* a pen touch on this screen says how the pen comes (PenGrab) */
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+        if (prefs != null) PenGrabDialog.notice(this, prefs, e);
+        return super.dispatchTouchEvent(e);
+    }
+
+    @Override
+    public boolean dispatchGenericMotionEvent(android.view.MotionEvent e) {
+        if (prefs != null) PenGrabDialog.notice(this, prefs, e);
+        return super.dispatchGenericMotionEvent(e);
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         AppUtils.setActivityTheme(this);
@@ -3060,6 +3073,9 @@ public class SaiLauncherActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.saipen_wait_for_video, Toast.LENGTH_LONG).show();
             return;
         }
+        /* a pen Winlator's pointer capture would take away from SAI (#17):
+           one pen touch first, then the offer to untick it (PenGrab) */
+        if (PenGrabDialog.beforeStart(this, prefs, DIALOG_THEME, this::launch)) return;
         File root = container.getRootDir();
         if (TimelapseVideo.countFrames(TimelapseVideo.framesDir(root)) == 0) {
             launchNow();

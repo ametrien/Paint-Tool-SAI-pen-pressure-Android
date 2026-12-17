@@ -650,4 +650,22 @@
     <string name="saipen_font_title">日本語テキストのフォント</string>
     <string name="saipen_font_sub">SAI のレイヤー名、ファイル名、日本語メニュー</string>
     <string name="saipen_font_off_short">オフ</string>
+    <!-- PenGrab: pens Winlator's pointer capture takes away from SAI (issue #17) -->
+    <string name="saipen_pengrab_check_title">ペンで四角に触れてください</string>
+    <string name="saipen_pengrab_check_text">タブレットによっては、ペンを USB でつないだペンタブレットと同じ形でアプリに渡します。その場合は設定を 1 つ変えないと、SAI の中でペンが反応しません。ペンで 1 回触れると、お使いのタブレットがそうかどうかがわかります。</string>
+    <string name="saipen_pengrab_square">ここにペンで触れてください</string>
+    <string name="saipen_pengrab_finger">指でした。ペンで触れてください。</string>
+    <string name="saipen_pengrab_fingers_only">指だけで描きます</string>
+    <string name="saipen_pengrab_fix_title">SAI でペンを使うには設定が 1 つ必要です</string>
+    <string name="saipen_pengrab_fix_text">Android はこのペンを、USB でつないだペンタブレットのように、ペンとマウスとしてアプリに渡します。すると Winlator の設定 Capture pointer on external mouse がペンを SAI から奪い、SAI の中でペンが反応しません。\n\n「直す」でこの設定をオフにします。マウスはオフでも使えます。</string>
+    <string name="saipen_pengrab_fix_start">直して起動</string>
+    <string name="saipen_pengrab_how">やり方を見る</string>
+    <string name="saipen_pengrab_anyway">このまま起動</string>
+    <string name="saipen_pengrab_how_title">自分で変える</string>
+    <string name="saipen_pengrab_how_steps">1. まず SAI を閉じます（File &gt; Exit）。開いている場合だけです。\n2. Pen の画面で「その他」、次に「Winlator の設定」をタップ。\n3. 左上の ☰ から Settings をタップ。\n4. Capture pointer on external mouse のチェックを外します。\n5. 右下の青い ✓ をタップして保存。\n6. Pen を完全に閉じて（最近使ったアプリからスワイプ）、もう一度開きます。</string>
+    <string name="saipen_pengrab_sai_title">ペンはまだ SAI で描けません</string>
+    <string name="saipen_pengrab_sai_text">Android はこのペンを、USB でつないだペンタブレットのようにペンとマウスとして渡すため、Winlator の設定 Capture pointer on external mouse がペンを SAI から奪っています。\n\n「直す」で今すぐこの設定をオフにします。絵を見るだけなら「今はしない」で大丈夫です。</string>
+    <string name="saipen_pengrab_fix">直す</string>
+    <string name="saipen_pengrab_not_now">今はしない</string>
+    <string name="saipen_pengrab_fixed">直しました。ペンで描いてみてください。まだ描けない場合は、絵を保存して SAI を閉じ（File &gt; Exit）、もう一度起動してください。</string>
 </resources>
