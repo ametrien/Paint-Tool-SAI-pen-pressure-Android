@@ -1142,6 +1142,11 @@ Alpha.2026.11.20 では、テキストツールを選ぶと、右下に「An exc
 選んだままにしていると起動のたびに表示されます。SAI はそのまま動き続けます
 （作者が Galaxy Tab S6 Lite で確認）。
 
+**テキストツールで自分のフォントを使う：** `.ttf` ファイルを **Documents/SAI Drawings/Fonts**
+（SAI では `F:\Fonts`。中のフォルダも 2 階層まで使えます）に入れて、SAI を起動し直すと、テキストツールの一覧に出ます。
+TrueType フォントのみです。`.otf` の多くは CFF フォントで、SAI が読めないことがあるため、Pen は入れません。
+フォルダからファイルを消すと、次の起動で SAI からも消えます。
+
 日本語に設定された端末で、ユーザーの方がテストしてくれました：SAI が日本語で開き、
 [すべて正しく表示されました](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/)。ありがとうございます！
 

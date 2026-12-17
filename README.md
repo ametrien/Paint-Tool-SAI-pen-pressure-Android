@@ -1214,6 +1214,11 @@ Alpha.2026.11.20 SAI may also show "An exception error has occurred" in the bott
 once the Text tool is picked, and at every start while it stays picked. SAI keeps working
 (seen by the author on a Galaxy Tab S6 Lite).
 
+**Your own fonts for the Text tool:** put `.ttf` files in **Documents/SAI Drawings/Fonts**
+(`F:\Fonts` in SAI; folders inside it work too, two deep), then start SAI again: the Text tool
+lists them. Only TrueType fonts: most `.otf` files are CFF fonts, which SAI can't always read,
+so Pen leaves them out. Take a file out of the folder and it's gone from SAI at the next start.
+
 Tested by a user on a device set to Japanese: SAI opened in Japanese and
 [everything showed correctly](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t4oinyuuqkh/). Thank you!
 

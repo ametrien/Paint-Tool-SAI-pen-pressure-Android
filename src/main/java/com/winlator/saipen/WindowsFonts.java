@@ -49,10 +49,13 @@ public final class WindowsFonts {
     /** What sync() did, for the log. */
     public static final class Result {
         public int linked, kept, removed, skipped;
+        /** Own fonts (SAI Drawings/Fonts) linked or kept, and ones left out (not TrueType). */
+        public int own, ownSkipped;
 
         @Override
         public String toString() {
-            return linked + " new, " + kept + " kept, " + removed + " removed, " + skipped + " skipped";
+            return linked + " new, " + kept + " kept, " + removed + " removed, " + skipped + " skipped"
+                + "; own fonts: " + own + " in, " + ownSkipped + " not TrueType";
         }
     }
 
@@ -74,11 +77,31 @@ public final class WindowsFonts {
      */
     public static Result sync(File fontsDir, File deviceFonts, File wineTahoma,
                               java.util.Collection<String> languages) throws IOException {
+        return sync(fontsDir, deviceFonts, wineTahoma, languages, null);
+    }
+
+    /** How many folders deep own fonts are looked for: a font pack
+     *  unpacked into SAI Drawings/Fonts often sits in a folder or two. */
+    static final int OWN_DEPTH = 3;
+
+    /**
+     * The same, also with the person's own fonts: every TrueType font under
+     * `ownFonts` (Documents/SAI Drawings/Fonts, F:\Fonts in SAI; #20),
+     * OWN_DEPTH folders deep. They were picked on purpose, so no letter
+     * check (a Japanese-only or symbol font is wanted there), only the
+     * TrueType one: CFF fonts (most .otf) SAI 10.19 cannot read and 11.20
+     * may throw on (THE TRAP 1). They come first, so an own font wins over
+     * a device font of the same file name. Wine reads fonts when it starts:
+     * a new one shows up after SAI is started again.
+     */
+    public static Result sync(File fontsDir, File deviceFonts, File wineTahoma,
+                              java.util.Collection<String> languages, File ownFonts) throws IOException {
         java.util.List<int[]> scripts = scriptsFor(languages);
         Result r = new Result();
         fontsDir.mkdirs();
         Set<String> wanted = new HashSet<>();
 
+        if (ownFonts != null) linkOwn(fontsDir, ownFonts, 0, r, wanted);
         if (wineTahoma != null && wineTahoma.isFile()) {
             link(fontsDir, "tahoma.ttf", wineTahoma, r, wanted);
         }
@@ -99,13 +122,32 @@ public final class WindowsFonts {
                 Path p = f.toPath();
                 if (!Files.isSymbolicLink(p)) continue;
                 if (wanted.contains(f.getName().toLowerCase(Locale.ROOT))) continue;
-                if (isOurs(Files.readSymbolicLink(p), deviceFonts, wineTahoma)) {
+                if (isOurs(Files.readSymbolicLink(p), deviceFonts, wineTahoma, ownFonts)) {
                     Files.delete(p);
                     r.removed++;
                 }
             }
         }
         return r;
+    }
+
+    private static void linkOwn(File fontsDir, File dir, int depth, Result r, Set<String> wanted)
+            throws IOException {
+        File[] files = dir.listFiles();
+        if (files == null) return;
+        java.util.Arrays.sort(files);
+        for (File f : files) {
+            if (f.getName().startsWith(".")) continue;
+            if (f.isDirectory()) {
+                if (depth + 1 < OWN_DEPTH) linkOwn(fontsDir, f, depth + 1, r, wanted);
+                continue;
+            }
+            if (!f.isFile()) continue;
+            if (!isTrueType(f, null)) { r.ownSkipped++; continue; }
+            int before = r.linked + r.kept;
+            link(fontsDir, f.getName(), f, r, wanted);
+            if (r.linked + r.kept > before) r.own++;
+        }
     }
 
     private static void link(File fontsDir, String name, File target, Result r, Set<String> wanted)
@@ -141,8 +183,9 @@ public final class WindowsFonts {
         return null;
     }
 
-    private static boolean isOurs(Path target, File deviceFonts, File wineTahoma) {
+    private static boolean isOurs(Path target, File deviceFonts, File wineTahoma, File ownFonts) {
         if (wineTahoma != null && target.equals(wineTahoma.toPath())) return true;
+        if (ownFonts != null && target.startsWith(ownFonts.toPath())) return true;
         Path parent = target.getParent();
         return parent != null && parent.equals(deviceFonts.toPath());
     }
@@ -157,7 +200,8 @@ public final class WindowsFonts {
     }
 
     /** isTrueType(), where a font with every letter of one of `scripts`
-     *  (scriptsFor()) counts too. */
+     *  (scriptsFor()) counts too; with `scripts` null, any letters do
+     *  (an own font, picked on purpose). */
     public static boolean isTrueType(File f, java.util.List<int[]> scripts) {
         try (RandomAccessFile in = new RandomAccessFile(f, "r")) {
             return isTrueType(in, scripts);
@@ -194,6 +238,7 @@ public final class WindowsFonts {
                 }
             }
             if (!glyf || cmap < 0 || cmapLength < 4 || cmapLength > 8 << 20) return false;
+            if (scripts == null) return true;
             byte[] table = new byte[(int) cmapLength];
             in.seek(cmap);
             in.readFully(table);

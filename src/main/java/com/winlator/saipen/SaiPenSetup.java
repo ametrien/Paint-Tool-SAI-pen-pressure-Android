@@ -54,6 +54,9 @@ public final class SaiPenSetup {
 
     public static final String TIMELAPSES = "Timelapses";
 
+    /** Own fonts for SAI's Text tool: Documents/SAI Drawings/Fonts (#20). */
+    public static final String OWN_FONTS = "Fonts";
+
     /** Documents/SAI Drawings/Timelapses on the tablet. */
     public static File timelapseFolder() {
         return new File(drawingsFolder(), TIMELAPSES);
@@ -89,6 +92,8 @@ public final class SaiPenSetup {
         new File(drawings, RecentDrawings.REFERENCES).mkdirs();
         /* and for own 3D models (.glb), F:\3D models: the reference window's 3D body offers them */
         new File(drawings, Pose3dView.OWN_MODELS).mkdirs();
+        /* and for own fonts (.ttf), F:\Fonts: SAI's Text tool gets them (WindowsFonts, #20) */
+        new File(drawings, OWN_FONTS).mkdirs();
         try {
             PrefixLinks.linkFolder(new File(driveC, "users/xuser/" + DRAWINGS), drawings);
         }
@@ -126,7 +131,7 @@ public final class SaiPenSetup {
             WindowsFonts.Result r = WindowsFonts.sync(new File(driveC, "windows/Fonts"),
                 new File(FontLink.SYSTEM_FONTS),
                 new File(context.getFilesDir(), "rootfs/opt/wine/share/wine/fonts/tahoma.ttf"),
-                languages);
+                languages, new File(drawingsFolder(), OWN_FONTS));
             /* the count only: which languages a person uses stays off the log (and bug reports) */
             android.util.Log.i("SaiPen", "Windows fonts (" + languages.size() + " languages): " + r);
         }
