@@ -353,8 +353,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
             .setTitle(R.string.saipen_gestures).setMessage(R.string.saipen_gestures_text)
             .setPositiveButton(android.R.string.ok, null).show());
         findViewById(R.id.SaiPenCheatSheet).setOnClickListener(v -> CheatSheetDialog.show(this, prefs));
-        findViewById(R.id.SaiPenReport).setOnClickListener(v -> showBugReport());
-        findViewById(R.id.SaiPenDeviceTest).setOnClickListener(v -> showDeviceTest());
+        /* one way to a text for the author (owner, 2026-12-17): What's wrong? first */
+        findViewById(R.id.SaiPenReport).setOnClickListener(v -> showReport());
         findViewById(R.id.SaiPenSettings).setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class)));
 
         TextView tvVersion = findViewById(R.id.SaiPenVersion);
@@ -862,6 +862,19 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     /** Test a device: what a pen, tablet, keyboard or controller sends,
      *  headed by which Pen and which device (as Report a problem says it). */
+    /** Report a problem: a pen, keyboard or controller goes through the device
+     *  check first (its text with the report under it); anything else gets
+     *  the report right away. */
+    private void showReport() {
+        CharSequence[] choices = {getString(R.string.saipen_report_choice_device), getString(R.string.saipen_report_choice_other)};
+        new AlertDialog.Builder(this, DIALOG_THEME).setTitle(R.string.saipen_report_what)
+            .setItems(choices, (d, which) -> {
+                if (which == 0) showDeviceTest();
+                else showBugReport();
+            })
+            .setNegativeButton(android.R.string.cancel, null).show();
+    }
+
     private void showDeviceTest() {
         java.util.List<String> header = new java.util.ArrayList<>();
         String versionName = "?";
@@ -872,7 +885,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         header.add("Pen " + versionName + " (" + SaiEndedNotice.versionCode(this) + ")");
         header.add("Device: " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL);
         header.add("Android " + android.os.Build.VERSION.RELEASE + " (API " + android.os.Build.VERSION.SDK_INT + ")");
-        new DeviceTestDialog(this, header).show();
+        new DeviceTestDialog(this, header).withReport(bugReportText()).show();
     }
 
     /** The report, to read before copying it: nothing is sent anywhere. */

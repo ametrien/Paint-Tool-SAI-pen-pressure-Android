@@ -571,7 +571,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <!-- Test a device (DeviceTestDialog): what a pen, tablet, keyboard or
          controller sends, for a report; the text itself stays English -->
     <string name="saipen_devtest">Test a device</string>
-    <string name="saipen_devtest_intro">For a pen, tablet, keyboard or controller that doesn\'t work in SAI: follow the steps, then Copy or Share the text and send it with your report. It shows what Android sends and where Pen would send it in SAI. Key names only, never what you type; nothing is sent by itself.</string>
+    <string name="saipen_devtest_intro">Do the steps one by one (the tabs above), then tap Copy report on the last one: you get one text to send me, on Reddit or GitHub. It shows what Android sends and where Pen would send it in SAI, with Pen\'s usual report under it. Key names only, never what you type; nothing is sent by itself.</string>
     <string name="saipen_devtest_step_n">Step %1$d of %2$d: %3$s</string>
     <string name="saipen_devtest_step_draw">draw a line on the grey area with the pen.</string>
     <string name="saipen_devtest_step_hover">hold the pen in the air just above the grey area, without touching.</string>
@@ -629,7 +629,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Test version, new under Help: \u201cTest a device\u201d. If your pen, drawing tablet, keyboard or controller doesn\'t work right in SAI, follow its steps and send me the text (Copy or Share). It shows what your device sends and where Pen sends it, so I can see what goes wrong.</item>
+        <item>Test version, new under Help: \u201cReport a problem\u201d, then \u201cMy pen, keyboard or controller\u2026\u201d. If your pen, drawing tablet, keyboard or controller doesn\'t work right in SAI, follow its steps and send me the text (Copy or Share). It shows what your device sends and where Pen sends it, so I can see what goes wrong.</item>
         <item>Gestures, \u201cPen\'s eraser end\u201d: this row did nothing, the eraser end always drew. It now does what the row says.</item>
         <item>Test version: if SAI ignores taps with the pen or a finger after it starts (the cursor moves, but nothing clicks), please tell me whether it reacts now. If it still doesn\'t, send me the text from here: Help, Report a problem, Copy. It now also shows what SAI\'s windows were doing.</item>
         <item>SAI could freeze when one of its own questions (such as \u201cAborted Works\u201d after SAI was swiped away) opened hidden behind its window. Pen now brings such a question to the front.</item>
@@ -730,8 +730,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <!-- Help (owner, 2026-12-17): Test a device, Report a problem, the cheat sheet -->
     <string name="saipen_tile_help">Help</string>
     <string name="saipen_section_help">Something not working?</string>
-    <string name="saipen_devtest_sub">Pen, drawing tablet, keyboard or controller not working right in SAI? Follow the steps, then send me the text</string>
-    <string name="saipen_report_sub">What to send me when something goes wrong</string>
+    <string name="saipen_report_sub">Pen, keyboard or controller not working right, SAI crashing or freezing: get one text to send me</string>
     <string name="saipen_cheat_sub">The short guide from the first start</string>
     <!-- 3D poses (owner, 2026-12-17): the 3D body on Pen's own screen, My poses, own models -->
     <string name="saipen_tile_3d">3D poses</string>
@@ -760,4 +759,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
         <item quantity="other">%d models added. Pick them under Body in the 3D view\'s menu.</item>
     </plurals>
     <string name="saipen_3d_models_refused">Not added (only .glb files up to 150 MB): %1$s</string>
+    <string name="saipen_report_what">What\'s wrong?</string>
+    <string name="saipen_report_choice_device">My pen, keyboard or controller doesn\'t work right in SAI (a short check first)</string>
+    <string name="saipen_report_choice_other">Something else: SAI crashes, won\'t start, freezes or is slow</string>
 </resources>

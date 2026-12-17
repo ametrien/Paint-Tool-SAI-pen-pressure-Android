@@ -543,7 +543,7 @@
 
     <!-- Test a device (DeviceTestDialog) -->
     <string name="saipen_devtest">测试设备</string>
-    <string name="saipen_devtest_intro">适用于在 SAI 中无法正常使用的笔、数位板、键盘或手柄：按步骤操作，然后点“复制”或“分享”，把文字随报告一起发送。文字中显示 Android 发送了什么，以及 Pen 会把它送到 SAI 的哪里。只记录按键名称，不记录您输入的内容；不会自动发送任何内容。</string>
+    <string name="saipen_devtest_intro">按顺序完成上方标签中的步骤，然后在最后一步点“复制报告”：你会得到一段要发给我的文字（在 Reddit 或 GitHub 上）。它显示 Android 发送了什么、Pen 会把它发到 SAI 的哪里，下面附上 Pen 平时的报告。只有按键名称，从不包含你输入的内容；不会自动发送任何东西。</string>
     <string name="saipen_devtest_step_n">第 %1$d 步，共 %2$d 步：%3$s</string>
     <string name="saipen_devtest_step_draw">用笔在灰色区域画一条线。</string>
     <string name="saipen_devtest_step_hover">把笔悬停在灰色区域正上方，不要接触。</string>
@@ -595,7 +595,7 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>测试版，“帮助”中新增“测试设备”。如果您的笔、数位板、键盘或手柄在 SAI 中不能正常使用，请按步骤操作并把文字发给我（“复制”或“分享”）。文字中显示设备发送了什么以及 Pen 把它送到哪里，方便我找出问题。</item>
+        <item>测试版，“帮助”中新增“报告问题”→“我的笔、键盘或手柄…”。如果您的笔、数位板、键盘或手柄在 SAI 中不能正常使用，请按步骤操作并把文字发给我（“复制”或“分享”）。文字中显示设备发送了什么以及 Pen 把它送到哪里，方便我找出问题。</item>
         <item>“手势”中的“笔的橡皮擦端”：这一项之前不起作用，橡皮擦端总是在画。现在会按设置执行。</item>
         <item>测试版：如果 SAI 启动后对笔或手指的点击没有反应（光标会动，但点不下去），请告诉我现在是否有反应。如果还是没有，请把这里“帮助”>“报告问题”>“复制”的文字发给我。现在那里也会显示 SAI 的窗口当时的状态。</item>
         <item>SAI 自己的提问窗口（例如滑动关闭 SAI 后出现的“Aborted Works”）有时会藏在它的窗口后面打开，让 SAI 看起来像卡住了。现在 Pen 会把这样的提问窗口放到最前面。</item>
@@ -693,8 +693,7 @@
     <!-- 帮助 -->
     <string name="saipen_tile_help">帮助</string>
     <string name="saipen_section_help">遇到问题？</string>
-    <string name="saipen_devtest_sub">笔、数位板、键盘或手柄在 SAI 中不能正常使用？按步骤操作，然后把文字发给我</string>
-    <string name="saipen_report_sub">出问题时需要发给我的内容</string>
+    <string name="saipen_report_sub">笔、键盘或手柄不能正常使用，SAI 崩溃或卡住：得到一段要发给我的文字</string>
     <string name="saipen_cheat_sub">首次启动时的简短指南</string>
     <!-- 3D 姿势 -->
     <string name="saipen_tile_3d">3D 姿势</string>
@@ -721,4 +720,7 @@
         <item quantity="other">已添加 %d 个模型。在 3D 视图菜单的“人体”中选择。</item>
     </plurals>
     <string name="saipen_3d_models_refused">未添加（只支持最大 150 MB 的 .glb 文件）：%1$s</string>
+    <string name="saipen_report_what">出了什么问题？</string>
+    <string name="saipen_report_choice_device">我的笔、键盘或手柄在 SAI 中不能正常使用（先做一个简短检查）</string>
+    <string name="saipen_report_choice_other">其他：SAI 崩溃、无法启动、卡住或很慢</string>
 </resources>

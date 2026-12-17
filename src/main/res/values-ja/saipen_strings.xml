@@ -539,7 +539,7 @@
 
     <!-- Test a device (DeviceTestDialog) -->
     <string name="saipen_devtest">デバイスをテスト</string>
-    <string name="saipen_devtest_intro">SAIで動かないペン、ペンタブレット、キーボード、コントローラー向けです。手順に沿って操作し、「コピー」か「共有」で文章を報告に添えて送ってください。Androidが何を送り、PenがそれをSAIのどこへ送るかが分かります。記録するのはキーの名前だけで、入力した文字は残りません。自動では何も送信されません。</string>
+    <string name="saipen_devtest_intro">上のタブの手順を順番に進めて、最後の手順で「レポートをコピー」をタップしてください。Reddit や GitHub で送ってほしいテキストが 1 つできます。Android から届いた内容と Pen が SAI のどこへ送るかが分かり、その下にいつもの Pen のレポートが付きます。キー名だけで、入力した内容は含まれません。勝手に送信されることはありません。</string>
     <string name="saipen_devtest_step_n">手順 %1$d / %2$d：%3$s</string>
     <string name="saipen_devtest_step_draw">灰色の場所にペンで線を引いてください。</string>
     <string name="saipen_devtest_step_hover">ペンを灰色の場所のすぐ上に浮かせて、触れずに保ってください。</string>
@@ -591,7 +591,7 @@
     <string name="saipen_whats_new_title">Pen %1$s の新機能</string>
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「Pen について」。</string>
     <string-array name="saipen_whats_new">
-        <item>テスト版、「ヘルプ」に新しく「デバイスをテスト」。ペン、ペンタブレット、キーボード、コントローラーがSAIでうまく動かないときは、手順に沿って操作し、文章を送ってください（「コピー」か「共有」）。デバイスが何を送り、Penがそれをどこへ送るかが分かるので、原因を調べられます。</item>
+        <item>テスト版、「ヘルプ」に新しく「問題を報告」→「ペン、キーボード、コントローラー…」。ペン、ペンタブレット、キーボード、コントローラーがSAIでうまく動かないときは、手順に沿って操作し、文章を送ってください（「コピー」か「共有」）。デバイスが何を送り、Penがそれをどこへ送るかが分かるので、原因を調べられます。</item>
         <item>「ジェスチャー」の「ペンの消しゴム側」：この設定は効いておらず、消しゴム側はいつも描いていました。今は設定どおりに動きます。</item>
         <item>テスト版：起動後に SAI がペンや指のタップに反応しない場合（カーソルは動くのにクリックされない）、今は反応するか教えてください。それでも反応しない場合は、ここで「ヘルプ」→「問題を報告」→「コピー」のテキストを送ってください。SAI のウィンドウの状態もそこに表示されるようになりました。</item>
         <item>SAI 自身の質問（たとえば SAI をスワイプで閉じたあとの「Aborted Works」）が SAI のウィンドウの後ろに隠れて開き、SAI が固まったように見えることがありました。Pen がそのような質問を前面に出すようになりました。</item>
@@ -689,8 +689,7 @@
     <!-- ヘルプ -->
     <string name="saipen_tile_help">ヘルプ</string>
     <string name="saipen_section_help">うまく動かないときは</string>
-    <string name="saipen_devtest_sub">ペン、ペンタブレット、キーボード、コントローラーが SAI でうまく動かないときに。手順どおりに進めて、テキストを送ってください</string>
-    <string name="saipen_report_sub">問題が起きたときに送ってほしい内容</string>
+    <string name="saipen_report_sub">ペン、キーボード、コントローラーがうまく動かない、SAI が落ちる・固まる：送ってほしいテキストを 1 つにまとめます</string>
     <string name="saipen_cheat_sub">最初の起動時に出る短いガイド</string>
     <!-- 3Dポーズ -->
     <string name="saipen_tile_3d">3Dポーズ</string>
@@ -717,4 +716,7 @@
         <item quantity="other">モデルを %d 個追加しました。3D ビューのメニューの「体型」から選んでください。</item>
     </plurals>
     <string name="saipen_3d_models_refused">追加しませんでした（150 MB までの .glb ファイルのみ）：%1$s</string>
+    <string name="saipen_report_what">どうしましたか？</string>
+    <string name="saipen_report_choice_device">ペン、キーボード、コントローラーが SAI でうまく動かない（先に短いチェック）</string>
+    <string name="saipen_report_choice_other">その他：SAI が落ちる、起動しない、固まる、遅い</string>
 </resources>

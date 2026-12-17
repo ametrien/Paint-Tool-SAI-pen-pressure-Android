@@ -53,6 +53,8 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
     private final long opened = SystemClock.uptimeMillis();
     private final Handler ui = new Handler(Looper.getMainLooper());
     private final List<String> header;
+    /** Pen's usual report (Report a problem), added under the device lines; may be null. */
+    private String report;
     private InputManager inputManager;
     private TextView stepView, devicesView, logView, nextButton, backButton;
     private final TextView[] tabs = new TextView[DeviceTest.Step.values().length];
@@ -71,6 +73,12 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         header.add("Capture pointer on external mouse: " + (capture ? "on" : "off"));
     }
 
+    /** Opened from Report a problem: its usual text goes at the end of this one, one text to send. */
+    public DeviceTestDialog withReport(String text) {
+        report = text;
+        return this;
+    }
+
     @Override
     protected void onCreate(android.os.Bundle saved) {
         super.onCreate(saved);
@@ -83,7 +91,7 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         root.setBackgroundColor(0xFF15171A);
         root.setPadding(pad, pad, pad, pad);
 
-        TextView title = text(c, R.string.saipen_devtest, 20, 0xFFFFFFFF);
+        TextView title = text(c, R.string.saipen_report, 20, 0xFFFFFFFF);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         root.addView(title);
         TextView intro = text(c, R.string.saipen_devtest_intro, 13, 0xFF9AA3AD);
@@ -608,7 +616,8 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
     private String fullText() {
         List<String> lines = new ArrayList<>();
         for (Seen s : seen()) lines.add(s.report);
-        return test.text(header, lines);
+        String text = test.text(header, lines);
+        return report == null ? text : text + "\n\n" + report;
     }
 
     private void copy() {
@@ -620,7 +629,7 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
     private void share() {
         Intent send = new Intent(Intent.ACTION_SEND);
         send.setType("text/plain");
-        send.putExtra(Intent.EXTRA_SUBJECT, "Pen: Test a device");
+        send.putExtra(Intent.EXTRA_SUBJECT, "Pen: Report a problem");
         send.putExtra(Intent.EXTRA_TEXT, fullText());
         try {
             getContext().startActivity(Intent.createChooser(send, getContext().getString(R.string.saipen_devtest_share)));
