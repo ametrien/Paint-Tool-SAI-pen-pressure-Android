@@ -208,6 +208,16 @@ public final class DeviceTest {
      * (XServerDisplayActivity.dispatchGenericMotionEvent, then
      * TouchpadView.onExternalMouseEvent).
      */
+    /**
+     * Where a pen goes that comes as pen + mouse (PenGrab.grabbable) while
+     * Winlator's "Capture pointer on external mouse" is on: to
+     * TouchpadView.onCapturedPointer, which never draws with it (#17).
+     */
+    public static String grabbedRoute(boolean touch) {
+        return (touch ? "pen" : "pen in the air")
+            + ", but Capture pointer on external mouse takes it: NOTHING in SAI (untick it)";
+    }
+
     public static String motionRoute(int toolType, boolean fromMouse, boolean fromJoystick, int action, int actionButton) {
         if (fromJoystick && action == ACTION_MOVE) return "controller stick or D-pad: its Gestures D-pad rows, if set";
         if (PenInput.isPenTool(toolType)) return "pen in the air: moves the cursor";
@@ -364,6 +374,7 @@ public final class DeviceTest {
      *  off like the lines are). */
     static final class Tally {
         boolean visited;
+        int grabbed;
         int pen, penButton, eraser, finger, mouse, penAir, mouseAir, controller, keysToSai, keysOther, other, nothing;
         float minPressure = Float.MAX_VALUE, maxPressure = -1f;
 
@@ -444,10 +455,19 @@ public final class DeviceTest {
         add(time(ms) + "  " + cleanName(device) + " " + what);
     }
 
+    /* Winlator's "Capture pointer on external mouse" (PenGrab), as set when the screen opened */
+    private boolean captureOn = false;
+
+    public void setCaptureOn(boolean on) {
+        captureOn = on;
+    }
+
     public void motion(Motion m) {
         count(m);
         boolean moving = m.action == ACTION_MOVE || m.action == ACTION_HOVER_MOVE;
-        String route = m.touch ? touchRoute(m.toolType, (m.source & SOURCE_MOUSE) == SOURCE_MOUSE, m.action)
+        boolean grabbed = captureOn && PenInput.isPenTool(m.toolType) && PenGrab.grabbable(m.source);
+        if (grabbed) tally().grabbed++;
+        String route = grabbed ? grabbedRoute(m.touch) : m.touch ? touchRoute(m.toolType, (m.source & SOURCE_MOUSE) == SOURCE_MOUSE, m.action)
             : motionRoute(m.toolType, (m.source & SOURCE_MOUSE) == SOURCE_MOUSE,
                           (m.source & SOURCE_JOYSTICK) == SOURCE_JOYSTICK, m.action, m.actionButton);
         if (moving && merging && mDevice == m.deviceId && mTool == m.toolType && mAction == m.action
@@ -536,13 +556,14 @@ public final class DeviceTest {
      */
     public List<String> summary() {
         List<String> out = new ArrayList<>();
-        int penTouches = 0, fingerTouches = 0, penAir = 0, nothing = 0;
+        int penTouches = 0, fingerTouches = 0, penAir = 0, nothing = 0, grabbed = 0;
         float minP = Float.MAX_VALUE, maxP = -1f;
         for (Tally t : tallies) {
             penTouches += t.pen + t.penButton + t.eraser;
             fingerTouches += t.finger;
             penAir += t.penAir;
             nothing += t.nothing;
+            grabbed += t.grabbed;
             minP = Math.min(minP, t.minPressure);
             maxP = Math.max(maxP, t.maxPressure);
         }
@@ -554,6 +575,9 @@ public final class DeviceTest {
             out.add(String.format(Locale.ROOT, "! The pen came as a pen, but its pressure never changed (always %.2f).", maxP));
         } else {
             out.add(String.format(Locale.ROOT, "The pen came as a pen, pressure %.2f to %.2f.", minP, maxP));
+        }
+        if (grabbed > 0) {
+            out.add("! The pen comes as pen + mouse, like a pen tablet plugged in by USB: with Capture pointer on external mouse on, it does nothing in SAI. Untick it (Pen offers this before SAI starts).");
         }
         if (penAir == 0) out.add("! No pen in the air (hover) in any step.");
         if (nothing > 0) out.add("! \"Nothing showed up\" was pressed " + nothing + (nothing == 1 ? " time." : " times."));

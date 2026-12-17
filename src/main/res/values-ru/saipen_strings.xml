@@ -743,4 +743,22 @@
     <string name="saipen_font_title">Шрифт для японского текста</string>
     <string name="saipen_font_sub">Названия слоёв и файлов, японские меню в SAI</string>
     <string name="saipen_font_off_short">Выкл.</string>
+    <!-- PenGrab: pens Winlator's pointer capture takes away from SAI (issue #17) -->
+    <string name="saipen_pengrab_check_title">Коснитесь квадрата пером</string>
+    <string name="saipen_pengrab_check_text">Некоторые планшеты передают перо приложениям так же, как графический планшет, подключённый по USB. Тогда нужно изменить одну настройку, иначе перо в SAI ничего не делает. Одно касание пером покажет, так ли у вас.</string>
+    <string name="saipen_pengrab_square">Коснитесь здесь пером</string>
+    <string name="saipen_pengrab_finger">Это был палец. Коснитесь, пожалуйста, пером.</string>
+    <string name="saipen_pengrab_fingers_only">Я рисую только пальцами</string>
+    <string name="saipen_pengrab_fix_title">Перу нужна одна настройка, чтобы рисовать в SAI</string>
+    <string name="saipen_pengrab_fix_text">Android передаёт это перо приложениям как перо и мышь, как графический планшет, подключённый по USB. Настройка Winlator Capture pointer on external mouse забирает его у SAI, и перо там ничего не делает.\n\n«Исправить» выключит эту настройку. Мышь работает и без неё.</string>
+    <string name="saipen_pengrab_fix_start">Исправить и запустить</string>
+    <string name="saipen_pengrab_how">Как сделать самому</string>
+    <string name="saipen_pengrab_anyway">Всё равно запустить</string>
+    <string name="saipen_pengrab_how_title">Изменить самому</string>
+    <string name="saipen_pengrab_how_steps">1. Сначала закройте SAI (File &gt; Exit), если он открыт.\n2. На экране Pen нажмите «Ещё», затем «Настройки Winlator».\n3. Нажмите ☰ слева вверху, затем Settings.\n4. Снимите галочку Capture pointer on external mouse.\n5. Нажмите синюю ✓ справа внизу, чтобы сохранить.\n6. Полностью закройте Pen (смахните его из недавних приложений) и откройте снова.</string>
+    <string name="saipen_pengrab_sai_title">Перо пока не рисует в SAI</string>
+    <string name="saipen_pengrab_sai_text">Android передаёт это перо как перо и мышь, как графический планшет, подключённый по USB, и настройка Winlator Capture pointer on external mouse забирает его у SAI.\n\n«Исправить» выключит эту настройку сейчас. Только смотрите рисунки? Тогда можно нажать «Не сейчас».</string>
+    <string name="saipen_pengrab_fix">Исправить</string>
+    <string name="saipen_pengrab_not_now">Не сейчас</string>
+    <string name="saipen_pengrab_fixed">Готово. Попробуйте перо. Если оно всё ещё не рисует, сохраните рисунок, закройте SAI (File &gt; Exit) и запустите снова.</string>
 </resources>

@@ -66,6 +66,9 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
     public DeviceTestDialog(Context context, List<String> header) {
         super(context, android.R.style.Theme_Black_NoTitleBar_Fullscreen);
         this.header = header;
+        boolean capture = prefs().getBoolean(PenGrab.PREF_CAPTURE, true);
+        test.setCaptureOn(capture);
+        header.add("Capture pointer on external mouse: " + (capture ? "on" : "off"));
     }
 
     @Override
@@ -423,7 +426,12 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         m.pointers = e.getPointerCount();
         m.touch = touch;
         test.motion(m);
+        PenGrabDialog.notice(getContext(), prefs(), e);
         refresh();
+    }
+
+    private android.content.SharedPreferences prefs() {
+        return androidx.preference.PreferenceManager.getDefaultSharedPreferences(getContext());
     }
 
     /* ---- the screen ---- */
