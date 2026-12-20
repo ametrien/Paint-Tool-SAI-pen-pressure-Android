@@ -355,7 +355,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.7.1</summary>
+> <summary>What's new, 0.4.19 to 0.7.2</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -490,6 +490,15 @@ is Winlator (Wine and Box64), which runs SAI.
 >   no longer stay deaf to the pen and taps after it starts
 >   ([#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14)). An opt-in
 >   Stroke start wait for tablets whose strokes start with a dot, and more detail in Report a problem.
+> - **0.7.2:** A reference window over SAI (the Ref button): a picture beside your drawing with blur,
+>   black and white, values and flip, or a 3D body to pose, with a 3D poses page to set up and save
+>   poses. Your own fonts in SAI's Text tool
+>   ([#20](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/20)). SAI in
+>   portrait, chosen under Change SAI or turned while SAI runs. A Help button, where Report a problem
+>   asks what's wrong and checks your pen, keyboard or controller first. Pen notices a pen that comes
+>   as pen + mouse and offers the fix
+>   ([#17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17)). Fixes: the
+>   eraser end's Gestures row works, SAI's questions hidden behind its window come to the front.
 >
 > </details>
 

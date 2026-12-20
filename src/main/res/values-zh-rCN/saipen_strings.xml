@@ -595,12 +595,13 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>测试版，“帮助”中新增“报告问题”→“我的笔、键盘或手柄…”。如果您的笔、数位板、键盘或手柄在 SAI 中不能正常使用，请按步骤操作并把文字发给我（“复制”或“分享”）。文字中显示设备发送了什么以及 Pen 把它送到哪里，方便我找出问题。</item>
-        <item>“手势”中的“笔的橡皮擦端”：这一项之前不起作用，橡皮擦端总是在画。现在会按设置执行。</item>
-        <item>测试版：如果 SAI 启动后对笔或手指的点击没有反应（光标会动，但点不下去），请告诉我现在是否有反应。如果还是没有，请把这里“帮助”>“报告问题”>“复制”的文字发给我。现在那里也会显示 SAI 的窗口当时的状态。</item>
-        <item>SAI 自己的提问窗口（例如滑动关闭 SAI 后出现的“Aborted Works”）有时会藏在它的窗口后面打开，让 SAI 看起来像卡住了。现在 Pen 会把这样的提问窗口放到最前面。</item>
-        <item>四指长按，“窗口”标签：“收拢 SAI 的窗口”会把 SAI 的所有窗口放回屏幕内且都不超过屏幕大小，用于某个窗口已经够不着的时候。“让 SAI 回到全屏”也在这里，现在它还会把 SAI 正在等待回答的提问窗口放到最前面，并让 SAI 重新成为活动窗口。</item>
-        <item>测试版：如果 SAI 一直卡顿，直到切换到别的应用再回来才好，请打开“保存速度日志”，并把卡顿那次的速度日志（“文档”里的“SAI Pen logs”文件夹）发给我。现在每次切换都会记录下来。</item>
+        <item>屏幕按键旁的 Ref：SAI 上方的参考窗口。在画作旁显示参考图（粘贴、从其他应用拖入，或放在 Documents/SAI Drawings/References 中），可模糊、黑白、明暗、翻转和半透明。</item>
+        <item>参考窗口中的 3D：可摆姿势的人体，附带现成的姿势和手势。此界面上新的「3D 姿势」按钮可设置并保存姿势。也可以添加自己的 .glb 模型。</item>
+        <item>字体：在 SAI 的 Text 工具中使用你自己的 .ttf 字体。用新的「字体」按钮添加，然后重新启动 SAI。</item>
+        <item>竖屏 SAI：在「更换 SAI」下方选择横放或竖放的平板。SAI 运行时：四指长按，Windows 标签，「将 SAI 转为竖屏」。SAI 会先询问是否保存。</item>
+        <item>帮助：「报告问题」会先问出了什么问题；对于笔、键盘或手柄，会先做一个简短检查。</item>
+        <item>以笔加鼠标形式出现的笔（部分绘画板、USB 数位板）在 SAI 中无法使用。现在 Pen 会发现并提供修复。</item>
+        <item>修复：笔的橡皮擦端的 Gestures 设置现在有效。藏在窗口后面的 SAI 提问会显示到前面。SAI 启动后会成为活动窗口，减少 SAI 不响应点按的情况。</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">笔刷</string>
