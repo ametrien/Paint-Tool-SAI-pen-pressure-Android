@@ -148,6 +148,33 @@
                     android:text="@string/saipen_choose"
                     android:textColor="?attr/colorPrimaryText" />
 
+                <!-- which way SAI's screen stands, fixed for the whole session
+                     (ScreenTurn); landscape until changed. Shown with Start -->
+                <LinearLayout
+                    android:id="@+id/SaiPenTurnBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="4dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:text="@string/saipen_screen_turn_title"
+                        android:textColor="?attr/colorSecondaryText"
+                        android:textSize="14sp" />
+
+                    <RadioGroup
+                        android:id="@+id/SaiPenScreenTurn"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal" />
+                </LinearLayout>
+
                 <!-- SAI right away next time: it belongs to Start, so it sits
                      under it (shown with Start, SaiLauncherActivity.showSai) -->
                 <Switch
@@ -1636,33 +1663,6 @@
                                         android:layout_height="wrap_content"
                                         android:orientation="horizontal" />
                                 </HorizontalScrollView>
-                            </LinearLayout>
-
-                        </LinearLayout>
-                        <LinearLayout style="@style/SaiPenCard">
-
-                            <LinearLayout android:id="@+id/SaiPenScreenTurnRow" style="@style/SaiPenPageHead">
-                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_screen_turn_title" />
-                                <TextView android:id="@+id/SaiPenScreenTurnValue" style="@style/SaiPenRowValue" />
-                            </LinearLayout>
-
-                            <LinearLayout
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:orientation="vertical"
-                                android:paddingBottom="8dp">
-
-                                <TextView
-                                    android:id="@+id/SaiPenScreenTurnWhat"
-                                    style="@style/SaiPenNote"
-                                    android:layout_marginTop="0dp"
-                                    android:text="@string/saipen_screen_turn" />
-
-                                <RadioGroup
-                                    android:id="@+id/SaiPenScreenTurn"
-                                    android:layout_width="wrap_content"
-                                    android:layout_height="wrap_content"
-                                    android:orientation="horizontal" />
                             </LinearLayout>
 
                         </LinearLayout>

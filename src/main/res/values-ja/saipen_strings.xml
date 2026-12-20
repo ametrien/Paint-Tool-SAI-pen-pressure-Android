@@ -738,8 +738,7 @@
     <string name="saipen_problem_tip_slow">まず試してください：「速度」ページに設定があります。ほかのアプリを閉じると速くなるタブレットもあります。それでも遅ければ、このレポートを送ってください（SAI の描画速度が入っています）。</string>
     <string name="saipen_report_words_hint">何が起きたか（任意）</string>
     <string name="saipen_report_share">共有</string>
-    <string name="saipen_screen_turn_title">画面の向き</string>
+    <string name="saipen_screen_turn_title">画面</string>
     <string name="saipen_screen_landscape">横向き</string>
     <string name="saipen_screen_portrait">縦向き</string>
-    <string name="saipen_screen_turn">SAI の画面の向き。次に SAI を起動したときに変わります。SAI が開いている場合は先に閉じてください。</string>
 </resources>

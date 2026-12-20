@@ -320,7 +320,6 @@ public class SaiLauncherActivity extends AppCompatActivity {
         infoButton(R.id.SaiPenCoresRow, R.string.saipen_cores, R.id.SaiPenFastCoresWhat);
         infoButton(R.id.SaiPenBufferRow, R.string.saipen_buffer, R.id.SaiPenBufferWhat);
         infoButton(R.id.SaiPenSharpnessRow, R.string.saipen_sharpness_title, R.id.SaiPenSharpnessWhat);
-        infoButton(R.id.SaiPenScreenTurnRow, R.string.saipen_screen_turn_title, R.id.SaiPenScreenTurnWhat);
         findViewById(R.id.SaiPenProcessorsWhat).setVisibility(View.GONE);
         infoButton(R.id.SaiPenDrivesHead, R.string.saipen_drives_info_title, R.id.SaiPenMapMore);
         android.widget.CompoundButton timelapse = findViewById(R.id.SaiPenTimelapse);
@@ -2216,13 +2215,11 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
     }
 
-    /** Landscape or portrait: Wine's screen is made that way at the next start (ScreenTurn). */
+    /** Landscape or portrait, beside Start: Wine's screen is made that way when SAI starts (ScreenTurn). */
     private void setUpScreenTurn() {
         RadioGroup group = findViewById(R.id.SaiPenScreenTurn);
-        TextView value = findViewById(R.id.SaiPenScreenTurnValue);
         boolean portrait = prefs.getBoolean(ScreenTurn.PREF_PORTRAIT, false);
         int[] names = {R.string.saipen_screen_landscape, R.string.saipen_screen_portrait};
-        value.setText(names[portrait ? 1 : 0]);
         for (int i = 0; i < 2; i++) {
             boolean thisPortrait = i == 1;
             int name = names[i];
@@ -2234,7 +2231,6 @@ public class SaiLauncherActivity extends AppCompatActivity {
             b.setOnCheckedChangeListener((v, checked) -> {
                 if (!checked) return;
                 prefs.edit().putBoolean(ScreenTurn.PREF_PORTRAIT, thisPortrait).apply();
-                value.setText(name);
             });
         }
     }
@@ -2377,6 +2373,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         /* a 32-bit SAI: the big button changes SAI instead of starting it */
         btnStart.setVisibility(saiDir != null ? View.VISIBLE : View.GONE);
         findViewById(R.id.SaiPenAutostart).setVisibility(saiDir != null && !is32 ? View.VISIBLE : View.GONE);
+        findViewById(R.id.SaiPenTurnBox).setVisibility(saiDir != null && !is32 ? View.VISIBLE : View.GONE);
         btnStart.setText(is32 ? getString(R.string.saipen_change_sai) : startLabel());
         btnUnzip.setVisibility(zip != null ? View.VISIBLE : View.GONE);
         btnSite.setVisibility(saiDir == null && zip == null ? View.VISIBLE : View.GONE);
@@ -3990,6 +3987,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         progress.setVisibility(View.VISIBLE);
         btnStart.setVisibility(View.GONE);
         findViewById(R.id.SaiPenAutostart).setVisibility(View.GONE);
+        findViewById(R.id.SaiPenTurnBox).setVisibility(View.GONE);
         btnUnzip.setVisibility(View.GONE);
         btnSite.setVisibility(View.GONE);
         btnSearch.setEnabled(false);
