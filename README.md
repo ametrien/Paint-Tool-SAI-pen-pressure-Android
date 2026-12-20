@@ -1766,9 +1766,8 @@ Use the **64bit** SAI.
 
 ## Reporting a problem
 
-GitHub issues are closed for now. Please comment on the
-[Reddit post](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/i_made_sai_2_work_on_android_with_pen_pressure/)
-instead, and check the [FAQ](#faq) first. **If the answer is already in this README, I won't
+GitHub issues are closed for now. Please report bugs on the
+**[bug report page](https://ametrien.dev/bug-report)** instead, and check the [FAQ](#faq) first. **If the answer is already in this README, I won't
 reply,** so please search it before you ask (your browser's *Find in page*).
 
 **Please give as many details as you can.** I can only fix what I can reproduce, and a short
@@ -1777,7 +1776,7 @@ reply,** so please search it before you ask (your browser's *Find in page*).
 **Since 0.5.2: Report a problem**, under **More** on Pen's screen, shows everything that
 helps in one text: the device, Android, its processor cores, SAI's build, Pen's and
 Winlator's settings (Box64 too), free memory and storage, battery and temperature, and how fast
-SAI drew on your device (from 0.5.4 also SAI's processor use a few times per session). Tap **Copy** and paste it into your comment. There is no licence, System
+SAI drew on your device (from 0.5.4 also SAI's processor use a few times per session). Tap **Copy** and paste it into the Logs field. There is no licence, System
 ID or file name in it, and nothing is sent: it is only copied. Then add:
 
 - **SAI's version** (SAI's title bar), if the text says it isn't known;
