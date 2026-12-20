@@ -210,7 +210,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
         boolean afterSession = intent.hasExtra("container_id");
         prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        autoLaunch = savedInstanceState == null && prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART)
+        /* "Turn SAI" over SAI: SAI closed for it, so it starts again the other way (ScreenTurn) */
+        boolean turning = afterSession && savedInstanceState == null
+            && ScreenTurn.takeTurn(prefs, System.currentTimeMillis());
+        autoLaunch = turning || savedInstanceState == null && prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART)
             && SaiLocator.shouldAutoLaunch(true, afterSession, false, true)
             /* SAI did not close by itself last time: say so first (SaiEnded) */
             && !SaiEndedNotice.pending(this)
@@ -310,6 +313,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         autostart.setChecked(prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART));
         autostart.setOnCheckedChangeListener((b, on) -> prefs.edit().putBoolean(PREF_AUTOSTART, on).apply());
         setUpSharpness();
+        setUpScreenTurn();
         setUpLanguage();
         setUpFastCores();
         setUpProcessors();
@@ -1487,7 +1491,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     private String wineScreenSize() {
         DisplayMetrics dm = realMetrics();
-        return SaiLocator.wineScreenSize(dm.widthPixels, dm.heightPixels, screenHeight());
+        return ScreenTurn.wineScreenSize(dm.widthPixels, dm.heightPixels, screenHeight(),
+            prefs.getBoolean(ScreenTurn.PREF_PORTRAIT, false));
     }
 
     private int shortSide() {
@@ -2213,6 +2218,30 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
     }
 
+    /** Landscape or portrait, under Change SAI: a lying and a standing
+     *  tablet, the chosen one on Start's blue. Wine's screen is made that
+     *  way when SAI starts (ScreenTurn). */
+    private void setUpScreenTurn() {
+        android.widget.ImageView[] halves = {findViewById(R.id.SaiPenTurnLandscape), findViewById(R.id.SaiPenTurnPortrait)};
+        Runnable show = () -> {
+            boolean portrait = prefs.getBoolean(ScreenTurn.PREF_PORTRAIT, false);
+            for (int i = 0; i < 2; i++) {
+                boolean on = (i == 1) == portrait;
+                halves[i].setBackgroundResource(on ? R.drawable.saipen_turn_on : 0);
+                halves[i].setColorFilter(on ? android.graphics.Color.WHITE : 0xffb8c0c8);
+                halves[i].setSelected(on);
+            }
+        };
+        for (int i = 0; i < 2; i++) {
+            boolean thisPortrait = i == 1;
+            halves[i].setOnClickListener(v -> {
+                prefs.edit().putBoolean(ScreenTurn.PREF_PORTRAIT, thisPortrait).apply();
+                show.run();
+            });
+        }
+        show.run();
+    }
+
     /* ---- finding SAI ---- */
 
     private void locate() {
@@ -2351,6 +2380,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         /* a 32-bit SAI: the big button changes SAI instead of starting it */
         btnStart.setVisibility(saiDir != null ? View.VISIBLE : View.GONE);
         findViewById(R.id.SaiPenAutostart).setVisibility(saiDir != null && !is32 ? View.VISIBLE : View.GONE);
+        findViewById(R.id.SaiPenTurnBox).setVisibility(saiDir != null && !is32 ? View.VISIBLE : View.GONE);
         btnStart.setText(is32 ? getString(R.string.saipen_change_sai) : startLabel());
         btnUnzip.setVisibility(zip != null ? View.VISIBLE : View.GONE);
         btnSite.setVisibility(saiDir == null && zip == null ? View.VISIBLE : View.GONE);
@@ -3964,6 +3994,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         progress.setVisibility(View.VISIBLE);
         btnStart.setVisibility(View.GONE);
         findViewById(R.id.SaiPenAutostart).setVisibility(View.GONE);
+        findViewById(R.id.SaiPenTurnBox).setVisibility(View.GONE);
         btnUnzip.setVisibility(View.GONE);
         btnSite.setVisibility(View.GONE);
         btnSearch.setEnabled(false);

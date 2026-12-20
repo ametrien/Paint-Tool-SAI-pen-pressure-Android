@@ -37,6 +37,20 @@ public final class WindowsTab {
             SaiPenRequests.bringBackSai();
         }));
         body.addView(note(a, R.string.saipen_windows_back_note));
+        /* landscape <-> portrait: a restart, SAI asks to save first (ScreenTurn) */
+        if (a instanceof com.winlator.XServerDisplayActivity) {
+            boolean portrait = ScreenTurn.portrait(a);
+            Button turn = button(a, portrait ? R.string.saipen_turn_to_landscape : R.string.saipen_turn_to_portrait, () -> {
+                close.run();
+                ScreenTurn.requestTurn(a, ((com.winlator.XServerDisplayActivity) a).getWinHandler());
+            });
+            /* the direction it turns to, as beside Start */
+            turn.setCompoundDrawablesRelativeWithIntrinsicBounds(
+                portrait ? R.drawable.ic_saipen_landscape : R.drawable.ic_saipen_portrait, 0, 0, 0);
+            turn.setCompoundDrawablePadding(Math.round(8 * a.getResources().getDisplayMetrics().density));
+            body.addView(turn);
+            body.addView(note(a, R.string.saipen_turn_note));
+        }
     }
 
     private static Button button(Activity a, int text, Runnable click) {

@@ -148,6 +148,42 @@
                     android:text="@string/saipen_choose"
                     android:textColor="?attr/colorPrimaryText" />
 
+                <!-- which way SAI stands, a lying or a standing tablet, the
+                     chosen half blue (ScreenTurn); no words, they did not fit
+                     beside Start in landscape. Shown with Start -->
+                <LinearLayout
+                    android:id="@+id/SaiPenTurnBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/saipen_turn_track"
+                    android:orientation="horizontal"
+                    android:padding="3dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/SaiPenTurnLandscape"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="@string/saipen_screen_landscape"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_saipen_landscape" />
+
+                    <ImageView
+                        android:id="@+id/SaiPenTurnPortrait"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="@string/saipen_screen_portrait"
+                        android:scaleType="center"
+                        android:src="@drawable/ic_saipen_portrait" />
+                </LinearLayout>
+
                 <!-- SAI right away next time: it belongs to Start, so it sits
                      under it (shown with Start, SaiLauncherActivity.showSai) -->
                 <Switch
