@@ -2218,30 +2218,28 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
     }
 
-    /** Landscape or portrait, beside Start: Wine's screen is made that way when SAI starts (ScreenTurn). */
+    /** Landscape or portrait, under Change SAI: a lying and a standing
+     *  tablet, the chosen one on Start's blue. Wine's screen is made that
+     *  way when SAI starts (ScreenTurn). */
     private void setUpScreenTurn() {
-        RadioGroup group = findViewById(R.id.SaiPenScreenTurn);
-        boolean portrait = prefs.getBoolean(ScreenTurn.PREF_PORTRAIT, false);
-        int[] names = {R.string.saipen_screen_landscape, R.string.saipen_screen_portrait};
-        /* a lying and a standing tablet, so the choice reads without the words */
-        int[] pictures = {R.drawable.ic_saipen_landscape, R.drawable.ic_saipen_portrait};
-        int gap = Math.round(6 * getResources().getDisplayMetrics().density);
+        android.widget.ImageView[] halves = {findViewById(R.id.SaiPenTurnLandscape), findViewById(R.id.SaiPenTurnPortrait)};
+        Runnable show = () -> {
+            boolean portrait = prefs.getBoolean(ScreenTurn.PREF_PORTRAIT, false);
+            for (int i = 0; i < 2; i++) {
+                boolean on = (i == 1) == portrait;
+                halves[i].setBackgroundResource(on ? R.drawable.saipen_turn_on : 0);
+                halves[i].setColorFilter(on ? android.graphics.Color.WHITE : 0xffb8c0c8);
+                halves[i].setSelected(on);
+            }
+        };
         for (int i = 0; i < 2; i++) {
             boolean thisPortrait = i == 1;
-            int name = names[i];
-            RadioButton b = new RadioButton(this);
-            b.setText(name);
-            b.setCompoundDrawablesRelativeWithIntrinsicBounds(pictures[i], 0, 0, 0);
-            b.setCompoundDrawablePadding(gap);
-            b.setPaddingRelative(gap, 0, 3 * gap, 0);
-            b.setId(View.generateViewId());
-            group.addView(b);
-            if (thisPortrait == portrait) b.setChecked(true);
-            b.setOnCheckedChangeListener((v, checked) -> {
-                if (!checked) return;
+            halves[i].setOnClickListener(v -> {
                 prefs.edit().putBoolean(ScreenTurn.PREF_PORTRAIT, thisPortrait).apply();
+                show.run();
             });
         }
+        show.run();
     }
 
     /* ---- finding SAI ---- */
