@@ -745,4 +745,7 @@
     <string name="saipen_screen_turn_title">屏幕</string>
     <string name="saipen_screen_landscape">横屏</string>
     <string name="saipen_screen_portrait">竖屏</string>
+    <string name="saipen_turn_to_portrait">将 SAI 转为竖屏</string>
+    <string name="saipen_turn_to_landscape">将 SAI 转为横屏</string>
+    <string name="saipen_turn_note">SAI 会像点红色叉号一样关闭：先询问是否保存画作。然后以新的方向重新启动。请从 SAI 的 File 菜单重新打开画作。</string>
 </resources>

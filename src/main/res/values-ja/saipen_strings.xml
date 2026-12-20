@@ -741,4 +741,7 @@
     <string name="saipen_screen_turn_title">画面</string>
     <string name="saipen_screen_landscape">横向き</string>
     <string name="saipen_screen_portrait">縦向き</string>
+    <string name="saipen_turn_to_portrait">SAI を縦向きにする</string>
+    <string name="saipen_turn_to_landscape">SAI を横向きにする</string>
+    <string name="saipen_turn_note">SAI は赤い × と同じように閉じます。先に絵を保存するか確認されます。その後、向きを変えて再び起動します。絵は SAI の File メニューから開き直してください。</string>
 </resources>

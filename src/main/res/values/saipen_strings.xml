@@ -784,4 +784,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_screen_turn_title">Screen</string>
     <string name="saipen_screen_landscape">Landscape</string>
     <string name="saipen_screen_portrait">Portrait</string>
+    <string name="saipen_turn_to_portrait">Turn SAI to portrait</string>
+    <string name="saipen_turn_to_landscape">Turn SAI to landscape</string>
+    <string name="saipen_turn_note">SAI closes as with its red cross: it asks to save your drawing first. Then it starts again turned. Open your drawing again from SAI\'s File menu.</string>
 </resources>

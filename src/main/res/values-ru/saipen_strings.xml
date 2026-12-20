@@ -846,4 +846,7 @@
     <string name="saipen_screen_turn_title">Экран</string>
     <string name="saipen_screen_landscape">Альбомное</string>
     <string name="saipen_screen_portrait">Книжное</string>
+    <string name="saipen_turn_to_portrait">Повернуть SAI в книжное</string>
+    <string name="saipen_turn_to_landscape">Повернуть SAI в альбомное</string>
+    <string name="saipen_turn_note">SAI закроется, как по красному крестику: сначала спросит, сохранить ли рисунок. Потом запустится снова уже повёрнутым. Рисунок откройте заново через меню File в SAI.</string>
 </resources>

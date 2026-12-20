@@ -210,7 +210,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
         boolean afterSession = intent.hasExtra("container_id");
         prefs = PreferenceManager.getDefaultSharedPreferences(this);
-        autoLaunch = savedInstanceState == null && prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART)
+        /* "Turn SAI" over SAI: SAI closed for it, so it starts again the other way (ScreenTurn) */
+        boolean turning = afterSession && savedInstanceState == null
+            && ScreenTurn.takeTurn(prefs, System.currentTimeMillis());
+        autoLaunch = turning || savedInstanceState == null && prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART)
             && SaiLocator.shouldAutoLaunch(true, afterSession, false, true)
             /* SAI did not close by itself last time: say so first (SaiEnded) */
             && !SaiEndedNotice.pending(this)

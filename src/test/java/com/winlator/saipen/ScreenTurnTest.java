@@ -19,4 +19,14 @@ public class ScreenTurnTest {
         assertEquals("1200x1930", ScreenTurn.wineScreenSize(1930, 1200, 1200, true));
         assertEquals("720x1280", ScreenTurn.wineScreenSize(0, 0, 720, true));         /* unknown: 9:16 */
     }
+
+    @Test
+    public void aTurnCountsOnlyWhileFresh() {
+        long at = 1_000_000;
+        assertEquals(2, ScreenTurn.pendingTurn(2, at, at + 1000));
+        assertEquals(1, ScreenTurn.pendingTurn(1, at, at + ScreenTurn.TURN_FRESH_MS));
+        assertEquals(0, ScreenTurn.pendingTurn(2, at, at + ScreenTurn.TURN_FRESH_MS + 1));   /* Cancel, closed much later */
+        assertEquals(0, ScreenTurn.pendingTurn(2, at, at - 1));                              /* clock went back */
+        assertEquals(0, ScreenTurn.pendingTurn(0, at, at));                                  /* none asked */
+    }
 }
