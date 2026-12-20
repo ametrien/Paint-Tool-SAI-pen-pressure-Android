@@ -843,7 +843,7 @@
     <string name="saipen_problem_tip_slow">Сначала попробуйте: на странице «Скорость» есть настройки для этого, а на некоторых планшетах помогает закрыть другие приложения. Всё ещё медленно? Отправьте этот отчёт: в нём видно, как быстро рисовал SAI.</string>
     <string name="saipen_report_words_hint">Что случилось, своими словами (не обязательно)</string>
     <string name="saipen_report_share">Поделиться</string>
-    <string name="saipen_screen_turn_title">Экран</string>
+    <string name="saipen_screen_turn_title">Ориентация</string>
     <string name="saipen_screen_landscape">Альбомное</string>
     <string name="saipen_screen_portrait">Книжное</string>
     <string name="saipen_turn_to_portrait">Повернуть SAI в книжное</string>

@@ -2223,11 +2223,17 @@ public class SaiLauncherActivity extends AppCompatActivity {
         RadioGroup group = findViewById(R.id.SaiPenScreenTurn);
         boolean portrait = prefs.getBoolean(ScreenTurn.PREF_PORTRAIT, false);
         int[] names = {R.string.saipen_screen_landscape, R.string.saipen_screen_portrait};
+        /* a lying and a standing tablet, so the choice reads without the words */
+        int[] pictures = {R.drawable.ic_saipen_landscape, R.drawable.ic_saipen_portrait};
+        int gap = Math.round(6 * getResources().getDisplayMetrics().density);
         for (int i = 0; i < 2; i++) {
             boolean thisPortrait = i == 1;
             int name = names[i];
             RadioButton b = new RadioButton(this);
             b.setText(name);
+            b.setCompoundDrawablesRelativeWithIntrinsicBounds(pictures[i], 0, 0, 0);
+            b.setCompoundDrawablePadding(gap);
+            b.setPaddingRelative(gap, 0, 3 * gap, 0);
             b.setId(View.generateViewId());
             group.addView(b);
             if (thisPortrait == portrait) b.setChecked(true);

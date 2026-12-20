@@ -742,7 +742,7 @@
     <string name="saipen_problem_tip_slow">请先试试：“速度”页面里有相关设置，有些平板关掉其他应用会更快。还是很慢？请发送这份报告：里面有 SAI 的绘画速度。</string>
     <string name="saipen_report_words_hint">发生了什么，用你自己的话说（可不填）</string>
     <string name="saipen_report_share">分享</string>
-    <string name="saipen_screen_turn_title">屏幕</string>
+    <string name="saipen_screen_turn_title">屏幕方向</string>
     <string name="saipen_screen_landscape">横屏</string>
     <string name="saipen_screen_portrait">竖屏</string>
     <string name="saipen_turn_to_portrait">将 SAI 转为竖屏</string>
