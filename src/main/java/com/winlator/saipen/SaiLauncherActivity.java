@@ -310,6 +310,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         autostart.setChecked(prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART));
         autostart.setOnCheckedChangeListener((b, on) -> prefs.edit().putBoolean(PREF_AUTOSTART, on).apply());
         setUpSharpness();
+        setUpScreenTurn();
         setUpLanguage();
         setUpFastCores();
         setUpProcessors();
@@ -319,6 +320,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         infoButton(R.id.SaiPenCoresRow, R.string.saipen_cores, R.id.SaiPenFastCoresWhat);
         infoButton(R.id.SaiPenBufferRow, R.string.saipen_buffer, R.id.SaiPenBufferWhat);
         infoButton(R.id.SaiPenSharpnessRow, R.string.saipen_sharpness_title, R.id.SaiPenSharpnessWhat);
+        infoButton(R.id.SaiPenScreenTurnRow, R.string.saipen_screen_turn_title, R.id.SaiPenScreenTurnWhat);
         findViewById(R.id.SaiPenProcessorsWhat).setVisibility(View.GONE);
         infoButton(R.id.SaiPenDrivesHead, R.string.saipen_drives_info_title, R.id.SaiPenMapMore);
         android.widget.CompoundButton timelapse = findViewById(R.id.SaiPenTimelapse);
@@ -1487,7 +1489,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     private String wineScreenSize() {
         DisplayMetrics dm = realMetrics();
-        return SaiLocator.wineScreenSize(dm.widthPixels, dm.heightPixels, screenHeight());
+        return ScreenTurn.wineScreenSize(dm.widthPixels, dm.heightPixels, screenHeight(),
+            prefs.getBoolean(ScreenTurn.PREF_PORTRAIT, false));
     }
 
     private int shortSide() {
@@ -2209,6 +2212,29 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 if (!checked) return;
                 prefs.edit().putInt(PREF_SCREEN_HEIGHT, h).apply();
                 value.setText(String.valueOf(h));
+            });
+        }
+    }
+
+    /** Landscape or portrait: Wine's screen is made that way at the next start (ScreenTurn). */
+    private void setUpScreenTurn() {
+        RadioGroup group = findViewById(R.id.SaiPenScreenTurn);
+        TextView value = findViewById(R.id.SaiPenScreenTurnValue);
+        boolean portrait = prefs.getBoolean(ScreenTurn.PREF_PORTRAIT, false);
+        int[] names = {R.string.saipen_screen_landscape, R.string.saipen_screen_portrait};
+        value.setText(names[portrait ? 1 : 0]);
+        for (int i = 0; i < 2; i++) {
+            boolean thisPortrait = i == 1;
+            int name = names[i];
+            RadioButton b = new RadioButton(this);
+            b.setText(name);
+            b.setId(View.generateViewId());
+            group.addView(b);
+            if (thisPortrait == portrait) b.setChecked(true);
+            b.setOnCheckedChangeListener((v, checked) -> {
+                if (!checked) return;
+                prefs.edit().putBoolean(ScreenTurn.PREF_PORTRAIT, thisPortrait).apply();
+                value.setText(name);
             });
         }
     }

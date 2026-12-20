@@ -781,4 +781,8 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_problem_tip_slow">Try first: the Speed page has settings for this, and closing other apps helps on some tablets. Still slow? Send this report: it shows how fast SAI drew.</string>
     <string name="saipen_report_words_hint">What happened, in your own words (optional)</string>
     <string name="saipen_report_share">Share</string>
+    <string name="saipen_screen_turn_title">Screen direction</string>
+    <string name="saipen_screen_landscape">Landscape</string>
+    <string name="saipen_screen_portrait">Portrait</string>
+    <string name="saipen_screen_turn">Which way SAI\'s screen stands. Changes at SAI\'s next start: close SAI first if it is open.</string>
 </resources>
