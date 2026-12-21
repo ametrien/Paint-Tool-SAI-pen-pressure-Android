@@ -629,6 +629,7 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
+        <item>After switching to another app and back, SAI could stay frozen until the next switch. Fixed.</item>
         <item>Ref, next to the on-screen keys: a reference window over SAI. A picture beside your drawing (paste it, drop it from another app, or keep pictures in Documents/SAI Drawings/References) with blur, black and white, values, flip and see-through.</item>
         <item>3D in the reference window: a body to pose, with ready poses and hands. The new 3D poses button on this screen sets up poses and saves them. Your own .glb models can be added too.</item>
         <item>Fonts: your own .ttf fonts in SAI\'s Text tool. Add them with the new Fonts button, then start SAI again.</item>

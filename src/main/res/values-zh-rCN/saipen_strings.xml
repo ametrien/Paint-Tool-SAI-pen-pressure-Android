@@ -595,6 +595,7 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
+        <item>切换到别的应用再回来后，SAI 有时会一直卡住，直到下一次切换。已修复。</item>
         <item>屏幕按键旁的 Ref：SAI 上方的参考窗口。在画作旁显示参考图（粘贴、从其他应用拖入，或放在 Documents/SAI Drawings/References 中），可模糊、黑白、明暗、翻转和半透明。</item>
         <item>参考窗口中的 3D：可摆姿势的人体，附带现成的姿势和手势。此界面上新的「3D 姿势」按钮可设置并保存姿势。也可以添加自己的 .glb 模型。</item>
         <item>字体：在 SAI 的 Text 工具中使用你自己的 .ttf 字体。用新的「字体」按钮添加，然后重新启动 SAI。</item>

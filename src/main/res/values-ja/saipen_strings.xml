@@ -591,6 +591,7 @@
     <string name="saipen_whats_new_title">Pen %1$s の新機能</string>
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「Pen について」。</string>
     <string-array name="saipen_whats_new">
+        <item>別のアプリに切り替えて戻ったあと、次に切り替えるまで SAI が止まったままになることがありました。修正しました。</item>
         <item>画面上のキーの隣の Ref：SAI の上に参考画像のウィンドウ。絵の横に参考画像を表示（貼り付け、ほかのアプリからドロップ、または Documents/SAI Drawings/References に保存）。ぼかし、白黒、明暗、反転、透かしも使えます。</item>
         <item>参考画像ウィンドウの 3D：ポーズを付けられる人体と、用意されたポーズや手。この画面の新しい「3Dポーズ」ボタンでポーズを作って保存できます。自分の .glb モデルも追加できます。</item>
         <item>フォント：自分の .ttf フォントを SAI のテキストツールで使えます。新しい「フォント」ボタンで追加して、SAI を起動し直してください。</item>
