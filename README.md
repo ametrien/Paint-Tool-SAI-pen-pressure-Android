@@ -636,7 +636,7 @@ here is how you can check Pen without taking my word for it.
 **It's open source.** Everything in the APK is built from the code in this repository and the parts
 listed in [THIRD_PARTY.md](THIRD_PARTY.md), and every release has its source archive next to the APK.
 
-**VirusTotal** checks a file with about 60 antivirus scanners: [Pen 0.7.2 there](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection). 59 of 61
+**VirusTotal** checks a file with about 60 antivirus scanners: [Pen 0.7.2 there](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection). 60 of 62
 found nothing, among them Microsoft, ESET, Malwarebytes, Symantec and Avast Mobile. Two warn, and both
 are false alarms that apps like this one usually get:
 

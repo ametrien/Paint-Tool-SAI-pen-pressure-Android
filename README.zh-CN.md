@@ -511,7 +511,7 @@ Android 只有在您允许之后，才会安装 Play 商店以外的应用：它
 **开源。** APK 里的一切都来自本仓库的代码和 [THIRD_PARTY.md](THIRD_PARTY.md) 列出的组件，每个版本的 APK
 旁边都有对应的源码压缩包。
 
-**VirusTotal** 会用约 60 款杀毒软件检查一个文件：[Pen 0.7.2 的结果](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection)。61 款中有 59 款没有发现任何问题，
+**VirusTotal** 会用约 60 款杀毒软件检查一个文件：[Pen 0.7.2 的结果](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection)。62 款中有 60 款没有发现任何问题，
 包括 Microsoft、ESET、Malwarebytes、Symantec 和 Avast Mobile。另外两款给出警告，都是这类应用常见的误报：
 
 - **Bitdefender：`Android.Riskware.Repack`。** “Repack”指的是由别人修改并重新签名的另一个应用。这没错：

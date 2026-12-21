@@ -622,7 +622,7 @@ Android ставит приложения не из Play Маркета толь
 **Открытый код.** Всё в APK собрано из кода в этом репозитории и частей из [THIRD_PARTY.md](THIRD_PARTY.md),
 а у каждого выпуска рядом с APK лежит архив с исходниками.
 
-**VirusTotal** проверяет файл примерно 60 антивирусами: [Pen 0.7.2 там](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection). 59 из 61 ничего не нашли,
+**VirusTotal** проверяет файл примерно 60 антивирусами: [Pen 0.7.2 там](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection). 60 из 62 ничего не нашли,
 среди них Microsoft, ESET, Malwarebytes, Symantec и Avast Mobile. Два предупреждают, и оба - ложные
 срабатывания, которые обычно бывают у таких приложений:
 

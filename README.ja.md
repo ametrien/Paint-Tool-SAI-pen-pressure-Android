@@ -565,8 +565,8 @@ Android は、Play ストア以外のアプリを許可したときだけイン�
 **オープンソースです。** APK の中身はすべて、このリポジトリのコードと [THIRD_PARTY.md](THIRD_PARTY.md)
 にある部品から作られています。各リリースには APK の隣にソースのアーカイブがあります。
 
-**VirusTotal** はファイルを約 60 のウイルス対策ソフトで調べます：[Pen 0.7.2 の結果](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection)。61 のうち
-59 は何も検出しませんでした（Microsoft、ESET、Malwarebytes、Symantec、Avast Mobile など）。警告を出した 2 つは、
+**VirusTotal** はファイルを約 60 のウイルス対策ソフトで調べます：[Pen 0.7.2 の結果](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection)。62 のうち
+60 は何も検出しませんでした（Microsoft、ESET、Malwarebytes、Symantec、Avast Mobile など）。警告を出した 2 つは、
 このようなアプリによくある誤検出です：
 
 - **Bitdefender：`Android.Riskware.Repack`。** 「Repack」は、別のアプリを変更して別の人が署名したもの、
