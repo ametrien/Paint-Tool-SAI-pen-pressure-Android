@@ -565,19 +565,19 @@ Android は、Play ストア以外のアプリを許可したときだけイン�
 **オープンソースです。** APK の中身はすべて、このリポジトリのコードと [THIRD_PARTY.md](THIRD_PARTY.md)
 にある部品から作られています。各リリースには APK の隣にソースのアーカイブがあります。
 
-**VirusTotal** はファイルを約 60 のウイルス対策ソフトで調べます：[Pen 0.7.1 の結果](https://www.virustotal.com/gui/file/61f17300006cfbda55f8dc816c5d72ca1ca879a6f3e82ca3803747dff222ea4e/detection)。59 のうち
-57 は何も検出しませんでした（Google、Microsoft、ESET、Malwarebytes、Avast Mobile など）。警告を出した 2 つは、
+**VirusTotal** はファイルを約 60 のウイルス対策ソフトで調べます：[Pen 0.7.2 の結果](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection)。61 のうち
+59 は何も検出しませんでした（Microsoft、ESET、Malwarebytes、Symantec、Avast Mobile など）。警告を出した 2 つは、
 このようなアプリによくある誤検出です：
 
 - **Bitdefender：`Android.Riskware.Repack`。** 「Repack」は、別のアプリを変更して別の人が署名したもの、
   という意味です。そのとおりで、Pen は Winlator をもとに作られています。Bitdefender はこれをウイルスではなく、
   不要かもしれないプログラム（PUA）として扱っています。
-- **Bkav：`W32.Malware…`。** 「W32」は Windows のファイルのことです。SAI を動かすため、Pen には Wine と
-  その Windows ファイル（`.exe`、`.dll`）が入っています。番号は既知のウイルス名ではなく一般的な推測で、
-  ほかのソフトはどれも同意していません。
+- **Tamiza：`ML:Win64/Generic.T5`。** 「ML」は機械学習のことで、ファイルの見た目からの推測です。既知の
+  ウイルスではありません。「Win64」は 64 ビットの Windows ファイルのことです。SAI を動かすため、Pen には
+  Wine とその Windows ファイル（`.exe`、`.dll`）が入っています。ほかのソフトはどれも同意していません。
 
-VirusTotal は APK の中の各ファイルも調べます。警告が出たのは 1 つだけで、私たちの `winhandler.exe`
-（69 のうち 3）です。
+VirusTotal は APK の中の各ファイルも調べます。0.7.1 のときに警告が出たのは 1 つだけで、私たちの
+`winhandler.exe`（69 のうち 3）でした。
 
 **なぜ Android アプリに Windows の `.exe` が入っているのですか？** SAI は Windows のプログラムで、Wine の中で
 動いています。Pen は Android アプリなので、Windows の中には手が届きません。SAI を起動したり、そのウィンドウを

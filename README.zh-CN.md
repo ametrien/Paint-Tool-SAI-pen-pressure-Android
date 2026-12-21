@@ -511,15 +511,16 @@ Android 只有在您允许之后，才会安装 Play 商店以外的应用：它
 **开源。** APK 里的一切都来自本仓库的代码和 [THIRD_PARTY.md](THIRD_PARTY.md) 列出的组件，每个版本的 APK
 旁边都有对应的源码压缩包。
 
-**VirusTotal** 会用约 60 款杀毒软件检查一个文件：[Pen 0.7.1 的结果](https://www.virustotal.com/gui/file/61f17300006cfbda55f8dc816c5d72ca1ca879a6f3e82ca3803747dff222ea4e/detection)。59 款中有 57 款没有发现任何问题，
-包括 Google、Microsoft、ESET、Malwarebytes 和 Avast Mobile。另外两款给出警告，都是这类应用常见的误报：
+**VirusTotal** 会用约 60 款杀毒软件检查一个文件：[Pen 0.7.2 的结果](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection)。61 款中有 59 款没有发现任何问题，
+包括 Microsoft、ESET、Malwarebytes、Symantec 和 Avast Mobile。另外两款给出警告，都是这类应用常见的误报：
 
 - **Bitdefender：`Android.Riskware.Repack`。** “Repack”指的是由别人修改并重新签名的另一个应用。这没错：
   Pen 是在 Winlator 的基础上做的。Bitdefender 把它归为可能不需要的程序（PUA），而不是病毒。
-- **Bkav：`W32.Malware…`。** “W32”指 Windows 文件。为了运行 SAI，Pen 带有 Wine 及其 Windows 文件
-  （`.exe`、`.dll`）。后面的编号只是笼统的猜测，不是已知病毒，其他杀毒软件都不认同。
+- **Tamiza：`ML:Win64/Generic.T5`。** “ML”指机器学习：根据文件的样子做出的猜测，不是已知病毒。
+  “Win64”指 64 位 Windows 文件。为了运行 SAI，Pen 带有 Wine 及其 Windows 文件（`.exe`、`.dll`）。
+  其他杀毒软件都不认同。
 
-VirusTotal 还会检查 APK 里的每个文件。只有一个文件有警告：我们自己的 `winhandler.exe`（69 款中 3 款）。
+VirusTotal 还会检查 APK 里的每个文件。在 0.7.1 的检查中，只有一个文件有警告：我们自己的 `winhandler.exe`（69 款中 3 款）。
 
 **为什么 Android 应用里会有 Windows 的 `.exe`？** SAI 是 Windows 程序，运行在 Wine 里。Pen 是 Android 应用，
 够不到 Windows 内部：只有在 Wine 里运行的程序才能启动 SAI、找到它的窗口或在里面按键。`winhandler.exe` 就是这个助手。

@@ -636,18 +636,19 @@ here is how you can check Pen without taking my word for it.
 **It's open source.** Everything in the APK is built from the code in this repository and the parts
 listed in [THIRD_PARTY.md](THIRD_PARTY.md), and every release has its source archive next to the APK.
 
-**VirusTotal** checks a file with about 60 antivirus scanners: [Pen 0.7.1 there](https://www.virustotal.com/gui/file/61f17300006cfbda55f8dc816c5d72ca1ca879a6f3e82ca3803747dff222ea4e/detection). 57 of 59
-found nothing, among them Google, Microsoft, ESET, Malwarebytes and Avast Mobile. Two warn, and both
+**VirusTotal** checks a file with about 60 antivirus scanners: [Pen 0.7.2 there](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection). 59 of 61
+found nothing, among them Microsoft, ESET, Malwarebytes, Symantec and Avast Mobile. Two warn, and both
 are false alarms that apps like this one usually get:
 
 - **Bitdefender: `Android.Riskware.Repack`.** "Repack" means a changed copy of another app, signed by
   someone else. That's true: Pen is built on Winlator. Bitdefender counts it as an unwanted program
   (PUA), not as malware.
-- **Bkav: `W32.Malware…`.** "W32" means a Windows file. To run SAI, Pen carries Wine and its Windows
-  files (`.exe`, `.dll`). The number is a generic guess, not a known virus, and no other scanner agrees.
+- **Tamiza: `ML:Win64/Generic.T5`.** "ML" means machine learning: a guess from how a file looks, not a
+  known virus. "Win64" means a 64-bit Windows file. To run SAI, Pen carries Wine and its Windows files
+  (`.exe`, `.dll`). No other scanner agrees.
 
-VirusTotal also checks every file inside the APK. Only one of them gets warnings: our own
-`winhandler.exe` (3 of 69).
+VirusTotal also checks every file inside the APK. In the 0.7.1 check only one of them got warnings: our
+own `winhandler.exe` (3 of 69).
 
 **Why is there a Windows `.exe` in an Android app?** SAI is a Windows program, running inside Wine.
 Pen itself is an Android app and can't reach into Windows: only a program running inside Wine can
