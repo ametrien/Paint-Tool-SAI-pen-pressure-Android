@@ -144,9 +144,15 @@ of the old path is left.
 |---|---|---|
 | `C:\wt_status.txt` | the DLL, every second | its build, `open=1` once SAI opened the tablet, `recv=` samples received |
 | `C:\saipen_status.txt` | the app, every second | `sent=` samples sent, `failed=` and the last send error |
+| `C:\saipen_stuck.txt` | `winhandler.exe`, only when "Close SAI" is chosen for a SAI that does not answer | where in whose code its busiest thread was (`sai2.exe+0x...`), and who called |
 
 `sent` growing while `recv` stays 0 means the samples do not reach the DLL; `recv` growing
 without pressure in SAI means the problem is further on, in SAI.
+
+When SAI stops answering (`StuckSai`: once it has loaded, one of its threads at a whole core for
+30 s, and no touch of the pen shows), `FreezeLog` writes what goes on inside it to `files/saipen-freezes.txt`: which
+thread it is, whether the others wait for a core, what the pen and the timelapse are doing. The
+last ten are in "Report a problem". Nothing of it runs while SAI draws.
 
 Over USB (`adb`, the APK is debuggable):
 

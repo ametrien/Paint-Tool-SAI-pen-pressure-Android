@@ -74,6 +74,18 @@ public class SaiCalmTest {
     }
 
     @Test
+    public void aStoppedSaiIsNotCalm() {
+        /* Pen left the screen while SAI loaded: SAI is stopped, its use is not known (-1).
+         * Coming back, the first second is a part of one; loading goes on after it */
+        SaiCalm c = new SaiCalm();
+        assertEquals(-1, feed(c, 60, 62, 58, 61, 12, -1, -1, -1, -1, 9, 61, 60, 58));
+        assertFalse(c.settled());
+        /* and calm must last from there on, not from before */
+        c = new SaiCalm();
+        assertEquals(9, feed(c, 60, 62, 58, 61, 4, -1, -1, 4, 5, 4));
+    }
+
+    @Test
     public void aDropNeedsALevelToDropFrom() {
         SaiCalm c = new SaiCalm();
         assertEquals("two readings are not a level yet", -1, feed(c, 60, 60, 15));

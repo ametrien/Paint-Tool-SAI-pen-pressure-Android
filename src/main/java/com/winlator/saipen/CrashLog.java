@@ -122,7 +122,7 @@ public final class CrashLog {
         return b.toString();
     }
 
-    private static String readText(File f) {
+    static String readText(File f) {
         if (!f.isFile()) return null;
         try {
             return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);

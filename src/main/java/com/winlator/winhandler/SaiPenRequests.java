@@ -19,6 +19,10 @@ public final class SaiPenRequests {
     static final byte SAI_LAYOUT = 105;
     /** protocol.h WH_GATHER_SAI */
     static final byte GATHER_SAI = 106;
+    /** protocol.h WH_WHERE_SAI */
+    static final byte WHERE_SAI = 107;
+    /** protocol.h WH_WHERE_FILE: the answer to whereSai(), on Wine's C: drive. */
+    public static final String WHERE_FILE = "saipen_stuck.txt";
     /** WinHandler.CLIENT_PORT: winhandler.exe listens here */
     private static final int CLIENT_PORT = 7946;
 
@@ -69,6 +73,17 @@ public final class SaiPenRequests {
     public static void gatherSai() {
         WinHandler h = current.get();
         if (h != null) send(h, GATHER_SAI);
+    }
+
+    /**
+     * Where in its code a SAI that does not answer is, just before it is
+     * ended by hand (FreezeLog). winhandler.exe stops SAI's busiest thread
+     * for a moment some twenty times and writes the places down (WHERE_FILE):
+     * nothing for a SAI that is still wanted.
+     */
+    public static void whereSai() {
+        WinHandler h = current.get();
+        if (h != null) send(h, WHERE_SAI);
     }
 
     /**

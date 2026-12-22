@@ -6,7 +6,7 @@ import android.app.AlertDialog;
 import com.winlator.R;
 
 /**
- * The message about a SAI that is too busy or stuck (BusySai), with a way
+ * The message about a SAI that is too busy (BusySai) or stuck (StuckSai), with a way
  * out. It used to say only "save your drawing now", which a frozen SAI
  * cannot do; the only way out was to end the whole app (issue #12).
  */

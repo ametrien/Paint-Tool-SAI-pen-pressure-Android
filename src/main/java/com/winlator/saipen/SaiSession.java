@@ -71,7 +71,8 @@ public final class SaiSession {
      * process is ended, and then everything goes on as after any close
      * (watch() sees it gone): the timelapse's last frames, the drawings, the
      * time per drawing, Pen's screen. SAI has no time to tidy up, so its own
-     * copies of the drawing stay for its Recover Work. On the UI thread.
+     * copies of the drawing stay for its Recover Work. Before that, one last
+     * look at what it is doing, for the report. On the UI thread.
      */
     public static void closeStuck() {
         String exe = sai;
@@ -83,6 +84,8 @@ public final class SaiSession {
         if (up != null) Guard.run("the closing cover", up);
         ScheduledExecutorService t = Guard.timer("sai-close-stuck");
         t.execute(() -> {
+            File container = SaiPenSetup.containerRoot;
+            if (container != null) SpeedSession.lastLook(new File(container, ".wine/drive_c"));
             java.util.List<Integer> pids = SaiProcessWatch.pids(new File("/proc"), exe);
             Log.i(TAG, "SAI does not answer, closed by hand: ending process " + pids);
             for (int pid : pids) com.winlator.core.ProcessHelper.killProcess(pid);
@@ -91,7 +94,7 @@ public final class SaiSession {
             if (ending) return;
             Log.w(TAG, "SAI's process still there " + STUCK_GONE_MS + " ms after it was ended: leaving without it");
             new android.os.Handler(android.os.Looper.getMainLooper()).post(exit);
-        }, STUCK_GONE_MS, TimeUnit.MILLISECONDS);
+        }, SpeedSession.LAST_LOOK_MAX_MS + STUCK_GONE_MS, TimeUnit.MILLISECONDS);
     }
 
     /** How often the process list is read. Cheap: the app sees only its

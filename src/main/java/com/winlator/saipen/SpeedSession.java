@@ -6,6 +6,7 @@ import android.os.Environment;
 import android.os.SystemClock;
 import android.util.Log;
 
+import com.winlator.winhandler.SaiPenRequests;
 import com.winlator.xserver.Window;
 import com.winlator.xserver.WindowManager;
 import com.winlator.xserver.XServer;
@@ -56,17 +57,25 @@ public final class SpeedSession {
     /** The pen touched since the last tick (SaiCores counts only drawing time). */
     private volatile boolean penSinceTick;
     /** SAI wrote a file under SAI Drawings since the last tick: a busy thread
-     *  was saving, not stuck (oneCoreTick). */
+     *  was saving, not stuck (stuckTick). */
     private volatile boolean savedSinceTick;
     private SaiCores cores;
     private BusySai busy;
-    private BusiestThread busiest;
-    private String oneCoreWords;
     private CpuSamples samples;
-    private java.util.function.Consumer<String> onBusy;
-    private String busyWords;
+    /** A message about SAI, with a way to close it: a title and a text (CloseSaiDialog). */
+    private java.util.function.BiConsumer<Integer, String> tell;
+    private String busyWords, stillWords;
     private boolean busyTold, stillTold;
-    private String stillWords;
+    /* a SAI that has stopped answering: noticed (StuckSai) and written down (FreezeLog) */
+    private BusiestThread busiest;
+    private StuckSai stuck;
+    private final LastSeconds seconds = new LastSeconds();
+    private FreezeLog freezes;
+    private String version;
+    private java.util.function.IntFunction<String> stuckWords;
+    private long startedAt;
+    /** How often SAI's picture changed in the last second. */
+    private int updates;
     private AppCores appCores;         /* speed test only (AppCores.PROP), usually null */
     private PowerWatch power;           /* battery saver and heat: both slow SAI down */
     /** How much you draw (DrawingStats), counted with the speed log on or off. */
@@ -178,24 +187,28 @@ public final class SpeedSession {
                 "SAI sees " + (seen > 0 ? String.valueOf(seen) : "all " + total) + " cores, fast cores: "
                 + s.cores.mode().name().toLowerCase(Locale.ROOT));
             /* told, not only done: SAI may be slower now, and saving is wise */
-            s.onBusy = text -> activity.runOnUiThread(() -> {
+            s.tell = (title, text) -> activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
-                boolean still = text.equals(s.stillWords), one = text.equals(s.oneCoreWords);
-                try {
-                    CloseSaiDialog.tell(activity, one ? com.winlator.R.string.saipen_one_core_title
-                        : still ? com.winlator.R.string.saipen_busy_still_title : com.winlator.R.string.saipen_busy_title, text);
-                }
-                catch (RuntimeException e) {
-                    Guard.caught("busy message not shown", e);
-                }
+                Guard.run("busy message not shown", () -> CloseSaiDialog.tell(activity, title, text));
             });
             s.busyWords = activity.getString(s.cores.mode() == SaiCores.Mode.OFF
                 ? com.winlator.R.string.saipen_busy_no_pin : com.winlator.R.string.saipen_busy_all_cores, s.busy.cores());
-            s.busiest = new BusiestThread(new File("/proc"), SaiProcessWatch.commOf(exeName), TICKS_PER_SECOND);
-            s.oneCoreWords = activity.getString(s.cores.mode() == SaiCores.Mode.OFF
-                ? com.winlator.R.string.saipen_one_core_no_pin : com.winlator.R.string.saipen_one_core,
-                (int) (BusySai.ONE_CORE_FOR_MS / 1000));
             s.stillWords = activity.getString(com.winlator.R.string.saipen_busy_still, (int) (BusySai.STILL_FULL_MS / 1000));
+        }
+        {
+            String comm = SaiProcessWatch.commOf(exeName);
+            long[] test = StuckSai.test(PenInput.systemProperty(StuckSai.PROP));
+            s.busiest = new BusiestThread(new File("/proc"), comm, TICKS_PER_SECOND, test == null ? BusiestThread.FULL_PERCENT : (int) test[0]);
+            s.stuck = new StuckSai(test == null ? StuckSai.STUCK_AFTER_MS : test[1]);
+            s.freezes = new FreezeLog(activity.getFilesDir(), new FreezeProbe(new File("/proc"),
+                new File("/sys/devices/system/cpu/cpufreq"), comm, TICKS_PER_SECOND)::watch,
+                () -> AppSwitch.penWords() + "; " + TimelapseRecorder.words(SaiPenSetup.containerRoot));
+            /* SAI's build too: places in its code mean something only with it */
+            String folder = androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity).getString("saipen_sai_dir", null);
+            String build = folder == null ? null : BugReport.saiBuild(new File(folder).getName());
+            s.version = "Pen " + version + " (" + SaiEndedNotice.versionCode(activity) + "), SAI " + (build == null ? "?" : build);
+            s.stuckWords = seconds -> activity.getString(com.winlator.R.string.saipen_one_core, seconds);
+            s.startedAt = SystemClock.uptimeMillis();
         }
         s.appCores = AppCores.create(PenInput.systemProperty(AppCores.PROP), new File("/proc/self/task"),
                                      FastCores.find(new File("/sys/devices/system/cpu")), SaiCores::taskset, s::header);
@@ -237,7 +250,7 @@ public final class SpeedSession {
     /** The speed-test properties set for this session (adb shell setprop), so a log says what it measured. */
     private static String speedTests() {
         StringBuilder b = new StringBuilder("speed tests:");
-        for (String p : new String[]{PenInput.PROP_CURSOR_MS, PenWire.PROP_KEEPALIVE_MS, AppCores.PROP, DebugEnv.PROP, BusySai.PROP_SHARE}) {
+        for (String p : new String[]{PenInput.PROP_CURSOR_MS, PenWire.PROP_KEEPALIVE_MS, AppCores.PROP, DebugEnv.PROP, BusySai.PROP_SHARE, StuckSai.PROP}) {
             String v = PenInput.systemProperty(p).trim();
             if (!v.isEmpty()) b.append(' ').append(p).append('=').append(v);
         }
@@ -270,13 +283,16 @@ public final class SpeedSession {
         lastTickAt = now;
         /* each on its own: an error in one must not switch off the others */
         final int saiNow = sai, allNow = all;
-        Guard.run("the speed log", () -> log.tick(now, saiNow, allNow));
+        updates = 0;
+        /* THE TRAP: with Pen off the screen SAI is stopped, perhaps in the middle of loading: not calm */
+        final int working = busiest != null && busiest.stopped() ? -1 : sai;
+        Guard.run("the speed log", () -> updates = log.tick(now, working, allNow));
         boolean drew = touching || penSinceTick;
         penSinceTick = false;
         boolean saved = savedSinceTick;
         savedSinceTick = false;
         Guard.run("watching for a busy SAI", () -> busyTick(now, saiNow, allNow));
-        Guard.run("watching for a stuck SAI", () -> oneCoreTick(now, drew || saved));
+        Guard.run("watching for a stuck SAI", () -> stuckTick(now, saiNow, drew, saved));
         Guard.run("SAI's cores", () -> {
             cores.tick(now, drew);
             if (appCores != null) appCores.tick();
@@ -302,15 +318,13 @@ public final class SpeedSession {
                 + BusySai.FULL_FOR_MS / 1000 + " s" + (cores.mode() == SaiCores.Mode.OFF ? "" : ": let onto every core"));
             cores.openAll();
             /* once a session: a second time it would only be in the way */
-            if (onBusy != null && !busyTold) onBusy.accept(busyWords);
-            busyTold = true;
+            if (!busyTold) busyTold = say(com.winlator.R.string.saipen_busy_title, busyWords);
         }
         else if (step == BusySai.Step.STILL_FULL) {
             log.note(now, "SAI still uses all it can (" + sai + "%), every core or not: nothing more to give");
             if (samples != null) samples.note(clock(), now, "SAI still full (" + sai + "%) "
                 + BusySai.STILL_FULL_MS / 1000 + " s later: save and close SAI");
-            if (onBusy != null && !stillTold) onBusy.accept(stillWords);
-            stillTold = true;
+            if (!stillTold) stillTold = say(com.winlator.R.string.saipen_busy_still_title, stillWords);
         }
         else if (step == BusySai.Step.BACK) {
             log.note(now, "SAI calm again (" + sai + "%)");
@@ -322,21 +336,56 @@ public final class SpeedSession {
         CpuMeter.update(sai, busy.cores(), busy.isOpen(), saiMb, freeMb);
     }
 
-    /** One SAI thread stuck at a full core while the pen rests (BusySai.oneCore):
-     *  every core for SAI until it starts again, told and logged. `drew`: the
-     *  pen touched, or SAI just saved a file (a long save is busy, not stuck). */
-    private void oneCoreTick(long now, boolean drew) {
-        if (busy == null || busiest == null) return;
-        int top = busiest.tick(now);
-        if (busy.oneCore(now, top, drew) != BusySai.Step.ONE_CORE) return;
-        String what = "one SAI thread (" + busiest.tid() + ") at " + top + "% of a core for "
-            + BusySai.ONE_CORE_FOR_MS / 1000 + " s with the pen away";
-        log.note(now, what + (cores.mode() == SaiCores.Mode.OFF ? "" : ": every core for SAI until it starts again"));
-        if (samples != null) samples.note(clock(), now, what
-            + (cores.mode() == SaiCores.Mode.OFF ? "" : ": let onto every core until SAI starts again"));
-        Log.w(TAG, what);
-        cores.openAll();
-        if (onBusy != null) onBusy.accept(oneCoreWords);
+    /** A message over SAI. False, and nothing is shown, while SAI still loads:
+     *  that keeps a core busy for as long as it takes, and is no trouble. */
+    private boolean say(int title, String text) {
+        if (!stuck.loaded()) return false;
+        tell.accept(title, text);
+        return true;
+    }
+
+    /** Has SAI stopped answering (StuckSai)? Then it is told, with a way to
+     *  close it, and written down for the report (FreezeLog). */
+    private void stuckTick(long now, int sai, boolean drew, boolean saved) {
+        if (busiest == null) return;
+        busiest.tick(now);
+        seconds.add(now, sai, updates, drew);
+        BusiestThread.Full full = busiest.full();
+        StuckSai.Step step = stuck.tick(now, full, busiest.stopped(), log.loaded(), drew, updates, saved);
+        boolean pinned = cores.mode() != SaiCores.Mode.OFF;
+        if (step == StuckSai.Step.STUCK) {
+            int s = (int) ((now - full.since) / 1000);
+            /* perhaps SAI only draws something very heavy: then nothing is done that could slow it */
+            boolean open = pinned && !stuck.answering();
+            String what = "one SAI thread (" + full.tid + ") at " + full.percent + "% of a core for " + s + " s, "
+                + (stuck.answering() ? "SAI's picture still changes" : "SAI does not answer") + (open ? ": let onto every core" : "");
+            log.note(now, what);
+            samples.note(clock(), now, what);
+            Log.w(TAG, what);
+            String before = seconds.useBefore(full.since, 10);
+            freezes.begun(full.tid, freezeHeadline(now, full.since, "one SAI thread went round without an end"),
+                what, "since then " + seconds.since(full.since),
+                before.isEmpty() ? "" : "SAI in the seconds before it, percent of a core: " + before);
+            if (open) {
+                busy.stuck(now);
+                cores.openAll();
+            }
+            /* in tens: "over 30 seconds" reads right in every language */
+            say(com.winlator.R.string.saipen_one_core_title, stuckWords.apply(s < 10 ? s : s / 10 * 10));
+        }
+        else if (step == StuckSai.Step.OVER) {
+            String what = " after " + stuck.lastedMs() / 1000 + " s, SAI goes on";
+            log.note(now, "the busy SAI thread is done" + what);
+            samples.note(clock(), now, "the busy SAI thread is done" + what);
+            freezes.over(what);
+            if (busy.unstuck()) cores.back();
+        }
+    }
+
+    /** "2026-12-22 20:49:12, Pen 0.7.3 (103), SAI Alpha.2026.12.01, 37 min after SAI's start: ..."; at: when it began. */
+    private String freezeHeadline(long now, long at, String what) {
+        return CrashLog.when(System.currentTimeMillis() - (now - at)) + ", " + version + ", "
+            + Math.max(0, at - startedAt) / 60_000 + " min after SAI's start: " + what;
     }
 
     private static String clock() {
@@ -571,6 +620,26 @@ public final class SpeedSession {
         });
     }
 
+    /** Just before SAI is ended by hand (SaiSession.closeStuck), not on the UI
+     *  thread: what goes on inside it, asked while it is still there. Mostly
+     *  about a second, LAST_LOOK_MAX_MS at most. */
+    static void lastLook(File driveC) {
+        SpeedSession s = current;
+        if (s == null || s.freezes == null) return;
+        Guard.run("the last look at SAI before closing it", () -> {
+            long now = SystemClock.uptimeMillis();
+            s.freezes.closing(s.freezeHeadline(now, now, "Close SAI was chosen, no freeze noticed before"),
+                () -> FreezeLog.where(new File(driveC, SaiPenRequests.WHERE_FILE), SaiPenRequests::whereSai, WHERE_WAIT_MS),
+                "closed by hand (Close SAI) at " + clock() + "; in the last half a minute " + s.seconds.since(now - 30_000),
+                "SAI in its last seconds, percent of a core: " + s.seconds.useBefore(now, 10));
+        });
+    }
+
+    /** winhandler.exe needs about a second for it. */
+    private static final long WHERE_WAIT_MS = 2500;
+    /** lastLook() never takes longer. */
+    static final long LAST_LOOK_MAX_MS = WHERE_WAIT_MS + 3000;
+
     public static void coverLifted() {
         SpeedSession s = current;
         if (s != null) s.log.onCoverLifted(SystemClock.uptimeMillis());
@@ -589,6 +658,7 @@ public final class SpeedSession {
         if (s == null) return;
         current = null;
         s.thread.shutdownNow();
+        if (s.freezes != null) s.freezes.stop();
         /* each on its own: the session ends here (Winlator's exit, SAI's own
          * cross), and an error in a log must not keep it, or the time per
          * drawing, from being finished */

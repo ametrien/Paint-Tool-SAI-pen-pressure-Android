@@ -19,8 +19,8 @@
     <string name="saipen_gestures_reset">Вернуть стандартные</string>
     <string name="saipen_gestures_reset_all">Вернуть стандартные для всех жестов</string>
     <string name="saipen_gestures_more_devices">Другие устройства</string>
-    <string name="saipen_gestures_two_drag">Два пальца двигают холст плавно</string>
-    <string name="saipen_gestures_two_drag_note">Холст идёт за пальцами, как с инструментом «рука» в SAI, а не шагами. Начинайте обоими пальцами на холсте: на панели это сработает как нажатие. Это новое, напишите мне, если станет хуже.</string>
+    <string name="saipen_gestures_two_drag">Два пальца двигают холст плавно (экспериментально)</string>
+    <string name="saipen_gestures_two_drag_note">Экспериментальная функция, по умолчанию выключена. Холст идёт за пальцами, как с инструментом «рука» в SAI, а не шагами. Начинайте обоими пальцами на холсте: на панели это сработает как нажатие. Пока она включена, сохраняйте рисунок почаще. Если SAI зависнет или холст станет двигаться хуже, выключите её и напишите мне.</string>
     <string name="saipen_gestures_pinch_reverse">Щипок масштабирует наоборот</string>
     <string name="saipen_gestures_pinch_reverse_note">Включите, если в SAI отмечено обратное направление масштаба колесом мыши: SAI переворачивает и щипок.</string>
     <string name="saipen_gestures_edge_note">Свайпы от края работают в середине каждой стороны: остальное Android оставляет для своего жеста «Назад».</string>

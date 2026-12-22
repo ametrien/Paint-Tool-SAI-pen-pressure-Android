@@ -16,8 +16,8 @@
     <string name="saipen_gestures_reset">恢复标准</string>
     <string name="saipen_gestures_reset_all">所有手势恢复标准</string>
     <string name="saipen_gestures_more_devices">其他设备</string>
-    <string name="saipen_gestures_two_drag">双指平滑移动画布</string>
-    <string name="saipen_gestures_two_drag_note">画布会像使用 SAI 的抓手工具一样跟随手指移动，而不是一格一格地移动。请将两根手指都放在画布上开始：如果放在面板上，会被当作点按面板。这是新功能，如果反而不好用，请告诉我。</string>
+    <string name="saipen_gestures_two_drag">双指平滑移动画布（实验性）</string>
+    <string name="saipen_gestures_two_drag_note">实验性功能，默认关闭。画布会像使用 SAI 的抓手工具一样跟随手指移动，而不是一格一格地移动。请将两根手指都放在画布上开始：如果放在面板上，会被当作点按面板。开启期间请经常保存画作。如果 SAI 卡死或画布移动变差，请关闭它并告诉我。</string>
     <string name="saipen_gestures_pinch_reverse">反向双指缩放</string>
     <string name="saipen_gestures_pinch_reverse_note">如果您在 SAI 中勾选了反转鼠标滚轮缩放方向的选项，请打开此项：SAI 也会把双指缩放反过来。</string>
     <string name="saipen_gestures_edge_note">从边缘滑入只在每条边的中间部分有效：其余部分留给 Android 的返回手势。</string>

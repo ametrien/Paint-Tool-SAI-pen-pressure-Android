@@ -68,6 +68,17 @@ public final class BugReport {
         return this;
     }
 
+    /** Numbered entries (CrashLog.entry: a headline, then its details), newest first. */
+    public BugReport entries(List<String> entries) {
+        if (entries.isEmpty()) line(2, "none noted");
+        for (int i = 0; i < entries.size(); i++) {
+            String[] l = entries.get(i).split("\n");
+            line(2, (i + 1) + ". " + l[0]);
+            for (int k = 1; k < l.length; k++) line(5, l[k]);
+        }
+        return this;
+    }
+
     public BugReport heading(String name) {
         lines.add("");
         lines.add(name + ":");

@@ -106,9 +106,8 @@
     <string name="saipen_cores_all">整个 SAI</string>
     <string name="saipen_cores_off">关闭</string>
     <string name="saipen_cores_drawing_what">负责绘画的线程使用高速核心。菜单和 SAI 的其他部分保持不变。</string>
-    <string name="saipen_one_core_title">SAI 的某个部分卡住了</string>
-    <string name="saipen_one_core">笔静止时，SAI 的某个部分已经连续 %1$d 秒占满一整个核心，之前 SAI 就是这样卡死的。所以在您关闭并重新启动 SAI 之前，Pen 会让 SAI 使用这台设备的所有核心。如果 SAI 只是太忙，这会有帮助；如果它已经彻底卡死，则没有用。\n\n如果 SAI 还有响应，请现在就保存您的作品。如果没有响应，可以在这里关闭它。如果 SAI 只是在保存或打开一个大文件，可以忽略这条消息。</string>
-    <string name="saipen_one_core_no_pin">笔静止时，SAI 的某个部分已经连续 %1$d 秒占满一整个核心，之前 SAI 就是这样卡死的。\n\n如果 SAI 还有响应，请现在就保存您的作品；如果一直很慢，请关闭并重新启动 SAI。如果没有响应，可以在这里关闭它。如果 SAI 只是在保存或打开一个大文件，可以忽略这条消息。</string>
+    <string name="saipen_one_core_title">SAI 似乎卡住了</string>
+    <string name="saipen_one_core">SAI 的某个部分已经连续 %1$d 秒以上不停地占满一整个核心，之前 SAI 就是这样卡死的。\n\n如果 SAI 还有响应，请现在就保存您的作品。如果没有响应，可以在这里关闭它：Pen 会同时为“报告问题”记录 SAI 卡在了哪里。\n\n如果 SAI 只是在保存或打开一个大文件，请稍等。</string>
     <string name="saipen_busy_still_title">SAI 可能已经停止响应</string>
     <string name="saipen_busy_still">SAI 又满负荷运行了 %1$d 秒，而且已经没有其他核心可以分给它了。\n\n如果 SAI 还有响应，请现在就保存作品，关闭 SAI，然后重新启动。如果没有响应，可以在这里关闭它。</string>
     <string name="saipen_busy_title">SAI 正在使用它能用的所有核心</string>
@@ -605,7 +604,7 @@
     <string-array name="saipen_whats_new">
         <item>SAI 保存的 .psd 文件现在在作品列表中有预览图了。</item>
         <item>当 SAI 停止响应并被 Pen 发现时，Pen 会提供「关闭 SAI」。SAI 会保留画作的副本：重新启动后打开 Aborted Works 即可。</item>
-        <item>「报告问题」现在也包含 SAI 自己记录的错误。可在「帮助」的「SAI 自己的错误日志」中查看。</item>
+        <item>「报告问题」现在也包含 SAI 自己记录的错误，以及 SAI 卡住时内部的情况。SAI 的错误可在「帮助」的「SAI 自己的错误日志」中查看。</item>
         <item>切换到别的应用再回来后，SAI 有时会一直卡住，直到下一次切换。已修复。</item>
         <item>屏幕按键旁的 Ref：SAI 上方的参考窗口。在画作旁显示参考图（粘贴、从其他应用拖入，或放在 Documents/SAI Drawings/References 中），可模糊、黑白、明暗、翻转和半透明。</item>
         <item>参考窗口中的 3D：可摆姿势的人体，附带现成的姿势和手势。此界面上新的「3D 姿势」按钮可设置并保存姿势。也可以添加自己的 .glb 模型。</item>

@@ -39,26 +39,11 @@ public final class BusySai {
 
     /** STILL_FULL: SAI uses all it can even with every core: only saving
      *  and closing SAI is left (told once until BACK). */
-    public enum Step { NONE, OPEN_ALL, BACK, STILL_FULL, ONE_CORE }
+    public enum Step { NONE, OPEN_ALL, BACK, STILL_FULL }
 
-    /**
-     * One SAI thread at ONE_CORE_PERCENT of a core or more for ONE_CORE_FOR_MS
-     * while the pen is away (ONE_CORE). Why (2026-11-29, Tab S6 Lite, big
-     * canvas): one SAI thread went round at ~100% of one core, SAI as a whole
-     * stayed near half of all it could use, so the full check above never
-     * fired, and SAI stopped answering. The cause is not known; every core
-     * for SAI until it is closed and started again may keep the rest of SAI
-     * answering, slower maybe, but not frozen.
-     */
-    public static final int ONE_CORE_PERCENT = 95;
-    /* 30 s, not 10: saving or opening a big canvas, or a long filter, keeps
-     * one thread at a full core for 10 s and more, and that is no freeze
-     * (the 2026-11-29 freeze went on for minutes). A file SAI writes under
-     * SAI Drawings starts the wait again too (SpeedSession). */
-    public static final long ONE_CORE_FOR_MS = 30_000;
-    private long oneSince = -1;
-    /** Opened for one stuck core: stays open until SAI starts again (no BACK). */
-    private boolean stuck;
+    /** One SAI thread goes round without an end (StuckSai): the rest of SAI may
+     *  use every core until that is over; stuckOpened: it was not so already. */
+    private boolean stuck, stuckOpened;
 
     /** Cores' worth SAI can use at once (2 = 200%). */
     private final int cores;
@@ -143,31 +128,28 @@ public final class BusySai {
     }
 
     /**
-     * Once a second, after tick(). busiest: percent of one core of SAI's
-     * busiest thread, -1 if not known; drew: the pen touched since the last
-     * tick. ONE_CORE once a session, after which every core stays SAI's.
+     * One SAI thread goes round without an end (StuckSai.STUCK): every core
+     * for SAI, so that whatever waits for the same core gets one of its own.
+     * If SAI goes on then, a core was what it lacked.
      */
-    public Step oneCore(long now, int busiest, boolean drew) {
-        if (stuck) return Step.NONE;
-        if (busiest < ONE_CORE_PERCENT || drew) {
-            oneSince = -1;
-            return Step.NONE;
-        }
-        if (oneSince < 0) oneSince = now;
-        if (now - oneSince < ONE_CORE_FOR_MS) return Step.NONE;
+    public void stuck(long now) {
         stuck = true;
-        if (!open) {
-            open = true;
-            openAt = now;
-            stillTold = false;
-            calmSince = -1;
-        }
-        return Step.ONE_CORE;
+        stuckOpened = !open;
+        if (open) return;
+        open = true;
+        openAt = now;
+        stillTold = false;
+        calmSince = -1;
     }
 
-    /** Every core given for one stuck core: until SAI starts again. */
-    public boolean isStuck() {
-        return stuck;
+    /** That is over (StuckSai.OVER). True: the fast cores again, now. */
+    public boolean unstuck() {
+        boolean back = stuck && stuckOpened;
+        stuck = stuckOpened = false;
+        if (!back) return false;
+        open = false;
+        fullSince = -1;
+        return true;
     }
 
     /** The red line: percent of one core from which SAI counts as full (180 with 2 cores). */

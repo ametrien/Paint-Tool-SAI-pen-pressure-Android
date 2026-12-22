@@ -39,9 +39,13 @@ public final class SaiCalm {
     private long calmSince = -1;
     private long settledAt = -1;
 
-    /** One reading. True the moment SAI has settled (once). */
+    /** One reading, -1 when unknown. True the moment SAI has settled (once). */
     public synchronized boolean onReading(int percent, long now) {
-        if (settledAt >= 0 || percent < 0) return false;
+        if (settledAt >= 0) return false;
+        if (percent < 0) {
+            calmSince = -1;     /* not known to have stayed calm */
+            return false;
+        }
         boolean calm = percent < FLOOR
             || (loading.size() >= MIN_LOADING_READINGS && percent < loadingLevel() * DROP_TO);
         if (!calm) {

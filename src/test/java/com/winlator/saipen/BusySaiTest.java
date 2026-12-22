@@ -122,42 +122,40 @@ public class BusySaiTest {
     }
 
     @Test
-    public void oneStuckCoreWithThePenAwayOpensEveryCoreForGood() {
+    public void aStuckThreadOpensEveryCoreUntilSaiGoesOn() {
         BusySai b = new BusySai(2, 2);
-        int n = (int) (BusySai.ONE_CORE_FOR_MS / 1000);
-        for (int i = 0; i < n; i++) {
-            b.tick(i * 1000, 105);
-            assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 99, false));
-        }
-        b.tick(n * 1000, 105);
-        assertEquals(BusySai.Step.ONE_CORE, b.oneCore(n * 1000, 99, false));
+        for (int i = 0; i < 30; i++) assertEquals(BusySai.Step.NONE, b.tick(i * 1000, 105));
+        b.stuck(30_000);
         assertTrue(b.isOpen());
-        assertTrue(b.isStuck());
-        for (int i = n + 1; i < 300; i++) {
-            assertEquals(BusySai.Step.NONE, b.tick(i * 1000, 5));
-            assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 99, false));
-        }
+        /* one thread at a whole core is under the "calm" line of two cores: that must not take the cores back */
+        for (int i = 31; i < 300; i++) assertEquals(BusySai.Step.NONE, b.tick(i * 1000, 105));
         assertTrue(b.isOpen());
+        assertTrue("the fast cores come back, not only after a restart of SAI", b.unstuck());
+        assertFalse(b.isOpen());
+        assertFalse("only once", b.unstuck());
+        /* and everything works as before */
+        BusySai.Step[] s = run(b, 301, 11, 199);
+        assertEquals(1, count(s, BusySai.Step.OPEN_ALL));
     }
 
     @Test
-    public void thePenOrALowerCoreStartsTheWaitAgain() {
+    public void aStuckThreadWhileTheCoresAreOpenAlreadyLeavesThatToTheOldRule() {
         BusySai b = new BusySai(2, 2);
-        int n = (int) (BusySai.ONE_CORE_FOR_MS / 1000);
-        /* the pen, or a file SAI saved (SpeedSession passes it as `drew`) */
-        for (int i = 0; i < n - 1; i++) b.oneCore(i * 1000, 100, false);
-        assertEquals(BusySai.Step.NONE, b.oneCore((n - 1) * 1000, 100, true));
-        for (int i = n; i < 2 * n - 1; i++) assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 100, false));
-        assertEquals(BusySai.Step.NONE, b.oneCore((2 * n - 1) * 1000, 90, false));
-        assertEquals(BusySai.Step.NONE, b.oneCore(2 * n * 1000, -1, false));
+        run(b, 0, 11, 199);
+        assertTrue(b.isOpen());
+        b.stuck(11_000);
+        assertFalse("not opened for the stuck thread, so not closed for it", b.unstuck());
+        assertTrue(b.isOpen());
+        assertEquals(1, count(run(b, 12, 40, 20), BusySai.Step.BACK));
         assertFalse(b.isOpen());
     }
 
     @Test
-    public void aLongSaveIsNoStuckCore() {
-        /* ten seconds and more at a full core while SAI saves a big canvas */
+    public void nothingToEndWithoutAStuckThread() {
         BusySai b = new BusySai(2, 2);
-        for (int i = 0; i <= 25; i++) assertEquals(BusySai.Step.NONE, b.oneCore(i * 1000, 100, false));
-        assertFalse(b.isStuck());
+        assertFalse(b.unstuck());
+        run(b, 0, 11, 199);
+        assertFalse(b.unstuck());
+        assertTrue(b.isOpen());
     }
 }

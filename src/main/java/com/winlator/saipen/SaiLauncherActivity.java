@@ -777,6 +777,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         r.item("Speed log", BugReport.onOff(prefs.getBoolean(SpeedSession.PREF_SPEED_LOG, FirstRun.SPEED_LOG)));
         r.item("On-screen keys", BugReport.onOff(prefs.getBoolean(FloatingKeys.PREF_ON, FloatingKeys.ON_BY_DEFAULT)));
         r.item("Gestures changed", String.valueOf(Gestures.changed(Gestures.actions(prefs.getAll()))));
+        r.item("Two fingers move the canvas", prefs.getBoolean(Gestures.TWO_FINGER_DRAG_PREF, false) ? "smoothly (experimental)" : "in steps (default)");
         r.item("Start SAI right away", BugReport.onOff(prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART)));
 
         /* Winlator's settings and Box64: changed there, they change how SAI runs */
@@ -851,24 +852,16 @@ public class SaiLauncherActivity extends AppCompatActivity {
         r.heading("Last time SAI did not close by itself");
         r.item("What", prefs.getString(SaiEndedNotice.PREF_LAST, "never noticed"));
 
-        java.util.List<String> crashes = CrashLog.entries(getFilesDir());
+        /* SAI that stopped answering, or kept a core busy that long: what went on inside it (FreezeLog) */
+        r.heading("Times SAI stood still (newest first, up to " + FreezeLog.MAX + ")");
+        r.entries(FreezeLog.entries(getFilesDir()));
+
         r.heading("Last crashes (newest first, up to " + CrashLog.MAX + ")");
-        if (crashes.isEmpty()) r.line(2, "none noted");
-        for (int i = 0; i < crashes.size(); i++) {
-            String[] lines = crashes.get(i).split("\n");
-            r.line(2, (i + 1) + ". " + lines[0]);
-            for (int k = 1; k < lines.length; k++) r.line(5, lines[k]);
-        }
+        r.entries(CrashLog.entries(getFilesDir()));
 
         /* errors that ended nothing (Guard): a part of Pen that did not work */
-        java.util.List<String> caught = Guard.entries(getFilesDir());
         r.heading("Errors Pen caught and went on after (newest first)");
-        if (caught.isEmpty()) r.line(2, "none noted");
-        for (int i = 0; i < caught.size(); i++) {
-            String[] lines = caught.get(i).split("\n");
-            r.line(2, (i + 1) + ". " + lines[0]);
-            for (int k = 1; k < lines.length; k++) r.line(5, lines[k]);
-        }
+        r.entries(Guard.entries(getFilesDir()));
 
         /* what SAI itself noted: a crash inside it, a file it could not read (SaiErrorLog) */
         r.heading("Errors SAI wrote down itself (its last " + SaiErrorLog.REPORT_FILES + " sessions with any, newest first)");

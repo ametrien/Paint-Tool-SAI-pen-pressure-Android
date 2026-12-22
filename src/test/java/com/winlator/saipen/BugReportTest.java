@@ -21,6 +21,28 @@ public class BugReportTest {
     }
 
     @Test
+    public void entriesAreNumberedWithTheirDetailsIndented() {
+        String t = new BugReport("0.7.3", 104).heading("Crashes").entries(java.util.Arrays.asList(
+            CrashLog.entry("2026-12-22 20:49:12: first", "why", "where"), "second")).heading("None").entries(new java.util.ArrayList<>()).text();
+        assertEquals("Pen 0.7.3 (104)\n\nCrashes:\n  1. 2026-12-22 20:49:12: first\n     why\n     where\n  2. second\n\nNone:\n  none noted\n", t);
+    }
+
+    @Test
+    public void nothingOfAFreezeIsHidden() {
+        /* places in code, clocks and counts look a little like file names and numbers to hide */
+        for (String l : new String[] {
+            "2026-12-22 20:49:12, Pen 0.7.3 (104), SAI Alpha.2026.12.01, 37 min after SAI's start: one SAI thread went round without an end",
+            "one SAI thread (14106) at 99% of a core for 30 s, SAI does not answer: let onto every core",
+            "thread 14106 (SAI's main one): 99% of a core, waited for a core 0.4% of the time; 98% of its work in its own code, 2% in Android's; on cpu6, may use cpu6-7",
+            "Pen's and Wine's other programs: 17% of a core together (sai.penpress 14%, wineserver 3%)",
+            "memory: SAI 812 MB and 120 MB swapped out, 640 MB free on the device; clocks: cpu0+ 1804 MHz, cpu6+ 2304 MHz",
+            "pen: tablet open, 1200 packets posted, SAI took 1180; timelapse: last picture 95 s ago, one half written, 3 waiting for Pen",
+            "in its code: it was at sai2.exe+0x2f41a0 (14 of 20 looks), sai2.exe+0x2f41c8 (5), wintab32.dll+0x1c20 (1)",
+            "in its code: called from sai2.exe+0x14c1, USER32.dll+0x45cd2, kernel32.dll+0x27cb9, ntdll.dll+0x58813"})
+            assertEquals(l, BugReport.safe(l));
+    }
+
+    @Test
     public void neverALicenceNumberOrAPath() {
         String t = new BugReport("0.5.1", 58)
             .add("Licence", "sai-000123456789.slc")

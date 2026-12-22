@@ -232,17 +232,26 @@ public final class SpeedLog {
 
     /**
      * Once a second. cpuSai and cpuAll are percent of one core (200 = two
-     * cores busy), -1 when unknown.
+     * cores busy), -1 when unknown. How often SAI's picture changed since the
+     * last tick.
      */
-    public synchronized void tick(long now, int cpuSai, int cpuAll) {
+    public synchronized int tick(long now, int cpuSai, int cpuAll) {
         if (up >= 0 && now - up > TAIL_MS) endStroke();
         /* a second wholly after SAI's window appeared */
-        if (saiWindow >= 0 && now - saiWindow >= 1000 && cpuSai >= 0 && calm.onReading(cpuSai, now)) {
+        if (saiWindow >= 0 && now - saiWindow >= 1000 && calm.onReading(cpuSai, now)) {
             settled = now;
             out.line(at(now) + "  SAI settled (" + cpuSai + "%, it loaded at " + calm.loadingLevel() + "%)");
         }
         out.line(at(now) + "  draws " + updatesThisSecond + "  cpu SAI " + cpu(cpuSai) + " app " + cpu(cpuAll));
+        int updates = updatesThisSecond;
         updatesThisSecond = 0;
+        return updates;
+    }
+
+    /** SAI has finished loading: it has settled, and the start-up cover is
+     *  gone. The cover alone says too little: it goes after a time anyway. */
+    public synchronized boolean loaded() {
+        return settled >= 0 && coverLifted >= 0;
     }
 
     private static String cpu(int v) {

@@ -527,6 +527,54 @@ static void test_gather(void)
     CHECK(sizeof(int32_t) * 4 == sizeof o, "out holds x, y, w, h");
 }
 
+static int after_call(const char *bytes, int n)
+{
+    /* the n bytes of an instruction, right before the address; no call before them */
+    unsigned char b[7];
+    memset(b, 0x90, sizeof(b));
+    memcpy(b + 7 - n, bytes, (size_t)n);
+    return wh_after_call(b);
+}
+
+static void test_where_sai(void)
+{
+    /* WHERE_SAI: places in a stuck SAI's code */
+    static const struct wh_module m[] = {
+        { 0x140000000ULL, 0x500000, "sai2.exe" }, { 0x7ff812340000ULL, 0x1000, "wintab32.dll" }, { 0x10000, 0x10, "small.dll" },
+    };
+    char t[200];
+    CHECK(wh_place(m, 3, 0x1402f41a0ULL, t, sizeof(t)) && strcmp(t, "sai2.exe+0x2f41a0") == 0, "WHERE_SAI: a place in SAI");
+    CHECK(wh_place(m, 3, 0x7ff812340000ULL, t, sizeof(t)) && strcmp(t, "wintab32.dll+0x0") == 0, "WHERE_SAI: a DLL's first byte, far up in memory");
+    CHECK(wh_place(m, 3, 0x1000f, t, sizeof(t)) && strcmp(t, "small.dll+0xf") == 0, "WHERE_SAI: its last byte");
+    CHECK(!wh_place(m, 3, 0x10010, t, sizeof(t)) && strcmp(t, "?") == 0, "WHERE_SAI: one past it is in no program");
+    CHECK(!wh_place(m, 3, 0, t, sizeof(t)) && !wh_place(m, 0, 0x1402f41a0ULL, t, sizeof(t)), "WHERE_SAI: nowhere, and no programs known");
+
+    struct wh_spots s = { 0 };
+    CHECK(wh_spots_text(&s, m, 3, 6, t, sizeof(t)) == 0 && t[0] == 0, "WHERE_SAI: nothing seen, nothing said");
+    for (int i = 0; i < 20; i++) wh_seen(&s, i % 4 == 0 ? 0x140000010ULL : i == 5 ? 5 : 0x1402f41a0ULL);
+    CHECK(wh_spots_text(&s, m, 3, 6, t, sizeof(t)) == 3
+        && strcmp(t, "sai2.exe+0x2f41a0 (14 of 20 looks), sai2.exe+0x10 (5), ? (1)") == 0, "WHERE_SAI: the place it is at most often comes first");
+    CHECK(wh_spots_text(&s, m, 3, 1, t, sizeof(t)) == 1 && strcmp(t, "sai2.exe+0x2f41a0 (14 of 20 looks)") == 0, "WHERE_SAI: only as many as asked for");
+    char small[45];
+    CHECK(wh_spots_text(&s, m, 3, 6, small, sizeof(small)) == 1
+        && strcmp(small, "sai2.exe+0x2f41a0 (14 of 20 looks)") == 0, "WHERE_SAI: one that does not fit is left out whole");
+    memset(&s, 0, sizeof(s));
+    for (int i = 0; i < 3 * WH_SPOTS_MAX; i++) wh_seen(&s, 0x140000000ULL + (unsigned)i);
+    wh_seen(&s, 0x140000000ULL);
+    CHECK(s.n == WH_SPOTS_MAX && s.looks == 3 * WH_SPOTS_MAX + 1 && s.times[0] == 2, "WHERE_SAI: more places than there is room for");
+
+    CHECK(after_call("\xE8\x10\x20\x30\x40", 5), "WHERE_SAI: a call to a fixed place");
+    CHECK(after_call("\xFF\xD0", 2) && after_call("\x41\xFF\xD2", 3), "WHERE_SAI: a call through a register");
+    CHECK(after_call("\xFF\x15\x10\x20\x30\x40", 6), "WHERE_SAI: a call to Windows (through the import table)");
+    CHECK(after_call("\xFF\x50\x18", 3) && after_call("\xFF\x90\x10\x01\x00\x00", 6), "WHERE_SAI: a call to an object's function");
+    CHECK(after_call("\xFF\x54\x24\x08", 4) && after_call("\xFF\x94\x24\x10\x01\x00\x00", 7), "WHERE_SAI: a call through the stack");
+    CHECK(after_call("\xFF\x14\xC8", 3) && after_call("\xFF\x14\x85\x10\x20\x30\x40", 7), "WHERE_SAI: a call through a table");
+    CHECK(!after_call("", 0) && !after_call("\xE9\x10\x20\x30\x40", 5) && !after_call("\xFF\xE0", 2) && !after_call("\xFF\xC0", 2),
+        "WHERE_SAI: a jump or a sum is no call");
+    CHECK(!after_call("\xFF\xD0\x90", 3) && !after_call("\xE8\x10\x20\x30\x40\x90", 6) && !after_call("\xFF\x50\x18\x90", 4),
+        "WHERE_SAI: a call that ends elsewhere does not count");
+}
+
 int main(void)
 {
     test_layout();
@@ -547,6 +595,7 @@ int main(void)
     test_restore_sai();
     test_program_exit();
     test_type_text();
+    test_where_sai();
     printf("%d winhandler protocol case(s), %d failure(s)\n", cases, failures);
     return failures ? 1 : 0;
 }

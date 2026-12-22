@@ -82,9 +82,19 @@ public final class AppSwitch {
     private static String words(Context app) {
         File proc = new File("/proc");
         File ownThread = new File(new File(new File(proc, "self"), "task"), String.valueOf(android.os.Process.myTid()));
+        return words(proc, android.os.Process.myPid(), ownThread, "sai2.exe", refreshRate(app), dllStatus());
+    }
+
+    private static File dllStatus() {
         File sent = PenSampleSender.statusFile;
-        File dll = sent == null ? null : new File(sent.getParentFile(), "wt_status.txt");
-        return words(proc, android.os.Process.myPid(), ownThread, "sai2.exe", refreshRate(app), dll);
+        return sent == null ? null : new File(sent.getParentFile(), "wt_status.txt");
+    }
+
+    /** "pen: tablet open, 1200 packets posted, SAI took 1180", for a SAI that has stopped answering (FreezeLog). */
+    static String penWords() {
+        File f = dllStatus();
+        String pen = f == null ? null : dllWords(read(f));
+        return "pen: " + (pen == null ? "?" : pen);
     }
 
     @SuppressWarnings("deprecation")

@@ -1,6 +1,7 @@
 package com.winlator.saipen;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
@@ -93,6 +94,36 @@ public class SpeedLogTest {
         assertTrue(l, l.startsWith("  13.0s"));
         s.finish(20000);
         assertEquals("  SAI settled:    13.0 s after the start", find("SAI settled:"));
+    }
+
+    @Test
+    public void loadedIsSettledAndTheCoverGone() {
+        SpeedLog s = log();
+        s.onSaiWindow(8000);
+        for (int t = 9; t <= 12; t++) s.tick(t * 1000, 60, 90);
+        for (int t = 13; t <= 15; t++) s.tick(t * 1000, 9, 30);
+        assertTrue("settled", find("SAI settled") != null);
+        assertFalse("the cover is still up: nothing may come over it", s.loaded());
+        s.onCoverLifted(16_000);
+        assertTrue(s.loaded());
+        /* the cover goes after a time anyway, on a slow device while SAI still loads */
+        s = log();
+        s.onSaiWindow(8000);
+        s.onCoverLifted(68_000);
+        for (int t = 9; t <= 90; t++) s.tick(t * 1000, 60, 90);
+        assertFalse(s.loaded());
+    }
+
+    @Test
+    public void leavingPenWhileSaiLoadsIsNotTheEndOfLoading() {
+        SpeedLog s = log();
+        s.onSaiWindow(8000);
+        for (int t = 9; t <= 12; t++) s.tick(t * 1000, 60, 90);
+        for (int t = 13; t <= 60; t++) s.tick(t * 1000, -1, 5);     /* stopped (SpeedSession.tick) */
+        for (int t = 61; t <= 70; t++) s.tick(t * 1000, 60, 90);
+        assertEquals(null, find("SAI settled"));
+        for (int t = 71; t <= 73; t++) s.tick(t * 1000, 9, 30);
+        assertTrue(find("SAI settled").startsWith("  72.0s"));
     }
 
     @Test

@@ -29,6 +29,9 @@ public final class TimelapseRecorder {
     private final File frames, sessionDir, packedRoot, docs;
     private final ScheduledExecutorService thread;
     private final TimelapsePack.Result total = new TimelapsePack.Result();
+    /** This SAI start's, for words(). */
+    private static volatile TimelapseRecorder current;
+    private volatile long lastPictureAt = -1;
 
     private TimelapseRecorder(File containerRoot) {
         frames = TimelapseVideo.framesDir(containerRoot);
@@ -41,7 +44,7 @@ public final class TimelapseRecorder {
     /** Starts packing for one SAI start; null without a container. */
     public static TimelapseRecorder start(File containerRoot) {
         if (containerRoot == null) return null;
-        TimelapseRecorder r = new TimelapseRecorder(containerRoot);
+        TimelapseRecorder r = current = new TimelapseRecorder(containerRoot);
         r.thread.execute(r::onSlowCores);
         r.thread.scheduleWithFixedDelay(r::packNow, POLL_MS, POLL_MS, TimeUnit.MILLISECONDS);
         Log.i(TAG, "timelapse: packing frames into " + r.sessionDir.getName());
@@ -81,6 +84,7 @@ public final class TimelapseRecorder {
                 }
             }
             if (r.frames == 0) return;
+            lastPictureAt = System.currentTimeMillis();
             total.frames += r.frames;
             total.rawBytes += r.rawBytes;
             total.packedBytes += r.packedBytes;
@@ -102,6 +106,37 @@ public final class TimelapseRecorder {
             /* the frames stay in the DLL's folder: packLeftovers takes them later */
             Guard.caught("timelapse: packing the frames", t);
         }
+    }
+
+    /**
+     * What the timelapse is doing, for a SAI that has stopped answering
+     * (FreezeLog). Its pictures are taken inside SAI, by our DLL, so its
+     * folder is looked at, whether or not they are packed meanwhile.
+     */
+    static String words(File containerRoot) {
+        if (containerRoot == null) return "timelapse: ?";
+        TimelapseRecorder r = current;
+        return words(TimelapseVideo.framesDir(containerRoot).listFiles(), r == null ? -1 : r.lastPictureAt, System.currentTimeMillis());
+    }
+
+    /** files: the DLL's folder. packedAt: when a picture was last taken from it, -1 for never. */
+    static String words(File[] files, long packedAt, long now) {
+        int waiting = 0;
+        long newest = packedAt, half = -1;
+        for (File f : files == null ? new File[0] : files) {
+            if (f.getName().endsWith(".frame")) {
+                waiting++;
+                newest = Math.max(newest, f.lastModified());
+            }
+            /* the DLL writes a picture as .tmp and renames it when it is whole */
+            else if (f.getName().endsWith(".tmp")) half = Math.max(half, f.lastModified());
+        }
+        return "timelapse: " + (newest < 0 ? "no picture yet" : "last picture " + ago(now - newest))
+            + (half < 0 ? "" : ", one half written " + ago(now - half)) + (waiting > 0 ? ", " + waiting + " in its folder" : "");
+    }
+
+    private static String ago(long ms) {
+        return Math.max(0, ms) / 1000 + " s ago";
     }
 
     /** SAI has gone: the last frames are packed here, before the app
