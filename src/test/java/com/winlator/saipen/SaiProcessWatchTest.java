@@ -35,6 +35,20 @@ public class SaiProcessWatchTest {
     }
 
     @Test
+    public void onlySaisOwnProcessesAreEndedWhenItDoesNotAnswer() throws Exception {
+        File proc = tmp.newFolder("proc");
+        process(proc, "32062", "sai.penpress");             /* Pen itself */
+        process(proc, "32151", "services.exe");
+        process(proc, "32206", "sai2.exe");
+        process(proc, "32210", "SAI2.exe");
+        new File(proc, "32300").mkdirs();                   /* ended while we looked: no comm */
+        java.util.List<Integer> pids = SaiProcessWatch.pids(proc, "sai2.exe");
+        java.util.Collections.sort(pids);
+        assertEquals(java.util.Arrays.asList(32206, 32210), pids);
+        assertTrue(SaiProcessWatch.pids(new File(tmp.getRoot(), "missing"), "sai2.exe").isEmpty());
+    }
+
+    @Test
     public void aLongNameIsMatchedAsTheKernelCutsIt() throws Exception {
         File proc = tmp.newFolder("proc");
         process(proc, "100", "sai2-alpha-2026");             /* 15 characters kept */

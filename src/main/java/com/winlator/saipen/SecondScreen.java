@@ -206,7 +206,7 @@ public final class SecondScreen {
                 dirty = true;
                 queueCopy();
             } catch (RuntimeException e) {   /* WindowManager.InvalidDisplayException and the like */
-                Log.w(TAG, "second screen: cannot show on that display: " + e);
+                Guard.caught("second screen: cannot show on that display", e);
                 presentation = null;
             }
         }
@@ -233,13 +233,13 @@ public final class SecondScreen {
 
     // ---- copying the view in the strip --------------------------------------
 
-    private final WindowManager.OnWindowModificationListener windowEvents = new WindowManager.OnWindowModificationListener() {
+    private final WindowManager.OnWindowModificationListener windowEvents = SessionGuard.windows("the second screen's window events", new WindowManager.OnWindowModificationListener() {
         @Override public void onUpdateWindowContent(Window w) { if (inStrip(w) || isPartOf(w, following)) changed(); }
         @Override public void onMapWindow(Window w) { changed(); }
         @Override public void onUnmapWindow(Window w) { changed(); }
         @Override public void onUpdateWindowGeometry(Window w, boolean resized) { changed(); }
         @Override public void onChangeWindowZOrder(Window w) { changed(); }
-    };
+    });
 
     /** The window the TV shows. When the artist switches to the view (its tab),
      *  winhandler brings it onto the tablet to set its zoom: the TV keeps showing
@@ -280,7 +280,7 @@ public final class SecondScreen {
             copyQueued = true;
         }
         long wait = Math.max(0, lastCopyAt + FRAME_MS - SystemClock.uptimeMillis());
-        copier.postDelayed(this::copy, wait);
+        copier.postDelayed(Guard.wrap("copying to the second screen", this::copy), wait);
     }
 
     /** The biggest shown window whose left edge is in the strip: SAI's floating view. */

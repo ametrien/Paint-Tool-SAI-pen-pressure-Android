@@ -20,7 +20,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * The browser's previews, made ahead of time so its pages open whole and at
@@ -51,7 +50,7 @@ final class BrowseThumbs {
     private final File dir;
     private final LruCache<String, Bitmap> memory;
     private final Handler ui = new Handler(Looper.getMainLooper());
-    private final ExecutorService loader = Executors.newFixedThreadPool(2);
+    private final ExecutorService loader = Guard.worker("browse-loader", 2, Thread.NORM_PRIORITY, null);
     private final List<Listener> listeners = new CopyOnWriteArrayList<>();
 
     private final android.content.SharedPreferences prefs;
@@ -85,7 +84,7 @@ final class BrowseThumbs {
         stop = false;
         if (urgent) raise();
         if (thread != null && thread.isAlive()) { again = true; return; }
-        thread = new Thread(this::run, "browse-previews");
+        thread = new Thread(Guard.wrap("making the brushes' previews", this::run), "browse-previews");
         thread.start();
     }
 

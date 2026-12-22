@@ -109,17 +109,16 @@
     <string name="saipen_cores_off">Off</string>
     <string name="saipen_cores_drawing_what">The threads that draw get the fast cores. Menus and the rest of SAI stay as before.</string>
     <string name="saipen_one_core_title">One part of SAI is stuck</string>
-    <string name="saipen_one_core">For %1$d seconds one part of SAI has kept a whole core busy while the pen rested, and that is how SAI froze before. So Pen now lets SAI use every core of this device until you close and start SAI again. Drawing may be a little slower, but SAI should keep answering.
-
-Save your drawing now. If SAI was only saving or opening a big file, you can ignore this.</string>
-    <string name="saipen_one_core_no_pin">For %1$d seconds one part of SAI has kept a whole core busy while the pen rested, and that is how SAI froze before. Save your drawing now, and close and start SAI again if it stays slow. If SAI was only saving or opening a big file, you can ignore this.</string>
-    <string name="saipen_busy_still_title">SAI may stop answering soon</string>
-    <string name="saipen_busy_still">SAI has used everything it can for %1$d seconds more, and there are no other cores left to give it. Save your drawing now and close SAI, then start it again.</string>
+    <string name="saipen_one_core">For %1$d seconds one part of SAI has kept a whole core busy while the pen rested, and that is how SAI froze before. So Pen now lets SAI use every core of this device until you close and start SAI again. That can help a busy SAI, but not one that is stuck for good.\n\nIf SAI still answers, save your drawing now. If it does not, you can close it here. If SAI was only saving or opening a big file, you can ignore this.</string>
+    <string name="saipen_one_core_no_pin">For %1$d seconds one part of SAI has kept a whole core busy while the pen rested, and that is how SAI froze before.\n\nIf SAI still answers, save your drawing now, and close and start SAI again if it stays slow. If it does not answer, you can close it here. If SAI was only saving or opening a big file, you can ignore this.</string>
+    <string name="saipen_busy_still_title">SAI may have stopped answering</string>
+    <string name="saipen_busy_still">SAI has used everything it can for %1$d seconds more, and there are no other cores left to give it.\n\nIf SAI still answers, save your drawing now, then close SAI and start it again. If it does not, you can close it here.</string>
     <string name="saipen_busy_title">SAI is using every core it has</string>
-    <string name="saipen_busy_all_cores">For 10 seconds SAI has used all %1$d of the cores it may use, and a SAI that busy can stop answering. So Pen now lets it use every core of this device, out of necessity. It may draw a little slower until it calms down.
-
-Save your drawing now. Closing and starting SAI again brings back the fast cores.</string>
-    <string name="saipen_busy_no_pin">For 10 seconds SAI has used all %1$d of the cores it may use, and a SAI that busy can stop answering. Save your drawing now, and close and start SAI again if it stays slow.</string>
+    <string name="saipen_busy_all_cores">For 10 seconds SAI has used all %1$d of the cores it may use, and a SAI that busy can stop answering. So Pen now lets it use every core of this device, out of necessity. It may draw a little slower until it calms down.\n\nIf SAI still answers, save your drawing now. If it does not, wait a little, or close it here. Closing and starting SAI again brings back the fast cores.</string>
+    <string name="saipen_busy_no_pin">For 10 seconds SAI has used all %1$d of the cores it may use, and a SAI that busy can stop answering.\n\nIf SAI still answers, save your drawing now, and close and start SAI again if it stays slow. If it does not answer, wait a little, or close it here.</string>
+    <string name="saipen_close_sai">Close SAI</string>
+    <string name="saipen_close_sai_title">Close SAI now?</string>
+    <string name="saipen_close_sai_text">SAI is closed at once, without asking you to save, so what you drew since you last saved is not saved.\n\nSAI keeps copies of its own while you draw. When you start SAI again, its Recover Work may offer your drawing, but the last changes can be missing.</string>
     <string name="saipen_cores_all_what">All of SAI on the fast cores. Drawing is fastest, but menus may be slower.</string>
     <string name="saipen_cores_off_what">SAI runs on every core, as Android decides.</string>
     <string name="saipen_cores_past">Pen to screen in past sessions. Less is faster.</string>
@@ -564,7 +563,16 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
 
     <!-- Report a problem (BugReport) -->
     <string name="saipen_report">Report a problem</string>
-    <string name="saipen_report_intro">Paste this with your report (on Reddit or GitHub): the device, Pen\'s and SAI\'s settings and how fast SAI drew. No licence, System ID or file names are in it, and nothing is sent: it is only copied.</string>
+    <string name="saipen_caught">Something in Pen did not work. Help, Report a problem, on Pen\'s screen, says what it was.</string>
+    <string name="saipen_report_intro">Paste this into the Logs field on the bug report page; the button copies it and opens the page. It says what device you have, Pen\'s and SAI\'s settings, how fast SAI drew and which errors Pen and SAI noted. No licence, System ID or file names are in it, and nothing is sent by itself.</string>
+    <string name="saipen_report_page">Copy and open the bug report page</string>
+    <string name="saipen_report_page_opened">Copied. Paste it into the Logs field on the page.</string>
+    <string name="saipen_report_page_none">No browser could open the page. The report is copied, and the page is at %1$s</string>
+    <string name="saipen_report_not_copied">The report could not be copied. Try Share.</string>
+    <string name="saipen_sai_errors">SAI\'s own error log</string>
+    <string name="saipen_sai_errors_sub">Errors SAI noticed and wrote down itself. Every report has the latest ones too</string>
+    <string name="saipen_sai_errors_intro">SAI writes these down itself when something goes wrong inside it. File names and folders are hidden. A freeze often leaves nothing here.</string>
+    <string name="saipen_sai_errors_none">SAI hasn\'t written down any errors.</string>
     <string name="saipen_report_copy">Copy</string>
     <string name="saipen_report_copied">Copied. Paste it into your report.</string>
 
@@ -629,6 +637,9 @@ Save your drawing now. Closing and starting SAI again brings back the fast cores
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
+        <item>The .psd files SAI saves now have a preview in Drawings.</item>
+        <item>If SAI stops answering and Pen notices it, Pen offers Close SAI. SAI keeps its own copy of the drawing: start it again and open the Aborted Works.</item>
+        <item>Report a problem now carries the errors SAI wrote down too. To read them: Help, SAI\'s own error log.</item>
         <item>After switching to another app and back, SAI could stay frozen until the next switch. Fixed.</item>
         <item>Ref, next to the on-screen keys: a reference window over SAI. A picture beside your drawing (paste it, drop it from another app, or keep pictures in Documents/SAI Drawings/References) with blur, black and white, values, flip and see-through.</item>
         <item>3D in the reference window: a body to pose, with ready poses and hands. The new 3D poses button on this screen sets up poses and saves them. Your own .glb models can be added too.</item>

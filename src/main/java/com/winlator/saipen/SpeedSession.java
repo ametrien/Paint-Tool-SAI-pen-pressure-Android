@@ -21,7 +21,6 @@ import java.text.SimpleDateFormat;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Locale;
-import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
@@ -106,7 +105,7 @@ public final class SpeedSession {
             }
         }
         catch (IOException e) {
-            Log.w(TAG, "no log file: " + e);
+            Guard.caught("no speed log file", e);
         }
         final BufferedWriter out = writer;
         SpeedLog log = new SpeedLog(SystemClock.uptimeMillis(), line -> {
@@ -118,11 +117,7 @@ public final class SpeedSession {
             }
             catch (IOException ignored) {}
         });
-        ScheduledExecutorService thread = Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread t = new Thread(r, "sai-speed-log");
-            t.setDaemon(true);
-            return t;
-        });
+        ScheduledExecutorService thread = Guard.timer("sai-speed-log");
         SpeedSession s = new SpeedSession(log, writer, thread);
         current = s;
 
@@ -187,15 +182,11 @@ public final class SpeedSession {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 boolean still = text.equals(s.stillWords), one = text.equals(s.oneCoreWords);
                 try {
-                    new android.app.AlertDialog.Builder(activity, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-                        .setTitle(one ? com.winlator.R.string.saipen_one_core_title
-                                  : still ? com.winlator.R.string.saipen_busy_still_title : com.winlator.R.string.saipen_busy_title)
-                        .setMessage(text)
-                        .setPositiveButton(android.R.string.ok, null)
-                        .show();
+                    CloseSaiDialog.tell(activity, one ? com.winlator.R.string.saipen_one_core_title
+                        : still ? com.winlator.R.string.saipen_busy_still_title : com.winlator.R.string.saipen_busy_title, text);
                 }
                 catch (RuntimeException e) {
-                    Log.w(TAG, "busy message not shown: " + e);
+                    Guard.caught("busy message not shown", e);
                 }
             });
             s.busyWords = activity.getString(s.cores.mode() == SaiCores.Mode.OFF
@@ -217,7 +208,7 @@ public final class SpeedSession {
         started[0] = true;
         s.header("");
 
-        xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
+        xServer.windowManager.addOnWindowModificationListener(SessionGuard.windows("the speed log's window events", new WindowManager.OnWindowModificationListener() {
             @Override
             public void onMapWindow(Window window) {
                 String name = window.isDesktopWindow() ? null : titleOf(window);
@@ -239,7 +230,7 @@ public final class SpeedSession {
             public void onUpdateWindowContent(Window window) {
                 log.onContentUpdate(SystemClock.uptimeMillis());
             }
-        });
+        }));
         thread.scheduleWithFixedDelay(() -> s.tick(SaiProcessWatch.commOf(exeName)), 1000, 1000, TimeUnit.MILLISECONDS);
     }
 
@@ -277,34 +268,26 @@ public final class SpeedSession {
         saiMb = cpu[2] < 0 ? -1 : (int) (cpu[2] / 1024);
         freeMb = MemoryUse.availableMb(new File("/proc/meminfo"));
         lastTickAt = now;
-        log.tick(now, sai, all);
+        /* each on its own: an error in one must not switch off the others */
+        final int saiNow = sai, allNow = all;
+        Guard.run("the speed log", () -> log.tick(now, saiNow, allNow));
         boolean drew = touching || penSinceTick;
         penSinceTick = false;
-        try {
-            busyTick(now, sai, all);
-            boolean saved = savedSinceTick;
-            savedSinceTick = false;
-            oneCoreTick(now, drew || saved);
+        boolean saved = savedSinceTick;
+        savedSinceTick = false;
+        Guard.run("watching for a busy SAI", () -> busyTick(now, saiNow, allNow));
+        Guard.run("watching for a stuck SAI", () -> oneCoreTick(now, drew || saved));
+        Guard.run("SAI's cores", () -> {
             cores.tick(now, drew);
             if (appCores != null) appCores.tick();
-        }
-        catch (RuntimeException e) {
-            header("cores: " + e);
-        }
+        });
         /* a Save As onto another drive is seen here, off the pen's path */
         CanvasTime ct = canvas;
-        if (ct != null) {
-            try {
-                ct.settle();
-            }
-            catch (RuntimeException e) {
-                Log.w(TAG, "time per drawing: looking for a save", e);
-            }
-        }
+        if (ct != null) Guard.run("time per drawing: looking for a save", ct::settle);
         flush();
         if (++ticksSinceSave >= SAVE_EVERY) {
             ticksSinceSave = 0;
-            saveStats();
+            Guard.run("saving the time per drawing", this::saveStats);
         }
     }
 
@@ -477,6 +460,16 @@ public final class SpeedSession {
     public static void pen(boolean nowTouching, long touchedAt) {
         SpeedSession s = current;
         if (s == null) return;
+        try {
+            s.penNow(nowTouching, touchedAt);
+        }
+        catch (Throwable e) {
+            Guard.caught("the speed log: a pen event", e);
+        }
+    }
+
+    private void penNow(boolean nowTouching, long touchedAt) {
+        SpeedSession s = this;
         long now = SystemClock.uptimeMillis();
         if (s.touching == nowTouching) {
             if (nowTouching) s.log.onPenMove(now, touchedAt);
@@ -519,7 +512,7 @@ public final class SpeedSession {
         }
         catch (RuntimeException e) {
             glassState = 0;
-            Log.w(TAG, "frame timestamps: " + e);
+            Guard.caught("frame timestamps", e);
         }
     }
 
@@ -532,24 +525,50 @@ public final class SpeedSession {
          * in single-buffer mode, and confused ones around a switch (764 ms
          * seen with Front buffer while drawing) */
         if (FrontBuffer.offscreen()) return;
-        g.onFrame(frameStart, frameEnd, s.touching, (fs, fe, drawing, gpuDone, shown) -> {
-            PinchLogs.glass(fs, shown);   /* the pinch log: when a zoom step was on the glass */
-            s.log.onFrameFate(fs, fe, drawing, gpuDone, shown);
-        });
+        try {
+            g.onFrame(frameStart, frameEnd, s.touching, (fs, fe, drawing, gpuDone, shown) -> {
+                PinchLogs.glass(fs, shown);   /* the pinch log: when a zoom step was on the glass */
+                s.log.onFrameFate(fs, fe, drawing, gpuDone, shown);
+            });
+        }
+        catch (Throwable e) {
+            Guard.caught("the speed log: frames on the glass", e);
+        }
     }
 
     /** A window's picture went to the GPU (Texture.updateFromDrawable). */
     public static void upload(long nanos, long bytes) {
-        PinchLogs.upload(nanos / 1000, bytes);
-        SpeedSession s = current;
-        if (s != null) s.log.onUpload(nanos / 1000, bytes);
+        try {
+            PinchLogs.upload(nanos / 1000, bytes);
+            SpeedSession s = current;
+            if (s != null) s.log.onUpload(nanos / 1000, bytes);
+        }
+        catch (Throwable e) {
+            Guard.caught("the speed log: a picture sent to the GPU", e);
+        }
     }
 
     /** The app drew a frame for Android (GLRenderer.onDrawFrame), uptimeMillis. */
     public static void frame(long start, long end) {
-        PinchLogs.frame(start, end);
+        try {
+            PinchLogs.frame(start, end);
+            SpeedSession s = current;
+            if (s != null) s.log.onFrame(start, end);
+        }
+        catch (Throwable e) {
+            Guard.caught("the speed log: a frame", e);
+        }
+    }
+
+    /** SAI did not answer and is being closed by hand (SaiSession.closeStuck): for the log and the report. */
+    static void closedStuck() {
         SpeedSession s = current;
-        if (s != null) s.log.onFrame(start, end);
+        if (s == null) return;
+        Guard.run("noting that SAI was closed by hand", () -> {
+            long now = SystemClock.uptimeMillis();
+            s.log.note(now, "SAI did not answer: closed by hand");
+            if (s.samples != null) s.samples.note(clock(), now, "SAI did not answer: closed by hand (Close SAI)");
+        });
     }
 
     public static void coverLifted() {
@@ -560,7 +579,7 @@ public final class SpeedSession {
     /** A line of its own in the log (which also goes to logcat); logcat alone without a session. */
     public static void note(String text) {
         SpeedSession s = current;
-        if (s != null) s.log.note(SystemClock.uptimeMillis(), text);
+        if (s != null) Guard.run("the speed log: a note", () -> s.log.note(SystemClock.uptimeMillis(), text));
         else Log.i(TAG, text);
     }
 
@@ -570,22 +589,31 @@ public final class SpeedSession {
         if (s == null) return;
         current = null;
         s.thread.shutdownNow();
-        if (s.power != null) s.power.stop();
-        FramePacer p = pacer;
-        if (p != null) s.log.note(SystemClock.uptimeMillis(), "frames: " + p.counts());
-        String fb = FrontBuffer.switchesWords();
-        if (fb != null) s.log.note(SystemClock.uptimeMillis(), "front buffer: " + fb);
-        String copies = FrontBuffer.copiesWords();
-        if (copies != null) s.log.note(SystemClock.uptimeMillis(), copies);
-        s.log.finish(SystemClock.uptimeMillis());
-        if (s.samples != null && s.busy != null)
-            s.samples.finish(SystemClock.uptimeMillis(), clock(), s.busy.fullMs(), s.busy.longestFullMs());
-        if (s.canvas != null) {
-            s.canvas.settle();
-            s.canvas.cancel();
-        }
-        if (s.stats != null) s.stats.cancel();
-        s.saveStats();
+        /* each on its own: the session ends here (Winlator's exit, SAI's own
+         * cross), and an error in a log must not keep it, or the time per
+         * drawing, from being finished */
+        Guard.run("the speed log: its end", () -> {
+            if (s.power != null) s.power.stop();
+            FramePacer p = pacer;
+            if (p != null) s.log.note(SystemClock.uptimeMillis(), "frames: " + p.counts());
+            String fb = FrontBuffer.switchesWords();
+            if (fb != null) s.log.note(SystemClock.uptimeMillis(), "front buffer: " + fb);
+            String copies = FrontBuffer.copiesWords();
+            if (copies != null) s.log.note(SystemClock.uptimeMillis(), copies);
+            s.log.finish(SystemClock.uptimeMillis());
+        });
+        Guard.run("SAI's use of the cores: the end", () -> {
+            if (s.samples != null && s.busy != null)
+                s.samples.finish(SystemClock.uptimeMillis(), clock(), s.busy.fullMs(), s.busy.longestFullMs());
+        });
+        Guard.run("time per drawing: the end", () -> {
+            if (s.canvas != null) {
+                s.canvas.settle();
+                s.canvas.cancel();
+            }
+            if (s.stats != null) s.stats.cancel();
+        });
+        Guard.run("saving the time per drawing", s::saveStats);
         if (s.file != null) {
             try {
                 s.file.close();

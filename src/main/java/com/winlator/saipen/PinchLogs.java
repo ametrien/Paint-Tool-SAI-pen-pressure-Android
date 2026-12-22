@@ -14,7 +14,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * Where PinchLog's lines go: logcat (SaiPen), the speed log, and FILE in the
@@ -27,20 +26,12 @@ public final class PinchLogs {
     /** The SAI screen's PinchLog now, for the frame and upload hooks (SpeedSession). */
     public static volatile PinchLog current;
 
-    private static final ExecutorService writer = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "sai-pinch-log");
-        t.setDaemon(true);
-        return t;
-    });
+    private static final ExecutorService writer = Guard.worker("sai-pinch-log");
 
     /* what SAI's process and the cores did during a gesture (PinchProbe),
      * on a thread of its own: reading /proc for every SAI thread takes a few ms */
     private static final java.util.concurrent.ScheduledExecutorService probeThread =
-        Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread t = new Thread(r, "sai-pinch-probe");
-            t.setDaemon(true);
-            return t;
-        });
+        Guard.timer("sai-pinch-probe");
     private static final PinchProbe probe = new PinchProbe(new File("/proc"),
         new File("/sys/devices/system/cpu/cpufreq"), SaiProcessWatch.commOf("sai2.exe"));
     private static PinchProbe.Snapshot before;
@@ -129,7 +120,7 @@ public final class PinchLogs {
                     Files.write(file.toPath(), (String.join("\n", lines) + "\n").getBytes(StandardCharsets.UTF_8));
                 }
                 catch (IOException e) {
-                    Log.w(TAG, "pinch log not saved: " + e);
+                    Guard.caught("pinch log not saved", e);
                 }
             });
         }), android.os.SystemClock.uptimeMillis());

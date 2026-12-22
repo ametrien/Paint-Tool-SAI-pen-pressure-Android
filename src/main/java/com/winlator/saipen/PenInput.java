@@ -330,6 +330,18 @@ public final class PenInput {
         }
     }
 
+    /** After an error in the middle of a touch: the stroke ends where it
+     *  was, nothing stays held, and what waited for its click is dropped. */
+    public void letGo() {
+        if (starting) {
+            scheduler.cancel(startNow);
+            starting = false;
+            startLifted = false;
+            waitN = 0;
+        }
+        if (heldButton != 0) lift(0);    /* 0: no event time */
+    }
+
     /** A hover event of the pen (it is near the glass, not touching). */
     public void onHover(int action, Event e) {
         if (ignoreHover) return;

@@ -7,7 +7,6 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.Locale;
-import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
@@ -44,11 +43,7 @@ public final class AppSwitch {
      *  app only after the activity is shown. */
     static final long SETTLE_MS = 1000;
 
-    private static final ScheduledExecutorService thread = Executors.newSingleThreadScheduledExecutor(r -> {
-        Thread t = new Thread(r, "sai-app-switch");
-        t.setDaemon(true);
-        return t;
-    });
+    private static final ScheduledExecutorService thread = Guard.timer("sai-app-switch");
 
     /** When the app last left the screen (uptime ms), -1 before. */
     private static volatile long leftAt = -1;

@@ -1,6 +1,7 @@
 package com.winlator.saipen;
 
 import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -73,6 +74,98 @@ public class PsdThumbTest {
         }
         catch (IOException e) {
             assertTrue(e.getMessage(), e.getMessage().contains("no thumbnail"));
+        }
+    }
+
+    /* ---- the finished picture, for SAI's .psd without a small one ---- */
+
+    /** A picture file: left half `left`, right half `right` (r, g, b or one grey). */
+    private static byte[] picture(int version, int mode, int w, int h, int channels, boolean packed,
+                                  int[] left, int[] right) throws IOException {
+        ByteArrayOutputStream all = new ByteArrayOutputStream();
+        DataOutputStream o = new DataOutputStream(all);
+        o.writeBytes("8BPS"); o.writeShort(version); o.write(new byte[6]);
+        o.writeShort(channels); o.writeInt(h); o.writeInt(w); o.writeShort(8); o.writeShort(mode);
+        o.writeInt(0);
+        o.writeInt(0);
+        if (version == 2) o.writeLong(6); else o.writeInt(6);
+        o.write(new byte[]{1, 1, 1, 1, 1, 1});                // the layers: passed over
+        o.writeShort(packed ? 1 : 0);
+        ByteArrayOutputStream rows = new ByteArrayOutputStream();
+        for (int c = 0; c < channels; c++) {
+            for (int y = 0; y < h; y++) {
+                int l = c < left.length ? left[c] : 77, r = c < right.length ? right[c] : 77;   // alpha: not read
+                if (!packed) {
+                    for (int x = 0; x < w; x++) rows.write(x < w / 2 ? l : r);
+                    continue;
+                }
+                int before = rows.size();
+                rows.write(1 - w / 2); rows.write(l);         // a run
+                rows.write(-128);                             // means nothing
+                rows.write(w - w / 2 - 1);                    // then byte by byte
+                for (int x = w / 2; x < w; x++) rows.write(r);
+                if (version == 2) o.writeInt(rows.size() - before); else o.writeShort(rows.size() - before);
+            }
+        }
+        o.write(rows.toByteArray());
+        return all.toByteArray();
+    }
+
+    private static final int[] RED = {200, 10, 20}, BLUE = {5, 15, 250};
+
+    private void halves(PsdThumb.Picture p, int w, int h, int left, int right) {
+        assertEquals(w, p.width);
+        assertEquals(h, p.height);
+        for (int y = 0; y < h; y++) {
+            assertEquals("row " + y, left, p.argb[y * w]);
+            assertEquals("row " + y, right, p.argb[y * w + w - 1]);
+        }
+    }
+
+    @Test
+    public void saisPsdGetsAPictureFromItsFinishedOne() throws Exception {
+        File f = file(picture(1, 3, 80, 40, 3, true, RED, BLUE));
+        halves(PsdThumb.picture(f, 20), 20, 10, 0xffc80a14, 0xff050ffa);
+    }
+
+    @Test
+    public void notPackedPsbAndGreyToo() throws Exception {
+        File f = file(picture(1, 3, 80, 40, 4, false, RED, BLUE));
+        halves(PsdThumb.picture(f, 20), 20, 10, 0xffc80a14, 0xff050ffa);
+        Files.write(f.toPath(), picture(2, 3, 80, 40, 4, true, RED, BLUE));
+        halves(PsdThumb.picture(f, 20), 20, 10, 0xffc80a14, 0xff050ffa);
+        Files.write(f.toPath(), picture(1, 1, 80, 40, 1, true, new int[] {9}, new int[] {200}));
+        halves(PsdThumb.picture(f, 20), 20, 10, 0xff090909, 0xffc8c8c8);
+    }
+
+    @Test
+    public void sizesThatDoNotDivideAndSmallPictures() throws Exception {
+        File f = file(picture(1, 3, 83, 41, 3, true, RED, BLUE));
+        halves(PsdThumb.picture(f, 20), 21, 11, 0xffc80a14, 0xff050ffa);
+        halves(PsdThumb.picture(f, 500), 83, 41, 0xffc80a14, 0xff050ffa);
+    }
+
+    @Test
+    public void aCutOrStrangeFileIsAnErrorAndNoCrash() throws Exception {
+        byte[] whole = picture(1, 3, 80, 40, 3, true, RED, BLUE);
+        File f = file(whole);
+        for (int n = 0; n < whole.length - 1; n += 7) {
+            Files.write(f.toPath(), java.util.Arrays.copyOf(whole, n));
+            try {
+                PsdThumb.picture(f, 20);
+                /* cut below the last row that is looked at */
+                assertTrue("cut to " + n, n > whole.length * 9 / 10);
+            }
+            catch (IOException expected) {
+            }
+        }
+        Files.write(f.toPath(), picture(1, 4, 80, 40, 4, true, RED, BLUE));   // CMYK
+        try {
+            PsdThumb.picture(f, 20);
+            fail();
+        }
+        catch (IOException e) {
+            assertTrue(e.getMessage(), e.getMessage().contains("mode 4"));
         }
     }
 

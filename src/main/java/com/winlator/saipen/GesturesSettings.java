@@ -61,6 +61,8 @@ public final class GesturesSettings {
                 body.addView(row(a, dp, textColor, prefs, dialogTheme, in, again));
             }
             body.addView(note(a, a.getString(R.string.saipen_gestures_edge_note)));
+            addSwitch(a, dp, textColor, body, prefs, Gestures.TWO_FINGER_DRAG_PREF,
+                R.string.saipen_gestures_two_drag, R.string.saipen_gestures_two_drag_note);
             addReset(a, dp, body, prefs, Gestures.fingerInputs(), again);
             /* the heading with an (i): the notes about the button in the air
                and a Bluetooth S Pen's Air actions live behind it, not under the rows */
@@ -191,15 +193,21 @@ public final class GesturesSettings {
        among the finger gestures) */
     private static void addPinchReverse(Activity a, float dp, int textColor, LinearLayout body,
                                         SharedPreferences prefs) {
-        android.widget.Switch pinch = new android.widget.Switch(a);
-        pinch.setText(R.string.saipen_gestures_pinch_reverse);
-        pinch.setTextColor(textColor);
-        pinch.setMinHeight((int) (48 * dp));
-        pinch.setChecked(prefs.getBoolean(Gestures.PINCH_REVERSE_PREF, false));
-        pinch.setOnCheckedChangeListener((b, on) ->
-            prefs.edit().putBoolean(Gestures.PINCH_REVERSE_PREF, on).apply());
-        body.addView(pinch);
-        body.addView(note(a, a.getString(R.string.saipen_gestures_pinch_reverse_note)));
+        addSwitch(a, dp, textColor, body, prefs, Gestures.PINCH_REVERSE_PREF,
+            R.string.saipen_gestures_pinch_reverse, R.string.saipen_gestures_pinch_reverse_note);
+    }
+
+    /** A switch that is off unless turned on, with its note under it. */
+    private static void addSwitch(Activity a, float dp, int textColor, LinearLayout body, SharedPreferences prefs,
+                                  String pref, int text, int noteText) {
+        android.widget.Switch s = new android.widget.Switch(a);
+        s.setText(text);
+        s.setTextColor(textColor);
+        s.setMinHeight((int) (48 * dp));
+        s.setChecked(prefs.getBoolean(pref, false));
+        s.setOnCheckedChangeListener((b, on) -> prefs.edit().putBoolean(pref, on).apply());
+        body.addView(s);
+        body.addView(note(a, a.getString(noteText)));
     }
 
     /** Winlator's own "Capture pointer on external mouse" (its settings,

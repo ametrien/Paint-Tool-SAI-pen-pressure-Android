@@ -1,8 +1,6 @@
 package com.winlator.saipen;
 
 import android.app.Dialog;
-import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Typeface;
@@ -148,6 +146,7 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
             test.nothingShowed(SystemClock.uptimeMillis() - opened);
             refresh();
         }));
+        buttons.addView(button(c, R.string.saipen_report_page, v -> ReportPage.copyAndOpen(getContext(), fullText())));
         buttons.addView(button(c, R.string.saipen_report_copy, v -> copy()));
         buttons.addView(button(c, R.string.saipen_devtest_share, v -> share()));
         buttons.addView(button(c, R.string.saipen_devtest_close, v -> dismiss()));
@@ -621,9 +620,8 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
     }
 
     private void copy() {
-        ClipboardManager cb = (ClipboardManager) getContext().getSystemService(Context.CLIPBOARD_SERVICE);
-        if (cb != null) cb.setPrimaryClip(ClipData.newPlainText("Pen", fullText()));
-        Toast.makeText(getContext(), R.string.saipen_report_copied, Toast.LENGTH_LONG).show();
+        if (ReportPage.copy(getContext(), fullText()))
+            Toast.makeText(getContext(), R.string.saipen_report_copied, Toast.LENGTH_LONG).show();
     }
 
     private void share() {

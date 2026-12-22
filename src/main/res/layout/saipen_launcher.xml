@@ -1829,6 +1829,15 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical" />
+                            <!-- what SAI itself wrote down (SaiErrorLog); every report carries its newest part -->
+                            <View style="@style/SaiPenDivider" />
+                            <LinearLayout android:id="@+id/SaiPenSaiErrors" style="@style/SaiPenActionRow">
+                                <LinearLayout style="@style/SaiPenRowText">
+                                    <TextView style="@style/SaiPenRowTitle" android:layout_width="match_parent" android:layout_weight="0" android:text="@string/saipen_sai_errors" />
+                                    <TextView style="@style/SaiPenRowSub" android:text="@string/saipen_sai_errors_sub" />
+                                </LinearLayout>
+                                <TextView style="@style/SaiPenArrow" />
+                            </LinearLayout>
                             <!-- the cheat sheet again (CheatSheetDialog): it opens by itself only the first time -->
                             <View style="@style/SaiPenDivider" />
                             <LinearLayout android:id="@+id/SaiPenCheatSheet" style="@style/SaiPenActionRow">

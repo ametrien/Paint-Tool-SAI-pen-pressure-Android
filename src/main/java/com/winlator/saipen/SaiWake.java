@@ -11,7 +11,6 @@ import java.net.DatagramSocket;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
@@ -135,11 +134,7 @@ public final class SaiWake {
     private static volatile XServer xServer;
     private static volatile Window main;
     private static long count;
-    private static final ScheduledExecutorService thread = Executors.newSingleThreadScheduledExecutor(r -> {
-        Thread t = new Thread(r, "sai-wake");
-        t.setDaemon(true);
-        return t;
-    });
+    private static final ScheduledExecutorService thread = Guard.timer("sai-wake");
 
     /** SAI's main window came (DesktopWatch, on the X server's thread). */
     public static void saiShown(XServer x, Window w) {
@@ -177,7 +172,7 @@ public final class SaiWake {
             seen[0] = s;
         }
         catch (RuntimeException e) {
-            Log.w(TAG, "wake: could not look at SAI's windows", e);
+            Guard.caught("wake: could not look at SAI's windows", e);
             return "could not look at SAI's windows";
         }
         String w = words(s, s == State.READY && send());
@@ -193,7 +188,7 @@ public final class SaiWake {
             return true;
         }
         catch (Exception e) {
-            Log.w(TAG, "wake: not sent", e);
+            Guard.caught("wake: not sent", e);
             return false;
         }
     }

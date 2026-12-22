@@ -69,7 +69,7 @@ public final class StartupCover {
         final SharedPreferences startPrefs = PreferenceManager.getDefaultSharedPreferences(activity);
         final String thisSai = saiIdentity;
         final boolean firstStart = thisSai.isEmpty() || !thisSai.equals(startPrefs.getString(PREF_STARTED_SAI, ""));
-        SpeedSession.start(activity, xServer, exeName);
+        Guard.run("starting the speed log", () -> SpeedSession.start(activity, xServer, exeName));
         final SaiStartup startup = new SaiStartup(SystemClock.uptimeMillis());
         final View cover = build(activity);
         final TextView stageText = cover.findViewWithTag("stage");
@@ -79,7 +79,7 @@ public final class StartupCover {
         root.addView(cover, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                                                          ViewGroup.LayoutParams.MATCH_PARENT));
 
-        xServer.windowManager.addOnWindowModificationListener(new WindowManager.OnWindowModificationListener() {
+        xServer.windowManager.addOnWindowModificationListener(SessionGuard.windows("SAI's window at the start", new WindowManager.OnWindowModificationListener() {
             @Override
             public void onMapWindow(Window window) {
                 if (window.isDesktopWindow()) return;
@@ -92,16 +92,12 @@ public final class StartupCover {
             public void onUpdateWindowContent(Window window) {
                 startup.onContentUpdate(SystemClock.uptimeMillis());
             }
-        });
+        }));
 
         /* SAI's processor time, 4 times a second, for SaiStartup's "settled"
          * rule; on its own thread: reading /proc is not for the UI thread */
         final java.util.concurrent.ScheduledExecutorService cpu =
-            java.util.concurrent.Executors.newSingleThreadScheduledExecutor(r -> {
-                Thread t = new Thread(r, "sai-startup-cpu");
-                t.setDaemon(true);
-                return t;
-            });
+            Guard.timer("sai-startup-cpu");
         cpu.scheduleWithFixedDelay(() -> startup.onSaiCpuTicks(
             SaiProcessWatch.cpuTicks(new java.io.File("/proc"), exeName), SystemClock.uptimeMillis()),
             0, 250, java.util.concurrent.TimeUnit.MILLISECONDS);
@@ -111,35 +107,44 @@ public final class StartupCover {
             @Override
             public void run() {
                 if (cover.getParent() == null) return;
-                long now = SystemClock.uptimeMillis();
-                bar.setProgress(startup.progress(now));
-                if (!startup.ready(now)) {
+                /* an error in here lifts the cover: it must never stay over an open SAI */
+                boolean[] wait = {false};
+                boolean counted = Guard.run("the start-up cover", () -> {
+                    long now = SystemClock.uptimeMillis();
+                    bar.setProgress(startup.progress(now));
+                    if (startup.ready(now)) return;
                     stageText.setText(activity.getString(
                         startup.stage() != 0 ? R.string.saipen_starting_drawing
                             : firstStart ? R.string.saipen_starting_wine_first : R.string.saipen_starting_wine,
                         startup.secondsSince(now)));
+                    wait[0] = true;
+                });
+                if (counted && wait[0]) {
                     ui.postDelayed(this, 150);
                     return;
                 }
-                Log.i(TAG, "cover lifted; SAI's window came " + startup.saiWindowAfterMs() + " ms after the start");
-                SpeedSession.coverLifted();
-                if (firstStart && !thisSai.isEmpty()) startPrefs.edit().putString(PREF_STARTED_SAI, thisSai).apply();
                 cpu.shutdown();
-                if (startPrefs.getBoolean(PREF_FADE, FADE_BY_DEFAULT)) fadeAway(root, cover);
-                else root.removeView(cover);
-                showMenuHint(activity);
+                if (!Guard.run("the start-up cover going", () -> {
+                    Log.i(TAG, "cover lifted; SAI's window came " + startup.saiWindowAfterMs() + " ms after the start");
+                    SpeedSession.coverLifted();
+                    if (firstStart && !thisSai.isEmpty()) startPrefs.edit().putString(PREF_STARTED_SAI, thisSai).apply();
+                    if (startPrefs.getBoolean(PREF_FADE, FADE_BY_DEFAULT)) fadeAway(root, cover);
+                    else root.removeView(cover);
+                    showMenuHint(activity);
+                })) root.removeView(cover);
+                /* each on its own: one that fails must not take the others with it */
                 /* Ctrl, Alt and Shift for SAI without a keyboard, once SAI is up */
-                FloatingKeys.attach(activity, root, xServer);
+                Guard.run("the floating keys", () -> FloatingKeys.attach(activity, root, xServer));
                 /* SAI's processor use, if switched on (CpuMeter) */
-                CpuMeter.attach(activity, root);
+                Guard.run("the processor meter", () -> CpuMeter.attach(activity, root));
                 /* SAI Pen's own keyboard, shown by a gesture or the ⌨ key */
-                PadKeyboard.attach(activity, root, xServer);
+                Guard.run("Pen's keyboard", () -> PadKeyboard.attach(activity, root, xServer));
                 /* the pen pressure floating over SAI, shown from the Pen tab or a gesture */
-                PenPanel.attach(activity, root);
+                Guard.run("the pen pressure window", () -> PenPanel.attach(activity, root));
                 /* the reference picture floating over SAI, shown by its key or a gesture */
-                ReferencePanel.attach(activity, root);
+                Guard.run("the reference window", () -> ReferencePanel.attach(activity, root));
                 /* four fingers held still: the gestures' settings over SAI */
-                GesturesOverlay.attach(activity);
+                Guard.run("the gestures' settings over SAI", () -> GesturesOverlay.attach(activity));
             }
         }, 150);
     }

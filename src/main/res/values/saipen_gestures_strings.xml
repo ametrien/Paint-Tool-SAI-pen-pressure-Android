@@ -17,6 +17,8 @@
     <string name="saipen_gestures_reset">Back to standard</string>
     <string name="saipen_gestures_reset_all">All gestures back to standard</string>
     <string name="saipen_gestures_more_devices">Other devices</string>
+    <string name="saipen_gestures_two_drag">Two fingers move the canvas smoothly</string>
+    <string name="saipen_gestures_two_drag_note">The canvas follows your fingers, as with SAI\'s hand tool, and does not move in steps. Start with both fingers on the canvas: on a panel it counts as a press there. New, so please tell me if it works worse for you.</string>
     <string name="saipen_gestures_pinch_reverse">Pinch zooms the other way</string>
     <string name="saipen_gestures_pinch_reverse_note">Turn this on if you ticked SAI\'s option to reverse the mouse wheel\'s zoom: SAI turns the pinch round as well.</string>
     <string name="saipen_gestures_edge_note">Swipes from the edge work in the middle of each side: Android keeps the rest for its Back gesture.</string>

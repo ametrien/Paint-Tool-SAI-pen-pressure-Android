@@ -11,7 +11,6 @@ import java.net.UnknownHostException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
-import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
@@ -83,11 +82,7 @@ public final class PenSampleSender {
         this.target = new InetSocketAddress(DLL_ADDRESS, port);
         this.screenW = screenW;
         this.screenH = screenH;
-        this.thread = Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread t = new Thread(r, "pen-sample-sender");
-            t.setDaemon(true);
-            return t;
-        });
+        this.thread = Guard.timer("pen-sample-sender");
         thread.scheduleWithFixedDelay(this::keepAlive, KEEPALIVE_TICK_MS, KEEPALIVE_TICK_MS,
                                       TimeUnit.MILLISECONDS);
         thread.scheduleWithFixedDelay(this::writeStatus, STATUS_EVERY_MS, STATUS_EVERY_MS,

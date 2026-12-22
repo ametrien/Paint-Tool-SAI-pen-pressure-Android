@@ -57,7 +57,7 @@ final class Recaps {
             s.canvases = CanvasTime.load(new File(files, CanvasTime.FILE)).all();
         }
         catch (RuntimeException e) {
-            Log.w(TAG, "recap: no time per drawing", e);
+            Guard.caught("recap: no time per drawing", e);
         }
         try {
             Map<String, List<Long>> t = new HashMap<>();
@@ -69,7 +69,7 @@ final class Recaps {
             s.timelapses = t;
         }
         catch (RuntimeException e) {
-            Log.w(TAG, "recap: no timelapses", e);
+            Guard.caught("recap: no timelapses", e);
         }
         s.brushAdds = BrushAdds.load(new File(files, BrushAdds.FILE));
         try {
@@ -77,7 +77,7 @@ final class Recaps {
             if (BrushImport.hasSaiSettings(settings)) s.brushesInSai = BrushAdds.fromFolders(BrushImport.count(settings));
         }
         catch (RuntimeException e) {
-            Log.w(TAG, "recap: no brush counts", e);
+            Guard.caught("recap: no brush counts", e);
         }
         return s;
     }
@@ -172,11 +172,7 @@ final class Recaps {
 
     /** Pictures are made on their own thread, only while SAI Pen's screen
      *  is shown (never while SAI draws, as BrowseThumbs): paused stops them. */
-    private static final java.util.concurrent.ExecutorService DIARY = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "saipen-pictures");
-        t.setPriority(Thread.MIN_PRIORITY);
-        return t;
-    });
+    private static final java.util.concurrent.ExecutorService DIARY = Guard.worker("saipen-pictures", 1, Thread.MIN_PRIORITY, null);
     private static volatile boolean diaryPaused;
 
     /** SAI Pen's screen is shown: pictures for the drawings drawn on since. */
@@ -189,7 +185,7 @@ final class Recaps {
                 updateDiary(app, prefs);
             }
             catch (RuntimeException e) {
-                Log.w(TAG, "pictures: not made", e);
+                Guard.caught("pictures: not made", e);
             }
         });
     }
@@ -225,7 +221,7 @@ final class Recaps {
             canvases = CanvasTime.load(new File(c.getFilesDir(), CanvasTime.FILE)).all();
         }
         catch (RuntimeException e) {
-            Log.w(TAG, "pictures: no time per drawing", e);
+            Guard.caught("pictures: no time per drawing", e);
             return;
         }
         int made = 0;
@@ -252,7 +248,7 @@ final class Recaps {
         }
         catch (IOException e) {
             tmp.delete();
-            Log.w(TAG, "pictures: not saved", e);
+            Guard.caught("pictures: not saved", e);
             return false;
         }
         if (tmp.renameTo(to)) return true;

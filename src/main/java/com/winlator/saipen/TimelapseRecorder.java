@@ -4,7 +4,6 @@ import android.util.Log;
 
 import java.io.File;
 import java.util.Date;
-import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
@@ -36,12 +35,7 @@ public final class TimelapseRecorder {
         packedRoot = TimelapsePack.packedDir(containerRoot);
         sessionDir = TimelapsePack.newSessionDir(packedRoot, new Date());
         docs = TimelapseDocs.source(containerRoot);
-        thread = Executors.newSingleThreadScheduledExecutor(r -> {
-            Thread t = new Thread(r, "sai-timelapse-pack");
-            t.setDaemon(true);
-            t.setPriority(Thread.MIN_PRIORITY);
-            return t;
-        });
+        thread = Guard.timer("sai-timelapse-pack", Thread.MIN_PRIORITY);
     }
 
     /** Starts packing for one SAI start; null without a container. */
@@ -70,7 +64,7 @@ public final class TimelapseRecorder {
             Log.i(TAG, "timelapse: packing on the slow cores " + java.util.Arrays.toString(slow) + (ok ? "" : " (taskset failed)"));
         }
         catch (Throwable t) {
-            Log.w(TAG, "timelapse: packing thread left on any core", t);
+            Guard.caught("timelapse: packing thread left on any core", t);
         }
     }
 
@@ -83,7 +77,7 @@ public final class TimelapseRecorder {
                     TimelapseDocs.copyInto(docs, sessionDir);
                 }
                 catch (java.io.IOException e) {
-                    Log.w(TAG, "timelapse: keeping documents.txt: " + e.getMessage());
+                    Guard.caught("timelapse: keeping documents.txt", e);
                 }
             }
             if (r.frames == 0) return;
@@ -98,7 +92,7 @@ public final class TimelapseRecorder {
             }
             catch (Throwable t) {
                 /* the encoder busy or failing: the frames wait for the video after SAI */
-                Log.w(TAG, "timelapse: no video while drawing this time: " + t.getMessage());
+                Guard.caught("timelapse: no video while drawing this time", t);
             }
             long budget = budgetBytes;
             int thinned = TimelapsePack.enforceBudget(packedRoot, budget);
@@ -106,7 +100,7 @@ public final class TimelapseRecorder {
         }
         catch (Throwable t) {
             /* the frames stay in the DLL's folder: packLeftovers takes them later */
-            Log.w(TAG, "timelapse: packing failed", t);
+            Guard.caught("timelapse: packing the frames", t);
         }
     }
 

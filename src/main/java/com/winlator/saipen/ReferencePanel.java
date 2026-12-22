@@ -49,7 +49,6 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 /**
  * A reference picture floating over SAI, like the pen pressure panel
@@ -165,11 +164,7 @@ public final class ReferencePanel {
     private static Bitmap source;
     /* newer reads and looks win: an older one that ends later is dropped */
     private static int loadGen, lookGen;
-    private static final ExecutorService worker = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "SaiPenReference");
-        t.setPriority(Thread.MIN_PRIORITY);
-        return t;
-    });
+    private static final ExecutorService worker = Guard.worker("SaiPenReference", 1, Thread.MIN_PRIORITY, null);
     private static final Handler ui = new Handler(Looper.getMainLooper());
 
     private ReferencePanel() {}
@@ -356,7 +351,7 @@ public final class ReferencePanel {
         try {
             activity.startActivityForResult(i, REQUEST_PICK);
         } catch (RuntimeException ex) {
-            Log.w(TAG, "reference: no file picker", ex);
+            Guard.caught("reference: no file picker", ex);
             Toast.makeText(activity, R.string.saipen_ref_cant_read, Toast.LENGTH_LONG).show();
         }
     }
@@ -383,7 +378,7 @@ public final class ReferencePanel {
                     saved[0] = f;
                 }
             } catch (Exception | OutOfMemoryError ex) {
-                Log.w(TAG, "reference: could not read a picture", ex);
+                Guard.caught("reference: could not read a picture", ex);
                 b = null;
             }
             final Bitmap got = b;
@@ -421,7 +416,7 @@ public final class ReferencePanel {
             try {
                 if (f != null) b = read(a, Uri.fromFile(f));
             } catch (Exception | OutOfMemoryError ex) {
-                Log.w(TAG, "reference: could not read a picture in the folder", ex);
+                Guard.caught("reference: could not read a picture in the folder", ex);
             }
             final File got = f;
             final Bitmap pic = b;
@@ -575,7 +570,7 @@ public final class ReferencePanel {
                 out = small.isMutable() ? small : small.copy(Bitmap.Config.ARGB_8888, true);
                 out.setPixels(px, 0, sw, 0, 0, sw, sh);
             } catch (OutOfMemoryError ex) {
-                Log.w(TAG, "reference: no memory for the look", ex);
+                Guard.caught("reference: no memory for the look", ex);
             }
             final Bitmap got = out;
             ui.post(() -> {
@@ -932,7 +927,7 @@ public final class ReferencePanel {
                     body3d = Pose3dView.make(a, new Bridge());
                 } catch (RuntimeException ex) {
                     /* no WebView on this device (turned off, or being updated) */
-                    Log.w(TAG, "3D body: no WebView", ex);
+                    Guard.caught("3D body: no WebView", ex);
                     Toast.makeText(a, R.string.saipen_ref_3d_none, Toast.LENGTH_LONG).show();
                     mode3d = false;
                     PreferenceManager.getDefaultSharedPreferences(a).edit().putBoolean(PREF_3D, false).apply();
@@ -1278,7 +1273,7 @@ public final class ReferencePanel {
                     }
                     saved = f;
                 } catch (Exception | OutOfMemoryError ex) {
-                    Log.w(TAG, "3D body: could not keep the picture", ex);
+                    Guard.caught("3D body: could not keep the picture", ex);
                 }
                 final File got = saved;
                 ui.post(() -> {

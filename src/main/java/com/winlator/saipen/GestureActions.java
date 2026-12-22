@@ -48,11 +48,21 @@ public final class GestureActions {
         return Gestures.pinchSteps(steps, g != null && g.pinchReverse);
     }
 
+    /* two fingers move the canvas with SAI's hand (Gestures.TWO_FINGER_DRAG_PREF) */
+    private volatile boolean twoFingerDrag;
+
+    /** For TwoFingerGesture.setDragPan (TouchpadView). */
+    public static boolean twoFingerDrag() {
+        GestureActions g = current;
+        return g != null && g.twoFingerDrag;
+    }
+
     /** keyboard: shows the tablet's keyboard; menu: opens Winlator's menu. */
     public GestureActions(XServer xServer, SharedPreferences prefs, Runnable keyboard, Runnable menu) {
         this.xServer = xServer;
         this.actions = Gestures.actions(prefs.getAll());
         this.pinchReverse = prefs.getBoolean(Gestures.PINCH_REVERSE_PREF, false);
+        this.twoFingerDrag = prefs.getBoolean(Gestures.TWO_FINGER_DRAG_PREF, false);
         this.keyboard = keyboard;
         this.menu = menu;
         /* changed over SAI (GesturesOverlay): in use at once, no restart */
@@ -61,7 +71,12 @@ public final class GestureActions {
                 pinchReverse = p.getBoolean(key, false);
                 return;
             }
+            if (Gestures.TWO_FINGER_DRAG_PREF.equals(key)) {
+                twoFingerDrag = p.getBoolean(key, false);
+                return;
+            }
             if (key != null && !key.startsWith(Gestures.PREF_PREFIX)) return;
+            twoFingerDrag = p.getBoolean(Gestures.TWO_FINGER_DRAG_PREF, false);
             pinchReverse = p.getBoolean(Gestures.PINCH_REVERSE_PREF, false);
             actions = Gestures.actions(p.getAll());
             if (onChanged != null) onChanged.run();

@@ -49,6 +49,8 @@ public final class Gestures {
      *  "reverse the wheel's zoom" option, which SAI applies to the pinch as
      *  well, since the pinch reaches SAI as wheel turns (the DLL's Z line). */
     public static final String PINCH_REVERSE_PREF = "saipen_pinch_reverse";
+    /** Two fingers move the canvas with SAI's hand, not in notches (TwoFingerGesture). */
+    public static final String TWO_FINGER_DRAG_PREF = "saipen_two_finger_drag";
 
     /** A pinch's zoom steps (+ in), turned round when the switch is on. */
     public static int pinchSteps(int steps, boolean reverse) {

@@ -68,6 +68,25 @@ public final class SaiProcessWatch {
         return false;
     }
 
+    /** The processes named like `exeName`, for ending a SAI that does not answer (SaiSession.closeStuck). */
+    public static java.util.List<Integer> pids(File proc, String exeName) {
+        java.util.List<Integer> out = new java.util.ArrayList<>();
+        String want = commOf(exeName);
+        File[] entries = proc.listFiles();
+        if (entries == null) return out;
+        for (File e : entries) {
+            if (!isPid(e.getName())) continue;
+            try {
+                String comm = new String(Files.readAllBytes(new File(e, "comm").toPath()), StandardCharsets.UTF_8).trim();
+                if (comm.toLowerCase(Locale.ROOT).equals(want)) out.add(Integer.parseInt(e.getName()));
+            }
+            catch (IOException ignored) {
+                /* the process ended while we looked */
+            }
+        }
+        return out;
+    }
+
     /** Processor time of the process named like `exeName`, in clock ticks
      *  (SpeedLog.cpuTicks), or -1 if it is not running. */
     public static long cpuTicks(File proc, String exeName) {

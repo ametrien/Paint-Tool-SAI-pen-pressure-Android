@@ -107,17 +107,16 @@
     <string name="saipen_cores_off">关闭</string>
     <string name="saipen_cores_drawing_what">负责绘画的线程使用高速核心。菜单和 SAI 的其他部分保持不变。</string>
     <string name="saipen_one_core_title">SAI 的某个部分卡住了</string>
-    <string name="saipen_one_core">笔静止时，SAI 的某个部分已经连续 %1$d 秒占满一整个核心，之前 SAI 就是这样卡死的。所以在您关闭并重新启动 SAI 之前，Pen 会让 SAI 使用这台设备的所有核心。绘画可能会稍慢一些，但 SAI 应该能保持响应。
-
-请现在就保存您的作品。如果 SAI 只是在保存或打开一个大文件，可以忽略这条消息。</string>
-    <string name="saipen_one_core_no_pin">笔静止时，SAI 的某个部分已经连续 %1$d 秒占满一整个核心，之前 SAI 就是这样卡死的。请现在就保存您的作品；如果一直很慢，请关闭并重新启动 SAI。如果 SAI 只是在保存或打开一个大文件，可以忽略这条消息。</string>
-    <string name="saipen_busy_still_title">SAI 可能很快会停止响应</string>
-    <string name="saipen_busy_still">SAI 又满负荷运行了 %1$d 秒，而且已经没有其他核心可以分给它了。请现在就保存作品并关闭 SAI，然后重新启动。</string>
+    <string name="saipen_one_core">笔静止时，SAI 的某个部分已经连续 %1$d 秒占满一整个核心，之前 SAI 就是这样卡死的。所以在您关闭并重新启动 SAI 之前，Pen 会让 SAI 使用这台设备的所有核心。如果 SAI 只是太忙，这会有帮助；如果它已经彻底卡死，则没有用。\n\n如果 SAI 还有响应，请现在就保存您的作品。如果没有响应，可以在这里关闭它。如果 SAI 只是在保存或打开一个大文件，可以忽略这条消息。</string>
+    <string name="saipen_one_core_no_pin">笔静止时，SAI 的某个部分已经连续 %1$d 秒占满一整个核心，之前 SAI 就是这样卡死的。\n\n如果 SAI 还有响应，请现在就保存您的作品；如果一直很慢，请关闭并重新启动 SAI。如果没有响应，可以在这里关闭它。如果 SAI 只是在保存或打开一个大文件，可以忽略这条消息。</string>
+    <string name="saipen_busy_still_title">SAI 可能已经停止响应</string>
+    <string name="saipen_busy_still">SAI 又满负荷运行了 %1$d 秒，而且已经没有其他核心可以分给它了。\n\n如果 SAI 还有响应，请现在就保存作品，关闭 SAI，然后重新启动。如果没有响应，可以在这里关闭它。</string>
     <string name="saipen_busy_title">SAI 正在使用它能用的所有核心</string>
-    <string name="saipen_busy_all_cores">SAI 已经连续 10 秒占满了它可用的全部 %1$d 个核心，这么忙的 SAI 可能会停止响应。所以 Pen 现在不得不让它使用这台设备的所有核心。在它平稳下来之前，绘画可能会稍慢一些。
-
-请现在就保存您的作品。关闭并重新启动 SAI 后会恢复高速核心。</string>
-    <string name="saipen_busy_no_pin">SAI 已经连续 10 秒占满了它可用的全部 %1$d 个核心，这么忙的 SAI 可能会停止响应。请现在就保存您的作品；如果一直很慢，请关闭并重新启动 SAI。</string>
+    <string name="saipen_busy_all_cores">SAI 已经连续 10 秒占满了它可用的全部 %1$d 个核心，这么忙的 SAI 可能会停止响应。所以 Pen 现在不得不让它使用这台设备的所有核心。在它平稳下来之前，绘画可能会稍慢一些。\n\n如果 SAI 还有响应，请现在就保存您的作品。如果没有响应，请稍等片刻，或在这里关闭它。关闭并重新启动 SAI 后会恢复高速核心。</string>
+    <string name="saipen_busy_no_pin">SAI 已经连续 10 秒占满了它可用的全部 %1$d 个核心，这么忙的 SAI 可能会停止响应。\n\n如果 SAI 还有响应，请现在就保存您的作品；如果一直很慢，请关闭并重新启动 SAI。如果没有响应，请稍等片刻，或在这里关闭它。</string>
+    <string name="saipen_close_sai">关闭 SAI</string>
+    <string name="saipen_close_sai_title">现在关闭 SAI 吗？</string>
+    <string name="saipen_close_sai_text">SAI 会立即关闭，不会询问是否保存，所以上次保存之后画的内容不会被保存。\n\n画画时，SAI 会自己保留副本。下次启动 SAI 时，它的 Recover Work（恢复作品）可能会找回您的作品，但最后的改动可能会缺失。</string>
     <string name="saipen_cores_all_what">整个 SAI 都在高速核心上运行。绘画最快，但菜单可能会变慢。</string>
     <string name="saipen_cores_off_what">SAI 在所有核心上运行，由 Android 决定。</string>
     <string name="saipen_cores_past">过去会话中从落笔到显示的时间。越少越快。</string>
@@ -537,7 +536,16 @@
 
     <!-- Report a problem (BugReport) -->
     <string name="saipen_report">报告问题</string>
-    <string name="saipen_report_intro">报告问题时（在 Reddit 或 GitHub 上）请粘贴这段内容：设备、Pen 和 SAI 的设置，以及 SAI 的绘画速度。其中不包含授权、System ID 或文件名，也不会发送任何内容：只是复制。</string>
+    <string name="saipen_caught">Pen 的某个部分没有正常工作。具体内容请在 Pen 界面的「帮助」→「报告问题」中查看。</string>
+    <string name="saipen_report_intro">请把这段内容粘贴到错误报告页面的 Logs 栏中；按下按钮会复制内容并打开该页面。其中包括设备、Pen 和 SAI 的设置、SAI 的绘画速度，以及 Pen 和 SAI 记录到的错误。不包含授权、System ID 或文件名，也不会自动发送任何内容。</string>
+    <string name="saipen_report_page">复制并打开错误报告页面</string>
+    <string name="saipen_report_page_opened">已复制。请粘贴到页面的 Logs 栏中。</string>
+    <string name="saipen_report_page_none">没有浏览器可以打开该页面。报告已复制，页面地址：%1$s</string>
+    <string name="saipen_report_not_copied">无法复制报告。请试试“分享”。</string>
+    <string name="saipen_sai_errors">SAI 自己的错误日志</string>
+    <string name="saipen_sai_errors_sub">SAI 自己发现并记录的错误。每份报告中也包含最近的几条</string>
+    <string name="saipen_sai_errors_intro">SAI 内部出现问题时，会自己把错误记录在这里。文件名和文件夹名已隐藏。如果是卡死，这里往往没有记录。</string>
+    <string name="saipen_sai_errors_none">SAI 没有记录任何错误。</string>
     <string name="saipen_report_copy">复制</string>
     <string name="saipen_report_copied">已复制。请粘贴到您的报告中。</string>
 
@@ -595,6 +603,9 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
+        <item>SAI 保存的 .psd 文件现在在作品列表中有预览图了。</item>
+        <item>当 SAI 停止响应并被 Pen 发现时，Pen 会提供「关闭 SAI」。SAI 会保留画作的副本：重新启动后打开 Aborted Works 即可。</item>
+        <item>「报告问题」现在也包含 SAI 自己记录的错误。可在「帮助」的「SAI 自己的错误日志」中查看。</item>
         <item>切换到别的应用再回来后，SAI 有时会一直卡住，直到下一次切换。已修复。</item>
         <item>屏幕按键旁的 Ref：SAI 上方的参考窗口。在画作旁显示参考图（粘贴、从其他应用拖入，或放在 Documents/SAI Drawings/References 中），可模糊、黑白、明暗、翻转和半透明。</item>
         <item>参考窗口中的 3D：可摆姿势的人体，附带现成的姿势和手势。此界面上新的「3D 姿势」按钮可设置并保存姿势。也可以添加自己的 .glb 模型。</item>

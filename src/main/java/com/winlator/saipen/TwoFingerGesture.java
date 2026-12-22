@@ -15,6 +15,11 @@ package com.winlator.saipen;
  *   arrow keys (issue #24 on the Mac). Up to 0.6.2 these were X wheel
  *   buttons, which the DLL rewrote inside SAI; that also caught a real
  *   mouse's wheel, which now goes to SAI untouched (MouseWheel).
+ *   Or, with Gestures.TWO_FINGER_DRAG_PREF on (setDragPan): SAI's own hand,
+ *   Space + left drag from where the fingers began, so the canvas moves with
+ *   the fingers and not in notches. Off unless asked for: the drag starts
+ *   with a left press under the fingers, so over a panel it is a press on
+ *   that panel, which the notches never are.
  * - ZOOM (the spread changed by ZOOM_START_RATIO first): SAI's own zoom,
  *   through the DLL's "Z <steps>" line at the point where the pinch began.
  *   SAI zooms only its canvas, in fixed steps, and redraws after each.
@@ -108,12 +113,18 @@ public final class TwoFingerGesture {
         void rotateDrag(int x, int y);
         /** End the rotate drag (button up, Space and Alt up). */
         void rotateEnd();
+        /** Start dragging the canvas with SAI's hand (Space, button down) at this point. */
+        void panBegin(int x, int y);
+        /** Move the hand to this point. */
+        void panDrag(int x, int y);
+        /** Let the canvas go (button up, Space up). */
+        void panEnd();
     }
 
     /** Told how each gesture goes, for the pinch log (PinchLog). */
     public interface Watch {
         void begun();
-        /** "zoom", "scroll" or "rotate", and what decided it: X screen
+        /** "zoom", "scroll", "pan" (a scroll with SAI's hand) or "rotate", and what decided it: X screen
          *  pixels of spread change, midpoint travel and fingertip arc */
         void decided(String mode, float spread, float travel, float arc);
         /** The fingers are done; cancelled: taken back as a palm. */
@@ -135,6 +146,10 @@ public final class TwoFingerGesture {
     private boolean rotating;
     private int lastRotX, lastRotY;
     private double startAngle, lastAngle, turned;
+    private java.util.function.BooleanSupplier dragPan = () -> false;
+    /* this gesture scrolls with the hand (asked once, when it is decided), and the hand is down */
+    private boolean byDrag, panning;
+    private int lastPanX, lastPanY;
 
     public TwoFingerGesture(Sink sink) {
         this.sink = sink;
@@ -142,6 +157,11 @@ public final class TwoFingerGesture {
 
     public void setWatch(Watch watch) {
         this.watch = watch;
+    }
+
+    /** Asked as each scroll begins: with SAI's hand (true) or in notches. */
+    public void setDragPan(java.util.function.BooleanSupplier dragPan) {
+        this.dragPan = dragPan;
     }
 
     public boolean isActive() {
@@ -195,7 +215,9 @@ public final class TwoFingerGesture {
             float most = Math.max(arc, Math.max(spreadChange, travel));
             if (most >= DECIDE_PX) {
                 mode = most == arc ? Mode.ROTATE : spreadChange > travel ? Mode.ZOOM : Mode.SCROLL;
-                if (watch != null) watch.decided(mode.name().toLowerCase(java.util.Locale.ROOT), spreadChange, travel, arc);
+                byDrag = mode == Mode.SCROLL && dragPan.getAsBoolean();
+                if (watch != null)
+                    watch.decided(byDrag ? "pan" : mode.name().toLowerCase(java.util.Locale.ROOT), spreadChange, travel, arc);
             }
         }
 
@@ -207,7 +229,8 @@ public final class TwoFingerGesture {
             rotateDrag();
         }
         else if (mode == Mode.SCROLL) {
-            scroll(midX, midY);
+            if (byDrag) pan(midX, midY);
+            else scroll(midX, midY);
         }
     }
 
@@ -218,25 +241,44 @@ public final class TwoFingerGesture {
             int diff = (int) Math.round(stepsShown() - zoomSent);
             if (diff != 0) sendZoom(diff);
         }
-        if (rotating) {
-            sink.rotateEnd();
-            rotating = false;
-        }
+        letGo();
         if (active && watch != null) watch.ended(false);
         active = false;
         mode = Mode.NONE;
     }
 
     /** The gesture is taken back (Android says a palm, PalmFilter): a
-     *  rotate drag lets go, but no zoom steps it still owed go out. */
+     *  drag lets go, but no zoom steps it still owed go out. */
     public void cancel() {
-        if (rotating) {
-            sink.rotateEnd();
-            rotating = false;
-        }
+        letGo();
         if (active && watch != null) watch.ended(true);
         active = false;
         mode = Mode.NONE;
+    }
+
+    /** No button or key of ours stays down. The flags go first: an error in
+     *  the sink must not make the next end() let go a second time. */
+    private void letGo() {
+        boolean r = rotating, p = panning;
+        rotating = panning = false;
+        if (r) sink.rotateEnd();
+        if (p) sink.panEnd();
+    }
+
+    /** The hand goes down where the fingers began, so the canvas also makes
+     *  up for the travel that decided the gesture. */
+    private void pan(float midX, float midY) {
+        int x = Math.round(midX), y = Math.round(midY);
+        if (!panning) {
+            lastPanX = Math.round(startMidX);
+            lastPanY = Math.round(startMidY);
+            panning = true;
+            sink.panBegin(lastPanX, lastPanY);
+        }
+        if (x == lastPanX && y == lastPanY) return;
+        sink.panDrag(x, y);
+        lastPanX = x;
+        lastPanY = y;
     }
 
     /** The spread so far in SAI steps, capped. */

@@ -89,7 +89,7 @@ public final class ResumeCover {
                 }
             }
             catch (Throwable t) {
-                Log.w(TAG, "resume cover: the picture could not be read", t);
+                Guard.caught("resume cover: the picture could not be read", t);
             }
             finally {
                 synchronized (lock) {

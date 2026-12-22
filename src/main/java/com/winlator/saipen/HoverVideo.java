@@ -96,7 +96,7 @@ final class HoverVideo extends FrameLayout implements TextureView.SurfaceTexture
             p.prepareAsync();
         }
         catch (Exception e) {
-            Log.w(TAG, "timelapse preview: " + e.getMessage());
+            Guard.caught("timelapse preview", e);
             broken = true;
             stop();
         }

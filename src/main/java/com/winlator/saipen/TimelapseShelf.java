@@ -52,7 +52,7 @@ public final class TimelapseShelf {
     static void changed() {
         for (Runnable r : listeners) {
             try { r.run(); }
-            catch (RuntimeException e) { Log.w(TAG, "timelapse: a listener failed", e); }
+            catch (RuntimeException e) { Guard.caught("timelapse: a listener failed", e); }
         }
     }
 
@@ -89,7 +89,7 @@ public final class TimelapseShelf {
             return DrawingLibrary.load(libraryFile());
         }
         catch (IOException e) {
-            Log.e(TAG, "timelapse: the drawings list is damaged, starting a new one beside it", e);
+            Guard.caught("timelapse: the drawings list is damaged, starting a new one beside it", e);
             libraryFile().renameTo(new File(piecesRoot(), "drawings-damaged-" + System.currentTimeMillis() + ".txt"));
             return new DrawingLibrary();
         }
@@ -253,7 +253,7 @@ public final class TimelapseShelf {
             full.recycle();
         }
         catch (Throwable t) {
-            Log.w(TAG, "timelapse: still not written", t);
+            Guard.caught("timelapse: still not written", t);
         }
     }
 

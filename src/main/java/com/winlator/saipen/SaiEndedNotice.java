@@ -66,7 +66,7 @@ public final class SaiEndedNotice {
                 }
             }
             catch (RuntimeException e) {
-                Log.w(TAG, "exit reasons not read", e);
+                Guard.caught("exit reasons not read", e);
             }
         }
         long bootMs = System.currentTimeMillis() - SystemClock.elapsedRealtime();
@@ -155,7 +155,7 @@ public final class SaiEndedNotice {
                 }
             }
             catch (RuntimeException e) {
-                Log.w(TAG, "exit reasons not read", e);
+                Guard.caught("exit reasons not read", e);
             }
         }
         if (error != null) CrashLog.add(dir, CrashLog.entry("Pen stopped with an error", error,

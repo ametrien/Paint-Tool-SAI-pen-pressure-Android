@@ -620,8 +620,21 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         android.app.AlertDialog wait = new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setMessage(s(hide ? R.string.saipen_bd_hiding : R.string.saipen_bd_showing)).setCancelable(false).show();
         new Thread(() -> {
-            BrushVisibility.Result r = hide ? BrushVisibility.hide(settings, files) : BrushVisibility.show(settings, files);
-            BrowseIndex fresh = BrowseIndex.read(settings);
+            BrushVisibility.Result r;
+            BrowseIndex fresh;
+            try {
+                r = hide ? BrushVisibility.hide(settings, files) : BrushVisibility.show(settings, files);
+                fresh = BrowseIndex.read(settings);
+            }
+            catch (Throwable e) {
+                /* the "please wait" has no button of its own */
+                Guard.caught(hide ? "hiding brushes" : "showing brushes again", e);
+                a.runOnUiThread(() -> {
+                    wait.dismiss();
+                    SessionGuard.tell(a);
+                });
+                return;
+            }
             a.runOnUiThread(() -> {
                 wait.dismiss();
                 idx = fresh;
@@ -837,7 +850,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
         TextView wait = text(13, false, TEXT2); wait.setText(s(R.string.saipen_bd_listing));
         body.addView(wait);
         FrameLayout target = body;
-        new Thread(() -> {
+        new Thread(Guard.wrap("listing SAI's settings files", () -> {
             List<SaiSettingsFiles.Entry> all = SaiSettingsFiles.allFiles(settings);
             long total = 0;
             for (SaiSettingsFiles.Entry e : all) total += e.size;
@@ -875,7 +888,7 @@ final class BrowseDialog implements BrowseThumbs.Listener {
                 col.addView(lv, new LinearLayout.LayoutParams(-1, 0, 1f));
                 target.addView(col);
             });
-        }, "browse-files").start();
+        }), "browse-files").start();
     }
 
     /* ---- one thing in detail ---- */

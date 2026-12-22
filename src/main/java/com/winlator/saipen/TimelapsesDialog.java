@@ -80,11 +80,7 @@ final class TimelapsesDialog {
 
     /** The window's own thread for its list, sizes and pictures, so they
      *  never wait behind the start screen's work on the launcher's worker. */
-    private static final ExecutorService LOADER = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "sai-timelapses-window");
-        t.setDaemon(true);
-        return t;
-    });
+    private static final ExecutorService LOADER = Guard.worker("sai-timelapses-window");
     /** Cards built at once; the rest follow CHUNK at a time, a frame apart. */
     static final int FIRST_CARDS = 9, CHUNK = 12;
 
@@ -438,7 +434,7 @@ final class TimelapsesDialog {
                     gone++;
                 }
                 catch (Exception e) {
-                    android.util.Log.e("SaiPen", "timelapse: delete", e);
+                    Guard.caught("timelapse: delete", e);
                 }
             }
             int done = gone, failed = ids.size() - gone;

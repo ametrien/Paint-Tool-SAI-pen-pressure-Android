@@ -288,7 +288,7 @@ public final class TimelapseVideo {
             return SavedAsMatch.pick(closing, cands);
         }
         catch (Throwable t) {
-            Log.w(TAG, "timelapse: matching the saved file by look: " + t);
+            Guard.caught("timelapse: matching the saved file by look", t);
             return null;
         }
     }

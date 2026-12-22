@@ -605,4 +605,38 @@ public class PenInputTest {
         later.fire();
         assertEquals(Arrays.asList("press 3"), rec.only("press"));
     }
+
+    // --- after an error in the middle of a touch (TouchpadView.letGoAfterError) ---
+
+    @Test
+    public void lettingGoEndsTheStrokeAndHoldsNothing() {
+        hoverAt(200, 100, 9);
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(200, 100, 0.5f, 10)));
+        rec.log.clear();
+        pen.letGo();
+        assertEquals(Arrays.asList("sample 0 100 50 t0", "release 1"), rec.log);
+        assertFalse(pen.isTouching());
+        rec.log.clear();
+        pen.letGo();
+        assertEquals("nothing held, nothing sent", 0, rec.log.size());
+        /* and the pen draws again */
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(300, 100, 0.5f, 20)));
+        assertEquals(Arrays.asList("press 1"), rec.only("press"));
+    }
+
+    @Test
+    public void lettingGoDuringTheWaitDropsTheClick() {
+        Later later = waiting(40);
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(200, 100, 0.5f, 10)));
+        pen.onTouch(PenInput.ACTION_UP, ev(false, pt(200, 100, 0.4f, 20)));
+        pen.letGo();
+        assertEquals("the timer is gone", null, later.r);
+        assertFalse(pen.isTouching());
+        assertEquals(0, rec.only("press").size());
+        /* the next touch is whole: not lifted by the one that was dropped */
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(300, 100, 0.5f, 60)));
+        later.fire();
+        assertEquals(Arrays.asList("press 1"), rec.only("press"));
+        assertEquals(0, rec.only("release").size());
+    }
 }

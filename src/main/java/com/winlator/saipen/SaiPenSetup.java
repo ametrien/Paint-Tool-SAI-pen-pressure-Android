@@ -136,7 +136,7 @@ public final class SaiPenSetup {
             android.util.Log.i("SaiPen", "Windows fonts (" + languages.size() + " languages): " + r);
         }
         catch (java.io.IOException | RuntimeException e) {
-            android.util.Log.w("SaiPen", "Windows fonts", e);
+            Guard.caught("Windows fonts", e);
         }
     }
 
@@ -155,7 +155,7 @@ public final class SaiPenSetup {
             if (lang != null) android.util.Log.i("SaiPen", "sai2.ini lang = " + lang);
         }
         catch (java.io.IOException | RuntimeException e) {
-            android.util.Log.w("SaiPen", "sai2.ini language", e);
+            Guard.caught("sai2.ini language", e);
         }
 
         File systemReg = new File(prefix, "system.reg");
@@ -174,7 +174,7 @@ public final class SaiPenSetup {
             }
         }
         catch (java.io.IOException | RuntimeException e) {
-            android.util.Log.w("SaiPen", "font links", e);
+            Guard.caught("font links", e);
         }
     }
 
@@ -202,7 +202,7 @@ public final class SaiPenSetup {
             }
         }
         catch (RuntimeException e) {
-            android.util.Log.w("SaiPen", "keyboard languages", e);
+            Guard.caught("keyboard languages", e);
         }
         out.add(SaiLanguage.target(
             androidx.preference.PreferenceManager.getDefaultSharedPreferences(context)
@@ -252,7 +252,7 @@ public final class SaiPenSetup {
             moved = DeviceDrawings.moveOut(inAppDrawingFolders(containerRoot), drawingsFolder(), keepOriginals);
         }
         catch (RuntimeException e) {
-            android.util.Log.w("SaiPen", "drawings not moved out", e);
+            Guard.caught("drawings not moved out", e);
             return java.util.Collections.emptyList();
         }
         for (File f : moved) android.util.Log.i("SaiPen", "drawing moved to the device: " + f);

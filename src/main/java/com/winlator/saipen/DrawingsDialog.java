@@ -63,7 +63,6 @@ import java.util.Map;
 import java.util.ArrayList;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
 
 /**
@@ -109,7 +108,7 @@ final class DrawingsDialog {
     private final ExecutorService thumbs;
     /** This window's own thread: the list of files and Share's copies, so
      *  neither waits behind the launcher's worker (unpacking Wine). */
-    private final ExecutorService io = Executors.newSingleThreadExecutor();
+    private final ExecutorService io = Guard.worker("saipen-drawings-window");
     private final LruCache<File, Bitmap> pictures;
     private final Set<File> loading = new HashSet<>(), unreadable = new HashSet<>();
     private Dialog dialog;
@@ -179,7 +178,7 @@ final class DrawingsDialog {
             }, DrawingsDialog::videoMadeAt);
         }
         catch (RuntimeException e) {
-            Log.w(TAG, "drawings: matching timelapses by look", e);
+            Guard.caught("drawings: matching timelapses by look", e);
             return v;
         }
         if (byLook.isEmpty()) return v;
@@ -196,7 +195,7 @@ final class DrawingsDialog {
             TimelapseShelf.save(lib);
         }
         catch (IOException | RuntimeException x) {
-            Log.w(TAG, "drawings: saving a link found by look", x);
+            Guard.caught("drawings: saving a link found by look", x);
         }
         return v;
     }
@@ -216,7 +215,7 @@ final class DrawingsDialog {
         if (closed) return;
         List<Drawing> videos;
         try { videos = TimelapseShelf.load().newestFirst(); }
-        catch (RuntimeException e) { Log.w(TAG, "drawings: no timelapse list", e); return; }
+        catch (RuntimeException e) { Guard.caught("drawings: no timelapse list", e); return; }
         List<Entry> f = all;
         DrawingLinks l = links;
         Map<File, Drawing> v = match(ExportedImages.cards(f, picturesOf, Collections.emptySet()), videos, l);
@@ -375,14 +374,14 @@ final class DrawingsDialog {
                 }
             }
             catch (RuntimeException e) {
-                Log.w(TAG, "drawings: listing", e);
+                Guard.caught("drawings: listing", e);
                 found = Collections.emptyList();
             }
             try {
                 videos = TimelapseShelf.load().newestFirst();
             }
             catch (RuntimeException e) {
-                Log.w(TAG, "drawings: no timelapse list", e);
+                Guard.caught("drawings: no timelapse list", e);
                 videos = Collections.emptyList();
             }
             Map<File, List<File>> pics = picturesNextTo(found);
@@ -396,7 +395,7 @@ final class DrawingsDialog {
                 spent = CanvasTime.load(new File(activity.getFilesDir(), CanvasTime.FILE)).all();
             }
             catch (RuntimeException e) {
-                Log.w(TAG, "drawings: no time per drawing", e);
+                Guard.caught("drawings: no time per drawing", e);
                 spent = new HashMap<>();
             }
             /* a .png's time (SAI's title named it after the export) is the drawing's */
@@ -459,7 +458,7 @@ final class DrawingsDialog {
             return out;
         }
         catch (RuntimeException x) {
-            Log.w(TAG, "drawings: pictures next to the drawings", x);
+            Guard.caught("drawings: pictures next to the drawings", x);
             return Collections.emptyMap();
         }
     }
@@ -1592,7 +1591,7 @@ final class DrawingsDialog {
                 }
                 else if (picture) {
                     out = new File(dir, e.title + ".jpg");
-                    byte[] jpeg = kind.equals("sai2") ? Sai2Thumb.jpeg(e.file) : PsdThumb.jpeg(e.file);
+                    byte[] jpeg = kind.equals("sai2") ? Sai2Thumb.jpeg(e.file) : psdJpeg(e.file);
                     try (OutputStream o = new FileOutputStream(out)) {
                         o.write(jpeg);
                     }
@@ -1605,7 +1604,7 @@ final class DrawingsDialog {
                 openShareSheet(out, type, done);
             }
             catch (IOException | RuntimeException x) {
-                Log.w(TAG, "drawings: share", x);
+                Guard.caught("drawings: share", x);
                 activity.runOnUiThread(() -> {
                     done.run();
                     failed(x);
@@ -1655,7 +1654,7 @@ final class DrawingsDialog {
                 openShareSheet(out, ExportedImages.mime(pic), done);
             }
             catch (IOException | RuntimeException x) {
-                Log.w(TAG, "drawings: share picture", x);
+                Guard.caught("drawings: share picture", x);
                 activity.runOnUiThread(() -> {
                     done.run();
                     failed(x);
@@ -1681,7 +1680,7 @@ final class DrawingsDialog {
                 /* the newest record: sessions may have been filed since the window opened */
                 Drawing d = null;
                 try { d = TimelapseShelf.load().drawing(video.id); }
-                catch (RuntimeException x) { Log.w(TAG, "drawings: no timelapse list for Share", x); }
+                catch (RuntimeException x) { Guard.caught("drawings: no timelapse list for Share", x); }
                 if (d == null) d = video;
                 Drawing dd = d;
                 int runs = DrawingLibrary.sizeRuns(dd).size();
@@ -1736,7 +1735,7 @@ final class DrawingsDialog {
                 });
             }
             catch (IOException | RuntimeException x) {
-                Log.w(TAG, "drawings: share timelapse", x);
+                Guard.caught("drawings: share timelapse", x);
                 activity.runOnUiThread(() -> {
                     done.run();
                     failed(x);
@@ -1837,5 +1836,19 @@ final class DrawingsDialog {
 
     private int dp(int v) {
         return Math.round(v * activity.getResources().getDisplayMetrics().density);
+    }
+
+    /** To share: the picture in the .psd, or one made for SAI's, which has none. */
+    private static byte[] psdJpeg(File f) throws IOException {
+        try {
+            return PsdThumb.jpeg(f);
+        }
+        catch (PsdThumb.NoThumbnail e) {
+            java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+            android.graphics.Bitmap b = SaiLauncherActivity.psdPicture(f, 1024);
+            b.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, out);
+            b.recycle();
+            return out.toByteArray();
+        }
     }
 }

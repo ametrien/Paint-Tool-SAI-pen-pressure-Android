@@ -107,13 +107,16 @@
     <string name="saipen_cores_off">オフ</string>
     <string name="saipen_cores_drawing_what">描画を行うスレッドが高速コアを使います。メニューなど SAI の他の部分はそのままです。</string>
     <string name="saipen_one_core_title">SAI の一部が止まっています</string>
-    <string name="saipen_one_core">ペンを置いている間に、SAI の一部が %1$d 秒間コア1つをずっと使い続けています。以前 SAI がフリーズしたときと同じ状態です。そのため Pen は、SAI を閉じて再起動するまで、このデバイスのすべてのコアを使わせます。描画が少し遅くなるかもしれませんが、SAI は応答し続けるはずです。\n\n今すぐ絵を保存してください。SAI が大きなファイルを保存・読み込みしていただけなら、気にしなくて大丈夫です。</string>
-    <string name="saipen_one_core_no_pin">ペンを置いている間に、SAI の一部が %1$d 秒間コア1つをずっと使い続けています。以前 SAI がフリーズしたときと同じ状態です。今すぐ絵を保存し、遅いままなら SAI を閉じて再起動してください。SAI が大きなファイルを保存・読み込みしていただけなら、気にしなくて大丈夫です。</string>
-    <string name="saipen_busy_still_title">SAI がまもなく応答しなくなるかもしれません</string>
-    <string name="saipen_busy_still">SAI はさらに %1$d 秒間、使えるものをすべて使い続けていて、もう回せるコアがありません。今すぐ絵を保存して SAI を閉じ、もう一度起動してください。</string>
+    <string name="saipen_one_core">ペンを置いている間に、SAI の一部が %1$d 秒間コア1つをずっと使い続けています。以前 SAI がフリーズしたときと同じ状態です。そのため Pen は、SAI を閉じて再起動するまで、このデバイスのすべてのコアを使わせます。SAI が忙しいだけなら役に立ちますが、完全に止まっている場合は直りません。\n\nSAI がまだ反応するなら、今すぐ絵を保存してください。反応しない場合は、ここで閉じられます。SAI が大きなファイルを保存・読み込みしていただけなら、気にしなくて大丈夫です。</string>
+    <string name="saipen_one_core_no_pin">ペンを置いている間に、SAI の一部が %1$d 秒間コア1つをずっと使い続けています。以前 SAI がフリーズしたときと同じ状態です。\n\nSAI がまだ反応するなら、今すぐ絵を保存し、遅いままなら SAI を閉じて再起動してください。反応しない場合は、ここで閉じられます。SAI が大きなファイルを保存・読み込みしていただけなら、気にしなくて大丈夫です。</string>
+    <string name="saipen_busy_still_title">SAI が応答しなくなった可能性があります</string>
+    <string name="saipen_busy_still">SAI はさらに %1$d 秒間、使えるものをすべて使い続けていて、もう回せるコアがありません。\n\nSAI がまだ反応するなら、今すぐ絵を保存して SAI を閉じ、もう一度起動してください。反応しない場合は、ここで閉じられます。</string>
     <string name="saipen_busy_title">SAI が使えるコアをすべて使っています</string>
-    <string name="saipen_busy_all_cores">SAI が 10 秒間、使ってよいコア %1$d 個をすべて使い続けています。これほど忙しいと SAI は応答しなくなることがあります。そのため Pen は、やむを得ずこのデバイスのすべてのコアを使わせます。落ち着くまで描画が少し遅くなるかもしれません。\n\n今すぐ絵を保存してください。SAI を閉じて再起動すると、高速コアの設定に戻ります。</string>
-    <string name="saipen_busy_no_pin">SAI が 10 秒間、使ってよいコア %1$d 個をすべて使い続けています。これほど忙しいと SAI は応答しなくなることがあります。今すぐ絵を保存し、遅いままなら SAI を閉じて再起動してください。</string>
+    <string name="saipen_busy_all_cores">SAI が 10 秒間、使ってよいコア %1$d 個をすべて使い続けています。これほど忙しいと SAI は応答しなくなることがあります。そのため Pen は、やむを得ずこのデバイスのすべてのコアを使わせます。落ち着くまで描画が少し遅くなるかもしれません。\n\nSAI がまだ反応するなら、今すぐ絵を保存してください。反応しない場合は、少し待つか、ここで閉じてください。SAI を閉じて再起動すると、高速コアの設定に戻ります。</string>
+    <string name="saipen_busy_no_pin">SAI が 10 秒間、使ってよいコア %1$d 個をすべて使い続けています。これほど忙しいと SAI は応答しなくなることがあります。\n\nSAI がまだ反応するなら、今すぐ絵を保存し、遅いままなら SAI を閉じて再起動してください。反応しない場合は、少し待つか、ここで閉じてください。</string>
+    <string name="saipen_close_sai">SAI を閉じる</string>
+    <string name="saipen_close_sai_title">今すぐ SAI を閉じますか？</string>
+    <string name="saipen_close_sai_text">SAI は保存の確認をせずにすぐ閉じます。最後に保存した後に描いた分は保存されません。\n\n描いている間、SAI は自分でもコピーを保存しています。次に SAI を起動すると、Recover Work で絵を戻せることがありますが、最後の変更は含まれていないかもしれません。</string>
     <string name="saipen_cores_all_what">SAI 全体を高速コアで。描画は最速ですが、メニューが遅くなるかもしれません。</string>
     <string name="saipen_cores_off_what">SAI は Android の判断ですべてのコアで動きます。</string>
     <string name="saipen_cores_past">これまでのセッションでのペンから画面まで。小さいほど速いです。</string>
@@ -533,7 +536,16 @@
 
     <!-- 問題を報告 (BugReport) -->
     <string name="saipen_report">問題を報告</string>
-    <string name="saipen_report_intro">報告（Reddit または GitHub）にこれを貼り付けてください：デバイス、Pen と SAI の設定、SAI の描画速度です。ライセンス、システムID、ファイル名は含まれず、何も送信しません。コピーするだけです。</string>
+    <string name="saipen_caught">Pen の一部が動作しませんでした。内容は Pen の画面の「ヘルプ」→「問題を報告」で確認できます。</string>
+    <string name="saipen_report_intro">これをバグ報告ページの Logs 欄に貼り付けてください。ボタンを押すと、コピーしてページを開きます。内容はデバイス、Pen と SAI の設定、SAI の描画速度、Pen と SAI が記録したエラーです。ライセンス、システムID、ファイル名は含まれず、自動で送信されることもありません。</string>
+    <string name="saipen_report_page">コピーしてバグ報告ページを開く</string>
+    <string name="saipen_report_page_opened">コピーしました。ページの Logs 欄に貼り付けてください。</string>
+    <string name="saipen_report_page_none">ページを開けるブラウザがありません。レポートはコピー済みです。ページ：%1$s</string>
+    <string name="saipen_report_not_copied">レポートをコピーできませんでした。「共有」をお試しください。</string>
+    <string name="saipen_sai_errors">SAI のエラーログ</string>
+    <string name="saipen_sai_errors_sub">SAI 自身が気づいて記録したエラーです。最新のものは各レポートにも含まれます</string>
+    <string name="saipen_sai_errors_intro">SAI の内部で問題が起きたときに、SAI 自身が記録したものです。ファイル名とフォルダ名は隠しています。フリーズの場合は、何も残らないことがよくあります。</string>
+    <string name="saipen_sai_errors_none">SAI が記録したエラーはありません。</string>
     <string name="saipen_report_copy">コピー</string>
     <string name="saipen_report_copied">コピーしました。報告に貼り付けてください。</string>
 
@@ -591,6 +603,9 @@
     <string name="saipen_whats_new_title">Pen %1$s の新機能</string>
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「Pen について」。</string>
     <string-array name="saipen_whats_new">
+        <item>SAI で保存した .psd も、「絵」にプレビューが表示されるようになりました。</item>
+        <item>SAI が応答しなくなったことに Pen が気づくと、「SAI を閉じる」を表示します。SAI は絵の控えを残しているので、起動し直して Aborted Works を開いてください。</item>
+        <item>「問題を報告」に、SAI 自身が記録したエラーも入るようになりました。ヘルプの「SAI のエラーログ」で読めます。</item>
         <item>別のアプリに切り替えて戻ったあと、次に切り替えるまで SAI が止まったままになることがありました。修正しました。</item>
         <item>画面上のキーの隣の Ref：SAI の上に参考画像のウィンドウ。絵の横に参考画像を表示（貼り付け、ほかのアプリからドロップ、または Documents/SAI Drawings/References に保存）。ぼかし、白黒、明暗、反転、透かしも使えます。</item>
         <item>参考画像ウィンドウの 3D：ポーズを付けられる人体と、用意されたポーズや手。この画面の新しい「3Dポーズ」ボタンでポーズを作って保存できます。自分の .glb モデルも追加できます。</item>

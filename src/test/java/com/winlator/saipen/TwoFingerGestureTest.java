@@ -23,6 +23,9 @@ public class TwoFingerGestureTest {
             public void rotateBegin(int x, int y) { log.add("rotbegin " + x + " " + y); }
             public void rotateDrag(int x, int y) { log.add("rotdrag " + x + " " + y); }
             public void rotateEnd() { log.add("rotend"); }
+            public void panBegin(int x, int y) { log.add("panbegin " + x + " " + y); }
+            public void panDrag(int x, int y) { log.add("pandrag " + x + " " + y); }
+            public void panEnd() { log.add("panend"); }
         });
     }
 
@@ -301,6 +304,92 @@ public class TwoFingerGestureTest {
         assertTrue(only("rot").isEmpty());
         assertTrue(!only("wheel").isEmpty());
     }
+    /* ---- the canvas in SAI's hand (Gestures.TWO_FINGER_DRAG_PREF) ---- */
+
+    @Test
+    public void withTheSwitchOnTheCanvasIsDraggedAndNotScrolled() {
+        g.setDragPan(() -> true);
+        pair(500, 300);
+        pair(500, 320);               /* 20 px: not decided, so nothing is pressed */
+        assertTrue(log.isEmpty());
+        pair(504, 340);
+        pair(507, 351);
+        pair(507, 351);               /* resting fingers say nothing new */
+        end();
+        assertEquals(Arrays.asList("panbegin 500 300", "pandrag 504 340", "pandrag 507 351", "panend"), log);
+        end();
+        assertEquals("let go once", 1, only("panend").size());
+    }
+
+    @Test
+    public void aPalmLetsTheCanvasGo() {
+        g.setDragPan(() -> true);
+        pair(500, 300);
+        pair(500, 360);
+        g.cancel();
+        assertEquals("panend", log.get(log.size() - 1));
+        g.cancel();
+        assertEquals(1, only("panend").size());
+    }
+
+    @Test
+    public void theSwitchChangesNoZoomAndNoTurn() {
+        g.setDragPan(() -> true);
+        spread(500, 300, 200);
+        spread(500, 300, 400);
+        end();
+        for (int d = 0; d <= 45; d += 3) turn(500, 300, d);
+        end();
+        assertTrue(only("pan").isEmpty());
+        assertEquals(4, zoomTotal());
+        assertEquals(1, only("rotend").size());
+    }
+
+    @Test
+    public void theSwitchTurnedInTheMiddleOfAScrollWaitsForTheNext() {
+        boolean[] on = {true};
+        g.setDragPan(() -> on[0]);
+        pair(500, 300);
+        pair(500, 360);
+        on[0] = false;
+        pair(500, 460);
+        end();
+        assertEquals("panend", log.get(log.size() - 1));
+        assertTrue(only("wheel").isEmpty());
+        log.clear();
+        pair(500, 300);
+        pair(500, 420);
+        end();
+        assertTrue(only("pan").isEmpty());
+        assertEquals(Arrays.asList("wheel 4"), only("wheel"));
+    }
+
+    @Test
+    public void anErrorWhileLettingGoIsNotRepeated() {
+        int[] ends = {0};
+        TwoFingerGesture t = new TwoFingerGesture(new TwoFingerGesture.Sink() {
+            public void moveCursor(int x, int y) {}
+            public void wheel(int button) {}
+            public void zoom(int steps) {}
+            public void rotateBegin(int x, int y) {}
+            public void rotateDrag(int x, int y) {}
+            public void rotateEnd() {}
+            public void panBegin(int x, int y) {}
+            public void panDrag(int x, int y) {}
+            public void panEnd() { ends[0]++; throw new IllegalStateException("made up"); }
+        });
+        t.setDragPan(() -> true);
+        t.move(400, 300, 600, 300);
+        t.move(400, 360, 600, 360);
+        try {
+            t.end();
+        }
+        catch (IllegalStateException expected) {
+        }
+        t.cancel();
+        assertEquals(1, ends[0]);
+    }
+
     /* ---- cancel (a palm) ---- */
 
     @Test
