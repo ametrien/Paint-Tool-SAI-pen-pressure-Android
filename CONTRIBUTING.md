@@ -1,10 +1,11 @@
 # Contributing
 
-This is a small project maintained by one person. **Issues are welcome; pull requests are not
-accepted.** If you have a fix or an idea, describe it in an issue. That is the most useful way
-to help, and the change itself is made here.
+This is a small project maintained by one person. **Bug reports and ideas are welcome; pull
+requests are not accepted.** GitHub issues are closed for now: please use the
+**[bug report page](https://ametrien.dev/bug-report)** for both. That is the most useful way to help, and
+the change itself is made here.
 
-SAI Pen is a free hobby project, not a paid job. I look at issues when I have free time, so
+SAI Pen is a free hobby project, not a paid job. I look at reports when I have free time, so
 replies can take a while. **I'm currently on a break**, so it may be longer than usual.
 
 A few things that keep it pleasant for everyone:
@@ -12,7 +13,7 @@ A few things that keep it pleasant for everyone:
 - **Be kind and polite.** Everyone here is a volunteer or a fellow artist.
 - **Write in English.** A machine translation is fine, and you are welcome to paste your
   original text underneath it.
-- **Stay on topic.** One issue per problem or idea, about SAI Pen. Questions about SAI itself,
+- **Stay on topic.** One report per problem or idea, about SAI Pen. Questions about SAI itself,
   your licence or other apps are better asked elsewhere.
 
 ## Reports that help most
@@ -41,7 +42,7 @@ A few things that keep it pleasant for everyone:
   whether `Prs` changes with how hard you press, whether it starts low on the first touch or
   jumps to 1.0, and whether the crosshair follows the pen above the screen. That tells whether
   the problem is the pen itself or SAI Pen.
-- **Ideas.** Open an issue saying what you would like and what problem it solves for you.
+- **Ideas.** Pick *Idea* on the [bug report page](https://ametrien.dev/bug-report) and say what you would like and what problem it solves for you.
 
 Please don't post your SAI licence, its System ID or key files in an issue.
 

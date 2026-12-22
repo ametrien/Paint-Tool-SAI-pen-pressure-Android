@@ -1606,9 +1606,9 @@ SAI 的标题栏会显示您用的是哪个版本，例如 *PaintTool SAI Ver.2 
 
 ## 报告问题
 
-GitHub issues 目前已关闭。请到
-[Reddit 帖子](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/i_made_sai_2_work_on_android_with_pen_pressure/)
-下留言，并先查看 [常见问题](#常见问题)。**如果答案已经在这份 README 里，我不会
+GitHub issues 目前已关闭。请改到
+**[错误报告页面](https://ametrien.dev/bug-report)**（英文）
+报告问题，并先查看 [常见问题](#常见问题)。**如果答案已经在这份 README 里，我不会
 回复，** 所以提问前请先搜索一下（用浏览器的 *在页面中查找* 功能）。
 
 **请尽可能提供详细信息。** 我只能修复我能复现的问题，一句简短的
@@ -1617,7 +1617,7 @@ GitHub issues 目前已关闭。请到
 **从 0.5.2 起：** Pen 界面上 **More**（更多）里的 **Report a problem**（报告问题）会把所有
 有用的信息汇总成一段文字：设备、Android 版本、处理器核心、SAI 的版本、Pen 和
 Winlator 的设置（包括 Box64）、可用内存和存储空间、电量和温度，以及 SAI 在您的设备上
-绘画有多快（从 0.5.4 起，还包括每次使用中几次记录的 SAI 处理器占用）。点 **Copy**（复制），然后粘贴到您的留言里。里面不含授权、System
+绘画有多快（从 0.5.4 起，还包括每次使用中几次记录的 SAI 处理器占用）。点 **Copy**（复制），然后粘贴到 Logs 栏中。里面不含授权、System
 ID 或文件名，也不会发送任何东西：只是复制而已。然后再补充：
 
 - **SAI 的版本**（看 SAI 的标题栏），如果那段文字里显示未知；
