@@ -32,6 +32,11 @@ import java.util.Locale;
  * under another title) lifts it after MAX_AFTER_OTHER_WINDOW_MS, and with
  * no window at all it gives up after MAX_TOTAL_MS.
  *
+ * THE TRAP: leaving Pen while SAI loads stops SAI. It then uses no processor,
+ * which passed for settled, and the cover was gone on coming back, SAI half
+ * loaded (Tab S6 Lite, 2026-12-23). So with Pen off the screen the clock here
+ * stands still (onPause, onResume) and the cover stays.
+ *
  * Times are plain milliseconds from any monotonic clock; no Android here,
  * the JVM tests drive it.
  */
@@ -64,8 +69,30 @@ public final class SaiStartup {
     private boolean cpuKnown = false;
     private final SaiCalm calm = new SaiCalm();
 
+    /** Pen off the screen since then (-1: on it), and how long it was before. */
+    private long pausedAt = -1, away = 0;
+
     public SaiStartup(long now) {
         start = now;
+    }
+
+    /** Pen leaves the screen: SAI is stopped. */
+    public synchronized void onPause(long now) {
+        if (pausedAt < 0) pausedAt = now;
+    }
+
+    /** Pen is back, SAI goes on where it was. */
+    public synchronized void onResume(long now) {
+        if (pausedAt < 0) return;
+        away += now - pausedAt;
+        pausedAt = -1;
+        cpu.clear();
+        calm.onReading(-1, clock(now));     /* calm must last from here on */
+    }
+
+    /** `now` without the time Pen was off the screen. */
+    private long clock(long now) {
+        return (pausedAt >= 0 ? pausedAt : now) - away;
     }
 
     public static boolean isSaiTitle(String title) {
@@ -76,26 +103,27 @@ public final class SaiStartup {
     public synchronized void onWindowMapped(String title, long now) {
         if (isSaiTitle(title)) {
             if (saiMapped < 0) {
-                saiMapped = now;
-                lastUpdate = now;
+                saiMapped = clock(now);
+                lastUpdate = saiMapped;
             }
         }
         else if (title != null && !title.isEmpty() && otherMapped < 0) {
-            otherMapped = now;
+            otherMapped = clock(now);
         }
     }
 
     /** Some window's content changed. */
     public synchronized void onContentUpdate(long now) {
-        if (saiMapped >= 0) lastUpdate = now;
+        if (saiMapped >= 0) lastUpdate = clock(now);
     }
 
     /**
      * SAI's processor time so far, in clock ticks (SaiProcessWatch.cpuTicks),
      * a few times a second; -1 when SAI's process is not found.
      */
-    public synchronized void onSaiCpuTicks(long ticks, long now) {
-        if (ticks < 0) return;
+    public synchronized void onSaiCpuTicks(long ticks, long at) {
+        if (ticks < 0 || pausedAt >= 0) return;
+        long now = clock(at);
         cpu.addLast(new long[] {now, ticks});
         /* keep the newest sample that is at least CPU_WINDOW_MS old */
         while (cpu.size() > 2) {
@@ -113,6 +141,10 @@ public final class SaiStartup {
     }
 
     public synchronized boolean ready(long now) {
+        return pausedAt < 0 && done(clock(now));
+    }
+
+    private boolean done(long now) {
         if (now - start >= MAX_TOTAL_MS) return true;
         if (saiMapped >= 0) {
             if (now - saiMapped < MIN_SHOWN_AFTER_MAP_MS) return false;
@@ -133,8 +165,8 @@ public final class SaiStartup {
 
     /** Whole seconds since the start, for "7 s" on the cover: it shows the
      *  start is alive (a still cover read as frozen on the tablet). */
-    public long secondsSince(long now) {
-        return Math.max(0, (now - start) / 1000);
+    public synchronized long secondsSince(long now) {
+        return Math.max(0, (clock(now) - start) / 1000);
     }
 
     /** Where the progress bar stands while Windows and SAI start: it
@@ -151,8 +183,9 @@ public final class SaiStartup {
      * it rises fast and then ever slower towards 80 % until SAI's window is
      * up, then goes on to 100 % while SAI draws it. It never goes back.
      */
-    public synchronized int progress(long now) {
-        if (ready(now)) return 100;
+    public synchronized int progress(long at) {
+        if (ready(at)) return 100;
+        long now = clock(at);
         double before = PROGRESS_BEFORE_WINDOW
             * (1 - Math.exp(-(double) Math.max(0, now - start) / PROGRESS_TIME_MS));
         if (saiMapped < 0) return (int) before;

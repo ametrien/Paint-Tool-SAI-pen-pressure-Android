@@ -200,4 +200,89 @@ public class SaiStartupTest {
         busy(s, ticks, 4, 25600, 30000);
         assertTrue("calm for long enough", s.ready(30000));
     }
+
+    /** SAI's processor time 4 times a second, `percent` of a core, from `from` to `to`; the new total. */
+    private static long work(SaiStartup s, long ticks, int percent, long from, long to) {
+        for (long t = from; t <= to; t += 250) s.onSaiCpuTicks(ticks + (t - from) * percent / 1000, t);
+        return ticks + (to - from) * percent / 1000;
+    }
+
+    @Test
+    public void leavingPenWhileSaiLoadsKeepsTheCover() {
+        SaiStartup s = new SaiStartup(0);
+        s.onWindowMapped(SAI, 7000);
+        long ticks = work(s, 0, 60, 7000, 12_000);
+        s.onPause(12_000);
+        work(s, ticks, 0, 12_250, 40_000);          /* stopped: no processor time */
+        assertFalse("not while Pen is away", s.ready(40_000));
+        s.onResume(40_000);
+        assertFalse("nor on coming back", s.ready(40_000));
+        ticks = work(s, ticks, 60, 40_000, 46_000);
+        assertFalse(s.ready(46_000));
+        work(s, ticks, 4, 46_000, 50_000);
+        assertTrue("SAI has loaded", s.ready(50_000));
+    }
+
+    @Test
+    public void aLoadedSaiIsShownOnComingBack() {
+        SaiStartup s = new SaiStartup(0);
+        s.onWindowMapped(SAI, 7000);
+        work(s, work(s, 0, 60, 7000, 12_000), 4, 12_000, 16_000);
+        s.onPause(16_000);
+        assertFalse("nobody sees the cover fade now", s.ready(16_100));
+        s.onResume(30_000);
+        assertTrue(s.ready(30_000));
+    }
+
+    @Test
+    public void calmFromBeforeLeavingDoesNotCount() {
+        SaiStartup s = new SaiStartup(0);
+        s.onWindowMapped(SAI, 7000);
+        long ticks = work(s, 0, 60, 7000, 12_000);
+        ticks = work(s, ticks, 0, 12_000, 13_250);  /* a rest too short to be the end */
+        s.onPause(13_250);
+        s.onResume(60_000);
+        ticks = work(s, ticks, 0, 60_000, 61_250);
+        assertFalse(s.ready(61_250));
+        work(s, ticks, 60, 61_250, 65_000);
+        assertFalse(s.ready(65_000));
+    }
+
+    @Test
+    public void theLimitsDoNotRunWhilePenIsAway() {
+        /* no window yet: MAX_TOTAL_MS counts only what Pen was on the screen */
+        SaiStartup s = new SaiStartup(0);
+        s.onPause(5000);
+        assertFalse(s.ready(5000 + 2 * SaiStartup.MAX_TOTAL_MS));
+        s.onResume(605_000);
+        assertEquals(5, s.secondsSince(605_000));
+        assertFalse(s.ready(600_000 + SaiStartup.MAX_TOTAL_MS - 1));
+        assertTrue("but never for ever", s.ready(600_000 + SaiStartup.MAX_TOTAL_MS));
+        /* the same after SAI's window, away twice */
+        s = new SaiStartup(0);
+        s.onWindowMapped(SAI, 7000);
+        work(s, 0, 60, 7000, 9000);
+        s.onPause(9000);
+        s.onPause(9500);
+        s.onResume(109_000);
+        s.onPause(110_000);
+        s.onResume(210_000);
+        s.onResume(211_000);
+        work(s, 0, 60, 211_000, 213_000);
+        assertFalse(s.ready(207_000 + SaiStartup.MAX_AFTER_MAP_CALM_MS - 1));
+        assertTrue(s.ready(207_000 + SaiStartup.MAX_AFTER_MAP_CALM_MS));
+    }
+
+    @Test
+    public void theBarStandsStillWhilePenIsAway() {
+        SaiStartup s = new SaiStartup(0);
+        s.onPause(4000);
+        int was = s.progress(4000);
+        assertEquals(was, s.progress(100_000));
+        s.onResume(100_000);
+        assertEquals(was, s.progress(100_000));
+        s.onWindowMapped(SAI, 103_000);
+        assertEquals(7000, s.saiWindowAfterMs());
+        assertTrue(s.progress(104_000) > was && s.progress(104_000) < 99);
+    }
 }

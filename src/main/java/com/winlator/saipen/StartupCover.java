@@ -102,11 +102,31 @@ public final class StartupCover {
             SaiProcessWatch.cpuTicks(new java.io.File("/proc"), exeName), SystemClock.uptimeMillis()),
             0, 250, java.util.concurrent.TimeUnit.MILLISECONDS);
 
+        /* SAI is stopped while Pen is off the screen */
+        final android.app.Application.ActivityLifecycleCallbacks leaving = new android.app.Application.ActivityLifecycleCallbacks() {
+            @Override public void onActivityPaused(Activity a) {
+                if (a == activity) startup.onPause(SystemClock.uptimeMillis());
+            }
+            @Override public void onActivityResumed(Activity a) {
+                if (a == activity) startup.onResume(SystemClock.uptimeMillis());
+            }
+            @Override public void onActivityCreated(Activity a, android.os.Bundle b) {}
+            @Override public void onActivityStarted(Activity a) {}
+            @Override public void onActivityStopped(Activity a) {}
+            @Override public void onActivitySaveInstanceState(Activity a, android.os.Bundle b) {}
+            @Override public void onActivityDestroyed(Activity a) {}
+        };
+        activity.getApplication().registerActivityLifecycleCallbacks(leaving);
+
         final Handler ui = new Handler(Looper.getMainLooper());
         ui.postDelayed(new Runnable() {
             @Override
             public void run() {
-                if (cover.getParent() == null) return;
+                if (cover.getParent() == null || activity.isDestroyed()) {
+                    cpu.shutdown();
+                    activity.getApplication().unregisterActivityLifecycleCallbacks(leaving);
+                    return;
+                }
                 /* an error in here lifts the cover: it must never stay over an open SAI */
                 boolean[] wait = {false};
                 boolean counted = Guard.run("the start-up cover", () -> {
@@ -124,6 +144,7 @@ public final class StartupCover {
                     return;
                 }
                 cpu.shutdown();
+                activity.getApplication().unregisterActivityLifecycleCallbacks(leaving);
                 if (!Guard.run("the start-up cover going", () -> {
                     Log.i(TAG, "cover lifted; SAI's window came " + startup.saiWindowAfterMs() + " ms after the start");
                     SpeedSession.coverLifted();
