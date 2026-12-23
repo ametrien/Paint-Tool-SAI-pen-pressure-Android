@@ -671,6 +671,24 @@ static void tell_lost(HWND fg)
     log_line(line);
 }
 
+/* Is our DLL (third_party/wintab) in this SAI yet? SAI loads it last, and only
+ * through it can the app make SAI active. It rewrites C:\wt_status.txt about
+ * once a second from then on; a file older than this SAI is an earlier one's. */
+static int dll_in_sai(DWORD pid)
+{
+    static DWORD known;   /* it was in this one */
+    WIN32_FILE_ATTRIBUTE_DATA file;
+    FILETIME started, ended, kernel, user;
+    if (!pid || pid == known) return pid != 0;
+    if (!GetFileAttributesExA("C:\\wt_status.txt", GetFileExInfoStandard, &file)) return 0;
+    HANDLE h = OpenProcess(PROCESS_QUERY_INFORMATION, FALSE, pid);
+    if (!h) return 0;
+    int in = GetProcessTimes(h, &started, &ended, &kernel, &user) && CompareFileTime(&file.ftLastWriteTime, &started) > 0;
+    CloseHandle(h);
+    if (in) known = pid;
+    return in;
+}
+
 /* every look: the window log, then a question behind SAI's window to the front */
 static void look_at_sai(HWND main, DWORD pid)
 {
@@ -694,7 +712,7 @@ static void look_at_sai(HWND main, DWORD pid)
     bring_out_question(&s, 0);
     DWORD owner = 0;
     if (fg) GetWindowThreadProcessId(fg, &owner);
-    switch (wh_lost_step(&lost, pid, &st, fg && owner == pid, (int64_t)GetTickCount64())) {
+    switch (wh_lost_step(&lost, pid, &st, fg && owner == pid, dll_in_sai(pid), (int64_t)GetTickCount64())) {
     case WH_LOST_TELL:
         tell_lost(fg);
         break;

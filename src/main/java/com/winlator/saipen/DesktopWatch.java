@@ -46,6 +46,7 @@ public final class DesktopWatch {
         this.context = context.getApplicationContext();
         xServer = context instanceof com.winlator.XServerDisplayActivity
             ? ((com.winlator.XServerDisplayActivity) context).getXServer() : null;
+        AppSwitch.started();
     }
 
     /** Winlator's desktop rule (XServerDisplayActivity): an explorer.exe window shown for the first time. */
@@ -58,7 +59,7 @@ public final class DesktopWatch {
          * first one is noted, the others only if they had SAI's windows */
         if (first || r.kept > 0) note(DesktopInput.desktopText(after, r));
         /* shown after SAI's window: it may have taken the foreground from SAI (SaiWake) */
-        if (saiSeen && xServer != null) SaiWake.later("1 s after a window of Wine's desktop came after SAI's", 1000, this::noteFromElsewhere);
+        if (saiSeen && xServer != null) SaiWake.later("1 s after a window of Wine's desktop came after SAI's", 1000, this::noteFromElsewhere, true);
     }
 
     /** Any window shown: the first time it is SAI's main window, the order is noted. */
@@ -75,7 +76,7 @@ public final class DesktopWatch {
          * done goes into the start order, so Report a problem shows it. */
         if (xServer != null) {
             SaiWake.saiShown(xServer, window, this::lost);
-            SaiWake.later("3 s after SAI's window", 3000, this::noteFromElsewhere, 5000);
+            SaiWake.later("3 s after SAI's window", 3000, this::noteFromElsewhere, true);
         }
     }
 

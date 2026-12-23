@@ -47,12 +47,15 @@ public final class AppSwitch {
 
     /** When the app last left the screen (uptime ms), -1 before. */
     private static volatile long leftAt = -1;
+    /** Off the screen now: SAI is stopped, and does nothing it is asked. */
+    private static volatile boolean away;
 
     private AppSwitch() {}
 
     /** Activity.onPause (ResumeCover): the app leaves the screen. */
     public static void left(Context context) {
         leftAt = android.os.SystemClock.uptimeMillis();
+        away = true;
         Context app = context.getApplicationContext();
         thread.execute(() -> SpeedSession.note("app left the screen: " + words(app)));
     }
@@ -60,8 +63,18 @@ public final class AppSwitch {
     /** Activity.onResume (ResumeCover): the app is back; the groups are read a moment later. */
     public static void back(Context context) {
         long was = leftAt;
+        away = false;
         SpeedSession.note("app back on the screen" + awayWords(was < 0 ? -1 : android.os.SystemClock.uptimeMillis() - was));
         noteSoon(context, "1 s after coming back");
+    }
+
+    /** A new SAI session: nothing of the one before, which may have ended off the screen. */
+    static void started() {
+        away = false;
+    }
+
+    static boolean away() {
+        return away;
     }
 
     /** `what`: when, for the log line ("at SAI's start"). */

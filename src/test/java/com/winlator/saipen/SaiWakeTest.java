@@ -119,7 +119,9 @@ public class SaiWakeTest {
 
     @Test
     public void words() {
-        assertEquals("SAI made active", SaiWake.words(SaiWake.State.READY, true));
-        assertEquals("another SAI window is open, SAI left as it is", SaiWake.words(SaiWake.State.OTHER_WINDOW, false));
+        /* never "made active" here: that is only for the DLL's own word (WakeAsk) */
+        assertEquals("SAI not made active", SaiWake.words(SaiWake.State.READY));
+        assertEquals("another SAI window is open, SAI left as it is", SaiWake.words(SaiWake.State.OTHER_WINDOW));
+        assertEquals("the DLL's log beside its status file, and in the report", "wt_wakelog.txt", SaiWake.WAKE_LOG_NAME);
     }
 }

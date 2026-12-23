@@ -517,12 +517,16 @@ static void test_window_log(void)
     CHECK(strlen(tiny) == 7, "short buffer: cut, ended");
 }
 
+/* our DLL is in SAI (dll_in_sai in winhandler.c) */
+static int in_sai = 1;
+#define LOST(l, pid, st, sais, now) wh_lost_step(l, pid, st, sais, in_sai, now)
+
 /* a look at SAI every `every` ms from `from` to `to`; how many times told, *first: when */
 static int looks(struct wh_lost *l, const struct wh_sai_state *st, int fg_is_sais, int64_t from, int64_t to, int every, int64_t *first)
 {
     int told = 0;
     for (int64_t t = from; t <= to; t += every)
-        if (wh_lost_step(l, 7, st, fg_is_sais, t) && told++ == 0 && first) *first = t;
+        if (LOST(l, 7, st, fg_is_sais, t) && told++ == 0 && first) *first = t;
     return told;
 }
 
@@ -540,9 +544,9 @@ static void test_lost(void)
     struct wh_lost l = { 0 };
     CHECK(looks(&l, &active, 0, 0, 60000, 2000, NULL) == 0, "SAI active: nothing to tell");
     CHECK(wh_lost_next_ms(&l, 2000) == 2000, "SAI active: the slow look stays slow");
-    CHECK(!wh_lost_step(&l, 7, &away, 0, 62000), "the focus just went: not told yet");
+    CHECK(!LOST(&l, 7, &away, 0, 62000), "the focus just went: not told yet");
     CHECK(wh_lost_next_ms(&l, 2000) == WH_LOST_MS && wh_lost_next_ms(&l, 100) == 100, "the next look soon, never later than before");
-    CHECK(wh_lost_step(&l, 7, &away, 0, 62500), "still away half a second later: told");
+    CHECK(LOST(&l, 7, &away, 0, 62500), "still away half a second later: told");
     CHECK(wh_lost_next_ms(&l, 2000) == 2000, "told: slow looks again");
     CHECK(looks(&l, &active, 0, 64000, 90000, 2000, NULL) == 0, "SAI active again: nothing");
     CHECK(looks(&l, &away, 0, 92000, 93000, 500, &at) == 1 && at == 92500, "lost once more later: told once more");
@@ -554,7 +558,7 @@ static void test_lost(void)
 
     memset(&l, 0, sizeof l);
     looks(&l, &active, 0, 0, 20000, 2000, NULL);
-    CHECK(!wh_lost_step(&l, 7, &asks, 0, 22000) && wh_lost_step(&l, 7, &asks, 0, 22500) == WH_LOST_QUESTION,
+    CHECK(!LOST(&l, 7, &asks, 0, 22000) && LOST(&l, 7, &asks, 0, 22500) == WH_LOST_QUESTION,
           "SAI waits for an answer: its question gets the focus, SAI's window is not brought over it");
     struct wh_sai_state typing = asks;
     typing.focus = WH_FOCUS_QUESTION;
@@ -564,11 +568,36 @@ static void test_lost(void)
     CHECK(looks(&l, &view, 0, 62000, 90000, 500, NULL) == 0, "another window of SAI's open: left alone");
     CHECK(looks(&l, &other, 0, 92000, 120000, 500, NULL) == 0, "another window of SAI's has the focus (typing in it): left alone");
     CHECK(looks(&l, &away, 1, 122000, 150000, 500, NULL) == 0, "a hidden window of SAI's own has the focus: left alone");
-    CHECK(!wh_lost_step(&l, 7, &away, 0, 152000) && wh_lost_step(&l, 7, &away, 0, 152500) == WH_LOST_TELL,
+    CHECK(!LOST(&l, 7, &away, 0, 152000) && LOST(&l, 7, &away, 0, 152500) == WH_LOST_TELL,
           "those closed, the focus away: told");
 
     memset(&l, 0, sizeof l);
     CHECK(looks(&l, &away, 0, 1000, 20000, 100, &at) >= 1 && at == 1000 + WH_LOST_SETTLED_MS, "SAI's start: left to the app's own wakes first");
+
+    /* THE TRAP (0.7.3-pretest11): SAI never active from its start on, and our
+     * DLL, which alone can make it active, in SAI only 17 s after its window */
+    memset(&l, 0, sizeof l);
+    in_sai = 0;
+    CHECK(looks(&l, &away, 0, 0, 17000, 500, NULL) == 0, "SAI's start, our DLL not in it yet: nobody would hear the app, not told");
+    CHECK(wh_lost_next_ms(&l, 2000) == 2000, "and no quicker looks for it");
+    in_sai = 1;
+    CHECK(looks(&l, &away, 0, 17500, 60000, 500, &at) == WH_LOST_TRIES && at == 17500 + WH_LOST_SETTLED_MS,
+          "our DLL there: a moment for the app's own wake, then all the tries, none used up before");
+    memset(&l, 0, sizeof l);
+    in_sai = 0;
+    looks(&l, &active, 0, 0, 16000, 2000, NULL);
+    in_sai = 1;
+    looks(&l, &active, 0, 18000, 30000, 2000, NULL);
+    CHECK(looks(&l, &away, 0, 32000, 33000, 500, &at) == 1 && at == 32500, "lost long after our DLL came: told at once");
+    memset(&l, 0, sizeof l);
+    in_sai = 0;
+    struct wh_sai_state start_question = { 1, 2, 0, WH_Q_BEHIND, WH_FOCUS_NOT_SAI };
+    CHECK(looks(&l, &start_question, 0, 100000, 110000, 500, &at) >= 1 && at == 100000 + WH_LOST_SETTLED_MS,
+          "a question at SAI's start needs no DLL: given the focus");
+    CHECK(!LOST(&l, 9, &away, 0, 120000), "another SAI, without our DLL so far");
+    in_sai = 1;
+    CHECK(!LOST(&l, 9, &away, 0, 120500) && !LOST(&l, 9, &away, 0, 126000) && LOST(&l, 9, &away, 0, 126500) == WH_LOST_TELL,
+          "and then with it: its time counts from there");
 
     /* another program takes the focus every time SAI gets it */
     memset(&l, 0, sizeof l);
@@ -583,8 +612,8 @@ static void test_lost(void)
           "SAI kept it for ten seconds: told again");
 
     /* SAI closed and started again: its start anew */
-    CHECK(!wh_lost_step(&l, 0, &none, 0, 400000) && !wh_lost_step(&l, 9, &away, 0, 401000) && !wh_lost_step(&l, 9, &away, 0, 402000)
-          && wh_lost_step(&l, 9, &away, 0, 407000), "another SAI: its start counts anew");
+    CHECK(!LOST(&l, 0, &none, 0, 400000) && !LOST(&l, 9, &away, 0, 401000) && !LOST(&l, 9, &away, 0, 402000)
+          && LOST(&l, 9, &away, 0, 407000), "another SAI: its start counts anew");
 
     unsigned char out[WH_LOST_SIZE];
     wh_pack_lost(out, 1, "explorer.exe");

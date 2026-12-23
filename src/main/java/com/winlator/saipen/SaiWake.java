@@ -13,6 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
@@ -29,7 +30,10 @@ import java.util.function.Consumer;
  * "K <token>" line on the pen port it takes the foreground for SAI's main
  * window on SAI's own thread and sends SAI the activation messages
  * (win32_wake in wintab32.c, ON by default). The Mac app asks for that
- * whenever SAI comes to the front. This app never asked.
+ * whenever SAI comes to the front. This app never asked, and from 0.7.2 on it
+ * asked at SAI's start only while nobody could hear it: SAI loads our DLL last,
+ * long after its window. So it asks until the DLL's own log says it is done
+ * (WakeAsk), and only then notes "SAI made active".
  *
  * Why SAI may start inactive here: with a valid licence SAI goes straight to
  * its main window. Without one, or with a wrong one, it first shows a window
@@ -40,7 +44,7 @@ import java.util.function.Consumer;
  * model without a licence: fine) and #18 (dead on 0.7.1, fine on 0.7.0
  * after a reinstall, which leaves the licence file out).
  *
- * When: 3 s after SAI's main window came, 1 s after a window of Wine's
+ * When: from 3 s after SAI's main window came, 1 s after a window of Wine's
  * desktop program is shown after SAI's, at "Bring SAI back", and whenever
  * winhandler.exe sees that SAI is not the active window though none of its own
  * windows is open over it (lost(); wh_lost_step in protocol.h says when). Not at every
@@ -54,7 +58,8 @@ import java.util.function.Consumer;
  * question or a "save changes?" window: the wake brings the main window to
  * the front and could hide it, and SAI would then really ignore every click.
  *
- * The decision (look) has no Android types: the JVM tests use fake windows.
+ * The decisions (look, WakeAsk, WakeWishes) have no Android types: the JVM
+ * tests use fake windows and a fake DLL.
  */
 public final class SaiWake {
     private static final String TAG = "SaiPen";
@@ -109,6 +114,7 @@ public final class SaiWake {
      *  the foreground before each wake: SAI's, or another, as when it was
      *  inactive). For Report a problem. */
     public static final String WAKE_LOG = ".wine/drive_c/wt_wakelog.txt";
+    static final String WAKE_LOG_NAME = new java.io.File(WAKE_LOG).getName();
 
     /** The last `n` lines of a file, oldest first; none if it cannot be read. */
     public static List<String> lastLines(java.io.File f, int n) {
@@ -124,9 +130,10 @@ public final class SaiWake {
         return new ArrayList<>(out.subList(Math.max(0, out.size() - n), out.size()));
     }
 
-    static String words(State s, boolean sent) {
+    /** Why SAI was not made active. */
+    static String words(State s) {
         switch (s) {
-            case READY: return sent ? "SAI made active" : "SAI not made active (not sent)";
+            case READY: return "SAI not made active";
             case OTHER_WINDOW: return "another SAI window is open, SAI left as it is";
             case NO_CLASS: return "SAI's window has no class, SAI left as it is";
             default: return "SAI's window not shown";
@@ -139,14 +146,18 @@ public final class SaiWake {
     private static volatile Window main;
     /** Where this start's lost() goes: the start order in the report too (DesktopWatch). */
     private static volatile Consumer<String> report;
-    private static long count;
     private static final ScheduledExecutorService thread = Guard.timer("sai-wake");
+    /* only on that thread */
+    private static long count;
+    private static ScheduledFuture<?> next;
+    private static final WakeWishes wishes = new WakeWishes(new Tablet(), () -> wakeLine(System.currentTimeMillis(), ++count));
 
     /** SAI's main window came (DesktopWatch, on the X server's thread). */
     public static void saiShown(XServer x, Window w, Consumer<String> lost) {
         xServer = x;
         main = w;
         report = lost;
+        thread.execute(wishes::forget);
     }
 
     /** winhandler.exe's SAI_LOST, after its code (WinHandler): SAI is not the
@@ -172,54 +183,64 @@ public final class SaiWake {
     /** protocol.h WH_LOST_NAME */
     private static final int LOST_NAME = 40;
 
-    /** In `ms`: SAI woken unless another of its windows is open; what was
-     *  done goes to `note`, after `when`. Nothing before SAI's window came. */
+    /** In `ms`: SAI made active, asked for until its DLL has done it; not if
+     *  another of SAI's windows is open. What came of it goes to `note`, after
+     *  `when`. Nothing before SAI's window came. */
     public static void later(String when, long ms, Consumer<String> note) {
-        later(when, ms, note, 0);
+        later(when, ms, note, false);
     }
 
-    /** The same, and if SAI could not be woken then (another of its windows
-     *  open, its window not shown yet), once more `retryMs` later. */
-    public static void later(String when, long ms, Consumer<String> note, long retryMs) {
+    /** `patient`: if another of SAI's windows is open, once that has closed (SAI's start). */
+    public static void later(String when, long ms, Consumer<String> note, boolean patient) {
         thread.schedule(() -> {
-            State[] s = {null};
-            String w = now(s);
-            if (w == null) return;
-            note.accept(when + ": " + w);
-            if (retryMs > 0 && (s[0] == State.OTHER_WINDOW || s[0] == State.GONE))
-                later(when + ", again " + (retryMs / 1000) + " s later", retryMs, note, 0);
+            if (main == null) return;
+            wishes.begin(text -> {
+                Log.i(TAG, "wake: " + when + ": " + text);
+                note.accept(when + ": " + text);
+            }, patient);
+            tick();
         }, ms, TimeUnit.MILLISECONDS);
     }
 
-    /** `seen[0]`: what was found. null if SAI's window has not come yet. */
-    private static String now(State[] seen) {
-        XServer x = xServer;
-        Window m = main;
-        if (x == null || m == null) return null;
-        State s;
-        try (XLock lock = x.lock(XServer.Lockable.WINDOW_MANAGER)) {
-            s = look(new XNode(m));
-            seen[0] = s;
-        }
-        catch (RuntimeException e) {
-            Guard.caught("wake: could not look at SAI's windows", e);
-            return "could not look at SAI's windows";
-        }
-        String w = words(s, s == State.READY && send());
-        Log.i(TAG, "wake: " + w);
-        return w;
+    /** The wish in progress, now and then once a second until it is over. */
+    private static void tick() {
+        if (next != null) next.cancel(false);
+        next = null;
+        if (wishes.tick()) next = thread.schedule(SaiWake::tick, WakeAsk.EVERY_MS, TimeUnit.MILLISECONDS);
     }
 
-    private static boolean send() {
-        String line = wakeLine(System.currentTimeMillis(), ++count);
-        byte[] b = line.getBytes(StandardCharsets.US_ASCII);
-        try (DatagramSocket s = new DatagramSocket()) {
-            s.send(new DatagramPacket(b, b.length, PenSampleSender.DLL_ADDRESS, PenSampleSender.SAMPLE_PORT));
-            return true;
+    /** SAI and its DLL on the tablet. */
+    private static final class Tablet implements WakeWishes.World {
+        @Override
+        public State windows() {
+            XServer x = xServer;
+            Window m = main;
+            if (x == null || m == null) return State.GONE;
+            try (XLock lock = x.lock(XServer.Lockable.WINDOW_MANAGER)) {
+                return look(new XNode(m));
+            }
         }
-        catch (Exception e) {
-            Guard.caught("wake: not sent", e);
-            return false;
+
+        @Override
+        public java.io.File log() {
+            java.io.File sent = PenSampleSender.statusFile;    /* on Wine's C: too */
+            return sent == null ? null : new java.io.File(sent.getParentFile(), WAKE_LOG_NAME);
+        }
+
+        @Override
+        public void send(String line) {
+            byte[] b = line.getBytes(StandardCharsets.US_ASCII);
+            try (DatagramSocket s = new DatagramSocket()) {
+                s.send(new DatagramPacket(b, b.length, PenSampleSender.DLL_ADDRESS, PenSampleSender.SAMPLE_PORT));
+            }
+            catch (Exception e) {
+                Guard.caught("wake: not sent", e);
+            }
+        }
+
+        @Override
+        public boolean away() {
+            return AppSwitch.away();
         }
     }
 

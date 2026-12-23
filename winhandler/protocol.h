@@ -454,7 +454,7 @@ static inline void wh_sai_state_text(const struct wh_sai_state *st, const char *
 /*
  * SAI_LOST: SAI is not the active window any more, and then it eats every tap
  * on the canvas as one that only activates it (issues #14, #18). The app wakes
- * SAI 3 s after its start; this is for any later moment.
+ * SAI at its start by itself; this is for any later moment.
  *
  * Told only when it is safe to take the focus back:
  * - SAI's window takes input and is the only one of SAI's: a menu or a
@@ -468,6 +468,12 @@ static inline void wh_sai_state_text(const struct wh_sai_state *st, const char *
  * And only once it lasted WH_LOST_MS, for the focus is nowhere for a moment
  * whenever it changes, and not in the first WH_LOST_SETTLED_MS of a SAI.
  *
+ * THE TRAP: the app reaches SAI only through our DLL in it, and SAI loads that
+ * last, 16 to 19 s after its window on a Galaxy Tab S6 Lite. Told before that,
+ * nobody hears the app, and the tries are used up for nothing: so not before
+ * the DLL is there, and the first WH_LOST_SETTLED_MS count from then. A
+ * question needs no DLL.
+ *
  * Never a fight over the focus: WH_LOST_TRIES times, then not again until SAI
  * has kept it for WH_LOST_HELD_MS.
  */
@@ -480,6 +486,8 @@ static inline void wh_sai_state_text(const struct wh_sai_state *st, const char *
 struct wh_lost {
     uint32_t pid;             /* the SAI process looked at; 0: none yet */
     int64_t first_seen_ms;
+    int hears;                /* our DLL is in it: since when */
+    int64_t hears_ms;
     int lost, held;           /* the focus is away, is SAI's: since when */
     int64_t lost_ms, held_ms;
     int told;                 /* times told */
@@ -488,8 +496,9 @@ struct wh_lost {
 
 enum { WH_LOST_NOTHING = 0, WH_LOST_TELL = 1, WH_LOST_QUESTION = 2 };
 
-/* every look: nothing, tell the app now, or give SAI's question the focus */
-static inline int wh_lost_step(struct wh_lost *l, uint32_t pid, const struct wh_sai_state *st, int fg_is_sais, int64_t now_ms)
+/* every look: nothing, tell the app now, or give SAI's question the focus.
+ * `dll`: our DLL is in this SAI */
+static inline int wh_lost_step(struct wh_lost *l, uint32_t pid, const struct wh_sai_state *st, int fg_is_sais, int dll, int64_t now_ms)
 {
     if (pid == 0 || !st->found) {
         l->lost = l->held = 0;
@@ -499,6 +508,10 @@ static inline int wh_lost_step(struct wh_lost *l, uint32_t pid, const struct wh_
         memset(l, 0, sizeof *l);
         l->pid = pid;
         l->first_seen_ms = now_ms;
+    }
+    if (dll && !l->hears) {
+        l->hears = 1;
+        l->hears_ms = now_ms;
     }
     if (fg_is_sais || (st->focus != WH_FOCUS_NONE && st->focus != WH_FOCUS_NOT_SAI)) {
         l->lost = 0;
@@ -510,7 +523,7 @@ static inline int wh_lost_step(struct wh_lost *l, uint32_t pid, const struct wh_
         return 0;
     }
     l->held = 0;
-    if (st->main_enabled ? st->windows != 1 : st->question == WH_Q_NONE) {
+    if (st->main_enabled ? st->windows != 1 || !l->hears : st->question == WH_Q_NONE) {
         l->lost = 0;
         return 0;
     }
@@ -518,7 +531,7 @@ static inline int wh_lost_step(struct wh_lost *l, uint32_t pid, const struct wh_
         l->lost = 1;
         l->lost_ms = now_ms;
     }
-    if (now_ms - l->first_seen_ms < WH_LOST_SETTLED_MS || now_ms - l->lost_ms < WH_LOST_MS) return 0;
+    if (now_ms - (st->main_enabled ? l->hears_ms : l->first_seen_ms) < WH_LOST_SETTLED_MS || now_ms - l->lost_ms < WH_LOST_MS) return 0;
     if (l->told >= WH_LOST_TRIES || (l->told > 0 && now_ms - l->told_ms < WH_LOST_AGAIN_MS)) return 0;
     l->told++;
     l->told_ms = now_ms;
