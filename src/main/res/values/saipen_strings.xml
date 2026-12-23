@@ -151,6 +151,10 @@
     <string name="saipen_processors_info_device">This device has %1$d fast cores and %2$d slower ones.</string>
     <string name="saipen_processors_info_device_none">Pen finds no slower cores on this device, so SAI can see all of them.</string>
     <string name="saipen_processors_info_text">SAI splits every stroke into one piece per core it sees, and the stroke is done only when its slowest piece is. %1$s If SAI sees every core, some pieces run on the slow ones and the ink waits for them. If it sees only as many as the fast cores, Fast cores: Drawing puts every piece on a fast one.\n\nIn a test on a Galaxy Tab S6 Lite, SAI then needed about 30%% less of the processor for the same strokes, and the ink caught up with the pen sooner. Nothing changes in how SAI looks or draws.\n\nSAI has the same setting itself: in SAI, Other > Options > Environment, CPU Cores Assignment C and Number of CPU Cores Used. Pen does it here so you don\'t have to. Use one or the other, not both: while a number is chosen here, leave SAI\'s own setting on A, its default. To use SAI\'s own setting instead, choose All here.\n\nA change takes effect the next time SAI starts.</string>
+    <!-- HandOver, on the Speed page -->
+    <string name="saipen_hand_over">Freeze protection (experimental)</string>
+    <string name="saipen_hand_over_warn">While this is on, zooming is slower.</string>
+    <string name="saipen_hand_over_info">Experimental, off unless you turn it on. It is for SAI that freezes now and then.\n\nSAI works in several parts at once that pass work to each other. A computer\'s processor keeps that in order. A tablet\'s processor may not, and then one part can wait for work it never sees. That may be why SAI freezes, but it is not proven. With this on, the order is kept more strictly.\n\nThe price: in a test on a Galaxy Tab S6 Lite, one step of a two-finger zoom took 95 ms instead of 55.\n\nA change takes effect the next time SAI starts. If SAI freezes even with this on, please tell me: that helps to find the cause too.</string>
 
     <!-- brushes and textures: SAI's settings folder on the device -->
     <string name="saipen_brushes_unknown">SAI\'s brushes and textures are counted here after SAI\'s first start.</string>
@@ -649,6 +653,7 @@
         <item>The .psd files SAI saves now have a preview in Drawings.</item>
         <item>If SAI stops answering and Pen notices it, Pen offers Close SAI. SAI keeps its own copy of the drawing: start it again and open the Aborted Works.</item>
         <item>Report a problem now carries the errors SAI wrote down too, and what went on inside SAI if it froze. To read SAI\'s errors: Help, SAI\'s own error log.</item>
+        <item>New, experimental: Freeze protection, under Speed. It may help if SAI freezes now and then, but zooming gets slower. Off unless you turn it on.</item>
         <item>After switching to another app and back, SAI could stay frozen until the next switch. Fixed.</item>
         <item>Ref, next to the on-screen keys: a reference window over SAI. A picture beside your drawing (paste it, drop it from another app, or keep pictures in Documents/SAI Drawings/References) with blur, black and white, values, flip and see-through.</item>
         <item>3D in the reference window: a body to pose, with ready poses and hands. The new 3D poses button on this screen sets up poses and saves them. Your own .glb models can be added too.</item>

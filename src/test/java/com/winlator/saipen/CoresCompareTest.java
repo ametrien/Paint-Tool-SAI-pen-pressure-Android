@@ -107,4 +107,14 @@ public class CoresCompareTest {
             assertEquals(m, SaiCores.readMode(files));
         }
     }
+
+    /** Slower for a reason of its own (HandOver): it says nothing about the cores. */
+    @Test
+    public void freezeProtectionIsLeftOut() {
+        String slow = log("threads", repeat(40, 90, 25)).replace("\nsamsung", "\n" + HandOver.words("X=1") + "\nsamsung");
+        String usual = log("threads", repeat(40, 28, 25)).replace("\nsamsung", "\n" + HandOver.words(null) + "\nsamsung");
+        Map<SaiCores.Mode, CoresCompare.Result> r = CoresCompare.fromTexts(Arrays.asList(slow, usual, slow));
+        assertEquals(1, r.get(SaiCores.Mode.THREADS).sessions);
+        assertEquals(28, r.get(SaiCores.Mode.THREADS).median());
+    }
 }

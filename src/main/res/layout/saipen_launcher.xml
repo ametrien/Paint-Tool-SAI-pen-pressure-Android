@@ -1643,6 +1643,49 @@
                         </LinearLayout>
                         <LinearLayout style="@style/SaiPenCard">
 
+                            <!-- SAI's threads hand their work over in order (HandOver):
+                                 experimental, off by default; its text is long, so behind the (i) -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <Switch
+                                    android:id="@+id/SaiPenHandOver"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:minHeight="48dp"
+                                    android:text="@string/saipen_hand_over"
+                                    android:textColor="?attr/colorPrimaryText"
+                                    android:textSize="15sp" />
+
+                                <ImageView
+                                    android:id="@+id/SaiPenHandOverInfo"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:layout_marginStart="8dp"
+                                    android:padding="6dp"
+                                    android:background="@drawable/saipen_row"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:contentDescription="@string/saipen_hand_over"
+                                    android:src="@drawable/ic_saipen_info" />
+                            </LinearLayout>
+
+                            <!-- yellow, while it is on -->
+                            <TextView
+                                android:id="@+id/SaiPenHandOverWarn"
+                                style="@style/SaiPenNote"
+                                android:layout_marginTop="0dp"
+                                android:text="@string/saipen_hand_over_warn"
+                                android:textColor="#FFB74D"
+                                android:visibility="gone" />
+
+                        </LinearLayout>
+                        <LinearLayout style="@style/SaiPenCard">
+
                             <LinearLayout android:id="@+id/SaiPenSharpnessRow" style="@style/SaiPenPageHead">
                                 <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_sharpness_title" />
                                 <TextView android:id="@+id/SaiPenSharpnessValue" style="@style/SaiPenRowValue" />

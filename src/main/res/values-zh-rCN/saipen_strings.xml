@@ -147,6 +147,10 @@
     <string name="saipen_processors_info_device">这台设备有 %1$d 个高速核心和 %2$d 个较慢的核心。</string>
     <string name="saipen_processors_info_device_none">Pen 在这台设备上没有发现较慢的核心，所以 SAI 可以看到全部核心。</string>
     <string name="saipen_processors_info_text">SAI 会按它看到的核心数，把每一笔分成同样多的小块，最慢的一块完成时，这一笔才算完成。%1$s 如果 SAI 看到所有核心，有些小块会在低速核心上运行，笔迹就要等它们。如果它只看到与高速核心数量相同的核心，“高速核心：绘画”就会把每一块都放到高速核心上。\n\n在 Galaxy Tab S6 Lite 上的测试中，同样的笔画 SAI 少用了约 30%% 的处理器，笔迹也更快跟上笔尖。SAI 的外观和绘画效果完全不变。\n\nSAI 本身也有同样的设置：在 SAI 中，Other（其他）> Options（选项）> Environment（环境），CPU Cores Assignment 选 C，以及 Number of CPU Cores Used。Pen 在这里替您完成。两者只用其一，不要同时使用：在这里选择了数字时，请把 SAI 自己的设置保持为默认值 A。如果想改用 SAI 自己的设置，请在这里选择“全部”。\n\n更改将在下次启动 SAI 时生效。</string>
+    <!-- HandOver, on the Speed page -->
+    <string name="saipen_hand_over">防卡死（实验性）</string>
+    <string name="saipen_hand_over_warn">开启期间，缩放会变慢。</string>
+    <string name="saipen_hand_over_info">实验性功能，默认关闭。适合 SAI 时不时卡死的情况。\n\nSAI 由几个部分同时工作，并互相传递任务。电脑的处理器会保证先后顺序，平板的处理器则不一定，这时某个部分可能会一直等待一个它看不到的任务。这可能就是 SAI 卡死的原因，但尚未证实。开启后，顺序会得到更严格的保证。\n\n代价：在 Galaxy Tab S6 Lite 上的测试中，双指缩放每一步需要 95 毫秒，而不是 55 毫秒。\n\n更改将在下次启动 SAI 时生效。如果开启后 SAI 仍然卡死，请告诉我：这同样有助于找到原因。</string>
 
     <!-- brushes and textures: SAI's settings folder on the device -->
     <string name="saipen_brushes_unknown">SAI 第一次启动后，这里会统计 SAI 的笔刷和纹理。</string>
@@ -615,6 +619,7 @@
         <item>SAI 保存的 .psd 文件现在在作品列表中有预览图了。</item>
         <item>当 SAI 停止响应并被 Pen 发现时，Pen 会提供「关闭 SAI」。SAI 会保留画作的副本：重新启动后打开 Aborted Works 即可。</item>
         <item>「报告问题」现在也包含 SAI 自己记录的错误，以及 SAI 卡住时内部的情况。SAI 的错误可在「帮助」的「SAI 自己的错误日志」中查看。</item>
+        <item>新功能（实验性）：「速度」页面中的「防卡死」。如果 SAI 时不时卡死，它可能有帮助，但缩放会变慢。默认关闭。</item>
         <item>切换到别的应用再回来后，SAI 有时会一直卡住，直到下一次切换。已修复。</item>
         <item>屏幕按键旁的 Ref：SAI 上方的参考窗口。在画作旁显示参考图（粘贴、从其他应用拖入，或放在 Documents/SAI Drawings/References 中），可模糊、黑白、明暗、翻转和半透明。</item>
         <item>参考窗口中的 3D：可摆姿势的人体，附带现成的姿势和手势。此界面上新的「3D 姿势」按钮可设置并保存姿势。也可以添加自己的 .glb 模型。</item>

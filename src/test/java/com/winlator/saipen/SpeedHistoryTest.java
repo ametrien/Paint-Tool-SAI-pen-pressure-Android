@@ -46,4 +46,19 @@ public class SpeedHistoryTest {
         assertEquals("a log with only the first strokes", 0,
             SpeedHistory.fromTexts(Arrays.asList(log(1200, 0, 30))).bySharpness.size());
     }
+
+    /** Its own number for the report, and no say in which sharpness is faster (HandOver). */
+    @Test
+    public void freezeProtectionCountsOnItsOwn() {
+        String on = HandOver.words("X=1") + "\n", off = HandOver.words(null) + "\n";
+        SpeedHistory h = SpeedHistory.fromTexts(Arrays.asList(on + log(1200, 20, 90), off + log(1200, 20, 40),
+            on + log(900, 20, 70), on + log(1200, 0, 30)));
+        assertEquals(1, h.bySharpness.get(1200).sessions);
+        assertEquals(40, h.bySharpness.get(1200).median());
+        assertNull(h.bySharpness.get(900));
+        assertEquals("the one with only the first strokes says nothing", 2, h.withHandOver.sessions);
+        assertEquals(80, h.withHandOver.median());
+        assertEquals("the last sessions are what the person had, with it or without", 70, h.recentMs);
+        assertEquals(0, SpeedHistory.fromTexts(Arrays.asList(off + log(1200, 20, 40))).withHandOver.sessions);
+    }
 }

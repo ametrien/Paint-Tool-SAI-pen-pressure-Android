@@ -83,7 +83,7 @@ public final class CoresCompare {
         for (String log : logs) {
             List<Integer> s = strokes(log);
             /* a log with no strokes past the first ones says nothing */
-            if (s.isEmpty()) continue;
+            if (s.isEmpty() || HandOver.wasOn(log)) continue;
             Result r = out.get(modeOf(log));
             r.sessions++;
             r.toScreen.addAll(s);
