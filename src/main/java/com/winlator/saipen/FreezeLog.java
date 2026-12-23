@@ -76,12 +76,24 @@ final class FreezeLog {
     }
 
     /** SAI has stopped answering: its thread `tid` goes round. */
-    synchronized void begun(int tid, String headline, String... lines) {
+    void begun(int tid, String headline, String... lines) {
+        begun(tid, headline, (Supplier<List<String>>) null, lines);
+    }
+
+    /**
+     * where: where in its code SAI is, asked at once. A frozen SAI is mostly
+     * ended by swiping Pen away, and then nobody can ask any more. Asking
+     * stops SAI's threads for a moment some twenty times, so null for a SAI
+     * that may only be drawing something heavy.
+     */
+    synchronized void begun(int tid, String headline, Supplier<List<String>> where, String... lines) {
         Freeze f = now = new Freeze(tid, headline);
         Collections.addAll(f.lines, lines);
         if (thread == null) thread = Guard.timer("sai-freeze-log", Thread.MIN_PRIORITY);
         thread.execute(() -> {
             note(f, Collections.emptyList());
+            /* before the look, which takes a second; not if SAI went on meanwhile */
+            if (where != null && f == current()) Guard.run("where in its code SAI is", () -> note(f, where.get()));
             look(f, 0);
         });
         for (int s : AGAIN_S) thread.schedule(() -> look(f, s), (long) s * msPerSecond, TimeUnit.MILLISECONDS);
@@ -190,8 +202,10 @@ final class FreezeLog {
      * winhandler.exe's answer to `ask`, which it writes to `answer`
      * (WHERE_SAI in winhandler/protocol.h), or that there was none within
      * waitMs. Only a few short lines of plain letters are taken from it.
+     * One at a time: Close SAI may ask while the question asked at the start
+     * of the freeze is still open, and both have the one answer file.
      */
-    static List<String> where(File answer, Runnable ask, long waitMs) {
+    static synchronized List<String> where(File answer, Runnable ask, long waitMs) {
         answer.delete();
         ask.run();
         long until = System.nanoTime() + waitMs * 1_000_000;

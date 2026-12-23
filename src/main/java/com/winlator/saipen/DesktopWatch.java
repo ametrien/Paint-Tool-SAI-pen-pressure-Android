@@ -27,6 +27,8 @@ public final class DesktopWatch {
     static final String PREF = "saipen_start_order";
     /** starts kept for the report */
     static final int KEEP = 5;
+    /** times SAI lost the focus kept of one start */
+    static final int LOST_KEEP = 5;
 
     private final SharedPreferences prefs;
     private final Context context;
@@ -37,6 +39,7 @@ public final class DesktopWatch {
     private final List<String> parts = new ArrayList<>();
     private long desktopAfterMs = -1;
     private boolean saiSeen;
+    private int lostTimes;
 
     public DesktopWatch(Context context) {
         prefs = PreferenceManager.getDefaultSharedPreferences(context);
@@ -71,7 +74,7 @@ public final class DesktopWatch {
          * makes it active it eats every click (SaiWake, #14, #18). What was
          * done goes into the start order, so Report a problem shows it. */
         if (xServer != null) {
-            SaiWake.saiShown(xServer, window);
+            SaiWake.saiShown(xServer, window, this::lost);
             SaiWake.later("3 s after SAI's window", 3000, this::noteFromElsewhere, 5000);
         }
     }
@@ -86,6 +89,14 @@ public final class DesktopWatch {
     /** note() from another thread (SaiWake's) */
     private synchronized void noteFromElsewhere(String text) {
         note(text);
+    }
+
+    /** SAI was not active at some later moment, and what was done (SaiWake.lost).
+     *  The first few of a start go into the report, all of them into the speed log. */
+    private synchronized void lost(String text) {
+        String at = DesktopInput.seconds(SystemClock.uptimeMillis() - startMs) + " " + text;
+        if (++lostTimes <= LOST_KEEP) note(at);
+        else SpeedSession.note(at);
     }
 
     private void note(String text) {

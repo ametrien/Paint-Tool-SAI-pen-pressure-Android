@@ -517,6 +517,83 @@ static void test_window_log(void)
     CHECK(strlen(tiny) == 7, "short buffer: cut, ended");
 }
 
+/* a look at SAI every `every` ms from `from` to `to`; how many times told, *first: when */
+static int looks(struct wh_lost *l, const struct wh_sai_state *st, int fg_is_sais, int64_t from, int64_t to, int every, int64_t *first)
+{
+    int told = 0;
+    for (int64_t t = from; t <= to; t += every)
+        if (wh_lost_step(l, 7, st, fg_is_sais, t) && told++ == 0 && first) *first = t;
+    return told;
+}
+
+static void test_lost(void)
+{
+    struct wh_sai_state active = { 1, 1, 1, WH_Q_NONE, WH_FOCUS_MAIN }, away = active, nowhere = active, asks = active,
+                        view = active, other = active, none = { 0, 0, 0, 0, 0 };
+    away.focus = WH_FOCUS_NOT_SAI;
+    nowhere.focus = WH_FOCUS_NONE;
+    asks.focus = WH_FOCUS_NOT_SAI; asks.main_enabled = 0; asks.windows = 2; asks.question = WH_Q_BEHIND;
+    view.focus = WH_FOCUS_NOT_SAI; view.windows = 2;
+    other.focus = WH_FOCUS_OTHER_SAI; other.windows = 2;
+    int64_t at = 0;
+
+    struct wh_lost l = { 0 };
+    CHECK(looks(&l, &active, 0, 0, 60000, 2000, NULL) == 0, "SAI active: nothing to tell");
+    CHECK(wh_lost_next_ms(&l, 2000) == 2000, "SAI active: the slow look stays slow");
+    CHECK(!wh_lost_step(&l, 7, &away, 0, 62000), "the focus just went: not told yet");
+    CHECK(wh_lost_next_ms(&l, 2000) == WH_LOST_MS && wh_lost_next_ms(&l, 100) == 100, "the next look soon, never later than before");
+    CHECK(wh_lost_step(&l, 7, &away, 0, 62500), "still away half a second later: told");
+    CHECK(wh_lost_next_ms(&l, 2000) == 2000, "told: slow looks again");
+    CHECK(looks(&l, &active, 0, 64000, 90000, 2000, NULL) == 0, "SAI active again: nothing");
+    CHECK(looks(&l, &away, 0, 92000, 93000, 500, &at) == 1 && at == 92500, "lost once more later: told once more");
+
+    memset(&l, 0, sizeof l);
+    looks(&l, &active, 0, 0, 20000, 2000, NULL);
+    CHECK(looks(&l, &nowhere, 0, 22000, 23000, 500, &at) == 1 && at == 22500, "the focus nowhere: the same");
+    CHECK(looks(&l, &nowhere, 0, 23500, 600000, 500, NULL) == WH_LOST_TRIES - 1, "SAI cannot be made active: a few tries, no endless ones");
+
+    memset(&l, 0, sizeof l);
+    looks(&l, &active, 0, 0, 20000, 2000, NULL);
+    CHECK(!wh_lost_step(&l, 7, &asks, 0, 22000) && wh_lost_step(&l, 7, &asks, 0, 22500) == WH_LOST_QUESTION,
+          "SAI waits for an answer: its question gets the focus, SAI's window is not brought over it");
+    struct wh_sai_state typing = asks;
+    typing.focus = WH_FOCUS_QUESTION;
+    CHECK(looks(&l, &typing, 0, 24000, 60000, 500, NULL) == 0, "the question has the focus (typing in it): left alone");
+    asks.windows = 1; asks.question = WH_Q_NONE;
+    CHECK(looks(&l, &asks, 0, 60500, 61500, 500, NULL) == 0, "SAI waits for an answer, its question not found: left alone too");
+    CHECK(looks(&l, &view, 0, 62000, 90000, 500, NULL) == 0, "another window of SAI's open: left alone");
+    CHECK(looks(&l, &other, 0, 92000, 120000, 500, NULL) == 0, "another window of SAI's has the focus (typing in it): left alone");
+    CHECK(looks(&l, &away, 1, 122000, 150000, 500, NULL) == 0, "a hidden window of SAI's own has the focus: left alone");
+    CHECK(!wh_lost_step(&l, 7, &away, 0, 152000) && wh_lost_step(&l, 7, &away, 0, 152500) == WH_LOST_TELL,
+          "those closed, the focus away: told");
+
+    memset(&l, 0, sizeof l);
+    CHECK(looks(&l, &away, 0, 1000, 20000, 100, &at) >= 1 && at == 1000 + WH_LOST_SETTLED_MS, "SAI's start: left to the app's own wakes first");
+
+    /* another program takes the focus every time SAI gets it */
+    memset(&l, 0, sizeof l);
+    looks(&l, &active, 0, 0, 20000, 2000, NULL);
+    int told = 0;
+    for (int64_t t = 22000; t < 322000; t += 3000) {
+        told += looks(&l, &away, 0, t, t + 2000, 500, NULL);
+        told += looks(&l, &active, 0, t + 2500, t + 2500, 500, NULL);
+    }
+    CHECK(told == WH_LOST_TRIES, "no fight over the focus");
+    CHECK(looks(&l, &active, 0, 330000, 341000, 1000, NULL) == 0 && looks(&l, &away, 0, 342000, 343000, 500, NULL) == 1,
+          "SAI kept it for ten seconds: told again");
+
+    /* SAI closed and started again: its start anew */
+    CHECK(!wh_lost_step(&l, 0, &none, 0, 400000) && !wh_lost_step(&l, 9, &away, 0, 401000) && !wh_lost_step(&l, 9, &away, 0, 402000)
+          && wh_lost_step(&l, 9, &away, 0, 407000), "another SAI: its start counts anew");
+
+    unsigned char out[WH_LOST_SIZE];
+    wh_pack_lost(out, 1, "explorer.exe");
+    CHECK(out[0] == 109 && out[1] == 1 && strcmp((char *)out + 2, "explorer.exe") == 0, "SAI_LOST: the bytes");
+    CHECK(WH_LOST_SIZE <= 64, "SAI_LOST: fits the app's 64-byte buffer");
+    wh_pack_lost(out, 0, "a program with a name far longer than forty characters.exe");
+    CHECK(out[1] == 0 && strlen((char *)out + 2) == WH_LOST_NAME - 1, "SAI_LOST: a long name cut, ended");
+}
+
 static void test_gather(void)
 {
     int32_t o[4];
@@ -595,6 +672,7 @@ int main(void)
     test_close_sai();
     test_hidden_question();
     test_window_log();
+    test_lost();
     test_gather();
     test_restore_sai();
     test_program_exit();

@@ -271,6 +271,16 @@ public class SaiLocatorTest {
         assertTrue(java.util.Arrays.equals(new int[] {720, 800}, SaiLocator.screenHeights(800)));
         assertTrue(java.util.Arrays.equals(new int[] {720}, SaiLocator.screenHeights(720)));
         assertTrue(java.util.Arrays.equals(new int[] {600}, SaiLocator.screenHeights(600)));
+        /* clearly more than 1200: that too (issue #15, Galaxy Tab S11 and Ugee UT3; a 1440p phone) */
+        assertTrue(java.util.Arrays.equals(new int[] {720, 900, 1200, 1600}, SaiLocator.screenHeights(1600)));
+        assertTrue(java.util.Arrays.equals(new int[] {720, 900, 1200, 1440}, SaiLocator.screenHeights(1440)));
+        assertTrue(java.util.Arrays.equals(new int[] {720, 900, 1200, 1848}, SaiLocator.screenHeights(1848)));
+        /* a little more: 1200 would be next to the same */
+        assertTrue(java.util.Arrays.equals(new int[] {720, 900, 1280}, SaiLocator.screenHeights(1280)));
+        assertTrue(java.util.Arrays.equals(new int[] {720, 900, 1201}, SaiLocator.screenHeights(1201)));
+        assertEquals("the default stays the display's own", 1600, SaiLocator.defaultScreenHeight(1600));
+        assertEquals("1800x1200", SaiLocator.wineScreenSize(2400, 1600, 1200));
+        assertEquals("1920x1200", SaiLocator.wineScreenSize(2560, 1600, 1200));
         /* and the default: the display's own, the sharpest */
         assertEquals(1200, SaiLocator.defaultScreenHeight(1200));
         assertEquals(800, SaiLocator.defaultScreenHeight(800));

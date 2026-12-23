@@ -110,6 +110,7 @@
     <string name="saipen_cores_drawing_what">The threads that draw get the fast cores. Menus and the rest of SAI stay as before.</string>
     <string name="saipen_one_core_title">SAI seems to be stuck</string>
     <string name="saipen_one_core">For over %1$d seconds one part of SAI has kept a whole core busy without a pause. SAI has frozen like that before.\n\nIf SAI still answers, save your drawing now. If it does not, close it here: Pen then also notes for \u201cReport a problem\u201d where SAI got stuck.\n\nIf SAI is only saving or opening a big file, just wait.</string>
+    <string name="saipen_silent">SAI has not reacted to the pen for a while, and it is not busy with anything either.\n\nIf SAI still answers, save your drawing now. If one of its windows is open, answer that first. If nothing helps, close SAI here: Pen then also notes for \u201cReport a problem\u201d where SAI got stuck.</string>
     <string name="saipen_busy_still_title">SAI may have stopped answering</string>
     <string name="saipen_busy_still">SAI has used everything it can for %1$d seconds more, and there are no other cores left to give it.\n\nIf SAI still answers, save your drawing now, then close SAI and start it again. If it does not, you can close it here.</string>
     <string name="saipen_busy_title">SAI is using every core it has</string>
@@ -141,9 +142,9 @@
     <string name="saipen_processors_all">All %1$d, SAI\'s own default</string>
     <string name="saipen_processors_all_recommended">All %1$d (recommended: this device has no slow cores)</string>
     <string name="saipen_processors_what">SAI splits each stroke into one piece per core it sees. When it sees only the fast cores, every piece can run on a fast one. If SAI ever uses every core it can for 10 seconds in a row (both of 2, for example), it may have no room left to answer you. Pen then lets it onto every core of the device until it calms down, so it can answer again.\n\nA change takes effect the next time SAI starts.</string>
-    <string name="saipen_processors_cores">This device\'s %1$d cores by strength: %2$d fast (green), %3$d slower (yellow).</string>
+    <string name="saipen_processors_cores">This device\'s %1$d cores by strength: %2$d fast (blue), %3$d slower (grey).</string>
     <string name="saipen_processors_cores_alike">This device\'s %1$d cores by strength: none is much slower.</string>
-    <string name="saipen_processors_cores_pct">This device\'s %1$d cores by strength (the fastest is 100%%): %2$d fast (green), %3$d slower (yellow).</string>
+    <string name="saipen_processors_cores_pct">This device\'s %1$d cores by strength (the fastest is 100%%): %2$d fast (blue), %3$d slower (grey).</string>
     <string name="saipen_processors_cores_alike_pct">This device\'s %1$d cores by strength (the fastest is 100%%): none is much slower.</string>
     <string name="saipen_processors_ghz">%1$.1f GHz</string>
     <string name="saipen_processors_percent">%1$d%%</string>

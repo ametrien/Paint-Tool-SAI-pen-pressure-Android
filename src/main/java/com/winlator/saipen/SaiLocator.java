@@ -400,9 +400,15 @@ public final class SaiLocator {
 
     /**
      * The heights offered for Wine's screen on a display whose short side
-     * is `shortSide` pixels: 720 (fastest, SAI's buttons largest), 900, and
-     * the display's own (sharpest: one Wine pixel per screen pixel), never
-     * more than the display has. Sorted, no repeats.
+     * is `shortSide` pixels: 720 (fastest, SAI's buttons largest), 900, 1200
+     * on a display with clearly more, and the display's own (sharpest: one
+     * Wine pixel per screen pixel), never more than the display has. Sorted,
+     * no repeats.
+     *
+     * 1200: a display of 1600 lines had nothing between 900 and 1600 (issue
+     * #15). With 1200 SAI did about 20 % less work for a two-finger zoom
+     * than with 1600 (Tab S6 Lite, 2026-12-09). Not from 1201 lines on: next
+     * to a display's own 1280 it would be the same thing twice.
      *
      * Higher is sharper and slower: every frame SAI draws is that many more
      * pixels through Wine and the X server, and SAI's buttons, drawn at a
@@ -413,12 +419,16 @@ public final class SaiLocator {
         for (int h : new int[] {720, 900, shortSide}) {
             if (h > 0 && h <= shortSide) set.add(h);
         }
+        if (shortSide >= MIDDLE_FROM) set.add(1200);
         if (set.isEmpty()) set.add(Math.max(1, shortSide));
         int[] out = new int[set.size()];
         int i = 0;
         for (int h : set) out[i++] = h;
         return out;
     }
+
+    /** From this many lines on 1200 is offered too (screenHeights). */
+    static final int MIDDLE_FROM = 1400;
 
     /** Before the person chooses: the display's own height, the sharpest
      *  (one Wine pixel per screen pixel). 900 used to be the default, but

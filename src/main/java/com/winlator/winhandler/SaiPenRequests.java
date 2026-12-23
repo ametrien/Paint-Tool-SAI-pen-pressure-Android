@@ -44,6 +44,12 @@ public final class SaiPenRequests {
         send(h, SAI_STATE);
     }
 
+    /** The same for this SAI session's winhandler.exe (SilentSai). */
+    public static void askState() {
+        WinHandler h = current.get();
+        if (h != null) askState(h);
+    }
+
     /**
      * Brings a minimized SAI back: the Wine desktop has no taskbar, so SAI
      * minimized with its title bar's button had nowhere to come back from.
@@ -83,8 +89,8 @@ public final class SaiPenRequests {
     }
 
     /**
-     * Where in its code a SAI that does not answer is, just before it is
-     * ended by hand (FreezeLog). winhandler.exe stops SAI's busiest thread
+     * Where in its code a SAI that does not answer is: once Pen has noticed
+     * it, and just before it is ended by hand (FreezeLog). winhandler.exe stops SAI's busiest thread
      * for a moment some twenty times and writes the places down (WHERE_FILE):
      * nothing for a SAI that is still wanted.
      */

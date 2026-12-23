@@ -69,6 +69,9 @@ public final class SpeedSession {
     /* a SAI that has stopped answering: noticed (StuckSai) and written down (FreezeLog) */
     private BusiestThread busiest;
     private StuckSai stuck;
+    /** The other kind: it uses no core, and takes none of the pen's points. */
+    private final SilentSai silent = new SilentSai();
+    private String silentWords;
     private final LastSeconds seconds = new LastSeconds();
     private FreezeLog freezes;
     private String version;
@@ -211,6 +214,7 @@ public final class SpeedSession {
             String build = folder == null ? null : BugReport.saiBuild(new File(folder).getName());
             s.version = "Pen " + version + " (" + SaiEndedNotice.versionCode(activity) + "), SAI " + (build == null ? "?" : build)
                 + (handOver == null ? "" : ", freeze protection on");
+            s.silentWords = activity.getString(com.winlator.R.string.saipen_silent);
             s.stuckWords = seconds -> activity.getString(com.winlator.R.string.saipen_one_core, seconds);
             s.startedAt = SystemClock.uptimeMillis();
         }
@@ -298,6 +302,7 @@ public final class SpeedSession {
         savedSinceTick = false;
         Guard.run("watching for a busy SAI", () -> busyTick(now, saiNow, allNow));
         Guard.run("watching for a stuck SAI", () -> stuckTick(now, saiNow, drew, saved));
+        Guard.run("watching for a silent SAI", () -> silentTick(now, saiNow, drew, saved));
         Guard.run("SAI's cores", () -> {
             cores.tick(now, drew);
             if (appCores != null) appCores.tick();
@@ -369,7 +374,7 @@ public final class SpeedSession {
             Log.w(TAG, what);
             String before = seconds.useBefore(full.since, 10);
             freezes.begun(full.tid, freezeHeadline(now, full.since, "one SAI thread went round without an end"),
-                what, "since then " + seconds.since(full.since),
+                stuck.answering() ? null : whereNow(), what, "since then " + seconds.since(full.since),
                 before.isEmpty() ? "" : "SAI in the seconds before it, percent of a core: " + before);
             if (open) {
                 busy.stuck(now);
@@ -385,6 +390,44 @@ public final class SpeedSession {
             freezes.over(what);
             if (busy.unstuck()) cores.back();
         }
+    }
+
+    /** Has SAI stopped without using a core (SilentSai)? Told and written down like the other kind. */
+    private void silentTick(long now, int sai, boolean drew, boolean saved) {
+        if (busiest == null) return;
+        SilentSai.Step step = silent.tick(now, busiest.stopped(), stuck.loaded(), drew, updates, sai, saved, AppSwitch::penCounts);
+        if (step == SilentSai.Step.ASK) SaiPenRequests.askState();
+        else if (step == SilentSai.Step.SILENT) {
+            String what = "SAI took none of the pen's points for " + (now - silent.since()) / 1000 + " s and used " + sai + "% of a core";
+            log.note(now, what);
+            samples.note(clock(), now, what);
+            Log.w(TAG, what);
+            String before = seconds.useBefore(silent.since(), 10);
+            freezes.begun(-1, freezeHeadline(now, silent.since(), "SAI takes no pen and does next to nothing"),
+                whereNow(), what, "since then " + seconds.since(silent.since()),
+                before.isEmpty() ? "" : "SAI in the seconds before it, percent of a core: " + before);
+            say(com.winlator.R.string.saipen_one_core_title, silentWords);
+        }
+        else if (step == SilentSai.Step.OVER) {
+            String what = " after " + silent.lastedMs() / 1000 + " s, SAI takes the pen again";
+            log.note(now, "SAI goes on" + what);
+            samples.note(clock(), now, "SAI goes on" + what);
+            freezes.over(what);
+        }
+    }
+
+    /** winhandler.exe's answer to SaiPenRequests.askState (SaiSession.saiState). */
+    static void saiState(int state) {
+        SpeedSession s = current;
+        if (s != null) s.silent.answer(state);
+    }
+
+    /** Where in its code SAI is, for a SAI that does not answer (FreezeLog.begun); null without SAI's C: drive. */
+    private static java.util.function.Supplier<java.util.List<String>> whereNow() {
+        File container = SaiPenSetup.containerRoot;
+        if (container == null) return null;
+        File answer = new File(new File(container, ".wine/drive_c"), SaiPenRequests.WHERE_FILE);
+        return () -> FreezeLog.where(answer, SaiPenRequests::whereSai, WHERE_WAIT_MS);
     }
 
     /** "2026-12-22 20:49:12, Pen 0.7.3 (103), SAI Alpha.2026.12.01, 37 min after SAI's start: ..."; at: when it began. */
@@ -642,8 +685,9 @@ public final class SpeedSession {
 
     /** winhandler.exe needs about a second for it. */
     private static final long WHERE_WAIT_MS = 2500;
-    /** lastLook() never takes longer. */
-    static final long LAST_LOOK_MAX_MS = WHERE_WAIT_MS + 3000;
+    /** lastLook() never takes longer: its own question, one still open from the
+     *  start of the freeze (FreezeLog.where asks one at a time), and the look. */
+    static final long LAST_LOOK_MAX_MS = 2 * WHERE_WAIT_MS + 3000;
 
     public static void coverLifted() {
         SpeedSession s = current;

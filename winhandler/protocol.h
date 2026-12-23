@@ -50,14 +50,18 @@ enum {
      * made normal; then Bring SAI back, its question in front
      * (wh_gather_target). */
     WH_GATHER_SAI = 106,
-    /* app -> us: Close SAI was chosen for a SAI that does not answer, and it
-     * is about to be ended: where in its code it is (wh_spots below), for the
+    /* app -> us: SAI has not answered for half a minute, or Close SAI was
+     * chosen and it is about to be ended: where in its code it is (wh_spots below), for the
      * report. The answer is a small text file, WH_WHERE_FILE. */
     WH_WHERE_SAI = 107,
     /* app -> us: how is SAI's window now? us -> app: the same code and one
      * byte, wh_sai_state_answer below. For the side menu's Exit: CLOSE_SAI
      * alone does not tell whether SAI did anything (saipen/SaiExit). */
-    WH_SAI_STATE = 108
+    WH_SAI_STATE = 108,
+    /* us -> app: SAI is not the active window though nothing of its own is
+     * open over it (wh_lost_step, wh_pack_lost). The app makes it active
+     * again (saipen/SaiWake). */
+    WH_SAI_LOST = 109
 };
 
 /* WHERE_SAI's answer, whole or not there at all; SaiPenRequests.WHERE_FILE */
@@ -445,6 +449,99 @@ static inline void wh_sai_state_text(const struct wh_sai_state *st, const char *
     snprintf(out, size, "SAI: %d window%s; SAI's window %s%s; focus: %s", st->windows, st->windows == 1 ? "" : "s",
              st->main_enabled ? "takes input" : "waits for an answer", q,
              st->focus >= 0 && st->focus <= WH_FOCUS_NOT_SAI ? focus[st->focus] : "?");
+}
+
+/*
+ * SAI_LOST: SAI is not the active window any more, and then it eats every tap
+ * on the canvas as one that only activates it (issues #14, #18). The app wakes
+ * SAI 3 s after its start; this is for any later moment.
+ *
+ * Told only when it is safe to take the focus back:
+ * - SAI's window takes input and is the only one of SAI's: a menu or a
+ *   floating view of its own could end up behind it. While a question of SAI's
+ *   is open, that is given the focus instead (WH_LOST_QUESTION), by
+ *   winhandler.exe itself: without it the keys do not reach the question
+ *   (Galaxy Tab S6 Lite, 2026-12-23, New Canvas);
+ * - the focus is really elsewhere, or nowhere: a hidden window of SAI's own
+ *   that has it (fg_is_sais) is SAI's business. So nothing typed into SAI is
+ *   ever broken off: the keys do not go to SAI at that moment anyway.
+ * And only once it lasted WH_LOST_MS, for the focus is nowhere for a moment
+ * whenever it changes, and not in the first WH_LOST_SETTLED_MS of a SAI.
+ *
+ * Never a fight over the focus: WH_LOST_TRIES times, then not again until SAI
+ * has kept it for WH_LOST_HELD_MS.
+ */
+#define WH_LOST_MS 500
+#define WH_LOST_SETTLED_MS 6000
+#define WH_LOST_AGAIN_MS 4000
+#define WH_LOST_TRIES 3
+#define WH_LOST_HELD_MS 10000
+
+struct wh_lost {
+    uint32_t pid;             /* the SAI process looked at; 0: none yet */
+    int64_t first_seen_ms;
+    int lost, held;           /* the focus is away, is SAI's: since when */
+    int64_t lost_ms, held_ms;
+    int told;                 /* times told */
+    int64_t told_ms;
+};
+
+enum { WH_LOST_NOTHING = 0, WH_LOST_TELL = 1, WH_LOST_QUESTION = 2 };
+
+/* every look: nothing, tell the app now, or give SAI's question the focus */
+static inline int wh_lost_step(struct wh_lost *l, uint32_t pid, const struct wh_sai_state *st, int fg_is_sais, int64_t now_ms)
+{
+    if (pid == 0 || !st->found) {
+        l->lost = l->held = 0;
+        return 0;
+    }
+    if (pid != l->pid) {
+        memset(l, 0, sizeof *l);
+        l->pid = pid;
+        l->first_seen_ms = now_ms;
+    }
+    if (fg_is_sais || (st->focus != WH_FOCUS_NONE && st->focus != WH_FOCUS_NOT_SAI)) {
+        l->lost = 0;
+        if (!l->held) {
+            l->held = 1;
+            l->held_ms = now_ms;
+        }
+        if (now_ms - l->held_ms >= WH_LOST_HELD_MS) l->told = 0;
+        return 0;
+    }
+    l->held = 0;
+    if (st->main_enabled ? st->windows != 1 : st->question == WH_Q_NONE) {
+        l->lost = 0;
+        return 0;
+    }
+    if (!l->lost) {
+        l->lost = 1;
+        l->lost_ms = now_ms;
+    }
+    if (now_ms - l->first_seen_ms < WH_LOST_SETTLED_MS || now_ms - l->lost_ms < WH_LOST_MS) return 0;
+    if (l->told >= WH_LOST_TRIES || (l->told > 0 && now_ms - l->told_ms < WH_LOST_AGAIN_MS)) return 0;
+    l->told++;
+    l->told_ms = now_ms;
+    return st->main_enabled ? WH_LOST_TELL : WH_LOST_QUESTION;
+}
+
+/* the next look: sooner than next_ms while the focus is away and not told yet */
+static inline int wh_lost_next_ms(const struct wh_lost *l, int next_ms)
+{
+    return l->lost && l->told == 0 && next_ms > WH_LOST_MS ? WH_LOST_MS : next_ms;
+}
+
+/* SAI_LOST: byte 109, byte 0 nobody has the focus or 1 somebody else, then the
+ * program that has it, 0-terminated in 40 bytes ("" if not known) */
+#define WH_LOST_NAME 40
+#define WH_LOST_SIZE (1 + 1 + WH_LOST_NAME)
+
+static inline void wh_pack_lost(unsigned char out[WH_LOST_SIZE], int somebody, const char *program)
+{
+    memset(out, 0, WH_LOST_SIZE);
+    out[0] = WH_SAI_LOST;
+    out[1] = somebody ? 1 : 0;
+    wh_copy_string((char *)out + 2, WH_LOST_NAME, program, (int)strlen(program));
 }
 
 /*

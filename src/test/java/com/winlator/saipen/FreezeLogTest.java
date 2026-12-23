@@ -72,6 +72,71 @@ public class FreezeLogTest {
     }
 
     @Test
+    public void whereItIsIsAskedAtOnceNotOnlyWhenSaiIsClosed() throws InterruptedException {
+        /* Pen swiped away: the looks never come to an end, the place is there all the same */
+        log = new FreezeLog(dir, (tid, brief) -> {
+            try { Thread.sleep(60_000); } catch (InterruptedException e) { return Collections.emptyList(); }
+            return Collections.emptyList();
+        }, () -> "", 5);
+        log.begun(1, "headline", () -> Collections.singletonList("in its code: it was at sai2.exe+0x2f41a0"), "SAI does not answer");
+        until("0x2f41a0");
+        assertEquals("headline\n  SAI does not answer\n  in its code: it was at sai2.exe+0x2f41a0", newest());
+    }
+
+    @Test
+    public void withThePlaceTheLooksComeToo() throws InterruptedException {
+        log.begun(7, "headline", () -> Collections.singletonList("in its code: a"));
+        until("60 s later");
+        assertTrue(newest(), newest().startsWith("headline\n  in its code: a\n  thread 7: 99% of a core\n"));
+        /* no answer to the question, or an error in it: the looks all the same */
+        log.begun(8, "second", () -> { throw new IllegalStateException("made up"); });
+        until("60 s later: thread 8");
+        assertTrue(newest(), newest().startsWith("second\n  thread 8: 99% of a core\n"));
+    }
+
+    @Test
+    public void aSaiThatWentOnIsNotStoppedToAsk() throws InterruptedException {
+        /* the question stops its threads: not once the freeze is over */
+        java.util.concurrent.CountDownLatch over = new java.util.concurrent.CountDownLatch(1);
+        int[] asked = {0};
+        log = new FreezeLog(dir, (tid, brief) -> {
+            try { over.await(); } catch (InterruptedException e) { return Collections.emptyList(); }
+            return Collections.singletonList("look");
+        }, () -> "", 5);
+        log.begun(1, "first");              /* its look keeps the thread busy */
+        log.begun(2, "second", () -> { asked[0]++; return Collections.singletonList("in its code: a"); });
+        log.over(" after 31 s");
+        over.countDown();
+        Thread.sleep(200);
+        assertEquals(0, asked[0]);
+    }
+
+    @Test
+    public void twoQuestionsDoNotTakeEachOthersAnswer() throws Exception {
+        File answer = new File(dir, "saipen_stuck.txt");
+        java.util.concurrent.atomic.AtomicInteger open = new java.util.concurrent.atomic.AtomicInteger(), most = new java.util.concurrent.atomic.AtomicInteger();
+        Runnable ask = () -> {
+            most.accumulateAndGet(open.incrementAndGet(), Math::max);
+            try {
+                Thread.sleep(60);
+                open.decrementAndGet();
+                Files.write(answer.toPath(), "a place\n".getBytes(StandardCharsets.UTF_8));
+            }
+            catch (IOException | InterruptedException e) {
+                throw new AssertionError(e);
+            }
+        };
+        List<List<String>> got = Collections.synchronizedList(new java.util.ArrayList<>());
+        Thread a = new Thread(() -> got.add(FreezeLog.where(answer, ask, 1000))), b = new Thread(() -> got.add(FreezeLog.where(answer, ask, 1000)));
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+        assertEquals(1, most.get());
+        assertEquals("[[in its code: a place], [in its code: a place]]", got.toString());
+    }
+
+    @Test
     public void saiGoesOn() throws InterruptedException {
         log.begun(1, "first");
         until("99% of a core");

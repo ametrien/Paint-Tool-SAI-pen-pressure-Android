@@ -228,6 +228,9 @@ Five steps to draw in SAI:
      *The other side, with the front buffer: dragging SAI's Open window leaves bits of it behind
      for a moment. Drawing doesn't look like this.*
 
+     If SAI freezes now and then, there is also **Freeze protection (experimental)** here. It is
+     off at first, it makes zooming slower, and it isn't proven yet that it helps.
+
    - **More > Start screen > Show a drawing before opening it:** off at first, so a tap on a drawing
      opens it in SAI at once. Turn it on to see the drawing's page first, with its statistics,
      its timelapse if there is one, and **Open in SAI**.

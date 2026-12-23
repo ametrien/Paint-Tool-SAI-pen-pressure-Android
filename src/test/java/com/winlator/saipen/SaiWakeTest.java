@@ -98,6 +98,25 @@ public class SaiWakeTest {
         assertTrue(SaiWake.wakeLine(Long.MAX_VALUE, Long.MAX_VALUE).length() - 2 <= 31);
     }
 
+    /** What wh_pack_lost makes, after the code: a byte, then 40 of the program's name. */
+    private static java.nio.ByteBuffer lost(int somebody, String program) {
+        byte[] b = new byte[41];
+        b[0] = (byte) somebody;
+        byte[] n = program.getBytes(StandardCharsets.ISO_8859_1);
+        System.arraycopy(n, 0, b, 1, n.length);
+        return java.nio.ByteBuffer.wrap(b);
+    }
+
+    @Test
+    public void whoWasActiveInsteadOfSai() {
+        assertEquals("SAI was not active, explorer.exe was", SaiWake.lostWords(lost(1, "explorer.exe")));
+        assertEquals("SAI was not active, nothing was", SaiWake.lostWords(lost(0, "")));
+        assertEquals("SAI was not active, another program was", SaiWake.lostWords(lost(1, "")));
+        /* the report's lines are split at line ends: none may come in with a name */
+        assertEquals("SAI was not active, ab was", SaiWake.lostWords(lost(1, "a\nb\u00e9")));
+        assertEquals("a short message is no error", "SAI was not active, nothing was", SaiWake.lostWords(java.nio.ByteBuffer.allocate(0)));
+    }
+
     @Test
     public void words() {
         assertEquals("SAI made active", SaiWake.words(SaiWake.State.READY, true));

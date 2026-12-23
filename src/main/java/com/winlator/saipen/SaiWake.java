@@ -8,6 +8,7 @@ import com.winlator.xserver.XServer;
 
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
+import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
@@ -40,9 +41,12 @@ import java.util.function.Consumer;
  * after a reinstall, which leaves the licence file out).
  *
  * When: 3 s after SAI's main window came, 1 s after a window of Wine's
- * desktop program is shown after SAI's, and at "Bring SAI back". Not at every
+ * desktop program is shown after SAI's, at "Bring SAI back", and whenever
+ * winhandler.exe sees that SAI is not the active window though none of its own
+ * windows is open over it (lost(); wh_lost_step in protocol.h says when). Not at every
  * return to the app: a wake also moves the keyboard focus to SAI's main
- * window, which a SAI text field being typed in would lose. The X server's
+ * window, which a SAI text field being typed in would lose. (With SAI not
+ * active no key goes to such a field, so lost() breaks nothing off.) The X server's
  * input focus cannot tell whether SAI is active: Winlator gives it to every
  * window shown and every window tapped (DesktopHelper), whatever Windows thinks.
  *
@@ -133,14 +137,40 @@ public final class SaiWake {
 
     private static volatile XServer xServer;
     private static volatile Window main;
+    /** Where this start's lost() goes: the start order in the report too (DesktopWatch). */
+    private static volatile Consumer<String> report;
     private static long count;
     private static final ScheduledExecutorService thread = Guard.timer("sai-wake");
 
     /** SAI's main window came (DesktopWatch, on the X server's thread). */
-    public static void saiShown(XServer x, Window w) {
+    public static void saiShown(XServer x, Window w, Consumer<String> lost) {
         xServer = x;
         main = w;
+        report = lost;
     }
+
+    /** winhandler.exe's SAI_LOST, after its code (WinHandler): SAI is not the
+     *  active window. Made active, and noted who was. */
+    public static void lost(ByteBuffer message) {
+        String when = lostWords(message);
+        Consumer<String> to = report;
+        later(when, 0, to != null ? to : SpeedSession::note);
+    }
+
+    /** "SAI was not active, explorer.exe was"; the message is from protocol.h's wh_pack_lost. */
+    static String lostWords(ByteBuffer message) {
+        boolean somebody = message.hasRemaining() && message.get() == 1;
+        StringBuilder name = new StringBuilder();
+        while (message.hasRemaining() && name.length() < LOST_NAME) {
+            char c = (char) (message.get() & 0xff);
+            if (c == 0) break;
+            if (c >= ' ' && c <= '~') name.append(c);
+        }
+        return "SAI was not active, " + (!somebody ? "nothing was" : name.length() == 0 ? "another program was" : name + " was");
+    }
+
+    /** protocol.h WH_LOST_NAME */
+    private static final int LOST_NAME = 40;
 
     /** In `ms`: SAI woken unless another of its windows is open; what was
      *  done goes to `note`, after `when`. Nothing before SAI's window came. */

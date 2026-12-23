@@ -97,6 +97,12 @@ public final class AppSwitch {
         return "pen: " + (pen == null ? "?" : pen);
     }
 
+    /** The same counts as numbers (SilentSai.counts), null if not known. */
+    static long[] penCounts() {
+        File f = dllStatus();
+        return f == null ? null : SilentSai.counts(read(f));
+    }
+
     @SuppressWarnings("deprecation")
     private static float refreshRate(Context context) {
         try {

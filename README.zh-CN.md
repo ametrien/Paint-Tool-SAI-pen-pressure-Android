@@ -179,6 +179,9 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
 
      *前台缓冲的另一面：拖动 SAI 的 Open 窗口时，窗口的碎片会短暂留在屏幕上。画画时不会这样。*
 
+     如果 SAI 时不时卡死，这里还有 **Freeze protection (experimental)**（防卡死（实验性））。
+     默认关闭；开启后缩放会变慢，是否有效还没有得到证实。
+
    - **More > Start screen > Show a drawing before opening it**（更多 > 开始界面 > 打开前先显示作品）：
      默认关闭，点一下作品就会直接在 SAI 中打开。打开它，就会先看到作品页面，包括统计、
      延时视频（如果有）和 **Open in SAI**（在 SAI 中打开）按钮。

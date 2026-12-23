@@ -115,6 +115,7 @@
     <string name="saipen_cores_drawing_what">Быстрые ядра получают потоки, которые рисуют. Меню и всё остальное в SAI как раньше.</string>
     <string name="saipen_one_core_title">Похоже, SAI завис</string>
     <string name="saipen_one_core">Уже больше %1$d секунд одна часть SAI занимает целое ядро без единой паузы. Так SAI уже зависал.\n\nЕсли SAI отвечает, сохраните рисунок. Если нет, закройте его здесь: Pen заодно запишет для «Сообщить о проблеме», где SAI застрял.\n\nЕсли SAI просто сохраняет или открывает большой файл, подождите.</string>
+    <string name="saipen_silent">SAI уже какое-то время не реагирует на перо и при этом ничем не занят.\n\nЕсли SAI отвечает, сохраните рисунок. Если в SAI открыто окно с вопросом, сначала ответьте на него. Если ничего не помогает, закройте SAI здесь: Pen заодно запишет для «Сообщить о проблеме», где SAI застрял.</string>
     <string name="saipen_busy_still_title">Возможно, SAI перестал отвечать</string>
     <string name="saipen_busy_still">SAI ещё %1$d секунд занимает всё, что может, а других ядер больше нет.\n\nЕсли SAI ещё отвечает, сохраните рисунок сейчас, закройте SAI и запустите его снова. Если не отвечает, его можно закрыть здесь.</string>
     <string name="saipen_busy_title">SAI занял все свои ядра</string>
@@ -331,9 +332,9 @@
     <string name="saipen_cheat_speed">Чтобы SAI не тормозил</string>
     <string name="saipen_cheat_speed_ram">На этом устройстве %1$d ГБ памяти, поэтому закрывать другие приложения особенно важно.</string>
     <string name="saipen_cheat_speed_why">SAI сделан для компьютера. Здесь его код переводится на ходу, поэтому ему нужно много памяти и быстрый процессор. Особенно если устройство не из самых мощных (меньше 8 ГБ памяти, не самый быстрый процессор).</string>
-    <string name="saipen_cheat_speed_apps">Пока рисуешь, держи открытым только Pen. Закрой браузер, игры, видео и другие программы для рисования: они забирают память, SAI тормозит, а Android может и вовсе закрыть SAI.</string>
-    <string name="saipen_cheat_speed_killed">Если Android закроет SAI, несохранённое пропадёт, а SAI забудет кисти и раскладку. Сохраняйся почаще.</string>
-    <string name="saipen_cheat_speed_slow">Всё равно медленно? Понизь «Чёткость экрана SAI» на главном экране Pen, бери холст поменьше и простую круглую кисть.</string>
+    <string name="saipen_cheat_speed_apps">Пока рисуете, держите открытым только Pen. Закройте браузер, игры, видео и другие программы для рисования: они забирают память, SAI тормозит, а Android может и вовсе закрыть SAI.</string>
+    <string name="saipen_cheat_speed_killed">Если Android закроет SAI, несохранённое пропадёт, а SAI забудет кисти и раскладку. Сохраняйтесь почаще.</string>
+    <string name="saipen_cheat_speed_slow">Всё равно медленно? Понизьте «Чёткость экрана SAI» на главном экране Pen, берите холст поменьше и простую круглую кисть.</string>
     <string name="saipen_air_actions">Pen</string>
     <string name="saipen_air_undo">Отменить</string>
     <string name="saipen_air_redo">Повторить</string>
@@ -619,9 +620,9 @@
     <string name="saipen_processors_all">Все %1$d, как по умолчанию в SAI</string>
     <string name="saipen_processors_all_recommended">Все %1$d (рекомендуется: медленных ядер на этом устройстве нет)</string>
     <string name="saipen_processors_what">SAI делит каждый штрих на части, по одной на каждое ядро, которое видит. Если он видит только быстрые ядра, каждая часть может идти на быстром. Если SAI 10 секунд подряд занимает все ядра, какие может (например, оба из 2), ему может не хватить сил ответить вам. Тогда Pen пускает его на все ядра устройства, пока он не успокоится, чтобы он снова мог отвечать.\n\nИзменение начнёт работать при следующем запуске SAI.</string>
-    <string name="saipen_processors_cores">Ядра этого устройства (%1$d) по силе: %2$d быстрых (зелёные), %3$d медленнее (жёлтые).</string>
+    <string name="saipen_processors_cores">Ядра этого устройства (%1$d) по силе: %2$d быстрых (синие), %3$d медленнее (серые).</string>
     <string name="saipen_processors_cores_alike">Ядра этого устройства (%1$d) по силе: ни одно не намного медленнее.</string>
-    <string name="saipen_processors_cores_pct">Ядра этого устройства (%1$d) по силе (самое быстрое - 100%%): %2$d быстрых (зелёные), %3$d медленнее (жёлтые).</string>
+    <string name="saipen_processors_cores_pct">Ядра этого устройства (%1$d) по силе (самое быстрое - 100%%): %2$d быстрых (синие), %3$d медленнее (серые).</string>
     <string name="saipen_processors_cores_alike_pct">Ядра этого устройства (%1$d) по силе (самое быстрое - 100%%): ни одно не намного медленнее.</string>
     <string name="saipen_processors_ghz">%1$.1f ГГц</string>
     <string name="saipen_processors_info_title">Ядра, которые видит SAI</string>

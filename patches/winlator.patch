@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 5a2f248..cb76b3f 100644
+index 5a2f248..9e7c20d 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -5,14 +5,45 @@ android {
@@ -15,8 +15,8 @@ index 5a2f248..cb76b3f 100644
          targetSdkVersion 28
 -        versionCode 33
 -        versionName "11.2"
-+        versionCode 111
-+        versionName "0.7.3-pretest10"
++        versionCode 112
++        versionName "0.7.3-pretest11"
 +    }
 +
 +    /* SAI Pen: the release key lives outside the repository (build.sh says
@@ -2608,7 +2608,7 @@ index b651bc1..cd66f89 100644
  
      public GLRenderer getRenderer() {
 diff --git a/app/src/main/java/com/winlator/winhandler/WinHandler.java b/app/src/main/java/com/winlator/winhandler/WinHandler.java
-index 3318b9f..a493ed0 100644
+index 3318b9f..1e02e6c 100644
 --- a/app/src/main/java/com/winlator/winhandler/WinHandler.java
 +++ b/app/src/main/java/com/winlator/winhandler/WinHandler.java
 @@ -281,7 +281,7 @@ public class WinHandler {
@@ -2620,7 +2620,7 @@ index 3318b9f..a493ed0 100644
                      try {
                          actions.wait();
                      }
-@@ -405,6 +405,17 @@ public class WinHandler {
+@@ -405,6 +405,22 @@ public class WinHandler {
                  }
                  break;
              }
@@ -2635,10 +2635,15 @@ index 3318b9f..a493ed0 100644
 +                com.winlator.saipen.SaiSession.saiState(receiveData.get());
 +                break;
 +            }
++            case 109: {
++                /* SAI Pen: winhandler.exe's SAI_LOST (protocol.h): SAI is not the active window */
++                com.winlator.saipen.SaiWake.lost(receiveData);
++                break;
++            }
              case RequestCodes.PRE_EXEC: {
                  int requestLength = receiveData.getInt();
                  boolean shouldExit = false;
-@@ -445,7 +456,13 @@ public class WinHandler {
+@@ -445,7 +461,13 @@ public class WinHandler {
                      synchronized (actions) {
                          receiveData.rewind();
                          byte requestCode = receiveData.get();

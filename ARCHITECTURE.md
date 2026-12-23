@@ -71,7 +71,7 @@ writes these exact lines, a C test checks the DLL's own parser reads them back.
 | Wine | 10.10, x86-64 | Winlator's `rootfs.tzst` |
 | x86 emulator | Box64 0.4.4, preset Performance | Winlator default (`Box64Preset.DEFAULT`) |
 | Box64 preset in numbers | `SAFEFLAGS=1 FASTNAN=1 FASTROUND=1 X87DOUBLE=0 BIGBLOCK=3 STRONGMEM=0 FORWARD=512 CALLRET=1 WAIT=1 NATIVEFLAGS=1 WEAKBARRIER=2` | `Box64PresetManager` |
-| Wine screen | the whole display's proportions; 720, 900 (default) or the display's own height, chosen as Sharpness on the app's screen (1500x900 on the Galaxy Tab S6 Lite) | `SaiLocator.wineScreenSize`, set at every start |
+| Wine screen | the whole display's proportions; 720, 900, 1200 (on a display of 1400 lines or more) or the display's own height (default), chosen as Sharpness on the app's screen (1500x900 on the Galaxy Tab S6 Lite) | `SaiLocator.wineScreenSize`, set at every start |
 | Wine desktop | `nogui`: no taskbar, no Start menu | Winlator, for a session started with a program |
 | Drives | `S:` SAI's folder, `D:` Download, `E:` the app's own storage | `SaiLocator.drives` |
 | Graphics | Winlator's choice for the device (Turnip on Adreno); SAI draws with GDI, not 3D | container |
@@ -144,7 +144,7 @@ of the old path is left.
 |---|---|---|
 | `C:\wt_status.txt` | the DLL, every second | its build, `open=1` once SAI opened the tablet, `recv=` samples received |
 | `C:\saipen_status.txt` | the app, every second | `sent=` samples sent, `failed=` and the last send error |
-| `C:\saipen_stuck.txt` | `winhandler.exe`, only when "Close SAI" is chosen for a SAI that does not answer | where in whose code its busiest thread was (`sai2.exe+0x...`), and who called |
+| `C:\saipen_stuck.txt` | `winhandler.exe`, once a SAI does not answer, and again when "Close SAI" is chosen | where in whose code its busiest thread was (`sai2.exe+0x...`), and who called |
 
 `sent` growing while `recv` stays 0 means the samples do not reach the DLL; `recv` growing
 without pressure in SAI means the problem is further on, in SAI.

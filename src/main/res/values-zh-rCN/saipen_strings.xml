@@ -108,6 +108,7 @@
     <string name="saipen_cores_drawing_what">负责绘画的线程使用高速核心。菜单和 SAI 的其他部分保持不变。</string>
     <string name="saipen_one_core_title">SAI 似乎卡住了</string>
     <string name="saipen_one_core">SAI 的某个部分已经连续 %1$d 秒以上不停地占满一整个核心，之前 SAI 就是这样卡死的。\n\n如果 SAI 还有响应，请现在就保存您的作品。如果没有响应，可以在这里关闭它：Pen 会同时为“报告问题”记录 SAI 卡在了哪里。\n\n如果 SAI 只是在保存或打开一个大文件，请稍等。</string>
+    <string name="saipen_silent">SAI 已有一段时间对笔没有反应，而且它也没有在忙别的事。\n\n如果 SAI 还有响应，请现在就保存您的作品。如果 SAI 有窗口开着，请先处理它。如果都没有用，可以在这里关闭 SAI：Pen 会同时为“报告问题”记录 SAI 卡在了哪里。</string>
     <string name="saipen_busy_still_title">SAI 可能已经停止响应</string>
     <string name="saipen_busy_still">SAI 又满负荷运行了 %1$d 秒，而且已经没有其他核心可以分给它了。\n\n如果 SAI 还有响应，请现在就保存作品，关闭 SAI，然后重新启动。如果没有响应，可以在这里关闭它。</string>
     <string name="saipen_busy_title">SAI 正在使用它能用的所有核心</string>
@@ -139,9 +140,9 @@
     <string name="saipen_processors_all">全部 %1$d 个，SAI 自己的默认值</string>
     <string name="saipen_processors_all_recommended">全部 %1$d 个（推荐：这台设备没有低速核心）</string>
     <string name="saipen_processors_what">SAI 会按它看到的核心数，把每一笔分成同样多的小块。如果它只看到高速核心，每一块都可以在高速核心上运行。如果 SAI 连续 10 秒占满它能用的所有核心（例如 2 个全部占满），它可能就没有余力响应您了。这时 Pen 会让它使用设备的所有核心，直到它平稳下来、能够再次响应。\n\n更改将在下次启动 SAI 时生效。</string>
-    <string name="saipen_processors_cores">按性能排列的这台设备的 %1$d 个核心：%2$d 个高速（绿色），%3$d 个较慢（黄色）。</string>
+    <string name="saipen_processors_cores">按性能排列的这台设备的 %1$d 个核心：%2$d 个高速（蓝色），%3$d 个较慢（灰色）。</string>
     <string name="saipen_processors_cores_alike">按性能排列的这台设备的 %1$d 个核心：没有明显较慢的核心。</string>
-    <string name="saipen_processors_cores_pct">按性能排列的这台设备的 %1$d 个核心（最快的为 100%%）：%2$d 个高速（绿色），%3$d 个较慢（黄色）。</string>
+    <string name="saipen_processors_cores_pct">按性能排列的这台设备的 %1$d 个核心（最快的为 100%%）：%2$d 个高速（蓝色），%3$d 个较慢（灰色）。</string>
     <string name="saipen_processors_cores_alike_pct">按性能排列的这台设备的 %1$d 个核心（最快的为 100%%）：没有明显较慢的核心。</string>
     <string name="saipen_processors_info_title">SAI 可见的核心</string>
     <string name="saipen_processors_info_device">这台设备有 %1$d 个高速核心和 %2$d 个较慢的核心。</string>

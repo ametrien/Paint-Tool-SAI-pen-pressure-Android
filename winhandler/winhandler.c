@@ -46,7 +46,7 @@
  *     SAI_LAYOUT 105         int shown width, int shown height, int strip x,
  *                            int strip width, int mode: SAI Pen's own, a
  *                            second screen (sai_layout below)
- *     WHERE_SAI 107          -: SAI does not answer and is about to be ended:
+ *     WHERE_SAI 107          -: SAI does not answer, or is about to be ended:
  *                            where it is in its code, into C:\saipen_stuck.txt
  *                            (where_sai below)
  *     SAI_STATE 108          -                     -> SAI_STATE back
@@ -59,6 +59,8 @@
  *     OPEN_URL 15            int n, then a second datagram of n bytes (UTF-8)
  *     GET_EXECUTABLE_PATH 21 int n, then a second datagram of n bytes (UTF-16LE), none if n = 0
  *     SAI_STATE 108          byte: SAI has no window 0, takes input 1, waits for an answer 2
+ *     SAI_LOST 109           byte: 0 nobody has the focus, 1 somebody else; 40 bytes program
+ *                            (0-terminated): SAI is not the active window (wh_lost_step)
  *
  * Left out, as SAI Pen does not use them: the gamepad and MIDI requests
  * (Wine's own drivers talk to the app for those) and PRE_EXEC (sent by
@@ -647,6 +649,27 @@ static void show_question(HWND main, DWORD pid, int always)
 
 static struct wh_sai_state logged;
 static int have_logged;
+static struct wh_lost lost;
+
+/* SAI is not the active window: told to the app, which makes it active
+ * (SaiWake). The window log says who has the focus: a program's file name
+ * and the kind of its window, never a title. */
+static void tell_lost(HWND fg)
+{
+    char exe[MAX_PATH] = "", cls[64] = "", line[300];
+    if (fg) {
+        DWORD pid = 0;
+        GetWindowThreadProcessId(fg, &pid);
+        process_file_name(pid, exe, sizeof exe);
+        GetClassNameA(fg, cls, sizeof cls);
+    }
+    unsigned char out[WH_LOST_SIZE];
+    wh_pack_lost(out, fg != NULL, exe);
+    send_to_app(out, sizeof out);
+    if (fg) snprintf(line, sizeof line, "SAI is not active, %.80s (%.60s) is: SAI to be made active", exe[0] ? exe : "?", cls);
+    else snprintf(line, sizeof line, "SAI is not active, nothing is: SAI to be made active");
+    log_line(line);
+}
 
 /* every look: the window log, then a question behind SAI's window to the front */
 static void look_at_sai(HWND main, DWORD pid)
@@ -669,6 +692,23 @@ static void look_at_sai(HWND main, DWORD pid)
         have_logged = 1;
     }
     bring_out_question(&s, 0);
+    DWORD owner = 0;
+    if (fg) GetWindowThreadProcessId(fg, &owner);
+    switch (wh_lost_step(&lost, pid, &st, fg && owner == pid, (int64_t)GetTickCount64())) {
+    case WH_LOST_TELL:
+        tell_lost(fg);
+        break;
+    case WH_LOST_QUESTION: {
+        char u[200], line[300];
+        SetForegroundWindow(s.w[q]);
+        question_title(s.w[q], u, sizeof u);
+        snprintf(line, sizeof line, "question \"%s\" did not have the focus: given it", u);
+        log_line(line);
+        break;
+    }
+    default:
+        break;
+    }
 }
 
 /*
@@ -942,9 +982,10 @@ static void sai_layout(const struct wh_layout *l)
 
 /*
  * WHERE_SAI (protocol.h): in whose code a frozen SAI goes round: SAI's own,
- * Wine's, or our DLL's inside it. Asked for only after Close SAI, just before
- * SAI is ended: its threads are stopped for a moment each time, which nothing
- * should do to a SAI that may still go on.
+ * Wine's, or our DLL's inside it. Asked for only once SAI has not answered for
+ * half a minute, and after Close SAI: its threads are stopped for a moment each
+ * time, so never for a SAI whose picture still changes under the pen
+ * (SpeedSession.stuckTick). They all go on after it.
  *
  * SAI's threads' processor time twice, WH_WHERE_MS apart, names the busiest
  * one. It is looked at WH_WHERE_LOOKS times, the thread of SAI's window a few
@@ -1231,7 +1272,7 @@ static DWORD WINAPI maximize_sai(LPVOID unused)
             break;
         }
         look_at_sai(m.w, m.pid);   /* the window log; a question behind SAI's window: in front */
-        Sleep((DWORD)wh_maximize_next_ms(&state, (int64_t)GetTickCount64()));
+        Sleep((DWORD)wh_lost_next_ms(&lost, wh_maximize_next_ms(&state, (int64_t)GetTickCount64())));
     }
     return 0;
 }

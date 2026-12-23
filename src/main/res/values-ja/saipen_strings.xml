@@ -108,6 +108,7 @@
     <string name="saipen_cores_drawing_what">描画を行うスレッドが高速コアを使います。メニューなど SAI の他の部分はそのままです。</string>
     <string name="saipen_one_core_title">SAI が止まっているようです</string>
     <string name="saipen_one_core">SAI の一部が %1$d 秒以上、休みなくコア1つを使い続けています。以前 SAI がフリーズしたときと同じ状態です。\n\nSAI がまだ反応するなら、今すぐ絵を保存してください。反応しない場合は、ここで閉じられます。そのとき Pen は、SAI がどこで止まったかを「問題を報告」用に記録します。\n\nSAI が大きなファイルを保存・読み込みしているだけなら、そのままお待ちください。</string>
+    <string name="saipen_silent">SAI がしばらくペンに反応していません。何かの処理をしているわけでもないようです。\n\nSAI がまだ反応するなら、今すぐ絵を保存してください。SAI のウィンドウが開いている場合は、先にそれに答えてください。何をしても反応しない場合は、ここで閉じられます。そのとき Pen は、SAI がどこで止まったかを「問題を報告」用に記録します。</string>
     <string name="saipen_busy_still_title">SAI が応答しなくなった可能性があります</string>
     <string name="saipen_busy_still">SAI はさらに %1$d 秒間、使えるものをすべて使い続けていて、もう回せるコアがありません。\n\nSAI がまだ反応するなら、今すぐ絵を保存して SAI を閉じ、もう一度起動してください。反応しない場合は、ここで閉じられます。</string>
     <string name="saipen_busy_title">SAI が使えるコアをすべて使っています</string>
@@ -139,9 +140,9 @@
     <string name="saipen_processors_all">すべての %1$d 個（SAI の初期値）</string>
     <string name="saipen_processors_all_recommended">すべての %1$d 個（おすすめ：このデバイスには低速コアがありません）</string>
     <string name="saipen_processors_what">SAI は各ストロークを、見えているコアの数だけに分割します。高速コアだけが見えていれば、どの部分も高速コアで動けます。SAI が使えるコアをすべて 10 秒続けて使い切ると（例えば2個中2個）、応答する余裕がなくなるかもしれません。そのときは Pen が、落ち着くまでデバイスのすべてのコアを使わせ、再び応答できるようにします。\n\n変更は次に SAI を起動したときから有効です。</string>
-    <string name="saipen_processors_cores">このデバイスのコア %1$d 個（性能順）：高速 %2$d 個（緑）、低速 %3$d 個（黄）。</string>
+    <string name="saipen_processors_cores">このデバイスのコア %1$d 個（性能順）：高速 %2$d 個（青）、低速 %3$d 個（灰色）。</string>
     <string name="saipen_processors_cores_alike">このデバイスのコア %1$d 個（性能順）：特に遅いものはありません。</string>
-    <string name="saipen_processors_cores_pct">このデバイスのコア %1$d 個（性能順、最速を 100%%）：高速 %2$d 個（緑）、低速 %3$d 個（黄）。</string>
+    <string name="saipen_processors_cores_pct">このデバイスのコア %1$d 個（性能順、最速を 100%%）：高速 %2$d 個（青）、低速 %3$d 個（灰色）。</string>
     <string name="saipen_processors_cores_alike_pct">このデバイスのコア %1$d 個（性能順、最速を 100%%）：特に遅いものはありません。</string>
     <string name="saipen_processors_info_title">SAI に見せるコア</string>
     <string name="saipen_processors_info_device">このデバイスには高速コアが %1$d 個、低速コアが %2$d 個あります。</string>

@@ -67,6 +67,7 @@ public final class SaiSession {
 
     /** winhandler.exe's answer to SaiPenRequests.askState (WinHandler). */
     public static void saiState(int state) {
+        SpeedSession.saiState(state);
         SaiExit e = leaving;
         if (e != null) e.state(state);
     }
