@@ -52,13 +52,14 @@ public class TimelapseLiveTest {
     private static final class Fake implements TimelapseLive.Encoder {
         final List<List<Long>> chunks = new ArrayList<>();
         boolean fail;
+        byte[] video = {1, 2, 3};   /* null: no file at all */
 
         @Override public void encode(List<TimelapseFrames.Frame> frames, int w, int h, File out) throws IOException {
             if (fail) throw new IOException("encoder busy");
             List<Long> seqs = new ArrayList<>();
             for (TimelapseFrames.Frame f : frames) seqs.add(f.header.seq);
             chunks.add(seqs);
-            Files.write(out.toPath(), new byte[] {1, 2, 3});
+            if (video != null) Files.write(out.toPath(), video);
         }
     }
 
@@ -104,6 +105,23 @@ public class TimelapseLiveTest {
         }
         assertEquals(130, TimelapsePack.listSession(s).size());
         for (File live : TimelapseLive.dirs(s)) assertTrue(TimelapseLive.chunks(live).isEmpty());
+    }
+
+    @Test
+    public void aPieceThatIsEmptyOrMissingLosesNothing() throws Exception {
+        File s = session(130, 7);
+        Fake enc = new Fake();
+        for (byte[] video : new byte[][] {new byte[0], null}) {
+            enc.video = video;
+            try {
+                TimelapseLive.encodeReady(s, enc);
+                fail();
+            }
+            catch (IOException expected) {
+            }
+            assertEquals(130, TimelapsePack.listSession(s).size());
+            for (File live : TimelapseLive.dirs(s)) assertTrue(TimelapseLive.chunks(live).isEmpty());
+        }
     }
 
     @Test

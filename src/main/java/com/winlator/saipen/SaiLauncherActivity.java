@@ -1251,10 +1251,12 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
     /* ---- timelapse: frames from SAI into a video ---- */
 
-    /** The button shows when SAI has recorded frames. */
+    /** The button shows when SAI has recorded frames. Not over a running SAI:
+     *  TimelapseRecorder works on them then, and the video is made by itself
+     *  once SAI has closed. */
     private void showVideoButton() {
         if (btnVideo == null || container == null || makingVideo) return;
-        int n = TimelapseVideo.countAll(container.getRootDir());
+        int n = SpeedSession.running() ? 0 : TimelapseVideo.countAll(container.getRootDir());
         btnVideo.setVisibility(n > 0 ? View.VISIBLE : View.GONE);
         btnVideo.setEnabled(true);
         /* about how long the video would be: the frames at 12 a second */

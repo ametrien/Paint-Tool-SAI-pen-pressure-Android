@@ -205,7 +205,9 @@ public final class SaiSession {
         SaiEnded.catchAppErrors(activity.getFilesDir());
         final boolean[] onScreen = {true};
 
-        final TimelapseRecorder timelapse = TimelapseRecorder.start(SaiPenSetup.containerRoot);
+        /* the container is only being set up now: its folder is asked for later */
+        final TimelapseRecorder timelapse = TimelapseRecorder.start(() -> SaiPenSetup.containerRoot,
+            xServer, activity.getFilesDir());
 
         final File drawingsDir = SaiPenSetup.drawingsFolder();
         drawingsDir.mkdirs();
@@ -309,7 +311,7 @@ public final class SaiSession {
             });
             Log.i(TAG, "SAI closed: back to SAI Pen's screen");
             Guard.run("the end of SAI: the speed log", SpeedSession::finish);
-            if (timelapse != null) Guard.run("the end of SAI: the timelapse", timelapse::finish);
+            Guard.run("the end of SAI: the timelapse", timelapse::finish);
             /* what SAI saved inside the app shows on the device at once,
              * behind the closing cover; SAI's process is gone, its files closed.
              * keepOriginals = true: a copy stays inside the app so SAI's

@@ -1,14 +1,15 @@
 package com.winlator.saipen;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
@@ -56,24 +57,57 @@ public final class TimelapsePack {
     /** Raw pixels (rows of `stride` bytes) to the packed form. */
     public static byte[] packPixels(byte[] px, int stride, int height) {
         int bytes = stride * height;
-        byte[] up = new byte[bytes];
-        System.arraycopy(px, 0, up, 0, Math.min(stride, bytes));
-        for (int i = stride; i < bytes; i++) up[i] = (byte) (px[i] - px[i - stride]);
+        ByteArrayOutputStream out = new ByteArrayOutputStream(Math.max(1024, bytes / 8));
+        try {
+            packRows(new ByteArrayInputStream(px, 0, bytes), stride, height, out);
+        }
+        catch (IOException e) {
+            throw new IllegalStateException(e);   /* no file here: it cannot */
+        }
+        return out.toByteArray();
+    }
+
+    /** Bytes of a frame in hand at a time. */
+    private static final int BLOCK = 64 * 1024;
+
+    /**
+     * `height` rows of `stride` bytes from `in` to the packed form in `out`,
+     * a few rows at a time. A frame is packed next to SAI: with the whole
+     * frame in hand it took 13 MB of memory each time, for the garbage
+     * collector to clear while somebody draws. False if `in` ends early.
+     */
+    static boolean packRows(InputStream in, int stride, int height, OutputStream out) throws IOException {
+        int rows = Math.max(1, BLOCK / stride);
+        byte[] px = new byte[stride * (rows + 1)];   /* the row above, then the rows in hand */
+        byte[] above = new byte[stride], packed = new byte[BLOCK];
         Deflater d = new Deflater(Deflater.BEST_SPEED);
         try {
-            d.setInput(up, 0, bytes);
-            d.finish();
-            ByteArrayOutputStream out = new ByteArrayOutputStream(Math.max(1024, bytes / 8));
-            byte[] chunk = new byte[64 * 1024];
-            while (!d.finished()) {
-                int n = d.deflate(chunk);
-                out.write(chunk, 0, n);
+            for (int row = 0; row < height; row += rows) {
+                int bytes = Math.min(rows, height - row) * stride;
+                System.arraycopy(above, 0, px, 0, stride);
+                if (!readFully(in, px, stride, bytes)) return false;
+                System.arraycopy(px, bytes, above, 0, stride);   /* the last one, before it changes */
+                for (int i = stride + bytes - 1; i >= stride; i--) px[i] -= px[i - stride];
+                d.setInput(px, stride, bytes);
+                while (!d.needsInput()) out.write(packed, 0, d.deflate(packed));
             }
-            return out.toByteArray();
+            d.finish();
+            while (!d.finished()) out.write(packed, 0, d.deflate(packed));
+            return true;
         }
         finally {
             d.end();
         }
+    }
+
+    /** False if `in` ends before `length` bytes. */
+    private static boolean readFully(InputStream in, byte[] into, int offset, int length) throws IOException {
+        for (int got = 0; got < length; ) {
+            int n = in.read(into, offset + got, length - got);
+            if (n < 0) return false;
+            got += n;
+        }
+        return true;
     }
 
     /** The packed form back to raw pixels, into `into` (stride * height bytes). */
@@ -108,25 +142,25 @@ public final class TimelapsePack {
      */
     public static File packOne(TimelapseFrames.Frame raw, File sessionDir) throws IOException {
         TimelapseFrames.Header h = raw.header;
-        int bytes = h.stride * h.height;
-        byte[] all;
-        try {
-            all = readAll(raw.file, TimelapseFrames.HEADER_BYTES + (long) bytes);
+        File tmp = new File(sessionDir, String.format(Locale.ROOT, "%08d", h.seq) + WRITING);
+        boolean whole = false;
+        try (InputStream in = new FileInputStream(raw.file)) {
+            byte[] header = new byte[TimelapseFrames.HEADER_BYTES];
+            if (!readFully(in, header, 0, header.length)) return null;
+            if (!sessionDir.isDirectory() && !sessionDir.mkdirs()) throw new IOException("cannot create " + sessionDir);
+            try (FileOutputStream out = new FileOutputStream(tmp)) {
+                out.write(header);
+                if (!packRows(in, h.stride, h.height, out)) return null;
+                out.getFD().sync();
+            }
+            whole = true;
         }
         catch (IOException e) {
             if (!raw.file.exists()) return null;
             throw e;
         }
-        if (all == null) return null;
-        byte[] px = Arrays.copyOfRange(all, TimelapseFrames.HEADER_BYTES, TimelapseFrames.HEADER_BYTES + bytes);
-        byte[] packed = packPixels(px, h.stride, h.height);
-
-        if (!sessionDir.isDirectory() && !sessionDir.mkdirs()) throw new IOException("cannot create " + sessionDir);
-        File tmp = new File(sessionDir, String.format(Locale.ROOT, "%08d", h.seq) + WRITING);
-        try (FileOutputStream out = new FileOutputStream(tmp)) {
-            out.write(all, 0, TimelapseFrames.HEADER_BYTES);
-            out.write(packed);
-            out.getFD().sync();
+        finally {
+            if (!whole) tmp.delete();
         }
         File dest = freeName(sessionDir, h.seq);
         if (!tmp.renameTo(dest)) {
@@ -170,6 +204,21 @@ public final class TimelapsePack {
             r.rawBytes += rawLen;
             r.packedBytes += p.length();
         }
+        return r;
+    }
+
+    /**
+     * Raw frames of an earlier SAI start still in the DLL's folder, packed
+     * into a session of their own, so that a new SAI start cannot write over
+     * them or be taken for the same one. Never while SAI may be writing.
+     */
+    public static Result packLeftovers(File containerRoot, Date now) throws IOException {
+        File frames = TimelapseVideo.framesDir(containerRoot);
+        if (TimelapseVideo.countFrames(frames) == 0) return new Result();
+        File session = newSessionDir(packedDir(containerRoot), now);
+        Result r = packAll(frames, session);
+        /* the DLL's documents.txt is still that SAI start's: it goes along */
+        if (r.frames > 0) TimelapseDocs.copyInto(TimelapseDocs.source(containerRoot), session);
         return r;
     }
 

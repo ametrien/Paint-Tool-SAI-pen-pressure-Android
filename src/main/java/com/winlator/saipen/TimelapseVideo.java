@@ -115,14 +115,8 @@ public final class TimelapseVideo {
      * starts and before making videos, never while SAI runs.
      */
     public static TimelapsePack.Result packLeftovers(File containerRoot) throws IOException {
-        File frames = framesDir(containerRoot);
-        if (countFrames(frames) == 0) return new TimelapsePack.Result();
-        File packed = TimelapsePack.packedDir(containerRoot);
-        File session = TimelapsePack.newSessionDir(packed, new Date());
-        TimelapsePack.Result r = TimelapsePack.packAll(frames, session);
-        /* the DLL's documents.txt is still that SAI start's: it goes along */
-        if (r.frames > 0) TimelapseDocs.copyInto(TimelapseDocs.source(containerRoot), session);
-        Log.i(TAG, "timelapse: packed frames left from before: " + r);
+        TimelapsePack.Result r = TimelapsePack.packLeftovers(containerRoot, new Date());
+        if (r.frames > 0) Log.i(TAG, "timelapse: packed frames left from before: " + r);
         return r;
     }
 
@@ -324,12 +318,16 @@ public final class TimelapseVideo {
         void done(int n);
     }
 
-    /** For TimelapseLive while SAI runs: one chunk of a canvas's frames. */
-    static final TimelapseLive.Encoder LIVE = (frames, width, height, out) -> {
-        TimelapseFrames.Segment s = new TimelapseFrames.Segment("", 0, "", width, height);
-        s.frames.addAll(frames);
-        encode(s, out, n -> { });
-    };
+    /** For TimelapseLive while SAI runs: one chunk of a canvas's frames.
+     *  `afterFrame` runs after each of them: it may wait there, and it ends
+     *  the chunk by throwing (TimelapseRecorder). */
+    static TimelapseLive.Encoder live(Runnable afterFrame) {
+        return (frames, width, height, out) -> {
+            TimelapseFrames.Segment s = new TimelapseFrames.Segment("", 0, "", width, height);
+            s.frames.addAll(frames);
+            encode(s, out, n -> afterFrame.run());
+        };
+    }
 
     private static void encode(TimelapseFrames.Segment s, File out, FrameDone onFrame) throws IOException {
         int w = s.width, h = s.height;

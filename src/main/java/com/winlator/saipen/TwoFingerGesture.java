@@ -221,6 +221,10 @@ public final class TwoFingerGesture {
             }
         }
 
+        /* no pause for the timelapse while two fingers move the canvas: a slow
+         * gesture gives SAI a step only now and then (2026-12-23) */
+        if (mode != Mode.NONE) TimelapseRecorder.given();
+
         if (mode == Mode.ZOOM) {
             double diff = stepsShown() - zoomSent;
             if (Math.abs(diff) >= ZOOM_HYSTERESIS) sendZoom((int) Math.round(diff));

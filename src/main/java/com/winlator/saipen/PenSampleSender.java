@@ -121,6 +121,7 @@ public final class PenSampleSender {
      *  thread as the samples, so it keeps its place among them. */
     public void sendControl(String line) {
         if (line == null) return;
+        TimelapseRecorder.given();   /* no pause for the timelapse */
         post(() -> transmitRaw(line.getBytes(StandardCharsets.US_ASCII)));
     }
 

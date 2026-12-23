@@ -1,6 +1,7 @@
 package com.winlator.saipen;
 
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -143,9 +144,14 @@ public final class TimelapseLive {
                 part.delete();
                 enc.encode(chunk, s.width, s.height, part);
                 File done = new File(dir, base);
-                if (!part.isFile() || part.length() == 0 || !part.renameTo(done)) {
+                if (!part.isFile() || part.length() == 0) throw new IOException("chunk not written: " + base);
+                /* on the disk for good before its frames go, as a packed frame is */
+                try (FileOutputStream out = new FileOutputStream(part, true)) {
+                    out.getFD().sync();
+                }
+                if (!part.renameTo(done)) {
                     part.delete();
-                    throw new IOException("chunk not written: " + base);
+                    throw new IOException("chunk not kept: " + base);
                 }
                 Files.copy(chunk.get(chunk.size() - 1).file.toPath(), last(dir).toPath(), StandardCopyOption.REPLACE_EXISTING);
                 String name = "";

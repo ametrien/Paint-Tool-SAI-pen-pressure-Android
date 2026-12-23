@@ -99,6 +99,50 @@ public class TimelapsePackTest {
         assertArrayEquals(px, back);
     }
 
+    /** A frame is packed a few rows at a time: every seam between two such
+     *  pieces, and a row wider than one of them. */
+    @Test
+    public void bigAndWideFramesComeBackByteForByteToo() throws Exception {
+        Random r = new Random(8);
+        for (int[] size : new int[][] {{1024, 724}, {20_000, 5}, {3, 40_000}}) {
+            byte[] px = new byte[size[0] * size[1] * 4];
+            r.nextBytes(px);
+            byte[] packed = TimelapsePack.packPixels(px, size[0] * 4, size[1]), back = new byte[px.length];
+            TimelapsePack.unpackPixels(packed, 0, packed.length, back, size[0] * 4, size[1]);
+            assertArrayEquals(size[0] + "x" + size[1], px, back);
+        }
+    }
+
+    /** It runs next to SAI: a whole frame in hand was 4 MB, three times over. */
+    @Test
+    public void aFrameIsNeverWholeInMemory() throws Exception {
+        int[] most = {0};
+        java.io.InputStream in = new java.io.ByteArrayInputStream(paper(1024, 724)) {
+            @Override public synchronized int read(byte[] b, int off, int len) {
+                most[0] = Math.max(most[0], b.length);
+                return super.read(b, off, len);
+            }
+        };
+        assertTrue(TimelapsePack.packRows(in, 4096, 724, new java.io.ByteArrayOutputStream()));
+        assertTrue(most[0] + " bytes at a time", most[0] <= 100_000);
+    }
+
+    /** The DLL thinned its folder, or the frame was cut short on the disk. */
+    @Test
+    public void aFrameGoneOrCutShortIsNoErrorAndLeavesNothing() throws Exception {
+        File frames = dir("frames"), session = dir("packed/s1");
+        raw(frames, 1, 64, 48, 1, "A", paper(64, 48));
+        raw(frames, 2, 64, 48, 1, "A", paper(64, 48));
+        List<TimelapseFrames.Frame> l = TimelapseFrames.list(frames);
+        assertTrue(l.get(0).file.delete());
+        assertNull(TimelapsePack.packOne(l.get(0), session));
+        byte[] whole = Files.readAllBytes(l.get(1).file.toPath());
+        Files.write(l.get(1).file.toPath(), Arrays.copyOf(whole, whole.length - 100));
+        assertNull(TimelapsePack.packOne(l.get(1), session));
+        assertTrue("the raw file stays", l.get(1).file.exists());
+        assertEquals("no half packed file", 0, session.listFiles().length);
+    }
+
     @Test
     public void aFrameOnDiskComesBackByteForByteAndTheRawFileGoes() throws Exception {
         File frames = dir("frames"), session = dir("packed/s1");
