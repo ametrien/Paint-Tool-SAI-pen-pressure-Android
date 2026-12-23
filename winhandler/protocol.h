@@ -53,7 +53,11 @@ enum {
     /* app -> us: Close SAI was chosen for a SAI that does not answer, and it
      * is about to be ended: where in its code it is (wh_spots below), for the
      * report. The answer is a small text file, WH_WHERE_FILE. */
-    WH_WHERE_SAI = 107
+    WH_WHERE_SAI = 107,
+    /* app -> us: how is SAI's window now? us -> app: the same code and one
+     * byte, wh_sai_state_answer below. For the side menu's Exit: CLOSE_SAI
+     * alone does not tell whether SAI did anything (saipen/SaiExit). */
+    WH_SAI_STATE = 108
 };
 
 /* WHERE_SAI's answer, whole or not there at all; SaiPenRequests.WHERE_FILE */
@@ -481,6 +485,15 @@ static inline int wh_close_step(int found, int enabled, int has_dialog)
     if (!found) return WH_CLOSE_NOTHING;
     if (enabled) return WH_CLOSE_POST;
     return has_dialog ? WH_CLOSE_SHOW_DIALOG : WH_CLOSE_NOTHING;
+}
+
+/* SAI_STATE's answer (SaiExit.java has the same numbers). A disabled main
+ * window: SAI has a window of its own open and waits for an answer to it. */
+enum { WH_SAI_NO_WINDOW = 0, WH_SAI_FREE = 1, WH_SAI_ASKS = 2 };
+
+static inline int wh_sai_state_answer(int found, int enabled)
+{
+    return !found ? WH_SAI_NO_WINDOW : enabled ? WH_SAI_FREE : WH_SAI_ASKS;
 }
 
 /* ---- SAI_LAYOUT: SAI's floating view on a second screen ------------------- */

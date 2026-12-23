@@ -241,6 +241,10 @@ static void test_close_sai(void)
     CHECK(wh_close_step(1, 1, 1) == WH_CLOSE_POST, "SAI's window enabled: the close, even with a tool window about");
     CHECK(wh_close_step(1, 0, 1) == WH_CLOSE_SHOW_DIALOG, "a SAI dialog open: show it, close nothing");
     CHECK(wh_close_step(1, 0, 0) == WH_CLOSE_NOTHING, "disabled with no dialog to show: nothing");
+
+    CHECK(wh_sai_state_answer(0, 1) == 0, "SAI_STATE: no SAI window");
+    CHECK(wh_sai_state_answer(1, 1) == 1, "SAI_STATE: SAI's window takes input");
+    CHECK(wh_sai_state_answer(1, 0) == 2, "SAI_STATE: SAI waits for an answer");
 }
 
 static void test_type_text(void)

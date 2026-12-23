@@ -51,6 +51,9 @@ public final class StartupCover {
     static final int TEXT = Color.rgb(0xEE, 0xEE, 0xEE);
     static final int TEXT_DIM = Color.rgb(0xAA, 0xAA, 0xAA);
 
+    /** The cover is on the screen: SAI is still starting (SaiSession.leave). */
+    static volatile boolean up;
+
     private StartupCover() {}
 
     /** Which SAI this start is (set by SaiLauncherActivity before it starts
@@ -76,6 +79,7 @@ public final class StartupCover {
         final ProgressBar bar = cover.findViewWithTag("bar");
         /* above the floating keys and the red Exit SAI, which have a raised elevation */
         cover.setElevation(64 * activity.getResources().getDisplayMetrics().density);
+        up = true;
         root.addView(cover, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                                                          ViewGroup.LayoutParams.MATCH_PARENT));
 
@@ -123,6 +127,7 @@ public final class StartupCover {
             @Override
             public void run() {
                 if (cover.getParent() == null || activity.isDestroyed()) {
+                    up = false;
                     cpu.shutdown();
                     activity.getApplication().unregisterActivityLifecycleCallbacks(leaving);
                     return;
@@ -143,6 +148,7 @@ public final class StartupCover {
                     ui.postDelayed(this, 150);
                     return;
                 }
+                up = false;
                 cpu.shutdown();
                 activity.getApplication().unregisterActivityLifecycleCallbacks(leaving);
                 if (!Guard.run("the start-up cover going", () -> {

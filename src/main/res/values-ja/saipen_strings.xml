@@ -32,7 +32,7 @@
     <string name="saipen_settings">Winlator の設定</string>
     <string name="saipen_starting">SAI を起動しています</string>
     <string name="saipen_menu">Pen：ライセンスと設定</string>
-    <string name="saipen_menu_confirm">SAI が閉じ、保存していない作業は失われます。Pen の画面を開きますか？</string>
+    <string name="saipen_menu_confirm">先に SAI を閉じます。保存していない絵があれば、SAI が確認します。Pen の画面を開きますか？</string>
     <string name="saipen_menu_hint">メニュー：4本指でタップ、または戻るジェスチャー。</string>
     <string name="saipen_menu_hint_keyboard">キーボード：%1$s。</string>
     <string name="saipen_gestures">ジェスチャー</string>
@@ -116,6 +116,16 @@
     <string name="saipen_close_sai">SAI を閉じる</string>
     <string name="saipen_close_sai_title">今すぐ SAI を閉じますか？</string>
     <string name="saipen_close_sai_text">SAI は保存の確認をせずにすぐ閉じます。最後に保存した後に描いた分は保存されません。\n\n描いている間、SAI は自分でもコピーを保存しています。次に SAI を起動すると、Recover Work で絵を戻せることがありますが、最後の変更は含まれていないかもしれません。</string>
+    <string name="saipen_exit_starting_title">SAI はまだ起動中です</string>
+    <string name="saipen_exit_starting">まだ保存するものはありません。今すぐ終了しますか？</string>
+    <string name="saipen_exit_closing_title">SAI はすでに終了中です</string>
+    <string name="saipen_exit_closing">Pen は SAI の終了を待ち、絵をコピーしています。通常は数秒で終わります。待たずに終了しますか？</string>
+    <string name="saipen_exit_window_title">SAI が返答を待っています</string>
+    <string name="saipen_exit_window">SAI のウィンドウが開いている間は、SAI を閉じられません。そのウィンドウに答えるか閉じてから、もう一度メニューの「Exit」を選んでください。\n\nそのウィンドウを操作できない場合は、ここで SAI を閉じられます。</string>
+    <string name="saipen_exit_silent_title">SAI が応答していません</string>
+    <string name="saipen_exit_silent">Pen は SAI に終了を求めましたが、%1$d 秒間何も起きていません。大きな絵を保存しているなど、SAI がまだ処理中かもしれません。その場合は少し待ってから、もう一度メニューの「Exit」を選んでください。\n\n変わらない場合は、ここで SAI を閉じられます。</string>
+    <string name="saipen_exit_leave">終了する</string>
+    <string name="saipen_exit_wait">待つ</string>
     <string name="saipen_cores_all_what">SAI 全体を高速コアで。描画は最速ですが、メニューが遅くなるかもしれません。</string>
     <string name="saipen_cores_off_what">SAI は Android の判断ですべてのコアで動きます。</string>
     <string name="saipen_cores_past">これまでのセッションでのペンから画面まで。小さいほど速いです。</string>

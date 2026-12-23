@@ -21,6 +21,8 @@ public final class SaiPenRequests {
     static final byte GATHER_SAI = 106;
     /** protocol.h WH_WHERE_SAI */
     static final byte WHERE_SAI = 107;
+    /** protocol.h WH_SAI_STATE */
+    static final byte SAI_STATE = 108;
     /** protocol.h WH_WHERE_FILE: the answer to whereSai(), on Wine's C: drive. */
     public static final String WHERE_FILE = "saipen_stuck.txt";
     /** WinHandler.CLIENT_PORT: winhandler.exe listens here */
@@ -35,6 +37,11 @@ public final class SaiPenRequests {
      */
     public static void closeSai(WinHandler h) {
         send(h, CLOSE_SAI);
+    }
+
+    /** How is SAI's window now? The answer goes to SaiSession.saiState. */
+    public static void askState(WinHandler h) {
+        send(h, SAI_STATE);
     }
 
     /**

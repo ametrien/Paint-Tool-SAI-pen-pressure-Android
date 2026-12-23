@@ -181,12 +181,19 @@ public final class FloatingKeys {
     /* hides the keys while SAI closes, and brings them back if SAI does not
      * close after all (SaiSession's closing cover); null when there are none */
     private static Runnable hideClosing, showClosing;
+    /* no key held down any more, the buttons closed into the dot */
+    private static Runnable letGo;
     private static boolean hiddenForClosing;
 
     /** SAI is closing (its window went): the keys go at once, so none is
      *  left on the screen on the way out. */
     public static void hideForClosing() {
         if (hideClosing != null) hideClosing.run();
+    }
+
+    /** SAI is asked to close from the side menu: no key left down under its question. */
+    static void letGo() {
+        if (letGo != null) letGo.run();
     }
 
     /** SAI did not close after all: the keys back as they were. */
@@ -531,10 +538,14 @@ public final class FloatingKeys {
         };
         /* Exit SAI's second tap, in the row or on its own: no key left down
          * under SAI's own Save dialog, the buttons out of its way */
-        final Runnable closeSai = () -> {
+        final Runnable letAllGo = () -> {
             held.releaseAll();
             for (Group g : built) g.held.releaseAll();
             if (isOpen[0]) closeButtons.run();
+        };
+        letGo = letAllGo;
+        final Runnable closeSai = () -> {
+            letAllGo.run();
             if (activity instanceof XServerDisplayActivity)
                 SaiPenRequests.closeSai(((XServerDisplayActivity) activity).getWinHandler());
         };
@@ -616,6 +627,7 @@ public final class FloatingKeys {
                 if (toggle == flip) { toggle = null; ReferencePanel.setOwnHidden(false); }
                 hideClosing = null;
                 showClosing = null;
+                if (letGo == letAllGo) letGo = null;
                 if (repaint == paintAll) repaint = null;
             }
         });

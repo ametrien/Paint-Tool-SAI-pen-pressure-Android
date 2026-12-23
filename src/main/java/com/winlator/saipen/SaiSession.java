@@ -40,7 +40,7 @@ public final class SaiSession {
     private static final long COVER_FIRST_MS = 120;
 
     /**
-     * The menu's Exit and "SAI Pen: licence and settings": the closing
+     * Leaves without asking SAI (leave() asks it first): the closing
      * cover up and the on-screen keys away first, then `exit` (Winlator's,
      * which stops Wine on this thread and restarts the app). Without it the
      * screen froze on SAI, then black, with the keys still there. On the UI
@@ -54,6 +54,97 @@ public final class SaiSession {
         }
         Guard.run("the closing cover", up);   /* without it SAI still closes */
         new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(exit, COVER_FIRST_MS);
+    }
+
+    /** Tests only, from a computer: "silent", and SAI is not told to close, as if
+     *  it did not answer (adb shell setprop debug.saipen.exit silent). */
+    static final String PROP_EXIT = "debug.saipen.exit";
+
+    /* for leave(): this session's, and how SAI is */
+    private static volatile SaiExit leaving;
+    private static volatile SaiClosing closingNow;
+    private static volatile boolean saiRuns, saiRan;
+
+    /** winhandler.exe's answer to SaiPenRequests.askState (WinHandler). */
+    public static void saiState(int state) {
+        SaiExit e = leaving;
+        if (e != null) e.state(state);
+    }
+
+    private static boolean closesAlready() {
+        SaiClosing c = closingNow;
+        return ending || closedStuck || c != null && c.covered();
+    }
+
+    /**
+     * The side menu's Exit and "Pen: licence and settings" (SaiExit says what
+     * happens when): SAI is told to close as its red cross does it, and the
+     * session ends by itself once SAI has gone (watch). `exit`: Winlator's,
+     * for when there is no SAI to wait for. On the UI thread.
+     */
+    public static void leave(XServerDisplayActivity activity, Runnable exit) {
+        SaiExit e = leaving;
+        if (sai == null || e == null) {   /* another program, not SAI */
+            exitCovered(exit);
+            return;
+        }
+        SaiExit.Step step = e.tapped(closesAlready(), StartupCover.up, saiRuns, saiRan, SystemClock.uptimeMillis());
+        Log.i(TAG, "Exit: " + step);
+        switch (step) {
+            case LEAVE:
+                exitCovered(exit);
+                break;
+            case ASK_STARTING:
+                CloseSaiDialog.leave(activity, R.string.saipen_exit_starting_title, R.string.saipen_exit_starting,
+                    () -> exitCovered(exit));
+                break;
+            case ASK_CLOSING:
+                CloseSaiDialog.leave(activity, R.string.saipen_exit_closing_title, R.string.saipen_exit_closing,
+                    () -> exitCovered(exit));
+                break;
+            case CLOSE:
+                closeAndLook(activity, e);
+                break;
+            default:
+        }
+    }
+
+    private static void closeAndLook(XServerDisplayActivity activity, SaiExit e) {
+        final com.winlator.winhandler.WinHandler h = activity.getWinHandler();
+        final long from = SystemClock.uptimeMillis();
+        Guard.run("Exit: letting go of the keys", FloatingKeys::letGo);
+        SaiPenRequests.askState(h);
+        if (!"silent".equals(PenInput.systemProperty(PROP_EXIT).trim())) SaiPenRequests.closeSai(h);
+        final android.os.Handler ui = new android.os.Handler(android.os.Looper.getMainLooper());
+        final android.app.AlertDialog[] told = {null};
+        ui.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (activity.isFinishing() || activity.isDestroyed()) return;
+                SaiExit.Step step = e.look(closesAlready(), SystemClock.uptimeMillis());
+                if (step != SaiExit.Step.NONE)
+                    Log.i(TAG, "Exit: " + step + " after " + (SystemClock.uptimeMillis() - from) + " ms");
+                switch (step) {
+                    case DONE:
+                        if (told[0] != null) told[0].dismiss();
+                        break;
+                    case TELL_WINDOW:
+                        CloseSaiDialog.tell(activity, R.string.saipen_exit_window_title,
+                            activity.getString(R.string.saipen_exit_window));
+                        break;
+                    case TELL_SILENT:
+                        told[0] = CloseSaiDialog.tell(activity, R.string.saipen_exit_silent_title,
+                            activity.getString(R.string.saipen_exit_silent, (int) (SaiExit.ANSWER_MS / 1000)));
+                        /* read: without this the next Exit would do nothing */
+                        told[0].setOnDismissListener(d -> e.stop());
+                        break;
+                    default:
+                }
+                if (!e.waiting()) return;
+                SaiPenRequests.askState(h);
+                ui.postDelayed(this, SaiExit.LOOK_MS);
+            }
+        }, SaiExit.LOOK_MS);
     }
 
     /* for closeStuck(): this session's SAI, its exit, and how far it is */
@@ -150,6 +241,9 @@ public final class SaiSession {
             ReferencePanel.showAfterClosing();
         };
         coverUp = showCover;
+        closingNow = closing;
+        saiRuns = saiRan = false;
+        leaving = new SaiExit();
         sai = exeName;
         exitNow = exitSession;
         final Runnable checkBack = () -> {
@@ -270,6 +364,8 @@ public final class SaiSession {
         thread.scheduleWithFixedDelay(() -> {
             long now = SystemClock.uptimeMillis();
             boolean running = SaiProcessWatch.isRunning(new File("/proc"), exeName);
+            saiRuns = running;
+            if (running) saiRan = true;
             if (closing.giveUp(running, now)) {
                 Log.i(TAG, "SAI still runs " + SaiClosing.GIVE_UP_MS + " ms after its window went: closing cover down");
                 activity.runOnUiThread(hideCover);

@@ -32,7 +32,7 @@
     <string name="saipen_settings">Winlator 设置</string>
     <string name="saipen_starting">正在启动 SAI</string>
     <string name="saipen_menu">Pen：授权和设置</string>
-    <string name="saipen_menu_confirm">SAI 将会关闭，未保存的内容会丢失。要打开 Pen 屏幕吗？</string>
+    <string name="saipen_menu_confirm">将先关闭 SAI，如有未保存的作品，SAI 会自行询问。要打开 Pen 屏幕吗？</string>
     <string name="saipen_menu_hint">菜单：四指轻点，或使用返回手势。</string>
     <string name="saipen_menu_hint_keyboard">键盘：%1$s。</string>
     <string name="saipen_gestures">手势</string>
@@ -116,6 +116,16 @@
     <string name="saipen_close_sai">关闭 SAI</string>
     <string name="saipen_close_sai_title">现在关闭 SAI 吗？</string>
     <string name="saipen_close_sai_text">SAI 会立即关闭，不会询问是否保存，所以上次保存之后画的内容不会被保存。\n\n画画时，SAI 会自己保留副本。下次启动 SAI 时，它的 Recover Work（恢复作品）可能会找回您的作品，但最后的改动可能会缺失。</string>
+    <string name="saipen_exit_starting_title">SAI 仍在启动</string>
+    <string name="saipen_exit_starting">目前还没有需要保存的内容。现在退出吗？</string>
+    <string name="saipen_exit_closing_title">SAI 正在关闭</string>
+    <string name="saipen_exit_closing">Pen 正在等待 SAI 结束，并复制作品。通常只需几秒钟。不等待，直接退出吗？</string>
+    <string name="saipen_exit_window_title">SAI 正在等待回应</string>
+    <string name="saipen_exit_window">SAI 有一个窗口开着，在它关闭之前 SAI 不会关闭。请回应或关闭该窗口，然后再次选择菜单中的“Exit”。\n\n如果无法操作该窗口，可以在这里关闭 SAI。</string>
+    <string name="saipen_exit_silent_title">SAI 没有响应</string>
+    <string name="saipen_exit_silent">Pen 已请求关闭 SAI，但 %1$d 秒内没有任何反应。SAI 可能仍在忙，例如正在保存较大的作品：请稍等片刻，然后再次选择菜单中的“Exit”。\n\n如果没有变化，可以在这里关闭 SAI。</string>
+    <string name="saipen_exit_leave">退出</string>
+    <string name="saipen_exit_wait">等待</string>
     <string name="saipen_cores_all_what">整个 SAI 都在高速核心上运行。绘画最快，但菜单可能会变慢。</string>
     <string name="saipen_cores_off_what">SAI 在所有核心上运行，由 Android 决定。</string>
     <string name="saipen_cores_past">过去会话中从落笔到显示的时间。越少越快。</string>

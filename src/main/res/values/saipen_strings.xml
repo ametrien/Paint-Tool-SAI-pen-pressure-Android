@@ -34,7 +34,7 @@
     <string name="saipen_credits_plain">SAI Pen Pressure by ametrien, https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android. GNU GPL 3.</string>
     <string name="saipen_starting">Starting SAI</string>
     <string name="saipen_menu">Pen: licence and settings</string>
-    <string name="saipen_menu_confirm">SAI will close and unsaved work will be lost. Open the Pen screen?</string>
+    <string name="saipen_menu_confirm">SAI will close first, and it asks about unsaved drawings itself. Open the Pen screen?</string>
     <string name="saipen_menu_hint">Menu: tap with four fingers, or the back gesture.</string>
     <string name="saipen_menu_hint_keyboard">Keyboard: %1$s.</string>
     <string name="saipen_gestures">Gestures</string>
@@ -118,6 +118,16 @@
     <string name="saipen_close_sai">Close SAI</string>
     <string name="saipen_close_sai_title">Close SAI now?</string>
     <string name="saipen_close_sai_text">SAI is closed at once, without asking you to save, so what you drew since you last saved is not saved.\n\nSAI keeps copies of its own while you draw. When you start SAI again, its Recover Work may offer your drawing, but the last changes can be missing.</string>
+    <string name="saipen_exit_starting_title">SAI is still starting</string>
+    <string name="saipen_exit_starting">There is nothing to save yet. Leave now?</string>
+    <string name="saipen_exit_closing_title">SAI is already closing</string>
+    <string name="saipen_exit_closing">Pen is waiting for SAI to finish and is copying the drawings. This usually takes a few seconds. Leave without waiting?</string>
+    <string name="saipen_exit_window_title">SAI is waiting for an answer</string>
+    <string name="saipen_exit_window">SAI has a window open and will not close while it is there. Answer it or close it, then choose Exit again.\n\nIf you cannot get to that window, you can close SAI here.</string>
+    <string name="saipen_exit_silent_title">SAI is not answering</string>
+    <string name="saipen_exit_silent">Pen asked SAI to close, but nothing has happened for %1$d seconds. SAI may still be busy, for example saving a big drawing: then wait a little and choose Exit again.\n\nIf nothing changes, you can close SAI here.</string>
+    <string name="saipen_exit_leave">Leave</string>
+    <string name="saipen_exit_wait">Wait</string>
     <string name="saipen_cores_all_what">All of SAI on the fast cores. Drawing is fastest, but menus may be slower.</string>
     <string name="saipen_cores_off_what">SAI runs on every core, as Android decides.</string>
     <string name="saipen_cores_past">Pen to screen in past sessions. Less is faster.</string>

@@ -49,6 +49,7 @@
  *     WHERE_SAI 107          -: SAI does not answer and is about to be ended:
  *                            where it is in its code, into C:\saipen_stuck.txt
  *                            (where_sai below)
+ *     SAI_STATE 108          -                     -> SAI_STATE back
  *
  *   us -> app
  *     INIT 1                 nothing more; until it comes the app sends nothing
@@ -57,6 +58,7 @@
  *     CURSOR_POS_FEEDBACK 13 short x, short y
  *     OPEN_URL 15            int n, then a second datagram of n bytes (UTF-8)
  *     GET_EXECUTABLE_PATH 21 int n, then a second datagram of n bytes (UTF-16LE), none if n = 0
+ *     SAI_STATE 108          byte: SAI has no window 0, takes input 1, waits for an answer 2
  *
  * Left out, as SAI Pen does not use them: the gamepad and MIDI requests
  * (Wine's own drivers talk to the app for those) and PRE_EXEC (sent by
@@ -310,6 +312,7 @@ static DWORD WINAPI watch_program(LPVOID process)
 /* ---- requests --------------------------------------------------------- */
 
 static void close_sai(void);
+static void send_sai_state(void);
 static void restore_sai(void);
 static void bring_back_sai(void);
 static void gather_sai(void);
@@ -422,6 +425,9 @@ static void handle(const unsigned char *d, int n)
     }
     case WH_CLOSE_SAI:
         close_sai();
+        break;
+    case WH_SAI_STATE:
+        send_sai_state();
         break;
     case WH_RESTORE_SAI:
         restore_sai();
@@ -692,6 +698,17 @@ static void close_sai(void)
         show_question(m.w, m.pid, 1);
         break;
     }
+}
+
+/* SAI_STATE (wh_sai_state_answer, protocol.h). Nothing is asked of SAI
+ * itself: a frozen one is told apart by the app, from the time. */
+static void send_sai_state(void)
+{
+    struct sai_main m = { NULL, 0 };
+    EnumWindows(find_sai_main, (LPARAM)&m);
+    unsigned char out[2] = { WH_SAI_STATE,
+                             (unsigned char)wh_sai_state_answer(m.w != NULL, m.w && IsWindowEnabled(m.w)) };
+    send_to_app(out, sizeof(out));
 }
 
 /* RESTORE_SAI (wh_restore_step, protocol.h): a minimized SAI back on screen */
