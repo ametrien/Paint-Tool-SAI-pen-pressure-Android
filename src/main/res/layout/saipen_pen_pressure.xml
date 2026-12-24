@@ -256,4 +256,40 @@
         android:id="@+id/SaiPenPressureReset"
         style="@style/SaiPenButton"
         android:text="@string/saipen_pressure_reset" />
+
+    <!-- not the feel, so under Back to default, which keeps it: the way the
+         pen leans goes to SAI (PenDirection) -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+        <TextView
+            style="@style/SaiPenBody"
+            android:layout_marginTop="0dp"
+            android:text="@string/saipen_pen_direction" />
+        <ImageView
+            android:id="@+id/SaiPenDirectionInfo"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:padding="6dp"
+            android:background="@drawable/saipen_row"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/saipen_pen_direction"
+            android:src="@drawable/ic_saipen_info" />
+        <Switch
+            android:id="@+id/SaiPenDirection"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:minHeight="44dp"
+            android:contentDescription="@string/saipen_pen_direction" />
+    </LinearLayout>
+    <!-- which brushes; the rest is behind (i) -->
+    <TextView
+        style="@style/SaiPenNote"
+        android:layout_marginTop="0dp"
+        android:text="@string/saipen_pen_direction_short" />
 </LinearLayout>

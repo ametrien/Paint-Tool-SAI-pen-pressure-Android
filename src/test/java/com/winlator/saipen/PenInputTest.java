@@ -22,7 +22,9 @@ public class PenInputTest {
         public void movePointer(int x, int y) { log.add("move " + x + " " + y); }
         public void pressButton(int b) { log.add("press " + b); }
         public void releaseButton(int b) { log.add("release " + b); }
-        public void sample(int p, float sx, float sy, long evUs) {
+        final List<Integer> azimuths = new ArrayList<>();
+        public void sample(int p, float sx, float sy, int azimuth, long evUs) {
+            azimuths.add(azimuth);
             log.add("sample " + p + " " + (int) sx + " " + (int) sy + " t" + evUs);
         }
         public void setInRange(boolean r) { inRange = r; }
@@ -638,5 +640,81 @@ public class PenInputTest {
         later.fire();
         assertEquals(Arrays.asList("press 1"), rec.only("press"));
         assertEquals(0, rec.only("release").size());
+    }
+
+    // --- which way the pen leans (PenDirection) ---
+
+    /** A pen pointer that leans: points[i] = {x, y, pressure, timeUs, orientation, tilt} in degrees. */
+    private static PenInput.Event evLean(float[]... points) {
+        return new PenInput.Event() {
+            public int historySize() { return points.length - 1; }
+            public float x(int pos) { return points[pos][0]; }
+            public float y(int pos) { return points[pos][1]; }
+            public float pressure(int pos) { return points[pos][2]; }
+            public long timeUs(int pos) { return (long) points[pos][3]; }
+            public float orientation(int pos) { return (float) Math.toRadians(points[pos][4]); }
+            public float tilt(int pos) { return (float) Math.toRadians(points[pos][5]); }
+            public boolean sideButton() { return false; }
+        };
+    }
+
+    @After
+    public void directionBackOn() {
+        PenDirection.setOn(true);
+    }
+
+    @Test
+    public void everyPointCarriesItsOwnLeanHistoryIncluded() {
+        pen.onHover(PenInput.ACTION_HOVER_MOVE, evLean(new float[] {10, 10, 0, 1, -90, 40}));
+        pen.onTouch(PenInput.ACTION_DOWN, evLean(new float[] {10, 10, 0.5f, 2, -80, 40}));
+        pen.onTouch(PenInput.ACTION_MOVE, evLean(new float[] {12, 10, 0.5f, 3, -70, 40},
+            new float[] {14, 10, 0.5f, 4, -60, 40}));
+        pen.onTouch(PenInput.ACTION_UP, evLean(new float[] {14, 10, 0, 5, -50, 40}));
+        assertEquals(Arrays.asList(900, 1000, 1100, 1200, 1300), rec.azimuths);
+    }
+
+    @Test
+    public void anUprightPenKeepsItsLastLean() {
+        pen.onTouch(PenInput.ACTION_DOWN, evLean(new float[] {10, 10, 0.5f, 1, -90, 40}));
+        pen.onTouch(PenInput.ACTION_MOVE, evLean(new float[] {12, 10, 0.5f, 2, 33, 2}));
+        assertEquals(Integer.valueOf(900), rec.azimuths.get(rec.azimuths.size() - 1));
+    }
+
+    @Test
+    public void aPenWithoutTiltSendsWhatItAlwaysDid() {
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(10, 10, 0.5f, 1)));
+        pen.onTouch(PenInput.ACTION_MOVE, ev(false, pt(12, 10, 0.5f, 2)));
+        for (int a : rec.azimuths) assertEquals(0, a);
+    }
+
+    @Test
+    public void switchedOffSaiGetsNoLeanAndOnAgainItIsRightAtOnce() {
+        PenDirection.setOn(false);
+        pen.onTouch(PenInput.ACTION_DOWN, evLean(new float[] {10, 10, 0.5f, 1, -90, 40}));
+        for (int a : rec.azimuths) assertEquals(0, a);
+        PenDirection.setOn(true);
+        pen.onTouch(PenInput.ACTION_MOVE, evLean(new float[] {12, 10, 0.5f, 2, -90, 40}));
+        assertEquals(Integer.valueOf(900), rec.azimuths.get(rec.azimuths.size() - 1));
+    }
+
+    @Test
+    public void pointsHeldByTheStrokeStartWaitKeepTheirOwnLean() {
+        PenPressure.setStartWait(40);
+        try {
+            Runnable[] later = new Runnable[1];
+            pen.setScheduler(new PenInput.Scheduler() {
+                public void schedule(Runnable r, long delayMs) { later[0] = r; }
+                public void cancel(Runnable r) {}
+            });
+            pen.onTouch(PenInput.ACTION_DOWN, evLean(new float[] {10, 10, 0.5f, 1, -90, 40}));
+            pen.onTouch(PenInput.ACTION_MOVE, evLean(new float[] {12, 10, 0.5f, 2, -80, 40},
+                new float[] {14, 10, 0.5f, 3, -70, 40}));
+            rec.azimuths.clear();
+            later[0].run();
+            assertEquals(Arrays.asList(900, 1000, 1100), rec.azimuths);
+        }
+        finally {
+            PenPressure.setStartWait(0);
+        }
     }
 }

@@ -85,6 +85,10 @@ public final class PenInput {
         float x(int pos);
         float y(int pos);
         float pressure(int pos);
+        /** Which way the pen points and how far it leans, in radians
+         *  (AXIS_ORIENTATION, AXIS_TILT); 0 on pens without tilt. */
+        default float orientation(int pos) { return 0f; }
+        default float tilt(int pos) { return 0f; }
         /** event time in microseconds, monotonic clock */
         long timeUs(int pos);
         boolean sideButton();
@@ -137,8 +141,9 @@ public final class PenInput {
         void movePointer(int x, int y);
         void pressButton(int button);
         void releaseButton(int button);
-        /** p: 0 = hovering, 1..pmax touching; sx, sy: X screen point */
-        void sample(int p, float sx, float sy, long evUs);
+        /** p: 0 = hovering, 1..pmax touching; sx, sy: X screen point;
+         *  azimuth: which way the pen leans (PenDirection) */
+        void sample(int p, float sx, float sy, int azimuth, long evUs);
         void setInRange(boolean inRange);
     }
 
@@ -165,6 +170,7 @@ public final class PenInput {
     private boolean hoverSide = false;   /* the side button was down at the last hover */
     private boolean hoverSecond = false; /* and the second side button */
     private float lastX, lastY;
+    private int lastAzimuth = 0;         /* PenDirection.azimuth of the last point */
     private boolean hoveredSinceLift = false;
     private boolean ignoreHover = false;
     private long cursorMinUs = 0;        /* PROP_CURSOR_MS; 0: a move per event */
@@ -179,10 +185,12 @@ public final class PenInput {
     private boolean starting = false;
     private boolean startSide, startSecond, startEraser;
     private float startX, startY, startPressure;
+    private int startAzimuth;
     private long startUs;
     private static final int START_CAP = 512;   /* points kept; later ones replace the newest */
     private final float[] waitX = new float[START_CAP], waitY = new float[START_CAP], waitP = new float[START_CAP];
     private final long[] waitUs = new long[START_CAP];
+    private final int[] waitAzimuth = new int[START_CAP];
     private int waitN = 0;
     private boolean startLifted = false;
     private long startLiftUs;
@@ -353,7 +361,7 @@ public final class PenInput {
                 for (int pos = 0; pos <= e.historySize(); pos++) {
                     if (pos == e.historySize()) place(e, pos);
                     else locate(e, pos);
-                    sink.sample(0, lastX, lastY, e.timeUs(pos));
+                    send(0, e.timeUs(pos));
                 }
                 sink.setInRange(true);
                 /* the side button pressed in the air: once per press */
@@ -400,7 +408,7 @@ public final class PenInput {
          */
         int wait = scheduler == null ? 0 : PenPressure.startWaitMs();
         if (wait > 0) {
-            sink.sample(0, lastX, lastY, e.timeUs(pos));
+            send(0, e.timeUs(pos));
             starting = true;
             startSide = e.sideButton();
             startSecond = e.secondButton();
@@ -408,13 +416,14 @@ public final class PenInput {
             startX = lastX;
             startY = lastY;
             startPressure = e.pressure(pos);
+            startAzimuth = lastAzimuth;
             startUs = e.timeUs(pos);
             waitN = 0;
             startLifted = false;
             scheduler.schedule(startNow, wait);
             return;
         }
-        if (!hoveredSinceLift) sink.sample(0, lastX, lastY, e.timeUs(pos));
+        if (!hoveredSinceLift) send(0, e.timeUs(pos));
         press(e.sideButton(), e.secondButton(), e.eraser(), e.pressure(pos), e.timeUs(pos));
     }
 
@@ -427,7 +436,7 @@ public final class PenInput {
         if (heldButton != BUTTON_RIGHT && heldButton != NO_BUTTON) heldButton = BUTTON_LEFT;
         /* the sample goes out BEFORE the button: on the Mac, too, our
          * pen-down datagram reaches the DLL before Wine's click does */
-        sink.sample(pressureOf(pressure), lastX, lastY, evUs);
+        send(pressureOf(pressure), evUs);
         if (heldButton != NO_BUTTON) sink.pressButton(heldButton);
     }
 
@@ -449,7 +458,7 @@ public final class PenInput {
                 scheduler.cancel(startNow);
                 starting = false;
                 waitN = 0;
-                sink.sample(0, lastX, lastY, e.timeUs(e.historySize()));
+                send(0, e.timeUs(e.historySize()));
                 return true;
             default:
                 /* a new touch-down: the waiting one goes out first, then
@@ -468,6 +477,8 @@ public final class PenInput {
         waitY[i] = pt[1];
         waitP[i] = e.pressure(pos);
         waitUs[i] = e.timeUs(pos);
+        lean(e, pos);
+        waitAzimuth[i] = lastAzimuth;
     }
 
     /** The wait is over: the click, then the points drawn meanwhile, then
@@ -478,12 +489,16 @@ public final class PenInput {
         starting = false;
         lastX = startX;
         lastY = startY;
+        int newest = lastAzimuth;
+        lastAzimuth = startAzimuth;
         press(startSide, startSecond, startEraser, startPressure, startUs);
         for (int i = 0; i < waitN; i++) {
             lastX = waitX[i];
             lastY = waitY[i];
-            sink.sample(pressureOf(waitP[i]), lastX, lastY, waitUs[i]);
+            lastAzimuth = waitAzimuth[i];
+            send(pressureOf(waitP[i]), waitUs[i]);
         }
+        lastAzimuth = newest;
         if (waitN > 0) {
             sink.movePointer(clampX(), clampY());
             cursorAtUs = waitUs[waitN - 1];
@@ -503,11 +518,11 @@ public final class PenInput {
             cursorAtUs = t;
         }
         else locate(e, pos);
-        sink.sample(pressureAt(e, pos), lastX, lastY, e.timeUs(pos));
+        send(pressureAt(e, pos), e.timeUs(pos));
     }
 
     private void lift(long evUs) {
-        sink.sample(0, lastX, lastY, evUs);
+        send(0, evUs);
         PenPressure.lifted();
         if (heldButton != NO_BUTTON) sink.releaseButton(heldButton);
         heldButton = 0;
@@ -527,8 +542,19 @@ public final class PenInput {
         return PenWire.pressureLevel(PenPressure.apply(pressure), true, pmax);
     }
 
-    /** The sample's X screen point into lastX/lastY, cursor untouched. */
+    /** One sample at lastX/lastY, leaning lastAzimuth. */
+    private void send(int p, long evUs) {
+        sink.sample(p, lastX, lastY, PenDirection.isOn() ? lastAzimuth : 0, evUs);
+    }
+
+    /** Which way the pen leans at this point, into lastAzimuth. */
+    private void lean(Event e, int pos) {
+        lastAzimuth = PenDirection.azimuth(e.orientation(pos), e.tilt(pos), lastAzimuth);
+    }
+
+    /** The sample's X screen point into lastX/lastY and its lean, cursor untouched. */
     private void locate(Event e, int pos) {
+        lean(e, pos);
         transform.apply(e.x(pos), e.y(pos), pt);
         lastX = pt[0];
         lastY = pt[1];

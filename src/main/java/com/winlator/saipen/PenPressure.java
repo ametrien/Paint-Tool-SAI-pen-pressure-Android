@@ -128,15 +128,17 @@ public final class PenPressure {
     /* held here: SharedPreferences keeps its listeners only weakly */
     private static SharedPreferences.OnSharedPreferenceChangeListener follow;
 
-    /** Called when SAI starts: the saved feel (and stroke start wait), and from then on every change
+    /** Called when SAI starts: the saved feel (and stroke start wait and pen direction), and from then on every change
      *  to it (the Pen tab over SAI saves as it goes; its Cancel puts the
      *  old values back). */
     public static synchronized void load(SharedPreferences p) {
         set(read(p));
         setStartWait(readStartWait(p));
+        PenDirection.setOn(PenDirection.read(p));
         if (follow == null) follow = (prefs, key) -> {
             if (key == null || isFeelKey(key)) set(read(prefs));
             if (key == null || PREF_START_WAIT.equals(key)) setStartWait(readStartWait(prefs));
+            if (key == null || PenDirection.PREF.equals(key)) PenDirection.setOn(PenDirection.read(prefs));
         };
         p.unregisterOnSharedPreferenceChangeListener(follow);
         p.registerOnSharedPreferenceChangeListener(follow);

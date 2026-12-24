@@ -108,11 +108,11 @@ public class CoresCompareTest {
         }
     }
 
-    /** Slower for a reason of its own (HandOver): it says nothing about the cores. */
+    /** Slower for a reason of its own (an old test build's switch): it says nothing about the cores. */
     @Test
     public void freezeProtectionIsLeftOut() {
-        String slow = log("threads", repeat(40, 90, 25)).replace("\nsamsung", "\n" + HandOver.words("X=1") + "\nsamsung");
-        String usual = log("threads", repeat(40, 28, 25)).replace("\nsamsung", "\n" + HandOver.words(null) + "\nsamsung");
+        String slow = log("threads", repeat(40, 90, 25)).replace("\nsamsung", "\n" + "freeze protection: on (X=1)" + "\nsamsung");
+        String usual = log("threads", repeat(40, 28, 25)).replace("\nsamsung", "\n" + "freeze protection: off" + "\nsamsung");
         Map<SaiCores.Mode, CoresCompare.Result> r = CoresCompare.fromTexts(Arrays.asList(slow, usual, slow));
         assertEquals(1, r.get(SaiCores.Mode.THREADS).sessions);
         assertEquals(28, r.get(SaiCores.Mode.THREADS).median());

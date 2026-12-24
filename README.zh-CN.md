@@ -83,6 +83,7 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
 2. **从 SYSTEMAX 官网下载 SAI Ver.2：** <https://www.systemax.jp/en/sai/devdept.html>。
    - 选择 **64bit** 版本（文件名以 `64bit-en.zip` 结尾）。
    - 请使用 **2026 年的版本**：**Alpha.2026.12.16**、**Alpha.2026.12.06**、**Alpha.2026.12.01**、**Alpha.2026.10.19** 和 **Preview.2026.07.02b** 已测试可用。
+     不确定选哪个？请选页面顶部的 **2026-07-02b**：它是 SAI 自己的稳定版，运行应该最稳定。
      更早的版本没有压感（见 [SAI 版本](#sai-版本)）。
    - zip 文件留在“下载”文件夹中即可：Pen 会自动找到并解压。
 
@@ -153,6 +154,7 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
    - **Pen**（笔）：设置笔的手感。**Softness**（柔软度）会弯曲压感曲线（曲线就画在一块试笔小区域旁边），
      **More: presets and fine tuning**（更多：预设与微调）中有现成的手感（**Normal**、**Light hand**、
      **Inking**、**Painting**、**Heavy hand**），以及调节曲线形状、最轻触碰和多大力度画出满线的滑块。
+     **笔的倾斜**（默认开启）会让在 SAI 里设为 **Pen Direction** 的鬃毛笔刷和散布笔刷跟着笔转动。
 
      <img src="docs/images/readme/start-pen-curve.png" width="420" alt="Pen 的笔压设置：Softness 滑块、试笔区域旁的压感曲线、预设 Normal、Light hand、Inking、Painting 和 Heavy hand，以及滑块 Shape、Light grazes 和 Full line at">
 
@@ -178,9 +180,6 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
      <img src="docs/images/readme/front-buffer-leftovers.webp" width="100%" alt="开启前台缓冲时在屏幕上拖动 SAI 的 Open 窗口：窗口各部分的副本会短暂留在后面，一些小块闪着彩色">
 
      *前台缓冲的另一面：拖动 SAI 的 Open 窗口时，窗口的碎片会短暂留在屏幕上。画画时不会这样。*
-
-     如果 SAI 时不时卡死，这里还有 **Freeze protection (experimental)**（防卡死（实验性））。
-     默认关闭；开启后缩放会变慢，是否有效还没有得到证实。
 
    - **More > Start screen > Show a drawing before opening it**（更多 > 开始界面 > 打开前先显示作品）：
      默认关闭，点一下作品就会直接在 SAI 中打开。打开它，就会先看到作品页面，包括统计、

@@ -32,8 +32,6 @@ public final class SpeedHistory {
     private static final Pattern SCREEN = Pattern.compile("SAI's screen \\d+x(\\d+)");
 
     public final Map<Integer, CoresCompare.Result> bySharpness = new TreeMap<>();
-    /** the sessions with "Freeze protection" on (HandOver), at any sharpness; not in bySharpness */
-    public final CoresCompare.Result withHandOver = new CoresCompare.Result();
     /** median pen to screen in the last RECENT sessions with strokes, -1 if too few */
     public final int recentMs;
 
@@ -50,15 +48,13 @@ public final class SpeedHistory {
     public static SpeedHistory fromTexts(List<String> logs) {
         List<List<Integer>> sessions = new ArrayList<>();
         Map<Integer, CoresCompare.Result> by = new TreeMap<>();
-        CoresCompare.Result handOver = new CoresCompare.Result();
         for (String log : logs) {
             List<Integer> s = CoresCompare.strokes(log);
             if (s.isEmpty()) continue;
             sessions.add(s);
             int h = sharpnessOf(log);
-            boolean protectedOne = HandOver.wasOn(log);
-            if (h <= 0 && !protectedOne) continue;
-            CoresCompare.Result r = protectedOne ? handOver : by.computeIfAbsent(h, k -> new CoresCompare.Result());
+            if (h <= 0 || CoresCompare.slowedByOldSwitch(log)) continue;
+            CoresCompare.Result r = by.computeIfAbsent(h, k -> new CoresCompare.Result());
             r.sessions++;
             r.toScreen.addAll(s);
         }
@@ -66,8 +62,6 @@ public final class SpeedHistory {
         for (int i = Math.max(0, sessions.size() - RECENT); i < sessions.size(); i++) recent.toScreen.addAll(sessions.get(i));
         SpeedHistory h = new SpeedHistory(recent.median());
         h.bySharpness.putAll(by);
-        h.withHandOver.sessions = handOver.sessions;
-        h.withHandOver.toScreen.addAll(handOver.toScreen);
         return h;
     }
 

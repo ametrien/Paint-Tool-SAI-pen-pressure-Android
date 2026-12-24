@@ -183,7 +183,8 @@ public final class AppSwitch {
      * Both are counts since SAI's start: the difference between two lines is
      * what happened in between. SAI taking far fewer than were posted in a
      * laggy stretch, and as many after a switch, would mean SAI was not
-     * reading the pen through WinTab then. Null without a readable file.
+     * reading the pen through WinTab then. After them what the DLL says of the
+     * freeze fix (FreezeFix), if it says anything. Null without a readable file.
      */
     static String dllWords(String status) {
         if (status == null) return null;
@@ -195,8 +196,10 @@ public final class AppSwitch {
             else if (l.startsWith("fetched=")) fetched = l.substring(8);
         }
         if (open == null && posted == null && fetched == null) return null;
+        String fix = FreezeFix.words(status);
         return "tablet " + ("1".equals(open) ? "open" : "0".equals(open) ? "NOT open" : "?")
-            + ", " + (posted != null ? posted : "?") + " packets posted, SAI took " + (fetched != null ? fetched : "?");
+            + ", " + (posted != null ? posted : "?") + " packets posted, SAI took " + (fetched != null ? fetched : "?")
+            + (fix != null ? "; freeze fix: " + fix : "");
     }
 
     static String slackWords(String ns) {

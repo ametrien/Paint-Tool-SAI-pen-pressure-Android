@@ -360,7 +360,31 @@ public class DeviceTestTest {
         DeviceTest.Motion m = touch(0, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_DOWN, 0.5f);
         m.tilt = (float) Math.toRadians(30);
         t.motion(m);
-        assertTrue(t.lines().get(0), t.lines().get(0).contains("tilt 30°"));
+        assertTrue(t.lines().get(0), t.lines().get(0).contains("tilt 30°, leaning 180°"));
+    }
+
+    /* the same numbers whether Android hands the pen over on the screen or as pen + mouse */
+    @Test
+    public void bothKindsOfPenShowTheLeanSaiGets() {
+        for (int source : new int[] {DeviceTest.SOURCE_STYLUS | DeviceTest.SOURCE_TOUCHSCREEN,
+                                     DeviceTest.SOURCE_STYLUS | DeviceTest.SOURCE_MOUSE}) {
+            DeviceTest t = new DeviceTest();
+            DeviceTest.Motion m = touch(0, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_DOWN, 0.5f);
+            m.source = source;
+            m.tilt = (float) Math.toRadians(40);
+            m.orientation = (float) Math.toRadians(-90);
+            t.motion(m);
+            assertTrue(t.lines().get(0), t.lines().get(0).contains("tilt 40°, leaning 90°"));
+        }
+    }
+
+    @Test
+    public void anUprightPenShowsNoLean() {
+        DeviceTest t = new DeviceTest();
+        DeviceTest.Motion m = touch(0, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_DOWN, 0.5f);
+        m.tilt = (float) Math.toRadians(2);
+        t.motion(m);
+        assertFalse(t.lines().get(0), t.lines().get(0).contains("leaning"));
     }
 
     @Test

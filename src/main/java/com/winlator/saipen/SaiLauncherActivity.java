@@ -320,7 +320,6 @@ public class SaiLauncherActivity extends AppCompatActivity {
         setUpLanguage();
         setUpFastCores();
         setUpProcessors();
-        setUpHandOver();
         setUpScreenBuffer();
         /* Speed: the long texts behind an (i) each (owner, 2026-12-03);
            Processors has its own (i), its text goes in there */
@@ -762,7 +761,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         int stored = prefs.getInt(SaiProcessors.PREF, SaiProcessors.AUTO), seen = saiProcessors();
         r.item("Processors SAI sees", (seen == SaiProcessors.ALL ? "all" : String.valueOf(seen))
             + (stored == SaiProcessors.AUTO ? " (recommended)" : " (chosen)"));
-        r.item("Freeze protection", prefs.getBoolean(HandOver.PREF, HandOver.ON_BY_DEFAULT) ? "on (experimental)" : "off (default)");
+        /* by itself, no switch: as SAI's last start left it */
+        if (container != null) r.item("Freeze fix in SAI", FreezeFix.lastStart(new File(container.getRootDir(), ".wine/drive_c")));
         PenPressure.Feel feel = PenPressure.read(prefs);
         int preset = PenPressure.presetIndex(feel);
         r.item("Pen pressure", (preset < 0 ? "custom" : "preset " + preset) + ", shape " + feel.gamma
@@ -837,12 +837,6 @@ public class SaiLauncherActivity extends AppCompatActivity {
             int ms = e.getValue().median();
             r.item("At sharpness " + e.getKey(), (ms >= 0 ? ms + " ms" : "too few strokes")
                 + ", " + e.getValue().sessions + " session(s), " + e.getValue().strokes() + " strokes");
-        }
-        /* its price on pen lines, from this person's own drawing (HandOver) */
-        if (history.withHandOver.sessions > 0) {
-            int ms = history.withHandOver.median();
-            r.item("With freeze protection", (ms >= 0 ? ms + " ms" : "too few strokes")
-                + ", " + history.withHandOver.sessions + " session(s), " + history.withHandOver.strokes() + " strokes");
         }
 
         /* SAI's processor use now and then, and when it filled its cores (CpuSamples) */
@@ -2038,35 +2032,6 @@ public class SaiLauncherActivity extends AppCompatActivity {
             });
         }
         show.run();
-    }
-
-    /** "Freeze protection (experimental)" (HandOver): off by default, its
-     *  explanation behind the (i), the price in yellow while it is on. */
-    private void setUpHandOver() {
-        android.widget.CompoundButton on = findViewById(R.id.SaiPenHandOver);
-        View warn = findViewById(R.id.SaiPenHandOverWarn);
-        on.setChecked(prefs.getBoolean(HandOver.PREF, HandOver.ON_BY_DEFAULT));
-        warn.setVisibility(on.isChecked() ? View.VISIBLE : View.GONE);
-        on.setOnCheckedChangeListener((v, checked) -> {
-            prefs.edit().putBoolean(HandOver.PREF, checked).apply();
-            warn.setVisibility(checked ? View.VISIBLE : View.GONE);
-        });
-        findViewById(R.id.SaiPenHandOverInfo).setOnClickListener(v -> new AlertDialog.Builder(this, DIALOG_THEME)
-            .setTitle(R.string.saipen_hand_over).setMessage(R.string.saipen_hand_over_info)
-            .setPositiveButton(android.R.string.ok, null).show());
-    }
-
-    /** What to add to SAI's variables for this start (HandOver), or null with the switch off. */
-    private String handOver() {
-        if (!prefs.getBoolean(HandOver.PREF, HandOver.ON_BY_DEFAULT)) return null;
-        String preset = "";
-        try {
-            preset = com.winlator.box64.Box64PresetManager.getEnvVars(this, container.getBox64Preset()).toString();
-        }
-        catch (RuntimeException e) {
-            Guard.caught("Box64's preset not read", e);
-        }
-        return HandOver.forStart(preset + " " + container.getEnvVars(), PenInput.systemProperty(DebugEnv.PROP));
     }
 
     /** The device's cores as bars, like Ready to draw's: one per core, as
@@ -3463,9 +3428,6 @@ public class SaiLauncherActivity extends AppCompatActivity {
         Intent intent = new Intent(this, XServerDisplayActivity.class);
         intent.putExtra("container_id", container.id);
         intent.putExtra("exec_path", f.exe().getPath());
-        /* "Freeze protection": with this start only, never kept in the container (HandOver) */
-        String handOver = handOver();
-        if (handOver != null) intent.putExtra(HandOver.EXTRA, handOver);
         /* "The first start takes longer" only for a SAI not started here yet:
            a new install, another SAI, or its file changed (StartupCover) */
         StartupCover.saiIdentity = StartupCover.identity(f.exe());

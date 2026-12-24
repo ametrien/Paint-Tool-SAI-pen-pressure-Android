@@ -430,6 +430,7 @@ public final class DeviceTestDialog extends Dialog implements InputManager.Input
         m.buttons = e.getButtonState();
         m.pressure = e.getPressure(i);
         m.tilt = e.getAxisValue(MotionEvent.AXIS_TILT, i);
+        m.orientation = e.getAxisValue(MotionEvent.AXIS_ORIENTATION, i);
         m.pointers = e.getPointerCount();
         m.touch = touch;
         test.motion(m);

@@ -115,6 +115,8 @@ Five steps to draw in SAI:
 2. **Download SAI Ver.2 from SYSTEMAX:** <https://www.systemax.jp/en/sai/devdept.html>.
    - Take the **64bit** version (its file name ends in `64bit-en.zip`).
    - Use a **2026 build**: **Alpha.2026.12.16**, **Alpha.2026.12.06**, **Alpha.2026.12.01**, **Alpha.2026.10.19** and **Preview.2026.07.02b** are tested and work.
+     Not sure which one? Take **2026-07-02b**, at the top of that page: it is SAI's own stable
+     version, so it should run the most reliably.
      Older builds draw without pressure (see [SAI versions](#sai-versions)).
    - Leave the zip in Downloads: Pen finds it and unpacks it.
 
@@ -199,6 +201,8 @@ Five steps to draw in SAI:
      drawn next to a small pad to try the pen on), and **More: presets and fine tuning** has
      ready-made feels (**Normal**, **Light hand**, **Inking**, **Painting**, **Heavy hand**) and
      sliders for the curve's shape, the lightest touches and how hard a full line is.
+     **Pen tilt** (on at first) turns bristle and scatter brushes with your pen, once they are set
+     to **Pen Direction** in SAI.
 
      <img src="docs/images/readme/start-pen-curve.png" width="420" alt="The Pen pressure settings on Pen's start screen: the Softness slider, the pressure curve next to a pad to try the pen on, the presets Normal, Light hand, Inking, Painting and Heavy hand, and the sliders Shape, Light grazes and Full line at">
 
@@ -227,9 +231,6 @@ Five steps to draw in SAI:
 
      *The other side, with the front buffer: dragging SAI's Open window leaves bits of it behind
      for a moment. Drawing doesn't look like this.*
-
-     If SAI freezes now and then, there is also **Freeze protection (experimental)** here. It is
-     off at first, it makes zooming slower, and it isn't proven yet that it helps.
 
    - **More > Start screen > Show a drawing before opening it:** off at first, so a tap on a drawing
      opens it in SAI at once. Turn it on to see the drawing's page first, with its statistics,

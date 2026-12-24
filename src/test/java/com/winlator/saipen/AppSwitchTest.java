@@ -98,6 +98,8 @@ public class AppSwitchTest {
         assertEquals("tablet NOT open, 40 packets posted, SAI took 0",
             AppSwitch.dllWords("v=1\nopen=0\nrecv=900\nposted=40\nfetched=0\n"));
         assertEquals("tablet ?, 7 packets posted, SAI took ?", AppSwitch.dllWords("posted=7\n"));
+        assertEquals("tablet open, 40 packets posted, SAI took 39; freeze fix: in place",
+            AppSwitch.dllWords("v=1\nopen=1\nrecv=900\nposted=40\nfetched=39\npmax=8191\nbarrier=fixed\n"));
         assertNull(AppSwitch.dllWords("nothing we know\n"));
         assertNull(AppSwitch.dllWords(null));
     }

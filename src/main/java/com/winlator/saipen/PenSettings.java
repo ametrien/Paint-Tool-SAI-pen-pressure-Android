@@ -9,6 +9,7 @@ import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.SeekBar;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import com.winlator.R;
@@ -24,7 +25,8 @@ import com.winlator.R;
  * On top the Softness slider as before (Normal .. Very soft, 10 steps), the
  * curve beside a pad to try it on with the pen, and Clear. Under More: the
  * presets and the fine sliders (shape, light grazes, full line at). Every
- * control shows the one feel: moving any of them moves the rest.
+ * control shows the one feel: moving any of them moves the rest. Last, on
+ * its own, the pen direction switch (PenDirection): not part of the feel.
  *
  * A change is saved at once (PenPressure.write, the same preferences in
  * both places) and is in use at once (PenPressure.set): the pen in SAI
@@ -95,6 +97,8 @@ public final class PenSettings {
         info(a, root, R.id.SaiPenPressureFullInfo, R.string.saipen_pressure_full, R.string.saipen_pressure_full_note, dialogTheme);
         info(a, root, R.id.SaiPenPressureStartWaitInfo, R.string.saipen_pressure_start_wait, R.string.saipen_pressure_start_wait_note, dialogTheme);
         bindStartWait(a, root, prefs);
+        info(a, root, R.id.SaiPenDirectionInfo, R.string.saipen_pen_direction, R.string.saipen_pen_direction_note, dialogTheme);
+        bindDirection(root, prefs);
 
         int hintColor = what.getCurrentTextColor();
         RadioButton[] buttons = new RadioButton[PenPressure.PRESETS.length];
@@ -197,6 +201,16 @@ public final class PenSettings {
             }
             @Override public void onStartTrackingTouch(SeekBar s) {}
             @Override public void onStopTrackingTouch(SeekBar s) {}
+        });
+    }
+
+    /** The pen direction switch: saved and in use at once, like the wait. */
+    private static void bindDirection(View root, SharedPreferences prefs) {
+        Switch s = root.findViewById(R.id.SaiPenDirection);
+        s.setChecked(PenDirection.read(prefs));
+        s.setOnCheckedChangeListener((v, checked) -> {
+            prefs.edit().putBoolean(PenDirection.PREF, checked).apply();
+            PenDirection.setOn(checked);
         });
     }
 

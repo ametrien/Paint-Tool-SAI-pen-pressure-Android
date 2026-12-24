@@ -28,23 +28,23 @@ public class PenWireTest {
     @Test
     public void lineHasTheMacHelpersTenFields() {
         /* PressureCore.wireLine: "seq p x y w h ev tx n evok" */
-        assertEquals("7 512 800 640 15360 8640 123 456 0 1",
-                     PenWire.line(7, 512, 800, 640, 15360, 8640, 123, true, 456, 0));
+        assertEquals("7 512 800 640 15360 8640 123 456 0 1 2700",
+                     PenWire.line(7, 512, 800, 640, 15360, 8640, 123, true, 456, 0, 2700));
     }
 
     @Test
     public void lineWithoutAnEventTimeSaysSo() {
         /* evok 0 and ev 0: the DLL then ignores the time instead of
          * measuring a gap from a made-up stamp */
-        assertEquals("1 0 8 8 80 80 0 9 0 0", PenWire.line(1, 0, 8, 8, 80, 80, 999, false, 9, 0));
+        assertEquals("1 0 8 8 80 80 0 9 0 0 0", PenWire.line(1, 0, 8, 8, 80, 80, 999, false, 9, 0, 0));
     }
 
     @Test
     public void timesAreMaskedLikeTheDll() {
         /* WTC_WIRE_MASK 0x7FFFFFFF: the DLL reads them with %u into 32 bits */
         long big = 0x1_8000_0005L;
-        String line = PenWire.line(0, 0, 0, 0, 8, 8, big, true, big, 0);
-        assertEquals("0 0 0 0 8 8 5 5 0 1", line);
+        String line = PenWire.line(0, 0, 0, 0, 8, 8, big, true, big, 0, 0);
+        assertEquals("0 0 0 0 8 8 5 5 0 1 0", line);
     }
 
     @Test
@@ -106,13 +106,13 @@ public class PenWireTest {
     public void producesTheSharedFixtureLines() throws Exception {
         List<String> fixture = readFixture();
         /* the inputs behind each fixture line, in order:
-         * seq, pressure, touching, sx, sy, W, H, evUs, evOk, txUs */
+         * seq, pressure, touching, sx, sy, W, H, evUs, evOk, txUs, azimuth */
         Object[][] cases = {
-            {0L, 0.5f, true, 100.6f, 50.3f, 1920, 1080, 1000L, true, 1500L},
-            {1L, 0.0f, false, 0f, 0f, 1920, 1080, 2000L, true, 2100L},
-            {2L, 1.0f, true, 1919.9f, 1079.9f, 1920, 1080, 3000L, true, 3001L},
-            {3L, 0.001f, true, 2340f / 2, 1080f / 3, 2340, 1080, 0L, false, 77L},
-            {4L, 0.25f, true, -30f, 2000f, 2340, 1080, 5L, true, 6L},
+            {0L, 0.5f, true, 100.6f, 50.3f, 1920, 1080, 1000L, true, 1500L, 0},
+            {1L, 0.0f, false, 0f, 0f, 1920, 1080, 2000L, true, 2100L, 900},
+            {2L, 1.0f, true, 1919.9f, 1079.9f, 1920, 1080, 3000L, true, 3001L, 1800},
+            {3L, 0.001f, true, 2340f / 2, 1080f / 3, 2340, 1080, 0L, false, 77L, 3599},
+            {4L, 0.25f, true, -30f, 2000f, 2340, 1080, 5L, true, 6L, 2700},
         };
         assertEquals(cases.length, fixture.size());
         for (int i = 0; i < cases.length; i++) {
@@ -120,14 +120,14 @@ public class PenWireTest {
             int p = PenWire.pressureLevel((Float) c[1], (Boolean) c[2], PenWire.PMAX);
             int[] w = PenWire.toWire((Float) c[3], (Float) c[4], (Integer) c[5], (Integer) c[6]);
             String line = PenWire.line((Long) c[0], p, w[0], w[1], w[2], w[3],
-                                       (Long) c[7], (Boolean) c[8], (Long) c[9], 0);
+                                       (Long) c[7], (Boolean) c[8], (Long) c[9], 0, (Integer) c[10]);
             String[] parts = fixture.get(i).split("\\|");
             assertEquals("fixture line " + i, parts[0].trim(), line);
             /* the screen point the DLL must land on: the X screen point,
              * clamped to the screen, in whole pixels */
             int ex = (int) Math.floor(Math.max(0f, Math.min((Float) c[3], (Integer) c[5])));
             int ey = (int) Math.floor(Math.max(0f, Math.min((Float) c[4], (Integer) c[6])));
-            assertEquals("fixture point " + i, ex + " " + ey + " " + p, parts[1].trim());
+            assertEquals("fixture point " + i, ex + " " + ey + " " + p + " " + c[10], parts[1].trim());
         }
     }
 

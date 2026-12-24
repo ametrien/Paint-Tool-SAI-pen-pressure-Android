@@ -235,7 +235,7 @@ public class TimelapseWhileSaiRunsTest {
             }
             /* a pen in the air near the glass is a pause: SAI draws nothing */
             frame(2);
-            sender.send(0, 100, 100, 0);
+            sender.send(0, 100, 100, 0, 0);
             r.tick();
             assertEquals(0, raw());
             sender.close();

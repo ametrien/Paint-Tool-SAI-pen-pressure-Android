@@ -1,12 +1,11 @@
 wintab32.dll and wintab_core.h come from the macOS project:
 https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix
-commit a951ea3 (2026-12-04, branch scroll-line), folder wintab-src/
-(an "S <dx> <dy>" control line moves the canvas the way a wheel did, so the
-two-finger drag still moves it while a mouse's wheel goes to SAI untouched;
-on top of 19c7a97, branch timelapse-unicode-names, where the canvas name in
-the timelapse frames became UTF-8). Neither branch is on GitHub yet: the
-wintab-src/ folder goes into the sources tar attached to each release, as
-SAI-Pen-<version>-sources/wintab-src/.
+branch barrier-fix, folder wintab-src/: commit a951ea3 (2026-12-04, branch
+scroll-line) plus the freeze fix (wtc_find_barrier in wintab_core.h,
+install_barrier_fix in wintab32.c, 2026-12-23) and the way the pen leans
+(wtc_azimuth in wintab_core.h, orAzimuth in emit_sample in wintab32.c,
+2026-12-24). It is not on GitHub as a branch yet: wintab-src/ goes into the
+source archive attached to each build.
 
 The DLL is an x86-64 Windows DLL. It runs inside Wine in the app and reads pen
 samples on UDP 127.0.0.1:47800.

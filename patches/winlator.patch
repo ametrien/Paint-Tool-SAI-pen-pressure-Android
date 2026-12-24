@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 5a2f248..b7ef7d3 100644
+index 5a2f248..33cbece 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -5,14 +5,45 @@ android {
@@ -15,8 +15,8 @@ index 5a2f248..b7ef7d3 100644
          targetSdkVersion 28
 -        versionCode 33
 -        versionName "11.2"
-+        versionCode 113
-+        versionName "0.7.3-pretest12"
++        versionCode 116
++        versionName "0.7.3-pretest15"
 +    }
 +
 +    /* SAI Pen: the release key lives outside the repository (build.sh says
@@ -278,7 +278,7 @@ index 3bb2d01..02d6a4f 100644
              cbEnableBackgroundWakelock.setVisibility(isChecked ? View.VISIBLE : View.GONE);
              if (!isChecked) cbEnableBackgroundWakelock.setChecked(false);
 diff --git a/app/src/main/java/com/winlator/XServerDisplayActivity.java b/app/src/main/java/com/winlator/XServerDisplayActivity.java
-index 18acd68..89ff848 100644
+index 18acd68..8b02b79 100644
 --- a/app/src/main/java/com/winlator/XServerDisplayActivity.java
 +++ b/app/src/main/java/com/winlator/XServerDisplayActivity.java
 @@ -110,11 +110,17 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
@@ -511,16 +511,7 @@ index 18acd68..89ff848 100644
              if (container.getHUDMode() == FrameRating.Mode.FULL.ordinal()) envVars.put("X11_WND_GPU_INFO", "1");
  
              String desktopName = shortcut != null || getIntent().hasExtra("exec_path") ? "nogui" : "shell";
-@@ -516,6 +602,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
- 
-             envVars.putAll(container.getEnvVars());
-             if (shortcut != null) envVars.putAll(shortcut.getExtra("envVars"));
-+            /* SAI Pen: "Freeze protection", for this start only (HandOver) */
-+            envVars.putAll(getIntent().getStringExtra(com.winlator.saipen.HandOver.EXTRA));
-             if (!envVars.has("WINEESYNC")) envVars.put("WINEESYNC", "1");
- 
-             guestProgramLauncherComponent.setBox64Preset(shortcut != null ? shortcut.getExtra("box64Preset", container.getBox64Preset()) : container.getBox64Preset());
-@@ -590,12 +678,27 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -590,12 +676,27 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          xServer.setRenderer(renderer);
          rootView.addView(xServerView);
@@ -549,7 +540,7 @@ index 18acd68..89ff848 100644
          touchpadView.setFourFingersTapCallback(() -> {
              if (!drawerLayout.isDrawerOpen(GravityCompat.START)) drawerLayout.openDrawer(GravityCompat.START);
          });
-@@ -608,6 +711,15 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -608,6 +709,15 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
              inputControlsView.setOnCapturedPointerListener((view, event) ->
                  touchpadView.isEnabled() && touchpadView.onCapturedPointer(view, event));
          }
@@ -565,7 +556,7 @@ index 18acd68..89ff848 100644
          inputControlsView.setXServer(xServer);
          inputControlsView.setVisibility(View.GONE);
          rootView.addView(inputControlsView);
-@@ -629,6 +741,33 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -629,6 +739,33 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
          if (MainActivity.DEBUG_MODE) rootView.addView(AppUtils.createDebugMsgTextView(this));
          AppUtils.observeSoftKeyboardVisibility(drawerLayout, renderer::setScreenOffsetYRelativeToCursor);
@@ -599,7 +590,7 @@ index 18acd68..89ff848 100644
      }
  
      private void showInputControlsDialog() {
-@@ -792,11 +931,69 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -792,11 +929,69 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
  
      @Override
      public boolean dispatchGenericMotionEvent(MotionEvent event) {
@@ -669,7 +660,7 @@ index 18acd68..89ff848 100644
          return (!inputControlsView.onKeyEvent(event) && !winHandler.onKeyEvent(event) && xServer.keyboard.onKeyEvent(event)) ||
                 (!ExternalController.isGameController(event.getDevice()) && super.dispatchKeyEvent(event));
      }
-@@ -972,6 +1169,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -972,6 +1167,8 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                      execPath = null;
                  }
              }
@@ -678,7 +669,7 @@ index 18acd68..89ff848 100644
          }
  
          if (execPath != null) {
-@@ -1036,6 +1235,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
+@@ -1036,6 +1233,11 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
      }
  
      private ScreenInfo resolveScreenInfo(String value) {
@@ -1417,7 +1408,7 @@ index 0940581..888c6ad 100644
          sessionActive.set(false);
          isSessionInBackground = false;
 diff --git a/app/src/main/java/com/winlator/widget/TouchpadView.java b/app/src/main/java/com/winlator/widget/TouchpadView.java
-index 89dd3fe..1521b14 100644
+index 89dd3fe..bf7755b 100644
 --- a/app/src/main/java/com/winlator/widget/TouchpadView.java
 +++ b/app/src/main/java/com/winlator/widget/TouchpadView.java
 @@ -2,8 +2,12 @@ package com.winlator.widget;
@@ -1649,8 +1640,8 @@ index 89dd3fe..1521b14 100644
 +            }
 +
 +            @Override
-+            public void sample(int p, float sx, float sy, long evUs) {
-+                penSender.send(p, sx, sy, evUs);
++            public void sample(int p, float sx, float sy, int azimuth, long evUs) {
++                penSender.send(p, sx, sy, azimuth, evUs);
 +            }
 +
 +            @Override
@@ -1826,7 +1817,7 @@ index 89dd3fe..1521b14 100644
              this.x = (int)transformedPoint[0];
              this.y = (int)transformedPoint[1];
          }
-@@ -127,37 +456,222 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -127,37 +456,236 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
              return Mathf.roundPoint(dy);
          }
  
@@ -1909,6 +1900,20 @@ index 89dd3fe..1521b14 100644
 +        @Override
 +        public float pressure(int pos) {
 +            return pos < event.getHistorySize() ? event.getHistoricalPressure(index, pos) : event.getPressure(index);
++        }
++
++        @Override
++        public float orientation(int pos) {
++            return axis(MotionEvent.AXIS_ORIENTATION, pos);
++        }
++
++        @Override
++        public float tilt(int pos) {
++            return axis(MotionEvent.AXIS_TILT, pos);
++        }
++
++        private float axis(int axis, int pos) {
++            return pos < event.getHistorySize() ? event.getHistoricalAxisValue(axis, index, pos) : event.getAxisValue(axis, index);
 +        }
 +
 +        @Override
@@ -2051,7 +2056,7 @@ index 89dd3fe..1521b14 100644
                      for (byte i = 0; i < MAX_FINGERS; i++) {
                          if (fingers[i] != null) {
                              int pointerIndex = event.findPointerIndex(i);
-@@ -172,6 +686,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -172,6 +700,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                              }
                          }
                      }
@@ -2060,7 +2065,7 @@ index 89dd3fe..1521b14 100644
                  }
                  break;
              case MotionEvent.ACTION_UP:
-@@ -192,23 +708,287 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -192,23 +722,287 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return true;
      }
  
@@ -2351,7 +2356,7 @@ index 89dd3fe..1521b14 100644
                      fourFingersTapCallback.run();
                  }
                  break;
-@@ -224,29 +1004,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -224,29 +1018,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
  
          Finger finger2 = numFingers == 2 ? findSecondFinger(finger1) : null;
          if (finger2 != null) {
@@ -2387,7 +2392,7 @@ index 89dd3fe..1521b14 100644
          }
  
          if (!scrolling && numFingers <= 2 && !skipPointerMove) {
-@@ -295,19 +1058,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -295,19 +1072,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          if (isEnabled() && pointerButtonLeftEnabled && !xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT)) {
              xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
              fingerPointerButtonLeft = finger;
@@ -2420,7 +2425,7 @@ index 89dd3fe..1521b14 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
                  fingerPointerButtonLeft = null;
              }, 30);
-@@ -317,6 +1093,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -317,6 +1107,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private void releasePointerButtonRight(final Finger finger) {
          if (isEnabled() && pointerButtonRightEnabled && finger == fingerPointerButtonRight && xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_RIGHT)) {
              postDelayed(() -> {
@@ -2430,7 +2435,7 @@ index 89dd3fe..1521b14 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_RIGHT);
                  fingerPointerButtonRight = null;
              }, 30);
-@@ -343,6 +1122,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -343,6 +1136,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          this.pointerButtonRightEnabled = pointerButtonRightEnabled;
      }
  
@@ -2441,7 +2446,7 @@ index 89dd3fe..1521b14 100644
      public void setFourFingersTapCallback(Runnable fourFingersTapCallback) {
          this.fourFingersTapCallback = fourFingersTapCallback;
      }
-@@ -356,6 +1139,38 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -356,6 +1153,38 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      }
  
      public boolean onExternalMouseEvent(MotionEvent event) {
@@ -2480,7 +2485,7 @@ index 89dd3fe..1521b14 100644
          boolean handled = false;
          if (isEnabled() && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
              int actionButton = event.getActionButton();
-@@ -379,20 +1194,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -379,20 +1208,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                      handled = true;
                      break;
                  case MotionEvent.ACTION_HOVER_MOVE:
@@ -2505,7 +2510,7 @@ index 89dd3fe..1521b14 100644
                      handled = true;
                      break;
              }
-@@ -416,8 +1226,27 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -416,8 +1240,27 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return result;
      }
  

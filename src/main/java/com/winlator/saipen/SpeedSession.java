@@ -171,9 +171,6 @@ public final class SpeedSession {
                                FastCores.find(new File("/sys/devices/system/cpu")),
                                SaiCores.readMode(activity.getFilesDir()), SaiCores::taskset, s::header);
         s.header(s.cores.describe());
-        /* as SAI was started, not as the switch stands now */
-        String handOver = activity.getIntent().getStringExtra(HandOver.EXTRA);
-        s.header(HandOver.words(handOver));
         {
             /* SAI filling its cores (BusySai), and its use now and then for the report (CpuSamples) */
             FastCores fc = FastCores.find(new File("/sys/devices/system/cpu"));
@@ -191,7 +188,7 @@ public final class SpeedSession {
             s.samples = new CpuSamples(activity.getFilesDir(), new java.util.Random(), SystemClock.uptimeMillis(),
                 s.busy.cores(), new SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(now), clock(),
                 "SAI sees " + (seen > 0 ? String.valueOf(seen) : "all " + total) + " cores, fast cores: "
-                + s.cores.mode().name().toLowerCase(Locale.ROOT) + (handOver == null ? "" : ", freeze protection on"));
+                + s.cores.mode().name().toLowerCase(Locale.ROOT));
             /* told, not only done: SAI may be slower now, and saving is wise */
             s.tell = (title, text) -> activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
@@ -212,8 +209,7 @@ public final class SpeedSession {
             /* SAI's build too: places in its code mean something only with it */
             String folder = androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity).getString("saipen_sai_dir", null);
             String build = folder == null ? null : BugReport.saiBuild(new File(folder).getName());
-            s.version = "Pen " + version + " (" + SaiEndedNotice.versionCode(activity) + "), SAI " + (build == null ? "?" : build)
-                + (handOver == null ? "" : ", freeze protection on");
+            s.version = "Pen " + version + " (" + SaiEndedNotice.versionCode(activity) + "), SAI " + (build == null ? "?" : build);
             s.silentWords = activity.getString(com.winlator.R.string.saipen_silent);
             s.stuckWords = seconds -> activity.getString(com.winlator.R.string.saipen_one_core, seconds);
             s.startedAt = SystemClock.uptimeMillis();

@@ -5,7 +5,7 @@ package com.winlator.saipen;
  *
  * One datagram per sample, plain text:
  *
- *     seq p x y w h ev tx n evok
+ *     seq p x y w h ev tx n evok az
  *
  * It is the same line the Mac helper sends (PressureCore.wireLine in
  * wacom-helper/PressureCore.swift) and the DLL parses with
@@ -20,6 +20,8 @@ package com.winlator.saipen;
  *   sent it), n: samples handled but not sent since the previous datagram,
  *   evok: 1 when ev is a real event time. They only feed the DLL's
  *   stroke-start trace in its debug log; the masks match WTC_WIRE_MASK.
+ * - az: which way the pen leans, WinTab's azimuth 0..3599 (PenDirection).
+ *   The Mac helper does not send it, and a DLL from before it ignores it.
  *
  * Pure Java on purpose: the JVM unit tests run it on the Mac.
  */
@@ -37,10 +39,10 @@ public final class PenWire {
     public static final int PMAX = 4095;
 
     public static String line(long seq, int p, int x, int y, int w, int h,
-                              long evUs, boolean evOk, long txUs, int n) {
+                              long evUs, boolean evOk, long txUs, int n, int azimuth) {
         return seq + " " + p + " " + x + " " + y + " " + w + " " + h + " "
                 + ((evOk ? evUs : 0) & WIRE_MASK) + " " + (txUs & WIRE_MASK) + " "
-                + (n & WIRE_MASK) + " " + (evOk ? 1 : 0);
+                + (n & WIRE_MASK) + " " + (evOk ? 1 : 0) + " " + azimuth;
     }
 
     /**

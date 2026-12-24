@@ -348,6 +348,7 @@ public final class DeviceTest {
         public int buttons;
         public float pressure;
         public float tilt;         /* radians, 0 when the pen has none */
+        public float orientation;  /* radians, AXIS_ORIENTATION */
         public int pointers = 1;
         public boolean touch;      /* came as a touch event, not hover/wheel/stick */
     }
@@ -504,7 +505,7 @@ public final class DeviceTest {
             b.append(", this button ").append(buttonsName(m.actionButton));
         if (m.touch && m.action != ACTION_UP && m.action != ACTION_CANCEL)
             b.append(String.format(Locale.ROOT, ", pressure %.2f", m.pressure));
-        if (m.tilt != 0f) b.append(String.format(Locale.ROOT, ", tilt %.0f°", Math.toDegrees(m.tilt)));
+        if (m.tilt != 0f) b.append(String.format(Locale.ROOT, ", tilt %.0f°", Math.toDegrees(m.tilt))).append(leaning(m));
         if (m.pointers > 1) b.append(", ").append(m.pointers).append(" pointers");
         b.append("  -> ").append(route);
         add(b.toString());
@@ -615,6 +616,12 @@ public final class DeviceTest {
 
     private static void part(List<String> parts, int n, String what) {
         if (n > 0) parts.add(n + " " + what);
+    }
+
+    /** ", leaning 135°": the direction SAI gets (PenDirection: clockwise, 0 = to the top); nothing while upright. */
+    private static String leaning(Motion m) {
+        int a = PenDirection.azimuth(m.orientation, m.tilt, -1);
+        return a < 0 ? "" : String.format(Locale.ROOT, ", leaning %.0f°", a / 10f);
     }
 
     /** The line of the moves merged so far (merging must be true). */

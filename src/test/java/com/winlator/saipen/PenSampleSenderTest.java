@@ -88,7 +88,7 @@ public class PenSampleSenderTest {
          * to ::1 never reaches a socket bound to 127.0.0.1 */
         assertTrue(PenSampleSender.DLL_ADDRESS instanceof Inet4Address);
         assertEquals("127.0.0.1", PenSampleSender.DLL_ADDRESS.getHostAddress());
-        sender.send(700, 10, 10, 1);
+        sender.send(700, 10, 10, 0, 1);
         String[] f = receiveOrNull(1000);
         assertNotNull("a listener on IPv4 127.0.0.1, like the DLL, got nothing", f);
         assertEquals("700", f[1]);
@@ -96,10 +96,10 @@ public class PenSampleSenderTest {
 
     @Test
     public void samplesArriveInOrderWithRisingSequenceNumbers() throws Exception {
-        for (int i = 0; i < 50; i++) sender.send(100 + i, i, 10, 1000 + i);
+        for (int i = 0; i < 50; i++) sender.send(100 + i, i, 10, 0, 1000 + i);
         for (int i = 0; i < 50; i++) {
             String[] f = receive();
-            assertEquals(10, f.length);
+            assertEquals(11, f.length);
             assertEquals(String.valueOf(i), f[0]);
             assertEquals(String.valueOf(100 + i), f[1]);
             assertEquals(String.valueOf(i * 8), f[2]);
@@ -113,9 +113,10 @@ public class PenSampleSenderTest {
 
     @Test
     public void hoveringStillKeepsSendingSoSaiKeepsItsBrushCursor() throws Exception {
-        sender.send(0, 300, 200, 5);
+        sender.send(0, 300, 200, 1350, 5);
         sender.setInRange(true);
         String[] first = receive();
+        assertEquals("1350", first[10]);
         assertEquals("0", first[1]);
         /* the pen hovers still: resends every ~50 ms, same place, no event time */
         for (int i = 0; i < 3; i++) {
@@ -124,13 +125,14 @@ public class PenSampleSenderTest {
             assertEquals(first[2], f[2]);
             assertEquals(first[3], f[3]);
             assertEquals("0", f[9]);
+            assertEquals("a resend must not turn the brush back", "1350", f[10]);
             assertTrue(Long.parseLong(f[0]) > Long.parseLong(first[0]));
         }
     }
 
     @Test
     public void noResendsOncePenLeaves() throws Exception {
-        sender.send(0, 300, 200, 5);
+        sender.send(0, 300, 200, 0, 5);
         sender.setInRange(true);
         receive();
         sender.setInRange(false);
@@ -143,7 +145,7 @@ public class PenSampleSenderTest {
     @Test
     public void noResendsWhileTouching() throws Exception {
         sender.setInRange(true);
-        sender.send(900, 300, 200, 5);
+        sender.send(900, 300, 200, 0, 5);
         receive();
         assertNull(receiveOrNull(300));
     }
@@ -154,7 +156,7 @@ public class PenSampleSenderTest {
          * next to the DLL's recv= in C:\wt_status.txt */
         File status = new File(tmp.getRoot(), "saipen_status.txt");
         PenSampleSender.statusFile = status;
-        for (int i = 0; i < 3; i++) sender.send(500, 10, 10, 1 + i);
+        for (int i = 0; i < 3; i++) sender.send(500, 10, 10, 0, 1 + i);
         for (int i = 0; i < 3; i++) receive();
 
         String text = "";

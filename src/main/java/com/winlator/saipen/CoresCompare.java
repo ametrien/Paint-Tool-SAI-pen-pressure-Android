@@ -77,13 +77,19 @@ public final class CoresCompare {
         return out;
     }
 
+    /** A session of 0.7.3-pretest10 to 13 with their "Freeze protection" on:
+     *  slower because of it, so it says nothing about other settings. */
+    static boolean slowedByOldSwitch(String log) {
+        return ("\n" + log).contains("\nfreeze protection: on");
+    }
+
     public static Map<SaiCores.Mode, Result> fromTexts(List<String> logs) {
         Map<SaiCores.Mode, Result> out = new EnumMap<>(SaiCores.Mode.class);
         for (SaiCores.Mode m : SaiCores.Mode.values()) out.put(m, new Result());
         for (String log : logs) {
             List<Integer> s = strokes(log);
             /* a log with no strokes past the first ones says nothing */
-            if (s.isEmpty() || HandOver.wasOn(log)) continue;
+            if (s.isEmpty() || slowedByOldSwitch(log)) continue;
             Result r = out.get(modeOf(log));
             r.sessions++;
             r.toScreen.addAll(s);

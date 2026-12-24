@@ -67,6 +67,7 @@ public final class PenSampleSender {
     private long seq = 0;
     private int lastP = -1;
     private float lastX, lastY;
+    private int lastAzimuth = 0;
     private long lastSendMs = 0;
     private boolean inRange = false;
     private long sent = 0, failed = 0;
@@ -103,13 +104,15 @@ public final class PenSampleSender {
         screenH = h;
     }
 
-    /** p: 0 hovering, 1..pmax touching. sx, sy: X screen point (y down). */
-    public void send(int p, float sx, float sy, long evUs) {
+    /** p: 0 hovering, 1..pmax touching. sx, sy: X screen point (y down).
+     *  azimuth: which way the pen leans (PenDirection). */
+    public void send(int p, float sx, float sy, int azimuth, long evUs) {
         post(() -> {
             lastP = p;
             lastX = sx;
             lastY = sy;
-            transmit(p, sx, sy, evUs, evUs > 0);
+            lastAzimuth = azimuth;
+            transmit(p, sx, sy, azimuth, evUs, evUs > 0);
         });
     }
 
@@ -160,14 +163,14 @@ public final class PenSampleSender {
         long since = nowMs() - lastSendMs;
         if (PenWire.keepAliveShouldResend(inRange, lastP, since, keepAliveMs)) {
             /* a resend is not a new pen event: no event time (evok 0) */
-            transmit(0, lastX, lastY, 0, false);
+            transmit(0, lastX, lastY, lastAzimuth, 0, false);
         }
     }
 
-    private void transmit(int p, float sx, float sy, long evUs, boolean evOk) {
+    private void transmit(int p, float sx, float sy, int azimuth, long evUs, boolean evOk) {
         int[] w = PenWire.toWire(sx, sy, screenW, screenH);
         String line = PenWire.line(seq++, p, w[0], w[1], w[2], w[3],
-                                   evUs, evOk, System.nanoTime() / 1000, 0);
+                                   evUs, evOk, System.nanoTime() / 1000, 0, azimuth);
         lastSendMs = nowMs();
         transmitRaw(line.getBytes(StandardCharsets.US_ASCII));
     }
