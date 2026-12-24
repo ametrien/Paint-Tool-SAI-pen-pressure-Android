@@ -1045,6 +1045,9 @@ final class DrawingsDialog {
         fact(facts, R.string.saipen_drawing_saved,
              DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(new Date(e.modified)), true);
         fact(facts, R.string.saipen_drawing_size, Formatter.formatShortFileSize(activity, e.size), true);
+        if (CanvasSize.known(DrawingFormats.of(e.file))) {
+            canvasSize(e.file, fact(facts, R.string.saipen_drawing_canvas, "…", true));
+        }
         fact(facts, R.string.saipen_drawing_format, "." + DrawingFormats.of(e.file), true);
         /* time on it, counted from strokes while SAI showed it (CanvasTime) */
         CanvasTime.Canvas spent = spentOf.get(DrawingDays.key(e.folder, e.file.getName()));
@@ -1542,7 +1545,24 @@ final class DrawingsDialog {
                       : activity.getString(R.string.saipen_hours_minutes_short, m / 60, m % 60);
     }
 
-    private void fact(LinearLayout into, int label, String value, boolean line) {
+    /** Reads the drawing's canvas size and puts it into `into`; "?" for a file
+     *  that can't be read. */
+    private void canvasSize(File f, TextView into) {
+        run(io, () -> {
+            String s;
+            try {
+                CanvasSize.Size c = CanvasSize.of(f);
+                s = activity.getString(R.string.saipen_drawing_canvas_px, c.width, c.height);
+            }
+            catch (IOException | RuntimeException x) {
+                s = "?";
+            }
+            String text = s;
+            activity.runOnUiThread(() -> { if (!closed) into.setText(text); });
+        });
+    }
+
+    private TextView fact(LinearLayout into, int label, String value, boolean line) {
         LinearLayout row = new LinearLayout(activity);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(dp(44));
@@ -1559,6 +1579,7 @@ final class DrawingsDialog {
             d.setBackgroundColor(0xFF3A4047);
             into.addView(d, new LinearLayout.LayoutParams(-1, 1));
         }
+        return v;
     }
 
     /* ---- Share: the .sai2 itself, or SAI's preview as a JPEG ---- */

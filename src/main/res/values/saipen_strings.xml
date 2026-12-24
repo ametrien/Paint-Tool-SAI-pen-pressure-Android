@@ -418,7 +418,9 @@
     <string name="saipen_date_range">%1$s to %2$s</string>
     <string name="saipen_drawing_folder">Folder</string>
     <string name="saipen_drawing_saved">Saved</string>
-    <string name="saipen_drawing_size">Size</string>
+    <string name="saipen_drawing_size">File size</string>
+    <string name="saipen_drawing_canvas">Canvas size</string>
+    <string name="saipen_drawing_canvas_px">%1$d × %2$d px</string>
     <string name="saipen_drawing_timelapse">Timelapse</string>
     <string name="saipen_drawing_timelapse_hint">Hover the pen over it to play it here.</string>
     <!-- by hand: timelapses linked or unlinked, things whose drawing file is gone (DrawingLinks) -->
@@ -652,6 +654,7 @@
     <string-array name="saipen_whats_new">
         <item>Pen tilt: bristle and scatter brushes that are set to Pen Direction in SAI now turn with your pen. It is on at first; the switch is under Pen on this screen.</item>
         <item>The .psd files SAI saves now have a preview in Drawings.</item>
+        <item>The page of a drawing in Drawings now shows its canvas size.</item>
         <item>If SAI stops answering and Pen notices it, Pen offers Close SAI. SAI keeps its own copy of the drawing: start it again and open the Aborted Works.</item>
         <item>Report a problem now carries the errors SAI wrote down too, and what went on inside SAI if it froze. To read SAI\'s errors: Help, SAI\'s own error log.</item>
         <item>A likely cause of SAI freezing now and then is fixed.</item>

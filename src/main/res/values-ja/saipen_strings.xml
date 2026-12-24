@@ -396,7 +396,9 @@
     <string name="saipen_date_range">%1$s～%2$s</string>
     <string name="saipen_drawing_folder">フォルダ</string>
     <string name="saipen_drawing_saved">保存日時</string>
-    <string name="saipen_drawing_size">サイズ</string>
+    <string name="saipen_drawing_size">ファイルサイズ</string>
+    <string name="saipen_drawing_canvas">キャンバスサイズ</string>
+    <string name="saipen_drawing_canvas_px">%1$d × %2$d px</string>
     <string name="saipen_drawing_timelapse">タイムラプス</string>
     <string name="saipen_drawing_timelapse_hint">ペンを上に浮かせると、ここで再生します。</string>
     <!-- 手動で：タイムラプスのリンク／リンク解除、絵のファイルがなくなったもの (DrawingLinks) -->
@@ -618,6 +620,7 @@
     <string-array name="saipen_whats_new">
         <item>ペンの傾き：SAI で「ペンの方向」に設定した筆や散布のブラシが、ペンに合わせて回るようになりました。最初からオンです。スイッチはこの画面の「ペン」にあります。</item>
         <item>SAI で保存した .psd も、「絵」にプレビューが表示されるようになりました。</item>
+        <item>「絵」で絵を開くと、キャンバスサイズも表示されるようになりました。</item>
         <item>SAI が応答しなくなったことに Pen が気づくと、「SAI を閉じる」を表示します。SAI は絵の控えを残しているので、起動し直して Aborted Works を開いてください。</item>
         <item>「問題を報告」に、SAI 自身が記録したエラーと、SAI が止まったときの内部の様子も入るようになりました。SAI のエラーはヘルプの「SAI のエラーログ」で読めます。</item>
         <item>SAI がときどきフリーズする原因と思われる問題を修正しました。</item>

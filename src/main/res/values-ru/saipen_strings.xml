@@ -406,7 +406,9 @@
     <string name="saipen_date_range">с %1$s по %2$s</string>
     <string name="saipen_drawing_folder">Папка</string>
     <string name="saipen_drawing_saved">Сохранён</string>
-    <string name="saipen_drawing_size">Размер</string>
+    <string name="saipen_drawing_size">Размер файла</string>
+    <string name="saipen_drawing_canvas">Размер холста</string>
+    <string name="saipen_drawing_canvas_px">%1$d × %2$d пикс.</string>
     <string name="saipen_drawing_timelapse">Таймлапс</string>
     <string name="saipen_drawing_timelapse_hint">Наведите перо, чтобы он заиграл прямо здесь.</string>
     <!-- вручную: таймлапсы привязаны или отвязаны, записи без файла рисунка (DrawingLinks) -->
@@ -564,6 +566,7 @@
     <string-array name="saipen_whats_new">
         <item>Наклон пера: щетинные кисти и кисти с рассеиванием, для которых в SAI выбрано Pen Direction, теперь поворачиваются вместе с пером. Включено сразу, переключатель на этом экране под кнопкой «Перо».</item>
         <item>У файлов .psd, сохранённых в SAI, теперь есть превью в «Рисунках».</item>
+        <item>На странице рисунка в «Рисунках» теперь виден размер холста.</item>
         <item>Если SAI перестал отвечать и Pen это заметил, Pen предложит «Закрыть SAI». SAI хранит свою копию рисунка: запустите его снова и откройте Aborted Works.</item>
         <item>В «Сообщить о проблеме» теперь попадают и ошибки, которые записал сам SAI, а если SAI завис, то и что в нём происходило. Посмотреть ошибки SAI: Помощь, «Журнал ошибок SAI».</item>
         <item>Исправлена вероятная причина, по которой SAI иногда зависал.</item>

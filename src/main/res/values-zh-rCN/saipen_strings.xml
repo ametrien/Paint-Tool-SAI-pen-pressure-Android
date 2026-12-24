@@ -396,7 +396,9 @@
     <string name="saipen_date_range">%1$s 至 %2$s</string>
     <string name="saipen_drawing_folder">文件夹</string>
     <string name="saipen_drawing_saved">保存时间</string>
-    <string name="saipen_drawing_size">大小</string>
+    <string name="saipen_drawing_size">文件大小</string>
+    <string name="saipen_drawing_canvas">画布尺寸</string>
+    <string name="saipen_drawing_canvas_px">%1$d × %2$d 像素</string>
     <string name="saipen_drawing_timelapse">延时视频</string>
     <string name="saipen_drawing_timelapse_hint">把笔悬停在上面，即可在这里播放。</string>
     <!-- by hand: timelapses linked or unlinked, things whose drawing file is gone (DrawingLinks) -->
@@ -618,6 +620,7 @@
     <string-array name="saipen_whats_new">
         <item>笔的倾斜：在 SAI 里设为 Pen Direction 的鬃毛笔刷和散布笔刷现在会跟着笔转动。默认开启，开关在此界面的「笔」里。</item>
         <item>SAI 保存的 .psd 文件现在在作品列表中有预览图了。</item>
+        <item>在作品列表中打开一幅作品，现在会显示画布尺寸。</item>
         <item>当 SAI 停止响应并被 Pen 发现时，Pen 会提供「关闭 SAI」。SAI 会保留画作的副本：重新启动后打开 Aborted Works 即可。</item>
         <item>「报告问题」现在也包含 SAI 自己记录的错误，以及 SAI 卡住时内部的情况。SAI 的错误可在「帮助」的「SAI 自己的错误日志」中查看。</item>
         <item>修复了可能导致 SAI 时不时卡死的一个问题。</item>
