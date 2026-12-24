@@ -58,10 +58,11 @@
     <string name="saipen_sharpness_fit">SAI\'s screen sharpness. Higher is sharper, but slower. SAI\'s buttons stay about the same size.</string>
     <!-- how big SAI's buttons and text are (SaiSize) -->
     <string name="saipen_size_title">Size of SAI\'s buttons and text</string>
+    <string name="saipen_size_short">SAI\'s size</string>
     <string name="saipen_size_fit">Fits this screen (%1$d%%)</string>
     <string name="saipen_size_unset">As set in SAI</string>
-    <string name="saipen_size_next">SAI\'s buttons and text change the next time SAI starts.</string>
-    <string name="saipen_size_what">How big SAI\'s buttons, text and panels are. A change shows the next time SAI starts.\n\n\u201cFits this screen\u201d goes by the size of your screen and its sharpness.\n\nNothing changed? Then a size was picked in SAI itself, and SAI keeps that one. In SAI, set Window > Scaling of User Interface to Auto once.\n\nThe list shows the sizes your SAI has. Newer versions have bigger ones.</string>
+    <string name="saipen_size_next">The new size shows the next time SAI starts.\n\nIf SAI stays the same size, a size was picked in SAI itself, and SAI keeps that one. In SAI, set Window > Scaling of User Interface to Auto once. After that, SAI follows this setting.</string>
+    <string name="saipen_size_what">How big SAI\'s buttons, text and panels are. A change shows the next time SAI starts.\n\nSAI has this setting itself: Window > Scaling of User Interface. When it is on Auto, SAI asks how big it should be, and Pen answers with the size you pick here. A new SAI is on Auto.\n\nNothing changed? Then a fixed size is picked in SAI, and that one wins. Set it to Auto once. After that, SAI follows Pen each time it starts.\n\n\u201cFits this screen\u201d goes by the size of your screen and its sharpness. The list shows the sizes your SAI has. Newer versions have bigger ones.</string>
     <string name="saipen_tip_keyboard">Tip: a short tap with three fingers opens the keyboard, and another one closes it.</string>
     <string name="saipen_tip_keys">Tip: hold three fingers still for a moment to show or hide the on-screen keys.</string>
     <string name="saipen_tip_keyboard_any">Tip: to open the keyboard, and to close it again: %1$s.</string>
@@ -357,7 +358,7 @@
     <string name="saipen_cheat_licence">Without a licence, SAI runs but does not save. The SAI licence is bought on SYSTEMAX\'s official website: &lt;a href="https://www.systemax.jp/en/sai/"&gt;systemax.jp/en/sai&lt;/a&gt;.</string>
     <string name="saipen_cheat_menu_closes">\"Pen: licence and settings\" in the four-finger menu closes SAI: save your drawing first.</string>
     <string name="saipen_cheat_exit">SAI keeps your brush settings only when it is closed properly, with File > Exit.</string>
-    <string name="saipen_cheat_scaling">Everything too small or too big? On this screen: Speed, Size of SAI\'s buttons and text. Or in SAI: Window > Scaling of User Interface.</string>
+    <string name="saipen_cheat_scaling">Everything too small or too big? Under Start SAI, tap SAI\'s size. Or in SAI: Window > Scaling of User Interface.</string>
     <string name="saipen_cheat_speed">So that SAI doesn\'t lag</string>
     <string name="saipen_cheat_speed_ram">This device has %1$d GB of memory, so closing other apps matters even more.</string>
     <string name="saipen_cheat_speed_why">SAI is made for PCs. Here its code is translated while it runs, so it needs a lot of memory and a fast processor, most of all on a device that isn\'t one of the most powerful (under 8 GB of memory, a slower processor).</string>
@@ -660,7 +661,7 @@
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
         <item>Pen tilt: bristle and scatter brushes that are set to Pen Direction in SAI now turn with your pen. It is on at first; the switch is under Pen on this screen.</item>
-        <item>The size of SAI\'s buttons and text can now be set in Pen: Speed, Size of SAI\'s buttons and text. New installs start with a size that fits the screen. Yours stays as it is until you pick one.</item>
+        <item>The size of SAI\'s buttons and text can now be set in Pen: SAI\'s size, under Start SAI. New installs start at 150%. Yours stays as it is until you pick one.</item>
         <item>The .psd files SAI saves now have a preview in Drawings.</item>
         <item>The page of a drawing in Drawings now shows its canvas size.</item>
         <item>If SAI stops answering and Pen notices it, Pen offers Close SAI. SAI keeps its own copy of the drawing: start it again and open the Aborted Works.</item>

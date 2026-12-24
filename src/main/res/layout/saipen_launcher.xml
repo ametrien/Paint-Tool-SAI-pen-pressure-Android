@@ -184,6 +184,40 @@
                         android:src="@drawable/ic_saipen_portrait" />
                 </LinearLayout>
 
+                <!-- how big SAI's buttons and text are (SaiSize): a tap opens the
+                     list. Beside Start since 2026-12-24 (the owner), it was
+                     under Speed. Shown with Start -->
+                <LinearLayout
+                    android:id="@+id/SaiPenSizeBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/saipen_turn_track"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <LinearLayout
+                        android:id="@+id/SaiPenSizeRow"
+                        style="@style/SaiPenActionRow"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="10dp">
+                        <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_size_short" />
+                        <TextView android:id="@+id/SaiPenSizeValue" style="@style/SaiPenRowValue" android:layout_marginStart="8dp" />
+                        <!-- (i) in place of the arrow: beside the drawings the row is only 260dp wide -->
+                        <ImageView
+                            android:id="@+id/SaiPenSizeInfo"
+                            android:layout_width="36dp"
+                            android:layout_height="36dp"
+                            android:layout_marginStart="4dp"
+                            android:padding="6dp"
+                            android:background="@drawable/saipen_row"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:contentDescription="@string/saipen_size_title"
+                            android:src="@drawable/ic_saipen_info" />
+                    </LinearLayout>
+                </LinearLayout>
+
                 <!-- SAI right away next time: it belongs to Start, so it sits
                      under it (shown with Start, SaiLauncherActivity.showSai) -->
                 <Switch
@@ -1638,27 +1672,6 @@
                                 <TextView
                                     android:id="@+id/SaiPenProcessorsWhat"
                                     style="@style/SaiPenNote" />
-                            </LinearLayout>
-
-                        </LinearLayout>
-                        <LinearLayout style="@style/SaiPenCard">
-
-                            <!-- how big SAI's buttons and text are (SaiSize): a tap opens the list -->
-                            <LinearLayout android:id="@+id/SaiPenSizeRow" style="@style/SaiPenActionRow">
-                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_size_title" />
-                                <TextView android:id="@+id/SaiPenSizeValue" style="@style/SaiPenRowValue" android:layout_marginStart="12dp" />
-                                <ImageView
-                                    android:id="@+id/SaiPenSizeInfo"
-                                    android:layout_width="36dp"
-                                    android:layout_height="36dp"
-                                    android:layout_marginStart="6dp"
-                                    android:padding="6dp"
-                                    android:background="@drawable/saipen_row"
-                                    android:clickable="true"
-                                    android:focusable="true"
-                                    android:contentDescription="@string/saipen_size_title"
-                                    android:src="@drawable/ic_saipen_info" />
-                                <TextView style="@style/SaiPenArrow" />
                             </LinearLayout>
 
                         </LinearLayout>

@@ -42,7 +42,7 @@ public final class SaiSize {
     public static final String PREF = "saipen_sai_size";
     /** What SAI starts with, in percent: from the launcher to SaiPenSetup. */
     static final String PREF_START = "saipen_sai_size_start";
-    /** What suits this screen (suggested): a new install's. */
+    /** What suits this screen (suggested). */
     public static final int FIT = -1;
     /** Never chosen, on an install older than this setting: nothing is
      *  written, SAI stays as big as it was. */

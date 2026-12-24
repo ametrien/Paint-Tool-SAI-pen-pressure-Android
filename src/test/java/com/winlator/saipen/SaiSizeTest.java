@@ -116,8 +116,9 @@ public class SaiSizeTest {
     }
 
     @Test
-    public void aNewInstallFitsTheScreen() {
-        assertEquals(SaiSize.FIT, FirstRun.SAI_SIZE);
+    public void aNewInstallStartsAt150() {
+        assertEquals(150, SaiSize.resolve(FirstRun.SAI_SIZE, 200, ALPHA));
+        assertEquals(150, SaiSize.resolve(FirstRun.SAI_SIZE, 100, PREVIEW));
         assertTrue(SaiSize.FIT != SaiSize.UNSET);
     }
 

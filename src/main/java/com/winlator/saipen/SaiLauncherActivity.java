@@ -1557,7 +1557,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
                     // a new container: this device's own System ID (DeviceSerial)
                     DeviceSerial.writeIfMissing(this);
                     SharedPreferences.Editor e = prefs.edit().putLong(PREF_OWN_ID_SINCE, System.currentTimeMillis());
-                    // a new install: SAI in a size that suits the screen, from its first start (SaiSize)
+                    // a new install: SAI bigger than its own 100%, from its first start (SaiSize)
                     if (!prefs.contains(SaiSize.PREF)) e.putInt(SaiSize.PREF, FirstRun.SAI_SIZE);
                     e.apply();
                     showSaiSize.run();
@@ -2309,7 +2309,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
     }
 
-    /** "Size of SAI's buttons and text" (SaiSize): what suits this screen, or
+    /** "SAI's size", under Start SAI (SaiSize): what suits this screen, or
      *  any size the SAI in use has. Saved here, put into Wine at Start SAI. */
     private void setUpSaiSize() {
         TextView value = findViewById(R.id.SaiPenSizeValue);
@@ -2333,11 +2333,18 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 labels[i + 1] = sizes[i] + "%";
                 if (stored != SaiSize.FIT && sizes[i] == now) checked = i + 1;
             }
-            pickOne(R.string.saipen_size_title, labels, checked, i -> {
-                prefs.edit().putInt(SaiSize.PREF, i == 0 ? SaiSize.FIT : sizes[i - 1]).apply();
-                showSaiSize.run();
-                Toast.makeText(this, R.string.saipen_size_next, Toast.LENGTH_LONG).show();
-            });
+            new AlertDialog.Builder(this, DIALOG_THEME)
+                .setTitle(R.string.saipen_size_title)
+                .setSingleChoiceItems(labels, checked, (d, i) -> {
+                    d.dismiss();
+                    prefs.edit().putInt(SaiSize.PREF, i == 0 ? SaiSize.FIT : sizes[i - 1]).apply();
+                    showSaiSize.run();
+                    /* a window, not a short message: with a size picked in SAI itself
+                       nothing changes, and Pen can't see that (the owner ran into it, 2026-12-24) */
+                    rowInfo(R.string.saipen_size_title, R.string.saipen_size_next);
+                })
+                .setNegativeButton(android.R.string.cancel, null)
+                .show();
         });
     }
 
@@ -2529,6 +2536,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         btnStart.setVisibility(saiDir != null ? View.VISIBLE : View.GONE);
         findViewById(R.id.SaiPenAutostart).setVisibility(saiDir != null && !is32 ? View.VISIBLE : View.GONE);
         findViewById(R.id.SaiPenTurnBox).setVisibility(saiDir != null && !is32 ? View.VISIBLE : View.GONE);
+        findViewById(R.id.SaiPenSizeBox).setVisibility(saiDir != null && !is32 ? View.VISIBLE : View.GONE);
         btnStart.setText(is32 ? getString(R.string.saipen_change_sai) : startLabel());
         btnUnzip.setVisibility(zip != null ? View.VISIBLE : View.GONE);
         btnSite.setVisibility(saiDir == null && zip == null ? View.VISIBLE : View.GONE);
@@ -4201,6 +4209,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         btnStart.setVisibility(View.GONE);
         findViewById(R.id.SaiPenAutostart).setVisibility(View.GONE);
         findViewById(R.id.SaiPenTurnBox).setVisibility(View.GONE);
+        findViewById(R.id.SaiPenSizeBox).setVisibility(View.GONE);
         btnUnzip.setVisibility(View.GONE);
         btnSite.setVisibility(View.GONE);
         btnSearch.setEnabled(false);

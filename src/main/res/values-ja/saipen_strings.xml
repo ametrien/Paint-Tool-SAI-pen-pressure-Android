@@ -56,10 +56,11 @@
     <string name="saipen_sharpness_fit">SAI の画面の精細さ。高いほど鮮明ですが、遅くなります。SAI のボタンの大きさはほとんど変わりません。</string>
     <!-- how big SAI's buttons and text are (SaiSize) -->
     <string name="saipen_size_title">SAI のボタンと文字の大きさ</string>
+    <string name="saipen_size_short">SAI の大きさ</string>
     <string name="saipen_size_fit">この画面に合わせる（%1$d%%）</string>
     <string name="saipen_size_unset">SAI の設定のまま</string>
-    <string name="saipen_size_next">SAI のボタンと文字の大きさは、次に SAI を起動したときに変わります。</string>
-    <string name="saipen_size_what">SAI のボタン、文字、パネルの大きさです。変更は次に SAI を起動したときに反映されます。\n\n「この画面に合わせる」は、画面の大きさと精細さから決まります。\n\n変わらないときは、SAI の中で大きさが選ばれていて、SAI はそれを使い続けています。SAI で Window > Scaling of User Interface（日本語の SAI では「ウィンドウ > 操作パネルの部品のサイズ」）を一度 Auto（自動）にしてください。\n\n一覧には、お使いの SAI にある大きさが表示されます。新しい SAI にはもっと大きいものもあります。</string>
+    <string name="saipen_size_next">新しい大きさは、次に SAI を起動したときに反映されます。\n\n変わらないときは、SAI の中で大きさが選ばれていて、SAI はそれを使い続けています。SAI で Window > Scaling of User Interface（日本語の SAI では「ウィンドウ > 操作パネルの部品のサイズ」）を一度 Auto（自動）にしてください。その後は、この設定のとおりになります。</string>
+    <string name="saipen_size_what">SAI のボタン、文字、パネルの大きさです。変更は次に SAI を起動したときに反映されます。\n\n同じ設定が SAI にもあります：Window > Scaling of User Interface（日本語の SAI では「ウィンドウ > 操作パネルの部品のサイズ」）。Auto（自動）のとき、SAI は起動時に大きさを問い合わせ、Pen がここで選んだ大きさを答えます。新しい SAI は Auto になっています。\n\n変わらないときは、SAI の中で大きさが選ばれていて、そちらが優先されています。一度 Auto にしてください。その後は、起動するたびに Pen の設定のとおりになります。\n\n「この画面に合わせる」は、画面の大きさと精細さから決まります。一覧には、お使いの SAI にある大きさが表示されます。新しい SAI にはもっと大きいものもあります。</string>
     <string name="saipen_tip_keyboard">ヒント：3本指で短くタップするとキーボードが開き、もう一度で閉じます。</string>
     <string name="saipen_tip_keys">ヒント：3本指を少しのあいだ動かさずに置くと、画面上のキーを表示／非表示にできます。</string>
     <string name="saipen_tip_keyboard_any">ヒント：キーボードを開く・閉じるには：%1$s。</string>
@@ -341,7 +342,7 @@
     <string name="saipen_cheat_licence">ライセンスがなくても SAI は動きますが、保存はできません。SAI のライセンスは SYSTEMAX の公式サイトで購入できます：&lt;a href="https://www.systemax.jp/ja/sai/"&gt;systemax.jp/ja/sai&lt;/a&gt;。</string>
     <string name="saipen_cheat_menu_closes">4本指メニューの「Pen：ライセンスと設定」は SAI を閉じます。先に絵を保存してください。</string>
     <string name="saipen_cheat_exit">SAI がブラシの設定を保存するのは、File > Exit で正しく閉じたときだけです。</string>
-    <string name="saipen_cheat_scaling">全体が小さすぎる・大きすぎる？ この画面の「速度」にある「SAI のボタンと文字の大きさ」で変えられます。SAI の中なら：Window > Scaling of User Interface。</string>
+    <string name="saipen_cheat_scaling">全体が小さすぎる・大きすぎる？「SAI を起動」の下の「SAI の大きさ」で変えられます。SAI の中なら：Window > Scaling of User Interface。</string>
     <string name="saipen_cheat_speed">SAI を重くしないために</string>
     <string name="saipen_cheat_speed_ram">このデバイスのメモリは %1$d GB なので、他のアプリを閉じることがなおさら大切です。</string>
     <string name="saipen_cheat_speed_why">SAI は PC 用のソフトです。ここでは動かしながらコードを変換しているので、多くのメモリと速いプロセッサが必要です。特に最高性能ではないデバイス（メモリ 8 GB 未満、遅めのプロセッサ）ではそうです。</string>
@@ -626,7 +627,7 @@
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「Pen について」。</string>
     <string-array name="saipen_whats_new">
         <item>ペンの傾き：SAI で「ペンの方向」に設定した筆や散布のブラシが、ペンに合わせて回るようになりました。最初からオンです。スイッチはこの画面の「ペン」にあります。</item>
-        <item>SAI のボタンと文字の大きさを Pen で選べるようになりました：「速度」の「SAI のボタンと文字の大きさ」。新しくインストールした場合は、最初から画面に合った大きさになります。すでにお使いの場合は、ご自分で選ぶまで変わりません。</item>
+        <item>SAI のボタンと文字の大きさを Pen で選べるようになりました：「SAI を起動」の下の「SAI の大きさ」。新しくインストールした場合は 150% で始まります。すでにお使いの場合は、ご自分で選ぶまで変わりません。</item>
         <item>SAI で保存した .psd も、「絵」にプレビューが表示されるようになりました。</item>
         <item>「絵」で絵を開くと、キャンバスサイズも表示されるようになりました。</item>
         <item>SAI が応答しなくなったことに Pen が気づくと、「SAI を閉じる」を表示します。SAI は絵の控えを残しているので、起動し直して Aborted Works を開いてください。</item>
