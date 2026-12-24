@@ -13,7 +13,7 @@
     <string name="saipen_container_failed">Wine を準備できませんでした。</string>
     <string name="saipen_unzipping">SAI を展開しています</string>
     <string name="saipen_unzip_failed">アーカイブを展開できませんでした。</string>
-    <string name="saipen_start">SAI を起動</string>
+    <string name="saipen_start">SAI2 を起動</string>
     <string name="saipen_unzip">SAI を展開</string>
     <string name="saipen_site">SAI のサイトを開く</string>
     <string name="saipen_choose">SAI のあるフォルダを選ぶ</string>
@@ -50,15 +50,15 @@
     <string name="saipen_licence_q_later">あとで</string>
     <string name="saipen_own_id_title">このデバイスのシステムID</string>
     <string name="saipen_own_id_text">このデバイスの SAI には独自のシステムID があるため、別のパソコンやデバイス用に作ったライセンス証明書はここでは使えません。SAI を買い直す必要はありません：\n\n1. SAI を起動して Other → System ID を開きます。\n2. SYSTEMAX のサイトでライセンス番号、パスワード、そのシステムID を入力し、証明書（sai….slc）をダウンロードします。\n3. 「ダウンロード」に置いたままにしてください。次回の起動時に Pen が自動で SAI にコピーします。読むのはそのファイルだけで、どこにも送信しません。\n\n同じデバイスに Pen を入れ直した場合は、システムID は変わりません。「ファイルを選ぶ」で以前の証明書を選んでください。</string>
-    <string name="saipen_own_id_start">SAI を起動</string>
+    <string name="saipen_own_id_start">SAI2 を起動</string>
     <string name="saipen_sharpness">SAI の画面の精細さ。高いほど鮮明ですが、遅くなりボタンも小さくなります。</string>
     <string name="saipen_sharpness_native">%1$d（ディスプレイ本来の値）</string>
     <string name="saipen_sharpness_fit">SAI の画面の精細さ。高いほど鮮明ですが、遅くなります。SAI のボタンの大きさはほとんど変わりません。</string>
     <!-- how big SAI's buttons and text are (SaiSize) -->
     <string name="saipen_size_title">SAI のボタンと文字の大きさ</string>
-    <string name="saipen_size_short">SAI の大きさ</string>
+    <string name="saipen_size_short">SAI2 の UI サイズ</string>
     <string name="saipen_size_fit">この画面に合わせる（%1$d%%）</string>
-    <string name="saipen_size_unset">SAI の設定のまま</string>
+    <string name="saipen_size_unset">SAI の設定</string>
     <string name="saipen_size_next">新しい大きさは、次に SAI を起動したときに反映されます。\n\n変わらないときは、SAI の中で大きさが選ばれていて、SAI はそれを使い続けています。SAI で Window > Scaling of User Interface（日本語の SAI では「ウィンドウ > 操作パネルの部品のサイズ」）を一度 Auto（自動）にしてください。その後は、この設定のとおりになります。</string>
     <string name="saipen_size_what">SAI のボタン、文字、パネルの大きさです。変更は次に SAI を起動したときに反映されます。\n\n同じ設定が SAI にもあります：Window > Scaling of User Interface（日本語の SAI では「ウィンドウ > 操作パネルの部品のサイズ」）。Auto（自動）のとき、SAI は起動時に大きさを問い合わせ、Pen がここで選んだ大きさを答えます。新しい SAI は Auto になっています。\n\n変わらないときは、SAI の中で大きさが選ばれていて、そちらが優先されています。一度 Auto にしてください。その後は、起動するたびに Pen の設定のとおりになります。\n\n「この画面に合わせる」は、画面の大きさと精細さから決まります。一覧には、お使いの SAI にある大きさが表示されます。新しい SAI にはもっと大きいものもあります。</string>
     <string name="saipen_tip_keyboard">ヒント：3本指で短くタップするとキーボードが開き、もう一度で閉じます。</string>
@@ -273,7 +273,7 @@
     <string name="saipen_timelapse_note">フレームの保存にはデバイスの処理能力を少し使うので、録画中は描画が少し遅くなることがあります。特に「ストロークごと」のときです。</string>
     <string name="saipen_version">Pen %1$s</string>
     <string name="saipen_find_on_device">デバイス内の SAI を探す</string>
-    <string name="saipen_change_sai">SAI を変更…</string>
+    <string name="saipen_change_sai">SAI2 を変更…</string>
     <string name="saipen_pick_title">どの SAI を使いますか？</string>
     <string name="saipen_pick_folder">自分でフォルダを選ぶ…</string>
     <string name="saipen_only_one">デバイス内に他の SAI は見つかりませんでした。新しいものをダウンロードした場合は、先に（フォルダごと）展開するか、自分でそのフォルダを選んでください。</string>
@@ -342,7 +342,7 @@
     <string name="saipen_cheat_licence">ライセンスがなくても SAI は動きますが、保存はできません。SAI のライセンスは SYSTEMAX の公式サイトで購入できます：&lt;a href="https://www.systemax.jp/ja/sai/"&gt;systemax.jp/ja/sai&lt;/a&gt;。</string>
     <string name="saipen_cheat_menu_closes">4本指メニューの「Pen：ライセンスと設定」は SAI を閉じます。先に絵を保存してください。</string>
     <string name="saipen_cheat_exit">SAI がブラシの設定を保存するのは、File > Exit で正しく閉じたときだけです。</string>
-    <string name="saipen_cheat_scaling">全体が小さすぎる・大きすぎる？「SAI を起動」の下の「SAI の大きさ」で変えられます。SAI の中なら：Window > Scaling of User Interface。</string>
+    <string name="saipen_cheat_scaling">全体が小さすぎる・大きすぎる？「SAI2 を起動」の下の「SAI2 の UI サイズ」で変えられます。SAI の中なら：Window > Scaling of User Interface。</string>
     <string name="saipen_cheat_speed">SAI を重くしないために</string>
     <string name="saipen_cheat_speed_ram">このデバイスのメモリは %1$d GB なので、他のアプリを閉じることがなおさら大切です。</string>
     <string name="saipen_cheat_speed_why">SAI は PC 用のソフトです。ここでは動かしながらコードを変換しているので、多くのメモリと速いプロセッサが必要です。特に最高性能ではないデバイス（メモリ 8 GB 未満、遅めのプロセッサ）ではそうです。</string>
@@ -627,7 +627,7 @@
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「Pen について」。</string>
     <string-array name="saipen_whats_new">
         <item>ペンの傾き：SAI で「ペンの方向」に設定した筆や散布のブラシが、ペンに合わせて回るようになりました。最初からオンです。スイッチはこの画面の「ペン」にあります。</item>
-        <item>SAI のボタンと文字の大きさを Pen で選べるようになりました：「SAI を起動」の下の「SAI の大きさ」。新しくインストールした場合は 150% で始まります。すでにお使いの場合、今の大きさは変わりません。Pen から変えるには、SAI で Window > Scaling of User Interface（日本語の SAI では「ウィンドウ > 操作パネルの部品のサイズ」）を一度 Auto（自動）にしてから、Pen で大きさを選んでください。</item>
+        <item>SAI のボタンと文字の大きさを Pen で選べるようになりました：「SAI2 を起動」の下の「SAI2 の UI サイズ」。新しくインストールした場合は 150% で始まります。すでにお使いの場合、今の大きさは変わりません。Pen から変えるには、SAI で Window > Scaling of User Interface（日本語の SAI では「ウィンドウ > 操作パネルの部品のサイズ」）を一度 Auto（自動）にしてから、Pen で大きさを選んでください。</item>
         <item>SAI で保存した .psd も、「絵」にプレビューが表示されるようになりました。</item>
         <item>「絵」で絵を開くと、キャンバスサイズも表示されるようになりました。</item>
         <item>SAI が応答しなくなったことに Pen が気づくと、「SAI を閉じる」を表示します。SAI は絵の控えを残しているので、起動し直して Aborted Works を開いてください。</item>
@@ -637,7 +637,7 @@
         <item>画面上のキーの隣の Ref：SAI の上に参考画像のウィンドウ。絵の横に参考画像を表示（貼り付け、ほかのアプリからドロップ、または Documents/SAI Drawings/References に保存）。ぼかし、白黒、明暗、反転、透かしも使えます。</item>
         <item>参考画像ウィンドウの 3D：ポーズを付けられる人体と、用意されたポーズや手。この画面の新しい「3Dポーズ」ボタンでポーズを作って保存できます。自分の .glb モデルも追加できます。</item>
         <item>フォント：自分の .ttf フォントを SAI のテキストツールで使えます。新しい「フォント」ボタンで追加して、SAI を起動し直してください。</item>
-        <item>縦向きの SAI：「SAI を変更」の下で横向きか縦向きのタブレットを選びます。SAI の起動中は、4 本指で長押し、Windows タブ、「SAI を縦向きにする」。先に保存を確認されます。</item>
+        <item>縦向きの SAI：「SAI2 を変更」の下で横向きか縦向きのタブレットを選びます。SAI の起動中は、4 本指で長押し、Windows タブ、「SAI を縦向きにする」。先に保存を確認されます。</item>
         <item>ヘルプ：「問題を報告」で何が起きたかを選べます。ペン、キーボード、コントローラーの場合は先に短いチェックをします。</item>
         <item>ペンとマウスの両方として届くペン（一部の描画用パッドや USB のペンタブレット）は SAI で何もできませんでした。Pen が気づいて、直し方を提案します。</item>
         <item>修正：ペンの消しゴム側のジェスチャー設定が効くようになりました。ウィンドウの後ろに隠れた SAI の質問が前に出ます。起動後の SAI がアクティブになり、タップを無視しにくくなりました。</item>
@@ -773,7 +773,7 @@
     <string name="saipen_problem_crash">SAI が落ちる・閉じる</string>
     <string name="saipen_problem_crash_sub">SAI や Pen が勝手に閉じる、またはエラーが出る</string>
     <string name="saipen_problem_wont_start">SAI が起動しない</string>
-    <string name="saipen_problem_wont_start_sub">「SAI を起動」で何も起きない、黒い画面のまま、または起動中に止まる</string>
+    <string name="saipen_problem_wont_start_sub">「SAI2 を起動」で何も起きない、黒い画面のまま、または起動中に止まる</string>
     <string name="saipen_problem_slow">遅い・ラグがある</string>
     <string name="saipen_problem_slow_sub">線が遅れて出る、ズームやキャンバスの移動が重い</string>
     <string name="saipen_problem_other">その他</string>

@@ -761,7 +761,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         r.heading("Pen's settings");
         int h = screenHeight();
         r.item("Screen sharpness", h + (h == SaiLocator.defaultScreenHeight(shortSide()) ? " (default)" : ""));
-        r.item("SAI's size", saiSizeNote(saiSizes));
+        r.item("SAI2's UI size", saiSizeNote(saiSizes));
         r.item("Screen drawing", FrontBuffer.readMode(getFilesDir()).name().toLowerCase(root).replace('_', ' '));
         r.item("Fast processor cores", SaiCores.readMode(getFilesDir()).name().toLowerCase(root));
         int stored = prefs.getInt(SaiProcessors.PREF, SaiProcessors.AUTO), seen = saiProcessors();

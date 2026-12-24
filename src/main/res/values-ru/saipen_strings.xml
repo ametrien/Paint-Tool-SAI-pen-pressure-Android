@@ -13,7 +13,7 @@
     <string name="saipen_container_failed">Не получилось подготовить Wine.</string>
     <string name="saipen_unzipping">Распаковываю SAI</string>
     <string name="saipen_unzip_failed">Не получилось распаковать архив.</string>
-    <string name="saipen_start">Запустить SAI</string>
+    <string name="saipen_start">Запустить SAI2</string>
     <string name="saipen_unzip">Распаковать SAI</string>
     <string name="saipen_site">Открыть сайт SAI</string>
     <string name="saipen_choose">Выбрать папку с SAI</string>
@@ -54,15 +54,15 @@
     <string name="saipen_licence_q_later">Позже</string>
     <string name="saipen_own_id_title">System ID этого устройства</string>
     <string name="saipen_own_id_text">У SAI на этом устройстве свой System ID, поэтому сертификат лицензии для другого компьютера или устройства здесь не подойдёт. Покупать SAI заново не нужно:\n\n1. Запусти SAI и открой Other, System ID.\n2. На сайте SYSTEMAX введи номер лицензии, пароль и этот System ID и скачай сертификат (sai….slc).\n3. Оставь его в «Загрузках»: при следующем запуске Pen сам скопирует его в SAI. Он читает только этот файл и никуда ничего не отправляет.\n\nPen переустановлен на этом же устройстве? System ID остаётся прежним: выбери прежний сертификат кнопкой «Выбрать файл».</string>
-    <string name="saipen_own_id_start">Запустить SAI</string>
+    <string name="saipen_own_id_start">Запустить SAI2</string>
     <string name="saipen_sharpness">Чёткость экрана SAI. Выше: чётче, но медленнее и с кнопками помельче.</string>
     <string name="saipen_sharpness_native">%1$d, как у экрана</string>
     <string name="saipen_sharpness_fit">Чёткость экрана SAI. Выше: чётче, но медленнее. Кнопки SAI остаются почти того же размера.</string>
     <!-- how big SAI's buttons and text are (SaiSize) -->
     <string name="saipen_size_title">Размер кнопок и текста SAI</string>
-    <string name="saipen_size_short">Размер SAI</string>
+    <string name="saipen_size_short">Размер UI в SAI2</string>
     <string name="saipen_size_fit">Под этот экран (%1$d%%)</string>
-    <string name="saipen_size_unset">Как задано в SAI</string>
+    <string name="saipen_size_unset">Как в SAI</string>
     <string name="saipen_size_next">Новый размер будет виден при следующем запуске SAI.\n\nЕсли ничего не изменилось, значит, размер выбран в самом SAI, и SAI оставляет его. Один раз поставьте в SAI Window > Scaling of User Interface на Auto. После этого SAI будет слушаться этой настройки.</string>
     <string name="saipen_size_what">Насколько крупные в SAI кнопки, текст и панели. Изменение видно при следующем запуске SAI.\n\nТакая же настройка есть в самом SAI: Window > Scaling of User Interface. Если там стоит Auto, SAI спрашивает, какого размера ему быть, и Pen отвечает размером, который вы выбрали здесь. В новом SAI стоит Auto.\n\nНичего не изменилось? Значит, в SAI выбран свой размер, и он важнее. Один раз поставьте Auto. После этого SAI будет слушаться Pen при каждом запуске.\n\n«Под этот экран» зависит от размера вашего экрана и его чёткости. В списке те размеры, которые есть в вашем SAI. В новых версиях есть и крупнее.</string>
     <string name="saipen_tip_keyboard">Совет: короткое касание тремя пальцами открывает клавиатуру, ещё одно закрывает её.</string>
@@ -253,7 +253,7 @@
     </plurals>
     <string name="saipen_version">Pen %1$s</string>
     <string name="saipen_find_on_device">Найти SAI на устройстве</string>
-    <string name="saipen_change_sai">Сменить SAI…</string>
+    <string name="saipen_change_sai">Сменить SAI2…</string>
     <string name="saipen_pick_title">Какой SAI использовать?</string>
     <string name="saipen_pick_folder">Указать папку вручную…</string>
     <string name="saipen_only_one">Другого SAI на устройстве не нашлось. Если вы скачали новый, сначала распакуйте его (целой папкой) или укажите его папку вручную.</string>
@@ -336,7 +336,7 @@
     <string name="saipen_cheat_licence">Без лицензии SAI работает, но не сохраняет. Лицензию SAI покупают на официальном сайте SYSTEMAX: &lt;a href="https://www.systemax.jp/en/sai/"&gt;systemax.jp/en/sai&lt;/a&gt;.</string>
     <string name="saipen_cheat_menu_closes">«Pen: лицензия и настройки» в меню четырёх пальцев закрывает SAI: сначала сохрани рисунок.</string>
     <string name="saipen_cheat_exit">Настройки кистей SAI запоминает, только если закрыть его правильно: File > Exit.</string>
-    <string name="saipen_cheat_scaling">Всё слишком мелкое или крупное? Нажмите «Размер SAI» под «Запустить SAI». Или в самом SAI: Window > Scaling of User Interface.</string>
+    <string name="saipen_cheat_scaling">Всё слишком мелкое или крупное? Нажмите «Размер UI в SAI2» под «Запустить SAI2». Или в самом SAI: Window > Scaling of User Interface.</string>
     <string name="saipen_cheat_speed">Чтобы SAI не тормозил</string>
     <string name="saipen_cheat_speed_ram">На этом устройстве %1$d ГБ памяти, поэтому закрывать другие приложения особенно важно.</string>
     <string name="saipen_cheat_speed_why">SAI сделан для компьютера. Здесь его код переводится на ходу, поэтому ему нужно много памяти и быстрый процессор. Особенно если устройство не из самых мощных (меньше 8 ГБ памяти, не самый быстрый процессор).</string>
@@ -573,7 +573,7 @@
     <string name="saipen_whats_new_cheat">Все жесты и многое другое: «Ещё», «О Pen» на этом экране.</string>
     <string-array name="saipen_whats_new">
         <item>Наклон пера: щетинные кисти и кисти с рассеиванием, для которых в SAI выбрано Pen Direction, теперь поворачиваются вместе с пером. Включено сразу, переключатель на этом экране под кнопкой «Перо».</item>
-        <item>Размер кнопок и текста SAI теперь можно выбрать в Pen: «Размер SAI» под «Запустить SAI». При новой установке он 150%. У вас всё останется как есть. Чтобы менять размер из Pen, один раз поставьте в SAI Window > Scaling of User Interface на Auto, а потом выберите размер в Pen.</item>
+        <item>Размер кнопок и текста SAI теперь можно выбрать в Pen: «Размер UI в SAI2» под «Запустить SAI2». При новой установке он 150%. У вас всё останется как есть. Чтобы менять размер из Pen, один раз поставьте в SAI Window > Scaling of User Interface на Auto, а потом выберите размер в Pen.</item>
         <item>У файлов .psd, сохранённых в SAI, теперь есть превью в «Рисунках».</item>
         <item>На странице рисунка в «Рисунках» теперь виден размер холста.</item>
         <item>Если SAI перестал отвечать и Pen это заметил, Pen предложит «Закрыть SAI». SAI хранит свою копию рисунка: запустите его снова и откройте Aborted Works.</item>
@@ -583,7 +583,7 @@
         <item>Ref рядом с экранными клавишами: окно с референсом поверх SAI. Картинка рядом с рисунком (вставьте, перетащите из другого приложения или держите картинки в Documents/SAI Drawings/References), с размытием, чёрно-белым, тонами, отражением и прозрачностью.</item>
         <item>3D в окне референса: фигура для поз, с готовыми позами и руками. Новая кнопка «3D-позы» на этом экране - настроить позы и сохранить их. Можно добавить и свои модели .glb.</item>
         <item>Шрифты: ваши шрифты .ttf в инструменте Text в SAI. Добавьте их новой кнопкой «Шрифты» и запустите SAI заново.</item>
-        <item>SAI в книжной ориентации: выберите лежащий или стоящий планшет под «Сменить SAI». Пока SAI открыт: удерживайте четыре пальца, вкладка Windows, «Повернуть SAI в книжное». SAI сначала предложит сохранить рисунок.</item>
+        <item>SAI в книжной ориентации: выберите лежащий или стоящий планшет под «Сменить SAI2». Пока SAI открыт: удерживайте четыре пальца, вкладка Windows, «Повернуть SAI в книжное». SAI сначала предложит сохранить рисунок.</item>
         <item>Помощь: «Сообщить о проблеме» спрашивает, что не так, а для пера, клавиатуры или контроллера сначала делает короткую проверку.</item>
         <item>Перо, которое приходит как перо и мышь (некоторые планшеты для рисования, графический планшет по USB), ничего не делало в SAI. Теперь Pen это замечает и предлагает исправить.</item>
         <item>Исправления: строка Gestures для ластика на пере работает. Вопрос SAI, спрятанный за его окном, выходит вперёд. SAI становится активным окном после запуска - для случаев, когда SAI не реагирует на касания.</item>
@@ -874,7 +874,7 @@
     <string name="saipen_problem_crash">SAI вылетает или закрывается</string>
     <string name="saipen_problem_crash_sub">SAI или Pen закрывается сам или показывает ошибку</string>
     <string name="saipen_problem_wont_start">SAI не запускается</string>
-    <string name="saipen_problem_wont_start_sub">«Запустить SAI» ничего не делает, или SAI остаётся чёрным или застревает при запуске</string>
+    <string name="saipen_problem_wont_start_sub">«Запустить SAI2» ничего не делает, или SAI остаётся чёрным или застревает при запуске</string>
     <string name="saipen_problem_slow">Медленно или лагает</string>
     <string name="saipen_problem_slow_sub">Линии появляются с опозданием, зум или перемещение холста медленные</string>
     <string name="saipen_problem_other">Что-то другое</string>

@@ -128,7 +128,7 @@ Five steps to draw in SAI:
    </details>
 
 3. **Open Pen.** Allow access to files, wait for the one-time setup (a couple of minutes),
-   then tap **Start SAI**.
+   then tap **Start SAI2**.
 4. **Make a licence certificate for this device.** Your PC's `.slc` file does not work here,
    because SAI on the device has its own System ID. It's free, you don't buy SAI again:
    step by step in [Your SAI licence](#your-sai-licence). You can try SAI first without one:
@@ -140,8 +140,8 @@ Five steps to draw in SAI:
 
 ### Good to know on the first day
 
-1. **Everything too small or too big?** On Pen's start screen tap **SAI's size**, under
-   **Start SAI**. A new install starts at 150%. A change shows the next time SAI starts. SAI has the same setting itself, **Window >
+1. **Everything too small or too big?** On Pen's start screen tap **SAI2's UI size**, under
+   **Start SAI2**. A new install starts at 150%. A change shows the next time SAI starts. SAI has the same setting itself, **Window >
    Scaling of User Interface**: a size you pick there stays, whatever Pen says, until you set it
    back to **Auto**. A lower **Screen sharpness**, under **Speed**, can make SAI faster.
 
@@ -265,8 +265,8 @@ Pen asks before it looks at anything, and asks about SAI and about the licence s
    to four folders deep (and `Android/media`, where messaging apps such as WhatsApp or Telegram
    keep received files), for a folder with `sai2.exe`, `sai2.ini` and `init` (or for a SAI zip
    to unpack). Or **Choose the folder** yourself. SAI needs its whole folder, not only `sai2.exe`.
-4. **SAI found.** The screen shows the folder and a **Start SAI** button. SAI does not start
-   by itself. **Change SAI…** under it switches to another SAI (a newer one, say): see
+4. **SAI found.** The screen shows the folder and a **Start SAI2** button. SAI does not start
+   by itself. **Change SAI2…** under it switches to another SAI (a newer one, say): see
    [the FAQ](#i-downloaded-a-newer-sai-but-sai-pen-still-opens-the-old-one).
 5. **The licence, a question of its own.** **Look for it**: Pen looks for a `sai*.slc` file
    in Downloads and in SAI's folder, shows the one it found, and uses it only if you say so.
@@ -275,7 +275,7 @@ Pen asks before it looks at anything, and asks about SAI and about the licence s
 
 Nothing leaves the device. Pen never sends files or the licence anywhere.
 
-**Open SAI right away next time** (a switch under Start SAI, off at first): turn it on to skip the app's
+**Open SAI right away next time** (a switch under Start SAI2, off at first): turn it on to skip the app's
 screen and start SAI straight from the icon. While it is off, the icon always opens the app's
 screen with the settings.
 
@@ -725,7 +725,7 @@ See [SAI versions](#sai-versions).
 <summary><a id="i-downloaded-a-newer-sai-but-sai-pen-still-opens-the-old-one"></a><b>I downloaded a newer SAI, but Pen still opens the old one</b></summary>
 
 Pen remembers the SAI it found first and doesn't look through the device again by itself.
-Unzip the new SAI (the whole folder), then on Pen's screen tap **Change SAI…**: it lists
+Unzip the new SAI (the whole folder), then on Pen's screen tap **Change SAI2…**: it lists
 every SAI on the device, newest first, with the one in use marked. Tap the one you want, or
 **Choose the folder myself…** at the end of the list. Your brushes, settings and licence stay.
 
@@ -761,10 +761,10 @@ faster processor and more RAM lag less.
   myself; if it bothers you, **Standard** is fine.
 - Open **Good to draw** on Pen's start screen: it shows what may slow SAI down right now (memory,
   battery saver, heat, storage) and what helps.
-- Try a lower **Screen sharpness** under **Speed** before you tap **Start SAI**. In theory,
+- Try a lower **Screen sharpness** under **Speed** before you tap **Start SAI2**. In theory,
   fewer pixels to draw means faster strokes. In my experience it doesn't change much, but it's
   still worth a try on your device. If everything gets too big, pick another
-  **SAI's size** under **Start SAI**.
+  **SAI2's UI size** under **Start SAI2**.
 - Use a smaller canvas with fewer layers.
 - Close other apps before drawing, so that SAI has more RAM.
 - Use lighter brushes. The ones with texture or blending are the heaviest, and the plain round
@@ -823,7 +823,7 @@ something Pen adds. The round brush, smudge, transform and lasso fill don't lag.
 <details>
 <summary><b>Why does SAI take so long to start?</b></summary>
 
-How long SAI takes to open depends mostly on the processor. Measured from tapping **Start SAI**
+How long SAI takes to open depends mostly on the processor. Measured from tapping **Start SAI2**
 until SAI is open:
 
 | Device | Processor | Fastest core | SAI starts in |
@@ -1262,7 +1262,7 @@ SYSTEMAX's [download page](https://www.systemax.jp/en/sai/devdept.html) has two 
 
 
 Both work with Pen. Already using the stable one? Download the Alpha (**64bit**), unzip it,
-then tap **Change SAI…** on Pen's screen (see the answer above).
+then tap **Change SAI2…** on Pen's screen (see the answer above).
 
 <img src="docs/images/sai-dark-colors.png" width="600" alt="SAI's Window menu: Window Color, with Dark Colors and Light Colors">
 
@@ -1520,7 +1520,7 @@ with **Add textures and brush shapes**, **Bring my settings from a PC** and **Op
 3. **Tap Add textures and brush shapes** and pick the `.zip` (loose `.bmp` pictures work too).
 4. **Check what Pen found and tap Add.** It sorts the pictures into SAI's folders. Pictures
    SAI already has stay as they are, and only `.bmp` and `.ini` files are taken, never a program.
-5. **Start SAI** and pick them:
+5. **Start SAI2** and pick them:
 
    | What you added | Where you pick it in SAI |
    |---|---|

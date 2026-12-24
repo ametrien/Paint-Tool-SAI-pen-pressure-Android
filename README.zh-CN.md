@@ -94,7 +94,7 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
 
    </details>
 
-3. **打开 Pen。** 允许访问文件，等待一次性的初始设置完成（几分钟），然后点按 **Start SAI**（启动 SAI）。
+3. **打开 Pen。** 允许访问文件，等待一次性的初始设置完成（几分钟），然后点按 **Start SAI2**（启动 SAI）。
 4. **为这台设备生成授权证书。** 电脑上的 `.slc` 文件在这里不能用，因为设备上的 SAI 有自己的 System ID。
    这是免费的，不需要重新购买 SAI：详细步骤见[您的 SAI 授权](#您的-sai-授权)。
    也可以先不用授权试用 SAI：和电脑上一样，没有授权时 SAI 可以运行，但无法保存。
@@ -104,8 +104,8 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
 
 ### 第一天就该知道的事
 
-1. **界面太小或太大？** 在 Pen 的起始界面点 **Start SAI**（启动 SAI）下面的
-   **SAI 大小**。新安装时从 150% 开始。更改会在下次启动 SAI 时生效。SAI 自己也有同样的设置
+1. **界面太小或太大？** 在 Pen 的起始界面点 **Start SAI2**（启动 SAI）下面的
+   **SAI2 界面大小**。新安装时从 150% 开始。更改会在下次启动 SAI 时生效。SAI 自己也有同样的设置
    **Window > Scaling of User Interface**：在那里选过的大小优先于 Pen 的设置，直到您把它改回 **Auto**。
    在 **Speed**（速度）里，降低 **Screen sharpness**（屏幕清晰度）可能会让 SAI 更快。
 
@@ -210,7 +210,7 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
    （以及 `Android/media`，WhatsApp、Telegram 等聊天应用把收到的文件放在这里），寻找含有 `sai2.exe`、
    `sai2.ini` 和 `init` 的文件夹（或者可以解压的 SAI zip）。或者选择 **Choose the folder**（选择文件夹）自己指定。
    SAI 需要整个文件夹，而不仅仅是 `sai2.exe`。
-4. **找到 SAI。** 界面上显示文件夹和 **Start SAI** 按钮。SAI 不会自动启动。下面的 **Change SAI…**（更换 SAI）
+4. **找到 SAI。** 界面上显示文件夹和 **Start SAI2** 按钮。SAI 不会自动启动。下面的 **Change SAI2…**（更换 SAI）
    可以切换到另一个 SAI（比如更新的版本）：见[常见问题](#i-downloaded-a-newer-sai-but-sai-pen-still-opens-the-old-one)。
 5. **授权，单独询问。** **Look for it**（查找）：Pen 会在“下载”和 SAI 文件夹中查找 `sai*.slc` 文件，
    显示找到的文件，只有您同意才会使用。**Choose the file**（选择文件）：自己选择。**Without a licence**（不用授权）：
@@ -218,7 +218,7 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 
 所有内容都不会离开设备。Pen 从不把文件或授权发送到任何地方。
 
-**Open SAI right away next time**（下次直接打开 SAI，Start SAI 下方的开关，默认关闭）：打开后会跳过应用界面，
+**Open SAI right away next time**（下次直接打开 SAI，Start SAI2 下方的开关，默认关闭）：打开后会跳过应用界面，
 点图标直接启动 SAI。关闭时，图标总是打开带有设置的应用界面。
 
 <img src="docs/images/sai-pen-screen.png" width="450" alt="Pen 的界面：SAI 已就绪，显示 SAI 所在的文件夹、Start SAI、Look for other SAIs、Choose the SAI folder，以及直接启动 SAI 的开关">
@@ -587,7 +587,7 @@ Alpha.2026.10.19*。
 <summary><a id="i-downloaded-a-newer-sai-but-sai-pen-still-opens-the-old-one"></a><b>我下载了更新的 SAI，但 Pen 还是打开旧的</b></summary>
 
 Pen 会记住它最先找到的 SAI，不会自己再去设备上重新查找。
-解压新的 SAI（整个文件夹），然后在 Pen 的界面上点 **Change SAI…**（更换 SAI）：它会列出
+解压新的 SAI（整个文件夹），然后在 Pen 的界面上点 **Change SAI2…**（更换 SAI）：它会列出
 设备上的所有 SAI，最新的在前，并标出当前正在使用的那个。点您想用的那个，或者点列表末尾的
 **Choose the folder myself…**（自己选择文件夹）。您的笔刷、设置和授权都会保留。
 
@@ -619,9 +619,9 @@ Pen 会记住它最先找到的 SAI，不会自己再去设备上重新查找。
   [第一次使用？快速上手](#第一次使用快速上手)里。我自己在用；如果您介意，**Standard**（标准）也很好。
 - 打开 Pen 开始界面上的 **Good to draw**（适合画画）：它会显示此刻可能拖慢 SAI 的因素（内存、
   省电模式、发热、存储空间）以及有帮助的做法。
-- 在点 **Start SAI**（启动 SAI）之前，试试降低 **Speed**（速度）下的 **Screen sharpness**（屏幕清晰度）。理论上，要绘制的像素越少，
-  笔画就越快。根据我的经验，差别不大，但仍值得在你的设备上试一试。如果所有东西都变得太大，就在 **Start SAI**（启动 SAI）下面的
-  **SAI 大小** 里换一个大小。
+- 在点 **Start SAI2**（启动 SAI）之前，试试降低 **Speed**（速度）下的 **Screen sharpness**（屏幕清晰度）。理论上，要绘制的像素越少，
+  笔画就越快。根据我的经验，差别不大，但仍值得在你的设备上试一试。如果所有东西都变得太大，就在 **Start SAI2**（启动 SAI）下面的
+  **SAI2 界面大小** 里换一个大小。
 - 使用较小的画布和较少的图层。
 - 画画前关闭其他应用，让 SAI 有更多内存。
 - 使用较轻的笔刷。带纹理或混色的笔刷最重，普通圆形笔刷最轻（见下一个问题）。
@@ -677,7 +677,7 @@ Pen 额外加上的。圆形笔刷、涂抹、变形和套索填充都不会卡�
 <details>
 <summary><b>为什么 SAI 启动这么慢？</b></summary>
 
-SAI 打开需要多长时间，主要取决于处理器。从点 **Start SAI**（启动 SAI）
+SAI 打开需要多长时间，主要取决于处理器。从点 **Start SAI2**（启动 SAI）
 到 SAI 打开的实测时间：
 
 | 设备 | 处理器 | 最快的核心 | SAI 启动用时 |
@@ -1108,7 +1108,7 @@ SYSTEMAX 的[下载页面](https://www.systemax.jp/en/sai/devdept.html)上有两
 
 
 两者都能和 Pen 一起用。已经在用稳定版？下载 Alpha（**64bit**），解压，
-然后在 Pen 的界面上点 **Change SAI…**（更换 SAI）（见上面的回答）。
+然后在 Pen 的界面上点 **Change SAI2…**（更换 SAI）（见上面的回答）。
 
 <img src="docs/images/sai-dark-colors.png" width="600" alt="SAI 的 Window 菜单：Window Color，其中有 Dark Colors 和 Light Colors">
 
@@ -1362,7 +1362,7 @@ Windows 上的位置相同。卸载 Pen 后它们也会保留。Pen 界面的 **
 3. **点按 Add textures and brush shapes**，然后选择这个 `.zip`（单独的 `.bmp` 图片也可以）。
 4. **检查 Pen 找到的内容，然后点按 Add**（添加）。它会把图片分类放进 SAI 的文件夹。SAI
    已有的图片保持不变，并且只会导入 `.bmp` 和 `.ini` 文件，绝不会导入程序。
-5. **启动 SAI**，然后选择它们：
+5. **启动 SAI2**，然后选择它们：
 
    | 您添加的内容 | 在 SAI 中的位置 |
    |---|---|

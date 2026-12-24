@@ -13,7 +13,7 @@
     <string name="saipen_container_failed">无法准备 Wine。</string>
     <string name="saipen_unzipping">正在解压 SAI</string>
     <string name="saipen_unzip_failed">无法解压该压缩包。</string>
-    <string name="saipen_start">启动 SAI</string>
+    <string name="saipen_start">启动 SAI2</string>
     <string name="saipen_unzip">解压 SAI</string>
     <string name="saipen_site">打开 SAI 官网</string>
     <string name="saipen_choose">选择 SAI 所在的文件夹</string>
@@ -50,15 +50,15 @@
     <string name="saipen_licence_q_later">以后再说</string>
     <string name="saipen_own_id_title">这台设备的 System ID</string>
     <string name="saipen_own_id_text">这台设备上的 SAI 有自己的 System ID，所以为其他电脑或设备生成的授权证书在这里无法使用。不需要重新购买 SAI：\n\n1. 启动 SAI，打开 Other（其他）> System ID。\n2. 在 SYSTEMAX 官网输入您的授权号码、密码和这个 System ID，下载证书（sai….slc）。\n3. 把它留在“下载”中：下次启动时，Pen 会自动把它复制到 SAI 中。它只读取这个文件，不会发送到任何地方。\n\n在同一台设备上重新安装了 Pen？System ID 不变：用“选择文件”选择您之前的证书即可。</string>
-    <string name="saipen_own_id_start">启动 SAI</string>
+    <string name="saipen_own_id_start">启动 SAI2</string>
     <string name="saipen_sharpness">SAI 的屏幕清晰度。越高越清晰，但会更慢，按钮也更小。</string>
     <string name="saipen_sharpness_native">%1$d，屏幕原生分辨率</string>
     <string name="saipen_sharpness_fit">SAI 的屏幕清晰度。越高越清晰，但会更慢。SAI 按钮的大小基本不变。</string>
     <!-- how big SAI's buttons and text are (SaiSize) -->
     <string name="saipen_size_title">SAI 按钮和文字的大小</string>
-    <string name="saipen_size_short">SAI 大小</string>
+    <string name="saipen_size_short">SAI2 界面大小</string>
     <string name="saipen_size_fit">适合此屏幕（%1$d%%）</string>
-    <string name="saipen_size_unset">按 SAI 中的设置</string>
+    <string name="saipen_size_unset">按 SAI 设置</string>
     <string name="saipen_size_next">新的大小将在下次启动 SAI 时生效。\n\n如果 SAI 的大小没有变，说明在 SAI 里选过大小，SAI 会一直使用它。请在 SAI 中把 Window（窗口）> Scaling of User Interface（界面缩放）设为 Auto（自动）一次。之后 SAI 就会按此设置显示。</string>
     <string name="saipen_size_what">SAI 的按钮、文字和面板有多大。更改会在下次启动 SAI 时生效。\n\nSAI 自己也有这个设置：Window（窗口）> Scaling of User Interface（界面缩放）。设为 Auto（自动）时，SAI 会询问应该用多大，Pen 就用您在这里选的大小来回答。新的 SAI 默认是 Auto。\n\n没有变化？说明在 SAI 里选了固定大小，那个优先。请把它设为 Auto 一次。之后每次启动，SAI 都会按 Pen 的设置显示。\n\n「适合此屏幕」由屏幕大小和清晰度决定。列表中是您的 SAI 所具有的大小。较新的版本有更大的。</string>
     <string name="saipen_tip_keyboard">提示：三指轻点一下打开键盘，再轻点一下关闭。</string>
@@ -273,7 +273,7 @@
     <string name="saipen_timelapse_note">保存帧会占用设备的一部分性能，所以录制时绘画可能会稍慢一些，选择“每一笔之后”时最明显。</string>
     <string name="saipen_version">Pen %1$s</string>
     <string name="saipen_find_on_device">在设备上查找 SAI</string>
-    <string name="saipen_change_sai">更换 SAI…</string>
+    <string name="saipen_change_sai">更换 SAI2…</string>
     <string name="saipen_pick_title">使用哪个 SAI？</string>
     <string name="saipen_pick_folder">自己选择文件夹…</string>
     <string name="saipen_only_one">设备上没有找到其他 SAI。如果您下载了更新的版本，请先把它（作为整个文件夹）解压，或自己选择它的文件夹。</string>
@@ -342,7 +342,7 @@
     <string name="saipen_cheat_licence">没有授权时，SAI 可以运行但无法保存。SAI 授权请在 SYSTEMAX 官网购买：&lt;a href="https://www.systemax.jp/en/sai/"&gt;systemax.jp/en/sai&lt;/a&gt;。</string>
     <string name="saipen_cheat_menu_closes">四指菜单中的“Pen：授权和设置”会关闭 SAI：请先保存作品。</string>
     <string name="saipen_cheat_exit">只有通过 File（文件）> Exit（退出）正常关闭时，SAI 才会保存您的笔刷设置。</string>
-    <string name="saipen_cheat_scaling">界面太小或太大？点「启动 SAI」下面的「SAI 大小」。或在 SAI 中：Window（窗口）> Scaling of User Interface（界面缩放）。</string>
+    <string name="saipen_cheat_scaling">界面太小或太大？点「启动 SAI2」下面的「SAI2 界面大小」。或在 SAI 中：Window（窗口）> Scaling of User Interface（界面缩放）。</string>
     <string name="saipen_cheat_speed">让 SAI 不卡顿</string>
     <string name="saipen_cheat_speed_ram">这台设备有 %1$d GB 内存，所以关闭其他应用更加重要。</string>
     <string name="saipen_cheat_speed_why">SAI 是为电脑设计的。在这里，它的代码是在运行时转译的，所以需要大量内存和快速的处理器，在性能不是最强的设备上（内存不到 8 GB、处理器较慢）尤其如此。</string>
@@ -627,7 +627,7 @@
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
         <item>笔的倾斜：在 SAI 里设为 Pen Direction 的鬃毛笔刷和散布笔刷现在会跟着笔转动。默认开启，开关在此界面的「笔」里。</item>
-        <item>现在可以在 Pen 里设置 SAI 按钮和文字的大小：「启动 SAI」下面的「SAI 大小」。新安装时从 150% 开始。您现在的大小保持不变。想在 Pen 里更改，请先在 SAI 中把 Window（窗口）> Scaling of User Interface（界面缩放）设为 Auto（自动）一次，然后在 Pen 里选择大小。</item>
+        <item>现在可以在 Pen 里设置 SAI 按钮和文字的大小：「启动 SAI2」下面的「SAI2 界面大小」。新安装时从 150% 开始。您现在的大小保持不变。想在 Pen 里更改，请先在 SAI 中把 Window（窗口）> Scaling of User Interface（界面缩放）设为 Auto（自动）一次，然后在 Pen 里选择大小。</item>
         <item>SAI 保存的 .psd 文件现在在作品列表中有预览图了。</item>
         <item>在作品列表中打开一幅作品，现在会显示画布尺寸。</item>
         <item>当 SAI 停止响应并被 Pen 发现时，Pen 会提供「关闭 SAI」。SAI 会保留画作的副本：重新启动后打开 Aborted Works 即可。</item>
@@ -637,7 +637,7 @@
         <item>屏幕按键旁的 Ref：SAI 上方的参考窗口。在画作旁显示参考图（粘贴、从其他应用拖入，或放在 Documents/SAI Drawings/References 中），可模糊、黑白、明暗、翻转和半透明。</item>
         <item>参考窗口中的 3D：可摆姿势的人体，附带现成的姿势和手势。此界面上新的「3D 姿势」按钮可设置并保存姿势。也可以添加自己的 .glb 模型。</item>
         <item>字体：在 SAI 的 Text 工具中使用你自己的 .ttf 字体。用新的「字体」按钮添加，然后重新启动 SAI。</item>
-        <item>竖屏 SAI：在「更换 SAI」下方选择横放或竖放的平板。SAI 运行时：四指长按，Windows 标签，「将 SAI 转为竖屏」。SAI 会先询问是否保存。</item>
+        <item>竖屏 SAI：在「更换 SAI2」下方选择横放或竖放的平板。SAI 运行时：四指长按，Windows 标签，「将 SAI 转为竖屏」。SAI 会先询问是否保存。</item>
         <item>帮助：「报告问题」会先问出了什么问题；对于笔、键盘或手柄，会先做一个简短检查。</item>
         <item>以笔加鼠标形式出现的笔（部分绘画板、USB 数位板）在 SAI 中无法使用。现在 Pen 会发现并提供修复。</item>
         <item>修复：笔的橡皮擦端的 Gestures 设置现在有效。藏在窗口后面的 SAI 提问会显示到前面。SAI 启动后会成为活动窗口，减少 SAI 不响应点按的情况。</item>
@@ -773,7 +773,7 @@
     <string name="saipen_problem_crash">SAI 崩溃或自己关闭</string>
     <string name="saipen_problem_crash_sub">SAI 或 Pen 自己关闭，或显示错误</string>
     <string name="saipen_problem_wont_start">SAI 无法启动</string>
-    <string name="saipen_problem_wont_start_sub">点“启动 SAI”没反应，或 SAI 一直黑屏、启动时卡住</string>
+    <string name="saipen_problem_wont_start_sub">点“启动 SAI2”没反应，或 SAI 一直黑屏、启动时卡住</string>
     <string name="saipen_problem_slow">慢或卡顿</string>
     <string name="saipen_problem_slow_sub">线条出来得晚，缩放或移动画布很慢</string>
     <string name="saipen_problem_other">其他问题</string>

@@ -13,7 +13,7 @@
     <string name="saipen_container_failed">Could not prepare Wine.</string>
     <string name="saipen_unzipping">Unpacking SAI</string>
     <string name="saipen_unzip_failed">Could not unpack the archive.</string>
-    <string name="saipen_start">Start SAI</string>
+    <string name="saipen_start">Start SAI2</string>
     <string name="saipen_unzip">Unpack SAI</string>
     <string name="saipen_site">Open the SAI site</string>
     <string name="saipen_choose">Choose the folder with SAI</string>
@@ -52,15 +52,15 @@
     <string name="saipen_licence_q_later">Later</string>
     <string name="saipen_own_id_title">This device\'s System ID</string>
     <string name="saipen_own_id_text">SAI on this device has its own System ID, so a licence certificate made for another computer or device does not work here. You do not buy SAI again:\n\n1. Start SAI and open Other, System ID.\n2. On the SYSTEMAX site enter your licence number, password and that System ID, and download the certificate (sai….slc).\n3. Leave it in Downloads: at the next start Pen copies it into SAI by itself. It reads only that file; nothing is sent anywhere.\n\nPen reinstalled on this same device? The System ID stays the same: choose your earlier certificate with Choose the file.</string>
-    <string name="saipen_own_id_start">Start SAI</string>
+    <string name="saipen_own_id_start">Start SAI2</string>
     <string name="saipen_sharpness">SAI\'s screen sharpness. Higher is sharper, but slower and with smaller buttons.</string>
     <string name="saipen_sharpness_native">%1$d, the display\'s own</string>
     <string name="saipen_sharpness_fit">SAI\'s screen sharpness. Higher is sharper, but slower. SAI\'s buttons stay about the same size.</string>
     <!-- how big SAI's buttons and text are (SaiSize) -->
     <string name="saipen_size_title">Size of SAI\'s buttons and text</string>
-    <string name="saipen_size_short">SAI\'s size</string>
+    <string name="saipen_size_short">SAI2\'s UI size</string>
     <string name="saipen_size_fit">Fits this screen (%1$d%%)</string>
-    <string name="saipen_size_unset">As set in SAI</string>
+    <string name="saipen_size_unset">Set in SAI</string>
     <string name="saipen_size_next">The new size shows the next time SAI starts.\n\nIf SAI stays the same size, a size was picked in SAI itself, and SAI keeps that one. In SAI, set Window > Scaling of User Interface to Auto once. After that, SAI follows this setting.</string>
     <string name="saipen_size_what">How big SAI\'s buttons, text and panels are. A change shows the next time SAI starts.\n\nSAI has this setting itself: Window > Scaling of User Interface. When it is on Auto, SAI asks how big it should be, and Pen answers with the size you pick here. A new SAI is on Auto.\n\nNothing changed? Then a fixed size is picked in SAI, and that one wins. Set it to Auto once. After that, SAI follows Pen each time it starts.\n\n\u201cFits this screen\u201d goes by the size of your screen and its sharpness. The list shows the sizes your SAI has. Newer versions have bigger ones.</string>
     <string name="saipen_tip_keyboard">Tip: a short tap with three fingers opens the keyboard, and another one closes it.</string>
@@ -285,7 +285,7 @@
     <string name="saipen_timelapse_note">Saving the frames takes some of the device\'s work, so drawing may be a little slower while recording, most of all with \"after every stroke\".</string>
     <string name="saipen_version">Pen %1$s</string>
     <string name="saipen_find_on_device">Find SAI on the device</string>
-    <string name="saipen_change_sai">Change SAI…</string>
+    <string name="saipen_change_sai">Change SAI2…</string>
     <string name="saipen_pick_title">Which SAI to use?</string>
     <string name="saipen_pick_folder">Choose the folder myself…</string>
     <string name="saipen_only_one">No other SAI was found on the device. If you downloaded a newer one, unzip it first (as a whole folder), or choose its folder yourself.</string>
@@ -358,7 +358,7 @@
     <string name="saipen_cheat_licence">Without a licence, SAI runs but does not save. The SAI licence is bought on SYSTEMAX\'s official website: &lt;a href="https://www.systemax.jp/en/sai/"&gt;systemax.jp/en/sai&lt;/a&gt;.</string>
     <string name="saipen_cheat_menu_closes">\"Pen: licence and settings\" in the four-finger menu closes SAI: save your drawing first.</string>
     <string name="saipen_cheat_exit">SAI keeps your brush settings only when it is closed properly, with File > Exit.</string>
-    <string name="saipen_cheat_scaling">Everything too small or too big? Under Start SAI, tap SAI\'s size. Or in SAI: Window > Scaling of User Interface.</string>
+    <string name="saipen_cheat_scaling">Everything too small or too big? Under Start SAI2, tap SAI2\'s UI size. Or in SAI: Window > Scaling of User Interface.</string>
     <string name="saipen_cheat_speed">So that SAI doesn\'t lag</string>
     <string name="saipen_cheat_speed_ram">This device has %1$d GB of memory, so closing other apps matters even more.</string>
     <string name="saipen_cheat_speed_why">SAI is made for PCs. Here its code is translated while it runs, so it needs a lot of memory and a fast processor, most of all on a device that isn\'t one of the most powerful (under 8 GB of memory, a slower processor).</string>
@@ -661,7 +661,7 @@
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
         <item>Pen tilt: bristle and scatter brushes that are set to Pen Direction in SAI now turn with your pen. It is on at first; the switch is under Pen on this screen.</item>
-        <item>The size of SAI\'s buttons and text can now be set in Pen: SAI\'s size, under Start SAI. New installs start at 150%. Yours stays as it is. To change it from Pen, set Window > Scaling of User Interface in SAI to Auto once, then pick a size in Pen.</item>
+        <item>The size of SAI\'s buttons and text can now be set in Pen: SAI2\'s UI size, under Start SAI2. New installs start at 150%. Yours stays as it is. To change it from Pen, set Window > Scaling of User Interface in SAI to Auto once, then pick a size in Pen.</item>
         <item>The .psd files SAI saves now have a preview in Drawings.</item>
         <item>The page of a drawing in Drawings now shows its canvas size.</item>
         <item>If SAI stops answering and Pen notices it, Pen offers Close SAI. SAI keeps its own copy of the drawing: start it again and open the Aborted Works.</item>
@@ -671,7 +671,7 @@
         <item>Ref, next to the on-screen keys: a reference window over SAI. A picture beside your drawing (paste it, drop it from another app, or keep pictures in Documents/SAI Drawings/References) with blur, black and white, values, flip and see-through.</item>
         <item>3D in the reference window: a body to pose, with ready poses and hands. The new 3D poses button on this screen sets up poses and saves them. Your own .glb models can be added too.</item>
         <item>Fonts: your own .ttf fonts in SAI\'s Text tool. Add them with the new Fonts button, then start SAI again.</item>
-        <item>SAI in portrait: pick the lying or the standing tablet under Change SAI. While SAI runs: hold four fingers, Windows tab, Turn SAI to portrait. SAI asks to save first.</item>
+        <item>SAI in portrait: pick the lying or the standing tablet under Change SAI2. While SAI runs: hold four fingers, Windows tab, Turn SAI to portrait. SAI asks to save first.</item>
         <item>Help: Report a problem asks what\'s wrong, and for a pen, keyboard or controller makes a short check first.</item>
         <item>A pen that comes as pen and mouse (some drawing pads, a pen tablet by USB) did nothing in SAI. Pen now notices it and offers the fix.</item>
         <item>Fixes: the Gestures row for the pen\'s eraser end works. A SAI question hidden behind its window comes to the front. SAI is made the active window after it starts, for SAI ignoring taps.</item>
@@ -812,7 +812,7 @@
     <string name="saipen_problem_crash">SAI crashes or closes</string>
     <string name="saipen_problem_crash_sub">SAI or Pen closes by itself, or shows an error</string>
     <string name="saipen_problem_wont_start">SAI won\'t start</string>
-    <string name="saipen_problem_wont_start_sub">Start SAI does nothing, or SAI stays black or stops while starting</string>
+    <string name="saipen_problem_wont_start_sub">Start SAI2 does nothing, or SAI stays black or stops while starting</string>
     <string name="saipen_problem_slow">Slow or laggy</string>
     <string name="saipen_problem_slow_sub">Lines come late, zooming or moving the canvas is slow</string>
     <string name="saipen_problem_other">Something else</string>
