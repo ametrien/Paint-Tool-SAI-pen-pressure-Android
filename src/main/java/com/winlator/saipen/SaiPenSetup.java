@@ -94,6 +94,11 @@ public final class SaiPenSetup {
         new File(drawings, Pose3dView.OWN_MODELS).mkdirs();
         /* and for own fonts (.ttf), F:\Fonts: SAI's Text tool gets them (WindowsFonts, #20) */
         new File(drawings, OWN_FONTS).mkdirs();
+        /* SAI's Open window on hundreds of drawings: seconds, not a quarter of a minute (WineLookup says why) */
+        WineLookup.apply(com.winlator.xenvironment.RootFS.find(context).getRootDir(), drawings);
+        /* and no "Internal state incoherence" there from a damaged thumbnail store */
+        int unreadable = ThumbCache.removeUnreadable(driveC);
+        if (unreadable > 0) android.util.Log.i("SaiPen", "thumbnails: " + unreadable + " unreadable file(s) of SAI's removed");
         try {
             PrefixLinks.linkFolder(new File(driveC, "users/xuser/" + DRAWINGS), drawings);
         }

@@ -37,6 +37,9 @@ Winlator 11.2 in November 2026; the changes to Winlator's own files are in
 Winlator ships these already built, in `.tzst` archives. `build.sh` changes them in two ways only:
 it rewrites the data folder path `/data/data/com.winlator/` to `/data/data/sai.penpress/` inside
 them (`tools/rewrite_tar.py`), and it leaves out files we may not pass on (see "Left out" below).
+On the device the app then changes four places in Wine's `ntdll.so` (since December 2026):
+`src/main/java/com/winlator/saipen/WineLookup.java` has the bytes and says what they change in
+Wine's `dlls/ntdll/unix/file.c`.
 
 Built by Winlator's author, with the source in their own repositories. The commit given is the
 last one before Winlator 11.2 (14 November 2026); which commit each file was built from exactly

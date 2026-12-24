@@ -83,6 +83,13 @@ Before every session (`SaiPenSetup`, launcher):
 - `wintab32.dll` from the APK goes to `C:\windows\system32\` and
   `HKCU\Software\Wine\DllOverrides` gets `wintab32=native,builtin`, so Wine loads ours, not its own;
 - `C:\wt_pmax.txt` says 4095;
+- four places in Wine's `ntdll.so` are changed once (`WineLookup`). Wine read a whole folder again
+  for every file name that is not in it, and SAI's Open window asks for `desktop.ini` once per
+  entry: 16 s of waiting with 235 drawings. Android's shared storage ignores letter case for
+  Latin names by itself, so for those the second look is skipped; Russian, Japanese and short
+  (`~1`) names are looked for as before. Another build of Wine is left alone;
+- a file of SAI's thumbnail store whose sector size is 0 is removed (`ThumbCache`): SAI cannot read
+  it, never repairs it and says "Internal state incoherence has occurred" at every Open;
 - a SAI licence certificate (`sai*.slc` in Downloads or SAI's folder, or one picked on the screen)
   goes to `C:\users\xuser\Documents\SYSTEMAX Software Development\SAIv2`, where SAI Ver.2 reads it;
 - `C:\users\xuser\SAI Drawings` and `C:\users\xuser\Downloads` become links to the tablet's
