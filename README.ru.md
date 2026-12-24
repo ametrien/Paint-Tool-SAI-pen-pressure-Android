@@ -364,7 +364,7 @@ Pen спрашивает, прежде чем что-то смотреть, и �
 > [Как сообщить о проблеме](#как-сообщить-о-проблеме).
 >
 > <details>
-> <summary>Что нового, с 0.4.19 до 0.7.3</summary>
+> <summary>Что нового, с 0.4.19 до 0.7.4</summary>
 >
 > Сделано в свободное время, вместе с
 > [версией для macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). После
@@ -517,6 +517,9 @@ Pen спрашивает, прежде чем что-то смотреть, и �
 >   зависаний SAI ([#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21))
 >   и SAI, замороженный после переключения приложений. Возможно, исправлено и то, что SAI не реагирует
 >   на касания ([#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14), [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18)).
+> - **0.7.4:** окно Open в SAI открывается намного быстрее, если в папке сотни рисунков: с 235 рисунками
+>   на Galaxy Tab S6 Lite примерно 3 секунды вместо 16. Исправлено: из-за повреждённого файла среди
+>   миниатюр SAI писал там «Internal state incoherence has occurred».
 >
 > </details>
 

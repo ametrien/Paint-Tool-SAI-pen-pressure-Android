@@ -360,7 +360,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.7.3</summary>
+> <summary>What's new, 0.4.19 to 0.7.4</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -511,6 +511,9 @@ is Winlator (Wine and Box64), which runs SAI.
 >   two-finger move. Pen tilt, as far as SAI has it: only half of it, in a few brushes, which turn to
 >   the side your pen leans. Fixes: a likely cause of SAI freezing ([#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21)), SAI staying frozen after an
 >   app switch, and a possible fix for SAI ignoring taps ([#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14), [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18)).
+> - **0.7.4:** SAI's Open window comes up much faster when a folder has hundreds of drawings: with 235
+>   of them on a Galaxy Tab S6 Lite, about 3 seconds instead of 16. Fix: a damaged file among SAI's
+>   thumbnails made SAI say "Internal state incoherence has occurred" there.
 >
 > </details>
 

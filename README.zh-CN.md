@@ -298,7 +298,7 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 > 🌱 **一个人（我！）的业余项目。** 问题与反馈：[反馈问题](#报告问题)。
 >
 > <details>
-> <summary>更新内容，0.4.19 至 0.7.3</summary>
+> <summary>更新内容，0.4.19 至 0.7.4</summary>
 >
 > 利用业余时间制作，与 [macOS 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)一起。
 > 在 Reddit 上首次发布之后，这些改进都来自大家的评论和反馈。谢谢各位！
@@ -404,6 +404,9 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 >   （[#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21)），
 >   以及切换应用后 SAI 一直卡住的问题。SAI 对点按没有反应的问题也可能已修复
 >   （[#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14), [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18)）。
+> - **0.7.4：** 文件夹里有几百幅作品时，SAI 的 Open 窗口快得多：在 Galaxy Tab S6 Lite 上有 235 幅作品时，
+>   从约 16 秒缩短到约 3 秒。修复：SAI 的缩略图中有文件损坏时，SAI 会在那里显示
+>   「Internal state incoherence has occurred」。
 >
 > </details>
 

@@ -660,18 +660,8 @@
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>The size of SAI\'s buttons and text can now be set in Pen: SAI2\'s UI size, under Start SAI2. New installs start at 150%. Yours stays as it is. To change it from Pen, set Window > Scaling of User Interface in SAI to Auto once, then pick a size in Pen.</item>
-        <item>The menu that opens with four fingers: Exit and Pen: licence and settings now let SAI ask about unsaved drawings first. Before, unsaved work was lost.</item>
-        <item>The .psd files SAI saves now have a preview in Drawings.</item>
-        <item>The page of a drawing in Drawings now shows its canvas size.</item>
-        <item>If zooming or moving the canvas lags, there are two new things to try: 1200 under Screen sharpness (on sharper screens), and Two fingers move the canvas smoothly under Gestures. That one is experimental and off at first.</item>
-        <item>Pen tilt, as far as SAI has it: SAI itself supports only half of it, in a few brushes. Bristle and scatter brushes set to Pen Direction in SAI turn to the side your pen leans. Leaning it more changes nothing. The switch is under Pen on this screen.</item>
-        <item>If SAI stops answering and Pen notices it, Pen offers Close SAI. SAI keeps its own copy of the drawing: start it again and open the Aborted Works.</item>
-        <item>Report a problem now carries the errors SAI wrote down too, and what went on inside SAI if it froze. To read SAI\'s errors: Help, SAI\'s own error log.</item>
-        <item>A likely cause of SAI freezing now and then is fixed.</item>
-        <item>After switching to another app and back, SAI could stay frozen until the next switch. Fixed.</item>
-        <item>If SAI ignores every tap: Pen now keeps asking until SAI is the active window, and gives SAI the focus back if it loses it. If it still happens, please send a report: Help, Report a problem.</item>
-        <item>Fixes: timelapse frames no longer pile up to hundreds of MB while you draw. The Starting SAI screen no longer goes away too early if you leave Pen while SAI loads. The report page scrolls again.</item>
+        <item>SAI\'s Open window comes up much faster when a folder has hundreds of drawings. With 235 drawings on a Galaxy Tab S6 Lite: about 3 seconds instead of 16.</item>
+        <item>If SAI said \u201cInternal state incoherence has occurred\u201d when you opened a drawing: a damaged file among SAI\'s thumbnails can cause that. Pen now removes such a file when SAI starts, and SAI makes a new one. Your drawings are not touched.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->

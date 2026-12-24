@@ -330,7 +330,7 @@ SAI にはなかったいくつかの機能を加えます。
 > [問題の報告](#問題の報告)をご覧ください。
 >
 > <details>
-> <summary>新機能、0.4.19 から 0.7.3 まで</summary>
+> <summary>新機能、0.4.19 から 0.7.4 まで</summary>
 >
 > 空いた時間に、[macOS 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)と一緒に作っています。
 > Reddit での最初の公開のあと、以下の改善は皆さんのコメントや報告のおかげで生まれました。本当にありがとうございます！
@@ -453,6 +453,9 @@ SAI にはなかったいくつかの機能を加えます。
 >   （[#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21)）、
 >   アプリの切り替え後に SAI が止まったままになる問題。SAI がタップに反応しない問題も直る可能性があります
 >   （[#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14), [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18)）。
+> - **0.7.4：** フォルダに絵が何百枚もあるとき、SAI の Open ウィンドウがずっと速く表示されるように：
+>   Galaxy Tab S6 Lite で絵が 235 枚の場合、約 16 秒が約 3 秒に。修正：SAI のサムネイルのファイルが壊れていると、
+>   そこで「Internal state incoherence has occurred」と表示される問題。
 >
 > </details>
 
