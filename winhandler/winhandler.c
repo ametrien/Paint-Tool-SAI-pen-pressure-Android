@@ -1298,6 +1298,15 @@ static DWORD WINAPI maximize_sai(LPVOID unused)
 int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
 {
     (void)inst; (void)prev; (void)cmdline; (void)show;
+    /* True pixels, whatever size SAI has. THE TRAP: SaiSize.java makes SAI
+     * bigger through Wine's dpi (LogPixels, 144 for 150%), and Wine hands a
+     * program that says nothing about dpi, as this one was, positions and
+     * sizes divided by that, while the app sends and reads real pixels (the
+     * second screen's layout, the cursor). With real SAI at 150% a window
+     * meant for x = -6 landed at -9, and at -6 with this line (2026-12-24).
+     * At 100% it changes nothing. */
+    SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+
     int argc = 0;
     wchar_t **argv = CommandLineToArgvW(GetCommandLineW(), &argc);
     if (!argv) return 1;

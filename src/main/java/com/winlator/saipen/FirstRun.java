@@ -34,4 +34,7 @@ public final class FirstRun {
     /** The cheat sheet (CheatSheetDialog): not seen yet, so it opens by
      *  itself the first time SAI Pen's screen opens. */
     public static final boolean CHEAT_SHEET_SEEN = false;
+    /** How big SAI's buttons and text are on a new install: what suits its
+     *  screen, 150% on most tablets (the owner, 2026-12-24). */
+    public static final int SAI_SIZE = SaiSize.FIT;
 }

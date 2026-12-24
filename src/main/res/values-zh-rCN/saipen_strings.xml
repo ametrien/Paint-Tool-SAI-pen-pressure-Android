@@ -53,6 +53,13 @@
     <string name="saipen_own_id_start">启动 SAI</string>
     <string name="saipen_sharpness">SAI 的屏幕清晰度。越高越清晰，但会更慢，按钮也更小。</string>
     <string name="saipen_sharpness_native">%1$d，屏幕原生分辨率</string>
+    <string name="saipen_sharpness_fit">SAI 的屏幕清晰度。越高越清晰，但会更慢。SAI 按钮的大小基本不变。</string>
+    <!-- how big SAI's buttons and text are (SaiSize) -->
+    <string name="saipen_size_title">SAI 按钮和文字的大小</string>
+    <string name="saipen_size_fit">适合此屏幕（%1$d%%）</string>
+    <string name="saipen_size_unset">按 SAI 中的设置</string>
+    <string name="saipen_size_next">SAI 按钮和文字的大小将在下次启动 SAI 时更改。</string>
+    <string name="saipen_size_what">SAI 的按钮、文字和面板有多大。更改会在下次启动 SAI 时生效。\n\n「适合此屏幕」由屏幕大小和清晰度决定。\n\n没有变化？说明在 SAI 里选过大小，SAI 会一直使用它。请在 SAI 中把 Window（窗口）> Scaling of User Interface（界面缩放）设为 Auto（自动）一次。\n\n列表中是您的 SAI 所具有的大小。较新的版本有更大的。</string>
     <string name="saipen_tip_keyboard">提示：三指轻点一下打开键盘，再轻点一下关闭。</string>
     <string name="saipen_tip_keys">提示：三指按住不动片刻，可以显示或隐藏屏幕按键。</string>
     <string name="saipen_tip_keyboard_any">提示：打开键盘以及再次关闭键盘：%1$s。</string>
@@ -334,7 +341,7 @@
     <string name="saipen_cheat_licence">没有授权时，SAI 可以运行但无法保存。SAI 授权请在 SYSTEMAX 官网购买：&lt;a href="https://www.systemax.jp/en/sai/"&gt;systemax.jp/en/sai&lt;/a&gt;。</string>
     <string name="saipen_cheat_menu_closes">四指菜单中的“Pen：授权和设置”会关闭 SAI：请先保存作品。</string>
     <string name="saipen_cheat_exit">只有通过 File（文件）> Exit（退出）正常关闭时，SAI 才会保存您的笔刷设置。</string>
-    <string name="saipen_cheat_scaling">界面太小或太大？在 SAI 中：Window（窗口）> Scaling of User Interface（界面缩放）。</string>
+    <string name="saipen_cheat_scaling">界面太小或太大？在此界面的「速度」里：「SAI 按钮和文字的大小」。或在 SAI 中：Window（窗口）> Scaling of User Interface（界面缩放）。</string>
     <string name="saipen_cheat_speed">让 SAI 不卡顿</string>
     <string name="saipen_cheat_speed_ram">这台设备有 %1$d GB 内存，所以关闭其他应用更加重要。</string>
     <string name="saipen_cheat_speed_why">SAI 是为电脑设计的。在这里，它的代码是在运行时转译的，所以需要大量内存和快速的处理器，在性能不是最强的设备上（内存不到 8 GB、处理器较慢）尤其如此。</string>
@@ -619,6 +626,7 @@
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
         <item>笔的倾斜：在 SAI 里设为 Pen Direction 的鬃毛笔刷和散布笔刷现在会跟着笔转动。默认开启，开关在此界面的「笔」里。</item>
+        <item>现在可以在 Pen 里设置 SAI 按钮和文字的大小：「速度」里的「SAI 按钮和文字的大小」。新安装时会自动选用适合屏幕的大小。您现在的大小保持不变，直到您自己选择。</item>
         <item>SAI 保存的 .psd 文件现在在作品列表中有预览图了。</item>
         <item>在作品列表中打开一幅作品，现在会显示画布尺寸。</item>
         <item>当 SAI 停止响应并被 Pen 发现时，Pen 会提供「关闭 SAI」。SAI 会保留画作的副本：重新启动后打开 Aborted Works 即可。</item>

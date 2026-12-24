@@ -57,6 +57,13 @@
     <string name="saipen_own_id_start">Запустить SAI</string>
     <string name="saipen_sharpness">Чёткость экрана SAI. Выше: чётче, но медленнее и с кнопками помельче.</string>
     <string name="saipen_sharpness_native">%1$d, как у экрана</string>
+    <string name="saipen_sharpness_fit">Чёткость экрана SAI. Выше: чётче, но медленнее. Кнопки SAI остаются почти того же размера.</string>
+    <!-- how big SAI's buttons and text are (SaiSize) -->
+    <string name="saipen_size_title">Размер кнопок и текста SAI</string>
+    <string name="saipen_size_fit">Под этот экран (%1$d%%)</string>
+    <string name="saipen_size_unset">Как задано в SAI</string>
+    <string name="saipen_size_next">Размер кнопок и текста SAI сменится при следующем запуске SAI.</string>
+    <string name="saipen_size_what">Насколько крупные в SAI кнопки, текст и панели. Изменение видно при следующем запуске SAI.\n\n«Под этот экран» зависит от размера вашего экрана и его чёткости.\n\nНичего не изменилось? Значит, размер выбран в самом SAI, и SAI оставляет его. Один раз поставьте в SAI Window > Scaling of User Interface на Auto.\n\nВ списке те размеры, которые есть в вашем SAI. В новых версиях есть и крупнее.</string>
     <string name="saipen_tip_keyboard">Совет: короткое касание тремя пальцами открывает клавиатуру, ещё одно закрывает её.</string>
     <string name="saipen_tip_keys">Совет: задержите три пальца на экране, чтобы показать или спрятать кнопки на экране.</string>
     <string name="saipen_tip_keyboard_any">Совет: открыть клавиатуру и закрыть её снова: %1$s.</string>
@@ -328,7 +335,7 @@
     <string name="saipen_cheat_licence">Без лицензии SAI работает, но не сохраняет. Лицензию SAI покупают на официальном сайте SYSTEMAX: &lt;a href="https://www.systemax.jp/en/sai/"&gt;systemax.jp/en/sai&lt;/a&gt;.</string>
     <string name="saipen_cheat_menu_closes">«Pen: лицензия и настройки» в меню четырёх пальцев закрывает SAI: сначала сохрани рисунок.</string>
     <string name="saipen_cheat_exit">Настройки кистей SAI запоминает, только если закрыть его правильно: File > Exit.</string>
-    <string name="saipen_cheat_scaling">Всё слишком мелкое или крупное? В SAI: Window > Scaling of User Interface.</string>
+    <string name="saipen_cheat_scaling">Всё слишком мелкое или крупное? На этом экране: «Скорость», «Размер кнопок и текста SAI». Или в самом SAI: Window > Scaling of User Interface.</string>
     <string name="saipen_cheat_speed">Чтобы SAI не тормозил</string>
     <string name="saipen_cheat_speed_ram">На этом устройстве %1$d ГБ памяти, поэтому закрывать другие приложения особенно важно.</string>
     <string name="saipen_cheat_speed_why">SAI сделан для компьютера. Здесь его код переводится на ходу, поэтому ему нужно много памяти и быстрый процессор. Особенно если устройство не из самых мощных (меньше 8 ГБ памяти, не самый быстрый процессор).</string>
@@ -565,6 +572,7 @@
     <string name="saipen_whats_new_cheat">Все жесты и многое другое: «Ещё», «О Pen» на этом экране.</string>
     <string-array name="saipen_whats_new">
         <item>Наклон пера: щетинные кисти и кисти с рассеиванием, для которых в SAI выбрано Pen Direction, теперь поворачиваются вместе с пером. Включено сразу, переключатель на этом экране под кнопкой «Перо».</item>
+        <item>Размер кнопок и текста SAI теперь можно выбрать в Pen: «Скорость», «Размер кнопок и текста SAI». При новой установке он сразу подбирается под экран. У вас всё останется как есть, пока вы сами не выберете размер.</item>
         <item>У файлов .psd, сохранённых в SAI, теперь есть превью в «Рисунках».</item>
         <item>На странице рисунка в «Рисунках» теперь виден размер холста.</item>
         <item>Если SAI перестал отвечать и Pen это заметил, Pen предложит «Закрыть SAI». SAI хранит свою копию рисунка: запустите его снова и откройте Aborted Works.</item>

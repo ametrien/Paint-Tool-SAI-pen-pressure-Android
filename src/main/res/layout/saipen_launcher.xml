@@ -1643,6 +1643,27 @@
                         </LinearLayout>
                         <LinearLayout style="@style/SaiPenCard">
 
+                            <!-- how big SAI's buttons and text are (SaiSize): a tap opens the list -->
+                            <LinearLayout android:id="@+id/SaiPenSizeRow" style="@style/SaiPenActionRow">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_size_title" />
+                                <TextView android:id="@+id/SaiPenSizeValue" style="@style/SaiPenRowValue" android:layout_marginStart="12dp" />
+                                <ImageView
+                                    android:id="@+id/SaiPenSizeInfo"
+                                    android:layout_width="36dp"
+                                    android:layout_height="36dp"
+                                    android:layout_marginStart="6dp"
+                                    android:padding="6dp"
+                                    android:background="@drawable/saipen_row"
+                                    android:clickable="true"
+                                    android:focusable="true"
+                                    android:contentDescription="@string/saipen_size_title"
+                                    android:src="@drawable/ic_saipen_info" />
+                                <TextView style="@style/SaiPenArrow" />
+                            </LinearLayout>
+
+                        </LinearLayout>
+                        <LinearLayout style="@style/SaiPenCard">
+
                             <LinearLayout android:id="@+id/SaiPenSharpnessRow" style="@style/SaiPenPageHead">
                                 <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_sharpness_title" />
                                 <TextView android:id="@+id/SaiPenSharpnessValue" style="@style/SaiPenRowValue" />

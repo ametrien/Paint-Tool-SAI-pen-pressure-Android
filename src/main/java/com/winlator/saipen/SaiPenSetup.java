@@ -117,8 +117,12 @@ public final class SaiPenSetup {
         linkSettings(container.getRootDir());
 
         File userReg = new File(prefix, "user.reg");
+        int saiSize = android.preference.PreferenceManager.getDefaultSharedPreferences(context)
+            .getInt(SaiSize.PREF_START, SaiSize.UNSET);
         try (WineRegistryEditor reg = new WineRegistryEditor(userReg)) {
             reg.setStringValue("Software\\Wine\\DllOverrides", "wintab32", "native,builtin");
+            /* how big SAI is (SaiSize); never chosen: the number stays as it is */
+            if (saiSize != SaiSize.UNSET) reg.setDwordValue("Control Panel\\Desktop", "LogPixels", SaiSize.dpi(saiSize));
         }
 
         applyLanguage(context, prefix);

@@ -125,6 +125,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
      *  there. `worker` keeps only the timelapse work, which must run in turn. */
     private final ExecutorService others = Guard.worker("saipen-jobs", 1, Thread.NORM_PRIORITY, e -> jobFailed());
     private int recentRound;
+    /** The sizes the SAI in use has (SaiSize.offered), read once SAI is found. */
+    private int[] saiSizes = SaiSize.common();
+    /** Shows SAI's size again: it goes by the sharpness, the turn and the SAI in use. */
+    private Runnable showSaiSize = () -> {};
     /** A drawing tapped in the row of recent ones: SAI opens it (launchNow). */
     private File drawingToOpen;
     private SharedPreferences prefs;
@@ -316,6 +320,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         autostart.setChecked(prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART));
         autostart.setOnCheckedChangeListener((b, on) -> prefs.edit().putBoolean(PREF_AUTOSTART, on).apply());
         setUpSharpness();
+        setUpSaiSize();
         setUpScreenTurn();
         setUpLanguage();
         setUpFastCores();
@@ -756,6 +761,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         r.heading("Pen's settings");
         int h = screenHeight();
         r.item("Screen sharpness", h + (h == SaiLocator.defaultScreenHeight(shortSide()) ? " (default)" : ""));
+        r.item("SAI's size", saiSizeNote(saiSizes));
         r.item("Screen drawing", FrontBuffer.readMode(getFilesDir()).name().toLowerCase(root).replace('_', ' '));
         r.item("Fast processor cores", SaiCores.readMode(getFilesDir()).name().toLowerCase(root));
         int stored = prefs.getInt(SaiProcessors.PREF, SaiProcessors.AUTO), seen = saiProcessors();
@@ -1550,7 +1556,11 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 else {
                     // a new container: this device's own System ID (DeviceSerial)
                     DeviceSerial.writeIfMissing(this);
-                    prefs.edit().putLong(PREF_OWN_ID_SINCE, System.currentTimeMillis()).apply();
+                    SharedPreferences.Editor e = prefs.edit().putLong(PREF_OWN_ID_SINCE, System.currentTimeMillis());
+                    // a new install: SAI in a size that suits the screen, from its first start (SaiSize)
+                    if (!prefs.contains(SaiSize.PREF)) e.putInt(SaiSize.PREF, FirstRun.SAI_SIZE);
+                    e.apply();
+                    showSaiSize.run();
                     onContainer(created);
                 }
             });
@@ -2294,8 +2304,65 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 if (!checked) return;
                 prefs.edit().putInt(PREF_SCREEN_HEIGHT, h).apply();
                 value.setText(String.valueOf(h));
+                showSaiSize.run();
             });
         }
+    }
+
+    /** "Size of SAI's buttons and text" (SaiSize): what suits this screen, or
+     *  any size the SAI in use has. Saved here, put into Wine at Start SAI. */
+    private void setUpSaiSize() {
+        TextView value = findViewById(R.id.SaiPenSizeValue);
+        TextView sharpness = findViewById(R.id.SaiPenSharpnessWhat);
+        showSaiSize = () -> {
+            int stored = prefs.getInt(SaiSize.PREF, SaiSize.UNSET);
+            value.setText(stored == SaiSize.UNSET ? getString(R.string.saipen_size_unset) : saiSize(saiSizes) + "%");
+            /* a size that suits the screen goes along with the sharpness */
+            sharpness.setText(stored == SaiSize.FIT ? R.string.saipen_sharpness_fit : R.string.saipen_sharpness);
+        };
+        showSaiSize.run();
+        findViewById(R.id.SaiPenSizeInfo).setOnClickListener(v -> rowInfo(R.string.saipen_size_title, R.string.saipen_size_what));
+        findViewById(R.id.SaiPenSizeRow).setOnClickListener(v -> {
+            int[] sizes = saiSizes;
+            int stored = prefs.getInt(SaiSize.PREF, SaiSize.UNSET), now = saiSize(sizes);
+            String[] labels = new String[sizes.length + 1];
+            labels[0] = getString(R.string.saipen_size_fit, suggestedSaiSize(sizes));
+            /* never chosen: none is marked, SAI is as big as set there */
+            int checked = stored == SaiSize.FIT ? 0 : -1;
+            for (int i = 0; i < sizes.length; i++) {
+                labels[i + 1] = sizes[i] + "%";
+                if (stored != SaiSize.FIT && sizes[i] == now) checked = i + 1;
+            }
+            pickOne(R.string.saipen_size_title, labels, checked, i -> {
+                prefs.edit().putInt(SaiSize.PREF, i == 0 ? SaiSize.FIT : sizes[i - 1]).apply();
+                showSaiSize.run();
+                Toast.makeText(this, R.string.saipen_size_next, Toast.LENGTH_LONG).show();
+            });
+        });
+    }
+
+    /** SAI's size for its next start, in percent (SaiSize.UNSET: never chosen). */
+    private int saiSize(int[] offered) {
+        return SaiSize.resolve(prefs.getInt(SaiSize.PREF, SaiSize.UNSET), suggestedSaiSize(offered), offered);
+    }
+
+    private int suggestedSaiSize(int[] offered) {
+        String[] wh = wineScreenSize().split("x");
+        return SaiSize.suggested(Integer.parseInt(wh[0]), Integer.parseInt(wh[1]), saiPpi(), offered);
+    }
+
+    /** How many of SAI's pixels are in an inch of this screen. */
+    private float saiPpi() {
+        DisplayMetrics dm = realMetrics();
+        return SaiSize.ppi(dm.xdpi, dm.ydpi, dm.densityDpi) * screenHeight() / shortSide();
+    }
+
+    /** For the log and a report: "150% (suits the screen, 243 pixels per inch)". */
+    private String saiSizeNote(int[] offered) {
+        int stored = prefs.getInt(SaiSize.PREF, SaiSize.UNSET);
+        String ppi = ", " + Math.round(saiPpi()) + " pixels per inch)";
+        if (stored == SaiSize.UNSET) return "as set in SAI (never chosen" + ppi;
+        return saiSize(offered) + "%" + (stored == SaiSize.FIT ? " (suits the screen" : " (chosen") + ppi;
     }
 
     /** Landscape or portrait, under Change SAI: a lying and a standing
@@ -2317,6 +2384,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             halves[i].setOnClickListener(v -> {
                 prefs.edit().putBoolean(ScreenTurn.PREF_PORTRAIT, thisPortrait).apply();
                 show.run();
+                showSaiSize.run();
             });
         }
         show.run();
@@ -2476,6 +2544,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             return;
         }
         if (saiDir != null) {
+            readSaiSizes(new File(saiDir, "sai2.exe"));
             tvStatus.setText(R.string.saipen_ready);
             tvSaiPath.setText(saiDir.getPath());
         }
@@ -2507,6 +2576,18 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
         else if (autoLaunch && saiDir != null) launch();
         autoLaunch = false;
+    }
+
+    /** Which sizes this SAI has (SaiSize.offered): its versions differ. */
+    private void readSaiSizes(File exe) {
+        others.execute(() -> {
+            int[] sizes = SaiSize.offered(exe);
+            ui.post(() -> {
+                if (isDestroyed() || saiDir == null || !exe.equals(new File(saiDir, "sai2.exe"))) return;
+                saiSizes = sizes;
+                showSaiSize.run();
+            });
+        });
     }
 
     /** First start: search the device for SAI, or pick its folder? */
@@ -3391,6 +3472,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
         /* where SAI's drive letters lead, for time on drawings saved outside F: (CanvasTime) */
         prefs.edit().putString(CanvasTime.PREF_DRIVES, container.getDrives()).apply();
         container.setScreenSize(wineScreenSize());
+        /* how big SAI's buttons and text are; SaiPenSetup puts it into Wine */
+        int[] sizes = SaiSize.offered(f.exe());
+        prefs.edit().putInt(SaiSize.PREF_START, saiSize(sizes)).apply();
+        Log.i(TAG, "SAI's size: " + saiSizeNote(sizes));
         /* No Microsoft components: SAI draws with GDI and needs none of the
          * DirectX parts, Visual C++ runtimes or Windows Media decoder, and
          * the APK does not carry them (build.sh). Turning them off also puts

@@ -140,9 +140,11 @@ Five steps to draw in SAI:
 
 ### Good to know on the first day
 
-1. **Everything too small or too big?** In SAI open **Window > Scaling of User Interface**. SAI
-   Pen's screen also has **SAI's screen sharpness**: a lower one makes everything bigger and
-   faster.
+1. **Everything too small or too big?** On Pen's start screen open **Speed** and pick a **Size of
+   SAI's buttons and text**. A new install starts with a size that fits your screen, 150% on most
+   tablets. A change shows the next time SAI starts. SAI has the same setting itself, **Window >
+   Scaling of User Interface**: a size you pick there stays, whatever Pen says, until you set it
+   back to **Auto**. A lower **Screen sharpness**, also under **Speed**, can make SAI faster.
 
    <details>
    <summary>Settings that look good so far, and a screenshot</summary>
@@ -762,8 +764,8 @@ faster processor and more RAM lag less.
   battery saver, heat, storage) and what helps.
 - Try a lower **Screen sharpness** under **Speed** before you tap **Start SAI**. In theory,
   fewer pixels to draw means faster strokes. In my experience it doesn't change much, but it's
-  still worth a try on your device. If everything gets too big, change **Window > Scaling of User
-  Interface** in SAI.
+  still worth a try on your device. If everything gets too big, pick another **Size of SAI's
+  buttons and text** right above it.
 - Use a smaller canvas with fewer layers.
 - Close other apps before drawing, so that SAI has more RAM.
 - Use lighter brushes. The ones with texture or blending are the heaviest, and the plain round
