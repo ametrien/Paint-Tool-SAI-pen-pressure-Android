@@ -873,6 +873,21 @@ while the pen is near, and 0.5 s after**（笔靠近时及之后 0.5 秒内忽�
 </details>
 
 <details>
+<summary><b>双指缩放的方向反了</b></summary>
+
+两指张开反而缩小，两指捏合反而放大？很可能是 SAI 中勾选了反转鼠标滚轮缩放方向的选项。
+Pen 把双指缩放作为滚轮转动发送给 SAI，所以 SAI 也会把它反过来。
+如果您使用从电脑复制来的 SAI 文件夹，这个设置可能也一起带过来了。
+
+用下面任意一种方法即可（不要两种都用）：
+
+- **在 Pen 中**（从 0.6.4 起）：打开 **Pen > Mouse wheel (experimental)**（笔 > 鼠标滚轮（实验性）），
+  开启 **Pinch zooms the other way**（反向双指缩放）。鼠标滚轮仍保持您在 SAI 中的设置。
+- **在 SAI 中：** 取消勾选反转鼠标滚轮缩放方向的选项。
+
+</details>
+
+<details>
 <summary><b>怎样打开键盘，来输入文件名或画布尺寸？</b></summary>
 
 1. 在 SAI 里，点您想输入的框（文件名、宽度、高度）。

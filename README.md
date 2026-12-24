@@ -1011,6 +1011,21 @@ two on.
 </details>
 
 <details>
+<summary><b>Pinching zooms the wrong way round</b></summary>
+
+Spreading two fingers zooms out and pinching them together zooms in? Most likely SAI's option to
+reverse the mouse wheel's zoom is ticked. SAI turns the pinch round as well, because Pen sends it
+to SAI as wheel turns. The setting can come along when you bring your own SAI folder from a computer.
+
+Either of these fixes it (one, not both):
+
+- **In Pen** (since 0.6.4): open **Pen > Mouse wheel (experimental)** and turn on
+  **Pinch zooms the other way**. A mouse wheel stays as you set it in SAI.
+- **In SAI:** untick the option that reverses the mouse wheel's zoom.
+
+</details>
+
+<details>
 <summary><b>How do I open the keyboard, to type a file name or a canvas size?</b></summary>
 
 1. In SAI, tap the box you want to type in (the file name, the width, the height).
