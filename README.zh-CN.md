@@ -396,11 +396,11 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 >   （[#20](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/20)）。竖屏 SAI。
 >   带「报告问题」的帮助按钮。Pen 会发现以笔加鼠标形式出现的笔并提供修复
 >   （[#17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17)）。
-> - **0.7.3：** 笔的倾斜：设为 Pen Direction 的鬃毛笔刷和散布笔刷会跟着笔转动。「启动 SAI2」下面的「SAI2 界面大小」：
+> - **0.7.3：** 「启动 SAI2」下面的「SAI2 界面大小」：
 >   新安装时从 150% 开始。选择 Exit 或「Pen：授权和设置」时，SAI 会先询问未保存的作品。作品列表中显示 .psd 预览图和画布尺寸。
 >   SAI 停止响应时，Pen 会提供「关闭 SAI」，「报告问题」会说明 SAI 卡在哪里。如果缩放卡顿
 >   （[#15](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/15)），可以试试
->   屏幕清晰度 1200 和双指平滑移动画布（实验性）。修复：可能导致 SAI 卡死的一个问题
+>   屏幕清晰度 1200 和双指平滑移动画布（实验性）。笔的倾斜：SAI 本身只支持一半，只有少数笔刷会朝笔倾斜的方向转动。修复：可能导致 SAI 卡死的一个问题
 >   （[#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21)），
 >   以及切换应用后 SAI 一直卡住的问题。SAI 对点按没有反应的问题也可能已修复
 >   （[#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14), [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18)）。

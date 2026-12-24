@@ -626,12 +626,12 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>笔的倾斜：在 SAI 里设为 Pen Direction 的鬃毛笔刷和散布笔刷现在会跟着笔转动。默认开启，开关在此界面的「笔」里。</item>
         <item>现在可以在 Pen 里设置 SAI 按钮和文字的大小：「启动 SAI2」下面的「SAI2 界面大小」。新安装时从 150% 开始。您现在的大小保持不变。想在 Pen 里更改，请先在 SAI 中把 Window（窗口）> Scaling of User Interface（界面缩放）设为 Auto（自动）一次，然后在 Pen 里选择大小。</item>
         <item>四指轻点打开的菜单：选择 Exit 或「Pen：授权和设置」时，SAI 现在会先询问未保存的作品。以前未保存的内容会丢失。</item>
         <item>SAI 保存的 .psd 文件现在在作品列表中有预览图了。</item>
         <item>在作品列表中打开一幅作品，现在会显示画布尺寸。</item>
         <item>如果缩放或移动画布时卡顿，有两项新设置可以试试：「屏幕清晰度」里的 1200（高分辨率屏幕），以及「手势」里的「双指平滑移动画布」。后者是实验性功能，默认关闭。</item>
+        <item>笔的倾斜（以 SAI 支持的为限）：SAI 本身只支持一半，而且只有少数笔刷支持。在 SAI 里设为 Pen Direction 的鬃毛笔刷和散布笔刷会朝笔倾斜的方向转动，倾斜得更多不会有变化。开关在此界面的「笔」里。</item>
         <item>当 SAI 停止响应并被 Pen 发现时，Pen 会提供「关闭 SAI」。SAI 会保留画作的副本：重新启动后打开 Aborted Works 即可。</item>
         <item>「报告问题」现在也包含 SAI 自己记录的错误，以及 SAI 卡住时内部的情况。SAI 的错误可在「帮助」的「SAI 自己的错误日志」中查看。</item>
         <item>修复了可能导致 SAI 时不时卡死的一个问题。</item>

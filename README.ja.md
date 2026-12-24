@@ -444,11 +444,12 @@ SAI にはなかったいくつかの機能を加えます。
 >   SAI のテキストツールで自分のフォント（[#20](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/20)）。
 >   縦向きの SAI。「問題を報告」のあるヘルプボタン。ペンとマウスの両方として届くペンに気づいて、直し方を提案
 >   （[#17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17)）。
-> - **0.7.3：** ペンの傾き：「ペンの方向」に設定した筆や散布のブラシが、ペンに合わせて回ります。「SAI2 を起動」の下の
+> - **0.7.3：** 「SAI2 を起動」の下の
 >   「SAI2 の UI サイズ」：新しくインストールした場合は 150%。Exit と「Pen：ライセンスと設定」では、SAI が先に未保存の絵を
 >   確認します。「絵」に .psd のプレビューとキャンバスサイズを表示。SAI が応答しなくなると「SAI を閉じる」を表示し、
 >   「問題を報告」に止まった場所が入ります。ズームが遅いときは（[#15](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/15)）
->   「画面の精細さ」の 1200 と、2本指のなめらかな移動（試験的）を試せます。修正：SAI がフリーズする原因と思われる問題
+>   「画面の精細さ」の 1200 と、2本指のなめらかな移動（試験的）を試せます。ペンの傾き：SAI が対応するのは一部のブラシと、
+>   傾けた向きだけです。修正：SAI がフリーズする原因と思われる問題
 >   （[#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21)）、
 >   アプリの切り替え後に SAI が止まったままになる問題。SAI がタップに反応しない問題も直る可能性があります
 >   （[#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14), [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18)）。

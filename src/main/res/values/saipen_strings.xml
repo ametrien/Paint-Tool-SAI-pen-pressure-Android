@@ -660,12 +660,12 @@
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Pen tilt: bristle and scatter brushes that are set to Pen Direction in SAI now turn with your pen. It is on at first; the switch is under Pen on this screen.</item>
         <item>The size of SAI\'s buttons and text can now be set in Pen: SAI2\'s UI size, under Start SAI2. New installs start at 150%. Yours stays as it is. To change it from Pen, set Window > Scaling of User Interface in SAI to Auto once, then pick a size in Pen.</item>
         <item>The menu that opens with four fingers: Exit and Pen: licence and settings now let SAI ask about unsaved drawings first. Before, unsaved work was lost.</item>
         <item>The .psd files SAI saves now have a preview in Drawings.</item>
         <item>The page of a drawing in Drawings now shows its canvas size.</item>
         <item>If zooming or moving the canvas lags, there are two new things to try: 1200 under Screen sharpness (on sharper screens), and Two fingers move the canvas smoothly under Gestures. That one is experimental and off at first.</item>
+        <item>Pen tilt, as far as SAI has it: SAI itself supports only half of it, in a few brushes. Bristle and scatter brushes set to Pen Direction in SAI turn to the side your pen leans. Leaning it more changes nothing. The switch is under Pen on this screen.</item>
         <item>If SAI stops answering and Pen notices it, Pen offers Close SAI. SAI keeps its own copy of the drawing: start it again and open the Aborted Works.</item>
         <item>Report a problem now carries the errors SAI wrote down too, and what went on inside SAI if it froze. To read SAI\'s errors: Help, SAI\'s own error log.</item>
         <item>A likely cause of SAI freezing now and then is fixed.</item>

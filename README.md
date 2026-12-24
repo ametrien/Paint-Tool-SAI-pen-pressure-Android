@@ -504,12 +504,12 @@ is Winlator (Wine and Box64), which runs SAI.
 >   as pen + mouse and offers the fix
 >   ([#17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17)). Fixes: the
 >   eraser end's Gestures row works, SAI's questions hidden behind its window come to the front.
-> - **0.7.3:** Pen tilt: bristle and scatter brushes set to Pen Direction turn with your pen. SAI2's UI
->   size, under Start SAI2: new installs start at 150%. Exit and *Pen: licence and settings* let SAI
+> - **0.7.3:** SAI2's UI size, under Start SAI2: new installs start at 150%. Exit and *Pen: licence and settings* let SAI
 >   ask about unsaved drawings first. Drawings shows previews of SAI's .psd files and a drawing's
 >   canvas size. If SAI stops answering, Pen offers Close SAI, and Report a problem says where SAI got
 >   stuck. To try if zooming lags ([#15](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/15)): a Screen sharpness of 1200 and an experimental smoother
->   two-finger move. Fixes: a likely cause of SAI freezing ([#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21)), SAI staying frozen after an
+>   two-finger move. Pen tilt, as far as SAI has it: only half of it, in a few brushes, which turn to
+>   the side your pen leans. Fixes: a likely cause of SAI freezing ([#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21)), SAI staying frozen after an
 >   app switch, and a possible fix for SAI ignoring taps ([#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14), [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18)).
 >
 > </details>
