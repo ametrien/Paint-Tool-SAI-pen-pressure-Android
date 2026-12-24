@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 5a2f248..f3cb10d 100644
+index 5a2f248..08632cd 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -5,14 +5,45 @@ android {
@@ -15,8 +15,8 @@ index 5a2f248..f3cb10d 100644
          targetSdkVersion 28
 -        versionCode 33
 -        versionName "11.2"
-+        versionCode 118
-+        versionName "0.7.3-pretest17"
++        versionCode 119
++        versionName "0.7.3-pretest18"
 +    }
 +
 +    /* SAI Pen: the release key lives outside the repository (build.sh says

@@ -661,7 +661,7 @@
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
         <item>Pen tilt: bristle and scatter brushes that are set to Pen Direction in SAI now turn with your pen. It is on at first; the switch is under Pen on this screen.</item>
-        <item>The size of SAI\'s buttons and text can now be set in Pen: SAI\'s size, under Start SAI. New installs start at 150%. Yours stays as it is until you pick one.</item>
+        <item>The size of SAI\'s buttons and text can now be set in Pen: SAI\'s size, under Start SAI. New installs start at 150%. Yours stays as it is. To change it from Pen, set Window > Scaling of User Interface in SAI to Auto once, then pick a size in Pen.</item>
         <item>The .psd files SAI saves now have a preview in Drawings.</item>
         <item>The page of a drawing in Drawings now shows its canvas size.</item>
         <item>If SAI stops answering and Pen notices it, Pen offers Close SAI. SAI keeps its own copy of the drawing: start it again and open the Aborted Works.</item>
