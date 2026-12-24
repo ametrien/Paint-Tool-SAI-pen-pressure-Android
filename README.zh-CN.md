@@ -298,7 +298,7 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 > 🌱 **一个人（我！）的业余项目。** 问题与反馈：[反馈问题](#报告问题)。
 >
 > <details>
-> <summary>更新内容，0.4.19 至 0.6.7</summary>
+> <summary>更新内容，0.4.19 至 0.7.3</summary>
 >
 > 利用业余时间制作，与 [macOS 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)一起。
 > 在 Reddit 上首次发布之后，这些改进都来自大家的评论和反馈。谢谢各位！
@@ -385,6 +385,25 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 > - **0.6.7：** 绘画年度回顾：每年 1 月 1 日会自动打开您这一年的回顾（时间、笔画、领奖台上的最佳作品、奖项、
 >   您画过的所有作品），Stats 也可以为任意日期范围生成回顾。只有在您同意时才会保留作品的小图，且仅保存在设备上。
 >   All drawings 可以按笔画数和时间排序。
+> - **0.6.8：** 不关闭 SAI 就能调整笔压：「笔」标签（在 SAI 上四指按住不动）和浮在画布上的小面板。支持简体中文。
+>   回顾中的奖项会显示作品的图片。同名的作品会各自记录时间。
+> - **0.7.0：** 屏幕按键可以起名：为快捷键起一次名称（Ctrl+Z 是撤销），所有使用这些按键的按钮都会显示。按钮可显示按键、
+>   名称或两者，按住会重复，大小可选小、中、大，分组可以横排或竖排。
+> - **0.7.1：** 应用改名为 **Pen**（原名 SAI Pen）。只修复问题：在带有自己笔的数位屏上，笔又能画了（Huion Kamvas Slate 11，
+>   [#16](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/16)）；SAI 启动后
+>   应该不会再对笔和点击没有反应（[#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14)）。
+> - **0.7.2：** SAI 上方的参考窗口（Ref 按钮）：在画作旁显示参考图，或可摆姿势的 3D 人体。在 SAI 的 Text 工具中使用自己的字体
+>   （[#20](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/20)）。竖屏 SAI。
+>   带「报告问题」的帮助按钮。Pen 会发现以笔加鼠标形式出现的笔并提供修复
+>   （[#17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17)）。
+> - **0.7.3：** 笔的倾斜：设为 Pen Direction 的鬃毛笔刷和散布笔刷会跟着笔转动。「启动 SAI2」下面的「SAI2 界面大小」：
+>   新安装时从 150% 开始。选择 Exit 或「Pen：授权和设置」时，SAI 会先询问未保存的作品。作品列表中显示 .psd 预览图和画布尺寸。
+>   SAI 停止响应时，Pen 会提供「关闭 SAI」，「报告问题」会说明 SAI 卡在哪里。如果缩放卡顿
+>   （[#15](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/15)），可以试试
+>   屏幕清晰度 1200 和双指平滑移动画布（实验性）。修复：可能导致 SAI 卡死的一个问题
+>   （[#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21)），
+>   以及切换应用后 SAI 一直卡住的问题。SAI 对点按没有反应的问题也可能已修复
+>   （[#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14), [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18)）。
 >
 > </details>
 
@@ -892,10 +911,10 @@ while the pen is near, and 0.5 s after**（笔靠近时及之后 0.5 秒内忽�
 
 **用四根手指同时点一下屏幕**，一个菜单会从左边滑出来：
 
-- **Pen: licence and settings**（Pen：授权和设置）会关闭 SAI 并打开 Pen 的界面。请先保存您的
-  作品：未保存的内容会丢失。
+- **Pen: licence and settings**（Pen：授权和设置）会关闭 SAI 并打开 Pen 的界面。SAI 会先
+  询问未保存的作品。
 - **Keyboard** 打开平板的键盘，和三指点击一样。
-- **Toggle Fullscreen**（切换全屏）、**Magnifier**（放大镜）和 **Exit**（关闭 SAI），还有几个 Winlator 自己的
+- **Toggle Fullscreen**（切换全屏）、**Magnifier**（放大镜）和 **Exit**（关闭 SAI，SAI 会先询问未保存的作品），还有几个 Winlator 自己的
   工具，比如 **Task Manager**（任务管理器）和 **Logs**（日志）。
 
 点菜单外面，或者把它向左划回去，就能关闭它。

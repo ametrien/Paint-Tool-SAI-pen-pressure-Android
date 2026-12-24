@@ -662,19 +662,16 @@
     <string-array name="saipen_whats_new">
         <item>Pen tilt: bristle and scatter brushes that are set to Pen Direction in SAI now turn with your pen. It is on at first; the switch is under Pen on this screen.</item>
         <item>The size of SAI\'s buttons and text can now be set in Pen: SAI2\'s UI size, under Start SAI2. New installs start at 150%. Yours stays as it is. To change it from Pen, set Window > Scaling of User Interface in SAI to Auto once, then pick a size in Pen.</item>
+        <item>The menu that opens with four fingers: Exit and Pen: licence and settings now let SAI ask about unsaved drawings first. Before, unsaved work was lost.</item>
         <item>The .psd files SAI saves now have a preview in Drawings.</item>
         <item>The page of a drawing in Drawings now shows its canvas size.</item>
+        <item>If zooming or moving the canvas lags, there are two new things to try: 1200 under Screen sharpness (on sharper screens), and Two fingers move the canvas smoothly under Gestures. That one is experimental and off at first.</item>
         <item>If SAI stops answering and Pen notices it, Pen offers Close SAI. SAI keeps its own copy of the drawing: start it again and open the Aborted Works.</item>
         <item>Report a problem now carries the errors SAI wrote down too, and what went on inside SAI if it froze. To read SAI\'s errors: Help, SAI\'s own error log.</item>
         <item>A likely cause of SAI freezing now and then is fixed.</item>
         <item>After switching to another app and back, SAI could stay frozen until the next switch. Fixed.</item>
-        <item>Ref, next to the on-screen keys: a reference window over SAI. A picture beside your drawing (paste it, drop it from another app, or keep pictures in Documents/SAI Drawings/References) with blur, black and white, values, flip and see-through.</item>
-        <item>3D in the reference window: a body to pose, with ready poses and hands. The new 3D poses button on this screen sets up poses and saves them. Your own .glb models can be added too.</item>
-        <item>Fonts: your own .ttf fonts in SAI\'s Text tool. Add them with the new Fonts button, then start SAI again.</item>
-        <item>SAI in portrait: pick the lying or the standing tablet under Change SAI2. While SAI runs: hold four fingers, Windows tab, Turn SAI to portrait. SAI asks to save first.</item>
-        <item>Help: Report a problem asks what\'s wrong, and for a pen, keyboard or controller makes a short check first.</item>
-        <item>A pen that comes as pen and mouse (some drawing pads, a pen tablet by USB) did nothing in SAI. Pen now notices it and offers the fix.</item>
-        <item>Fixes: the Gestures row for the pen\'s eraser end works. A SAI question hidden behind its window comes to the front. SAI is made the active window after it starts, for SAI ignoring taps.</item>
+        <item>If SAI ignores every tap: Pen now keeps asking until SAI is the active window, and gives SAI the focus back if it loses it. If it still happens, please send a report: Help, Report a problem.</item>
+        <item>Fixes: timelapse frames no longer pile up to hundreds of MB while you draw. The Starting SAI screen no longer goes away too early if you leave Pen while SAI loads. The report page scrolls again.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->

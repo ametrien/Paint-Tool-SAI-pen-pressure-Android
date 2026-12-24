@@ -628,19 +628,16 @@
     <string-array name="saipen_whats_new">
         <item>笔的倾斜：在 SAI 里设为 Pen Direction 的鬃毛笔刷和散布笔刷现在会跟着笔转动。默认开启，开关在此界面的「笔」里。</item>
         <item>现在可以在 Pen 里设置 SAI 按钮和文字的大小：「启动 SAI2」下面的「SAI2 界面大小」。新安装时从 150% 开始。您现在的大小保持不变。想在 Pen 里更改，请先在 SAI 中把 Window（窗口）> Scaling of User Interface（界面缩放）设为 Auto（自动）一次，然后在 Pen 里选择大小。</item>
+        <item>四指轻点打开的菜单：选择 Exit 或「Pen：授权和设置」时，SAI 现在会先询问未保存的作品。以前未保存的内容会丢失。</item>
         <item>SAI 保存的 .psd 文件现在在作品列表中有预览图了。</item>
         <item>在作品列表中打开一幅作品，现在会显示画布尺寸。</item>
+        <item>如果缩放或移动画布时卡顿，有两项新设置可以试试：「屏幕清晰度」里的 1200（高分辨率屏幕），以及「手势」里的「双指平滑移动画布」。后者是实验性功能，默认关闭。</item>
         <item>当 SAI 停止响应并被 Pen 发现时，Pen 会提供「关闭 SAI」。SAI 会保留画作的副本：重新启动后打开 Aborted Works 即可。</item>
         <item>「报告问题」现在也包含 SAI 自己记录的错误，以及 SAI 卡住时内部的情况。SAI 的错误可在「帮助」的「SAI 自己的错误日志」中查看。</item>
         <item>修复了可能导致 SAI 时不时卡死的一个问题。</item>
         <item>切换到别的应用再回来后，SAI 有时会一直卡住，直到下一次切换。已修复。</item>
-        <item>屏幕按键旁的 Ref：SAI 上方的参考窗口。在画作旁显示参考图（粘贴、从其他应用拖入，或放在 Documents/SAI Drawings/References 中），可模糊、黑白、明暗、翻转和半透明。</item>
-        <item>参考窗口中的 3D：可摆姿势的人体，附带现成的姿势和手势。此界面上新的「3D 姿势」按钮可设置并保存姿势。也可以添加自己的 .glb 模型。</item>
-        <item>字体：在 SAI 的 Text 工具中使用你自己的 .ttf 字体。用新的「字体」按钮添加，然后重新启动 SAI。</item>
-        <item>竖屏 SAI：在「更换 SAI2」下方选择横放或竖放的平板。SAI 运行时：四指长按，Windows 标签，「将 SAI 转为竖屏」。SAI 会先询问是否保存。</item>
-        <item>帮助：「报告问题」会先问出了什么问题；对于笔、键盘或手柄，会先做一个简短检查。</item>
-        <item>以笔加鼠标形式出现的笔（部分绘画板、USB 数位板）在 SAI 中无法使用。现在 Pen 会发现并提供修复。</item>
-        <item>修复：笔的橡皮擦端的 Gestures 设置现在有效。藏在窗口后面的 SAI 提问会显示到前面。SAI 启动后会成为活动窗口，减少 SAI 不响应点按的情况。</item>
+        <item>SAI 对所有点按都没有反应时：Pen 现在会反复尝试，直到 SAI 成为活动窗口；SAI 失去焦点时也会把焦点还给它。如果仍然发生，请发送报告：「帮助」里的「报告问题」。</item>
+        <item>修复：画画时延时视频的帧不再堆积到几百 MB。SAI 加载时离开 Pen，「正在启动 SAI」的画面不再过早消失。报告页面又可以滚动了。</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">笔刷</string>

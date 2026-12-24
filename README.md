@@ -360,7 +360,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.7.2</summary>
+> <summary>What's new, 0.4.19 to 0.7.3</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -504,6 +504,13 @@ is Winlator (Wine and Box64), which runs SAI.
 >   as pen + mouse and offers the fix
 >   ([#17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17)). Fixes: the
 >   eraser end's Gestures row works, SAI's questions hidden behind its window come to the front.
+> - **0.7.3:** Pen tilt: bristle and scatter brushes set to Pen Direction turn with your pen. SAI2's UI
+>   size, under Start SAI2: new installs start at 150%. Exit and *Pen: licence and settings* let SAI
+>   ask about unsaved drawings first. Drawings shows previews of SAI's .psd files and a drawing's
+>   canvas size. If SAI stops answering, Pen offers Close SAI, and Report a problem says where SAI got
+>   stuck. To try if zooming lags ([#15](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/15)): a Screen sharpness of 1200 and an experimental smoother
+>   two-finger move. Fixes: a likely cause of SAI freezing ([#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21)), SAI staying frozen after an
+>   app switch, and a possible fix for SAI ignoring taps ([#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14), [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18)).
 >
 > </details>
 
@@ -1042,10 +1049,10 @@ The three-finger tap can be changed under **Gestures** on Pen's start screen.
 
 **Tap the screen with four fingers at once** and a menu slides in from the left:
 
-- **Pen: licence and settings** closes SAI and opens Pen's screen. Save your drawing
-  first: unsaved work is lost.
+- **Pen: licence and settings** closes SAI and opens Pen's screen. SAI asks about unsaved
+  drawings first.
 - **Keyboard** opens the tablet's keyboard, the same as a three-finger tap.
-- **Toggle Fullscreen**, **Magnifier** and **Exit** (closes SAI), and a few more of Winlator's own
+- **Toggle Fullscreen**, **Magnifier** and **Exit** (closes SAI, which asks about unsaved drawings first), and a few more of Winlator's own
   tools, such as **Task Manager** and **Logs**.
 
 Tap outside the menu, or swipe it back to the left, to close it.

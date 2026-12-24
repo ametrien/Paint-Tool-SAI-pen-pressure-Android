@@ -330,7 +330,7 @@ SAI にはなかったいくつかの機能を加えます。
 > [問題の報告](#問題の報告)をご覧ください。
 >
 > <details>
-> <summary>新機能、0.4.19 から 0.6.7 まで</summary>
+> <summary>新機能、0.4.19 から 0.7.3 まで</summary>
 >
 > 空いた時間に、[macOS 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)と一緒に作っています。
 > Reddit での最初の公開のあと、以下の改善は皆さんのコメントや報告のおかげで生まれました。本当にありがとうございます！
@@ -432,6 +432,26 @@ SAI にはなかったいくつかの機能を加えます。
 > - **0.6.7：** 作画の振り返り：毎年1月1日に、その年の振り返りが自動で開きます（時間、ストローク、表彰台に並ぶ
 >   トップの作品、アワード、描いたすべての作品）。Stats から好きな期間の振り返りも作れます。作品の小さな画像は、
 >   「はい」と答えたときだけ、端末の中にだけ保存されます。All drawings をストローク数と時間で並べ替えられるように。
+> - **0.6.8：** SAI を開いたまま筆圧を変えられる「ペン」タブ（SAI の上で4本指を長押し）と、キャンバスの上に浮かべる
+>   小さなパネル。簡体字中国語に対応。まとめのアワードに絵の画像を表示。同じ名前の絵も、それぞれの時間を記録。
+> - **0.7.0：** 画面上のキーに名前：ショートカットに一度名前を付けると（Ctrl+Z は元に戻す）、同じキーのボタンすべてに
+>   表示されます。キー、名前、または両方を表示。押し続けると繰り返し。キーの大きさは小・中・大、グループは縦並びか横並び。
+> - **0.7.1：** アプリの名前が **Pen** だけに（以前は SAI Pen）。不具合の修正のみ：専用ペンのある液タブで、ペンが
+>   また描けるように（Huion Kamvas Slate 11、[#16](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/16)）。
+>   起動後の SAI がペンやタップに反応しなくなる問題が起きにくく
+>   （[#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14)）。
+> - **0.7.2：** SAI の上の参考画像ウィンドウ（Ref ボタン）：絵の横に参考画像や、ポーズを付けられる 3D の人体。
+>   SAI のテキストツールで自分のフォント（[#20](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/20)）。
+>   縦向きの SAI。「問題を報告」のあるヘルプボタン。ペンとマウスの両方として届くペンに気づいて、直し方を提案
+>   （[#17](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/17)）。
+> - **0.7.3：** ペンの傾き：「ペンの方向」に設定した筆や散布のブラシが、ペンに合わせて回ります。「SAI2 を起動」の下の
+>   「SAI2 の UI サイズ」：新しくインストールした場合は 150%。Exit と「Pen：ライセンスと設定」では、SAI が先に未保存の絵を
+>   確認します。「絵」に .psd のプレビューとキャンバスサイズを表示。SAI が応答しなくなると「SAI を閉じる」を表示し、
+>   「問題を報告」に止まった場所が入ります。ズームが遅いときは（[#15](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/15)）
+>   「画面の精細さ」の 1200 と、2本指のなめらかな移動（試験的）を試せます。修正：SAI がフリーズする原因と思われる問題
+>   （[#12](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/12), [#21](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/21)）、
+>   アプリの切り替え後に SAI が止まったままになる問題。SAI がタップに反応しない問題も直る可能性があります
+>   （[#14](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/14), [#18](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/18)）。
 >
 > </details>
 
@@ -956,10 +976,10 @@ while the pen is near, and 0.5 s after**（ペンが近くにある間と、そ�
 
 **4本の指で同時に画面をタップすると**、左からメニューがスライドして出てきます：
 
-- **Pen：ライセンスと設定**（Pen: licence and settings）は、SAI を閉じて Pen の画面を開きます。先に絵を
-  保存してください：保存していない作業は失われます。
+- **Pen：ライセンスと設定**（Pen: licence and settings）は、SAI を閉じて Pen の画面を開きます。未保存の絵が
+  あれば、SAI が先に確認します。
 - **Keyboard** は、3本指タップと同じく、タブレットのキーボードを開きます。
-- **Toggle Fullscreen**（全画面の切り替え）、**Magnifier**（拡大鏡）、**Exit**（SAI を閉じる）と、**Task Manager** や **Logs** など、
+- **Toggle Fullscreen**（全画面の切り替え）、**Magnifier**（拡大鏡）、**Exit**（SAI を閉じる。未保存の絵は SAI が先に確認）と、**Task Manager** や **Logs** など、
   Winlator 自体のツールがいくつかあります。
 
 閉じるには、メニューの外をタップするか、メニューを左にスワイプして戻します。
