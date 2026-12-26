@@ -897,7 +897,7 @@ Android поджимает SAI, и она время от времени под�
 | **Отлично** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite и новее, Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓, Galaxy S25 Ultra ✓ (?), Galaxy Tab S9 / S9+ / S9 Ultra ✓ (не FE), Galaxy Tab S10+ ✓ / S10 Ultra, Galaxy Tab S11 ✓, Lenovo Legion Tab Gen 3 ✓, OnePlus Pad 2 | S26 Ultra: всё быстро |
 | **Хорошо, небольшая задержка на тяжёлых кистях** | Snapdragon 8 Gen 1, 8s Gen 3, 870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓, Xiaomi Pad 7 Pro ✓, Xiaomi Pad 6 ✓, Wacom MovinkPad 14 ✓ | работает, лёгкая задержка |
 | **Средне, тяжёлые кисти тормозят** | Exynos 1380 / 1580, Snapdragon серии 7 | Galaxy Tab S9 FE / FE+ ✓, Galaxy Tab S10 Lite ✓, Galaxy Tab S10 FE / FE+ ✓, Xiaomi Pad 7 (не Pro), Huawei MatePad 11.5 PaperMatte ✓ | круглая кисть в порядке, кисти с формой тормозят на быстрых штрихах |
-| **Медленно** | Snapdragon 720G и медленнее, Exynos 9611, Helio, Unisoc | Galaxy Tab S6 Lite (2022) ✓, Galaxy Tab S6 Lite (2020) ✓ (Exynos 9611, медленнее модели 2022 года), Ugee UT2 ✓ (Helio G99), бюджетные планшеты вроде Galaxy Tab A | работает, но время от времени замедляется, сильнее на больших холстах и с 4 GB |
+| **Медленно** | Snapdragon 720G и медленнее, Exynos 9611, Helio, Unisoc | Galaxy Tab S6 Lite (2022) ✓, Galaxy Tab S6 Lite (2020) ✓ (Exynos 9611, медленнее модели 2022 года), Ugee UT2 ✓ (Helio G99), Wacom MovinkPad 11 ✓ (Helio G99), бюджетные планшеты вроде Galaxy Tab A | работает, но время от времени замедляется, сильнее на больших холстах и с 4 GB |
 
 ✓ значит, что кто-то запускал на нём Pen. Остальные распределены только по процессору. Какое бы устройство
 вы ни выбрали, нужно перо с нажимом: [проверьте перо за минуту](#проверить-перо-за-минуту-без-sai).
@@ -1742,11 +1742,11 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 - **NEC:** LAVIE Tab EX (про перо пока не сообщали)
 - **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 Lite, Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
-- **Wacom:** MovinkPad 14
+- **Wacom:** MovinkPad 14, MovinkPad 11
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad (2024, работает с версии 0.7.2)
 
-Из этих 30 моделей (ниже по производителям) SAI рисует с нажимом на 29, на XP-Pen Magic Drawing Pad - с версии 0.7.2 (в более старых нужна одна настройка). В отзыве про NEC LAVIE Tab EX сказано, что SAI работает, но про перо пока ничего нет.
+Из этих 31 модели (ниже по производителям) SAI рисует с нажимом на 30, на XP-Pen Magic Drawing Pad - с версии 0.7.2 (в более старых нужна одна настройка). В отзыве про NEC LAVIE Tab EX сказано, что SAI работает, но про перо пока ничего нет.
 
 **Клавиатуры:** Itbit (некоторые клавиши срабатывают ненадёжно: пробел ничего не делает, Ctrl+Z / Ctrl+Y иногда срабатывают только с нескольких нажатий), с Galaxy Tab S10 FE+.
 
@@ -1779,6 +1779,7 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 | Ugee UT2 |  | Alpha.2026.10.19 | перо рисует с нажимом; наведения (hover) у пера нет. До 0.4.20 большинство штрихов начиналось с точки полного размера кисти; исправлено в 0.4.20, пользователь подтвердил это на Ugee | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sw7m7yipvy9/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swb9t3uq5fm/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sz9ycgcwwed/) |
 | Ugee Triopad UT3 |  |  | работает | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t38feshcxz5/) |
 | Wacom MovinkPad 14 |  |  | работает отлично. Tab и Shift+Tab работают с 0.4.27 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxp79n24g04/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxqydwuxeyt/) |
+| Wacom MovinkPad 11 |  | Preview.2026.07.02b | работает: цветной рисунок на многих слоях (фото в отзыве) | [1](https://x.com/arylrosiesstuff/status/2136894564258427076) |
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | перо рисует с нажимом (2024.11.23 и 2019.08.12: без нажима). До 0.4.19 ладонь иногда рисовала случайные линии; в 0.4.19 появились переключатели защиты от ладони. Небольшая задержка | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 ГБ, 128 ГБ), Xiaomi Smart Pen 2-го поколения | 14 | Alpha.2026.10.19 | перо рисует с нажимом, работает довольно хорошо (проверено меньше, чем Pad 7 Pro) | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Redmi Pad 2, перо Redmi |  | Preview.2026.07.02b | работает отлично: первый рисунок в SAI 2, контур и цвет на многих слоях (скриншот в отзыве) | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
@@ -1806,7 +1807,7 @@ Precision Pen, OnePlus Stylo, перья Honor и Huawei), перья USI 2.0 н
 | Alpha.2026.12.01 | работает, перо рисует с нажимом ([скриншот](docs/images/sai-alpha-2026-12-01.jpg), [рисование, 6 с](docs/images/sai-alpha-2026-12-01-drawing.webp)) | Galaxy Tab S6 Lite (Pen 0.6.4) |
 | Alpha.2026.11.20 | работает, в том числе на японском (Pen 0.4.33) | устройство с японским языком (у пользователя) |
 | Alpha.2026.10.19 | работает, перо рисует с нажимом | Galaxy Tab S6 Lite, Galaxy S26 Ultra, Xiaomi Pad 7 Pro, Xiaomi Pad 6, Ugee UT2 |
-| Preview.2026.07.02b | работает | Galaxy Tab S9 FE+, Redmi Pad 2 (у пользователей) |
+| Preview.2026.07.02b | работает | Galaxy Tab S9 FE+, Redmi Pad 2, MovinkPad 11 (у пользователей) |
 | 2024.11.23 | запускается, но рисует без нажима | |
 | 2019.08.12 | запускается, но рисует без нажима | |
 

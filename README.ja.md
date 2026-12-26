@@ -820,7 +820,7 @@ Samsung 端末2台で作っており、ほかの方の端末で動いた機種�
 | **快適** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 以降、Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓、Galaxy S25 Ultra ✓ (?)、Galaxy Tab S9 / S9+ / S9 Ultra ✓（FE 以外）、Galaxy Tab S10+ ✓ / S10 Ultra、Galaxy Tab S11 ✓、Lenovo Legion Tab Gen 3 ✓、OnePlus Pad 2 | S26 Ultra：すべてが速い |
 | **良好、重いブラシで少し遅延** | Snapdragon 8 Gen 1、8s Gen 3、870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓、Xiaomi Pad 7 Pro ✓、Xiaomi Pad 6 ✓、Wacom MovinkPad 14 ✓ | 動く、わずかに遅延あり |
 | **普通、重いブラシで遅延** | Exynos 1380 / 1580、Snapdragon 7 シリーズ | Galaxy Tab S9 FE / FE+ ✓、Galaxy Tab S10 Lite ✓, Galaxy Tab S10 FE / FE+ ✓、Xiaomi Pad 7（Pro 以外）、Huawei MatePad 11.5 PaperMatte ✓ | 丸いブラシは問題なし、形のあるブラシは速いストロークで遅れる |
-| **遅い** | Snapdragon 720G 以下、Exynos 9611、Helio、Unisoc | Galaxy Tab S6 Lite (2022) ✓、Galaxy Tab S6 Lite (2020) ✓（Exynos 9611、2022年モデルより遅い）、Ugee UT2 ✓（Helio G99）、Galaxy Tab A などの格安タブレット | 動くが、ときどき遅くなる。大きなキャンバスや 4 GB ではさらに |
+| **遅い** | Snapdragon 720G 以下、Exynos 9611、Helio、Unisoc | Galaxy Tab S6 Lite (2022) ✓、Galaxy Tab S6 Lite (2020) ✓（Exynos 9611、2022年モデルより遅い）、Ugee UT2 ✓（Helio G99）、Wacom MovinkPad 11 ✓（Helio G99）、Galaxy Tab A などの格安タブレット | 動くが、ときどき遅くなる。大きなキャンバスや 4 GB ではさらに |
 
 ✓ は、誰かがその端末で Pen を動かしたことを表します。ほかはプロセッサーだけで分類しています。どの端末を
 使うにしても、筆圧のあるペンが必要です：[1分でペンを確認](#sai-なしで1-分でペンをチェック)。
@@ -1655,11 +1655,11 @@ Pen は、純正の S Pen が付いた自分の端末2台、**Galaxy Tab S6 Lite
 - **NEC:** LAVIE Tab EX（ペンについてはまだ報告がありません）
 - **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 Lite, Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
 - **Ugee:** UT2, Triopad UT3
-- **Wacom:** MovinkPad 14
+- **Wacom:** MovinkPad 14, MovinkPad 11
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad（2024年版、0.7.2 から動きます）
 
-この 30 機種のうち（下の表はメーカー順です）、29 機種で SAI が筆圧付きで描けます（XP-Pen Magic Drawing Pad は 0.7.2 から。それより古いバージョンでは設定を 1 つ変える必要があります）。NEC LAVIE Tab EX は SAI が動くという報告で、ペンについてはまだ報告がありません。
+この 31 機種のうち（下の表はメーカー順です）、30 機種で SAI が筆圧付きで描けます（XP-Pen Magic Drawing Pad は 0.7.2 から。それより古いバージョンでは設定を 1 つ変える必要があります）。NEC LAVIE Tab EX は SAI が動くという報告で、ペンについてはまだ報告がありません。
 
 **キーボード：** Itbit（一部のキーが効きにくい：スペースキーが効かず、Ctrl+Z / Ctrl+Y は何度か押さないと効かないことがあります）、Galaxy Tab S10 FE+ で使用。
 
@@ -1692,6 +1692,7 @@ Pen は、純正の S Pen が付いた自分の端末2台、**Galaxy Tab S6 Lite
 | Ugee UT2 |  | Alpha.2026.10.19 | ペンは筆圧付きで描けます。ペンにホバーはありません。0.4.20 より前は、ほとんどのストロークがブラシの最大サイズの点から始まっていました。0.4.20 で修正し、ユーザーさんが Ugee で確認してくれました | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sw7m7yipvy9/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swb9t3uq5fm/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sz9ycgcwwed/) |
 | Ugee Triopad UT3 |  |  | 動作します | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t38feshcxz5/) |
 | Wacom MovinkPad 14 |  |  | とてもよく動きます。Tab と Shift+Tab は 0.4.27 から使えます | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxp79n24g04/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxqydwuxeyt/) |
+| Wacom MovinkPad 11 |  | Preview.2026.07.02b | 動作します。色塗りまでした絵で、たくさんのレイヤーを使っています（報告に写真あり） | [1](https://x.com/arylrosiesstuff/status/2136894564258427076) |
 | Xiaomi Pad 7 Pro, Xiaomi Focus Pen |  | Alpha.2026.10.19 | ペンは筆圧付きで描けます（2024.11.23 と 2019.08.12 では筆圧なし）。0.4.19 より前は、手のひらで余計な線が描かれることがありました。0.4.19 でパームリジェクションのスイッチを追加しました。少し遅延があります | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw3614hityb/), [2](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Pad 6 (6 GB, 128 GB), Xiaomi Smart Pen 2nd gen | 14 | Alpha.2026.10.19 | ペンは筆圧付きで描け、かなりよく動きます（Pad 7 Pro ほどは試していません） | [1](https://www.reddit.com/r/EmulationOnAndroid/comments/1rbof71/comment/19sw5lbtctq1v/) |
 | Xiaomi Redmi Pad 2, Redmi のペン |  | Preview.2026.07.02b | とてもよく動作します。SAI 2 での初めての絵で、線画と色塗り、たくさんのレイヤー（報告にスクリーンショットがあります） | [@MelyArts55](https://x.com/MelyArts55/status/2130503762615599327) |
@@ -1719,7 +1720,7 @@ Pen は、純正の S Pen が付いた自分の端末2台、**Galaxy Tab S6 Lite
 | Alpha.2026.12.01 | 動作します。ペンは筆圧付きで描けます（[スクリーンショット](docs/images/sai-alpha-2026-12-01.jpg)、[描画、6 秒](docs/images/sai-alpha-2026-12-01-drawing.webp)） | Galaxy Tab S6 Lite（Pen 0.6.4） |
 | Alpha.2026.11.20 | 動作します。日本語でも動きます（Pen 0.4.33） | 日本語設定の端末（ユーザーさんによる） |
 | Alpha.2026.10.19 | 動作します。ペンは筆圧付きで描けます | Galaxy Tab S6 Lite, Galaxy S26 Ultra, Xiaomi Pad 7 Pro, Xiaomi Pad 6, Ugee UT2 |
-| Preview.2026.07.02b | 動作します | Galaxy Tab S9 FE+、Redmi Pad 2（ユーザーさんによる） |
+| Preview.2026.07.02b | 動作します | Galaxy Tab S9 FE+、Redmi Pad 2、MovinkPad 11（ユーザーさんによる） |
 | 2024.11.23 | 起動しますが、筆圧なしで描かれます | |
 | 2019.08.12 | 起動しますが、筆圧なしで描かれます | |
 
