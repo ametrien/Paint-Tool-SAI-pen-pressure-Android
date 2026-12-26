@@ -1532,7 +1532,7 @@ Videos made before 0.4.31 stay in the folder.
   (**Ctrl+0**) and draw in it: the timelapse records that view. You get one video per view.
 - **Speed:** frames are taken between strokes. On the Galaxy Tab S6 Lite, drawing with recording
   on was about as fast as with it off.
-- The idea comes from [art-timelapse](https://github.com/cromachina/art-timelapse) by cromachina,
+- The idea comes from art-timelapse by cromachina,
   the timelapse tool for SAI on Windows and Linux (see [Licences](#licences)).
 
 </details>
@@ -2162,11 +2162,11 @@ builds the APK from it.
 ([Drawing icons created by gravisio - Flaticon](https://www.flaticon.com/free-icons/drawing)),
 used under Flaticon's free licence with this credit. It is not under the GPL.
 
-**The timelapse** comes from [cromachina/art-timelapse](https://github.com/cromachina/art-timelapse)
-(GPL-3.0), which records SAI's canvas on Windows and Linux. The idea of reading the canvas from the
+**The timelapse** comes from art-timelapse by cromachina
+(GPL-3.0; its page on GitHub is gone), which records SAI's canvas on Windows and Linux. The idea of reading the canvas from the
 running SAI, and where to look for it, are theirs. Our recorder, from the
 [Mac version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix), is our own code:
-no code was copied. On a PC, use art-timelapse.
+no code was copied.
 
 </details>
 

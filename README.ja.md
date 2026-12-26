@@ -1456,7 +1456,7 @@ Pen の画面の **すべての絵**（All drawings）の下にある **すべ�
   （**Ctrl+0**）その中で描きます：タイムラプスはそのビューを録画します。ビューごとに 1 本の動画になります。
 - **速度：** フレームはストロークとストロークの間に撮られます。Galaxy Tab S6 Lite では、録画オンで描いても
   オフのときとほぼ同じ速さでした。
-- このアイデアは cromachina さんの [art-timelapse](https://github.com/cromachina/art-timelapse) から来ています。
+- このアイデアは cromachina さんの art-timelapse から来ています。
   Windows と Linux 向けの SAI 用タイムラプスツールです（[ライセンス](#ライセンス) を参照）。
 
 </details>
@@ -2076,11 +2076,11 @@ GPL では、誰でもアプリを使用・共有・改変でき、有料で配�
 （[Drawing icons created by gravisio - Flaticon](https://www.flaticon.com/free-icons/drawing)）。
 このクレジットを付けて、Flaticon の無料ライセンスのもとで使っています。GPL の対象ではありません。
 
-**タイムラプス**は [cromachina/art-timelapse](https://github.com/cromachina/art-timelapse)
-（GPL-3.0）をもとにしています。これは Windows と Linux で SAI のキャンバスを録画するツールです。動いている SAI から
+**タイムラプス**は cromachina さんの art-timelapse
+（GPL-3.0。GitHub のページはもうありません）をもとにしています。これは Windows と Linux で SAI のキャンバスを録画するツールです。動いている SAI から
 キャンバスを読み取るというアイデアと、どこを探せばよいかは、彼らのものです。私たちの録画機能は
 [Mac 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)から来た独自のコードで、
-コードはコピーしていません。PC では art-timelapse を使ってください。
+コードはコピーしていません。
 
 </details>
 

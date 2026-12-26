@@ -1541,7 +1541,7 @@ S Pen → Air actions** (Настройки → Дополнительные ф�
   (**Ctrl+0**) и рисуйте в нём: таймлапс записывает этот вид. Получается одно видео на вид.
 - **Скорость:** кадры снимаются между штрихами. На Galaxy Tab S6 Lite рисование с включённой записью
   было примерно таким же быстрым, как без неё.
-- Идея взята из [art-timelapse](https://github.com/cromachina/art-timelapse) от cromachina,
+- Идея взята из art-timelapse от cromachina,
   инструмента для таймлапсов SAI на Windows и Linux (см. [Лицензии](#лицензии)).
 
 </details>
@@ -2164,11 +2164,11 @@ Linux, аудио- и графические библиотеки) сохран�
 ([Drawing icons created by gravisio - Flaticon](https://www.flaticon.com/free-icons/drawing)),
 используется по бесплатной лицензии Flaticon с этой подписью (подпись остаётся по-английски). Она не под GPL.
 
-**Таймлапс** берёт начало в [cromachina/art-timelapse](https://github.com/cromachina/art-timelapse)
-(GPL-3.0), который записывает холст SAI на Windows и Linux. Идея читать холст из
+**Таймлапс** берёт начало в art-timelapse от cromachina
+(GPL-3.0; его страницы на GitHub больше нет), который записывает холст SAI на Windows и Linux. Идея читать холст из
 запущенного SAI и то, где его искать, принадлежат им. Наш рекордер из
 [версии для Mac](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix) - наш собственный код:
-никакой код не копировался. На ПК используйте art-timelapse.
+никакой код не копировался.
 
 </details>
 

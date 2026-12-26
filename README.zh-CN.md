@@ -1383,7 +1383,7 @@ Pen 界面 **Timelapse**（延时视频）下的 **Record a timelapse**（录制
   （**Ctrl+0**），然后在其中绘画：延时视频会录制这个视图。每个视图生成一个视频。
 - **速度：** 帧是在笔画之间截取的。在 Galaxy Tab S6 Lite 上，开启录制时的绘画速度
   与关闭时差不多。
-- 这个想法来自 cromachina 的 [art-timelapse](https://github.com/cromachina/art-timelapse)，
+- 这个想法来自 cromachina 的 art-timelapse，
   一个用于 Windows 和 Linux 上 SAI 的延时视频工具（见[许可证](#许可证)）。
 
 </details>
@@ -2002,11 +2002,11 @@ GPL 转发它，因此整个应用以 GPL-3.0 发布。其他每个部分（Wine
 （[Drawing icons created by gravisio - Flaticon](https://www.flaticon.com/free-icons/drawing)，署名须保持英文），
 依据 Flaticon 的免费许可并附此署名使用。它不采用 GPL。
 
-**延时视频** 来自 [cromachina/art-timelapse](https://github.com/cromachina/art-timelapse)
-（GPL-3.0），它在 Windows 和 Linux 上录制 SAI 的画布。从正在运行的 SAI 中读取画布
+**延时视频** 来自 cromachina 的 art-timelapse
+（GPL-3.0，其 GitHub 页面已不存在），它在 Windows 和 Linux 上录制 SAI 的画布。从正在运行的 SAI 中读取画布
 这个想法，以及去哪里读取，都归功于他们。我们的录制器来自
 [Mac 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)，是我们自己的代码：
-没有复制任何代码。在电脑上请使用 art-timelapse。
+没有复制任何代码。
 
 </details>
 
