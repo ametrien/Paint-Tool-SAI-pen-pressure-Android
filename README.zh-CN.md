@@ -298,7 +298,7 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 > 🌱 **一个人（我！）的业余项目。** 问题与反馈：[反馈问题](#报告问题)。
 >
 > <details>
-> <summary>更新内容，0.4.19 至 0.7.4</summary>
+> <summary>更新内容，0.4.19 至 0.7.5</summary>
 >
 > 利用业余时间制作，与 [macOS 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)一起。
 > 在 Reddit 上首次发布之后，这些改进都来自大家的评论和反馈。谢谢各位！
@@ -407,6 +407,8 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 > - **0.7.4：** 文件夹里有几百幅作品时，SAI 的 Open 窗口快得多：在 Galaxy Tab S6 Lite 上有 235 幅作品时，
 >   从约 16 秒缩短到约 3 秒。修复：SAI 的缩略图中有文件损坏时，SAI 会在那里显示
 >   「Internal state incoherence has occurred」。
+> - **0.7.5：** SAI 启动快得多：在 Galaxy Tab S6 Lite 上从约 24 秒缩短到约 8 秒。线条更紧跟笔尖（可在“速度”中
+>   关闭），双指缩放更流畅。针对 SAI 卡死的修复现在内置于 Box64。
 >
 > </details>
 
@@ -566,9 +568,11 @@ Pen 告诉它做什么，它会：
 列出程序、输入文字、关闭程序、更改处理器核心，正是杀毒软件在小型未签名 `.exe` 里会怀疑的行为，因为恶意软件也会这么做。
 在这里，这是 Pen 替您操作 SAI 的方式。
 
-**APK 里两个 Windows 文件的源码：**
+**APK 里我们自己的 Windows 文件的源码：**
 
 - `winhandler.exe`：本仓库的 [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler)。每次构建都由这些代码编译而成。
+- `saistart.dll`：本仓库的 [`saistart/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/saistart)，编译方式相同。它让 SAI 启动更快：
+  `winhandler.exe` 把它载入 SAI，由它在 SAI 内部直接回答 SAI 原本要问 Wine 成千上万次的问题。
 - `wintab32.dll`，本项目的核心。Android 上的 Wine 本身拿不到笔的压感，没有这个 DLL，SAI 画的每条线都是同样的力度。
   源码：本项目 Mac 版的 [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src)。那里的 DLL 可能与 APK 里的略有不同：每个版本 DLL 的确切源码在该版本 `sources.tar` 的 `wintab-src/` 里。
 
@@ -1692,6 +1696,7 @@ Pen 是由一位全职软件工程师在 AI 辅助下（Copilot、Claude）开�
 | [Mesa](https://www.mesa3d.org), [DXVK](https://github.com/doitsujin/dxvk), [VKD3D-Proton](https://github.com/HansKristian-Work/vkd3d-proton) | Winlator 自带的图形驱动 | MIT, zlib, LGPL-2.1 |
 | 我们的 `wintab32.dll`，来自本项目的 Mac 版 [SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix) | 在 SAI 内部：为它提供笔压 | GPL-3.0 加我们的附加条款 |
 | 我们的 `winhandler.exe`（`winhandler/`） | 在 Wine 内部：启动 SAI 并回应应用（窗口、剪贴板、处理器核心） | GPL-3.0 加我们的附加条款 |
+| 我们的 `saistart.dll`（`saistart/`） | 在 SAI 内部：让 SAI 启动更快 | GPL-3.0 加我们的附加条款 |
 | Pen 自己的代码（`src/`、`patches/`） | 笔、手势、启动界面、延时视频 | GPL-3.0 加我们的附加条款 |
 
 [THIRD_PARTY.md](THIRD_PARTY.md) 列出了 APK 里的每一个部分及其版本、许可证和
@@ -2029,8 +2034,9 @@ Winlator 的代码检出放在仓库之外，位于 `~/Documents/sai-android-bui
 | `tools/rewrite_tar.py` | 改写 Winlator 压缩包里的数据路径 |
 | `tools/make-icon.swift` | 绘制应用图标：Flaticon 上 gravisio 的笔，放在浅色方块上 |
 | `winhandler/` | 我们的 `winhandler.exe`，在 Wine 中启动 SAI 并回应应用 |
+| `saistart/` | 我们的 `saistart.dll`，在 SAI 内部让 SAI 启动更快 |
 | `tools/fetch-sources.py`, `third_party/sources.tsv` | 每个 Release 附带的源代码压缩包 |
-| `tests/` | 笔数据传输检查的 DLL 端、winhandler 的协议、压缩包改写时去掉的内容 |
+| `tests/` | 笔数据传输检查的 DLL 端、winhandler 的协议、saistart 的规则、压缩包改写时去掉的内容 |
 | `third_party/wintab/` | 来自 macOS 项目的 `wintab32.dll`（见 `SOURCE.txt`） |
 
 </details>

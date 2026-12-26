@@ -91,4 +91,32 @@ public class FramePacerTest {
         Files.write(new File(d, FramePacer.MODE_FILE).toPath(), "vsync".getBytes(StandardCharsets.UTF_8));
         assertTrue(FramePacer.readPaced(d));
     }
+
+    @Test
+    public void saisPictureIsDrawnAtOnceAndServesWhatWaited() {
+        FakeHost h = new FakeHost();
+        FramePacer p = new FramePacer(h, true);
+        p.request();                           /* the cursor used the refresh's frame */
+        p.request();                           /* and moved again: waits */
+        p.picture();
+        assertEquals(2, h.renders);
+        assertEquals(1, h.armed);
+        p.onRefresh();                         /* nothing left to draw */
+        assertEquals(2, h.renders);
+        p.request();                           /* the next refresh's budget is there again */
+        assertEquals(3, h.renders);
+        assertEquals(2, h.armed);
+    }
+
+    @Test
+    public void aCursorMoveAfterThePictureIsStillDrawnAtTheRefresh() {
+        FakeHost h = new FakeHost();
+        FramePacer p = new FramePacer(h, true);
+        p.picture();
+        p.request();
+        assertEquals(1, h.renders);
+        assertEquals(1, h.armed);
+        p.onRefresh();
+        assertEquals(2, h.renders);
+    }
 }

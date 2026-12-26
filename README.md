@@ -360,7 +360,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.7.4</summary>
+> <summary>What's new, 0.4.19 to 0.7.5</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -514,6 +514,9 @@ is Winlator (Wine and Box64), which runs SAI.
 > - **0.7.4:** SAI's Open window comes up much faster when a folder has hundreds of drawings: with 235
 >   of them on a Galaxy Tab S6 Lite, about 3 seconds instead of 16. Fix: a damaged file among SAI's
 >   thumbnails made SAI say "Internal state incoherence has occurred" there.
+> - **0.7.5:** SAI starts much faster: on a Galaxy Tab S6 Lite in about 8 seconds instead of 24. The ink
+>   follows the pen more closely (*Faster ink*, under Speed, can be turned off), and zooming with two
+>   fingers is smoother. The fix for SAI freezing is now part of Box64.
 >
 > </details>
 
@@ -688,9 +691,12 @@ Listing programs, typing keys, closing programs and changing their processor cor
 guesswork looks for in a small unsigned `.exe`, because malware does those things too. Here it's how
 Pen works SAI for you.
 
-**The source of both Windows files in the APK:**
+**The source of our Windows files in the APK:**
 
 - `winhandler.exe`: [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler) in this repository. It is compiled from that code at every build.
+- `saistart.dll`: [`saistart/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/saistart) in this repository, compiled the same way. It makes SAI
+  start faster: `winhandler.exe` brings it into SAI, where it answers questions SAI otherwise asks
+  Wine thousands of times.
 - `wintab32.dll`, the core of the project. Wine on Android gets no pen pressure on its own, so
   without this DLL SAI would draw every line at the same strength. Its source: [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src) in the Mac version of
   this project. The DLL there may differ slightly from the one in the APK: the exact source of each
@@ -847,8 +853,9 @@ Why it takes so long (our best understanding, not measured step by step yet):
   programs) starts its parts one after another, each waiting for the one before. That's why the
   speed of one core matters, not how many cores there are.
 - **SAI's code is translated on every start.** SAI and Wine are made for PC processors (x86), and
-  Box64 translates their code for your phone's or tablet's processor (ARM) while they run. Nothing
-  is kept between starts, so this happens again every time, and it is heavy work for a slow core.
+  Box64 translates their code for your phone's or tablet's processor (ARM) while they run. Pen keeps
+  what was translated of Wine for the next start. SAI's own code is translated again every time, and
+  that is heavy work for a slow core.
 - **Storage and RAM.** At the start Wine reads hundreds of megabytes of files. Cheaper tablets have
   slower storage (eMMC instead of UFS) and less RAM, so this takes longer too.
 
@@ -1846,10 +1853,11 @@ it, reviewed the code and tested every release on real tablets.
 |---|---|---|
 | [Winlator](https://github.com/brunodev85/winlator-app) 11.2 | the Android app around everything: X server, screen, touch input | LGPL-2.1 |
 | [Wine](https://www.winehq.org) 10.10 | runs SAI, a Windows program | LGPL-2.1 or later |
-| [Box64](https://github.com/ptitSeb/box64) 0.4.4 | runs x86-64 code on the device's ARM processor | MIT |
+| [Box64](https://github.com/ptitSeb/box64) 0.4.4, with one addition of ours (`box64/`) | runs x86-64 code on the device's ARM processor. Our addition keeps threads that wait for each other from reading an old value, a likely cause of freezes | MIT; our addition: GPL-3.0 with our terms |
 | [Mesa](https://www.mesa3d.org), [DXVK](https://github.com/doitsujin/dxvk), [VKD3D-Proton](https://github.com/HansKristian-Work/vkd3d-proton) | graphics drivers Winlator ships | MIT, zlib, LGPL-2.1 |
 | Our `wintab32.dll`, from [SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix), the Mac version of this project | inside SAI: gives it the pen pressure | GPL-3.0 with our terms |
 | Our `winhandler.exe` (`winhandler/`) | inside Wine: starts SAI and answers the app (windows, clipboard, processor cores) | GPL-3.0 with our terms |
+| Our `saistart.dll` (`saistart/`) | inside SAI: makes SAI start faster | GPL-3.0 with our terms |
 | Pen's own code (`src/`, `patches/`) | the pen, gestures, the launcher screen, the timelapse | GPL-3.0 with our terms |
 
 [THIRD_PARTY.md](THIRD_PARTY.md) lists every part inside the APK with its version, licence and
@@ -2186,8 +2194,10 @@ with `SAIPEN_WORK`). To change a Winlator file, edit it in `winlator-app/` there
 | `tools/rewrite_tar.py` | rewrites the data path inside Winlator's archives |
 | `tools/make-icon.swift` | draws the app icon: the pen by gravisio from Flaticon on a light tile |
 | `winhandler/` | our `winhandler.exe`, which starts SAI inside Wine and answers the app |
+| `saistart/` | our `saistart.dll`, which makes SAI start faster from inside SAI |
+| `box64/`, `tools/box64_spin_wait.py` | our addition to Box64 against freezes, and what puts it in; `box64/freeze-test/` tries it on a device |
 | `tools/fetch-sources.py`, `third_party/sources.tsv` | the source archives attached to each release |
-| `tests/` | the DLL side of the pen wire check, winhandler's protocol, what the archive rewrite leaves out |
+| `tests/` | the DLL side of the pen wire check, winhandler's protocol, saistart's rules, our addition to Box64, what the archive rewrite leaves out |
 | `third_party/wintab/` | `wintab32.dll` from the macOS project (see `SOURCE.txt`) |
 
 </details>

@@ -118,10 +118,18 @@ public final class SaiSize {
         return size;
     }
 
-    /** The sizes this SAI has, smallest first. Reads the whole file (5 MB). */
+    /** The file last read, by path, size and time, and what it said: Pen's screen asks, and the tap on Start again. */
+    private static volatile Object[] known;
+
+    /** The sizes this SAI has, smallest first. Reads the whole file (5 MB), once. */
     public static int[] offered(File exe) {
+        String file = exe.getPath() + "|" + exe.length() + "|" + exe.lastModified();
+        Object[] k = known;
+        if (k != null && k[0].equals(file)) return ((int[]) k[1]).clone();
         try {
-            return offered(Files.readAllBytes(exe.toPath()));
+            int[] sizes = offered(Files.readAllBytes(exe.toPath()));
+            known = new Object[] {file, sizes.clone()};
+            return sizes;
         }
         catch (IOException e) {
             return new int[] {100};

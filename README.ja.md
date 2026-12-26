@@ -330,7 +330,7 @@ SAI にはなかったいくつかの機能を加えます。
 > [問題の報告](#問題の報告)をご覧ください。
 >
 > <details>
-> <summary>新機能、0.4.19 から 0.7.4 まで</summary>
+> <summary>新機能、0.4.19 から 0.7.5 まで</summary>
 >
 > 空いた時間に、[macOS 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)と一緒に作っています。
 > Reddit での最初の公開のあと、以下の改善は皆さんのコメントや報告のおかげで生まれました。本当にありがとうございます！
@@ -456,6 +456,9 @@ SAI にはなかったいくつかの機能を加えます。
 > - **0.7.4：** フォルダに絵が何百枚もあるとき、SAI の Open ウィンドウがずっと速く表示されるように：
 >   Galaxy Tab S6 Lite で絵が 235 枚の場合、約 16 秒が約 3 秒に。修正：SAI のサムネイルのファイルが壊れていると、
 >   そこで「Internal state incoherence has occurred」と表示される問題。
+> - **0.7.5：** SAI の起動がずっと速く：Galaxy Tab S6 Lite で約 24 秒が約 8 秒に。線がペンにより近く追従し
+>   （「速度」でオフにできます）、2本指でのズームがなめらかに。SAI が固まる問題への対策は、
+>   Box64 に組み込まれました。
 >
 > </details>
 
@@ -627,9 +630,11 @@ Winlator は、ソースが公開されていない `winhandler.exe` を同梱�
 プログラムの一覧、文字の入力、プログラムを閉じること、CPU コアの変更。これらはマルウェアも行うため、小さな署名なしの
 `.exe` ではウイルス対策ソフトの推測に引っかかりやすいのです。ここでは、Pen があなたの代わりに SAI を操作する仕組みです。
 
-**APK 内の 2 つの Windows ファイルのソース：**
+**APK 内の独自の Windows ファイルのソース：**
 
 - `winhandler.exe`：このリポジトリの [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler)。ビルドのたびにこのコードからコンパイルされます。
+- `saistart.dll`：このリポジトリの [`saistart/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/saistart)。同じようにコンパイルされます。SAI の起動を速くします。
+  `winhandler.exe` がこれを SAI に読み込ませ、SAI が Wine に何千回も尋ねる質問に SAI の中で答えます。
 - `wintab32.dll`、このプロジェクトの中心です。Android 上の Wine はそのままでは筆圧を受け取れないため、この DLL がないと
   SAI はどの線も同じ強さで描きます。ソース：このプロジェクトの Mac 版の [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src)。そこの DLL は APK 内のものと
   少し違う場合があります。各リリースの DLL の正確なソースは、そのリリースの `sources.tar` の `wintab-src/` にあります。
@@ -1765,6 +1770,7 @@ Pen は、フルタイムのソフトウェアエンジニアが AI の支援（
 | [Mesa](https://www.mesa3d.org), [DXVK](https://github.com/doitsujin/dxvk), [VKD3D-Proton](https://github.com/HansKristian-Work/vkd3d-proton) | Winlator に同梱されているグラフィックドライバ | MIT, zlib, LGPL-2.1 |
 | 独自の `wintab32.dll`（このプロジェクトの Mac 版、[SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix) から） | SAI の中で動き、SAI に筆圧を渡す | GPL-3.0（独自の追加条項付き） |
 | 独自の `winhandler.exe`（`winhandler/`） | Wine の中で動き、SAI を起動し、アプリに応答する（ウィンドウ、クリップボード、プロセッサのコア） | GPL-3.0（独自の追加条項付き） |
+| 独自の `saistart.dll`（`saistart/`） | SAI の中で動き、SAI の起動を速くする | GPL-3.0（独自の追加条項付き） |
 | Pen 自身のコード（`src/`, `patches/`） | ペン、ジェスチャー、ランチャー画面、タイムラプス | GPL-3.0（独自の追加条項付き） |
 
 [THIRD_PARTY.md](THIRD_PARTY.md) には、APK に含まれるすべての部品が、バージョン、ライセンス、
@@ -2102,8 +2108,9 @@ Winlator のチェックアウトはリポジトリの外、`~/Documents/sai-and
 | `tools/rewrite_tar.py` | Winlator のアーカイブ内のデータパスを書き換える |
 | `tools/make-icon.swift` | アプリのアイコンを描く：Flaticon の gravisio によるペンを明るいタイルの上に |
 | `winhandler/` | 独自の `winhandler.exe`。Wine の中で SAI を起動し、アプリに応答する |
+| `saistart/` | 独自の `saistart.dll`。SAI の中で動き、SAI の起動を速くする |
 | `tools/fetch-sources.py`, `third_party/sources.tsv` | 各リリースに添付するソースアーカイブ |
-| `tests/` | ペンの通信チェックの DLL 側、winhandler のプロトコル、アーカイブの書き換えで除外されるもの |
+| `tests/` | ペンの通信チェックの DLL 側、winhandler のプロトコル、saistart の規則、アーカイブの書き換えで除外されるもの |
 | `third_party/wintab/` | macOS プロジェクトの `wintab32.dll`（`SOURCE.txt` を参照） |
 
 </details>

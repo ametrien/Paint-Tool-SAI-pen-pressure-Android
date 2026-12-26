@@ -34,8 +34,10 @@ why a loopback datagram from the app reaches the DLL inside SAI.
   held at touch-down gives the right button instead, without ink).
 - Every sample goes to the DLL, including the ones Android batched into one event, so a quick
   stroke keeps its whole pressure curve.
-- The Windows cursor moves once per event, to the newest sample. Each cursor move travels the X
-  server, Wine and SAI, emulated; SAI takes the stroke's points from the DLL anyway.
+- While the pen touches, its samples come as they are measured, not once per screen refresh
+  (`requestUnbufferedDispatch`; *Faster ink*'s second switch turns this off).
+- The Windows cursor moves once per screen refresh, to the newest sample. Each cursor move travels
+  the X server, Wine and SAI, emulated; SAI takes the stroke's points from the DLL anyway.
 - Hovering (pen near the glass) moves the cursor and sends pressure 0, repeated every 50 ms while
   the pen is still, or SAI loses its brush cursor.
 
@@ -47,9 +49,12 @@ why a loopback datagram from the app reaches the DLL inside SAI.
   arrow keys.
 - Two fingers spreading or pinching: SAI's own zoom, at the point where the pinch began, with the
   DLL's control line `Z <steps>` (the one the Mac trackpad's pinch uses). One step per SAI zoom
-  step (x1.41); steps that pile up go together, at most every 200 ms, because SAI redraws its
-  canvas after every step, emulated. Scaling the picture on the tablet instead (0.3.0) scaled the
-  whole window, panels too: only SAI knows where its canvas is.
+  step (x1.19). SAI redraws its whole canvas after every zoom message, emulated, so steps that
+  pile up go together, in one message, and the next ones go the moment SAI has drawn the last: the
+  DLL counts the canvases it sees reach SAI's window, in a page of memory it shares with the app
+  (`ZoomSignal.java`, `ZoomPacer.java`; "THE INK PAGE" in `wintab_core.h`). Scaling the picture on
+  the tablet instead (0.3.0) scaled the whole window, panels too: only SAI knows where its canvas
+  is.
 - A two-finger gesture is a scroll or a zoom, whichever starts first.
 
 ### The wire to the DLL (`PenWire.java`, `PenSampleSender.java`)
@@ -69,10 +74,11 @@ writes these exact lines, a C test checks the DLL's own parser reads them back.
 |---|---|---|
 | Base | Winlator 11.2, commit `ecd5ab2` | `UPSTREAM` |
 | Wine | 10.10, x86-64 | Winlator's `rootfs.tzst` |
-| x86 emulator | Box64 0.4.4, preset Performance | Winlator default (`Box64Preset.DEFAULT`) |
+| x86 emulator | Box64 0.4.4 with one rule of ours (below), preset Performance | Winlator default (`Box64Preset.DEFAULT`) |
 | Box64 preset in numbers | `SAFEFLAGS=1 FASTNAN=1 FASTROUND=1 X87DOUBLE=0 BIGBLOCK=3 STRONGMEM=0 FORWARD=512 CALLRET=1 WAIT=1 NATIVEFLAGS=1 WEAKBARRIER=2` | `Box64PresetManager` |
 | Wine screen | the whole display's proportions; 720, 900, 1200 (on a display of 1400 lines or more) or the display's own height (default), chosen as Sharpness on the app's screen (1500x900 on the Galaxy Tab S6 Lite) | `SaiLocator.wineScreenSize`, set at every start |
 | Wine desktop | `nogui`: no taskbar, no Start menu | Winlator, for a session started with a program |
+| Wine's own programs | without the start menu builder, the game controller driver and `start.exe` | `WineParts`, set at every start |
 | Drives | `S:` SAI's folder, `D:` Download, `E:` the app's own storage | `SaiLocator.drives` |
 | Graphics | Winlator's choice for the device (Turnip on Adreno); SAI draws with GDI, not 3D | container |
 | CPU cores | all | container |
@@ -88,6 +94,49 @@ Before every session (`SaiPenSetup`, launcher):
   entry: 16 s of waiting with 235 drawings. Android's shared storage ignores letter case for
   Latin names by itself, so for those the second look is skipped; Russian, Japanese and short
   (`~1`) names are looked for as before. Another build of Wine is left alone;
+- `saistart.dll` goes to `C:\windows\system32\`, and a page Pen shares with it, `C:\saipen_start.bin`,
+  is made anew (`StartHelp`). While Wine starts, Pen reads the small `.ini` files beside the person's
+  brush shapes (`BrushFiles`): SAI opens each of them three times at every start and looks for a
+  section that is hardly ever there, 10 s with 450 of them on a Galaxy Tab S6 Lite.
+  `winhandler.exe` brings the DLL into SAI with a Windows hook, before SAI's first window. Inside, it
+  answers those questions from Pen's list, has Wine list the folders with shapes and papers while SAI
+  still does other things (SAI lists 2200 files, one folder after another, and Android's shared storage
+  takes a second for it), keeps SAI's own notes about its windows (SAI asks Wine
+  for them some 20,000 times while it builds its panels) and says when SAI has nothing left to do,
+  which lifts the cover (`SaiStartup`). If SAI stops with an error in such a start, Pen starts it the
+  old way from then on. If SAI does not come up twice in a row, the next start is the old way, and it
+  stays so if only that works;
+- three of Wine's programs SAI has no use for stay out of the start (`WineParts`):
+  `winemenubuilder.exe` (Linux start menus) and the game controller driver `winebus.sys` by their
+  entries in `system.reg`, `start.exe` by starting Wine's desktop program with its full name. Buttons
+  people draw with do not need that driver: Android gives them to Pen, and Pen presses the keys in SAI.
+  A program other than SAI, started from Winlator's screens, gets all three.
+  Wine as it was: `adb shell setprop debug.saipen.wine_without 0`;
+- six places in Wine's `win32u.so` are changed (`WineWindows`): after every move of a window Wine
+  asked wineserver five things it needs only for windows on the desktop or for ones that can be
+  seen, and SAI moves some 600 small ones, most of them hidden, before it shows its panels. A start
+  the old way, and any program other than SAI, gets Wine's own file back; another build of Wine is
+  left alone. Wine as it was: `adb shell setprop debug.saipen.wine_windows 0`;
+- Wine's list of time zones gets a copy of the zone Wine always takes, in first place, so no program
+  searches the list (`WineTimeZone`); Wine's desktop program and `winhandler.exe` start without fonts,
+  SAI has them all (`WineFonts`). A start the old way has neither. Wine as it was:
+  `adb shell setprop debug.saipen.wine_zone 0` and `debug.saipen.wine_fonts 0`;
+- Box64 in the APK is Winlator's with one addition (`box64/spin-wait.c`): in a block of code with the
+  `PAUSE` instruction, which is how x86 programs wait for another thread, every read has a barrier
+  before and after it. SAI's drawing threads wait for each other that way, and since SAI 2026.10.19 an ARM
+  processor could let one go on with an old value: it waited for good, and SAI was frozen (issues #12
+  and #21; likely the cause, not proven). `box64/freeze-test/run.sh` shows it on a device with a small
+  program of our own. On a Galaxy Tab S6 Lite, 4 threads: Winlator's Box64 freezes several times in
+  10 s, ours never. Nothing in Pen changes SAI's code (`build.sh` checks the three Windows programs).
+  What `wintab32.dll` and `saistart.dll` do change in the running SAI are addresses of Windows' functions,
+  so that SAI's calls
+  of them go through our DLLs first;
+  THE TRAP: Winlator unpacks Box64 only when its version number changes. So ours is noted as
+  `0.4.4+spin-wait` (`FreezeFix`), and is unpacked beside the old one, which it replaces when it is whole;
+- Box64 keeps the ARM code it made of Wine's files in the container's `.cache/box64` (`CodeCache`).
+  THE TRAP: Box64 knows a file again only by its size, so Pen empties the folder itself when Pen, SAI,
+  Box64 or one of Wine's files is another one than before, or when SAI did not come up. The first five
+  starts fill it, later ones only read. Without it: `adb shell setprop debug.saipen.code_cache 0`;
 - a file of SAI's thumbnail store whose sector size is 0 is removed (`ThumbCache`): SAI cannot read
   it, never repairs it and says "Internal state incoherence has occurred" at every Open;
 - a SAI licence certificate (`sai*.slc` in Downloads or SAI's folder, or one picked on the screen)
@@ -144,6 +193,10 @@ prebuilt Linux files have `/data/data/com.winlator/` compiled into about 170 bin
 loader, libc, Wine, Box64). `tools/rewrite_tar.py` rewrites that path byte for byte inside the
 archives, which only works when the new path has the same length. `build.sh` checks that nothing
 of the old path is left.
+
+`build.sh` also compiles `box64/spin-wait.c` with the NDK, and `tools/box64_spin_wait.py` puts it into the
+empty bytes behind Box64's own code. It takes only the exact Box64 it was written for (SHA-256): with a
+new Winlator, look at "THE TRAP" in that file first.
 
 ## When something is wrong
 

@@ -17,6 +17,7 @@ licence certificate.
 | App icon (`src/main/res/mipmap-*`, drawn by `tools/make-icon.swift`) | Flaticon free licence, with attribution: "Pen" by gravisio ([Drawing icons created by gravisio - Flaticon](https://www.flaticon.com/free-icons/drawing)); not under the GPL | <https://www.flaticon.com/free-icon/pen_11502485>, 512 px PNG; not kept in this repository, since the licence does not let the picture be passed on by itself |
 | Eye icons of the settings (`src/main/res/drawable/ic_saipen_eye.xml`, `ic_saipen_eye_off.xml`) | ISC, "eye" and "eye-off" from [Lucide](https://lucide.dev), Copyright (c) 2026 Lucide Icons and Contributors; redrawn as Android vector drawables from their SVG paths | <https://github.com/lucide-icons/lucide> (`icons/eye.svg`, `icons/eye-off.svg`) |
 | `winhandler.exe` (`winhandler/`), in place of Winlator's | GNU GPL 3 with the same additional terms | this repository; written from the protocol in Winlator's `WinHandler.java`, built with MinGW-w64 by `build.sh` |
+| `saistart.dll` (`saistart/`), SAI's start made shorter | GNU GPL 3 with the same additional terms | this repository; built with MinGW-w64 by `build.sh` |
 | `wintab32.dll` (`third_party/wintab/`) | GNU GPL 3 with the same additional terms | [SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix), commit `c1c5e36`, `wintab-src/`; built with MinGW-w64, whose runtime is linked in (its notices are in `LICENSES.txt`) |
 | 3D body of the reference window: three.js (`src/main/assets/saipen/pose3d/three/`: `three.module.min.js`, `OrbitControls.js`, `GLTFLoader.js`, `BufferGeometryUtils.js`) | MIT, Copyright © 2010-2023 three.js authors (`three/LICENSE`) | <https://github.com/mrdoob/three.js>, release r160 (npm `three@0.160.0`), files as published |
 | 3D body of the reference window: the two bodies (`src/main/assets/saipen/pose3d/woman.glb`, `man.glb`) | CC0 1.0 (public domain), by Quaternius; textures, eyebrows and a helper sphere taken out, exported again with Blender 4.5 | "Universal Base Characters", free Standard version: <https://quaternius.com/packs/universalbasecharacters.html> |
@@ -34,12 +35,17 @@ Winlator 11.2 in November 2026; the changes to Winlator's own files are in
 
 ## Inside Winlator's archives (assets)
 
-Winlator ships these already built, in `.tzst` archives. `build.sh` changes them in two ways only:
+Winlator ships these already built, in `.tzst` archives. `build.sh` changes them in three ways only:
 it rewrites the data folder path `/data/data/com.winlator/` to `/data/data/sai.penpress/` inside
-them (`tools/rewrite_tar.py`), and it leaves out files we may not pass on (see "Left out" below).
+them (`tools/rewrite_tar.py`), it leaves out files we may not pass on (see "Left out" below), and it
+adds one rule of ours to Box64 (since December 2026): in a loop that waits for another thread, every
+read keeps its place (`box64/spin-wait.c` has the code and says why, `tools/box64_spin_wait.py` puts
+it in).
 On the device the app then changes four places in Wine's `ntdll.so` (since December 2026):
 `src/main/java/com/winlator/saipen/WineLookup.java` has the bytes and says what they change in
-Wine's `dlls/ntdll/unix/file.c`.
+Wine's `dlls/ntdll/unix/file.c`. For SAI it also changes six places in Wine's `win32u.so` (since
+December 2026): `src/main/java/com/winlator/saipen/WineWindows.java` has those bytes and says what
+they change in Wine's `dlls/win32u/window.c`.
 
 Built by Winlator's author, with the source in their own repositories. The commit given is the
 last one before Winlator 11.2 (14 November 2026); which commit each file was built from exactly
@@ -48,7 +54,7 @@ is not published.
 | Part | Version | Licence | Source |
 |---|---|---|---|
 | Wine (`opt/wine`, the Wine prefix in `container_pattern.tzst`, Wine's fonts) | 10.10, Winlator's build | LGPL-2.1 or later; bundled libraries keep their own licences (Wine's `libs/`) | <https://github.com/brunodev85/wine-10.10-custom>, `2b9afc38d953` |
-| Box64 | 0.4.4 | MIT | <https://github.com/brunodev85/box64>, `bae5312b8b44` (fork of <https://github.com/ptitSeb/box64>) |
+| Box64, with one addition of ours (`box64/spin-wait.c`) | 0.4.4 | MIT; our addition: this project's licence | <https://github.com/brunodev85/box64>, `bae5312b8b44` (fork of <https://github.com/ptitSeb/box64>) |
 | Mesa: Turnip, Zink, VirGL drivers | 26.2.0, 22.2.5, 23.1.9 | MIT | <https://github.com/brunodev85/mesa3d-custom>, `fa711f80c79a` |
 | Vortek, guest side (`libvulkan_vortek.so`) | 2.1 | LGPL-2.1 | <https://github.com/brunodev85/vortek>, `a7746fbd7288` |
 | Gladio, guest side (`libGL.so` in `gladio-1.1.tzst`) | 1.1 | LGPL-2.1 | <https://github.com/brunodev85/gladio>, `3861b0a6ed29` |

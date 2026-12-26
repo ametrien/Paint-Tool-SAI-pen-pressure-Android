@@ -199,4 +199,109 @@ public class PinchLogTest {
         assertEquals("8.0", PinchLogs.oneUiOf(170000));
         assertNull(PinchLogs.oneUiOf(0));
     }
+
+    @Test
+    public void theCanvasIsToldApartFromThePanels() {
+        /* the old way: two steps are two messages, and SAI draws its canvas twice */
+        log.update(1, 2000, 1200, 500, 40);           /* SAI has drawn it 40 times before */
+        log.begin(1000);
+        log.decided("zoom");
+        log.way(ZoomSignal.words(false, false));
+        log.zoomWanted(1000, 2);
+        log.zoomSent(1000, 2);
+        log.update(1, 2000, 1200, 1010, 40);          /* scroll bars */
+        log.update(1, 2000, 1200, 1060, 41);          /* the first step alone */
+        log.update(1, 2000, 1200, 1115, 42);          /* both */
+        log.update(1, 2000, 1200, 1120, 42);          /* the zoom slider */
+        log.zoomWanted(1130, 1);
+        log.stepDone(1170, 10, 120, false, 4);
+        log.zoomSent(1170, 1);
+        log.end(1180, false);
+        log.update(1, 2000, 1200, 1230, 43);
+        log.stepDone(1280, 60, 60, false, 1);
+        assertEquals("without the count nothing is waited for", 1, lines.size());
+        String l = lines.get(0);
+        assertTrue(l, l.contains("; canvas after 115 ms (max 115), drawn 1.5 times a send, the last 100 ms after the last finger step"));
+        assertTrue(l, l.contains("; old way: a message for each step, then quiet"));
+    }
+
+    @Test
+    public void aCountedStepsLineStillWaitsForThePanels() {
+        /* THE TRAP: else the new way would seem to cost SAI less than it does */
+        log.update(1, 2000, 1200, 500, 5);
+        log.begin(1000);
+        log.decided("zoom");
+        log.way(ZoomSignal.words(true, true));
+        log.zoomWanted(1000, 3);
+        log.zoomSent(1000, 3);
+        log.end(1010, false);
+        log.update(1, 2000, 1200, 1062, 6);
+        log.stepDone(1062, 62, 62, false, 1, true);
+        assertTrue("SAI's panels are to come", lines.isEmpty());
+        log.update(1, 2000, 1200, 1080, 6);
+        log.tick(1100);
+        assertTrue(lines.isEmpty());
+        log.tick(1080 + ZoomPacer.QUIET_MS);
+        assertEquals(1, lines.size());
+        String l = lines.get(0);
+        assertTrue(l, l.startsWith("zoom 0.0 s: +3 steps in 1 send; SAI drew a step in 62 ms (max 62), began after 62 ms (max 62), next step free after 62 ms (max 62), 0 timeouts"));
+        assertTrue(l, l.contains("; canvas after 62 ms (max 62), drawn 1.0 times a send, the last 62 ms after the last finger step"));
+        assertTrue(l, l.contains("; window updates 2 (2000x1200 x2)"));
+        assertTrue(l, l.contains("; new way: one message, SAI says when it has drawn"));
+        assertFalse(l, l.contains("written early"));
+    }
+
+    @Test
+    public void aCountedStepsLineDoesNotWaitForeverOrLookCutShort() {
+        /* a selection's dashes: SAI draws on and on */
+        log.begin(1000);
+        log.decided("zoom");
+        log.zoomWanted(1000, 1);
+        log.zoomSent(1000, 1);
+        log.end(1010, false);
+        log.stepDone(1060, 60, 60, false, 1, true);
+        long t = 1060;
+        for (; t < 1060 + PinchLog.TAIL_QUIET_MS; t += 20) {
+            log.update(1, 2000, 1200, t, 9);
+            log.tick(t);
+            assertTrue(lines.isEmpty());
+        }
+        log.update(1, 2000, 1200, t, 9);
+        log.tick(t);
+        assertEquals(1, lines.size());
+        /* and the next pinch right after it: all was drawn, nothing is missing */
+        log.begin(2000);
+        log.decided("zoom");
+        log.zoomWanted(2000, 1);
+        log.zoomSent(2000, 1);
+        log.end(2010, false);
+        log.stepDone(2060, 60, 60, false, 1, true);
+        log.begin(2070);
+        assertEquals(2, lines.size());
+        assertFalse(lines.get(1), lines.get(1).contains("written early"));
+    }
+
+    @Test
+    public void picturesOfTheCanvasBeforeAPinchOrFromAnotherSaiDoNotCount() {
+        log.update(1, 2000, 1200, 100, 900);
+        log.begin(1000);
+        log.decided("zoom");
+        log.update(1, 2000, 1200, 1005, 901);         /* ink that was still under way */
+        log.zoomWanted(1010, 1);
+        log.zoomSent(1010, 1);
+        log.update(1, 2000, 1200, 1020, 3);           /* SAI was started again: it counts from 0 */
+        log.update(1, 2000, 1200, 1070, 4);
+        log.end(1080, false);
+        log.stepDone(1110, 10, 60, false, 2);
+        assertTrue(lines.get(0), lines.get(0).contains("; canvas after 60 ms (max 60), drawn 1.0 times a send"));
+        /* and where nobody counts, not a word about it */
+        log.begin(3000);
+        log.decided("zoom");
+        log.zoomWanted(3000, 1);
+        log.zoomSent(3000, 1);
+        log.update(1, 2000, 1200, 3060, ZoomPacer.UNKNOWN);
+        log.end(3070, false);
+        log.stepDone(3100, 60, 60, false, 1);
+        assertFalse(lines.get(1), lines.get(1).contains("canvas"));
+    }
 }

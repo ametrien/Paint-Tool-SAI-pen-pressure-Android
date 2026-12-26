@@ -11,7 +11,10 @@ import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -271,6 +274,27 @@ public class DeviceDrawingsTest {
         java.util.Collections.sort(names);
 
         assertEquals(Arrays.asList("render.png", "sketch.sai2", "timelapse.mp4"), names);
+    }
+
+    @Test
+    public void onlyWhatAndroidDoesNotKnowIsNews() throws Exception {
+        device.mkdirs();
+        List<File> all = new ArrayList<>();
+        for (String name : new String[] {"known.sai2", "new.sai2", "saved again.sai2", "longer.mp4"}) {
+            File f = write(device, name, "12345");
+            assertTrue(f.setLastModified(1798000000000L));
+            all.add(f);
+        }
+        Map<String, String> known = new HashMap<>(), told = new HashMap<>();
+        known.put(all.get(0).getAbsolutePath(), DeviceDrawings.mark(1798000000L, 5));
+        known.put(all.get(2).getAbsolutePath(), DeviceDrawings.mark(1797999999L, 5));
+        known.put(all.get(3).getAbsolutePath(), DeviceDrawings.mark(1798000000L, 4));
+        assertEquals(all.subList(1, 4), DeviceDrawings.news(all, known, told));
+        assertEquals("told once, even if Android will not list them", Collections.emptyList(), DeviceDrawings.news(all, known, told));
+
+        assertTrue(all.get(1).setLastModified(1798000001000L));
+        assertEquals("saved again: told again", Collections.singletonList(all.get(1)), DeviceDrawings.news(all, known, told));
+        assertEquals("Android says nothing: told of every one", all, DeviceDrawings.news(all, new HashMap<>(), new HashMap<>()));
     }
 
     @Test

@@ -824,7 +824,6 @@ public final class FloatingKeysSettings {
         ctrl.setText("Ctrl");
         alt.setText("Alt");
         shift.setText("Shift");
-        ctrl.setChecked(true);
         for (CheckBox c : new CheckBox[]{ctrl, alt, shift}) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);

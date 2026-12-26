@@ -61,7 +61,7 @@ moving once per pen event, and there is no temporary "wet ink" line.
 | SAI | Timelapse off | 0–7 %, within noise |
 | wineserver | Is Wine's fast synchronisation (esync) on? | Yes: Winlator sets `WINEESYNC=1` by default (`XServerDisplayActivity`), and SAI is not on its list of apps that get it turned off. Not the easy win |
 | Our DLL | What it does per pen point (source of `wintab32.c`) | Little: one `recv` and at most one `PostMessage(WT_PACKET)`, conflated when SAI is behind; the screen-layout check runs at most once a second. Not where the 13 wakeups per point come from |
-| Cursor | How often it moves while drawing | Once per Android event, not per sample: there is no `requestUnbufferedDispatch()`, so Android batches the pen into about one event per screen frame (`PenInput`, `winlator.patch`). The pen's ~220 samples/s still all reach the DLL |
+| Cursor | How often it moves while drawing | Once per screen refresh, not per sample (since 0.7.5 also when the samples come one by one, `PenInput.setCursorEvery`). Up to 0.7.4 there was no `requestUnbufferedDispatch()`, so Android batched the pen into about one event per screen frame (`PenInput`, `winlator.patch`). The pen's ~220 samples/s still all reach the DLL |
 
 ## Not checked yet, by expected value
 

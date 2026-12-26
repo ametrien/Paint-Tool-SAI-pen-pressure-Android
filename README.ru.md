@@ -364,7 +364,7 @@ Pen спрашивает, прежде чем что-то смотреть, и �
 > [Как сообщить о проблеме](#как-сообщить-о-проблеме).
 >
 > <details>
-> <summary>Что нового, с 0.4.19 до 0.7.4</summary>
+> <summary>Что нового, с 0.4.19 до 0.7.5</summary>
 >
 > Сделано в свободное время, вместе с
 > [версией для macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). После
@@ -520,6 +520,9 @@ Pen спрашивает, прежде чем что-то смотреть, и �
 > - **0.7.4:** окно Open в SAI открывается намного быстрее, если в папке сотни рисунков: с 235 рисунками
 >   на Galaxy Tab S6 Lite примерно 3 секунды вместо 16. Исправлено: из-за повреждённого файла среди
 >   миниатюр SAI писал там «Internal state incoherence has occurred».
+> - **0.7.5:** SAI запускается намного быстрее: на Galaxy Tab S6 Lite примерно за 8 секунд вместо 24.
+>   Линия ближе следует за пером (это можно выключить в разделе «Скорость»), а масштаб двумя пальцами
+>   плавнее. Защита от зависаний SAI теперь встроена в Box64.
 >
 > </details>
 
@@ -695,9 +698,12 @@ Winlator, на основе которого сделан Pen, кладёт св
 Видеть программы, набирать текст, закрывать программы и менять их ядра процессора - ровно то, что антивирусы ищут
 в маленьком неподписанном `.exe`, ведь вирусы тоже так делают. Здесь это то, как Pen управляет SAI за вас.
 
-**Исходный код обоих файлов Windows в APK:**
+**Исходный код наших файлов Windows в APK:**
 
 - `winhandler.exe`: [`winhandler/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/winhandler) в этом репозитории. Он собирается из этого кода при каждой сборке.
+- `saistart.dll`: [`saistart/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/tree/main/saistart) в этом репозитории, собирается так же. С ним SAI
+  запускается быстрее: `winhandler.exe` подключает его к SAI, и там он сам отвечает на вопросы, которые SAI иначе
+  тысячи раз задаёт Wine.
 - `wintab32.dll`, сердце проекта. Сам по себе Wine на Android нажима пера не получает, и без этой DLL
   SAI рисовал бы каждую линию с одной силой. Её код: [`wintab-src/`](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix/tree/main/wintab-src) в версии этого проекта для Mac.
   Эта DLL может немного отличаться от той, что в APK: точный код DLL каждого выпуска лежит в его
@@ -1851,6 +1857,7 @@ Pen разработан с помощью ИИ (Copilot, Claude) професс
 | [Mesa](https://www.mesa3d.org), [DXVK](https://github.com/doitsujin/dxvk), [VKD3D-Proton](https://github.com/HansKristian-Work/vkd3d-proton) | графические драйверы, которые поставляются с Winlator | MIT, zlib, LGPL-2.1 |
 | Наша `wintab32.dll` из [SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix), версии этого проекта для Mac | внутри SAI: передаёт ему нажим пера | GPL-3.0 с нашими условиями |
 | Наш `winhandler.exe` (`winhandler/`) | внутри Wine: запускает SAI и отвечает приложению (окна, буфер обмена, ядра процессора) | GPL-3.0 с нашими условиями |
+| Наш `saistart.dll` (`saistart/`) | внутри SAI: ускоряет её запуск | GPL-3.0 с нашими условиями |
 | Собственный код Pen (`src/`, `patches/`) | перо, жесты, экран запуска, таймлапс | GPL-3.0 с нашими условиями |
 
 В [THIRD_PARTY.md](THIRD_PARTY.md) перечислены все части внутри APK с версией, лицензией и
@@ -2189,8 +2196,9 @@ Linux, аудио- и графические библиотеки) сохран�
 | `tools/rewrite_tar.py` | переписывает путь к данным внутри архивов Winlator |
 | `tools/make-icon.swift` | рисует иконку приложения: перо от gravisio с Flaticon на светлой плитке |
 | `winhandler/` | наш `winhandler.exe`, который запускает SAI внутри Wine и отвечает приложению |
+| `saistart/` | наш `saistart.dll`, который внутри SAI ускоряет её запуск |
 | `tools/fetch-sources.py`, `third_party/sources.tsv` | архивы исходного кода, прикладываемые к каждому релизу |
-| `tests/` | проверка передачи данных пера со стороны DLL, протокол winhandler, что пропускает перезапись архивов |
+| `tests/` | проверка передачи данных пера со стороны DLL, протокол winhandler, правила saistart, что пропускает перезапись архивов |
 | `third_party/wintab/` | `wintab32.dll` из проекта для macOS (см. `SOURCE.txt`) |
 
 </details>

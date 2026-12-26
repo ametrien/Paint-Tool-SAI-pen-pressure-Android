@@ -45,7 +45,7 @@ import com.winlator.R;
  */
 public final class GesturesOverlay {
     public static final int FINGERS = 4;
-    public static final int TAB_GESTURES = 0, TAB_KEYS = 1, TAB_CORES = 2, TAB_PALM = 3, TAB_PEN = 4, TAB_WINDOWS = 5;
+    public static final int TAB_GESTURES = 0, TAB_KEYS = 1, TAB_CORES = 2, TAB_PALM = 3, TAB_PEN = 4, TAB_WINDOWS = 5, TAB_INK = 6;
 
     private GesturesOverlay() {}
 
@@ -138,7 +138,8 @@ public final class GesturesOverlay {
         final TextView[] tabViews = {
             tab(activity, dp, R.string.saipen_gestures_title), tab(activity, dp, R.string.saipen_keys_title),
             tab(activity, dp, R.string.saipen_cores_tab), tab(activity, dp, R.string.saipen_palm_tab),
-            tab(activity, dp, R.string.saipen_pen_tab), tab(activity, dp, R.string.saipen_windows_tab)};
+            tab(activity, dp, R.string.saipen_pen_tab), tab(activity, dp, R.string.saipen_windows_tab),
+            tab(activity, dp, R.string.saipen_faster_ink)};
         for (TextView t : tabViews) {
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -178,6 +179,8 @@ public final class GesturesOverlay {
                 CpuMeterSettings.build(activity, body, prefs, () -> {});
             } else if (chosen[0] == TAB_PALM) {
                 PalmSettings.build(activity, body, prefs, () -> {});
+            } else if (chosen[0] == TAB_INK) {
+                FasterInk.build(activity, body, prefs);
             } else if (chosen[0] == TAB_WINDOWS) {
                 WindowsTab.build(activity, body, d::dismiss);
             } else if (chosen[0] == TAB_PEN) {

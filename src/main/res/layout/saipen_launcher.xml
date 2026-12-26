@@ -1638,6 +1638,18 @@
                             </LinearLayout>
 
                         </LinearLayout>
+                        <!-- Faster ink (FasterInk): on for everyone, off is Pen up to 0.7.4 -->
+                        <LinearLayout style="@style/SaiPenCard">
+                            <LinearLayout style="@style/SaiPenPageHead">
+                                <TextView style="@style/SaiPenRowTitle" android:text="@string/saipen_faster_ink" />
+                            </LinearLayout>
+                            <LinearLayout
+                                android:id="@+id/SaiPenFasterInkBody"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical"
+                                android:paddingBottom="8dp" />
+                        </LinearLayout>
                         <LinearLayout style="@style/SaiPenCard">
 
                             <!-- how many processors SAI sees (SaiProcessors) -->

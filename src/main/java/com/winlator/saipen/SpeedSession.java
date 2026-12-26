@@ -47,6 +47,9 @@ public final class SpeedSession {
     private final BufferedWriter file;
     private final ScheduledExecutorService thread;
     private volatile boolean touching;
+    /** The ink in the middle of a stroke, per kind of Faster ink (FasterInk). */
+    private final InkLag ink = new InkLag();
+    private android.content.SharedPreferences prefs;
     /** Frames on the glass: one for the app, made on the GL thread
      *  (GLRenderer), which may come before or after a session. */
     private static GlassTimes glass;
@@ -131,6 +134,10 @@ public final class SpeedSession {
         });
         ScheduledExecutorService thread = Guard.timer("sai-speed-log");
         SpeedSession s = new SpeedSession(log, writer, thread);
+        s.prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity);
+        FasterInk.sessionStarts();
+        ZoomSignal.sessionStarts();
+        InkLag.current = s.ink;
         current = s;
 
         String version = "?";
@@ -255,7 +262,7 @@ public final class SpeedSession {
     private static String speedTests() {
         StringBuilder b = new StringBuilder("speed tests:");
         for (String p : new String[]{PenInput.PROP_CURSOR_MS, PenWire.PROP_KEEPALIVE_MS, AppCores.PROP, DebugEnv.PROP, BusySai.PROP_SHARE, StuckSai.PROP,
-                                     TimelapseRecorder.PROP, SaiSession.PROP_EXIT}) {
+                                     TimelapseRecorder.PROP, SaiSession.PROP_EXIT, FasterInk.PROP_TURNS, ZoomSignal.PROP_TURNS, StartHelp.PROP, WineParts.PROP, WineWindows.PROP, WineTimeZone.PROP, WineFonts.PROP}) {
             String v = PenInput.systemProperty(p).trim();
             if (!v.isEmpty()) b.append(' ').append(p).append('=').append(v);
         }
@@ -572,6 +579,13 @@ public final class SpeedSession {
         if (nowTouching) s.penSinceTick = true;
         if (nowTouching) s.log.onPenDown(now, touchedAt);
         else s.log.onPenUp(now);
+        if (nowTouching) {
+            s.inkPoints();                       /* the last stroke's, still under its kind */
+            int kind = FasterInk.penDown(s.prefs);
+            s.ink.penDown(nowUs(), kind);
+            s.log.onStrokeKind(FasterInk.mark(kind));
+        }
+        else s.ink.penUp(nowUs());
         CanvasTime ct = s.canvas;
         if (ct != null) {
             if (nowTouching) ct.penDown(now / 1000.0);
@@ -587,6 +601,12 @@ public final class SpeedSession {
                 st.penUp(now / 1000.0, wall.toLocalDate(), clock);
             }
         }
+    }
+
+    /** The DLL's count of the pen's points, for the stroke that is over. */
+    private void inkPoints() {
+        InkPage p = FasterInk.page;
+        if (p != null) ink.points(p.got(), p.taken());
     }
 
     private static String glassWords() {
@@ -653,6 +673,35 @@ public final class SpeedSession {
         }
     }
 
+    static long nowUs() {
+        return System.nanoTime() / 1000;
+    }
+
+    /**
+     * A window's content changed (GLRenderer, X server thread): which of SAI's
+     * finished pictures came with it. THE TRAP: called before the frame is asked
+     * for, or that frame could start before the picture counts as arrived.
+     */
+    public static void picture() {
+        SpeedSession s = current;
+        InkPage p = FasterInk.page;
+        if (s == null || p == null) return;
+        try {
+            long now = nowUs();
+            p.readStart(s.ink::start);
+            p.read(now, (at, point) -> s.ink.picture(at, point, now));
+        }
+        catch (Throwable e) {
+            Guard.caught("the speed log: SAI's picture", e);
+        }
+    }
+
+    /** The app drew a frame (GLRenderer), startUs: nowUs() when it began. */
+    public static void inkFrame(long startUs) {
+        SpeedSession s = current;
+        if (s != null) s.ink.frame(startUs, nowUs());
+    }
+
     /** SAI did not answer and is being closed by hand (SaiSession.closeStuck): for the log and the report. */
     static void closedStuck() {
         SpeedSession s = current;
@@ -697,11 +746,12 @@ public final class SpeedSession {
         else Log.i(TAG, text);
     }
 
-    /** SAI closed or the session ends: the summary, and the file is done. */
+    /** SAI closed, or Pen was swiped away: the summary, and the file is done. A second call does nothing. */
     public static synchronized void finish() {
         SpeedSession s = current;
         if (s == null) return;
         current = null;
+        InkLag.current = null;
         s.thread.shutdownNow();
         if (s.freezes != null) s.freezes.stop();
         /* each on its own: the session ends here (Winlator's exit, SAI's own
@@ -715,7 +765,16 @@ public final class SpeedSession {
             if (fb != null) s.log.note(SystemClock.uptimeMillis(), "front buffer: " + fb);
             String copies = FrontBuffer.copiesWords();
             if (copies != null) s.log.note(SystemClock.uptimeMillis(), copies);
+            InkPage page = FasterInk.page;
+            s.log.note(SystemClock.uptimeMillis(), "ink page: " + (page == null ? "none" : page.words()));
+            String start = StartHelp.lateWords();
+            if (start != null) s.log.note(SystemClock.uptimeMillis(), "SAI's start: " + start);
             s.log.finish(SystemClock.uptimeMillis());
+            s.inkPoints();
+            for (InkLag.Result r : s.ink.results()) {
+                s.header(InkLag.line(r, FasterInk.name(r.kind)));
+                s.header(InkLag.startLine(r, FasterInk.name(r.kind)));
+            }
         });
         Guard.run("SAI's use of the cores: the end", () -> {
             if (s.samples != null && s.busy != null)

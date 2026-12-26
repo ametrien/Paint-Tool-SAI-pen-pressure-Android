@@ -212,6 +212,11 @@ public final class SpeedLog {
         if (firstStrokeAt < 0) firstStrokeAt = now;
     }
 
+    /** What this stroke is drawn with, at the end of its line ("": nothing to say). */
+    public synchronized void onStrokeKind(String mark) {
+        kind = mark;
+    }
+
     /** Another pen sample while it may touch; counted only while it does. */
     public synchronized void onPenMove(long now, long touchedAt) {
         if (down >= 0 && up < 0 && touchedAt > 0 && touchedAt <= now) add(inputs, now - touchedAt);
@@ -258,6 +263,8 @@ public final class SpeedLog {
         return v < 0 ? "?" : v + "%";
     }
 
+    private String kind = "";
+
     private void endStroke() {
         if (down < 0 || up < 0) return;
         strokes++;
@@ -278,7 +285,7 @@ public final class SpeedLog {
         }
         out.line(at(down) + "  stroke " + strokes + "  " + dur + " ms  ink " + (ink < 0 ? "none" : ink + " ms")
                  + "  to screen " + screen + onGlass + "  draws/s " + rate + "  frames/s " + frameRate
-                 + "  tail " + tail + " ms");
+                 + "  tail " + tail + " ms" + kind);
         if (ink >= 0) inks.add(ink);
         tails.add(tail);
         if (dur >= 200) {                     /* a dab says little about a rate */

@@ -58,6 +58,9 @@ public final class SaiStartup {
     public static final long MAX_TOTAL_MS = 120000;
     /** Over this long. */
     public static final long CPU_WINDOW_MS = 1000;
+    /** SAI's own word that it waits for the person (StartHelp) needs none of these
+     *  guesses. The cover goes this much later: SAI's last picture is still on its way. */
+    public static final long AFTER_READY_MS = 200;
     /** Linux counts processor time in 1/100 s. */
     public static final int TICKS_PER_SECOND = 100;
 
@@ -68,6 +71,8 @@ public final class SaiStartup {
     private final java.util.ArrayDeque<long[]> cpu = new java.util.ArrayDeque<>();
     private boolean cpuKnown = false;
     private final SaiCalm calm = new SaiCalm();
+    private long saiReady = -1;
+    private long expected = 0;
 
     /** Pen off the screen since then (-1: on it), and how long it was before. */
     private long pausedAt = -1, away = 0;
@@ -140,12 +145,25 @@ public final class SaiStartup {
         if (saiMapped >= 0 && old[0] >= saiMapped) calm.onReading((int) percent, now);
     }
 
+    /** SAI says it has nothing left to do, or asks something (looked at a few times a second). */
+    public synchronized void onSaiReady(long now) {
+        if (saiReady < 0) saiReady = clock(now);
+    }
+
+    /** SAI is there: it said so, or its processor time did. Not when the cover
+     *  only went because it must never stay for ever. */
+    public synchronized boolean cameUp() {
+        return saiReady >= 0 || calm.settled();
+    }
+
     public synchronized boolean ready(long now) {
         return pausedAt < 0 && done(clock(now));
     }
 
     private boolean done(long now) {
         if (now - start >= MAX_TOTAL_MS) return true;
+        /* whatever window it is: SAI waits for the person now */
+        if (saiReady >= 0 && (saiMapped >= 0 || otherMapped >= 0)) return now - saiReady >= AFTER_READY_MS;
         if (saiMapped >= 0) {
             if (now - saiMapped < MIN_SHOWN_AFTER_MAP_MS) return false;
             /* THE TRAP: a calm second from before SAI's window does not
@@ -176,8 +194,21 @@ public final class SaiStartup {
      *  Galaxy Tab S6 Lite SAI's window came after 6 to 9 s (2026-11-18). */
     public static final long PROGRESS_TIME_MS = 5000;
 
+    /** With a time to go by, the bar is here when that time is over. */
+    public static final int PROGRESS_AT_EXPECTED = 95;
+
+    /** How long this start will probably take (StartTimes.expected); 0: not known. */
+    public synchronized void expect(long ms) {
+        expected = ms;
+    }
+
     /**
-     * The progress bar, 0..100. A proper bar that fills (on the tablet a
+     * The progress bar, 0..100. When earlier starts say how long this one takes,
+     * it moves evenly and is almost full by then; a slower start creeps on
+     * towards 99 %. (The curve below was all there was: with SAI up after 8 s it
+     * stood at about 65 % and jumped to the end.)
+     *
+     * Without a time to go by: a proper bar that fills (on the tablet a
      * spinner read as a "refresh" button and the start looked frozen), but
      * there is nothing to count while Wine starts, so it is an estimate:
      * it rises fast and then ever slower towards 80 % until SAI's window is
@@ -186,6 +217,11 @@ public final class SaiStartup {
     public synchronized int progress(long at) {
         if (ready(at)) return 100;
         long now = clock(at);
+        if (expected > 0) {
+            double t = (double) Math.max(0, now - start) / expected;
+            return (int) (t <= 1 ? PROGRESS_AT_EXPECTED * t
+                : PROGRESS_AT_EXPECTED + (99 - PROGRESS_AT_EXPECTED) * (1 - Math.exp(-2 * (t - 1))));
+        }
         double before = PROGRESS_BEFORE_WINDOW
             * (1 - Math.exp(-(double) Math.max(0, now - start) / PROGRESS_TIME_MS));
         if (saiMapped < 0) return (int) before;
@@ -197,6 +233,11 @@ public final class SaiStartup {
          * no fixed end any more; when SAI is ready it jumps to 100. */
         double part = 1 - Math.exp(-(double) Math.max(0, now - saiMapped) / PROGRESS_AFTER_MAP_MS);
         return (int) Math.min(99, atMap + (99 - atMap) * part);
+    }
+
+    /** The start so far, without the time Pen was off the screen (StartTimes). */
+    public synchronized long tookMs(long now) {
+        return clock(now) - start;
     }
 
     /** For the log: how long it took, or -1 while it lasts. */

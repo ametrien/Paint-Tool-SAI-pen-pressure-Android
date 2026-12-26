@@ -1,0 +1,139 @@
+WINE REGISTRY Version 2
+;; All keys relative to REGISTRY\\Machine
+
+[Software\\Microsoft\\Windows\\CurrentVersion\\Run] 1758569995
+#time=1dc2bf8ac199e80
+
+[Software\\Microsoft\\Windows\\CurrentVersion\\RunOnce] 1758570003
+#time=1dc2bf8b116bee0
+
+[Software\\Microsoft\\Windows\\CurrentVersion\\RunServices] 1758569995
+#time=1dc2bf8ac1f2738
+"winemenubuilder"="C:\\windows\\system32\\winemenubuilder.exe -a -r"
+
+[Software\\Microsoft\\Windows\\CurrentVersion\\RunServicesOnce] 1758569987
+#time=1dc2bf8a7489fd2
+
+[Software\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones\\Afghanistan Standard Time] 1758569989
+#time=1dc2bf8a882ad02
+"Display"="(UTC+04:30) Kabul"
+"Dlt"="Afghanistan Daylight Time"
+"MUI_Display"="@tzres.dll,-39618"
+"MUI_Dlt"="@tzres.dll,-39617"
+"MUI_Std"="@tzres.dll,-39616"
+"Std"="Afghanistan Standard Time"
+"TZI"=hex:f2,fe,ff,ff,00,00,00,00,c4,ff,ff,ff,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+
+[Software\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones\\Greenwich Standard Time] 1758569989
+#time=1dc2bf8a8865844
+"Display"="(UTC+00:00) Monrovia, Reykjavik"
+"Dlt"="Greenwich Daylight Time"
+"MUI_Display"="@tzres.dll,-47170"
+"MUI_Dlt"="@tzres.dll,-47169"
+"MUI_Std"="@tzres.dll,-47168"
+"Std"="Greenwich Standard Time"
+"TZI"=hex:00,00,00,00,00,00,00,00,c4,ff,ff,ff,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+
+[Software\\Microsoft\\Windows NT\\CurrentVersion\\Time Zones\\UTC] 1758569989
+#time=1dc2bf8a88cc6de
+"Display"="(UTC) Coordinated Universal Time"
+"Dlt"="Coordinated Universal Time"
+"MUI_Display"="@tzres.dll,-22002"
+"MUI_Dlt"="@tzres.dll,-22001"
+"MUI_Std"="@tzres.dll,-22000"
+"Std"="Coordinated Universal Time"
+"TZI"=hex:00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,\
+  00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+
+[System\\ControlSet001\\Enum\\ROOT\\WINE\\WINEBTH] 1758570003
+#time=1dc2bf8b0e77388
+"ClassGUID"="{00000000-0000-0000-0000-000000000000}"
+"HardwareId"=str(7):"root\\winebth\0"
+
+[System\\ControlSet001\\Enum\\ROOT\\WINE\\WINEBUS] 1758570003
+#time=1dc2bf8b0eed6dc
+"Class"="System"
+"ClassGUID"="{4D36E97D-E325-11CE-BFC1-08002BE10318}"
+"ConfigFlags"=dword:00000000
+"DeviceDesc"="Wine HID bus driver"
+"Driver"="{4D36E97D-E325-11CE-BFC1-08002BE10318}\\0000"
+"HardwareId"=str(7):"root\\winebus\0"
+"Service"="winebus"
+
+[System\\ControlSet001\\Enum\\ROOT\\WINE\\WINEBUS\\Device Parameters] 1758570003
+#time=1dc2bf8b0eb81c6
+
+[System\\ControlSet001\\Enum\\ROOT\\WINE\\WINEUSB] 1758570003
+#time=1dc2bf8b10dae90
+"ClassGUID"="{00000000-0000-0000-0000-000000000000}"
+"HardwareId"=str(7):"root\\wineusb\0"
+
+[System\\ControlSet001\\Enum\\WINEBUS\\VID_845E&PID_0001\\0&0000&0&0&0] 1758570003
+#time=1dc2bf8b1242bf2
+"Class"="HIDClass"
+"ClassGUID"="{745A17A0-74D3-11D0-B6FE-00A0C90F57DA}"
+"CompatibleIDs"=str(7):"WINEBUS\\WINE_COMP_HID\0"
+"ConfigFlags"=dword:00000000
+"DeviceDesc"="Wine HID compatible device"
+"Driver"="{745A17A0-74D3-11D0-B6FE-00A0C90F57DA}\\0000"
+"HardwareId"=str(7):"WINEBUS\\VID_845E&PID_0001\0"
+"Service"="winehid"
+
+[System\\ControlSet001\\Services\\MountMgr] 1758569988
+#time=1dc2bf8a7d470c0
+"Description"="Device mounting service"
+"DisplayName"="Mount Manager"
+"ErrorControl"=dword:00000001
+"Group"="System Bus Extender"
+"ImagePath"=str(2):"C:\\windows\\system32\\drivers\\mountmgr.sys"
+"ObjectName"="LocalSystem"
+"PreshutdownTimeout"=dword:0002bf20
+"Start"=dword:00000000
+"Type"=dword:00000001
+
+[System\\ControlSet001\\Services\\nsiproxy] 1758569996
+#time=1dc2bf8ac8f52d8
+"Description"="NSI proxy service"
+"DisplayName"="NSI Proxy"
+"ErrorControl"=dword:00000001
+"Group"="System Bus Extender"
+"ImagePath"=str(2):"C:\\windows\\system32\\drivers\\nsiproxy.sys"
+"ObjectName"="LocalSystem"
+"PreshutdownTimeout"=dword:0002bf20
+"Start"=dword:00000002
+"Tag"=dword:00000001
+"Type"=dword:00000001
+
+[System\\ControlSet001\\Services\\winebus] 1758570003
+#time=1dc2bf8b0ee7552
+"Description"="Wine HID bus driver"
+"DisplayName"="Wine HID bus"
+"ErrorControl"=dword:00000001
+"Group"="WinePlugPlay"
+"ImagePath"=str(2):"C:\\windows\\system32\\drivers\\winebus.sys"
+"ObjectName"="LocalSystem"
+"PreshutdownTimeout"=dword:0002bf20
+"Start"=dword:00000003
+"Type"=dword:00000001
+
+[System\\ControlSet001\\Services\\winehid] 1758570003
+#time=1dc2bf8b123ede0
+"Description"="Wine HID Minidriver"
+"DisplayName"="Wine HID"
+"ErrorControl"=dword:00000001
+"Group"="WinePlugPlay"
+"ImagePath"=str(2):"C:\\windows\\system32\\drivers\\winehid.sys"
+"ObjectName"="LocalSystem"
+"PreshutdownTimeout"=dword:0002bf20
+"Start"=dword:00000003
+"Type"=dword:00000001
+
+[System\\CurrentControlSet] 1758569987
+#time=1dc2bf8a732ebec
+#link
+"SymbolicLinkValue"=hex(6):5c,00,52,00,65,00,67,00,69,00,73,00,74,00,72,00,79,\
+  00,5c,00,4d,00,61,00,63,00,68,00,69,00,6e,00,65,00,5c,00,53,00,79,00,73,00,\
+  74,00,65,00,6d,00,5c,00,43,00,6f,00,6e,00,74,00,72,00,6f,00,6c,00,53,00,65,\
+  00,74,00,30,00,30,00,31,00

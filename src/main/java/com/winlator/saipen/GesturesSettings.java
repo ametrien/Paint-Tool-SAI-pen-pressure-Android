@@ -218,7 +218,7 @@ public final class GesturesSettings {
     }
 
     /** An (i) that opens `text` in a window named `title`. */
-    private static ImageView infoButton(Activity a, float dp, int dialogTheme, int title,
+    static ImageView infoButton(Activity a, float dp, int dialogTheme, int title,
                                         java.util.function.Supplier<String> text) {
         ImageView info = new ImageView(a);
         info.setImageResource(R.drawable.ic_saipen_info);

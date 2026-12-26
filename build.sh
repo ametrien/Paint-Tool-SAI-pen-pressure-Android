@@ -105,13 +105,29 @@ echo "== DLL side of the pen wire (tests/test_android_wire.c) =="
 CBIN=$(mktemp -d)/test_android_wire
 cc -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all \
    -o "$CBIN" "$HERE/tests/test_android_wire.c"
-"$CBIN" "$HERE/tests/fixtures/android-pen-wire.txt"
+"$CBIN" "$HERE/tests/fixtures/android-pen-wire.txt" "$HERE/tests/fixtures/android-ink-words.txt"
 
 echo "== winhandler.exe's side of the wire (tests/test_winhandler_protocol.c) =="
 WBIN=$(mktemp -d)/test_winhandler_protocol
 cc -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all \
    -o "$WBIN" "$HERE/tests/test_winhandler_protocol.c"
 "$WBIN" | tail -1
+
+echo "== saistart.dll's rules, SAI's shorter start (tests/test_saistart.c) =="
+SBIN=$(mktemp -d)/test_saistart
+cc -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all \
+   -o "$SBIN" "$HERE/tests/test_saistart.c"
+"$SBIN" "$HERE/tests/fixtures/android-start-page.txt" | tail -1
+
+echo "== our rule for Box64, loops that wait (tests/test_spin_wait.c) =="
+RBIN=$(mktemp -d)/test_spin_wait
+cc -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all \
+   -o "$RBIN" "$HERE/tests/test_spin_wait.c"
+"$RBIN" | tail -1
+
+echo "== and how it gets into Box64 (tests/test_box64_spin_wait.py) =="
+out=$(python3 -I "$HERE/tests/test_box64_spin_wait.py" 2>&1) || { echo "$out"; exit 1; }
+echo "  ok   $(echo "$out" | /usr/bin/grep -o 'Ran [0-9]* tests*')"
 
 echo "== what the archive rewrite leaves out (tests/test_rewrite_tar.py) =="
 out=$(python3 -I "$HERE/tests/test_rewrite_tar.py" 2>&1) || { echo "$out"; exit 1; }
@@ -168,14 +184,31 @@ rsync -a "$HERE/src/main/res/" "$APP/main/res/"
 [ -d "$HERE/src/main/assets" ] && rsync -a "$HERE/src/main/assets/" "$APP/main/assets/"
 mkdir -p "$APP/test/java" "$APP/test/resources" "$APP/main/assets/saipen"
 rsync -a "$HERE/src/test/java/" "$APP/test/java/"
-cp "$HERE/tests/fixtures/android-pen-wire.txt" "$HERE/tests/fixtures/sai2-thumb.sai2" "$APP/test/resources/"
-cp "$HERE/src/test/resources/winlator-SystemLink.reg" "$APP/test/resources/"
+cp "$HERE/tests/fixtures/android-pen-wire.txt" "$HERE/tests/fixtures/android-ink-words.txt" "$HERE/tests/fixtures/android-start-page.txt" "$HERE/tests/fixtures/sai2-thumb.sai2" "$APP/test/resources/"
+cp "$HERE/src/test/resources/winlator-SystemLink.reg" "$HERE/src/test/resources/winlator-start.reg" "$APP/test/resources/"
 cp "$HERE/third_party/wintab/wintab32.dll" "$APP/main/assets/saipen/wintab32.dll"
 # our winhandler.exe, in place of Winlator's (whose source is not published)
 x86_64-w64-mingw32-gcc -O2 -Wall -Wextra -Werror -municode -mwindows -static \
   -o "$APP/main/assets/saipen/winhandler.exe" "$HERE/winhandler/winhandler.c" \
   -lws2_32 -luser32 -lshell32 -lpsapi \
   || { echo "  FAIL winhandler.exe did not build (brew install mingw-w64)"; exit 1; }
+# our saistart.dll: SAI's start made shorter, from inside SAI
+x86_64-w64-mingw32-gcc -O2 -Wall -Wextra -Werror -shared -static -s \
+  -o "$APP/main/assets/saipen/saistart.dll" "$HERE/saistart/saistart.c" -luser32 \
+  || { echo "  FAIL saistart.dll did not build"; exit 1; }
+# SAI's code stays as it is. The fix against freezes is in box64/spin-wait.c
+for f in wintab32.dll winhandler.exe saistart.dll; do
+  if LC_ALL=C /usr/bin/grep -aqE 'FlushInstructionCache|WriteProcessMemory' "$APP/main/assets/saipen/$f"; then
+    echo "  FAIL $f can change SAI's code: an old one?"; exit 1
+  fi
+done
+echo "  ok   wintab32.dll, winhandler.exe and saistart.dll leave SAI's code alone"
+# our rule for Box64: a loop that waits keeps the order of its reads
+SPIN_WAIT=$(mktemp -d)/spin-wait.o
+"$(ls "$SDK"/ndk/24.0.8215888/toolchains/llvm/prebuilt/*/bin/clang | head -1)" --target=aarch64-linux-gnu -std=c11 -O2 \
+  -Wall -Wextra -Werror -ffreestanding -fno-builtin -fno-stack-protector -fno-jump-tables -fno-asynchronous-unwind-tables \
+  -mgeneral-regs-only -c "$HERE/box64/spin-wait.c" -o "$SPIN_WAIT" \
+  || { echo "  FAIL box64/spin-wait.c did not build (NDK 24.0.8215888)"; exit 1; }
 # GPL-3.0 and the section 7 terms travel with the APK
 cp "$HERE/LICENSE" "$APP/main/assets/saipen/LICENSE"
 cp "$HERE/NOTICE" "$APP/main/assets/saipen/NOTICE"
@@ -206,15 +239,19 @@ CACHE=$WORK/asset-cache
 mkdir -p "$CACHE"
 total_hits=0; total_links=0; total_fonts=0; total_other=0; total_fdk=0; total_apps=0
 TOOL_KEY=$(shasum -a 256 "$HERE/tools/rewrite_tar.py" | cut -c1-8)
+SPIN_KEY=$(cat "$HERE/tools/box64_spin_wait.py" "$SPIN_WAIT" | shasum -a 256 | cut -c1-8)
 while IFS= read -r t; do
   src=$PRISTINE/app/src/main/assets/$t
   # (counted, not grep -q: an early exit kills zstd and pipefail calls that a failure)
   n=$(zstd -q -dc "$src" | LC_ALL=C /usr/bin/grep -caF "${OLD%/}" || true)
   [ "$n" -gt 0 ] || continue
   key=$(shasum -a 256 "$src" | cut -c1-16)-$(echo "$NEW" | shasum | cut -c1-8)-$TOOL_KEY
+  # Box64 gets our rule on the way (box64/spin-wait.c)
+  first=(cat)
+  if [[ $t = box64/* ]]; then first=(python3 -I "$HERE/tools/box64_spin_wait.py" "$SPIN_WAIT"); key=$key-$SPIN_KEY; fi
   out=$CACHE/$(echo "$t" | tr / _)-$key
   if [ ! -f "$out" ]; then
-    stats=$(zstd -q -dc "$src" | python3 -I "$HERE/tools/rewrite_tar.py" "$OLD" "$NEW" 2>&1 >"$out.tar") \
+    stats=$(zstd -q -dc "$src" | "${first[@]}" | python3 -I "$HERE/tools/rewrite_tar.py" "$OLD" "$NEW" 2>&1 >"$out.tar") \
       || { echo "  FAIL $t: $stats"; rm -f "$out.tar"; exit 1; }
     zstd -q -19 -T0 -f "$out.tar" -o "$out" && rm -f "$out.tar"
     echo "$stats" > "$out.stats"
@@ -235,6 +272,9 @@ while IFS= read -r t; do
   if [ "$n" -gt 0 ]; then echo "  FAIL still in $t"; left=1; fi
 done < <(cd "$APP/main/assets" && find . -name '*.tzst' | sed 's#^\./##')
 [ $left = 0 ] || exit 1
+zstd -q -dc "$APP"/main/assets/box64/box64-*.tzst | python3 -I "$HERE/tools/box64_spin_wait.py" --check \
+  || { echo "  FAIL SAI's threads could freeze: Box64 without box64/spin-wait.c"; exit 1; }
+echo "  ok   Box64 has our rule for loops that wait"
 # Wine's SMBIOS serial reads files/id (DeviceSerial.java): one per device
 n=$(zstd -q -dc "$APP/main/assets/rootfs.tzst" | LC_ALL=C /usr/bin/grep -caF "/sys/class/dmi/id/product_serial" || true)
 m=$(zstd -q -dc "$APP/main/assets/rootfs.tzst" | LC_ALL=C /usr/bin/grep -caF "${NEW}files/id" || true)

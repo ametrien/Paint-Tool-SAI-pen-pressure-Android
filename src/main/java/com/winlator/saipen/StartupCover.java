@@ -68,12 +68,25 @@ public final class StartupCover {
         return exe.getAbsolutePath() + "|" + exe.length() + "|" + exe.lastModified();
     }
 
+    private static volatile Runnable kindKnown;
+
+    /** SaiPenSetup, a moment after show(): now StartHelp knows whether this start goes the old way. */
+    static void startKindKnown() {
+        Runnable r = kindKnown;
+        kindKnown = null;
+        if (r != null) inBackground(r);
+    }
+
     public static void show(Activity activity, FrameLayout root, XServer xServer, String exeName) {
         final SharedPreferences startPrefs = PreferenceManager.getDefaultSharedPreferences(activity);
         final String thisSai = saiIdentity;
         final boolean firstStart = thisSai.isEmpty() || !thisSai.equals(startPrefs.getString(PREF_STARTED_SAI, ""));
         Guard.run("starting the speed log", () -> SpeedSession.start(activity, xServer, exeName));
         final SaiStartup startup = new SaiStartup(SystemClock.uptimeMillis());
+        /* the bar keeps to the time this version's starts take */
+        final String penVersion = version(activity);
+        final java.io.File files = activity.getFilesDir();
+        kindKnown = () -> startup.expect(StartTimes.expected(files, penVersion, firstStart, StartHelp.oldWay()));
         final View cover = build(activity);
         final TextView stageText = cover.findViewWithTag("stage");
         final ProgressBar bar = cover.findViewWithTag("bar");
@@ -136,7 +149,9 @@ public final class StartupCover {
                 boolean[] wait = {false};
                 boolean counted = Guard.run("the start-up cover", () -> {
                     long now = SystemClock.uptimeMillis();
-                    bar.setProgress(startup.progress(now));
+                    if (StartHelp.saiReady()) startup.onSaiReady(now);
+                    /* never back, also when the expected time comes in a moment after the bar */
+                    bar.setProgress(Math.max(bar.getProgress(), startup.progress(now)), true);
                     if (startup.ready(now)) return;
                     stageText.setText(activity.getString(
                         startup.stage() != 0 ? R.string.saipen_starting_drawing
@@ -154,6 +169,15 @@ public final class StartupCover {
                 if (!Guard.run("the start-up cover going", () -> {
                     Log.i(TAG, "cover lifted; SAI's window came " + startup.saiWindowAfterMs() + " ms after the start");
                     SpeedSession.coverLifted();
+                    SpeedSession.note("SAI's start: " + StartHelp.words());
+                    /* per version, for the report; saiWindowAfterMs is -1 when something else than SAI came up */
+                    long took = startup.tookMs(SystemClock.uptimeMillis());
+                    if (startup.cameUp() && startup.saiWindowAfterMs() >= 0) {
+                        String version = version(activity);
+                        boolean oldWay = StartHelp.oldWay();
+                        inBackground(() -> StartTimes.add(activity.getFilesDir(), version, took, startup.saiWindowAfterMs(), firstStart, oldWay));
+                    }
+                    if (startup.cameUp()) StartHelp.saiCameUp(startPrefs);
                     if (firstStart && !thisSai.isEmpty()) startPrefs.edit().putString(PREF_STARTED_SAI, thisSai).apply();
                     if (startPrefs.getBoolean(PREF_FADE, FADE_BY_DEFAULT)) fadeAway(root, cover);
                     else root.removeView(cover);
@@ -174,6 +198,20 @@ public final class StartupCover {
                 Guard.run("the gestures' settings over SAI", () -> GesturesOverlay.attach(activity));
             }
         }, 150);
+    }
+
+    private static String version(Activity activity) {
+        try {
+            return activity.getPackageManager().getPackageInfo(activity.getPackageName(), 0).versionName;
+        }
+        catch (android.content.pm.PackageManager.NameNotFoundException e) {
+            return "?";
+        }
+    }
+
+    /** A file is not written on the UI thread. */
+    private static void inBackground(Runnable r) {
+        new Thread(() -> Guard.run("the start times", r::run), "sai-start-times").start();
     }
 
     /** One loading-screen tip, picked at random from those true for the

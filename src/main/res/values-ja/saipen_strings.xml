@@ -626,8 +626,11 @@
     <string name="saipen_whats_new_title">Pen %1$s の新機能</string>
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「Pen について」。</string>
     <string-array name="saipen_whats_new">
-        <item>フォルダに絵が何百枚もあるとき、SAI の「開く」（Open）ウィンドウがずっと速く表示されるようになりました。Galaxy Tab S6 Lite で絵が 235 枚の場合、約 16 秒が約 3 秒になりました。</item>
-        <item>絵を開くときに SAI が「Internal state incoherence has occurred」と表示していた場合：SAI のサムネイルのファイルが壊れていることが原因の場合があります。Pen は SAI の起動時にそのようなファイルを削除し、SAI が新しく作り直します。絵には影響しません。</item>
+        <item>SAI の起動がずっと速くなりました。Galaxy Tab S6 Lite で約 24 秒が約 8 秒になりました。アップデート後の最初の起動は少し長くかかります。</item>
+        <item>線がペンにより近く追従するようになりました。以前の描き心地のほうがよければ、「インクを早く表示」をオフにしてください。この画面の「速度」、または SAI の上で4本指で開く設定にあります。</item>
+        <item>2本指でのズームがなめらかになりました。ズーム中に SAI がキャンバスを描き直す回数が増えました。</item>
+        <item>SAI がときどき固まる問題への対策は、SAI を端末のプロセッサで動かすプログラム Box64 に組み込まれました。</item>
+        <item>SAI の起動画面のバーが、お使いの端末での普段の起動時間に合わせて進むようになりました。</item>
     </string-array>
     <!-- スタート画面の12個のボタンとそのページ -->
     <string name="saipen_tile_brushes">ブラシ</string>
@@ -774,4 +777,9 @@
     <string name="saipen_turn_to_portrait">SAI を縦向きにする</string>
     <string name="saipen_turn_to_landscape">SAI を横向きにする</string>
     <string name="saipen_turn_note">SAI は赤い × と同じように閉じます。先に絵を保存するか確認されます。その後、向きを変えて再び起動します。絵は SAI の File メニューから開き直してください。</string>
+    <string name="saipen_faster_ink">インクを早く表示</string>
+    <string name="saipen_faster_ink_switch">SAI が描いたインクをすぐに表示する</string>
+    <string name="saipen_faster_ink_note">インクがペンにより近くついてきます。フロントバッファのときに最も効果があります。Pen 0.7.4 以前の描き心地が好みの場合はオフにしてください。次のストロークから有効です。</string>
+    <string name="saipen_points_switch">ペンの点をすべてすぐに SAI へ送る</string>
+    <string name="saipen_points_note">ペンは画面が 1 回更新される間に複数の点を測ります。オン：測った点を 1 つずつすぐに SAI へ送るので、線がペンにより近くなります。オフ：画面の更新ごとに 1 回まとめて送ります。負荷が軽くなるので、描画がカクつくときに試してください。次のストロークから有効です。</string>
 </resources>

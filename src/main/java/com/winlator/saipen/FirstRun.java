@@ -19,6 +19,11 @@ public final class FirstRun {
     public static final boolean TIMELAPSE = true;
     /** Speed logs: on, they fill the fast cores table. */
     public static final boolean SPEED_LOG = true;
+    /** Faster ink: on for everyone (the owner, 2026-12-25); off is Pen up to 0.7.4. */
+    public static final boolean FASTER_INK = true;
+    /** Its second part, every pen point right away: on in the test build; for a
+     *  release the owner decides after trying it on the tablet. */
+    public static final boolean POINTS_RIGHT_AWAY = true;
     /** Palm rejection: each check off until tried on that tablet. */
     public static final boolean PALM_ANDROID = false;
     public static final boolean PALM_PEN_NEAR = false;

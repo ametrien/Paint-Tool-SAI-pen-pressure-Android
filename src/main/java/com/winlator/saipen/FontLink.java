@@ -13,7 +13,7 @@ import java.util.Map;
  * system.reg. Ported from the Mac app (FontLinkCore.swift, 0.3.12).
  *
  * What is known: SAI draws its menus, panels and dialogs with GDI and asks
- * for Tahoma, MS UI Gothic, Meiryo UI and MS PGothic (in sai2.exe also
+ * for Tahoma, MS UI Gothic, Meiryo UI and MS PGothic (also
  * spelled ＭＳ Ｐゴシック). Winlator's Wine has only Tahoma (Latin), so every
  * Japanese character was garbled or a box. When a character is missing,
  * Wine tries the list for that font name under
@@ -59,7 +59,7 @@ public final class FontLink {
 
     public static final String SECTION = "Software\\Microsoft\\Windows NT\\CurrentVersion\\FontLink\\SystemLink";
 
-    /** The font names SAI asks for (strings in sai2.exe). */
+    /** The font names SAI asks for. */
     public static final String[] SAI_FONT_NAMES = {"Tahoma", "MS UI Gothic", "Meiryo UI", "MS PGothic", "ＭＳ Ｐゴシック"};
 
     /** Android's Noto Sans CJK: every phone and tablet since Android 7. */

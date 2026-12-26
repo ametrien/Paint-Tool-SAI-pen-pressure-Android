@@ -150,6 +150,59 @@ public class PenInputTest {
         assertEquals("move 70 0", rec.only("move").get(3));
     }
 
+    /** Samples every `stepUs`, one event each, as they come with FasterInk.POINTS. */
+    private int movesOf(int samples, long stepUs, long fromUs) {
+        int before = rec.only("move").size();
+        for (int i = 1; i <= samples; i++)
+            pen.onTouch(PenInput.ACTION_MOVE, ev(false, pt(i % 300, 0, 0.5f, fromUs + i * stepUs)));
+        return rec.only("move").size() - before;
+    }
+
+    @Test
+    public void samplesOneByOneMoveTheCursorOncePerRefresh() {
+        /* THE TRAP: an event per sample is a cursor move per sample, and that
+         * crowded the tablet's fast cores (theCursorMovesOncePerEvent...). */
+        pen.setCursorEvery(16_667);
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(0, 0, 0.5f, 0)));
+        assertEquals("240 samples a second, one second at 60 Hz", 60, movesOf(240, 4_167, 0), 1);
+        assertEquals("every sample still goes to the DLL", 241, rec.only("sample 2048").size());
+        /* samples that do not fit the refreshes: still one per refresh, not fewer */
+        pen.setCursorEvery(11_111);
+        assertEquals("one second at 90 Hz", 90, movesOf(240, 4_167, 2_000_000), 1);
+        pen.setCursorEvery(8_333);
+        assertEquals("one second at 120 Hz", 120, movesOf(240, 4_167, 4_000_000), 1);
+        /* after a pause the moves do not catch up in a burst */
+        assertEquals(1, movesOf(2, 1_000, 9_000_000));
+        pen.setCursorEvery(0);
+        assertEquals("off: an event, a move", 10, movesOf(10, 1_000, 10_000_000));
+    }
+
+    @Test
+    public void theLastSampleStillMovesTheCursorWhenNoneFollows() {
+        Later later = waiting(0);
+        pen.setCursorEvery(16_667);
+        pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(0, 0, 0.5f, 0)));
+        movesOf(1, 1_000, 0);                          /* the first one moves it */
+        pen.onTouch(PenInput.ACTION_MOVE, ev(false, pt(80, 40, 0.5f, 3_000)));
+        pen.onTouch(PenInput.ACTION_MOVE, ev(false, pt(90, 50, 0.5f, 4_000)));
+        assertEquals("not yet", "move 0 0", rec.only("move").get(rec.only("move").size() - 1));
+        assertEquals(17, later.ms);
+        later.fire();
+        assertEquals("move 45 25", rec.only("move").get(rec.only("move").size() - 1));
+        int n = rec.only("move").size();
+        assertEquals("only one was asked for", null, later.r);
+
+        /* nothing left behind, or the pen gone: nothing moves */
+        pen.onTouch(PenInput.ACTION_MOVE, ev(false, pt(100, 60, 0.5f, 18_000)));
+        pen.onTouch(PenInput.ACTION_MOVE, ev(false, pt(110, 60, 0.5f, 19_000)));
+        pen.onTouch(PenInput.ACTION_UP, ev(false, pt(120, 60, 0.4f, 20_000)));
+        assertEquals("move 60 30", rec.only("move").get(rec.only("move").size() - 1));
+        int after = rec.only("move").size();
+        later.fire();
+        assertEquals(after, rec.only("move").size());
+        assertTrue(after > n);
+    }
+
     @Test
     public void noCursorIntervalByDefault() {
         pen.onTouch(PenInput.ACTION_DOWN, ev(false, pt(0, 0, 0.5f, 0)));

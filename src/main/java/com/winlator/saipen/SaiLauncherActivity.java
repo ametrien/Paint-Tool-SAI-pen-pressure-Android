@@ -762,13 +762,14 @@ public class SaiLauncherActivity extends AppCompatActivity {
         int h = screenHeight();
         r.item("Screen sharpness", h + (h == SaiLocator.defaultScreenHeight(shortSide()) ? " (default)" : ""));
         r.item("SAI2's UI size", saiSizeNote(saiSizes));
+        r.item("Faster ink", FasterInk.words(prefs));
         r.item("Screen drawing", FrontBuffer.readMode(getFilesDir()).name().toLowerCase(root).replace('_', ' '));
         r.item("Fast processor cores", SaiCores.readMode(getFilesDir()).name().toLowerCase(root));
         int stored = prefs.getInt(SaiProcessors.PREF, SaiProcessors.AUTO), seen = saiProcessors();
         r.item("Processors SAI sees", (seen == SaiProcessors.ALL ? "all" : String.valueOf(seen))
             + (stored == SaiProcessors.AUTO ? " (recommended)" : " (chosen)"));
         /* by itself, no switch: as SAI's last start left it */
-        if (container != null) r.item("Freeze fix in SAI", FreezeFix.lastStart(new File(container.getRootDir(), ".wine/drive_c")));
+        r.item("Freeze fix", FreezeFix.words(prefs.getString(FreezeFix.PREF, null)));
         PenPressure.Feel feel = PenPressure.read(prefs);
         int preset = PenPressure.presetIndex(feel);
         r.item("Pen pressure", (preset < 0 ? "custom" : "preset " + preset) + ", shape " + feel.gamma
@@ -833,6 +834,13 @@ public class SaiLauncherActivity extends AppCompatActivity {
             : SaiWindowLog.last(new File(container.getRootDir(), ".wine/drive_c"), SaiWindowLog.REPORT_LINES);
         if (windows.isEmpty()) r.line(2, "nothing noted yet");
         for (String w : windows) r.line(2, w);
+
+        /* how long SAI took to start, each Pen version by itself (StartTimes) */
+        r.heading("SAI's start, per Pen version (until SAI can be used)");
+        java.util.List<String> startTimes = StartTimes.report(getFilesDir(), new File(
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), SpeedSession.FOLDER));
+        if (startTimes.isEmpty()) r.line(2, "nothing noted yet");
+        for (String s : startTimes) r.line(2, s);
 
         /* how fast SAI drew here */
         r.heading("Speed (this device's speed logs)");
@@ -1817,6 +1825,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         logs.setChecked(prefs.getBoolean(SpeedSession.PREF_SPEED_LOG, FirstRun.SPEED_LOG));
         logs.setOnCheckedChangeListener((b, on) -> prefs.edit().putBoolean(SpeedSession.PREF_SPEED_LOG, on).apply());
         CpuMeterSettings.build(this, findViewById(R.id.SaiPenCpuMeterBody), prefs, () -> {});
+        FasterInk.build(this, findViewById(R.id.SaiPenFasterInkBody), prefs);
 
         /* SAI's recovery data: cleared only by hand, after two warnings (SaiHistory) */
         infoButton(R.id.SaiPenRecoveryRow, R.string.saipen_recovery_title, R.id.SaiPenRecoveryWhat);
@@ -3460,7 +3469,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
             changeSai();
             return;
         }
-        installLicence();
+        /* alongside: it goes through all of Downloads. Wine waits for it (SaiPenSetup) */
+        Thread licence = new Thread(Guard.wrap("licence search", this::installLicence), "saipen-licence");
+        SaiPenSetup.licence = licence;
+        licence.start();
         /* E: is the device's own storage, as the README says. Winlator's
          * INTERNAL_STORAGE is a folder inside the app, empty: E: showed
          * nothing (the owner, 2026-11-23). D: (Downloads) proves the app

@@ -92,8 +92,12 @@ public final class WineLookup {
 
     /** Wine's own bytes in every place, ours in every place, or neither. */
     static State stateOf(byte[] lib) {
+        return stateOf(lib, EDITS);
+    }
+
+    static State stateOf(byte[] lib, Edit[] edits) {
         boolean wines = true, ours = true;
-        for (Edit e : EDITS) {
+        for (Edit e : edits) {
             wines &= holds(lib, e.at, e.from);
             ours &= holds(lib, e.at, e.to);
         }
@@ -130,10 +134,16 @@ public final class WineLookup {
 
     /** The state the file was in; it is replaced only when that was WINES. */
     static State applyTo(File lib) throws IOException {
+        return applyTo(lib, EDITS, true);
+    }
+
+    /** ours: to our bytes, else back to Wine's. The state the file was in; one
+     *  that is neither stays as it is (WineWindows uses this too). */
+    static State applyTo(File lib, Edit[] edits, boolean ours) throws IOException {
         byte[] bytes = Files.readAllBytes(lib.toPath());
-        State was = stateOf(bytes);
-        if (was != State.WINES) return was;
-        for (Edit e : EDITS) System.arraycopy(e.to, 0, bytes, e.at, e.to.length);
+        State was = stateOf(bytes, edits);
+        if (was != (ours ? State.WINES : State.OURS)) return was;
+        for (Edit e : edits) System.arraycopy(ours ? e.to : e.from, 0, bytes, e.at, e.to.length);
         /* a whole new file, then swapped in: a start cut off half way must
          * not leave half a library */
         File tmp = new File(lib.getPath() + ".tmp");

@@ -16,6 +16,10 @@ import java.util.Locale;
  * - our wait (ZoomPacer): when the next step was let go ("free"), and how
  *   often that was only after MAX_WAIT_MS ("timeouts": SAI drew nothing,
  *   or never stopped drawing long enough to look done);
+ * - the canvas itself, apart from SAI's panels: when it was there with all the
+ *   steps of a send, and how often SAI drew it for one ("canvas"). The same
+ *   count whichever way the steps went (ZoomSignal, at the end of the line), so
+ *   the two ways can be compared;
  * - the fingers: how often Android handed them over, how late, and how
  *   long this app took with each;
  * - the app's own frames and its uploads of SAI's picture to the GPU.
@@ -73,6 +77,13 @@ public final class PinchLog {
     private final List<Long> tickLateMs = new ArrayList<>();
     private final List<long[]> frameTimes = new ArrayList<>();   /* start, end */
     private final java.util.Map<Long, Long> glassAt = new java.util.HashMap<>();   /* frame start -> shown */
+    /* 2026-12-25, SAI's canvas apart from its panels (InkPage.views, ZoomSignal): */
+    private int canvasCount = ZoomPacer.UNKNOWN, canvases;
+    private long canvasOfSend = -1, lastCanvasAt = -1, lastDoneAt = -1;
+    private final List<Long> canvasMs = new ArrayList<>();
+    /** SAI's zooms are counted: its panels come after the step has ended. */
+    private boolean panelsToCome;
+    private String way;
     private final long createdAt;
 
     public PinchLog(Out out) {
@@ -87,7 +98,7 @@ public final class PinchLog {
 
     /** Two fingers started moving together. */
     public synchronized void begin(long now) {
-        if (open) finish("the next gesture began");
+        if (open) finish(allDrawn() ? null : "the next gesture began");
         open = true;
         fingersDown = true;
         cancelled = false;
@@ -119,6 +130,11 @@ public final class PinchLog {
         tickLateMs.clear();
         frameTimes.clear();
         glassAt.clear();
+        canvases = 0;
+        canvasOfSend = lastCanvasAt = lastDoneAt = -1;
+        canvasMs.clear();
+        panelsToCome = false;
+        way = null;
         gestureNo++;
         beganAt = now;
     }
@@ -134,6 +150,11 @@ public final class PinchLog {
         if (!open) return;
         this.mode = mode;
         decidedBy = String.format(Locale.ROOT, "spread %.0f, travel %.0f, arc %.0f px", spread, travel, arc);
+    }
+
+    /** How this pinch's steps go to SAI (ZoomSignal.words). */
+    public synchronized void way(String words) {
+        if (open) way = words;
     }
 
     /**
@@ -160,6 +181,7 @@ public final class PinchLog {
     /** Zoom steps went to SAI. */
     public synchronized void zoomSent(long now, int steps) {
         if (!open) return;
+        keepCanvas();
         sent += steps;
         sends++;
         lastSentAt = now;
@@ -171,8 +193,15 @@ public final class PinchLog {
      * (-1: it drew nothing), with `updates` window updates in all.
      */
     public synchronized void stepDone(long now, long startMs, long redrawMs, boolean timedOut, int updates) {
+        stepDone(now, startMs, redrawMs, timedOut, updates, false);
+    }
+
+    /** The same; `counted`: it was let go because SAI's canvas was drawn, not because SAI was quiet. */
+    public synchronized void stepDone(long now, long startMs, long redrawMs, boolean timedOut, int updates, boolean counted) {
         if (!open || done >= sends) return;
         done++;
+        lastDoneAt = now;
+        panelsToCome = counted;
         if (timedOut) timeouts++;
         stepUpdates += updates;
         if (startMs >= 0) this.startMs.add(startMs);
@@ -181,7 +210,7 @@ public final class PinchLog {
             lastDrawnAt = lastSentAt + redrawMs;
         }
         freeMs.add(Math.max(0, now - lastSentAt));
-        finishIfDone();
+        finishIfDone(now);
     }
 
     /** Some window's content changed. */
@@ -191,6 +220,18 @@ public final class PinchLog {
 
     /** Some window's content changed: which window (X id, size), when. */
     public synchronized void update(int windowId, int width, int height, long now) {
+        update(windowId, width, height, now, ZoomPacer.UNKNOWN);
+    }
+
+    /** The same, with how often SAI has drawn its canvas so far (ZoomSignal.canvases). */
+    public synchronized void update(int windowId, int width, int height, long now, int canvasCount) {
+        int more = canvasCount == ZoomPacer.UNKNOWN || this.canvasCount == ZoomPacer.UNKNOWN ? 0 : canvasCount - this.canvasCount;
+        this.canvasCount = canvasCount;
+        if (open && more > 0 && sends > 0) {
+            canvases += more;
+            lastCanvasAt = now;
+            canvasOfSend = now - lastSentAt;     /* the last one before the next send has all its steps */
+        }
         if (now >= 0) {
             recentUpdates.addLast(now);
             while (recentUpdates.size() > 4000) recentUpdates.pollFirst();
@@ -269,12 +310,14 @@ public final class PinchLog {
         fingersDown = false;
         this.cancelled = cancelled;
         endedAt = now;
-        finishIfDone();
+        finishIfDone(now);
     }
 
     /** Now and then (ZoomPacer's tick): a gesture SAI never finished is written anyway. */
     public synchronized void tick(long now) {
         if (!open || fingersDown) return;
+        finishIfDone(now);
+        if (!open) return;
         if (mode != null && !"zoom".equals(mode) && now - Math.max(endedAt, lastUpdateAt) >= TAIL_QUIET_MS) finish(null);
         else if (now - endedAt >= FINISH_AFTER_MS) finish("SAI not done " + FINISH_AFTER_MS / 1000 + " s later");
     }
@@ -283,15 +326,30 @@ public final class PinchLog {
         return open;
     }
 
-    private void finishIfDone() {
+    /** The fingers are up and SAI has drawn all they asked for. */
+    private boolean allDrawn() {
         /* a scroll or turn waits for SAI's tail (tick) */
-        if (mode != null && !"zoom".equals(mode)) return;
-        if (!fingersDown && wanted == sent && done >= sends) finish(null);
+        return (mode == null || "zoom".equals(mode)) && !fingersDown && wanted == sent && done >= sends;
+    }
+
+    private void finishIfDone(long now) {
+        if (!allDrawn()) return;
+        /* THE TRAP: with SAI's zooms counted, the last step ends before SAI's panels are
+         * drawn. A line written now would leave out work (updates, SAI's processor) that
+         * the old way counts, and look better than it is. So: the same quiet here. */
+        if (panelsToCome && now - Math.max(lastDoneAt, lastUpdateAt) < ZoomPacer.QUIET_MS && now - lastDoneAt < TAIL_QUIET_MS) return;
+        finish(null);
+    }
+
+    private void keepCanvas() {
+        if (canvasOfSend >= 0) canvasMs.add(canvasOfSend);
+        canvasOfSend = -1;
     }
 
     private void finish(String cutShort) {
         open = false;
         if (mode == null) return;
+        keepCanvas();
         long fingerMs = Math.max(1, (endedAt >= 0 ? endedAt : lastAt()) - beganAt);
         StringBuilder b = new StringBuilder();
         b.append(mode).append(' ').append(seconds(fingerMs)).append(" s");
@@ -308,6 +366,11 @@ public final class PinchLog {
             }
             if (lastDrawnAt >= 0 && lastWantedAt >= 0) {
                 b.append("; last picture ").append(Math.max(0, lastDrawnAt - lastWantedAt)).append(" ms after the last finger step");
+            }
+            if (canvases > 0) {
+                b.append("; canvas after ").append(spread(canvasMs))
+                 .append(", drawn ").append(perStep(canvases, sends)).append(" times a send");
+                if (lastWantedAt >= 0) b.append(", the last ").append(Math.max(0, lastCanvasAt - lastWantedAt)).append(" ms after the last finger step");
             }
         }
         else if ("scroll".equals(mode)) {
@@ -341,6 +404,7 @@ public final class PinchLog {
         }
         if (!tickLateMs.isEmpty()) b.append("; ticks ").append(spread(tickLateMs)).append(" late");
         if (decidedBy != null) b.append("; decided by ").append(decidedBy);
+        if (way != null) b.append("; ").append(way);
         if (palmsBefore > 0 || palmsDuring > 0) b.append("; palms dropped: ").append(palmsBefore).append(" in the 5 s before, ").append(palmsDuring).append(" during");
         if (penDuring) b.append("; pen seen during the gesture");
         else if (penBefore >= 0 && penBefore < 10_000) b.append("; pen last seen ").append(penBefore).append(" ms before");

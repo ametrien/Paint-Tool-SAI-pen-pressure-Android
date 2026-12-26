@@ -107,6 +107,8 @@ public final class PenSampleSender {
     /** p: 0 hovering, 1..pmax touching. sx, sy: X screen point (y down).
      *  azimuth: which way the pen leans (PenDirection). */
     public void send(int p, float sx, float sy, int azimuth, long evUs) {
+        InkLag lag = InkLag.current;
+        if (lag != null && p > 0 && evUs > 0) lag.point(evUs);
         post(() -> {
             lastP = p;
             lastX = sx;

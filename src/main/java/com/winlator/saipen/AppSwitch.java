@@ -107,7 +107,7 @@ public final class AppSwitch {
     static String penWords() {
         File f = dllStatus();
         String pen = f == null ? null : dllWords(read(f));
-        return "pen: " + (pen == null ? "?" : pen);
+        return "pen: " + (pen == null ? "?" : pen) + FreezeFix.note();
     }
 
     /** The same counts as numbers (SilentSai.counts), null if not known. */
@@ -143,7 +143,7 @@ public final class AppSwitch {
         w.append("; SAI: ").append(sai == null ? "not running" : groups(sai));
         String pen = dllWords(dllStatus == null ? null : read(dllStatus));
         if (pen != null) w.append("; pen: ").append(pen);
-        return w.toString();
+        return w.append(FreezeFix.note()).toString();
     }
 
     /** One process's cpuset and cpu controller group, "?" for what cannot be read. */
@@ -183,8 +183,7 @@ public final class AppSwitch {
      * Both are counts since SAI's start: the difference between two lines is
      * what happened in between. SAI taking far fewer than were posted in a
      * laggy stretch, and as many after a switch, would mean SAI was not
-     * reading the pen through WinTab then. After them what the DLL says of the
-     * freeze fix (FreezeFix), if it says anything. Null without a readable file.
+     * reading the pen through WinTab then. Null without a readable file.
      */
     static String dllWords(String status) {
         if (status == null) return null;
@@ -196,10 +195,8 @@ public final class AppSwitch {
             else if (l.startsWith("fetched=")) fetched = l.substring(8);
         }
         if (open == null && posted == null && fetched == null) return null;
-        String fix = FreezeFix.words(status);
         return "tablet " + ("1".equals(open) ? "open" : "0".equals(open) ? "NOT open" : "?")
-            + ", " + (posted != null ? posted : "?") + " packets posted, SAI took " + (fetched != null ? fetched : "?")
-            + (fix != null ? "; freeze fix: " + fix : "");
+            + ", " + (posted != null ? posted : "?") + " packets posted, SAI took " + (fetched != null ? fetched : "?");
     }
 
     static String slackWords(String ns) {

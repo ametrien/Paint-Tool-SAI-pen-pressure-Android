@@ -147,7 +147,7 @@ public final class PinchLogs {
             + ", Android " + android.os.Build.VERSION.RELEASE + (oneUi != null ? ", One UI " + oneUi : "")
             + ", SAI's screen " + saiWidth + "x" + saiHeight + ", display " + Math.round(hz) + " Hz"
             + ", screen drawing " + FrontBuffer.state
-            + ", zoom pacing: quiet " + ZoomPacer.QUIET_MS + " ms, at most " + ZoomPacer.MAX_WAIT_MS + " ms"
+            + ", zoom pacing: when SAI has drawn, else quiet " + ZoomPacer.QUIET_MS + " ms, at most " + ZoomPacer.MAX_WAIT_MS + " ms"
             + contextWords(context);
     }
 

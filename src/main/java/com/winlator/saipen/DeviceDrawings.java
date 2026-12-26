@@ -11,6 +11,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -88,6 +89,28 @@ public final class DeviceDrawings {
                 collectScannable(f, list);
             }
         }
+    }
+
+    /** A file as Android lists it: when it last changed, in seconds, and its size. */
+    static String mark(long seconds, long size) {
+        return seconds + " " + size;
+    }
+
+    /**
+     * The files Android does not list yet, or lists as they were before they
+     * changed. `known`: path to mark(), what Android has. `told`: the same, what
+     * this process has told it already; a file it will not list (a format it
+     * does not want, say) is told once, not every time. The answer is added to it.
+     */
+    static List<File> news(List<File> files, Map<String, String> known, Map<String, String> told) {
+        List<File> out = new ArrayList<>();
+        for (File f : files) {
+            String path = f.getAbsolutePath(), is = mark(f.lastModified() / 1000, f.length());
+            if (is.equals(known.get(path)) || is.equals(told.get(path))) continue;
+            told.put(path, is);
+            out.add(f);
+        }
+        return out;
     }
 
     /**

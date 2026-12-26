@@ -295,6 +295,33 @@ static HANDLE run(const wchar_t *file, const wchar_t *args, const wchar_t *dir)
     return info.hProcess;
 }
 
+/* SAI's start, made shorter: saistart.dll (saistart/saistart.c says what it does)
+ * has to be inside SAI when SAI makes its first window. A Windows hook does that
+ * the documented way: Wine loads the hook's DLL into a program at that moment. It
+ * is set just before SAI starts and taken away as soon as the DLL is in. Without
+ * the DLL, which the app then left out, SAI starts as always. */
+#define START_DLL L"C:\\windows\\system32\\saistart.dll"
+#define START_HOOK_MS 60000          /* SAI did not start: no hook for longer than this */
+static HHOOK start_hook;
+static HANDLE start_in;
+
+static void start_help_on(void)
+{
+    HMODULE dll = LoadLibraryW(START_DLL);
+    HOOKPROC proc = dll ? (HOOKPROC)(void *)GetProcAddress(dll, "SaiStartHook") : NULL;
+    if (!proc) return;
+    start_in = CreateEventW(NULL, TRUE, FALSE, L"saipen_start_in");
+    if (start_in) start_hook = SetWindowsHookExW(WH_CBT, proc, dll, 0);
+}
+
+static DWORD WINAPI start_help_off(LPVOID unused)
+{
+    (void)unused;
+    WaitForSingleObject(start_in, START_HOOK_MS);
+    UnhookWindowsHookEx(start_hook);
+    return 0;
+}
+
 /* Waits for the started program (SAI) to end and tells the app how: its
  * exit code is 0 when SAI closed itself, an exception code when it crashed
  * (PROGRAM_EXIT, protocol.h). The app decides on it once sai2.exe is gone. */
@@ -1332,7 +1359,9 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmdline, int show)
         static wchar_t args[8192];
         args[0] = 0;
         for (int i = 4; i < argc; i++) append_quoted(args, sizeof(args) / sizeof(args[0]), argv[i]);
+        start_help_on();
         program = run(argv[3], args, argv[2]);
+        if (start_hook && !CreateThread(NULL, 0, start_help_off, NULL, 0, NULL)) UnhookWindowsHookEx(start_hook);
     }
     LocalFree(argv);
     if (sock == INVALID_SOCKET) {

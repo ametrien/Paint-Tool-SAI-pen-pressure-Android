@@ -14,12 +14,14 @@ package com.winlator.saipen;
  * - every sample, including the ones Android batched into one event
  *   (the "historical" samples), goes to the DLL with its pressure, so a
  *   quick stroke is not cut down to the screen's frame rate;
- * - the Windows cursor, though, moves once per event, to its newest sample.
- *   Each cursor move travels Winlator's X server, Wine, wineserver and SAI's
- *   message loop, all but the first emulated, while SAI takes the stroke's
- *   points from the DLL anyway. On the Galaxy Tab S6 Lite (2026-11-18) a
- *   move per sample meant 25 to 30 thousand context switches a second while
- *   drawing, with five busy threads queueing for the two fast cores.
+ * - the Windows cursor, though, moves once per screen refresh, to the newest
+ *   sample. Each cursor move travels Winlator's X server, Wine, wineserver and
+ *   SAI's message loop, all but the first emulated, while SAI takes the
+ *   stroke's points from the DLL anyway. On the Galaxy Tab S6 Lite (2026-11-18)
+ *   a move per sample meant 25 to 30 thousand context switches a second while
+ *   drawing, with five busy threads queueing for the two fast cores. Android
+ *   hands over an event per refresh by itself; when the samples come one by one
+ *   (FasterInk.POINTS), {@link #setCursorEvery} keeps the cursor to the same.
  *
  * No Android types here, so the JVM unit tests run it on the Mac.
  * TouchpadView wraps a MotionEvent in {@link Event} and calls in.
@@ -175,6 +177,11 @@ public final class PenInput {
     private boolean ignoreHover = false;
     private long cursorMinUs = 0;        /* PROP_CURSOR_MS; 0: a move per event */
     private long cursorAtUs = Long.MIN_VALUE / 2;
+    private long cursorEveryUs = 0;      /* setCursorEvery; 0: a move per event */
+    private long cursorDueUs = Long.MIN_VALUE / 2;
+    private boolean cursorBehind = false;    /* the newest sample has not moved the cursor yet */
+    private boolean cursorAsked = false;     /* catchUp is scheduled */
+    private final Runnable catchUp = this::cursorCatchesUp;
 
     /* THE STROKE START WAIT (PenPressure.startWaitMs, Pen pressure > More).
      * While `starting`, the pen touches but the click has not gone out yet:
@@ -208,6 +215,17 @@ public final class PenInput {
     /** PROP_CURSOR_MS: while touching, at most one cursor move per ms (0: one per event). */
     public void setCursorInterval(int ms) {
         cursorMinUs = ms * 1000L;
+    }
+
+    /**
+     * While touching, move the cursor once per this many microseconds, a screen
+     * refresh, also when the samples come one by one (0: once per event). Of the
+     * samples in between only the DLL gets to know; when none follows, the last
+     * one still moves the cursor, a refresh later.
+     */
+    public void setCursorEvery(long us) {
+        cursorEveryUs = Math.max(0, us);
+        cursorDueUs = Long.MIN_VALUE / 2;
     }
 
     /** An Android system property, "" when unset or unreadable. Reflection,
@@ -513,12 +531,40 @@ public final class PenInput {
     /** moveCursor: only for the event's newest sample (see the class note) */
     private void touchingAt(Event e, int pos, boolean moveCursor) {
         long t = e.timeUs(pos);
-        if (moveCursor && (cursorMinUs == 0 || t - cursorAtUs >= cursorMinUs)) {
+        if (moveCursor && cursorDue(t)) {
             place(e, pos);
             cursorAtUs = t;
         }
-        else locate(e, pos);
+        else {
+            locate(e, pos);
+            if (moveCursor && cursorEveryUs > 0) cursorLater();
+        }
         send(pressureAt(e, pos), e.timeUs(pos));
+    }
+
+    /** May the cursor move with this sample? Counted from when a move was due,
+     *  not from when it came: the pen's samples and the display's refreshes do
+     *  not fit, and counted from the move it would fall behind the display. */
+    private boolean cursorDue(long t) {
+        if (cursorMinUs > 0 && t - cursorAtUs < cursorMinUs) return false;
+        if (cursorEveryUs == 0) return true;
+        if (t < cursorDueUs) return false;
+        cursorDueUs = t - cursorDueUs >= cursorEveryUs ? t + cursorEveryUs : cursorDueUs + cursorEveryUs;
+        return true;
+    }
+
+    /** The cursor stayed behind this sample: if none follows, it still gets there. */
+    private void cursorLater() {
+        cursorBehind = true;
+        if (cursorAsked || scheduler == null) return;
+        cursorAsked = true;
+        scheduler.schedule(catchUp, cursorEveryUs / 1000 + 1);
+    }
+
+    private void cursorCatchesUp() {
+        cursorAsked = false;
+        if (cursorBehind && heldButton != 0) sink.movePointer(clampX(), clampY());
+        cursorBehind = false;
     }
 
     private void lift(long evUs) {
@@ -565,6 +611,7 @@ public final class PenInput {
         locate(e, pos);
         /* THE TRAP: Winlator's XServer.injectPointerMove() does not clamp,
          * and a pen over the letterbox bars maps outside the X screen. */
+        cursorBehind = false;
         sink.movePointer(clampX(), clampY());
     }
 

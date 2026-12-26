@@ -76,7 +76,7 @@ public final class FrontBuffer {
     /** The surface can be single buffered (both extensions, a config, and it said yes). */
     private static volatile boolean capable;
     /** The surface is single buffered now (GL thread). */
-    private static boolean single;
+    private static volatile boolean single;
     private static volatile boolean touching;
     private static volatile long lastPenMs = -1;
     private static volatile int switches;
@@ -210,6 +210,11 @@ public final class FrontBuffer {
             single = want;
             switches++;
         }
+    }
+
+    /** The pen draws, or did until just now (SAI may still be catching up). */
+    static boolean penDrawing() {
+        return wantSingle(touching, lastPenMs, SystemClock.uptimeMillis());
     }
 
     /** The surface is single buffered now (GL thread): what was copied onto

@@ -16,6 +16,24 @@
 #pragma GCC diagnostic ignored "-Wunused-function"
 #include "../third_party/wintab/wintab_core.h"
 
+/* SAI's finished pictures: the words InkPageTest.java reads from the same file */
+static int ink_words(const char *path) {
+    FILE *f = fopen(path, "r");
+    if (!f) { printf("  FAIL cannot open %s\n", path); return 1; }
+    char line[256];
+    int failures = 0, cases = 0;
+    while (fgets(line, sizeof line, f)) {
+        unsigned n, t, age; unsigned long long want;
+        if (line[0] == '#' || line[0] == '\n') continue;
+        cases++;
+        int ok = sscanf(line, "%u %u %u %llx", &n, &t, &age, &want) == 4 && wtc_ink_word(n, t, age) == want;
+        printf("  %s ink word: %s", ok ? "ok  " : "FAIL", line);
+        if (!ok) failures++;
+    }
+    fclose(f);
+    return failures + (cases == 0);
+}
+
 int main(int argc, char **argv) {
     const char *path = argc > 1 ? argv[1] : "tests/fixtures/android-pen-wire.txt";
     FILE *f = fopen(path, "r");
@@ -53,6 +71,7 @@ int main(int argc, char **argv) {
     }
     fclose(f);
     if (cases == 0) { printf("  FAIL no cases in %s\n", path); failures++; }
+    failures += ink_words(argc > 2 ? argv[2] : "tests/fixtures/android-ink-words.txt");
     printf("%d android wire case(s), %d failure(s)\n", cases, failures);
     return failures ? 1 : 0;
 }

@@ -23,6 +23,8 @@ import java.io.File;
  * - C:\windows\winhandler.exe: our own (winhandler/ in the repository).
  *   Winlator starts every program through it and talks to it over UDP;
  *   Winlator's own one has no published source and is not in the APK.
+ * - C:\windows\system32\saistart.dll: our own (saistart/), SAI's start made
+ *   shorter (StartHelp puts it there, or takes it away).
  *
  * Proof that it loaded: the DLL rewrites C:\wt_status.txt about once a
  * second, with its build stamp and a count of samples received (recv=).
@@ -62,9 +64,30 @@ public final class SaiPenSetup {
         return new File(drawingsFolder(), TIMELAPSES);
     }
 
+    /** How long each step before Wine took, one line in the log. */
+    private static final class Steps {
+        private final StringBuilder line = new StringBuilder();
+        private final long begun = android.os.SystemClock.elapsedRealtime();
+        private long last = begun;
+
+        void done(String what) {
+            long now = android.os.SystemClock.elapsedRealtime();
+            line.append(line.length() == 0 ? "" : ", ").append(what).append(' ').append(now - last);
+            last = now;
+        }
+
+        void log() {
+            android.util.Log.i("SaiPen", "before Wine: " + (last - begun) + " ms (" + line + ")");
+        }
+    }
+
     public static void installInto(Context context, Container container) {
+        Steps steps = new Steps();
         File prefix = new File(container.getRootDir(), ".wine");
         File driveC = new File(prefix, "drive_c");
+        /* alongside the rest: it reads 270 of Android's files, and nothing here waits for it but the end */
+        Thread fonts = new Thread(Guard.wrap("Windows fonts", () -> syncFonts(context, driveC)), "saipen-fonts");
+        fonts.start();
         File system32 = new File(driveC, "windows/system32");
         system32.mkdirs();
         FileUtils.copy(context, DLL_ASSET, new File(system32, "wintab32.dll"));
@@ -72,7 +95,16 @@ public final class SaiPenSetup {
         FileUtils.writeString(new File(driveC, "wt_pmax.txt"), String.valueOf(PenWire.PMAX));
         /* the app's side of the count, next to the DLL's C:\wt_status.txt */
         PenSampleSender.statusFile = new File(driveC, "saipen_status.txt");
+        /* the page our DLL maps when SAI starts; without it the DLL does what it always did */
+        try {
+            FasterInk.page = InkPage.create(new File(driveC, InkPage.FILE));
+        }
+        catch (java.io.IOException | RuntimeException e) {
+            FasterInk.page = null;
+            Guard.caught("the ink page", e);
+        }
 
+        steps.done("our files");
         /* SAI's save dialog opens in the Windows user folder (users/xuser);
          * its Downloads is the tablet's, so a saved drawing can be found
          * (PrefixLinks says why). No backslash before "users" here: javac
@@ -96,6 +128,7 @@ public final class SaiPenSetup {
         new File(drawings, OWN_FONTS).mkdirs();
         /* SAI's Open window on hundreds of drawings: seconds, not a quarter of a minute (WineLookup says why) */
         WineLookup.apply(com.winlator.xenvironment.RootFS.find(context).getRootDir(), drawings);
+        steps.done("folders and lookup");
         /* and no "Internal state incoherence" there from a damaged thumbnail store */
         int unreadable = ThumbCache.removeUnreadable(driveC);
         if (unreadable > 0) android.util.Log.i("SaiPen", "thumbnails: " + unreadable + " unreadable file(s) of SAI's removed");
@@ -112,7 +145,9 @@ public final class SaiPenSetup {
          * list can still open it. The copy is cleaned up when SAI closes
          * (moveDrawingsOut with keepOriginals = false, in SaiSession). */
         containerRoot = container.getRootDir();
+        steps.done("thumbnails");
         moveDrawingsOut(containerRoot, true);
+        steps.done("drawings");
 
         /* SAI's own settings (brushes, textures, presets, swatches) on the
          * tablet, in the same place as on Windows, so people can copy their
@@ -120,6 +155,24 @@ public final class SaiPenSetup {
          * were inside the app; the first start moves them out
          * (PrefixLinks.moveIntoAndLink says how). */
         linkSettings(container.getRootDir());
+        steps.done("settings");
+        /* and while Wine starts, Pen looks into the brush files before SAI does */
+        StartHelp.prepare(context, driveC, settingsFolder(), saiToStart(context));
+        StartupCover.startKindKnown();
+        /* and what SAI has no use for stays out of Wine's start */
+        wineWithout = StartHelp.oldWay() ? 0 : PenInput.intProperty(WineParts.PROP, WineParts.ALL, WineParts.ALL);
+        /* and Wine asks less about each of SAI's 600 small windows (WineWindows) */
+        WineWindows.apply(com.winlator.xenvironment.RootFS.find(context).getRootDir(),
+            !StartHelp.oldWay() && PenInput.intProperty(WineWindows.PROP, 1, 1) != 0);
+        /* and all of its programs find the time zone at once (WineTimeZone) */
+        zoneFirst = !StartHelp.oldWay() && PenInput.intProperty(WineTimeZone.PROP, 1, 1) != 0;
+        /* and its desktop program and winhandler.exe do without fonts; SAI has them all (WineFonts) */
+        WineFonts.prepare(StartHelp.oldWay() ? 0 : PenInput.intProperty(WineFonts.PROP, WineFonts.DEFAULT, WineFonts.ALL));
+        /* and Box64 keeps what it translated of Wine for the next start (CodeCache) */
+        File sai = saiToStart(context);
+        CodeCache.prepare(container.getRootDir(), thisPen(context) + "|" + (sai == null ? "" : StartupCover.identity(sai)),
+            StartHelp.helps() && PenInput.intProperty(CodeCache.PROP, 1, 1) != 0, StartHelp.oldWay(), StartHelp.cameUpBefore());
+        steps.done("start help and Wine's windows");
 
         File userReg = new File(prefix, "user.reg");
         int saiSize = android.preference.PreferenceManager.getDefaultSharedPreferences(context)
@@ -130,8 +183,45 @@ public final class SaiPenSetup {
             if (saiSize != SaiSize.UNSET) reg.setDwordValue("Control Panel\\Desktop", "LogPixels", SaiSize.dpi(saiSize));
         }
 
-        applyLanguage(context, prefix);
+        steps.done("user.reg");
+        applyLanguage(context);
+        applySystemReg(context, prefix);
+        steps.done("system.reg");
 
+        waitFor(fonts);
+        steps.done("fonts");
+        /* the certificate search that began at the tap (SaiLauncherActivity): SAI reads it when it starts */
+        waitFor(licence);
+        steps.done("licence");
+        steps.log();
+    }
+
+    /** The search for a newer licence certificate, still going on when SAI's screen opens; null: none. */
+    static volatile Thread licence;
+
+    private static void waitFor(Thread t) {
+        if (t == null) return;
+        try {
+            t.join(10000);
+        }
+        catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    /** This Pen, also told apart from another build with the same number. */
+    private static String thisPen(Context context) {
+        long since = 0;
+        try {
+            since = context.getPackageManager().getPackageInfo(context.getPackageName(), 0).lastUpdateTime;
+        }
+        catch (android.content.pm.PackageManager.NameNotFoundException ignored) {
+            /* the number alone then */
+        }
+        return SaiEndedNotice.versionCode(context) + "|" + since;
+    }
+
+    private static void syncFonts(Context context, File driveC) {
         /* the device's TrueType fonts and Wine's Tahoma as files of
          * C:\windows\Fonts, for SAI's Text tool (WindowsFonts says why):
          * Latin fonts, and those for the person's languages */
@@ -149,12 +239,27 @@ public final class SaiPenSetup {
         }
     }
 
-    /**
-     * SAI's menu language (sai2.ini, SaiLanguage) and the font for Chinese,
-     * Japanese and Korean text (system.reg, FontLink), as picked in the
-     * launcher. Both are read once when SAI and Wine start.
-     */
-    static void applyLanguage(Context context, File prefix) {
+    /** The SAI this session starts, or null: another program, from Winlator's own screens. */
+    private static File saiToStart(Context context) {
+        String exe = context instanceof android.app.Activity
+            ? ((android.app.Activity) context).getIntent().getStringExtra("exec_path") : null;
+        return exe != null && new File(exe).getName().equalsIgnoreCase(SaiLocator.EXE) ? new File(exe) : null;
+    }
+
+    /** What stays out of Wine in this start (WineParts). */
+    private static volatile int wineWithout;
+
+    /** Is the zone Wine always finds at the top of its list in this start (WineTimeZone)? */
+    private static volatile boolean zoneFirst;
+
+    /** What starts Wine's desktop for this session, without its options (XServerDisplayActivity). */
+    public static String wineDesktop(Container container) {
+        return WineParts.desktop(wineWithout,
+            new File(container.getRootDir(), ".wine/drive_c/" + WineParts.DESKTOP_FILE).isFile());
+    }
+
+    /** SAI's menu language (sai2.ini, SaiLanguage), as picked in the launcher. Read once when SAI starts. */
+    static void applyLanguage(Context context) {
         android.content.SharedPreferences prefs =
             androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
         String saiDir = prefs.getString("saipen_sai_dir", null);
@@ -166,24 +271,35 @@ public final class SaiPenSetup {
         catch (java.io.IOException | RuntimeException e) {
             Guard.caught("sai2.ini language", e);
         }
+    }
 
+    /**
+     * What Wine reads from system.reg when it starts: the font for Chinese,
+     * Japanese and Korean text, as picked in the launcher (FontLink), and
+     * which of its programs stay out (WineParts).
+     */
+    static void applySystemReg(Context context, File prefix) {
+        android.content.SharedPreferences prefs =
+            androidx.preference.PreferenceManager.getDefaultSharedPreferences(context);
         File systemReg = new File(prefix, "system.reg");
         try {
-            String before = new String(java.nio.file.Files.readAllBytes(systemReg.toPath()),
-                java.nio.charset.StandardCharsets.UTF_8);
+            byte[] now = java.nio.file.Files.readAllBytes(systemReg.toPath());
             java.util.List<String> fonts = FontLink.fontsFor(prefs.getString(FontLink.PREF_FONT, null),
                 file -> new File(FontLink.SYSTEM_FONTS, file).isFile());
-            String after = FontLink.apply(before, fonts, java.util.Collections.emptyList());
+            if (SystemReg.isSo(now, fonts, wineWithout, zoneFirst)) return;
+            String before = new String(now, java.nio.charset.StandardCharsets.UTF_8);
+            String after = SystemReg.apply(before, fonts, wineWithout, zoneFirst);
             if (!after.equals(before)) {
                 File tmp = new File(prefix, "system.reg.saipen");
                 java.nio.file.Files.write(tmp.toPath(), after.getBytes(java.nio.charset.StandardCharsets.UTF_8));
                 java.nio.file.Files.move(tmp.toPath(), systemReg.toPath(),
                     java.nio.file.StandardCopyOption.REPLACE_EXISTING, java.nio.file.StandardCopyOption.ATOMIC_MOVE);
-                android.util.Log.i("SaiPen", "font links: " + fonts);
+                android.util.Log.i("SaiPen", "system.reg changed; font links: " + fonts + ", Wine's parts that stay out: " + wineWithout
+                    + ", time zone first: " + zoneFirst);
             }
         }
         catch (java.io.IOException | RuntimeException e) {
-            Guard.caught("font links", e);
+            Guard.caught("system.reg", e);
         }
     }
 
@@ -269,17 +385,53 @@ public final class SaiPenSetup {
     }
 
     /**
-     * Notifies Android's MediaStore about all drawings and videos in Documents/SAI Drawings,
+     * Notifies Android's MediaStore about new and changed drawings and videos in Documents/SAI Drawings,
      * so that Android file managers (Samsung My Files) and Recent views show them immediately.
+     * Until 0.7.5 it was told about all of them, each time: 663 files, three times over when SAI
+     * closed, and at SAI's next start Android was still at it. The same service of Android's hands
+     * SAI its brushes and papers. (Galaxy Tab S6 Lite, 2026-12-26: it knew every one already.)
      */
     public static void scanDrawings(Context context) {
         if (context == null) return;
         DeviceDrawings.migrateTimelapses(drawingsFolder(), timelapseFolder());
-        java.util.List<File> files = DeviceDrawings.listScannable(drawingsFolder());
-        if (files.isEmpty()) return;
-        String[] paths = new String[files.size()];
-        for (int i = 0; i < files.size(); i++) paths[i] = files.get(i).getAbsolutePath();
-        android.media.MediaScannerConnection.scanFile(context.getApplicationContext(), paths, null, null);
+        Context app = context.getApplicationContext();
+        TELL.execute(() -> Guard.run("telling Android of the drawings", () -> {
+            java.util.List<File> news = DeviceDrawings.news(DeviceDrawings.listScannable(drawingsFolder()),
+                listedByAndroid(app, drawingsFolder()), TOLD);
+            if (news.isEmpty()) return;
+            android.util.Log.i("SaiPen", "drawings and videos new to Android: " + news.size());
+            String[] paths = new String[news.size()];
+            for (int i = 0; i < paths.length; i++) paths[i] = news.get(i).getAbsolutePath();
+            android.media.MediaScannerConnection.scanFile(app, paths, null, null);
+        }));
+    }
+
+    /** One at a time and behind everything else: nobody waits for it. */
+    private static final java.util.concurrent.ExecutorService TELL = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(() -> {
+            android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND);
+            r.run();
+        }, "saipen-tell-android");
+        t.setDaemon(true);
+        return t;
+    });
+
+    /** TELL's thread only. */
+    private static final java.util.Map<String, String> TOLD = new java.util.HashMap<>();
+
+    /** What Android has of this folder: path to DeviceDrawings.mark(). Nothing if it does not say: then it is told of all. */
+    private static java.util.Map<String, String> listedByAndroid(Context app, File folder) {
+        java.util.Map<String, String> out = new java.util.HashMap<>();
+        String[] want = {android.provider.MediaStore.MediaColumns.DATA, android.provider.MediaStore.MediaColumns.DATE_MODIFIED,
+            android.provider.MediaStore.MediaColumns.SIZE};
+        try (android.database.Cursor c = app.getContentResolver().query(android.provider.MediaStore.Files.getContentUri("external"),
+                want, want[0] + " LIKE ?", new String[] {folder.getAbsolutePath() + "/%"}, null)) {
+            while (c != null && c.moveToNext()) out.put(c.getString(0), DeviceDrawings.mark(c.getLong(1), c.getLong(2)));
+        }
+        catch (RuntimeException e) {
+            Guard.caught("Android's list of the drawings", e);
+        }
+        return out;
     }
 
     /** Scans a single drawing or video file into Android's MediaStore. */

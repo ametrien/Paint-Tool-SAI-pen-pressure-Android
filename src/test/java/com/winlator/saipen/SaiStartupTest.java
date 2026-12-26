@@ -134,6 +134,43 @@ public class SaiStartupTest {
     }
 
     @Test
+    public void withATimeToGoByTheBarMovesEvenly() {
+        SaiStartup s = new SaiStartup(1000);
+        s.expect(8000);
+        int last = 0;
+        for (long t = 0; t < 8000; t += 500) {
+            if (t == 5500) s.onWindowMapped(SAI, 1000 + t);     /* its window changes nothing */
+            int p = s.progress(1000 + t);
+            assertTrue("a jump at " + t + ": " + last + " to " + p, p >= last && p - last <= 7);
+            last = p;
+        }
+        assertEquals("half way", 47, s.progress(5000));
+        assertEquals("almost full when SAI is due", SaiStartup.PROGRESS_AT_EXPECTED, s.progress(9000));
+    }
+
+    @Test
+    public void aStartSlowerThanExpectedCreepsOnAndWaits() {
+        SaiStartup s = new SaiStartup(0);
+        s.expect(8000);
+        assertTrue(s.progress(10_000) > s.progress(8000));
+        assertTrue(s.progress(12_000) > s.progress(10_000));
+        assertTrue("full only when SAI is there", s.progress(100_000) < 100);
+        s.onWindowMapped(SAI, 100_000);
+        s.onSaiReady(101_000);
+        assertEquals(100, s.progress(101_000 + SaiStartup.AFTER_READY_MS));
+    }
+
+    @Test
+    public void theEvenBarStandsStillWhilePenIsAway() {
+        SaiStartup s = new SaiStartup(0);
+        s.expect(8000);
+        s.onPause(4000);
+        assertEquals(47, s.progress(60_000));
+        s.onResume(60_000);
+        assertEquals(47, s.progress(60_000));
+    }
+
+    @Test
     public void updatesBeforeSaisWindowDoNotCount() {
         SaiStartup s = new SaiStartup(0);
         s.onContentUpdate(1000);
@@ -271,6 +308,56 @@ public class SaiStartupTest {
         work(s, 0, 60, 211_000, 213_000);
         assertFalse(s.ready(207_000 + SaiStartup.MAX_AFTER_MAP_CALM_MS - 1));
         assertTrue(s.ready(207_000 + SaiStartup.MAX_AFTER_MAP_CALM_MS));
+    }
+
+    @Test
+    public void goesAsSoonAsSaiSaysItIsReady() {
+        SaiStartup s = new SaiStartup(0);
+        s.onWindowMapped(SAI, 7000);
+        long ticks = work(s, 0, 60, 7000, 8000);
+        assertFalse(s.cameUp());
+        s.onSaiReady(8000);
+        s.onSaiReady(8150);                         /* asked again: the first time counts */
+        assertFalse(s.ready(8000 + SaiStartup.AFTER_READY_MS - 1));
+        assertTrue("not 3 s after its window, nor a calm second", s.ready(8000 + SaiStartup.AFTER_READY_MS));
+        assertEquals(100, s.progress(8000 + SaiStartup.AFTER_READY_MS));
+        assertTrue(s.cameUp());
+        work(s, ticks, 90, 8000, 9000);
+        assertTrue("whatever SAI does next", s.ready(9000));
+    }
+
+    @Test
+    public void aQuestionSaiAsksAtItsStartIsShownToo() {
+        SaiStartup s = new SaiStartup(0);
+        s.onSaiReady(5000);
+        assertFalse("nothing to show yet", s.ready(6000));
+        s.onWindowMapped("Restore", 6000);
+        assertTrue(s.ready(6000));
+    }
+
+    @Test
+    public void readyWhilePenIsAwayWaitsForItsReturn() {
+        SaiStartup s = new SaiStartup(0);
+        s.onWindowMapped(SAI, 7000);
+        s.onPause(8000);
+        s.onSaiReady(8100);
+        assertFalse(s.ready(60_000));
+        s.onResume(60_000);
+        assertFalse(s.ready(60_000 + SaiStartup.AFTER_READY_MS - 1));
+        assertTrue(s.ready(60_000 + SaiStartup.AFTER_READY_MS));
+    }
+
+    @Test
+    public void onlyASaiThatCameUpCountsAsUp() {
+        SaiStartup s = new SaiStartup(0);
+        s.onWindowMapped(SAI, 7000);
+        work(s, 0, 60, 7000, 7000 + SaiStartup.MAX_AFTER_MAP_CALM_MS);
+        assertTrue(s.ready(7000 + SaiStartup.MAX_AFTER_MAP_CALM_MS));
+        assertFalse("the cover only gave up", s.cameUp());
+        s = new SaiStartup(0);
+        s.onWindowMapped(SAI, 7000);
+        work(s, work(s, 0, 60, 7000, 12_000), 4, 12_000, 16_000);
+        assertTrue("seen by its processor time", s.cameUp());
     }
 
     @Test

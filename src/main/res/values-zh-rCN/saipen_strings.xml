@@ -626,8 +626,11 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>文件夹里有几百幅作品时，SAI 的 Open（打开）窗口现在快得多。在 Galaxy Tab S6 Lite 上有 235 幅作品时：从约 16 秒缩短到约 3 秒。</item>
-        <item>如果打开作品时 SAI 显示「Internal state incoherence has occurred」：原因可能是 SAI 的缩略图中有一个文件损坏。现在 Pen 会在启动 SAI 时删除这样的文件，SAI 会重新生成。您的作品不受影响。</item>
+        <item>SAI 启动快得多：在 Galaxy Tab S6 Lite 上从约 24 秒缩短到约 8 秒。更新后的第一次启动会稍慢一些。</item>
+        <item>线条更紧跟笔尖。如果您更喜欢以前的手感，请关闭“更快显示笔迹”：在此界面的“速度”中，或在 SAI 上用四指打开的设置中。</item>
+        <item>双指缩放更流畅：缩放时 SAI 会更频繁地重绘画布。</item>
+        <item>针对 SAI 偶尔卡死的修复现在内置于 Box64，也就是让 SAI 在您设备的处理器上运行的程序。</item>
+        <item>SAI 启动画面上的进度条现在会按照 SAI 在您设备上通常的启动时间前进。</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">笔刷</string>
@@ -774,4 +777,9 @@
     <string name="saipen_turn_to_portrait">将 SAI 转为竖屏</string>
     <string name="saipen_turn_to_landscape">将 SAI 转为横屏</string>
     <string name="saipen_turn_note">SAI 会像点红色叉号一样关闭：先询问是否保存画作。然后以新的方向重新启动。请从 SAI 的 File 菜单重新打开画作。</string>
+    <string name="saipen_faster_ink">更快显示笔迹</string>
+    <string name="saipen_faster_ink_switch">SAI 画好笔迹后立即显示</string>
+    <string name="saipen_faster_ink_note">笔迹更紧跟笔尖，使用前缓冲时最明显。如果您更喜欢 Pen 0.7.4 及更早版本的绘画手感，请关闭此项。从下一笔开始生效。</string>
+    <string name="saipen_points_switch">立即将每个笔点发送给 SAI</string>
+    <string name="saipen_points_note">屏幕每刷新一次，笔会测量多个点。开启：每测到一个点就立即发送给 SAI，线条更贴近笔尖。关闭：每次刷新时一起发送，负担更小；如果绘画时卡顿，可以试试关闭。从下一笔开始生效。</string>
 </resources>

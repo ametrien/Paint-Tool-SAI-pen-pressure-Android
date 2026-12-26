@@ -1,67 +1,90 @@
 package com.winlator.saipen;
 
 import java.io.File;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 
 /**
- * "Freeze fix": did our DLL put right how SAI's threads wait for each other?
+ * "Freeze fix": no thread of SAI's goes on with an old value.
  *
- * SAI's drawing threads meet in one small function and then read shared
- * flags. Since SAI 2026.10.19 nothing there keeps an ARM processor from
- * reading a flag too early. The thread then goes to wait for the others at
- * the wrong place, for good, and SAI is frozen (issues #12 and #21). Our DLL
- * adds the one instruction that keeps the order, in the memory of the running
- * SAI only (how and why: wintab_core.h, wtc_find_barrier), and says in
- * C:\wt_status.txt what became of it: "barrier=fixed".
+ * SAI's drawing threads wait for each other before they go on together. An ARM
+ * processor may read ahead, so since SAI 2026.10.19 one of them can go on with
+ * a value from before. It then waits for the others for good, and SAI is frozen
+ * (issues #12 and #21). The cure is in Box64, which turns SAI's code into ARM
+ * code while it runs: in a loop that waits, every read keeps its place now
+ * (box64/spin-wait.c). SAI itself stays as it is.
  *
- * Measured on a Galaxy Tab S6 Lite (2026-12-23): SAI 2026.12.01's own
- * function, through Pen's Box64, in a loop like SAI's, froze 3 times in 50 s
- * on the two fast cores and 20 times in 35 s on all eight. Never with the
- * instruction, and never with SAI 2026.07.02b's function. That this is what
- * froze SAI for the people who reported it is likely, not proven.
+ * Measured on a Galaxy Tab S6 Lite (2026-12-26) with a test program of our own
+ * (box64/freeze-test), 4 threads, 10 s each: on Winlator's Box64 it froze 7
+ * times and read 17 old values, on ours neither happened once. That this is
+ * what froze SAI for the people who reported it is likely, not proven.
  *
- * Here are only the words, for the speed log, the freeze record and "Report a
- * problem": a freeze WITH the fix in place has another cause.
+ * Winlator unpacks Box64 only when its version is another one than before. Ours
+ * has the same version as Winlator's, so it is noted under a name of its own:
+ * that way an update of Pen brings it to people who have Winlator's.
  *
- * To compare, off for the next start:
- * adb shell setprop debug.saipen.env "WT_NO_BARRIER_FIX=1"
+ * The words are for the speed log, the freeze record and "Report a problem": a
+ * freeze WITH the fix has another cause.
  *
  * No Android types: the JVM tests run it as it is.
  */
-final class FreezeFix {
-    private static final String KEY = "barrier=";
+public final class FreezeFix {
+    /** Winlator's note of which Box64 is unpacked (GuestProgramLauncherComponent). */
+    public static final String PREF = "current_box64_version";
+    /** THE TRAP: whoever changes box64/spin-wait.c changes this too, or nobody gets it with an update. */
+    private static final String OURS = "+spin-wait";
+    private static final String PLACE = "/usr/local/bin/box64", ASIDE = ".new";
+
+    private static volatile String running;
 
     private FreezeFix() {}
 
-    /** C:\wt_status.txt's line in words; null when the DLL says nothing of it (an older one). */
-    static String words(String status) {
-        if (status == null) return null;
-        for (String line : status.split("\n")) {
-            String l = line.trim();
-            if (!l.startsWith(KEY)) continue;
-            switch (l.substring(KEY.length())) {
-                case "fixed": return "in place";
-                case "fine": return "not needed for this SAI";
-                case "unknown": return "NOT in place, this SAI build is not known";
-                case "failed": return "NOT in place, SAI's code could not be changed";
-                case "off": return "switched off";
-                default: return "?";
-            }
-        }
-        return null;
+    /** Unpacks an archive and asks for every file where to put it. */
+    public interface Archive {
+        void unpack(Where where);
     }
 
-    /** The same for the report, as SAI's last start left it. `driveC`: Wine's C:. */
-    static String lastStart(File driveC) {
-        String said;
-        try {
-            said = words(new String(Files.readAllBytes(new File(driveC, "wt_status.txt").toPath()), StandardCharsets.UTF_8));
-        }
-        catch (IOException | RuntimeException e) {
-            return "not known yet (SAI has not run)";
-        }
-        return said != null ? said : "not known yet (SAI has not run with this Pen)";
+    public interface Where {
+        File put(File file, long size);
+    }
+
+    /** What the unpacked Box64 is noted as. builtIn: the version that comes with Pen, the only one that has the fix. */
+    public static String name(String version, String builtIn) {
+        return builtIn.equals(version) ? version + OURS : version;
+    }
+
+    /**
+     * Unpacks Box64 beside the one in place, and swaps the two only when the new one is whole. If the
+     * storage is full, SAI still starts with the one from before, and the next start tries again (false).
+     */
+    public static boolean unpack(Archive archive) {
+        File[] place = new File[1];
+        long[] size = new long[1];
+        archive.unpack((file, bytes) -> {
+            if (!file.getPath().endsWith(PLACE)) return file;
+            place[0] = file;
+            size[0] = bytes;
+            return new File(file.getPath() + ASIDE);
+        });
+        if (place[0] == null) return false;
+        File fresh = new File(place[0].getPath() + ASIDE);
+        if (size[0] > 0 && fresh.length() == size[0] && fresh.renameTo(place[0])) return true;
+        fresh.delete();
+        return false;
+    }
+
+    /** At every start: the Box64 that runs SAI now, as it is noted. */
+    public static void started(String unpacked) {
+        running = unpacked;
+    }
+
+    /** "; freeze fix: in Box64" for the speed log and the freeze record, "" before SAI's first start. */
+    static String note() {
+        String name = running;
+        return name == null ? "" : "; freeze fix: " + words(name);
+    }
+
+    /** For the report, as SAI's last start left it (PREF). */
+    static String words(String unpacked) {
+        if (unpacked == null || unpacked.isEmpty()) return "not known yet (SAI has not run)";
+        return unpacked.endsWith(OURS) ? "in Box64" : "NOT in this Box64 (" + unpacked + ")";
     }
 }

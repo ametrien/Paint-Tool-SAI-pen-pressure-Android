@@ -404,6 +404,7 @@ public final class SaiSession {
                 else if (SaiEnded.saiCrashed(code)) {
                     Log.i(TAG, "SAI stopped with an error of its own");
                     SaiEnded.saiError(activity.getFilesDir(), code);
+                    StartHelp.saiCrashed(androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity));
                 }
             });
             Log.i(TAG, "SAI closed: back to SAI Pen's screen");

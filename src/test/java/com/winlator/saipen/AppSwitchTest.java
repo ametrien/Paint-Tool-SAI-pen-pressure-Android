@@ -98,10 +98,27 @@ public class AppSwitchTest {
         assertEquals("tablet NOT open, 40 packets posted, SAI took 0",
             AppSwitch.dllWords("v=1\nopen=0\nrecv=900\nposted=40\nfetched=0\n"));
         assertEquals("tablet ?, 7 packets posted, SAI took ?", AppSwitch.dllWords("posted=7\n"));
-        assertEquals("tablet open, 40 packets posted, SAI took 39; freeze fix: in place",
-            AppSwitch.dllWords("v=1\nopen=1\nrecv=900\nposted=40\nfetched=39\npmax=8191\nbarrier=fixed\n"));
+        assertEquals("tablet open, 40 packets posted, SAI took 39",
+            AppSwitch.dllWords("v=1\nopen=1\nrecv=900\nposted=40\nfetched=39\npmax=8191\n"));
         assertNull(AppSwitch.dllWords("nothing we know\n"));
         assertNull(AppSwitch.dllWords(null));
+    }
+
+    /** A freeze with the fix in place has another cause, so the log and the freeze record both say it. */
+    @Test
+    public void theFreezeFixComesLast() throws IOException {
+        File proc = tmp.newFolder("proc");
+        process(proc, 100, "sai.penpress", "/background", BG, "999");
+        FreezeFix.started("0.3.8");
+        try {
+            assertEquals("display 60 Hz; app: cpuset /background, cpu /background, timer slack 40 ms; SAI: not running; freeze fix: NOT in this Box64 (0.3.8)",
+                AppSwitch.words(proc, 100, ownThread(proc, "40000000"), "sai2.exe", 60.0f, null));
+            assertEquals("pen: ?; freeze fix: NOT in this Box64 (0.3.8)", AppSwitch.penWords());
+        }
+        finally {
+            FreezeFix.started(null);
+        }
+        assertEquals("pen: ?", AppSwitch.penWords());
     }
 
     @Test

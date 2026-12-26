@@ -660,8 +660,11 @@
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>SAI\'s Open window comes up much faster when a folder has hundreds of drawings. With 235 drawings on a Galaxy Tab S6 Lite: about 3 seconds instead of 16.</item>
-        <item>If SAI said \u201cInternal state incoherence has occurred\u201d when you opened a drawing: a damaged file among SAI\'s thumbnails can cause that. Pen now removes such a file when SAI starts, and SAI makes a new one. Your drawings are not touched.</item>
+        <item>SAI starts much faster: on a Galaxy Tab S6 Lite in about 8 seconds instead of 24. The first start after an update takes a little longer.</item>
+        <item>The ink follows your pen more closely. If you prefer how drawing felt before, turn off Faster ink: under Speed on this screen, or in the settings that open with four fingers over SAI.</item>
+        <item>Zooming with two fingers is smoother: SAI draws the canvas more often while you pinch.</item>
+        <item>The fix for SAI freezing now and then is now part of Box64, the program that runs SAI on your device\'s processor.</item>
+        <item>The line on the Starting SAI screen now follows how long SAI usually takes on your device.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->
@@ -813,4 +816,9 @@
     <string name="saipen_turn_to_portrait">Turn SAI to portrait</string>
     <string name="saipen_turn_to_landscape">Turn SAI to landscape</string>
     <string name="saipen_turn_note">SAI closes as with its red cross: it asks to save your drawing first. Then it starts again turned. Open your drawing again from SAI\'s File menu.</string>
+    <string name="saipen_faster_ink">Faster ink</string>
+    <string name="saipen_faster_ink_switch">Show the ink as soon as SAI has drawn it</string>
+    <string name="saipen_faster_ink_note">The ink follows the pen more closely, most of all with the front buffer. If you prefer how drawing felt in Pen 0.7.4 and earlier, turn this off. Takes effect from the next stroke.</string>
+    <string name="saipen_points_switch">Send every pen point to SAI right away</string>
+    <string name="saipen_points_note">The pen measures several points per screen refresh. On: SAI gets each one as it is measured, so the line stays closer to the pen. Off: they go to SAI together, once per refresh. That is less work, so try it if drawing stutters. Takes effect from the next stroke.</string>
 </resources>

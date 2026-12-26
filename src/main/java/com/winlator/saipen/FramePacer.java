@@ -86,6 +86,26 @@ public final class FramePacer {
         if (arm) host.atNextRefresh();
     }
 
+    /**
+     * SAI's picture arrived and is to be drawn now, whatever was drawn since the
+     * refresh. Only for a single buffered surface: there a second frame before
+     * the refresh changes the picture on the glass and queues nothing. The frame
+     * holds whatever is newest, so a request that waited is served by it too.
+     */
+    public void picture() {
+        boolean arm;
+        synchronized (this) {
+            requests++;
+            frames++;
+            waiting = false;
+            drewSinceRefresh = true;
+            arm = paced && !armed;
+            if (arm) armed = true;
+        }
+        host.render();
+        if (arm) host.atNextRefresh();
+    }
+
     /** The display refreshed (the main thread's Choreographer). */
     public void onRefresh() {
         boolean draw;
