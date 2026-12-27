@@ -71,7 +71,7 @@ public final class GestureActions {
                 pinchReverse = p.getBoolean(key, false);
                 return;
             }
-            if (key != null && TwoFingerWays.PREFS.contains(key)) {
+            if (key != null && TwoFingerWays.covers(key)) {
                 twoFingers = TwoFingerWays.read(p.getAll());
                 return;
             }

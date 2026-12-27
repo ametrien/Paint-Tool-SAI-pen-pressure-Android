@@ -136,6 +136,71 @@ public final class TwoFingerWays {
         }
     }
 
+    /** Two fingers moving the canvas that spread clearly: a zoom from then on? */
+    public enum Change implements Way {
+        /** what a gesture began as, it stays */
+        STAY("stay"),
+        TO_ZOOM("to_zoom");
+
+        private final String id;
+
+        Change(String id) {
+            this.id = id;
+        }
+
+        @Override
+        public String id() {
+            return id;
+        }
+    }
+
+    /** A hand resting on the glass while two fingers of the other one move (RestingHand). */
+    public enum Hand implements Way {
+        IGNORED("ignored"),
+        /** up to 0.7.6: it counts as a finger, and with three nothing zooms or moves */
+        COUNTS("counts");
+
+        private final String id;
+
+        Hand(String id) {
+            this.id = id;
+        }
+
+        @Override
+        public String id() {
+            return id;
+        }
+    }
+
+    /** How short and how still a finger's touch must be to be a tap. */
+    public enum Tap implements Way {
+        /** as Winlator has it, in X screen pixels: about 1 mm */
+        SHORT("short", 200, 10, 0),
+        /** nearer to Android's own (400 ms, 8 dp). Not the standard: a hand's brief touch is a click more often */
+        EASY("easy", 350, 10, 8);
+
+        private final String id;
+        public final int maxMs;
+        private final float px, dp;
+
+        Tap(String id, int maxMs, float px, float dp) {
+            this.id = id;
+            this.maxMs = maxMs;
+            this.px = px;
+            this.dp = dp;
+        }
+
+        /** It may travel less than this; pxPerDp: X screen pixels to Android's dp. */
+        public float maxTravel(float pxPerDp) {
+            return Math.max(px, dp * pxPerDp);
+        }
+
+        @Override
+        public String id() {
+            return id;
+        }
+    }
+
     public enum Speed implements Way {
         X05(0.5), X075(0.75), X1(1), X15(1.5), X2(2), X3(3);
 
@@ -159,11 +224,23 @@ public final class TwoFingerWays {
     public static final String PREF_MOVE_SPEED = Gestures.PREF_PREFIX + "two_move_speed";
     public static final String PREF_TURN = Gestures.PREF_PREFIX + "two_turn";
 
-    /** All of it, the old switch too: "Back to standard" removes these. */
-    public static final List<String> PREFS = Collections.unmodifiableList(Arrays.asList(
-        PREF_ZOOM, PREF_ZOOM_SPEED, PREF_MOVE, PREF_MOVE_SPEED, PREF_TURN, Gestures.TWO_FINGER_DRAG_PREF));
+    public static final String PREF_CHANGE = Gestures.PREF_PREFIX + "two_change";
+    public static final String PREF_HAND = Gestures.PREF_PREFIX + "touch_hand";
+    public static final String PREF_TAP = Gestures.PREF_PREFIX + "touch_tap";
 
-    /** What Pen does unless something else is chosen: as 0.7.5. */
+    /** The part "Resting hand and taps", with a "Back to standard" of its own. */
+    public static final List<String> TOUCH_PREFS = Collections.unmodifiableList(Arrays.asList(PREF_HAND, PREF_TAP));
+
+    /** The part "Two fingers", the old switch too: "Back to standard" removes these. */
+    public static final List<String> PREFS = Collections.unmodifiableList(Arrays.asList(
+        PREF_ZOOM, PREF_ZOOM_SPEED, PREF_MOVE, PREF_MOVE_SPEED, PREF_TURN, PREF_CHANGE, Gestures.TWO_FINGER_DRAG_PREF));
+
+    /** Is this preference one of either part? */
+    public static boolean covers(String key) {
+        return PREFS.contains(key) || TOUCH_PREFS.contains(key);
+    }
+
+    /** What Pen does unless something else is chosen: as 0.7.5, but a resting hand is ignored. */
     public static final TwoFingerWays STANDARD =
         new TwoFingerWays(Zoom.NEW, Speed.X1, Move.STEPS, Speed.X1, Turn.FOLLOW);
 
@@ -172,13 +249,23 @@ public final class TwoFingerWays {
     public final Move move;
     public final Speed moveSpeed;
     public final Turn turn;
+    public final Change change;
+    public final Hand hand;
+    public final Tap tap;
 
     public TwoFingerWays(Zoom zoom, Speed zoomSpeed, Move move, Speed moveSpeed, Turn turn) {
+        this(zoom, zoomSpeed, move, moveSpeed, turn, Change.STAY, Hand.IGNORED, Tap.SHORT);
+    }
+
+    public TwoFingerWays(Zoom zoom, Speed zoomSpeed, Move move, Speed moveSpeed, Turn turn, Change change, Hand hand, Tap tap) {
         this.zoom = zoom;
         this.zoomSpeed = zoomSpeed;
         this.move = move;
         this.moveSpeed = moveSpeed;
         this.turn = turn;
+        this.change = change;
+        this.hand = hand;
+        this.tap = tap;
     }
 
     /** From the preferences (getAll()); nothing or nonsense saved is the standard way. */
@@ -191,7 +278,10 @@ public final class TwoFingerWays {
             of(Speed.values(), saved.get(PREF_ZOOM_SPEED), STANDARD.zoomSpeed),
             of(Move.values(), saved.get(PREF_MOVE), move),
             of(Speed.values(), saved.get(PREF_MOVE_SPEED), STANDARD.moveSpeed),
-            of(Turn.values(), saved.get(PREF_TURN), STANDARD.turn));
+            of(Turn.values(), saved.get(PREF_TURN), STANDARD.turn),
+            of(Change.values(), saved.get(PREF_CHANGE), STANDARD.change),
+            of(Hand.values(), saved.get(PREF_HAND), STANDARD.hand),
+            of(Tap.values(), saved.get(PREF_TAP), STANDARD.tap));
     }
 
     private static <W extends Way> W of(W[] all, Object id, W otherwise) {
@@ -199,9 +289,15 @@ public final class TwoFingerWays {
         return otherwise;
     }
 
+    /** The part "Two fingers". */
     public boolean isStandard() {
         return zoom == STANDARD.zoom && zoomSpeed == STANDARD.zoomSpeed && move == STANDARD.move
-            && moveSpeed == STANDARD.moveSpeed && turn == STANDARD.turn;
+            && moveSpeed == STANDARD.moveSpeed && turn == STANDARD.turn && change == STANDARD.change;
+    }
+
+    /** The part "Resting hand and taps". */
+    public boolean isTouchStandard() {
+        return hand == STANDARD.hand && tap == STANDARD.tap;
     }
 
     /** For Report a problem and the pinch log. */
@@ -215,6 +311,12 @@ public final class TwoFingerWays {
 
     public String turnWords() {
         return words(turn, STANDARD.turn, Speed.X1);
+    }
+
+    /** The rest, for Report a problem. */
+    public String touchWords() {
+        return "a move may become a zoom: " + (change == Change.TO_ZOOM ? "yes" : "no") + " (standard: no)"
+            + "; resting hand " + words(hand, STANDARD.hand, Speed.X1) + "; finger taps " + words(tap, STANDARD.tap, Speed.X1);
     }
 
     private static String words(Way way, Way standard, Speed speed) {

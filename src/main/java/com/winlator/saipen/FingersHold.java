@@ -7,7 +7,7 @@ package com.winlator.saipen;
  * The taps are all taken: two fingers are the right click, three the
  * keyboard, four the menu. A three-finger HOLD is free: the canvas reads
  * three fingers only as a tap, and a hold is no tap (TouchpadView's
- * MAX_TAP_MILLISECONDS), so the keyboard does not open as well. A fourth
+ * tapWay, 350 ms at most), so the keyboard does not open as well. A fourth
  * finger, or the fingers moving, is not this gesture.
  *
  * Fed every touch event's finger count and positions; when() says when to

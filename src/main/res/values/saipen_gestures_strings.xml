@@ -115,4 +115,15 @@
     <string name="saipen_two_turn_clear">Only after a clear turn\nSo a pinch doesn\'t rotate by accident</string>
     <string name="saipen_two_turn_steps">In steps of about %d°</string>
     <string name="saipen_two_turn_lift">When you lift your fingers\nSAI rotates only once: for slow tablets</string>
+    <string name="saipen_two_change">If a move turns into a pinch</string>
+    <string name="saipen_two_change_stay">Keeps moving (standard)</string>
+    <string name="saipen_two_change_zoom">Changes to zoom\nWorth a try if a pinch moves the canvas instead</string>
+    <string name="saipen_touch_title">Resting hand and taps</string>
+    <string name="saipen_touch_note">With “Ignored”, a hand may rest on the glass while two fingers of the other hand zoom, move or rotate. “Counts as a finger” is how it was up to Pen 0.7.6.\n\nChoose easier taps if your finger taps often do nothing. The hand you rest on the glass may then click by accident more often.\n\nBoth work from the next touch on, and SAI can stay open.</string>
+    <string name="saipen_touch_hand">Hand resting on the glass</string>
+    <string name="saipen_touch_hand_ignored">Ignored while two fingers move (standard)</string>
+    <string name="saipen_touch_hand_counts">Counts as a finger\nAs up to Pen 0.7.6</string>
+    <string name="saipen_touch_tap">Finger taps</string>
+    <string name="saipen_touch_tap_short">Short and still (standard)</string>
+    <string name="saipen_touch_tap_easy">Easier\nA tap may last longer and move a little more</string>
 </resources>

@@ -84,6 +84,8 @@ public final class PinchLog {
     /** SAI's zooms are counted: its panels come after the step has ended. */
     private boolean panelsToCome;
     private String way;
+    /** The most contacts on the glass at once during the gesture. */
+    private int contacts;
     private final long createdAt;
 
     public PinchLog(Out out) {
@@ -135,6 +137,7 @@ public final class PinchLog {
         canvasMs.clear();
         panelsToCome = false;
         way = null;
+        contacts = 0;
         gestureNo++;
         beganAt = now;
     }
@@ -247,6 +250,11 @@ public final class PinchLog {
         recentPalms.addLast(now);
         while (recentPalms.size() > 100) recentPalms.pollFirst();
         if (open) palmsDuring++;
+    }
+
+    /** This many contacts are on the glass: more than two is a hand or another finger. */
+    public synchronized void contacts(int now) {
+        if (open && fingersDown) contacts = Math.max(contacts, now);
     }
 
     /** The pen touched or hovered. */
@@ -406,6 +414,7 @@ public final class PinchLog {
         if (decidedBy != null) b.append("; decided by ").append(decidedBy);
         if (way != null) b.append("; ").append(way);
         if (palmsBefore > 0 || palmsDuring > 0) b.append("; palms dropped: ").append(palmsBefore).append(" in the 5 s before, ").append(palmsDuring).append(" during");
+        if (contacts > 2) b.append("; up to ").append(contacts).append(" contacts on the glass");
         if (penDuring) b.append("; pen seen during the gesture");
         else if (penBefore >= 0 && penBefore < 10_000) b.append("; pen last seen ").append(penBefore).append(" ms before");
         b.append("; gesture ").append(gestureNo).append(", ").append((beganAt - createdAt) / 1000).append(" s after SAI's screen opened");

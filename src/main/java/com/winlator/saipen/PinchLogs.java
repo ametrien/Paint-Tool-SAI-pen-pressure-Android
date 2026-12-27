@@ -40,7 +40,21 @@ public final class PinchLogs {
     /** Clock samples this far apart during a gesture. */
     private static final long CLOCK_EVERY_MS = 10;
 
+    private static volatile java.util.function.Consumer<String> save;
+    /** Missed taps in the file, at most this many a session: the gestures need its room. */
+    private static final int MAX_MISSED_TAPS = 3;
+    private static int missedTaps;
+
     private PinchLogs() {}
+
+    /** A finger's touch that was nearly a tap (TouchpadView): people whose taps do nothing. */
+    public static void missedTap(long ms, float px, long maxMs, float maxPx) {
+        String text = String.format(Locale.ROOT, "no tap: a finger was down %d ms and moved %.0f px (a tap: under %d ms and %.0f px)",
+            ms, px, maxMs, maxPx);
+        Log.i(TAG, text);
+        java.util.function.Consumer<String> s = save;
+        if (s != null && missedTaps++ < MAX_MISSED_TAPS) s.accept(text);
+    }
 
     /** A two-finger gesture began: SAI's process and the app's GC now, and
      *  the clocks sampled until its line is written. */
@@ -98,11 +112,9 @@ public final class PinchLogs {
     public static PinchLog start(Context context, String screen) {
         File file = new File(context.getFilesDir(), PinchLog.FILE);
         boolean[] headed = {false};
-        PinchLog log = new PinchLog(gestureText -> probeThread.execute(() -> {
-            String text = gestureText + probeWords(context);
+        missedTaps = 0;
+        save = text -> probeThread.execute(() -> {
             String now = new SimpleDateFormat("HH:mm:ss", Locale.ROOT).format(new Date());
-            Log.i(TAG, "pinch: " + text);
-            SpeedSession.note("pinch: " + text);
             String head = null;
             if (!headed[0]) {
                 headed[0] = true;
@@ -123,6 +135,13 @@ public final class PinchLogs {
                     Guard.caught("pinch log not saved", e);
                 }
             });
+        });
+        java.util.function.Consumer<String> saved = save;
+        PinchLog log = new PinchLog(gestureText -> probeThread.execute(() -> {
+            String text = gestureText + probeWords(context);
+            Log.i(TAG, "pinch: " + text);
+            SpeedSession.note("pinch: " + text);
+            saved.accept(text);
         }), android.os.SystemClock.uptimeMillis());
         current = log;
         return log;

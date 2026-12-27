@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 5a2f248..2cff374 100644
+index 5a2f248..aee2d1c 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -5,14 +5,45 @@ android {
@@ -1455,7 +1455,7 @@ index 0940581..7abd37b 100644
          sessionActive.set(false);
          isSessionInBackground = false;
 diff --git a/app/src/main/java/com/winlator/widget/TouchpadView.java b/app/src/main/java/com/winlator/widget/TouchpadView.java
-index 89dd3fe..c93b5e1 100644
+index 89dd3fe..5a2520c 100644
 --- a/app/src/main/java/com/winlator/widget/TouchpadView.java
 +++ b/app/src/main/java/com/winlator/widget/TouchpadView.java
 @@ -2,8 +2,12 @@ package com.winlator.widget;
@@ -1510,7 +1510,7 @@ index 89dd3fe..c93b5e1 100644
      private Finger mouseMoveFinger = null;
      private boolean pointerButtonLeftEnabled = true;
      private boolean pointerButtonRightEnabled = true;
-@@ -39,18 +65,328 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -39,18 +65,334 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private boolean scrolling = false;
      private final XServer xServer;
      private Runnable fourFingersTapCallback;
@@ -1561,6 +1561,12 @@ index 89dd3fe..c93b5e1 100644
 +    private final TwoFingerGesture twoFingers;
 +    /** SAI Pen: a mouse's wheel, as set under Gestures */
 +    private final com.winlator.saipen.MouseWheelRun mouseWheel;
++    /** SAI Pen: finds those two fingers beside a hand that rests on the glass */
++    private final com.winlator.saipen.RestingHand restingHand = new com.winlator.saipen.RestingHand();
++    /* as this touch began: is it looked for, and what is a tap (TwoFingerWays) */
++    private boolean ignoreHand = false;
++    private com.winlator.saipen.TwoFingerWays.Tap tapWay = com.winlator.saipen.TwoFingerWays.Tap.SHORT;
++    private float tapTravel = MAX_TAP_TRAVEL_DISTANCE;
 +    /* SAI Pen: zoom steps go to SAI as fast as it redraws them. Used under its own
 +     * lock (zoomNext), from this thread and the X server's */
 +    private final ZoomPacer zoomPacer = new ZoomPacer();
@@ -1839,7 +1845,7 @@ index 89dd3fe..c93b5e1 100644
          if (capturePointerOnExternalMouse) {
              setOnCapturedPointerListener(this);
              setOnClickListener(view -> {
-@@ -73,6 +409,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -73,6 +415,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      protected void onSizeChanged(int w, int h, int oldw, int oldh) {
          super.onSizeChanged(w, h, oldw, oldh);
          updateXform(w, h, xServer.screenInfo.width, xServer.screenInfo.height);
@@ -1847,7 +1853,7 @@ index 89dd3fe..c93b5e1 100644
      }
  
      private void updateXform(int outerWidth, int outerHeight, int innerWidth, int innerHeight) {
-@@ -87,6 +424,14 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -87,6 +430,14 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          else XForm.makeScale(xform, invAspect, invAspect);
      }
  
@@ -1862,7 +1868,7 @@ index 89dd3fe..c93b5e1 100644
      private class Finger {
          private int x;
          private int y;
-@@ -97,7 +442,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -97,7 +448,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          private final long touchTime;
  
          public Finger(float x, float y) {
@@ -1871,7 +1877,7 @@ index 89dd3fe..c93b5e1 100644
              this.x = this.startX = this.lastX = (int)transformedPoint[0];
              this.y = this.startY = this.lastY = (int)transformedPoint[1];
              touchTime = System.currentTimeMillis();
-@@ -106,7 +451,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -106,7 +457,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          public void update(float x, float y) {
              lastX = this.x;
              lastY = this.y;
@@ -1880,7 +1886,7 @@ index 89dd3fe..c93b5e1 100644
              this.x = (int)transformedPoint[0];
              this.y = (int)transformedPoint[1];
          }
-@@ -127,37 +472,274 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -127,43 +478,290 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
              return Mathf.roundPoint(dy);
          }
  
@@ -1889,13 +1895,18 @@ index 89dd3fe..c93b5e1 100644
 +         * each a click (a dot), two together a right click (a colour) */
          private boolean isTap() {
 -            return (System.currentTimeMillis() - touchTime) < MAX_TAP_MILLISECONDS && travelDistance() < MAX_TAP_TRAVEL_DISTANCE;
-+            return (System.currentTimeMillis() - touchTime) < MAX_TAP_MILLISECONDS && travelDistance() < MAX_TAP_TRAVEL_DISTANCE
++            return downForMs() < tapWay.maxMs && travelDistance() < tapTravel
 +                && PalmFilter.longEnoughForTap(downForMs());
 +        }
 +
 +        /** SAI Pen: still enough for a tap but too short: a palm's flicker */
 +        private boolean isFlicker() {
-+            return !PalmFilter.longEnoughForTap(downForMs()) && travelDistance() < MAX_TAP_TRAVEL_DISTANCE;
++            return !PalmFilter.longEnoughForTap(downForMs()) && travelDistance() < tapTravel;
++        }
++
++        /** SAI Pen: no tap, but not far from one: was it meant as one? */
++        private boolean isNearlyTap() {
++            return !isTap() && !isFlicker() && downForMs() < 600 && travelDistance() < 4 * MAX_TAP_TRAVEL_DISTANCE;
          }
  
          private float travelDistance() {
@@ -1904,7 +1915,7 @@ index 89dd3fe..c93b5e1 100644
 +
 +        /** SAI Pen: the other finger of a two-finger tap (PalmFilter.isTapPartner) */
 +        private boolean isTapPartner() {
-+            return PalmFilter.isTapPartner(downForMs(), travelDistance(), MAX_TAP_MILLISECONDS, MAX_TAP_TRAVEL_DISTANCE);
++            return PalmFilter.isTapPartner(downForMs(), travelDistance(), tapWay.maxMs, tapTravel);
 +        }
 +
 +        private long downForMs() {
@@ -2036,6 +2047,7 @@ index 89dd3fe..c93b5e1 100644
 +        /* a two-finger gesture under way ends first: a rotate drag holds
 +         * Alt+Space and the left button, and the pen would rotate, not draw */
 +        if (twoFingers.isActive()) twoFingers.end();
++        restingHand.clear();
 +        /* nor is a finger under the pen a long press or an edge swipe */
 +        longPress.cancel();
 +        edgeSwipe.cancel();
@@ -2097,6 +2109,7 @@ index 89dd3fe..c93b5e1 100644
 +     *  stays held in SAI, and the next touch starts afresh. */
 +    private void letGoAfterError() {
 +        Guard.run("after an error: two fingers", twoFingers::cancel);
++        restingHand.clear();
 +        longPress.cancel();
 +        edgeSwipe.cancel();
 +        for (byte i = 0; i < MAX_FINGERS; i++) fingers[i] = null;
@@ -2123,11 +2136,14 @@ index 89dd3fe..c93b5e1 100644
 +            forgetStaleFingers();
 +            stopTypingIfKeyboardGone();
 +            letGoStrayButtons();
++            readTouchWays();
 +        }
 +        if ((palmAndroid || palmPenNear || palmBig) && rejectPalm(event, actionMasked, actionIndex, pointerId)) return true;
 +        /* a finger went down or up: a two-finger gesture ends (a pinch
 +         * tells SAI now) and the next one starts afresh */
-+        if (actionMasked != MotionEvent.ACTION_MOVE) twoFingers.end();
++        if (!event.isFromSource(InputDevice.SOURCE_MOUSE)) pinchLog.contacts(event.getPointerCount());
++        boolean pairStays = !event.isFromSource(InputDevice.SOURCE_MOUSE) && besideRestingHand(event, actionMasked, actionIndex, pointerId);
++        if (actionMasked != MotionEvent.ACTION_MOVE && !pairStays) twoFingers.end();
          if (pointerId >= MAX_FINGERS) return true;
 +        if (gestures != null && !event.isFromSource(InputDevice.SOURCE_MOUSE)) trackGestures(event, actionMasked);
  
@@ -2157,7 +2173,14 @@ index 89dd3fe..c93b5e1 100644
                      for (byte i = 0; i < MAX_FINGERS; i++) {
                          if (fingers[i] != null) {
                              int pointerIndex = event.findPointerIndex(i);
-@@ -172,6 +754,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+                             if (pointerIndex >= 0) {
+                                 fingers[i].update(event.getX(pointerIndex), event.getY(pointerIndex));
+-                                handleFingerMove(fingers[i]);
++                                if (!restingHand.hasPair()) handleFingerMove(fingers[i]);
+                             }
+                             else {
+                                 handleFingerUp(fingers[i]);
+@@ -172,6 +770,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                              }
                          }
                      }
@@ -2166,10 +2189,66 @@ index 89dd3fe..c93b5e1 100644
                  }
                  break;
              case MotionEvent.ACTION_UP:
-@@ -192,23 +776,287 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -192,23 +792,348 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return true;
      }
  
++    /** SAI Pen: what is chosen under Gestures, for this touch until all fingers lift */
++    private void readTouchWays() {
++        com.winlator.saipen.TwoFingerWays ways = com.winlator.saipen.GestureActions.twoFingers();
++        ignoreHand = ways.hand == com.winlator.saipen.TwoFingerWays.Hand.IGNORED;
++        tapWay = ways.tap;
++        float toScreen = getWidth() > 0 ? xServer.screenInfo.width / (float)getWidth() : 1;
++        tapTravel = tapWay.maxTravel(getResources().getDisplayMetrics().density * toScreen);
++    }
++
++    /** SAI Pen: two fingers beside a resting hand (RestingHand): their gesture runs from
++     *  here, whatever the other contacts do. True: it goes on, do not end it. */
++    private boolean besideRestingHand(MotionEvent event, int actionMasked, int actionIndex, int pointerId) {
++        if (!ignoreHand) return false;
++        switch (actionMasked) {
++            case MotionEvent.ACTION_DOWN:
++                restingHand.clear();
++                /* and it is the first contact */
++            case MotionEvent.ACTION_POINTER_DOWN: {
++                float[] p = toScreen(event.getX(actionIndex), event.getY(actionIndex));
++                return restingHand.down(pointerId, p[0], p[1], twoFingers.isDecided());
++            }
++            case MotionEvent.ACTION_MOVE: {
++                for (int i = 0; i < event.getPointerCount(); i++) {
++                    float[] p = toScreen(event.getX(i), event.getY(i));
++                    restingHand.move(event.getPointerId(i), p[0], p[1]);
++                }
++                if (!isEnabled()) return restingHand.hasPair();
++                if (restingHand.find()) {
++                    twoFingers.end();
++                    float[] s = restingHand.pairStart();
++                    twoFingers.move(s[0], s[1], s[2], s[3]);
++                    pinchLog.contacts(event.getPointerCount());
++                    Log.i("SaiPen", "two fingers beside a resting hand, " + event.getPointerCount() + " contacts");
++                }
++                if (restingHand.hasPair()) {
++                    float[] p = restingHand.pair();
++                    twoFingers.move(p[0], p[1], p[2], p[3]);
++                    suppressTaps = true;
++                    scrolling = true;
++                }
++                return restingHand.hasPair();
++            }
++            case MotionEvent.ACTION_UP:
++            case MotionEvent.ACTION_POINTER_UP:
++                return restingHand.up(pointerId);
++            default:
++                restingHand.clear();
++                return false;
++        }
++    }
++
++    /** SAI Pen: this contact was a palm: it ends a gesture unless two others run it */
++    private void palmLeaves(int id) {
++        if (!restingHand.up(id)) twoFingers.cancel();
++    }
++
 +    /** SAI Pen: palm rejection (PalmFilter). True: the event was a palm's
 +     *  and is used up here; false: handle it as a finger as before. */
 +    private boolean rejectPalm(MotionEvent event, int actionMasked, int actionIndex, int pointerId) {
@@ -2188,7 +2267,7 @@ index 89dd3fe..c93b5e1 100644
 +            return true;
 +        }
 +        if (palmAndroid && PalmFilter.isCanceledLift(actionMasked, event.getFlags())) {
-+            twoFingers.cancel();
++            palmLeaves(pointerId);
 +            if (pointerId < MAX_FINGERS && fingers[pointerId] != null) dropFinger(pointerId);
 +            suppressTaps = true;
 +            Log.i("SaiPen", "palm ignored (Android: canceled lift)");
@@ -2197,6 +2276,7 @@ index 89dd3fe..c93b5e1 100644
 +        }
 +        if (palmAndroid && PalmFilter.isCancel(actionMasked)) {
 +            twoFingers.cancel();
++            restingHand.clear();
 +            for (byte i = 0; i < MAX_FINGERS; i++) if (fingers[i] != null) dropFinger(i);
 +            numFingers = 0;
 +            suppressTaps = true;
@@ -2209,7 +2289,7 @@ index 89dd3fe..c93b5e1 100644
 +            for (int idx = 0; idx < event.getPointerCount(); idx++) {
 +                int id = event.getPointerId(idx);
 +                if (id < MAX_FINGERS && fingers[id] != null && PalmFilter.isBigContact(event.getTouchMajor(idx), contactDpi())) {
-+                    twoFingers.cancel();
++                    palmLeaves(id);
 +                    dropFinger(id);
 +                    suppressTaps = true;
 +                    Log.i("SaiPen", "palm ignored (grew to a big contact)");
@@ -2263,6 +2343,7 @@ index 89dd3fe..c93b5e1 100644
 +        }
 +        numFingers = 0;
 +        twoFingers.end();
++        restingHand.clear();
 +        if (any) Log.i("SaiPen", "stale fingers forgotten at a new touch");
 +    }
 +
@@ -2407,6 +2488,9 @@ index 89dd3fe..c93b5e1 100644
 +        if (!suppressTaps && finger1.isFlicker()) {
 +            Log.i("SaiPen", "no tap: down only " + finger1.downForMs() + " ms (too short for a finger: a palm)");
 +        }
++        if (!suppressTaps && numFingers == 1 && finger1.isNearlyTap()) {
++            PinchLogs.missedTap(finger1.downForMs(), finger1.travelDistance(), tapWay.maxMs, tapTravel);
++        }
          switch (numFingers) {
              case 1:
 -                if (finger1.isTap()) {
@@ -2457,9 +2541,12 @@ index 89dd3fe..c93b5e1 100644
                      fourFingersTapCallback.run();
                  }
                  break;
-@@ -224,29 +1072,12 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -223,30 +1148,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+         boolean skipPointerMove = false;
  
          Finger finger2 = numFingers == 2 ? findSecondFinger(finger1) : null;
++        /* SAI Pen: the resting hand and the last finger of a pinch beside it */
++        if (finger2 != null && restingHand.isLeftover()) return;
          if (finger2 != null) {
 -            final float resolutionScale = 1000.0f / Math.min(xServer.screenInfo.width, xServer.screenInfo.height);
 -            float currDistance = (float)Math.hypot(finger1.x - finger2.x, finger1.y - finger2.y) * resolutionScale;
@@ -2493,7 +2580,7 @@ index 89dd3fe..c93b5e1 100644
          }
  
          if (!scrolling && numFingers <= 2 && !skipPointerMove) {
-@@ -295,19 +1126,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -295,19 +1205,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          if (isEnabled() && pointerButtonLeftEnabled && !xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT)) {
              xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
              fingerPointerButtonLeft = finger;
@@ -2526,7 +2613,7 @@ index 89dd3fe..c93b5e1 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
                  fingerPointerButtonLeft = null;
              }, 30);
-@@ -317,6 +1161,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -317,6 +1240,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private void releasePointerButtonRight(final Finger finger) {
          if (isEnabled() && pointerButtonRightEnabled && finger == fingerPointerButtonRight && xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_RIGHT)) {
              postDelayed(() -> {
@@ -2536,7 +2623,7 @@ index 89dd3fe..c93b5e1 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_RIGHT);
                  fingerPointerButtonRight = null;
              }, 30);
-@@ -343,6 +1190,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -343,6 +1269,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          this.pointerButtonRightEnabled = pointerButtonRightEnabled;
      }
  
@@ -2547,7 +2634,7 @@ index 89dd3fe..c93b5e1 100644
      public void setFourFingersTapCallback(Runnable fourFingersTapCallback) {
          this.fourFingersTapCallback = fourFingersTapCallback;
      }
-@@ -356,6 +1207,38 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -356,6 +1286,38 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      }
  
      public boolean onExternalMouseEvent(MotionEvent event) {
@@ -2586,7 +2673,7 @@ index 89dd3fe..c93b5e1 100644
          boolean handled = false;
          if (isEnabled() && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
              int actionButton = event.getActionButton();
-@@ -379,20 +1262,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -379,20 +1341,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                      handled = true;
                      break;
                  case MotionEvent.ACTION_HOVER_MOVE:
@@ -2611,7 +2698,7 @@ index 89dd3fe..c93b5e1 100644
                      handled = true;
                      break;
              }
-@@ -416,8 +1294,27 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -416,8 +1373,27 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return result;
      }
  

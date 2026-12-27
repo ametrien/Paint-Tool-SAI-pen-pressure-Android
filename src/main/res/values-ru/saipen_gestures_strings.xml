@@ -115,4 +115,15 @@
     <string name="saipen_two_turn_clear">Только при явном повороте\nЧтобы щипок случайно не поворачивал холст</string>
     <string name="saipen_two_turn_steps">Шагами примерно по %d°</string>
     <string name="saipen_two_turn_lift">Когда вы поднимете пальцы\nSAI поворачивает холст один раз: для медленных планшетов</string>
+    <string name="saipen_two_change">Если сдвиг переходит в щипок</string>
+    <string name="saipen_two_change_stay">Холст сдвигается дальше (стандартный способ)</string>
+    <string name="saipen_two_change_zoom">Включается масштаб\nПопробуйте, если щипок сдвигает холст</string>
+    <string name="saipen_touch_title">Рука на экране и касания</string>
+    <string name="saipen_touch_note">Если выбрано «Не учитывается», одна рука может лежать на экране, пока два пальца другой меняют масштаб, сдвигают или поворачивают холст. «Считается пальцем» — как в Pen до 0.7.6 включительно.\n\nВыберите более лёгкие касания, если касания пальцем часто не срабатывают. Но тогда лежащая на экране рука может чаще нажимать случайно.\n\nОба выбора действуют со следующего касания, SAI можно не закрывать.</string>
+    <string name="saipen_touch_hand">Рука лежит на экране</string>
+    <string name="saipen_touch_hand_ignored">Не учитывается, пока двигаются два пальца (стандартный способ)</string>
+    <string name="saipen_touch_hand_counts">Считается пальцем\nКак в Pen до 0.7.6 включительно</string>
+    <string name="saipen_touch_tap">Касания пальцем</string>
+    <string name="saipen_touch_tap_short">Короткие и неподвижные (стандартный способ)</string>
+    <string name="saipen_touch_tap_easy">Легче\nКасание может быть дольше, а палец — немного сдвинуться</string>
 </resources>

@@ -622,4 +622,52 @@ public class TwoFingerGestureTest {
         end();
         assertEquals("decided at 35 degrees", 25, dragged(), 2);
     }
+
+    /* ---- a move that becomes a zoom (TwoFingerWays.Change) ---- */
+
+    private void change(TwoFingerWays.Move m, TwoFingerWays.Change c) {
+        g.setWays(() -> new TwoFingerWays(TwoFingerWays.Zoom.NEW, TwoFingerWays.Speed.X1, m, TwoFingerWays.Speed.X1,
+            TwoFingerWays.Turn.FOLLOW, c, TwoFingerWays.Hand.IGNORED, TwoFingerWays.Tap.SHORT));
+    }
+
+    /** taken for a move by a hair, then clearly a pinch */
+    private void moveThenPinch() {
+        spread(500, 300, 200);
+        spread(500, 331, 225);
+        spread(500, 335, 300);
+        spread(500, 335, 400);
+        end();
+    }
+
+    @Test
+    public void aMoveStaysAMoveUnlessChosen() {
+        moveThenPinch();
+        assertEquals(0, zoomTotal());
+    }
+
+    @Test
+    public void aMoveBecomesAZoomIfChosen() {
+        change(TwoFingerWays.Move.STEPS, TwoFingerWays.Change.TO_ZOOM);
+        moveThenPinch();
+        assertEquals("all of the pinch, 200 to 400 px", 4, zoomTotal());
+        assertEquals("where the fingers are", Arrays.asList("cursor 500 335"), only("cursor"));
+    }
+
+    @Test
+    public void saisHandLetsGoBeforeTheZoom() {
+        change(TwoFingerWays.Move.HAND, TwoFingerWays.Change.TO_ZOOM);
+        moveThenPinch();
+        assertEquals(1, only("panend").size());
+        assertTrue(log.indexOf("panend") < log.indexOf(only("zoom").get(0)));
+        assertEquals(4, zoomTotal());
+    }
+
+    @Test
+    public void aLongMoveWithSomeDriftStaysAMove() {
+        change(TwoFingerWays.Move.STEPS, TwoFingerWays.Change.TO_ZOOM);
+        spread(500, 300, 200);
+        for (int i = 1; i <= 10; i++) spread(500, 300 + 30 * i, 200 + 8 * i);
+        end();
+        assertEquals(0, zoomTotal());
+    }
 }

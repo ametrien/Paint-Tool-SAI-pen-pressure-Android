@@ -124,6 +124,11 @@ public final class TwoFingerGesture {
      *  next one, in steps, so fingers at rest do not turn the canvas to and fro. */
     public static final double TURN_HYSTERESIS = 0.6;
 
+    /** Change.TO_ZOOM: a move becomes a zoom once the spread has changed by this much
+     *  since the gesture began, X screen pixels, and by more than the fingers have
+     *  travelled. Twice DECIDE_PX: fingers drift apart a little while they move. */
+    public static final float CHANGE_PX = 60f;
+
     /** Fingers closer than this (X screen pixels) give no usable spread. */
     private static final float MIN_SPREAD = 8f;
 
@@ -208,6 +213,11 @@ public final class TwoFingerGesture {
         return active;
     }
 
+    /** Zoom, move or turn: is it known which this is? */
+    public boolean isDecided() {
+        return active && mode != Mode.NONE;
+    }
+
     /** Both fingers' current X screen points. */
     public void move(float x1, float y1, float x2, float y2) {
         float midX = (x1 + x2) / 2f, midY = (y1 + y2) / 2f;
@@ -265,6 +275,21 @@ public final class TwoFingerGesture {
                 if (ways.turn == TwoFingerWays.Turn.CLEAR) turnZero = turned;
                 if (watch != null)
                     watch.decided(byDrag ? "pan" : mode.name().toLowerCase(java.util.Locale.ROOT), spreadChange, travel, arc);
+            }
+        }
+
+        if (mode == Mode.SCROLL && ways.change == TwoFingerWays.Change.TO_ZOOM && ways.zoom != TwoFingerWays.Zoom.OFF) {
+            float spreadChange = Math.abs((float) Math.hypot(x2 - x1, y2 - y1) - startSpread);
+            float travel = (float) Math.hypot(midX - startMidX, midY - startMidY);
+            if (spreadChange >= CHANGE_PX && spreadChange > travel) {
+                letGo();   /* SAI's hand, if it had the canvas */
+                mode = Mode.ZOOM;
+                /* zooms where the fingers are now, not where the move began */
+                startMidX = midX;
+                startMidY = midY;
+                cursorPlaced = false;
+                if (watch != null)
+                    watch.decided("zoom", spreadChange, travel, (float) Math.abs(turned) * Math.max(startSpread, MIN_SPREAD) / 2f);
             }
         }
 

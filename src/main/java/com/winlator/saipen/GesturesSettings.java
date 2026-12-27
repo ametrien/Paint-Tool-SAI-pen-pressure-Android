@@ -63,6 +63,7 @@ public final class GesturesSettings {
             body.addView(note(a, a.getString(R.string.saipen_gestures_edge_note)));
             addReset(a, dp, body, prefs, Gestures.fingerInputs(), again);
             addTwoFingers(a, dp, textColor, body, prefs, dialogTheme, again);
+            addHandAndTaps(a, dp, textColor, body, prefs, dialogTheme, again);
             /* the heading with an (i): the notes about the button in the air
                and a Bluetooth S Pen's Air actions live behind it, not under the rows */
             penBody.addView(headingWithInfo(a, dp, textColor, dialogTheme, R.string.saipen_gestures_pen, () -> {
@@ -193,11 +194,33 @@ public final class GesturesSettings {
             TwoFingerWays.Speed.values(), now.moveSpeed, standard.moveSpeed, w -> speedText(a, w), changed));
         body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_turn, TwoFingerWays.PREF_TURN,
             TwoFingerWays.Turn.values(), now.turn, standard.turn, w -> turnText(a, w), changed));
-        if (now.isStandard()) return;
+        body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_change, TwoFingerWays.PREF_CHANGE,
+            TwoFingerWays.Change.values(), now.change, standard.change, w -> a.getString(w == TwoFingerWays.Change.TO_ZOOM
+                ? R.string.saipen_two_change_zoom : R.string.saipen_two_change_stay), changed));
+        if (!now.isStandard()) addWaysReset(a, dp, body, prefs, TwoFingerWays.PREFS, changed);
+    }
+
+    /** What a hand resting on the glass and a finger's short touch are taken for (TwoFingerWays.Hand, Tap). */
+    private static void addHandAndTaps(Activity a, float dp, int textColor, LinearLayout body, SharedPreferences prefs,
+                                       int dialogTheme, Runnable changed) {
+        body.addView(headingWithInfo(a, dp, textColor, dialogTheme, R.string.saipen_touch_title,
+            () -> a.getString(R.string.saipen_touch_note)));
+        TwoFingerWays now = TwoFingerWays.read(prefs.getAll()), standard = TwoFingerWays.STANDARD;
+        body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_touch_hand, TwoFingerWays.PREF_HAND,
+            TwoFingerWays.Hand.values(), now.hand, standard.hand, w -> a.getString(w == TwoFingerWays.Hand.COUNTS
+                ? R.string.saipen_touch_hand_counts : R.string.saipen_touch_hand_ignored), changed));
+        body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_touch_tap, TwoFingerWays.PREF_TAP,
+            TwoFingerWays.Tap.values(), now.tap, standard.tap, w -> a.getString(w == TwoFingerWays.Tap.EASY
+                ? R.string.saipen_touch_tap_easy : R.string.saipen_touch_tap_short), changed));
+        if (!now.isTouchStandard()) addWaysReset(a, dp, body, prefs, TwoFingerWays.TOUCH_PREFS, changed);
+    }
+
+    private static void addWaysReset(Activity a, float dp, LinearLayout body, SharedPreferences prefs,
+                                     java.util.List<String> ways, Runnable changed) {
         TextView reset = link(a, dp, a.getString(R.string.saipen_gestures_reset));
         reset.setOnClickListener(v -> {
             SharedPreferences.Editor e = prefs.edit();
-            for (String p : TwoFingerWays.PREFS) e.remove(p);
+            for (String p : ways) e.remove(p);
             e.apply();
             changed.run();
         });

@@ -105,4 +105,37 @@ public class TwoFingerWaysTest {
         while (m.find()) l.add(m.group());
         return new HashSet<>(l);
     }
+
+    @Test
+    public void theHandTheTapsAndTheChangeAreChosenAndGoBack() {
+        TwoFingerWays std = TwoFingerWays.read(null);
+        assertSame(TwoFingerWays.Hand.IGNORED, std.hand);
+        assertSame(TwoFingerWays.Tap.SHORT, std.tap);
+        assertSame(TwoFingerWays.Change.STAY, std.change);
+        Map<String, Object> m = new HashMap<>();
+        m.put(TwoFingerWays.PREF_HAND, "counts");
+        assertTrue("another part of the page", TwoFingerWays.read(m).isStandard());
+        assertFalse(TwoFingerWays.read(m).isTouchStandard());
+        m.put(TwoFingerWays.PREF_TAP, "easy");
+        m.put(TwoFingerWays.PREF_CHANGE, "to_zoom");
+        TwoFingerWays w = TwoFingerWays.read(m);
+        assertSame(TwoFingerWays.Hand.COUNTS, w.hand);
+        assertSame(TwoFingerWays.Tap.EASY, w.tap);
+        assertSame(TwoFingerWays.Change.TO_ZOOM, w.change);
+        for (String p : m.keySet()) {
+            assertTrue(p, TwoFingerWays.covers(p));
+            assertTrue(p, SettingsUndo.covers(p));
+        }
+        for (String p : TwoFingerWays.PREFS) m.remove(p);
+        for (String p : TwoFingerWays.TOUCH_PREFS) m.remove(p);
+        assertTrue(m.isEmpty());
+    }
+
+    @Test
+    public void aTapsRoom() {
+        assertEquals(200, TwoFingerWays.Tap.SHORT.maxMs);
+        assertEquals("as before on every screen", 10f, TwoFingerWays.Tap.SHORT.maxTravel(2.125f), 0);
+        assertEquals(17f, TwoFingerWays.Tap.EASY.maxTravel(2.125f), 0);
+        assertEquals("never less than the standard", 10f, TwoFingerWays.Tap.EASY.maxTravel(1f), 0);
+    }
 }

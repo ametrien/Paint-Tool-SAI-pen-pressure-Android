@@ -114,4 +114,15 @@
     <string name="saipen_two_turn_clear">はっきり回したときだけ\nピンチでうっかり回転するのを防ぎます</string>
     <string name="saipen_two_turn_steps">約%d°ずつ</string>
     <string name="saipen_two_turn_lift">指を離したとき\nSAI は1回だけ回転します。遅いタブレット向け</string>
+    <string name="saipen_two_change">移動がピンチに変わったとき</string>
+    <string name="saipen_two_change_stay">移動を続ける（標準）</string>
+    <string name="saipen_two_change_zoom">拡大縮小に切り替える\nピンチしてもキャンバスが移動してしまうときに</string>
+    <string name="saipen_touch_title">画面に置いた手とタップ</string>
+    <string name="saipen_touch_note">「無視する」なら、片手を画面に置いたまま、もう片方の手の2本指で拡大縮小・移動・回転ができます。「指として数える」は Pen 0.7.6 までの動作です。\n\n指でタップしても反応しないことが多いときは、タップしやすい設定を選んでください。ただし、画面に置いた手が誤ってクリックすることが増えるかもしれません。\n\nどちらも次に触れたときから有効です。SAI は開いたままで構いません。</string>
+    <string name="saipen_touch_hand">画面に置いた手</string>
+    <string name="saipen_touch_hand_ignored">2本指が動く間は無視する（標準）</string>
+    <string name="saipen_touch_hand_counts">指として数える\nPen 0.7.6 までと同じ</string>
+    <string name="saipen_touch_tap">指でのタップ</string>
+    <string name="saipen_touch_tap_short">短く、動かさずに（標準）</string>
+    <string name="saipen_touch_tap_easy">タップしやすく\n少し長く触れても、少し動いてもタップになります</string>
 </resources>
