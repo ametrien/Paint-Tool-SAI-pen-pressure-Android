@@ -226,6 +226,7 @@
     <string name="saipen_brushes_added_none">Nothing new: SAI already has all of these.</string>
     <string name="saipen_brushes_kept">%1$d were there already and stay as they were.</string>
     <string name="saipen_brushes_replaced">SAI\'s settings replaced (%1$d files). The old ones are in Documents/SYSTEMAX Software Development/SAIv2/%2$s.</string>
+    <string name="saipen_brushes_check_wintab">Check one thing now: start SAI and open Other > Options > Pen Tablet. The PC\'s settings may have changed it. If Use WinTab API is not chosen, choose it, tap OK and restart SAI. Otherwise two-finger zoom or the pen may not work properly.</string>
     <string name="saipen_brushes_failed">Could not add them: %1$s</string>
     <string name="saipen_brushes_where_toast">SAI\'s brushes and textures: Documents/SYSTEMAX Software Development/SAIv2/settings</string>
     <plurals name="saipen_n_brush_textures">

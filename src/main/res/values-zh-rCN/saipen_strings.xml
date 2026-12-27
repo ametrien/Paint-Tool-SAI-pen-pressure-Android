@@ -220,6 +220,7 @@
     <string name="saipen_brushes_added_none">没有新内容：SAI 已经全都有了。</string>
     <string name="saipen_brushes_kept">%1$d 个已经存在，保持不变。</string>
     <string name="saipen_brushes_replaced">已替换 SAI 的设置（%1$d 个文件）。旧的设置在 Documents/SYSTEMAX Software Development/SAIv2/%2$s 中。</string>
+    <string name="saipen_brushes_check_wintab">请检查一项设置：启动 SAI，打开 Other > Options > Pen Tablet。电脑上的设置可能改变了它。如果没有选中 Use WinTab API，请选中它，点 OK 并重启 SAI。否则双指缩放或笔可能无法正常工作。</string>
     <string name="saipen_brushes_failed">无法添加：%1$s</string>
     <string name="saipen_brushes_where_toast">SAI 的笔刷和纹理：Documents/SYSTEMAX Software Development/SAIv2/settings</string>
     <plurals name="saipen_n_brush_textures">

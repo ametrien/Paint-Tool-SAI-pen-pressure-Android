@@ -4059,17 +4059,20 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 AlertDialog wait = waitDialog(getString(R.string.saipen_brushes_adding, 0, p.files));
                 others.execute(() -> {
                     String text;
+                    boolean replaced = false;
                     try {
                         BrushImport.Result r = BrushImport.replace(src, p.settingsRoot, settings, backup, p.files,
                                                                    progressTo(wait));
                         text = getString(R.string.saipen_brushes_replaced, r.files,
                                          r.backup != null ? r.backup.getName() : "-");
+                        replaced = true;
                     }
                     catch (IOException | RuntimeException e) {
                         Guard.caught("replacing SAI's settings", e);
                         text = getString(R.string.saipen_brushes_failed, String.valueOf(e.getMessage()));
                     }
-                    finished(wait, text);
+                    if (replaced) finished(wait, text + "\n\n" + getString(R.string.saipen_brushes_check_wintab), R.drawable.saipen_wintab_api);
+                    else finished(wait, text);
                 });
             })
             .setNegativeButton(android.R.string.cancel, null).show();
@@ -4152,9 +4155,15 @@ public class SaiLauncherActivity extends AppCompatActivity {
     }
 
     private void finished(AlertDialog wait, String text) {
+        finished(wait, text, 0);
+    }
+
+    /** `picture`: shown under the text, 0 for none. */
+    private void finished(AlertDialog wait, String text, int picture) {
         ui.post(() -> {
             wait.dismiss();
-            message(text);
+            if (picture == 0) message(text);
+            else messageWithPicture(text, picture);
             refreshBrushes();
         });
     }
@@ -4194,6 +4203,27 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private void message(String text) {
         new AlertDialog.Builder(this, DIALOG_THEME).setMessage(text)
             .setPositiveButton(android.R.string.ok, null).show();
+    }
+
+    /** Text and picture scroll together: on a phone held sideways both do not fit. */
+    private void messageWithPicture(String text, int picture) {
+        AlertDialog.Builder b = new AlertDialog.Builder(this, DIALOG_THEME);
+        int pad = (int) (24 * getResources().getDisplayMetrics().density);
+        LinearLayout body = new LinearLayout(b.getContext());
+        body.setOrientation(LinearLayout.VERTICAL);
+        body.setPadding(pad, pad, pad, 0);
+        TextView words = new TextView(b.getContext());
+        words.setTextAppearance(android.R.style.TextAppearance_Material_Subhead);
+        words.setText(text);
+        body.addView(words);
+        android.widget.ImageView image = new android.widget.ImageView(b.getContext());
+        image.setImageResource(picture);
+        image.setAdjustViewBounds(true);
+        image.setPadding(0, pad / 2, 0, 0);
+        body.addView(image, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        android.widget.ScrollView scroll = new android.widget.ScrollView(b.getContext());
+        scroll.addView(body);
+        b.setView(scroll).setPositiveButton(android.R.string.ok, null).show();
     }
 
     /** For a certificate kept anywhere else: the system's file picker. */

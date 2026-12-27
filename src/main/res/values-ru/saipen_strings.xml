@@ -196,6 +196,7 @@
     <string name="saipen_brushes_added_none">Ничего нового: всё это в SAI уже есть.</string>
     <string name="saipen_brushes_kept">%1$d уже были и остались как были.</string>
     <string name="saipen_brushes_replaced">Настройки SAI заменены (файлов: %1$d). Старые лежат в Documents/SYSTEMAX Software Development/SAIv2/%2$s.</string>
+    <string name="saipen_brushes_check_wintab">Проверьте одну вещь: запустите SAI и откройте Other > Options > Pen Tablet. Настройки с компьютера могли это изменить. Если Use WinTab API не выбрано, выберите его, нажмите OK и перезапустите SAI. Иначе масштаб двумя пальцами или перо могут работать неправильно.</string>
     <string name="saipen_brushes_failed">Не получилось добавить: %1$s</string>
     <string name="saipen_brushes_where_toast">Кисти и текстуры SAI: Documents/SYSTEMAX Software Development/SAIv2/settings</string>
     <plurals name="saipen_n_brush_textures">

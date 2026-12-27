@@ -220,6 +220,7 @@
     <string name="saipen_brushes_added_none">新しいものはありません。SAI にすべてそろっています。</string>
     <string name="saipen_brushes_kept">%1$d 個はすでにあったので、そのままにしました。</string>
     <string name="saipen_brushes_replaced">SAI の設定を置き換えました（%1$d ファイル）。古いものは Documents/SYSTEMAX Software Development/SAIv2/%2$s にあります。</string>
+    <string name="saipen_brushes_check_wintab">1つ確認してください：SAI を起動し、Other > Options > Pen Tablet を開きます。PC の設定で変わっていることがあります。Use WinTab API が選ばれていなければ、選んで OK をタップし、SAI を再起動してください。そうしないと、2本指のズームやペンが正しく動かないことがあります。</string>
     <string name="saipen_brushes_failed">追加できませんでした：%1$s</string>
     <string name="saipen_brushes_where_toast">SAI のブラシとテクスチャ：Documents/SYSTEMAX Software Development/SAIv2/settings</string>
     <plurals name="saipen_n_brush_textures">
