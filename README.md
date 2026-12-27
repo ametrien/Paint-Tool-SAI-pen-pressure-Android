@@ -129,6 +129,13 @@ Five steps to draw in SAI:
 
 3. **Open Pen.** Allow access to files, wait for the one-time setup (a couple of minutes),
    then tap **Start SAI2**.
+
+   Then check one setting: in SAI open **Other > Options > Pen Tablet**. **Use WinTab API** must be
+   chosen: that is how Pen hands SAI the pen's pressure. If you had to change it, tap **OK** and
+   restart SAI.
+
+   <img src="docs/images/readme/sai-wintab-api.png" width="600" alt="SAI's Options window, page Pen Tablet, Pen Tablet Control API: Use WinTab API is chosen and highlighted, above Use WinTab API with Ver.1 Compatible Method and Use Windows API">
+
 4. **Make a licence certificate for this device.** Your PC's `.slc` file does not work here,
    because SAI on the device has its own System ID. It's free, you don't buy SAI again:
    step by step in [Your SAI licence](#your-sai-licence). You can try SAI first without one:
@@ -1022,7 +1029,11 @@ and which tablet you have.
 
 Other zoom trouble:
 
-- **Zoom does nothing:** *Gestures > Two fingers > Zoom*, **Like a mouse wheel**.
+- **Zoom does nothing, or suddenly stopped working:** check SAI's pen setting first. In SAI open **Other >
+  Options > Pen Tablet** and set **Pen Tablet Control API** to **Use WinTab API**, then restart SAI. This brought zoom back for a
+  user with a Galaxy Tab S9 FE (Android 16, SAI Alpha.2026.10.19), where it had stopped in Pen 0.7.4 while
+  everything else still worked. If it is set that way already, or doesn't help: *Gestures > Two fingers >
+  Zoom*, **Like a mouse wheel**.
 - **Zoom needs a long pinch:** *Gestures > Two fingers*, **Zoom speed** 1.5× or 2×.
 - **Zoom flickers or leaves bits behind:** *Speed > Screen drawing*, **Front buffer while drawing**, then
   start SAI again.
@@ -1165,11 +1176,14 @@ settings when it is closed properly. What helps:
   Since 0.5.2 **Good to draw** on Pen's start screen shows whether it is (*In the background*), and
   after SAI was closed from outside Pen's screen says what closed it: Android to free memory,
   a swipe in the recent apps, an update or an error.
+- **Check SAI's pen setting:** in SAI open **Other > Options > Pen Tablet** and set **Pen Tablet
+  Control API** to **Use WinTab API**, then restart SAI. A user with a Galaxy Tab S9 FE (Android 16) says Pen and SAI kept closing when
+  switching to another app, and that this stopped it. It's one report so far, so check the points above too.
 - After setting up your brushes, press SAI's **save tool settings** button, or close SAI once with
   **File > Exit**.
 
-On some phones (seen on a Galaxy S26 Ultra) SAI can still restart. On Samsung tablets it stays
-open.
+On some phones (seen on a Galaxy S26 Ultra) SAI can still restart. On Samsung tablets it usually
+stays open.
 
 </details>
 

@@ -95,6 +95,12 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
    </details>
 
 3. **打开 Pen。** 允许访问文件，等待一次性的初始设置完成（几分钟），然后点按 **Start SAI2**（启动 SAI）。
+
+   接着检查一项设置：在 SAI 中打开 **Other > Options > Pen Tablet**，必须选中 **Use WinTab API**：
+   Pen 就是通过它把笔的压感传给 SAI 的。如果您改动了这项设置，请点 **OK** 并重启 SAI。
+
+   <img src="docs/images/readme/sai-wintab-api.png" width="600" alt="SAI 的 Options 窗口，Pen Tablet 页，Pen Tablet Control API：已选中并高亮 Use WinTab API，下面是 Use WinTab API with Ver.1 Compatible Method 和 Use Windows API">
+
 4. **为这台设备生成授权证书。** 电脑上的 `.slc` 文件在这里不能用，因为设备上的 SAI 有自己的 System ID。
    这是免费的，不需要重新购买 SAI：详细步骤见[您的 SAI 授权](#您的-sai-授权)。
    也可以先不用授权试用 SAI：和电脑上一样，没有授权时 SAI 可以运行，但无法保存。
@@ -876,7 +882,9 @@ Android 造成的：在 SAI 之外也会这样，这个设置改变不了。数�
 
 缩放的其他问题：
 
-- **缩放完全没反应**：在手势 > 双指 > 缩放中选择**像鼠标滚轮一样**。
+- **缩放完全没反应，或突然失灵**：先检查 SAI 的笔设置。在 SAI 中打开 **Other > Options > Pen Tablet**，把 **Pen Tablet Control API** 设为
+  **Use WinTab API**，然后重启 SAI。一位 Galaxy Tab S9 FE（Android 16，SAI Alpha.2026.10.19）用户在 Pen 0.7.4 中缩放突然失灵，
+  其他功能都正常，这样设置后就恢复了。如果已经是这个设置，或者没有用：在手势 > 双指 > 缩放中选择**像鼠标滚轮一样**。
 - **手指要张得很开才缩放**：在手势 > 双指中，把**缩放速度**调到 1.5× 或 2×。
 - **缩放时闪烁或留下残影**：在速度 > 屏幕绘制中选择**绘画时使用前缓冲**，然后重新启动 SAI。
 
@@ -1016,10 +1024,13 @@ Galaxy Tab S6 Lite 上出现过一次，是在一张小草图上画了一条线�
   从 0.5.2 起，Pen 开始界面上的 **Good to draw**（适合画画）会显示它是否受限（*In the background*（在后台）），而且
   当 SAI 在 Pen 界面之外被关闭后，会告诉您是什么关闭了它：Android 为了释放内存、
   在最近使用的应用中划掉、更新，或是出错。
+- **检查 SAI 的笔设置**：在 SAI 中打开 **Other > Options > Pen Tablet**，把 **Pen Tablet Control API** 设为 **Use WinTab API**，然后重启 SAI。
+  一位 Galaxy Tab S9 FE（Android 16）用户说，以前切换到其他应用时，Pen 和 SAI 会反复关闭，这样设置后就不再发生了。
+  目前只有这一个反馈，所以上面几点也请检查一下。
 - 设置好笔刷后，按 SAI 的 **save tool settings**（保存工具设置）按钮，或者用
   **File > Exit** 关闭一次 SAI。
 
-在某些手机上（在 Galaxy S26 Ultra 上见过），SAI 仍然可能重启。在三星平板上它会一直保持
+在某些手机上（在 Galaxy S26 Ultra 上见过），SAI 仍然可能重启。在三星平板上它通常会一直保持
 打开。
 
 </details>
