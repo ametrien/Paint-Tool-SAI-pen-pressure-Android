@@ -15,7 +15,7 @@
 >
 > 本プロジェクトは、約15年にわたりPaintTool SAIを愛用させていただいている一ファンが、SAIへの深い愛情から個人的に制作した、非公式のファンプロジェクトでございます。SAIをAndroidやmacOSでも使わせていただけたら、というのが長年の夢であり、本プロジェクトはその夢を形にしようとした、ささやかな試みにすぎません。
 >
-> 本プロジェクトは、Windows版のPaintTool SAIをAndroidやmacOS上で動かすための、ささやかな移植版でございます。PaintTool SAI本体やそのファイル、ライセンスは一切含まれておりません。ご利用の皆様には、SAIをSYSTEMAX様の公式サイトから入手し、正規のライセンスをご購入いただくようお願いしております。
+> 本プロジェクトは、ご利用の皆様がお持ちのWindows版PaintTool SAIを、AndroidやmacOS上で動かすための、ささやかな非公式アプリでございます。PaintTool SAI本体やそのファイル、ライセンスは一切含まれておりません。ご利用の皆様には、SAIをSYSTEMAX様の公式サイトから入手し、正規のライセンスをご購入いただくようお願いしております。
 >
 > このような素晴らしいソフトウェアを生み出し、長年にわたり大切に開発を続けてくださっているSYSTEMAX様に、心より御礼申し上げます。
 >
@@ -24,8 +24,8 @@
 > </details>
 
 > [!IMPORTANT]
-> **Pen** (PaintTool SAI 2 on Android, with pen pressure; former development name: SAI Pen) **is a humble, unofficial
-> port of PaintTool SAI to Android. It does not include
+> **Pen** (for PaintTool SAI 2 on Android, with pen pressure; former development name: SAI Pen) **is a humble, unofficial
+> app that runs the Windows version of PaintTool SAI on Android. It does not include
 > PaintTool SAI or a SAI licence**, and it cannot unlock SAI without one: you bring your own copy
 > of SAI and the licence you bought from SYSTEMAX. Download SAI only from [SYSTEMAX's official site](https://www.systemax.jp/en/sai/devdept.html), and if you don't
 > have a licence yet, please support SYSTEMAX and [buy one](https://www.systemax.jp/en/sai/purchase/purchase.php).
@@ -360,7 +360,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.7.5</summary>
+> <summary>What's new, 0.4.19 to 0.7.6</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -517,6 +517,9 @@ is Winlator (Wine and Box64), which runs SAI.
 > - **0.7.5:** SAI starts much faster: on a Galaxy Tab S6 Lite in about 8 seconds instead of 24. The ink
 >   follows the pen more closely (*Faster ink*, under Speed, can be turned off), and zooming with two
 >   fingers is smoother. The fix for SAI freezing is now part of Box64.
+> - **0.7.6:** choose how two fingers zoom, move and rotate the canvas, and how fast (*Gestures*), if
+>   the standard way lags on your tablet. A pipette in the reference window gives SAI a colour from
+>   your picture, and pictures are easier to add: several at once, from Downloads, or with *Share*.
 >
 > </details>
 
@@ -1401,8 +1404,12 @@ That is the same folder you see in Android's file manager at **Documents/SAI Dra
 **Change what a gesture does** (since 0.4.32): **Gestures** on Pen's start screen, or hold four fingers still over SAI. The taps above, the pen's side button (touching or in the air) and its
 eraser end can each be a click, the keyboard, the on-screen keys, the menu or a key such as Ctrl+Z.
 A few more are free to set: two- and three-finger double taps, one finger held still, and a swipe
-in from the left or right edge. Only the four-finger tap and the two-finger scroll, zoom and rotate
-stay as they are.
+in from the left or right edge. Only the four-finger tap stays as it is.
+
+**If zooming, moving or rotating with two fingers is slow or does nothing** (since 0.7.6): under
+**Gestures**, *Two fingers: zoom, move, rotate* has other ways to do each of them, and a speed. They
+work right away, with SAI open. The ones with SAI's hand are experimental: save often. If one helps,
+please [tell me](https://www.ametrien.dev/bug-report) which one and which tablet you have.
 
 A **Bluetooth keyboard** works for all of SAI's shortcuts (see the [FAQ](#faq)).
 

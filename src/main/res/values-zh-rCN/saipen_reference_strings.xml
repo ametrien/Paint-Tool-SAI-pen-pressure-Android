@@ -5,7 +5,7 @@
     <string name="saipen_keys_add_reference">+ 参考: 参考图窗口（显示或隐藏）</string>
     <string name="saipen_action_reference">显示或隐藏参考图</string>
     <string name="saipen_ref_title">参考图</string>
-    <string name="saipen_ref_empty">复制一张图片后点“粘贴”（或 Ctrl+V），从其他应用拖到这里，或点“打开”。F:\\References（SAI Drawings/References）里的图片也会显示在这里。</string>
+    <string name="saipen_ref_empty">点这里或“+”，可以从“下载”、相册或任何文件夹添加图片。也可以复制图片后点“粘贴”，或把图片拖到这里。F:\\References（SAI Drawings/References）里的图片也会显示在这里。</string>
     <string name="saipen_ref_loading">正在打开图片…</string>
     <string name="saipen_ref_paste">粘贴</string>
     <string name="saipen_ref_open">打开…</string>

@@ -12,11 +12,12 @@ import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
-import android.graphics.Matrix;
+import android.graphics.PorterDuff;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.media.ExifInterface;
 import android.net.Uri;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
 import android.preference.PreferenceManager;
@@ -42,10 +43,10 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import com.winlator.R;
+import com.winlator.XServerDisplayActivity;
 
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -60,10 +61,20 @@ import java.util.concurrent.ExecutorService;
  *   in the Gallery or a browser;
  *   a drop anywhere over SAI, dragged from another app in split screen or
  *   from the taskbar;
- *   Open..., Android's own file picker.
- * It is kept in SAI Pen's own folder (RefStore) and comes back next time;
- * the last few are under Recent, one tap to go back to one, a long press to
- * remove one.
+ *   + (or Open..., or a tap on the empty window), Android's own picker, with
+ *   the Downloads, the Gallery and every folder, several at once;
+ *   Share in another app (AddReferenceActivity).
+ * It is copied into SAI Pen's own folder (RefPictures, RefStore) and comes
+ * back next time; the last few are under Recent, one tap to go back to one, a
+ * long press to remove one.
+ *
+ * Or the window shows the tablet's Downloads instead of the references (the
+ * owner, 2026-12-26): the newest first, a new one at once when the artist
+ * comes back from the browser. Those are only looked at, never deleted; Add
+ * copies the one shown to the references.
+ *
+ * The pipette (or a finger held still on the picture) takes a colour from
+ * the picture and gives it to SAI (SaiColor).
  *
  * Its look (RefLook): blur, black and white, values (2 to 5 flat greys),
  * flip, worked out again only when a control changes, on a thread of its
@@ -92,6 +103,16 @@ public final class ReferencePanel {
     private static final String PREF_TOOLS = "saipen_ref_tools";
     /* the name of the picture shown last, opened again next time */
     private static final String PREF_SHOWN = "saipen_ref_shown";
+    /** Downloads shown instead of the references; the one of them shown
+     *  last, and the newest there was then (RefStore.shownOrNew). */
+    private static final String PREF_DOWNLOADS = "saipen_ref_downloads";
+    private static final String PREF_DL_SHOWN = "saipen_ref_dl_shown", PREF_DL_NEWEST = "saipen_ref_dl_newest";
+    /** A picture was shared to Pen while SAI was not running: the window
+     *  opens with it when SAI is up (AddReferenceActivity). */
+    private static final String PREF_OPEN_NEXT = "saipen_ref_open_next";
+    /** How often the pipette was explained: a few times is enough. */
+    private static final String PREF_PIPETTE_TOLD = "saipen_ref_pipette_told";
+    private static final int PIPETTE_TELL = 3;
     /* the window shows the 3D body instead of a picture */
     private static final String PREF_3D = "saipen_ref_3d";
     /* the 3D body's pose, view and light, kept by its page (PenBridge) */
@@ -147,10 +168,21 @@ public final class ReferencePanel {
     /* the last touch was on the window: Ctrl+V pastes here */
     private static boolean chosen;
     private static boolean ctrlVTaken;
-    private static RefStore store;
+    /** The references, and the tablet's Downloads, only looked at. */
+    private static RefStore store, downloads;
+    private static boolean fromDownloads;
     /* the picture shown now, in F:\References; and the arrows round it */
     private static File shownFile;
     private static TextView prevArrow, nextArrow, counter;
+    /** Add: the picture shown from Downloads copied to the references. */
+    private static TextView addThis;
+    /** The pipette's button (pictures only, not the 3D body), and all the
+     *  buttons on the bar, to fit them into a narrow window. */
+    private static TextView pipetteButton;
+    private static final java.util.ArrayList<View> barButtons = new java.util.ArrayList<>();
+    private static boolean pipette;
+    /** The references folder is empty: a tap on the window adds a picture. */
+    private static boolean nothingYet;
     /* 3D: a posable body in place of the picture (Pose3dView), made when asked for */
     private static boolean mode3d;
     private static WebView body3d;
@@ -165,6 +197,8 @@ public final class ReferencePanel {
     /* newer reads and looks win: an older one that ends later is dropped */
     private static int loadGen, lookGen;
     private static final ExecutorService worker = Guard.worker("SaiPenReference", 1, Thread.MIN_PRIORITY, null);
+    /** Copies pictures in: the arrows and the look go on meanwhile. */
+    private static final ExecutorService adder = Guard.worker("SaiPenAddReference", 1, Thread.MIN_PRIORITY, null);
     private static final Handler ui = new Handler(Looper.getMainLooper());
 
     private ReferencePanel() {}
@@ -182,8 +216,11 @@ public final class ReferencePanel {
         hiddenForClosing = false;
         chosen = false;
         store = new RefStore(new File(SaiPenSetup.drawingsFolder(), RecentDrawings.REFERENCES));
+        downloads = RefStore.downloads(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS));
         shownFile = null;
-        prevArrow = nextArrow = counter = null;
+        prevArrow = nextArrow = counter = addThis = pipetteButton = null;
+        barButtons.clear();
+        pipette = nothingYet = false;
         drop3d();
         titleView = flipTopView = toolsButtonView = button3d = null;
         frameLp = null;
@@ -197,6 +234,7 @@ public final class ReferencePanel {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(a);
         look = new RefLook(prefs.getInt(PREF_BLUR, 0), prefs.getBoolean(PREF_GREY, false),
             prefs.getInt(PREF_VALUES, 0), prefs.getInt(PREF_BALANCE, 0), prefs.getBoolean(PREF_FLIP, false));
+        fromDownloads = prefs.getBoolean(PREF_DOWNLOADS, false);
         alphaPercent = Math.max(ALPHA_MIN, Math.min(100, prefs.getInt(PREF_ALPHA, 100)));
         if (look.values > 0) lastValues = look.values;
         if (look.blur > 0) lastBlur = look.blur;
@@ -206,6 +244,61 @@ public final class ReferencePanel {
         ownButtonChanged();
         /* a picture dropped anywhere over SAI opens here */
         r.setOnDragListener(ReferencePanel::onDrag);
+        r.getViewTreeObserver().addOnWindowFocusChangeListener(has -> {
+            if (has && a == activity) Guard.run("the reference window, back from another app", ReferencePanel::cameBack);
+        });
+        if (prefs.getBoolean(PREF_OPEN_NEXT, false)) {
+            prefs.edit().remove(PREF_OPEN_NEXT).apply();
+            show();
+        }
+    }
+
+    /** Whether SAI is up with this window ready: a picture shared to Pen can
+     *  be shown at once. */
+    static boolean isReady() {
+        return activity != null && root != null && !activity.isFinishing() && !activity.isDestroyed();
+    }
+
+    /** A picture another app shared, already in F:\\References: shown now,
+     *  or as soon as SAI is up. Main thread. */
+    static void showShared(Context c, File f) {
+        SharedPreferences.Editor e = PreferenceManager.getDefaultSharedPreferences(c).edit();
+        if (!isReady()) {
+            e.putString(PREF_SHOWN, f.getName()).putBoolean(PREF_DOWNLOADS, false).putBoolean(PREF_3D, false)
+                .putBoolean(PREF_OPEN_NEXT, true).apply();
+            return;
+        }
+        showAdded(f);
+    }
+
+    /** Where the pictures shown come from. */
+    private static RefStore from() {
+        return fromDownloads ? downloads : store;
+    }
+
+    /** The window shows the references, or the tablet's Downloads. */
+    private static void setDownloads(boolean on) {
+        fromDownloads = on;
+        if (on && downloads != null) downloads.lookAgain();
+        if (activity != null) PreferenceManager.getDefaultSharedPreferences(activity).edit().putBoolean(PREF_DOWNLOADS, on).apply();
+        if (paintControls != null) paintControls.run();
+    }
+
+    /** Back in SAI, from the browser for example: with Downloads shown, a
+     *  picture that came since is shown at once. */
+    private static void cameBack() {
+        final RefStore st = downloads;
+        if (!fromDownloads || mode3d || st == null || !isShown()) return;
+        final String then = PreferenceManager.getDefaultSharedPreferences(activity).getString(PREF_DL_NEWEST, null);
+        worker.execute(() -> {
+            st.lookAgain();
+            final File newest = st.newest();
+            ui.post(() -> {
+                if (!fromDownloads || st != downloads) return;
+                if (newest != null && !st.key(newest).equals(then)) showFile(newest);
+                else showPlace();
+            });
+        });
     }
 
     public static boolean isShown() {
@@ -236,8 +329,8 @@ public final class ReferencePanel {
         /* the big picture is let go while the window is away */
         loadGen++;
         lookGen++;
-        source = null;
-        if (image != null) image.setBitmap(null, false);
+        setSource(null, false);
+        setPipette(false);
     }
 
     /** SAI is closing (SaiSession's closing cover): the window goes at once. */
@@ -298,10 +391,7 @@ public final class ReferencePanel {
     /** The file picker's answer; true if it was this window's. */
     public static boolean onActivityResult(int requestCode, int resultCode, Intent data) {
         if (requestCode != REQUEST_PICK) return false;
-        if (resultCode == Activity.RESULT_OK && data != null && data.getData() != null) {
-            if (!isShown()) show();
-            load(data.getData());
-        }
+        if (resultCode == Activity.RESULT_OK && data != null) addAll(RefPictures.uris(data.getClipData(), data.getData()));
         return true;
     }
 
@@ -312,14 +402,11 @@ public final class ReferencePanel {
                 return d != null && (d.hasMimeType("image/*") || d.hasMimeType(ClipDescription.MIMETYPE_TEXT_URILIST));
             }
             case DragEvent.ACTION_DROP: {
-                ClipData clip = e.getClipData();
-                Uri uri = null;
-                for (int i = 0; clip != null && i < clip.getItemCount() && uri == null; i++) uri = clip.getItemAt(i).getUri();
-                if (uri == null || activity == null) return false;
-                /* another app's picture: read it while this drop lasts */
+                List<Uri> uris = RefPictures.uris(e.getClipData(), null);
+                if (uris.isEmpty() || activity == null) return false;
+                /* another app's pictures: read them while this drop lasts */
                 activity.requestDragAndDropPermissions(e);
-                if (!isShown()) show();
-                load(uri);
+                addAll(uris);
                 return true;
             }
             default:
@@ -345,11 +432,8 @@ public final class ReferencePanel {
     }
 
     private static void openFile() {
-        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        i.addCategory(Intent.CATEGORY_OPENABLE);
-        i.setType("image/*");
         try {
-            activity.startActivityForResult(i, REQUEST_PICK);
+            activity.startActivityForResult(RefPictures.picker(), REQUEST_PICK);
         } catch (RuntimeException ex) {
             Guard.caught("reference: no file picker", ex);
             Toast.makeText(activity, R.string.saipen_ref_cant_read, Toast.LENGTH_LONG).show();
@@ -357,6 +441,118 @@ public final class ReferencePanel {
     }
 
     // --- reading and keeping ---------------------------------------------
+
+    /** Pictures chosen or dropped: each copied into F:\\References under its
+     *  own name, the first one shown. The originals are only read. */
+    private static void addAll(List<Uri> uris) {
+        final Activity a = activity;
+        final RefStore st = store;
+        if (a == null || st == null || uris.isEmpty()) return;
+        final int gen = ++loadGen, n = uris.size();
+        if (!isShown()) {
+            show();
+            loadGen = gen;
+        }
+        if (image != null) image.setHint(a.getString(R.string.saipen_ref_loading));
+        adder.execute(() -> {
+            final long now = System.currentTimeMillis();
+            File first = null;
+            int bad = 0;
+            for (int i = 0; i < n; i++) {
+                final int k = i + 1;
+                if (n > 1) ui.post(() -> showAdding(k, n));
+                try {
+                    File f = RefPictures.add(a, st.dir(), uris.get(i), RefAdd.at(now, i));
+                    if (first == null) first = f;
+                } catch (Exception | OutOfMemoryError ex) {
+                    Guard.caught("reference: could not add a picture", ex);
+                    bad++;
+                }
+            }
+            final File show = first;
+            final int failed = bad;
+            ui.post(() -> {
+                if (failed > 0) Toast.makeText(a, n == 1 ? a.getString(R.string.saipen_ref_cant_read)
+                    : a.getString(R.string.saipen_ref_some_unread, failed, n), Toast.LENGTH_LONG).show();
+                if (a != activity) return;
+                if (show != null && gen == loadGen) showAdded(show);
+                else if (gen == loadGen && !mode3d) showFile(shownFile);
+                else showPlace();
+            });
+        });
+    }
+
+    /** "Adding 2 of 5..." where the picture's number is. */
+    private static void showAdding(int k, int n) {
+        if (counter == null || activity == null) return;
+        counter.setText(activity.getString(R.string.saipen_ref_adding, k, n));
+        counter.setVisibility(View.VISIBLE);
+    }
+
+    /** A picture just added to the references, shown whatever was before. */
+    private static void showAdded(File f) {
+        setDownloads(false);
+        remember(f);
+        PreferenceManager.getDefaultSharedPreferences(activity).edit().putBoolean(PREF_3D, false).apply();
+        boolean up = isShown(), was3d = mode3d;
+        /* both show the one just remembered */
+        if (was3d) setMode3d(false);
+        if (!up) show();
+        else if (!was3d) showFile(f);
+    }
+
+    /** Add, with Downloads shown: a copy of this one to the references. The
+     *  window stays with Downloads, for the next one. */
+    private static void addShown() {
+        final Activity a = activity;
+        final RefStore st = store;
+        final File f = shownFile;
+        if (a == null || st == null || f == null || !fromDownloads) return;
+        addThis.setEnabled(false);
+        adder.execute(() -> {
+            File kept = null;
+            try {
+                kept = RefPictures.add(a, st.dir(), Uri.fromFile(f), System.currentTimeMillis());
+            } catch (Exception | OutOfMemoryError ex) {
+                Guard.caught("reference: could not add a picture from Downloads", ex);
+            }
+            final File added = kept;
+            ui.post(() -> {
+                if (addThis != null) addThis.setEnabled(true);
+                /* the references open with it */
+                if (added != null) PreferenceManager.getDefaultSharedPreferences(a).edit().putString(PREF_SHOWN, added.getName()).apply();
+                Toast.makeText(a, added != null ? R.string.saipen_ref_added : R.string.saipen_ref_cant_read, Toast.LENGTH_SHORT).show();
+            });
+        });
+    }
+
+    // --- the pipette ----------------------------------------------------------
+
+    private static void setPipette(boolean on) {
+        pipette = on;
+        if (image != null) image.setPipette(on);
+        if (paintControls != null) paintControls.run();
+        if (!on || activity == null) return;
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(activity);
+        int told = prefs.getInt(PREF_PIPETTE_TOLD, 0);
+        if (told >= PIPETTE_TELL) return;
+        prefs.edit().putInt(PREF_PIPETTE_TOLD, told + 1).apply();
+        Toast.makeText(activity, R.string.saipen_ref_pipette_how, Toast.LENGTH_LONG).show();
+    }
+
+    /** A colour taken from the picture: SAI gets it. */
+    private static void takeColor(int color) {
+        final Activity a = activity;
+        if (!(a instanceof XServerDisplayActivity)) return;
+        SaiColor.set(((XServerDisplayActivity) a).getXServer(), color, how -> ui.post(() -> {
+            if (a != activity) return;
+            if (image != null) image.taken(how == SaiColorHand.Result.SET);
+            int why = how == SaiColorHand.Result.NO_WHEEL ? R.string.saipen_color_no_wheel
+                : how == SaiColorHand.Result.BUSY ? R.string.saipen_color_busy
+                : how == SaiColorHand.Result.NOT_TAKEN ? R.string.saipen_color_not_taken : 0;
+            if (why != 0) Toast.makeText(a, why, Toast.LENGTH_LONG).show();
+        }));
+    }
 
     /** A picture from another app: read, kept as the newest, shown. */
     private static void load(Uri uri) {
@@ -369,7 +565,7 @@ public final class ReferencePanel {
             Bitmap b = null;
             final File[] saved = {null};
             try {
-                b = read(a, uri);
+                b = RefPictures.read(a, uri, KEEP_MAX);
                 if (b != null) {
                     File f = st.newFile(System.currentTimeMillis());
                     try (OutputStream out = new FileOutputStream(f)) {
@@ -389,6 +585,7 @@ public final class ReferencePanel {
                     return;
                 }
                 if (gen != loadGen) return;
+                setDownloads(false);
                 if (mode3d) setMode3d(false);
                 setSource(got, false);
                 remember(saved[0]);
@@ -398,40 +595,41 @@ public final class ReferencePanel {
         });
     }
 
-    /** The picture shown last time, else the newest in F:\References (the window just opened). */
+    /** The picture shown last time, else the newest (the window just opened). */
     private static void loadCurrent() {
         showFile(null);
     }
 
-    /** `want` from F:\References, or with null the one shown last time (else the newest). */
+    /** `want` from the references or Downloads, or with null the one shown
+     *  last time (else the newest; in Downloads, one that is new). */
     private static void showFile(final File want) {
         final Activity a = activity;
-        final RefStore st = store;
+        final RefStore st = from();
         if (a == null || st == null) return;
         final int gen = ++loadGen;
-        final String last = PreferenceManager.getDefaultSharedPreferences(a).getString(PREF_SHOWN, null);
+        final boolean dl = fromDownloads;
+        final SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(a);
+        final String last = prefs.getString(dl ? PREF_DL_SHOWN : PREF_SHOWN, null), then = prefs.getString(PREF_DL_NEWEST, null);
         worker.execute(() -> {
-            File f = want != null ? want : st.shown(last);
+            File f = want != null ? want : dl ? st.shownOrNew(last, then) : st.shown(last);
+            final String newest = dl ? st.key(st.newest()) : null;
             Bitmap b = null;
             try {
-                if (f != null) b = read(a, Uri.fromFile(f));
+                if (f != null) b = RefPictures.read(a, Uri.fromFile(f), KEEP_MAX);
             } catch (Exception | OutOfMemoryError ex) {
                 Guard.caught("reference: could not read a picture in the folder", ex);
             }
             final File got = f;
             final Bitmap pic = b;
             ui.post(() -> {
-                if (gen != loadGen || !isShown()) return;
+                if (gen != loadGen || !isShown() || dl != fromDownloads) return;
                 remember(got);
-                if (pic != null) setSource(pic, false);
-                else {
-                    lookGen++;
-                    source = null;
-                    if (image != null) {
-                        image.setBitmap(null, false);
-                        image.setHint(a.getString(got == null ? R.string.saipen_ref_empty : R.string.saipen_ref_cant_read));
-                    }
-                }
+                nothingYet = got == null && !dl;
+                if (dl) prefs.edit().putString(PREF_DL_NEWEST, newest).apply();
+                lookGen++;
+                setSource(pic, false);
+                if (pic == null && image != null) image.setHint(a.getString(got != null ? R.string.saipen_ref_cant_read
+                    : dl ? R.string.saipen_ref_no_downloads : R.string.saipen_ref_empty));
                 showPlace();
                 fillRecent();
             });
@@ -444,15 +642,16 @@ public final class ReferencePanel {
         if (paintControls != null) paintControls.run();
         if (activity == null) return;
         SharedPreferences.Editor e = PreferenceManager.getDefaultSharedPreferences(activity).edit();
-        if (f != null) e.putString(PREF_SHOWN, f.getName());
-        else e.remove(PREF_SHOWN);
+        String pref = fromDownloads ? PREF_DL_SHOWN : PREF_SHOWN;
+        if (f != null) e.putString(pref, from().key(f));
+        else e.remove(pref);
         e.apply();
     }
 
     /** One picture older (+1, the right arrow) or newer (-1, the left one),
      *  round the ends. */
     private static void stepBy(int by) {
-        final RefStore st = store;
+        final RefStore st = from();
         final File from = shownFile;
         if (st == null) return;
         worker.execute(() -> {
@@ -462,15 +661,17 @@ public final class ReferencePanel {
         });
     }
 
-    /** The arrows and "2 / 5" for the picture shown: only with more than one. */
+    /** The arrows and "2 / 5" for the picture shown: only with more than
+     *  one. With Downloads it says so, and Add is next to it. */
     private static void showPlace() {
-        final RefStore st = store;
+        final RefStore st = from();
         final File f = shownFile;
         if (st == null || counter == null) return;
         worker.execute(() -> {
             final int[] at = f == null ? new int[] {0, st.pictures().size()} : st.place(f);
             ui.post(() -> {
-                if (counter == null) return;
+                if (counter == null || st != from()) return;
+                addThis.setVisibility(fromDownloads && !mode3d && at[0] > 0 ? View.VISIBLE : View.GONE);
                 if (mode3d) {
                     counter.setVisibility(View.GONE);
                     prevArrow.setVisibility(View.INVISIBLE);
@@ -478,69 +679,22 @@ public final class ReferencePanel {
                     return;
                 }
                 boolean many = at[1] > 1;
-                counter.setText(at[0] > 0 ? at[0] + " / " + at[1] : "");
-                counter.setVisibility(many && at[0] > 0 ? View.VISIBLE : View.GONE);
+                String place = at[0] > 0 ? at[0] + " / " + at[1] : "";
+                counter.setText(fromDownloads && at[0] > 0 ? activity.getString(R.string.saipen_ref_from_downloads) + "  " + place : place);
+                counter.setVisibility((many || fromDownloads) && at[0] > 0 ? View.VISIBLE : View.GONE);
                 prevArrow.setVisibility(many ? View.VISIBLE : View.INVISIBLE);
                 nextArrow.setVisibility(many ? View.VISIBLE : View.INVISIBLE);
             });
         });
     }
 
-    /** A picture from a content: link, at most KEEP_MAX across, turned the
-     *  way its camera said. */
-    private static Bitmap read(Context c, Uri uri) throws Exception {
-        BitmapFactory.Options o = new BitmapFactory.Options();
-        o.inJustDecodeBounds = true;
-        try (InputStream in = c.getContentResolver().openInputStream(uri)) {
-            BitmapFactory.decodeStream(in, null, o);
-        }
-        if (o.outWidth <= 0 || o.outHeight <= 0) return null;
-        BitmapFactory.Options d = new BitmapFactory.Options();
-        d.inSampleSize = RefLook.sampleSize(o.outWidth, o.outHeight, KEEP_MAX);
-        Bitmap b;
-        try (InputStream in = c.getContentResolver().openInputStream(uri)) {
-            b = BitmapFactory.decodeStream(in, null, d);
-        }
-        if (b == null) return null;
-        int degrees = 0;
-        boolean mirror = false;
-        try (InputStream in = c.getContentResolver().openInputStream(uri)) {
-            int turn = new ExifInterface(in).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL);
-            switch (turn) {
-                case ExifInterface.ORIENTATION_ROTATE_90: degrees = 90; break;
-                case ExifInterface.ORIENTATION_ROTATE_180: degrees = 180; break;
-                case ExifInterface.ORIENTATION_ROTATE_270: degrees = 270; break;
-                case ExifInterface.ORIENTATION_FLIP_HORIZONTAL: mirror = true; break;
-                case ExifInterface.ORIENTATION_TRANSPOSE: degrees = 90; mirror = true; break;
-                case ExifInterface.ORIENTATION_FLIP_VERTICAL: degrees = 180; mirror = true; break;
-                case ExifInterface.ORIENTATION_TRANSVERSE: degrees = 270; mirror = true; break;
-                default: break;
-            }
-        } catch (Exception ignored) {
-            /* not a JPEG: no camera turn */
-        }
-        if (degrees != 0 || mirror) {
-            Matrix m = new Matrix();
-            if (mirror) m.postScale(-1, 1);
-            m.postRotate(degrees);
-            Bitmap t = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
-            if (t != b) b.recycle();
-            b = t;
-        }
-        /* fit inside KEEP_MAX exactly (inSampleSize only halves) */
-        int longSide = Math.max(b.getWidth(), b.getHeight());
-        if (longSide > KEEP_MAX) {
-            float s = KEEP_MAX / (float) longSide;
-            Bitmap t = Bitmap.createScaledBitmap(b, Math.round(b.getWidth() * s), Math.round(b.getHeight() * s), true);
-            if (t != b) b.recycle();
-            b = t;
-        }
-        return b;
-    }
-
+    /** The picture itself, before its look: the pipette's colours are its
+     *  own. Null: none. */
     private static void setSource(Bitmap b, boolean keepZoom) {
         source = b;
-        showLook(keepZoom);
+        if (image != null) image.setOriginal(b);
+        if (b != null) showLook(keepZoom);
+        else if (image != null) image.setBitmap(null, false);
     }
 
     /** The picture with its look, worked out on the worker when it changes pixels. */
@@ -613,7 +767,7 @@ public final class ReferencePanel {
         panel = box;
         paintBorder();
 
-        /* the bar: the title (drag here), flip, tools, × */
+        /* the bar: the title (drag here), +, the pipette, 3D, flip, tools, × */
         LinearLayout bar = new LinearLayout(a);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
@@ -625,6 +779,20 @@ public final class ReferencePanel {
         title.setPadding((int) (4 * dp), 0, 0, 0);
         bar.addView(title, new LinearLayout.LayoutParams(0, barH, 1));
         titleView = title;
+        /* on the bar, so that they are there with the tools folded away too
+         * (the owner, 2026-12-26: adding a picture was "a little tricky") */
+        TextView add = barButton(a, "+", R.string.saipen_ref_add);
+        add.setTextSize(24);
+        add.setTextColor(TEXT);
+        add.setIncludeFontPadding(false);
+        bar.addView(add, new LinearLayout.LayoutParams((int) (44 * dp), barH));
+        TextView pipetteTop = barButton(a, "", R.string.saipen_ref_pipette);
+        final Drawable drop = a.getDrawable(R.drawable.ic_saipen_pipette).mutate();
+        drop.setBounds(0, 0, (int) (20 * dp), (int) (20 * dp));
+        pipetteTop.setCompoundDrawables(null, drop, null, null);
+        pipetteTop.setPadding(0, (barH - (int) (20 * dp)) / 2, 0, 0);
+        bar.addView(pipetteTop, new LinearLayout.LayoutParams((int) (44 * dp), barH));
+        pipetteButton = pipetteTop;
         TextView threeD = barButton(a, a.getString(R.string.saipen_ref_3d), R.string.saipen_ref_3d_long);
         threeD.setTextSize(13);
         threeD.setTypeface(Typeface.DEFAULT_BOLD);
@@ -641,6 +809,8 @@ public final class ReferencePanel {
         bar.addView(close, new LinearLayout.LayoutParams((int) (44 * dp), barH));
         box.addView(bar);
         barView = bar;
+        barButtons.clear();
+        barButtons.addAll(java.util.Arrays.asList(add, pipetteTop, threeD, flipTop, toolsButton, close));
         bar.setBackground(FloatingKeys.rounded(BACK, 8 * dp));
 
         /* see-through, for the picture and the 3D body alike: one line under
@@ -671,6 +841,8 @@ public final class ReferencePanel {
         frame.setClipToOutline(true);
         image = new RefImageView(a);
         image.setHint(a.getString(R.string.saipen_ref_empty));
+        image.setOnTaken(ReferencePanel::takeColor);
+        image.setOnEmptyTap(() -> { if (nothingYet) openFile(); });
         frame.addView(image, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         /* bright enough to be found (owner, 2026-12-17: "no way to resize") */
         TextView grip = text(a, "◢", 22, TEXT);
@@ -690,10 +862,22 @@ public final class ReferencePanel {
         counter.setGravity(Gravity.CENTER);
         counter.setPadding((int) (8 * dp), (int) (2 * dp), (int) (8 * dp), (int) (2 * dp));
         counter.setBackground(FloatingKeys.rounded(Color.argb(0x99, 0x18, 0x18, 0x1B), 9 * dp));
+        addThis = chip(a, dp, R.string.saipen_ref_add_this);
+        addThis.setContentDescription(a.getString(R.string.saipen_ref_add_this_long));
+        lightChip(addThis, true, lit, dp);
+        addThis.setVisibility(View.GONE);
+        addThis.setOnClickListener(v -> addShown());
+        LinearLayout placeRow = new LinearLayout(a);
+        placeRow.setOrientation(LinearLayout.HORIZONTAL);
+        placeRow.setGravity(Gravity.CENTER_VERTICAL);
+        placeRow.addView(counter);
+        LinearLayout.LayoutParams addLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        addLp.setMarginStart((int) (6 * dp));
+        placeRow.addView(addThis, addLp);
         FrameLayout.LayoutParams counterLp = new FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
             Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
         counterLp.bottomMargin = (int) (6 * dp);
-        frame.addView(counter, counterLp);
+        frame.addView(placeRow, counterLp);
         prevArrow.setVisibility(View.INVISIBLE);
         nextArrow.setVisibility(View.INVISIBLE);
         counter.setVisibility(View.GONE);
@@ -707,6 +891,14 @@ public final class ReferencePanel {
         LinearLayout t = new LinearLayout(a);
         t.setOrientation(LinearLayout.VERTICAL);
         tools = t;
+        /* where the pictures come from: one tap changes it */
+        LinearLayout whose = new LinearLayout(a);
+        whose.setOrientation(LinearLayout.HORIZONTAL);
+        TextView mine = chip(a, dp, R.string.saipen_ref_from_mine);
+        TextView fromDl = chip(a, dp, R.string.saipen_ref_from_downloads);
+        whose.addView(mine, chipParams(dp));
+        whose.addView(fromDl, chipParams(dp));
+        t.addView(whose, topMargin(dp, 8));
         LinearLayout sources = new LinearLayout(a);
         sources.setOrientation(LinearLayout.HORIZONTAL);
         TextView paste = chip(a, dp, R.string.saipen_ref_paste);
@@ -715,7 +907,7 @@ public final class ReferencePanel {
         sources.addView(paste, chipParams(dp));
         sources.addView(open, chipParams(dp));
         sources.addView(recent, chipParams(dp));
-        t.addView(sources, topMargin(dp, 8));
+        t.addView(sources, topMargin(dp, 6));
 
         HorizontalScrollView rs = new HorizontalScrollView(a);
         rs.setHorizontalScrollBarEnabled(false);
@@ -834,8 +1026,13 @@ public final class ReferencePanel {
             toolsButton.setText(toolsOpen ? "▴" : "▾");
             toolsButton.setTextColor(toolsOpen ? lit : TEXT_DIM);
             lightChip(recent, recentScroll.getVisibility() == View.VISIBLE, lit, dp);
+            lightChip(mine, !fromDownloads, lit, dp);
+            lightChip(fromDl, fromDownloads, lit, dp);
+            drop.setColorFilter(pipette ? lit : TEXT, PorterDuff.Mode.SRC_IN);
+            pipetteTop.setBackground(pipette ? FloatingKeys.rounded(CHIP_FILL, 8 * dp) : null);
             paintGrips();
-            deleteChip.setVisibility(shownFile != null ? View.VISIBLE : View.GONE);
+            /* nothing in Downloads is ever deleted here */
+            deleteChip.setVisibility(shownFile != null && !fromDownloads ? View.VISIBLE : View.GONE);
         };
         paintControls.run();
 
@@ -879,6 +1076,10 @@ public final class ReferencePanel {
         fit.setOnClickListener(v -> image.fitAgain());
         paste.setOnClickListener(v -> paste());
         open.setOnClickListener(v -> openFile());
+        add.setOnClickListener(v -> openFile());
+        pipetteTop.setOnClickListener(v -> setPipette(!pipette));
+        mine.setOnClickListener(v -> showFrom(false));
+        fromDl.setOnClickListener(v -> showFrom(true));
         recent.setOnClickListener(v -> {
             recentScroll.setVisibility(recentScroll.getVisibility() == View.VISIBLE ? View.GONE : View.VISIBLE);
             fillRecent();
@@ -896,12 +1097,15 @@ public final class ReferencePanel {
         threeD.setOnClickListener(v -> setMode3d(!mode3d));
         bar.setOnTouchListener(dragger(a, box, prefs));
         title.setOnTouchListener(dragger(a, box, prefs));
+        /* and by its buttons: in a narrow window there is no more of the bar */
+        for (View b : barButtons) b.setOnTouchListener(dragger(a, box, prefs));
         grip.setOnTouchListener(resizer(a, box, flp, frame, prefs));
         footGrip.setOnTouchListener(resizer(a, box, flp, frame, prefs));
 
         FrameLayout.LayoutParams lp = new FrameLayout.LayoutParams(w, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.gravity = Gravity.TOP | Gravity.START;
         root.addView(box, lp);
+        fitBar(w);
         box.post(() -> {
             box.setX(prefs.getFloat(PREF_X, DEFAULT_X) * Math.max(0, root.getWidth() - box.getWidth()));
             box.setY(prefs.getFloat(PREF_Y, DEFAULT_Y) * Math.max(0, root.getHeight() - box.getHeight()));
@@ -941,11 +1145,8 @@ public final class ReferencePanel {
             /* the picture is let go meanwhile */
             loadGen++;
             lookGen++;
-            source = null;
-            if (image != null) {
-                image.setBitmap(null, false);
-                image.setVisibility(View.GONE);
-            }
+            setSource(null, false);
+            if (image != null) image.setVisibility(View.GONE);
             if (tools != null) tools.setVisibility(View.GONE);
             heightForMode(a);
             paintGrips();
@@ -960,6 +1161,9 @@ public final class ReferencePanel {
         if (titleView != null) titleView.setText(on ? R.string.saipen_ref_3d_title : R.string.saipen_ref_title);
         if (flipTopView != null) flipTopView.setTextColor((on ? flipped3d : look.flip) ? FloatingKeys.COLORS_LIT[0] : TEXT_DIM);
         if (toolsButtonView != null) toolsButtonView.setVisibility(on ? View.GONE : View.VISIBLE);
+        if (on) setPipette(false);
+        if (pipetteButton != null) pipetteButton.setVisibility(on ? View.GONE : View.VISIBLE);
+        if (panel != null) fitBar(panel.getLayoutParams().width);
         if (button3d != null) button3d.setTextColor(on ? FloatingKeys.COLORS_LIT[0] : TEXT_DIM);
         showPlace();
         panel.post(() -> keepInside(panel));
@@ -1005,7 +1209,7 @@ public final class ReferencePanel {
         if (recentRow == null || recentScroll == null || recentScroll.getVisibility() != View.VISIBLE) return;
         final Activity a = activity;
         final float dp = a.getResources().getDisplayMetrics().density;
-        final RefStore st = store;
+        final RefStore st = from();
         final LinearLayout row = recentRow;
         worker.execute(() -> {
             List<File> all = st.pictures();
@@ -1025,6 +1229,7 @@ public final class ReferencePanel {
                 }
             }
             ui.post(() -> {
+                if (st != from()) return;
                 row.removeAllViews();
                 for (int i = 0; i < files.size(); i++) {
                     final File f = files.get(i);
@@ -1043,7 +1248,7 @@ public final class ReferencePanel {
                     iv.setOnClickListener(v -> {
                         if (!shown) showFile(f);
                     });
-                    iv.setOnLongClickListener(v -> {
+                    if (st.mayRemove()) iv.setOnLongClickListener(v -> {
                         askToRemove(f);
                         return true;
                     });
@@ -1053,6 +1258,34 @@ public final class ReferencePanel {
                 }
             });
         });
+    }
+
+    /** The references, or the tablet's Downloads: the one looked at last, or
+     *  one that is new in Downloads. */
+    private static void showFrom(boolean dl) {
+        if (fromDownloads != dl) {
+            setDownloads(dl);
+            shownFile = null;
+            lookGen++;
+            setSource(null, false);
+            if (image != null) image.setHint(activity.getString(R.string.saipen_ref_loading));
+        }
+        showFile(null);
+    }
+
+    /** The bar's buttons at their usual width, narrower only in a window that
+     *  was made too narrow for them. */
+    private static void fitBar(int windowWidth) {
+        if (activity == null || panel == null || windowWidth <= 0) return;
+        float dp = activity.getResources().getDisplayMetrics().density;
+        int n = 0;
+        for (View b : barButtons) if (b.getVisibility() != View.GONE) n++;
+        int each = RefPick.barButton(windowWidth - panel.getPaddingLeft() - panel.getPaddingRight(), n, (int) (44 * dp));
+        for (View b : barButtons) {
+            if (b.getLayoutParams().width == each) continue;
+            b.getLayoutParams().width = each;
+            b.requestLayout();
+        }
     }
 
     private static void setChosen(boolean c) {
@@ -1278,6 +1511,7 @@ public final class ReferencePanel {
                 final File got = saved;
                 ui.post(() -> {
                     if (got == null || activity == null) return;
+                    setDownloads(false);
                     remember(got);
                     setMode3d(false);
                 });
@@ -1385,6 +1619,7 @@ public final class ReferencePanel {
                     }
                     case MotionEvent.ACTION_UP:
                         if (dragging) savePlace(box, prefs);
+                        else v.performClick();
                         return true;
                     default:
                         return true;
@@ -1397,8 +1632,8 @@ public final class ReferencePanel {
      *  goes and the next older one comes, else the newer, else nothing. */
     private static void askToRemove(final File f) {
         final Activity a = activity;
-        final RefStore st = store;
-        if (a == null || st == null || f == null) return;
+        final RefStore st = from();
+        if (a == null || st == null || f == null || !st.mayRemove()) return;
         final boolean shown = f.equals(shownFile);
         new AlertDialog.Builder(a, SaiLauncherActivity.DIALOG_THEME)
             .setMessage(R.string.saipen_ref_remove_q)
@@ -1413,12 +1648,10 @@ public final class ReferencePanel {
                     if (!shown) { showPlace(); fillRecent(); return; }
                     if (then != null) { showFile(then); return; }
                     remember(null);
+                    nothingYet = true;
                     lookGen++;
-                    source = null;
-                    if (image != null) {
-                        image.setBitmap(null, false);
-                        image.setHint(activity.getString(R.string.saipen_ref_empty));
-                    }
+                    setSource(null, false);
+                    if (image != null) image.setHint(activity.getString(R.string.saipen_ref_empty));
                     showPlace();
                     fillRecent();
                 });
@@ -1474,6 +1707,7 @@ public final class ReferencePanel {
                         ViewGroup.LayoutParams lp = box.getLayoutParams();
                         lp.width = nw;
                         box.setLayoutParams(lp);
+                        fitBar(nw);
                         flp.height = nh + frameExtra;
                         frame.setLayoutParams(flp);
                         return true;

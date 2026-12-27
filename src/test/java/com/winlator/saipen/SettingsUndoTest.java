@@ -80,4 +80,9 @@ public class SettingsUndoTest {
         assertTrue(back.remove.contains(PenPressure.PREF_FLOOR));
         assertTrue(back.remove.contains(PenPressure.PREF_FULL_AT));
     }
+
+    @Test
+    public void coversHowTwoFingersGo() {
+        for (String p : TwoFingerWays.PREFS) assertTrue(p, SettingsUndo.covers(p));
+    }
 }

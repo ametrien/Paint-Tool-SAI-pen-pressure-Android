@@ -19,6 +19,8 @@ public class TwoFingerGestureTest {
         g = new TwoFingerGesture(new TwoFingerGesture.Sink() {
             public void moveCursor(int x, int y) { log.add("cursor " + x + " " + y); }
             public void wheel(int button) { log.add("wheel " + button); }
+            public void finer(int button) { log.add("finer " + button); }
+            public void arrow(int button) { log.add("arrow " + button); }
             public void zoom(int steps) { log.add("zoom " + steps); }
             public void rotateBegin(int x, int y) { log.add("rotbegin " + x + " " + y); }
             public void rotateDrag(int x, int y) { log.add("rotdrag " + x + " " + y); }
@@ -53,6 +55,22 @@ public class TwoFingerGestureTest {
 
     private void end() {
         g.end();
+    }
+
+    private static TwoFingerWays ways(TwoFingerWays.Zoom z, TwoFingerWays.Move m, TwoFingerWays.Turn t) {
+        return new TwoFingerWays(z, TwoFingerWays.Speed.X1, m, TwoFingerWays.Speed.X1, t);
+    }
+
+    private void zoom(TwoFingerWays.Zoom z) {
+        g.setWays(() -> ways(z, TwoFingerWays.Move.STEPS, TwoFingerWays.Turn.FOLLOW));
+    }
+
+    private void move(TwoFingerWays.Move m) {
+        g.setWays(() -> ways(TwoFingerWays.Zoom.NEW, m, TwoFingerWays.Turn.FOLLOW));
+    }
+
+    private void turnWay(TwoFingerWays.Turn t) {
+        g.setWays(() -> ways(TwoFingerWays.Zoom.NEW, TwoFingerWays.Move.STEPS, t));
     }
 
     @Test
@@ -304,11 +322,11 @@ public class TwoFingerGestureTest {
         assertTrue(only("rot").isEmpty());
         assertTrue(!only("wheel").isEmpty());
     }
-    /* ---- the canvas in SAI's hand (Gestures.TWO_FINGER_DRAG_PREF) ---- */
+    /* ---- the canvas in SAI's hand (TwoFingerWays.Move.HAND) ---- */
 
     @Test
     public void withTheSwitchOnTheCanvasIsDraggedAndNotScrolled() {
-        g.setDragPan(() -> true);
+        move(TwoFingerWays.Move.HAND);
         pair(500, 300);
         pair(500, 320);               /* 20 px: not decided, so nothing is pressed */
         assertTrue(log.isEmpty());
@@ -323,7 +341,7 @@ public class TwoFingerGestureTest {
 
     @Test
     public void aPalmLetsTheCanvasGo() {
-        g.setDragPan(() -> true);
+        move(TwoFingerWays.Move.HAND);
         pair(500, 300);
         pair(500, 360);
         g.cancel();
@@ -334,7 +352,7 @@ public class TwoFingerGestureTest {
 
     @Test
     public void theSwitchChangesNoZoomAndNoTurn() {
-        g.setDragPan(() -> true);
+        move(TwoFingerWays.Move.HAND);
         spread(500, 300, 200);
         spread(500, 300, 400);
         end();
@@ -348,7 +366,7 @@ public class TwoFingerGestureTest {
     @Test
     public void theSwitchTurnedInTheMiddleOfAScrollWaitsForTheNext() {
         boolean[] on = {true};
-        g.setDragPan(() -> on[0]);
+        g.setWays(() -> ways(TwoFingerWays.Zoom.NEW, on[0] ? TwoFingerWays.Move.HAND : TwoFingerWays.Move.STEPS, TwoFingerWays.Turn.FOLLOW));
         pair(500, 300);
         pair(500, 360);
         on[0] = false;
@@ -370,6 +388,8 @@ public class TwoFingerGestureTest {
         TwoFingerGesture t = new TwoFingerGesture(new TwoFingerGesture.Sink() {
             public void moveCursor(int x, int y) {}
             public void wheel(int button) {}
+            public void finer(int button) {}
+            public void arrow(int button) {}
             public void zoom(int steps) {}
             public void rotateBegin(int x, int y) {}
             public void rotateDrag(int x, int y) {}
@@ -378,7 +398,7 @@ public class TwoFingerGestureTest {
             public void panDrag(int x, int y) {}
             public void panEnd() { ends[0]++; throw new IllegalStateException("made up"); }
         });
-        t.setDragPan(() -> true);
+        t.setWays(() -> ways(TwoFingerWays.Zoom.NEW, TwoFingerWays.Move.HAND, TwoFingerWays.Turn.FOLLOW));
         t.move(400, 300, 600, 300);
         t.move(400, 360, 600, 360);
         try {
@@ -460,5 +480,146 @@ public class TwoFingerGestureTest {
         pair(500, 400);
         g.cancel();
         assertEquals(java.util.Arrays.asList("begun", "zoom", "ended", "begun", "scroll", "cancelled"), w);
+    }
+
+    /* ---- the other ways (TwoFingerWays) ---- */
+
+    @Test
+    public void zoomWhenTheFingersLiftGoesOnceAndNotForAPalm() {
+        zoom(TwoFingerWays.Zoom.LIFT);
+        for (int d = 200; d <= 400; d += 10) spread(500, 300, d);
+        assertTrue(only("zoom").isEmpty());
+        end();
+        assertEquals(Arrays.asList("cursor 500 300", "zoom 4"), log);
+        log.clear();
+        spread(500, 300, 200);
+        spread(500, 300, 400);
+        g.cancel();
+        assertTrue(log.isEmpty());
+    }
+
+    @Test
+    public void whatIsOffDoesNothingAndDecidesNothing() {
+        zoom(TwoFingerWays.Zoom.OFF);
+        spread(500, 300, 200);
+        spread(500, 300, 400);
+        spread(500, 420, 400);
+        end();
+        assertTrue(only("zoom").isEmpty());
+        assertEquals("they still scroll", 1, only("wheel").size());
+        log.clear();
+        move(TwoFingerWays.Move.OFF);
+        pair(500, 300);
+        pair(500, 600);
+        end();
+        assertTrue(log.isEmpty());
+        turnWay(TwoFingerWays.Turn.OFF);
+        for (int d = 0; d <= 60; d += 3) turn(500, 300, d);
+        end();
+        assertTrue(only("rot").isEmpty());
+        g.setWays(() -> ways(TwoFingerWays.Zoom.OFF, TwoFingerWays.Move.OFF, TwoFingerWays.Turn.OFF));
+        log.clear();
+        spread(500, 300, 200);
+        spread(700, 600, 500);
+        end();
+        assertTrue(log.isEmpty());
+    }
+
+    @Test
+    public void speedsMakeMoreOrLessOfTheSameFingers() {
+        g.setWays(() -> new TwoFingerWays(TwoFingerWays.Zoom.NEW, TwoFingerWays.Speed.X2,
+            TwoFingerWays.Move.STEPS, TwoFingerWays.Speed.X05, TwoFingerWays.Turn.FOLLOW));
+        spread(500, 300, 200);
+        spread(500, 300, 400);
+        end();
+        assertEquals("4.19 steps, twice", 8, zoomTotal());
+        pair(500, 300);
+        pair(500, 505);
+        end();
+        assertEquals("half of two notches", 1, only("wheel").size());
+    }
+
+    @Test
+    public void smallerStepsAndArrowKeysGoAsFarAsNotches() {
+        for (TwoFingerWays.Move m : new TwoFingerWays.Move[] {TwoFingerWays.Move.FINE, TwoFingerWays.Move.KEYS}) {
+            log.clear();
+            move(m);
+            pair(500, 300);
+            for (int y = 310; y <= 1010; y += 10) pair(500, y);   /* 710 px: 7 notches, 12 keys */
+            end();
+            assertEquals(12, only(m == TwoFingerWays.Move.FINE ? "finer 4" : "arrow 4").size());
+            assertTrue(only("wheel").isEmpty());
+        }
+        assertEquals("one key press of our DLL each", 70, TwoFingerGesture.keyMove(TwoFingerGesture.WHEEL_UP)[1]);
+        assertEquals(-70, TwoFingerGesture.keyMove(TwoFingerGesture.WHEEL_LEFT)[0]);
+    }
+
+    @Test
+    public void theHandInHopsMovesSeldomButArrives() {
+        move(TwoFingerWays.Move.HOPS);
+        pair(500, 300);
+        for (int y = 310; y <= 450; y += 10) pair(500, y);
+        end();
+        assertEquals(Arrays.asList("panbegin 500 300", "pandrag 500 360", "pandrag 500 420", "pandrag 500 450", "panend"), log);
+    }
+
+    @Test
+    public void theHandWhenTheFingersLiftMovesOnce() {
+        move(TwoFingerWays.Move.LIFT);
+        pair(500, 300);
+        for (int y = 310; y <= 450; y += 10) pair(500, y);
+        assertEquals(Arrays.asList("panbegin 500 300"), log);
+        end();
+        assertEquals(Arrays.asList("panbegin 500 300", "pandrag 500 450", "panend"), log);
+        log.clear();
+        pair(500, 300);
+        pair(500, 400);
+        g.cancel();
+        assertEquals("a palm moves nothing", Arrays.asList("panbegin 500 300", "panend"), log);
+    }
+
+    /** The angle SAI's rotation was dragged by, in degrees. */
+    private long dragged() {
+        String[] a = only("rotbegin").get(0).split(" ");
+        List<String> drags = only("rotdrag");
+        String[] b = drags.get(drags.size() - 1).split(" ");
+        double d = Math.toDegrees(Math.atan2(Integer.parseInt(b[2]) - 300, Integer.parseInt(b[1]) - 500)
+            - Math.atan2(Integer.parseInt(a[2]) - 300, Integer.parseInt(a[1]) - 500));
+        return Math.round((d + 540) % 360 - 180);
+    }
+
+    @Test
+    public void turningInSteps() {
+        int[][] want = {{15, 45, 3}, {45, 45, 1}, {90, 90, 1}};
+        TwoFingerWays.Turn[] all = {TwoFingerWays.Turn.STEPS_15, TwoFingerWays.Turn.STEPS_45, TwoFingerWays.Turn.STEPS_90};
+        for (int i = 0; i < all.length; i++) {
+            log.clear();
+            turnWay(all[i]);
+            for (int d = 0; d <= want[i][1] - want[i][0] / 5; d++) turn(500, 300, d);
+            end();
+            assertEquals(all[i].id(), want[i][1], dragged(), 1);
+            assertEquals(all[i].id(), want[i][2], only("rotdrag").size());
+            assertEquals("rotend", log.get(log.size() - 1));
+        }
+    }
+
+    @Test
+    public void turningWhenTheFingersLift() {
+        turnWay(TwoFingerWays.Turn.LIFT);
+        for (int d = 0; d <= 45; d += 3) turn(500, 300, d);
+        assertTrue(only("rotdrag").isEmpty());
+        end();
+        assertEquals(45, dragged(), 1);
+        assertEquals(1, only("rotdrag").size());
+    }
+
+    @Test
+    public void onlyAClearTurnTurnsAndFromThereOn() {
+        turnWay(TwoFingerWays.Turn.CLEAR);
+        for (int d = 0; d <= 30; d++) turn(500, 300, d);   /* a 52 px arc */
+        assertTrue(only("rot").isEmpty());
+        for (int d = 31; d <= 60; d++) turn(500, 300, d);
+        end();
+        assertEquals("decided at 35 degrees", 25, dragged(), 2);
     }
 }

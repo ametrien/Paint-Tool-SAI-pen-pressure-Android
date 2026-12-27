@@ -27,7 +27,8 @@ public final class SettingsUndo {
 
     /* PenPressure's PREF_* (no Android types here, so not read from there) */
     static final String PEN_PREFIX = "saipen_pen_";
-    static final String[] PREFIXES = {Gestures.PREF_PREFIX, "saipen_keys_", PEN_PREFIX};
+    /* the old switch for SAI's hand too: choosing another way to move takes it away (TwoFingerWays) */
+    static final String[] PREFIXES = {Gestures.PREF_PREFIX, "saipen_keys_", PEN_PREFIX, Gestures.TWO_FINGER_DRAG_PREF};
     static final String[] NOT = {"saipen_keys_x", "saipen_keys_y", "saipen_keys_exit_x", "saipen_keys_exit_y",
         "saipen_keys_kbd_x", "saipen_keys_kbd_y"};
 

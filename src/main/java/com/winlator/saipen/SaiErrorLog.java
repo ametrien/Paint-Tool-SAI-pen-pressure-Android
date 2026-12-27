@@ -33,7 +33,7 @@ import java.util.regex.Pattern;
  *   #0=0000000140000000+00527000,C:\..\sai2.exe    the loaded modules (first error only)
  *   !Exception(C0000005): Flags=0 ...  what
  *   $rax=...                           the registers, for a crash
- *   @thid=EC,cnt=7:#0+29BD1A,...       where, the innermost first
+ *   @thid=EC,cnt=7:#0+123456,...       where, the innermost first
  *   .
  * SAI writes each error as it happens (125 files on the owner's Mac: last
  * changed within 2 s of their last error), so one that was swiped away left
@@ -163,7 +163,7 @@ public final class SaiErrorLog {
         return PATH.matcher(s).replaceAll("(a path, hidden)");
     }
 
-    /** "@thid=EC,cnt=7:#0+29BD1A,#4+5692B" as "sai2.exe+29BD1A, user32.dll+5692B" */
+    /** "@thid=EC,cnt=7:#0+123456,#4+5692B" as "sai2.exe+123456, user32.dll+5692B" */
     private static String where(String l, Map<String, String> modules) {
         StringBuilder b = new StringBuilder();
         Matcher m = STEP.matcher(l);

@@ -626,11 +626,9 @@
     <string name="saipen_whats_new_title">Pen %1$s の新機能</string>
     <string name="saipen_whats_new_cheat">すべてのジェスチャーなど：この画面の「その他」→「Pen について」。</string>
     <string-array name="saipen_whats_new">
-        <item>SAI の起動がずっと速くなりました。Galaxy Tab S6 Lite で約 24 秒が約 8 秒になりました。アップデート後の最初の起動は少し長くかかります。</item>
-        <item>線がペンにより近く追従するようになりました。以前の描き心地のほうがよければ、「インクを早く表示」をオフにしてください。この画面の「速度」、または SAI の上で4本指で開く設定にあります。</item>
-        <item>2本指でのズームがなめらかになりました。ズーム中に SAI がキャンバスを描き直す回数が増えました。</item>
-        <item>SAI がときどき固まる問題への対策は、SAI を端末のプロセッサで動かすプログラム Box64 に組み込まれました。</item>
-        <item>SAI の起動画面のバーが、お使いの端末での普段の起動時間に合わせて進むようになりました。</item>
+        <item>2本指での拡大縮小・移動・回転が遅いときは、「ジェスチャー」でそれぞれ別の方法と速さを選べるようになりました。効果があれば、どの方法か、どのタブレットかを教えてください。</item>
+        <item>資料の画像から色を取れます。資料ウィンドウのスポイトをタップし、色をタップすると、SAI の色になります。</item>
+        <item>資料の画像を追加しやすくなりました。一度に複数、ダウンロードから、またはほかのアプリの「共有」から追加できます。</item>
     </string-array>
     <!-- スタート画面の12個のボタンとそのページ -->
     <string name="saipen_tile_brushes">ブラシ</string>
@@ -782,4 +780,23 @@
     <string name="saipen_faster_ink_note">インクがペンにより近くついてきます。フロントバッファのときに最も効果があります。Pen 0.7.4 以前の描き心地が好みの場合はオフにしてください。次のストロークから有効です。</string>
     <string name="saipen_points_switch">ペンの点をすべてすぐに SAI へ送る</string>
     <string name="saipen_points_note">ペンは画面が 1 回更新される間に複数の点を測ります。オン：測った点を 1 つずつすぐに SAI へ送るので、線がペンにより近くなります。オフ：画面の更新ごとに 1 回まとめて送ります。負荷が軽くなるので、描画がカクつくときに試してください。次のストロークから有効です。</string>
+
+    <!-- The reference window: adding pictures, Downloads, the pipette (ReferencePanel, AddReferenceActivity) -->
+    <string name="saipen_ref_add">画像を追加</string>
+    <string name="saipen_ref_adding">追加中… %1$d / %2$d</string>
+    <string name="saipen_ref_some_unread">%2$d 枚のうち %1$d 枚を開けませんでした。</string>
+    <string name="saipen_ref_from_mine">資料</string>
+    <string name="saipen_ref_from_downloads">ダウンロード</string>
+    <string name="saipen_ref_no_downloads">ダウンロードに画像はまだありません。</string>
+    <string name="saipen_ref_add_this">追加</string>
+    <string name="saipen_ref_add_this_long">この画像を資料に追加</string>
+    <string name="saipen_ref_added">資料に追加しました。</string>
+    <string name="saipen_ref_pipette">色を取る</string>
+    <string name="saipen_ref_pipette_how">画像の色をタップすると、SAI の色になります。終わったらスポイトをもう一度タップします。</string>
+    <string name="saipen_color_no_wheel">SAI のカラーサークルが画面にありません。SAI の色の部分を上にスクロールするか、その上にある最初のボタンで表示してから、もう一度色を取ってください。</string>
+    <string name="saipen_color_busy">SAI の色の前に別のウィンドウがあります。閉じてから、もう一度色を取ってください。</string>
+    <string name="saipen_color_not_taken">SAI に色を渡せませんでした。もう一度お試しください。</string>
+    <string name="saipen_share_label">Pen: 資料</string>
+    <string name="saipen_share_later">資料に追加しました。SAI を開くと画像が出ます。</string>
+    <string name="saipen_share_first">先に Pen を一度開いてから、もう一度画像を共有してください。</string>
 </resources>

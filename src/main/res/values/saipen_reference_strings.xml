@@ -6,7 +6,7 @@
     <string name="saipen_keys_add_reference">+ Ref: a reference picture window (shows or hides it)</string>
     <string name="saipen_action_reference">Show or hide the reference picture</string>
     <string name="saipen_ref_title">Reference</string>
-    <string name="saipen_ref_empty">Copy a picture and tap Paste (or Ctrl+V), drop one here from another app, or tap Open. Pictures in F:\\References (SAI Drawings/References) show here too.</string>
+    <string name="saipen_ref_empty">Tap here or + to add pictures from Downloads, the Gallery or any folder. You can also copy a picture and tap Paste, or drop one here. Pictures in F:\\References (SAI Drawings/References) show here too.</string>
     <string name="saipen_ref_loading">Opening the picture…</string>
     <string name="saipen_ref_paste">Paste</string>
     <string name="saipen_ref_open">Open…</string>

@@ -626,11 +626,9 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>SAI 启动快得多：在 Galaxy Tab S6 Lite 上从约 24 秒缩短到约 8 秒。更新后的第一次启动会稍慢一些。</item>
-        <item>线条更紧跟笔尖。如果您更喜欢以前的手感，请关闭“更快显示笔迹”：在此界面的“速度”中，或在 SAI 上用四指打开的设置中。</item>
-        <item>双指缩放更流畅：缩放时 SAI 会更频繁地重绘画布。</item>
-        <item>针对 SAI 偶尔卡死的修复现在内置于 Box64，也就是让 SAI 在您设备的处理器上运行的程序。</item>
-        <item>SAI 启动画面上的进度条现在会按照 SAI 在您设备上通常的启动时间前进。</item>
+        <item>双指缩放、移动或旋转很慢？现在可以在“手势”中为每一项选择其他方式和速度。如果某种方式有帮助，请告诉我是哪一种，以及您用的是哪款平板。</item>
+        <item>从参考图取色：点一下参考图窗口里的吸管，再点颜色，SAI 就会用上它。</item>
+        <item>添加参考图更方便：一次多张、从“下载”中选取，或在其他应用中通过“分享”添加。</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">笔刷</string>
@@ -782,4 +780,23 @@
     <string name="saipen_faster_ink_note">笔迹更紧跟笔尖，使用前缓冲时最明显。如果您更喜欢 Pen 0.7.4 及更早版本的绘画手感，请关闭此项。从下一笔开始生效。</string>
     <string name="saipen_points_switch">立即将每个笔点发送给 SAI</string>
     <string name="saipen_points_note">屏幕每刷新一次，笔会测量多个点。开启：每测到一个点就立即发送给 SAI，线条更贴近笔尖。关闭：每次刷新时一起发送，负担更小；如果绘画时卡顿，可以试试关闭。从下一笔开始生效。</string>
+
+    <!-- The reference window: adding pictures, Downloads, the pipette (ReferencePanel, AddReferenceActivity) -->
+    <string name="saipen_ref_add">添加图片</string>
+    <string name="saipen_ref_adding">正在添加 %1$d / %2$d…</string>
+    <string name="saipen_ref_some_unread">%2$d 张图片中有 %1$d 张无法打开。</string>
+    <string name="saipen_ref_from_mine">参考图</string>
+    <string name="saipen_ref_from_downloads">下载</string>
+    <string name="saipen_ref_no_downloads">“下载”里还没有图片。</string>
+    <string name="saipen_ref_add_this">添加</string>
+    <string name="saipen_ref_add_this_long">把这张图片添加到参考图</string>
+    <string name="saipen_ref_added">已添加到参考图。</string>
+    <string name="saipen_ref_pipette">取色</string>
+    <string name="saipen_ref_pipette_how">点一下图片里的颜色，SAI 就会用上它。用完后再点一次吸管。</string>
+    <string name="saipen_color_no_wheel">屏幕上没有 SAI 的色环。请把 SAI 的颜色部分向上滚动，或用它上方的第一个按钮打开色环，然后再取一次颜色。</string>
+    <string name="saipen_color_busy">SAI 的颜色被另一个窗口挡住了。请先关闭它，然后再取一次颜色。</string>
+    <string name="saipen_color_not_taken">SAI 没有收到颜色。请再试一次。</string>
+    <string name="saipen_share_label">Pen：参考图</string>
+    <string name="saipen_share_later">已添加到参考图。打开 SAI 时会显示这张图片。</string>
+    <string name="saipen_share_first">请先打开一次 Pen，然后再分享图片。</string>
 </resources>

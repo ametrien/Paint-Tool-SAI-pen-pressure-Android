@@ -16,7 +16,7 @@ public class ZoomSignalTest {
     @After
     public void noPageLeft() {
         FasterInk.page = null;
-        ZoomSignal.pinch();
+        ZoomSignal.pinch(TwoFingerWays.Zoom.NEW);
     }
 
     @Test
@@ -33,7 +33,7 @@ public class ZoomSignalTest {
         b.putInt(InkPage.AT_STATE, InkPage.STATE_READY);
         b.putInt(InkPage.AT_ZOOMED, 5);
         b.putInt(InkPage.AT_VIEWS, 6);
-        ZoomSignal.pinch();
+        ZoomSignal.pinch(TwoFingerWays.Zoom.NEW);
         assertEquals(InkPage.ZOOM, b.getInt(InkPage.AT_WANT));
         assertEquals(5, ZoomSignal.zoomed());
         assertEquals(6, ZoomSignal.canvases());
@@ -44,7 +44,7 @@ public class ZoomSignalTest {
     public void aDllThatCannotSeeSaisPicturesStillSendsOneMessage() {
         FasterInk.page = new InkPage(b);
         b.putInt(InkPage.AT_STATE, InkPage.STATE_NO_HOOK);
-        ZoomSignal.pinch();
+        ZoomSignal.pinch(TwoFingerWays.Zoom.NEW);
         assertEquals(InkPage.ZOOM, b.getInt(InkPage.AT_WANT));
         assertEquals("ZoomPacer goes by quiet then", ZoomPacer.UNKNOWN, ZoomSignal.zoomed());
         assertEquals(ZoomPacer.UNKNOWN, ZoomSignal.canvases());
@@ -54,10 +54,28 @@ public class ZoomSignalTest {
     @Test
     public void withoutThePageItIsAsItWas() {
         FasterInk.page = null;
-        ZoomSignal.pinch();
+        ZoomSignal.pinch(TwoFingerWays.Zoom.NEW);
         assertEquals(ZoomPacer.UNKNOWN, ZoomSignal.zoomed());
         assertEquals(ZoomPacer.UNKNOWN, ZoomSignal.canvases());
         assertTrue(ZoomSignal.words(), ZoomSignal.words().startsWith("old way"));
         assertFalse(ZoomSignal.words(true, false).equals(ZoomSignal.words(true, true)));
+    }
+
+    @Test
+    public void theChosenWaysAskTheDllForWhatTheyNeed() {
+        FasterInk.page = new InkPage(b);
+        b.putInt(InkPage.AT_STATE, InkPage.STATE_READY);
+        b.putInt(InkPage.AT_ZOOMED, 5);
+        b.putInt(InkPage.AT_VIEWS, 6);
+        for (TwoFingerWays.Zoom z : TwoFingerWays.Zoom.values()) {
+            if (z == TwoFingerWays.Zoom.OFF) continue;   /* never gets here */
+            ZoomSignal.pinch(z);
+            boolean counted = z == TwoFingerWays.Zoom.NEW || z == TwoFingerWays.Zoom.LIFT;
+            boolean single = z == TwoFingerWays.Zoom.OLD || z == TwoFingerWays.Zoom.WHEEL;
+            assertEquals(z.id(), single ? 0 : InkPage.ZOOM, b.getInt(InkPage.AT_WANT) & InkPage.ZOOM);
+            assertEquals(z.id(), counted ? 5 : ZoomPacer.UNKNOWN, ZoomSignal.zoomed());
+            assertEquals(z.id(), z == TwoFingerWays.Zoom.WHEEL ? ZoomPacer.UNKNOWN : 6, ZoomSignal.canvases());
+            assertEquals(z.id(), z != TwoFingerWays.Zoom.NEW, ZoomSignal.words().startsWith("chosen"));
+        }
     }
 }

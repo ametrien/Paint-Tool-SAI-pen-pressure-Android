@@ -61,32 +61,16 @@ public final class GesturesSettings {
                 body.addView(row(a, dp, textColor, prefs, dialogTheme, in, again));
             }
             body.addView(note(a, a.getString(R.string.saipen_gestures_edge_note)));
-            /* its note is long: behind an (i), like the pen's (the owner, 2026-12-22) */
-            LinearLayout drag = new LinearLayout(a);
-            drag.setOrientation(LinearLayout.HORIZONTAL);
-            drag.setGravity(Gravity.CENTER_VERTICAL);
-            drag.addView(toggle(a, dp, textColor, prefs, Gestures.TWO_FINGER_DRAG_PREF, R.string.saipen_gestures_two_drag),
-                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            LinearLayout.LayoutParams dragInfo = new LinearLayout.LayoutParams((int) (36 * dp), (int) (36 * dp));
-            dragInfo.setMarginStart((int) (8 * dp));
-            drag.addView(infoButton(a, dp, dialogTheme, R.string.saipen_gestures_two_drag,
-                () -> a.getString(R.string.saipen_gestures_two_drag_note)), dragInfo);
-            body.addView(drag);
             addReset(a, dp, body, prefs, Gestures.fingerInputs(), again);
+            addTwoFingers(a, dp, textColor, body, prefs, dialogTheme, again);
             /* the heading with an (i): the notes about the button in the air
                and a Bluetooth S Pen's Air actions live behind it, not under the rows */
-            LinearLayout penHead = new LinearLayout(a);
-            penHead.setOrientation(LinearLayout.HORIZONTAL);
-            penHead.setGravity(Gravity.BOTTOM);
-            penHead.addView(heading(a, textColor, R.string.saipen_gestures_pen),
-                new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            penHead.addView(infoButton(a, dp, dialogTheme, R.string.saipen_gestures_pen, () -> {
+            penBody.addView(headingWithInfo(a, dp, textColor, dialogTheme, R.string.saipen_gestures_pen, () -> {
                 String text = a.getString(R.string.saipen_gestures_air_note);
                 if ("samsung".equalsIgnoreCase(android.os.Build.MANUFACTURER))
                     text += "\n\n" + a.getString(R.string.saipen_gestures_bluetooth_note);
                 return text;
-            }), new LinearLayout.LayoutParams((int) (36 * dp), (int) (36 * dp)));
-            penBody.addView(penHead);
+            }));
             /* a Bluetooth S Pen's button away from the screen (Samsung's Air
              * actions, AirActionKeys): explained behind the (i) above */
             for (Gestures.Input in : Gestures.penInputs()) {
@@ -189,6 +173,120 @@ public final class GesturesSettings {
         addReset(a, dp, body, prefs, inputs, changed);
     }
 
+    /**
+     * How two fingers zoom, move and rotate the canvas (TwoFingerWays): other ways to
+     * try where one is slow or does nothing, as many as there are (the owner,
+     * 2026-12-27). SAI's hand was a switch here from 0.7.3 to 0.7.5.
+     */
+    private static void addTwoFingers(Activity a, float dp, int textColor, LinearLayout body, SharedPreferences prefs,
+                                      int dialogTheme, Runnable changed) {
+        body.addView(headingWithInfo(a, dp, textColor, dialogTheme, R.string.saipen_two_title,
+            () -> a.getString(R.string.saipen_two_note)));
+        TwoFingerWays now = TwoFingerWays.read(prefs.getAll()), standard = TwoFingerWays.STANDARD;
+        body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_zoom, TwoFingerWays.PREF_ZOOM,
+            TwoFingerWays.Zoom.values(), now.zoom, standard.zoom, w -> a.getString(zoomText(w)), changed));
+        body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_zoom_speed, TwoFingerWays.PREF_ZOOM_SPEED,
+            TwoFingerWays.Speed.values(), now.zoomSpeed, standard.zoomSpeed, w -> speedText(a, w), changed));
+        body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_move, TwoFingerWays.PREF_MOVE,
+            TwoFingerWays.Move.values(), now.move, standard.move, w -> a.getString(moveText(w)), changed));
+        body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_move_speed, TwoFingerWays.PREF_MOVE_SPEED,
+            TwoFingerWays.Speed.values(), now.moveSpeed, standard.moveSpeed, w -> speedText(a, w), changed));
+        body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_turn, TwoFingerWays.PREF_TURN,
+            TwoFingerWays.Turn.values(), now.turn, standard.turn, w -> turnText(a, w), changed));
+        if (now.isStandard()) return;
+        TextView reset = link(a, dp, a.getString(R.string.saipen_gestures_reset));
+        reset.setOnClickListener(v -> {
+            SharedPreferences.Editor e = prefs.edit();
+            for (String p : TwoFingerWays.PREFS) e.remove(p);
+            e.apply();
+            changed.run();
+        });
+        body.addView(reset);
+    }
+
+    /** One of them: its name and what is chosen; a tap offers all its ways. A way's text is
+     *  its name and, on a second line, what it is for: that one only in the list. */
+    private static <W extends TwoFingerWays.Way> LinearLayout wayRow(Activity a, float dp, int textColor, SharedPreferences prefs,
+                                                                     int dialogTheme, int title, String pref, W[] ways, W now,
+                                                                     W standard, java.util.function.Function<W, String> text,
+                                                                     Runnable changed) {
+        CharSequence[] labels = new CharSequence[ways.length];
+        int at = 0;
+        for (int i = 0; i < ways.length; i++) {
+            labels[i] = smallerSecondLine(text.apply(ways[i]));
+            if (ways[i] == now) at = i;
+        }
+        final int checked = at;
+        LinearLayout row = textRow(a, dp, textColor, a.getString(title), text.apply(now).split("\n", 2)[0]);
+        row.setOnClickListener(v -> new AlertDialog.Builder(a, dialogTheme)
+            .setTitle(title)
+            .setSingleChoiceItems(labels, checked, (d, which) -> {
+                d.dismiss();
+                SharedPreferences.Editor e = prefs.edit();
+                if (ways[which] == standard) e.remove(pref);
+                else e.putString(pref, ways[which].id());
+                /* the old switch gives way to what is chosen here */
+                if (TwoFingerWays.PREF_MOVE.equals(pref)) e.remove(Gestures.TWO_FINGER_DRAG_PREF);
+                e.apply();
+                changed.run();
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show());
+        return row;
+    }
+
+    private static CharSequence smallerSecondLine(String text) {
+        int end = text.indexOf('\n');
+        if (end < 0) return text;
+        android.text.SpannableString s = new android.text.SpannableString(text);
+        s.setSpan(new android.text.style.RelativeSizeSpan(0.8f), end + 1, text.length(),
+            android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return s;
+    }
+
+    private static int zoomText(TwoFingerWays.Zoom way) {
+        switch (way) {
+            case MIXED: return R.string.saipen_two_zoom_mixed;
+            case OLD: return R.string.saipen_two_zoom_old;
+            case AT_ONCE: return R.string.saipen_two_zoom_at_once;
+            case STEADY: return R.string.saipen_two_zoom_steady;
+            case WHEEL: return R.string.saipen_two_zoom_wheel;
+            case LIFT: return R.string.saipen_two_zoom_lift;
+            case OFF: return R.string.saipen_two_off;
+            case NEW:
+            default: return R.string.saipen_two_zoom_new;
+        }
+    }
+
+    private static int moveText(TwoFingerWays.Move way) {
+        switch (way) {
+            case FINE: return R.string.saipen_two_move_fine;
+            case KEYS: return R.string.saipen_two_move_keys;
+            case HAND: return R.string.saipen_two_move_hand;
+            case HOPS: return R.string.saipen_two_move_hops;
+            case LIFT: return R.string.saipen_two_move_lift;
+            case OFF: return R.string.saipen_two_off;
+            case STEPS:
+            default: return R.string.saipen_two_move_steps;
+        }
+    }
+
+    private static String turnText(Activity a, TwoFingerWays.Turn way) {
+        if (way.degrees > 0) return a.getString(R.string.saipen_two_turn_steps, way.degrees);
+        switch (way) {
+            case CLEAR: return a.getString(R.string.saipen_two_turn_clear);
+            case LIFT: return a.getString(R.string.saipen_two_turn_lift);
+            case OFF: return a.getString(R.string.saipen_two_off);
+            case FOLLOW:
+            default: return a.getString(R.string.saipen_two_turn_follow);
+        }
+    }
+
+    private static String speedText(Activity a, TwoFingerWays.Speed speed) {
+        String x = speed.id() + "\u00d7";
+        return speed == TwoFingerWays.Speed.X1 ? a.getString(R.string.saipen_two_speed_standard, x) : x;
+    }
+
     /* under the wheel's rows, as it belongs to SAI's "reverse the wheel's
        zoom" option, which SAI applies to the pinch too (the owner: not
        among the finger gestures) */
@@ -286,27 +384,7 @@ public final class GesturesSettings {
     private static LinearLayout row(Activity a, float dp, int textColor, SharedPreferences prefs, int dialogTheme,
                                     Gestures.Input in, Runnable changed) {
         Gestures.Action now = Gestures.actions(prefs.getAll())[in.ordinal()];
-        LinearLayout row = new LinearLayout(a);
-        row.setOrientation(LinearLayout.VERTICAL);
-        row.setMinimumHeight((int) (48 * dp));
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, (int) (4 * dp), 0, (int) (4 * dp));
-        TextView name = new TextView(a);
-        name.setText(inputName(in));
-        name.setTextColor(textColor);
-        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
-        row.addView(name);
-        TextView value = new TextView(a);
-        value.setText(label(a, in, now));
-        value.setTextColor(FloatingKeys.COLORS_LIT[0]);
-        value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        row.addView(value);
-        row.setClickable(true);
-        row.setFocusable(true);
-        TypedValue ripple = new TypedValue();
-        if (a.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)) {
-            row.setBackgroundResource(ripple.resourceId);
-        }
+        LinearLayout row = textRow(a, dp, textColor, a.getString(inputName(in)), label(a, in, now));
         row.setOnClickListener(v -> pick(a, prefs, dialogTheme, in, changed));
         int icon = penIcon(in);
         if (icon == 0) return row;
@@ -328,10 +406,37 @@ public final class GesturesSettings {
         line.addView(row, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         line.setClickable(true);
         line.setFocusable(true);
+        TypedValue ripple = new TypedValue();
         if (a.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true))
             line.setBackgroundResource(ripple.resourceId);
         line.setOnClickListener(v -> pick(a, prefs, dialogTheme, in, changed));
         return line;
+    }
+
+    /** A row to tap: a name, and what it is set to in the accent colour. */
+    private static LinearLayout textRow(Activity a, float dp, int textColor, String nameText, String valueText) {
+        LinearLayout row = new LinearLayout(a);
+        row.setOrientation(LinearLayout.VERTICAL);
+        row.setMinimumHeight((int) (48 * dp));
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, (int) (4 * dp), 0, (int) (4 * dp));
+        TextView name = new TextView(a);
+        name.setText(nameText);
+        name.setTextColor(textColor);
+        name.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15);
+        row.addView(name);
+        TextView value = new TextView(a);
+        value.setText(valueText);
+        value.setTextColor(FloatingKeys.COLORS_LIT[0]);
+        value.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        row.addView(value);
+        row.setClickable(true);
+        row.setFocusable(true);
+        TypedValue ripple = new TypedValue();
+        if (a.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)) {
+            row.setBackgroundResource(ripple.resourceId);
+        }
+        return row;
     }
 
     private static int penIcon(Gestures.Input in) {
@@ -482,6 +587,19 @@ public final class GesturesSettings {
         float dp = a.getResources().getDisplayMetrics().density;
         t.setPadding(0, (int) (14 * dp), 0, (int) (2 * dp));
         return t;
+    }
+
+    /** A part's heading with an (i) that opens `text`. */
+    private static LinearLayout headingWithInfo(Activity a, float dp, int textColor, int dialogTheme, int title,
+                                                java.util.function.Supplier<String> text) {
+        LinearLayout head = new LinearLayout(a);
+        head.setOrientation(LinearLayout.HORIZONTAL);
+        head.setGravity(Gravity.BOTTOM);
+        head.addView(heading(a, textColor, title),
+            new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        head.addView(infoButton(a, dp, dialogTheme, title, text),
+            new LinearLayout.LayoutParams((int) (36 * dp), (int) (36 * dp)));
+        return head;
     }
 
     private static TextView note(Activity a, String text) {

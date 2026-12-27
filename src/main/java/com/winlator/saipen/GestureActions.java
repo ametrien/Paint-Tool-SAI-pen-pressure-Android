@@ -48,13 +48,13 @@ public final class GestureActions {
         return Gestures.pinchSteps(steps, g != null && g.pinchReverse);
     }
 
-    /* two fingers move the canvas with SAI's hand (Gestures.TWO_FINGER_DRAG_PREF) */
-    private volatile boolean twoFingerDrag;
+    /* how two fingers zoom, move and turn the canvas */
+    private volatile TwoFingerWays twoFingers;
 
-    /** For TwoFingerGesture.setDragPan (TouchpadView). */
-    public static boolean twoFingerDrag() {
+    /** For TwoFingerGesture.setWays (TouchpadView). */
+    public static TwoFingerWays twoFingers() {
         GestureActions g = current;
-        return g != null && g.twoFingerDrag;
+        return g == null ? TwoFingerWays.STANDARD : g.twoFingers;
     }
 
     /** keyboard: shows the tablet's keyboard; menu: opens Winlator's menu. */
@@ -62,7 +62,7 @@ public final class GestureActions {
         this.xServer = xServer;
         this.actions = Gestures.actions(prefs.getAll());
         this.pinchReverse = prefs.getBoolean(Gestures.PINCH_REVERSE_PREF, false);
-        this.twoFingerDrag = prefs.getBoolean(Gestures.TWO_FINGER_DRAG_PREF, false);
+        this.twoFingers = TwoFingerWays.read(prefs.getAll());
         this.keyboard = keyboard;
         this.menu = menu;
         /* changed over SAI (GesturesOverlay): in use at once, no restart */
@@ -71,12 +71,12 @@ public final class GestureActions {
                 pinchReverse = p.getBoolean(key, false);
                 return;
             }
-            if (Gestures.TWO_FINGER_DRAG_PREF.equals(key)) {
-                twoFingerDrag = p.getBoolean(key, false);
+            if (key != null && TwoFingerWays.PREFS.contains(key)) {
+                twoFingers = TwoFingerWays.read(p.getAll());
                 return;
             }
             if (key != null && !key.startsWith(Gestures.PREF_PREFIX)) return;
-            twoFingerDrag = p.getBoolean(Gestures.TWO_FINGER_DRAG_PREF, false);
+            twoFingers = TwoFingerWays.read(p.getAll());
             pinchReverse = p.getBoolean(Gestures.PINCH_REVERSE_PREF, false);
             actions = Gestures.actions(p.getAll());
             if (onChanged != null) onChanged.run();

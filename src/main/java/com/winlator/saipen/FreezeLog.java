@@ -13,6 +13,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
+import java.util.regex.Pattern;
 
 /**
  * What went on inside SAI each time it stopped answering (StuckSai), for
@@ -191,9 +192,13 @@ final class FreezeLog {
         }
     }
 
+    /** Pen up to 0.7.5 also noted the place in a program. Nobody needs it, so it is neither shown nor kept. */
+    private static final Pattern PLACE_IN_A_PROGRAM = Pattern.compile("(?i)(\\.exe)\\+0x[0-9a-f]+");
+
     /** Every freeze noted, newest first: a headline, then indented lines. */
     static List<String> entries(File filesDir) {
-        return CrashLog.split(CrashLog.readText(new File(filesDir, FILE)));
+        String text = CrashLog.readText(new File(filesDir, FILE));
+        return CrashLog.split(text == null ? null : PLACE_IN_A_PROGRAM.matcher(text).replaceAll("$1"));
     }
 
     static final int WHERE_LINES = 10, WHERE_LINE = 1000;

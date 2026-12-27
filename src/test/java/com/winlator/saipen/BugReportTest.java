@@ -37,8 +37,8 @@ public class BugReportTest {
             "Pen's and Wine's other programs: 17% of a core together (sai.penpress 14%, wineserver 3%)",
             "memory: SAI 812 MB and 120 MB swapped out, 640 MB free on the device; clocks: cpu0+ 1804 MHz, cpu6+ 2304 MHz",
             "pen: tablet open, 1200 packets posted, SAI took 1180; timelapse: last picture 95 s ago, one half written, 3 waiting for Pen",
-            "in its code: it was at sai2.exe+0x2f41a0 (14 of 20 looks), sai2.exe+0x2f41c8 (5), wintab32.dll+0x1c20 (1)",
-            "in its code: called from sai2.exe+0x14c1, USER32.dll+0x45cd2, kernel32.dll+0x27cb9, ntdll.dll+0x58813"})
+            "in its code: it was at sai2.exe (14 of 20 looks), ntdll.dll+0x58813 (5), wintab32.dll+0x1c20 (1)",
+            "in its code: called from USER32.dll+0x45cd2, kernel32.dll+0x27cb9, ntdll.dll+0x58813"})
             assertEquals(l, BugReport.safe(l));
     }
 

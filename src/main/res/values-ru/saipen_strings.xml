@@ -572,11 +572,9 @@
     <string name="saipen_whats_new_title">Что нового в Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Все жесты и многое другое: «Ещё», «О Pen» на этом экране.</string>
     <string-array name="saipen_whats_new">
-        <item>SAI запускается намного быстрее: на Galaxy Tab S6 Lite примерно за 8 секунд вместо 24. Первый запуск после обновления чуть дольше.</item>
-        <item>Линия ближе следует за пером. Если вам больше нравилось, как рисовалось раньше, выключите «Быструю краску»: в разделе «Скорость» на этом экране или в настройках, которые открываются четырьмя пальцами поверх SAI.</item>
-        <item>Масштаб двумя пальцами плавнее: пока вы сводите или разводите пальцы, SAI чаще перерисовывает холст.</item>
-        <item>Защита от редких зависаний SAI теперь встроена в Box64: это программа, благодаря которой SAI работает на процессоре вашего устройства.</item>
-        <item>Полоска на экране запуска SAI теперь идёт по тому, сколько SAI обычно запускается на вашем устройстве.</item>
+        <item>Масштаб, сдвиг или поворот двумя пальцами тормозит? В разделе «Жесты» теперь можно выбрать для каждого другой способ и скорость. Если какой-то помог, напишите мне, какой и какой у вас планшет.</item>
+        <item>Цвет прямо с референса: нажмите на пипетку в окне референсов, потом на цвет, и он появится в SAI.</item>
+        <item>Добавлять референсы проще: сразу несколько картинок, из «Загрузок» или через «Поделиться» в другом приложении.</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">Кисти</string>
@@ -883,4 +881,23 @@
     <string name="saipen_faster_ink_note">Краска ближе следует за пером, сильнее всего это заметно с передним буфером. Если вам больше нравилось, как рисовалось в Pen 0.7.4 и раньше, выключите. Действует со следующего штриха.</string>
     <string name="saipen_points_switch">Отправлять в SAI каждую точку пера сразу</string>
     <string name="saipen_points_note">За одно обновление экрана перо измеряет несколько точек. Включено: каждая точка уходит в SAI сразу, и линия держится ближе к перу. Выключено: точки уходят вместе, раз за обновление экрана. Так меньше нагрузка: попробуйте, если рисование подтормаживает. Действует со следующего штриха.</string>
+
+    <!-- The reference window: adding pictures, Downloads, the pipette (ReferencePanel, AddReferenceActivity) -->
+    <string name="saipen_ref_add">Добавить картинки</string>
+    <string name="saipen_ref_adding">Добавляю %1$d из %2$d…</string>
+    <string name="saipen_ref_some_unread">Не удалось открыть картинок: %1$d из %2$d.</string>
+    <string name="saipen_ref_from_mine">Референсы</string>
+    <string name="saipen_ref_from_downloads">Загрузки</string>
+    <string name="saipen_ref_no_downloads">В Загрузках пока нет картинок.</string>
+    <string name="saipen_ref_add_this">Добавить</string>
+    <string name="saipen_ref_add_this_long">Добавить эту картинку к референсам</string>
+    <string name="saipen_ref_added">Добавлено к референсам.</string>
+    <string name="saipen_ref_pipette">Взять цвет</string>
+    <string name="saipen_ref_pipette_how">Нажмите на цвет в картинке, и он появится в SAI. Закончили? Нажмите на пипетку ещё раз.</string>
+    <string name="saipen_color_no_wheel">На экране нет цветового круга SAI. Прокрутите цвета SAI вверх или включите круг первой кнопкой над ними. Потом возьмите цвет ещё раз.</string>
+    <string name="saipen_color_busy">Цвета SAI закрыты другим окном. Закройте его и возьмите цвет ещё раз.</string>
+    <string name="saipen_color_not_taken">SAI не принял цвет. Попробуйте ещё раз.</string>
+    <string name="saipen_share_label">Pen: референс</string>
+    <string name="saipen_share_later">Добавлено к референсам. Картинка откроется вместе с SAI.</string>
+    <string name="saipen_share_first">Сначала один раз откройте Pen, потом отправьте картинку снова.</string>
 </resources>

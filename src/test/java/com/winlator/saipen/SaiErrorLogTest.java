@@ -37,22 +37,22 @@ public class SaiErrorLogTest {
 
     @Test
     public void saysWhatWhenAndWhere() {
-        String t = HEAD + error("21:18:58", MODULES, "SysError(0x00000002): File not found.", "#0+29BD1A,#4+5692B,#9+1");
+        String t = HEAD + error("21:18:58", MODULES, "SysError(0x00000002): File not found.", "#0+123456,#4+5692B,#9+1");
         List<String> l = SaiErrorLog.lines(t, "20261216205542", at(21, 18, 59), UTC);
         assertEquals("SAI started 2026-12-16 20:55:42, Alpha.2026.12.01, 506MB free then", l.get(0));
-        assertEquals("21:18:58 SysError(0x00000002): File not found. at sai2.exe+29BD1A, USER32.dll+5692B, #9+1", l.get(1));
+        assertEquals("21:18:58 SysError(0x00000002): File not found. at sai2.exe+123456, USER32.dll+5692B, #9+1", l.get(1));
         assertEquals(2, l.size());
     }
 
     @Test
     public void theSameErrorAgainIsOneLine() {
-        String t = HEAD + error("21:18:59", MODULES, "Exception(C0000005): Addr=1402A3104", "#0+2A3104")
-            + error("21:18:59", "", "Exception(C0000005): Addr=1402A3104", "#0+2A3104")
-            + error("21:20:01", "", "Exception(C0000005): Addr=1402A3104", "#0+77")
+        String t = HEAD + error("21:18:59", MODULES, "Exception(C0000005): Addr=140234567", "#0+234567")
+            + error("21:18:59", "", "Exception(C0000005): Addr=140234567", "#0+234567")
+            + error("21:20:01", "", "Exception(C0000005): Addr=140234567", "#0+77")
             + error("21:22:57", "", "AppError: The memory block is already freed.", "#0+5");
         List<String> l = SaiErrorLog.lines(t, "20261216205542", at(21, 22, 57), UTC);
         assertEquals(3, l.size());
-        assertEquals("21:18:59 (3 times, last 21:20:01) Exception(C0000005): Addr=1402A3104 at sai2.exe+2A3104", l.get(1));
+        assertEquals("21:18:59 (3 times, last 21:20:01) Exception(C0000005): Addr=140234567 at sai2.exe+234567", l.get(1));
         assertEquals("21:22:57 AppError: The memory block is already freed. at sai2.exe+5", l.get(2));
     }
 

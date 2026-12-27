@@ -35,7 +35,8 @@
  * How it gets there: winhandler.exe sets a Windows hook (WH_CBT) and starts SAI.
  * Wine loads the hook's DLL, this one, into SAI when SAI makes its first window,
  * and winhandler takes the hook away again. If any of it fails, SAI starts as it
- * always did. Nothing in SAI's files changes, and it works by the names of
+ * always did. Nothing of SAI changes, neither its files nor its memory: Wine's
+ * functions are redirected, in Wine (wine_redirect.h). It works by the names of
  * Windows' functions, so it does not depend on SAI's version.
  *
  * SAIPEN_START_CHECK=1 (speed tests): Wine is asked as well, every time, and
@@ -45,6 +46,7 @@
 #include <windows.h>
 #include <stdlib.h>
 #include "start_core.h"
+#include "wine_redirect.h"
 
 typedef DWORD  (WINAPI *getini_fn)(LPCWSTR, LPCWSTR, LPCWSTR, LPWSTR, DWORD, LPCWSTR);
 typedef BOOL   (WINAPI *setini_fn)(LPCWSTR, LPCWSTR, LPCWSTR, LPCWSTR);
@@ -392,9 +394,15 @@ static void waited(int64_t from)
     InterlockedExchange(&ready, 1);
 }
 
+/* did SAI ask, and not Wine for itself? wintab32.dll, once it is there, asks for SAI */
+static int sai_asks(const void *back)
+{
+    return wr_from_program(back) || wr_inside(GetModuleHandleW(L"wintab32.dll"), back);
+}
+
 static BOOL WINAPI my_GetMessageW(LPMSG m, HWND w, UINT lo, UINT hi)
 {
-    if (ready || GetCurrentThreadId() != ui_thread) return real_getmsg(m, w, lo, hi);
+    if (ready || GetCurrentThreadId() != ui_thread || !sai_asks(__builtin_return_address(0))) return real_getmsg(m, w, lo, hi);
     int64_t from = us_in();
     BOOL r = real_getmsg(m, w, lo, hi);
     waited(from);
@@ -403,7 +411,7 @@ static BOOL WINAPI my_GetMessageW(LPMSG m, HWND w, UINT lo, UINT hi)
 
 static BOOL WINAPI my_WaitMessage(void)
 {
-    if (ready || GetCurrentThreadId() != ui_thread) return real_waitmsg();
+    if (ready || GetCurrentThreadId() != ui_thread || !sai_asks(__builtin_return_address(0))) return real_waitmsg();
     int64_t from = us_in();
     BOOL r = real_waitmsg();
     waited(from);
@@ -411,38 +419,6 @@ static BOOL WINAPI my_WaitMessage(void)
 }
 
 /* ---- getting in ----------------------------------------------------------------- */
-
-/* Point SAI's import of `dll`!`fn` at `mine`; what it pointed at goes to *real.
- * Found by name in the import table, so only SAI's own calls change (the same
- * as patch_import_from in wintab32.c, which later puts its own in front). */
-static int patch(BYTE *base, const char *dll, const char *fn, void *mine, void **real)
-{
-    const IMAGE_DOS_HEADER *dos = (const IMAGE_DOS_HEADER *)base;
-    if (!base || dos->e_magic != IMAGE_DOS_SIGNATURE) return 0;
-    const IMAGE_NT_HEADERS *nt = (const IMAGE_NT_HEADERS *)(base + dos->e_lfanew);
-    if (nt->Signature != IMAGE_NT_SIGNATURE) return 0;
-    const IMAGE_DATA_DIRECTORY *dir = &nt->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_IMPORT];
-    if (!dir->VirtualAddress || !dir->Size) return 0;
-    const IMAGE_IMPORT_DESCRIPTOR *imp = (const IMAGE_IMPORT_DESCRIPTOR *)(base + dir->VirtualAddress);
-    for (; imp->Name; imp++) {
-        if (lstrcmpiA((const char *)(base + imp->Name), dll) != 0 || !imp->OriginalFirstThunk) continue;
-        const IMAGE_THUNK_DATA *from = (const IMAGE_THUNK_DATA *)(base + imp->OriginalFirstThunk);
-        IMAGE_THUNK_DATA *to = (IMAGE_THUNK_DATA *)(base + imp->FirstThunk);
-        for (; from->u1.AddressOfData; from++, to++) {
-            if (IMAGE_SNAP_BY_ORDINAL(from->u1.Ordinal)) continue;
-            const IMAGE_IMPORT_BY_NAME *name = (const IMAGE_IMPORT_BY_NAME *)(base + from->u1.AddressOfData);
-            if (strcmp((const char *)name->Name, fn) != 0) continue;
-            void **slot = (void **)&to->u1.Function;
-            DWORD old;
-            if (!VirtualProtect(slot, sizeof(*slot), PAGE_READWRITE, &old)) return 0;
-            *real = *slot;
-            InterlockedExchangePointer(slot, mine);
-            VirtualProtect(slot, sizeof(*slot), old, &old);
-            return 1;
-        }
-    }
-    return 0;
-}
 
 static int host_is_sai(void)
 {
@@ -494,25 +470,24 @@ BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, LPVOID reserved)
     HMODULE stays;
     if (GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_PIN | GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, (LPCWSTR)self, &stays)
         && open_page()) {
-        BYTE *sai = (BYTE *)GetModuleHandleW(NULL);
         LONG want = *field(ST_AT_WANT), state = ST_IN | (check ? ST_CHECKS : 0);
         /* SetPropW first: it names SAI's window thread, and a note SAI changes must not be missed */
-        int notes = patch(sai, "user32.dll", "SetPropW", (void *)my_SetPropW, (void **)&real_setprop);
+        int notes = wr_redirect("user32.dll", "SetPropW", (void *)my_SetPropW, (void **)&real_setprop);
         if ((want & ST_WINDOWS) && notes
-            && patch(sai, "user32.dll", "GetPropW", (void *)my_GetPropW, (void **)&real_getprop)) state |= ST_WINDOWS;
+            && wr_redirect("user32.dll", "GetPropW", (void *)my_GetPropW, (void **)&real_getprop)) state |= ST_WINDOWS;
         if ((want & ST_FILES)
-            && patch(sai, "kernel32.dll", "WritePrivateProfileStringW", (void *)my_WritePrivateProfileStringW,
+            && wr_redirect("kernel32.dll", "WritePrivateProfileStringW", (void *)my_WritePrivateProfileStringW,
                      (void **)&real_setini)
-            && patch(sai, "kernel32.dll", "GetPrivateProfileStringW", (void *)my_GetPrivateProfileStringW,
+            && wr_redirect("kernel32.dll", "GetPrivateProfileStringW", (void *)my_GetPrivateProfileStringW,
                      (void **)&real_getini)) state |= ST_FILES;
         if ((want & ST_WAITS) && notes
-            && patch(sai, "user32.dll", "WaitMessage", (void *)my_WaitMessage, (void **)&real_waitmsg)
-            && patch(sai, "user32.dll", "GetMessageW", (void *)my_GetMessageW, (void **)&real_getmsg)) state |= ST_WAITS;
+            && wr_redirect("user32.dll", "WaitMessage", (void *)my_WaitMessage, (void **)&real_waitmsg)
+            && wr_redirect("user32.dll", "GetMessageW", (void *)my_GetMessageW, (void **)&real_getmsg)) state |= ST_WAITS;
         /* FindFirstFileExW last: a listing of ours must find the other two in place */
         if ((want & ST_FOLDERS) && name_folders()
-            && patch(sai, "kernel32.dll", "FindNextFileW", (void *)my_FindNextFileW, (void **)&real_findnext)
-            && patch(sai, "kernel32.dll", "FindClose", (void *)my_FindClose, (void **)&real_findclose)
-            && patch(sai, "kernel32.dll", "FindFirstFileExW", (void *)my_FindFirstFileExW, (void **)&real_findfirst)) {
+            && wr_redirect("kernel32.dll", "FindNextFileW", (void *)my_FindNextFileW, (void **)&real_findnext)
+            && wr_redirect("kernel32.dll", "FindClose", (void *)my_FindClose, (void **)&real_findclose)
+            && wr_redirect("kernel32.dll", "FindFirstFileExW", (void *)my_FindFirstFileExW, (void **)&real_findfirst)) {
             HANDLE t = CreateThread(NULL, 0, list_ahead, NULL, 0, NULL);    /* none: Wine answers */
             if (t) CloseHandle(t);
             state |= ST_FOLDERS;

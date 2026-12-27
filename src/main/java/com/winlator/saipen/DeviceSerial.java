@@ -14,12 +14,10 @@ import java.util.UUID;
 /**
  * The "computer's" serial number Wine shows Windows programs, one per device.
  *
- * SAI builds its System ID from the SMBIOS strings (maker, model and serial
- * number of the system and of the board) and from drive C:'s description.
- * Wine reads the SMBIOS strings from /sys/class/dmi/id/, which Android does
- * not have, so they were empty on every device and every device got the same
- * System ID. tools/rewrite_tar.py points Wine's product_serial at FILE in the
- * app's files folder instead; this class writes it.
+ * Wine reads it from /sys/class/dmi/id/, which Android does not have, so it was
+ * empty everywhere and SAI showed the same System ID on every device.
+ * tools/rewrite_tar.py points Wine's product_serial at FILE in the app's files
+ * folder instead; this class writes it.
  *
  * Only for a NEW container: one made before this file existed keeps the
  * empty serial and so its System ID, and its licence keeps working.

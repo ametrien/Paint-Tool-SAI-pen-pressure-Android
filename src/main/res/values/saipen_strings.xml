@@ -660,11 +660,9 @@
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>SAI starts much faster: on a Galaxy Tab S6 Lite in about 8 seconds instead of 24. The first start after an update takes a little longer.</item>
-        <item>The ink follows your pen more closely. If you prefer how drawing felt before, turn off Faster ink: under Speed on this screen, or in the settings that open with four fingers over SAI.</item>
-        <item>Zooming with two fingers is smoother: SAI draws the canvas more often while you pinch.</item>
-        <item>The fix for SAI freezing now and then is now part of Box64, the program that runs SAI on your device\'s processor.</item>
-        <item>The line on the Starting SAI screen now follows how long SAI usually takes on your device.</item>
+        <item>Is zooming, moving or rotating with two fingers slow on your tablet? Under Gestures you can now choose other ways to do each of them, and how fast. If one helps, please tell me which one and which tablet you have.</item>
+        <item>Pick a colour from your reference picture: tap the pipette in the reference window, then the colour, and SAI gets it.</item>
+        <item>Reference pictures are easier to add: several at once, from Downloads, or with Share in another app.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->
@@ -821,4 +819,23 @@
     <string name="saipen_faster_ink_note">The ink follows the pen more closely, most of all with the front buffer. If you prefer how drawing felt in Pen 0.7.4 and earlier, turn this off. Takes effect from the next stroke.</string>
     <string name="saipen_points_switch">Send every pen point to SAI right away</string>
     <string name="saipen_points_note">The pen measures several points per screen refresh. On: SAI gets each one as it is measured, so the line stays closer to the pen. Off: they go to SAI together, once per refresh. That is less work, so try it if drawing stutters. Takes effect from the next stroke.</string>
+
+    <!-- The reference window: adding pictures, Downloads, the pipette (ReferencePanel, AddReferenceActivity) -->
+    <string name="saipen_ref_add">Add pictures</string>
+    <string name="saipen_ref_adding">Adding %1$d of %2$d…</string>
+    <string name="saipen_ref_some_unread">%1$d of %2$d pictures could not be opened.</string>
+    <string name="saipen_ref_from_mine">References</string>
+    <string name="saipen_ref_from_downloads">Downloads</string>
+    <string name="saipen_ref_no_downloads">No pictures in Downloads yet.</string>
+    <string name="saipen_ref_add_this">Add</string>
+    <string name="saipen_ref_add_this_long">Add this picture to your references</string>
+    <string name="saipen_ref_added">Added to your references.</string>
+    <string name="saipen_ref_pipette">Take a colour</string>
+    <string name="saipen_ref_pipette_how">Tap a colour in the picture and SAI gets it. Tap the pipette again when you are done.</string>
+    <string name="saipen_color_no_wheel">SAI\'s colour wheel is not on the screen. Scroll SAI\'s colours up, or turn the wheel on with the first button above them. Then take the colour again.</string>
+    <string name="saipen_color_busy">Another window is in front of SAI\'s colours. Close it, then take the colour again.</string>
+    <string name="saipen_color_not_taken">SAI did not take the colour. Try again.</string>
+    <string name="saipen_share_label">Pen: reference</string>
+    <string name="saipen_share_later">Added to your references. The picture opens with SAI.</string>
+    <string name="saipen_share_first">Open Pen once first, then share the picture again.</string>
 </resources>

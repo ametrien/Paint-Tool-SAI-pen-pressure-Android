@@ -182,9 +182,9 @@ def is_fdk_link(m):
     return (m.issym() or m.islnk()) and "fdk_aac" in m.linkname.rsplit("/", 1)[-1]
 
 
-# Wine's ntdll.so reads the SMBIOS system serial number from this file, which
-# Android does not have: the serial was empty everywhere, and SAI, which
-# builds its System ID from these strings, gave every device the same ID.
+# Wine's ntdll.so reads the computer's serial number from this file, which
+# Android does not have: it was empty everywhere, and SAI showed the same
+# System ID on every device.
 # The path becomes <data folder>files/id (same length, in place), written
 # per device for a new container by DeviceSerial.java.
 DMI_SERIAL = b"/sys/class/dmi/id/product_serial\0"

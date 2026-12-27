@@ -648,26 +648,34 @@ static int after_call(const char *bytes, int n)
 
 static void test_where_sai(void)
 {
-    /* WHERE_SAI: places in a stuck SAI's code */
+    /* WHERE_SAI: whose code a stuck SAI is in; exact only in Wine and in Pen */
     static const struct wh_module m[] = {
-        { 0x140000000ULL, 0x500000, "sai2.exe" }, { 0x7ff812340000ULL, 0x1000, "wintab32.dll" }, { 0x10000, 0x10, "small.dll" },
+        { 0x140000000ULL, 0x500000, "sai2.exe", 0 }, { 0x7ff812340000ULL, 0x1000, "wintab32.dll", 1 }, { 0x10000, 0x10, "small.dll", 1 },
+        { 0x7ff900000000ULL, 0x90000, "ntdll.dll", 1 },
     };
     char t[200];
-    CHECK(wh_place(m, 3, 0x1402f41a0ULL, t, sizeof(t)) && strcmp(t, "sai2.exe+0x2f41a0") == 0, "WHERE_SAI: a place in SAI");
+    CHECK(wh_place(m, 3, 0x140123456ULL, t, sizeof(t)) && strcmp(t, "sai2.exe") == 0, "WHERE_SAI: SAI is named, never where in it");
+    CHECK(wh_spot(m, 3, 0x140123456ULL) == 0x140000000ULL && wh_spot(m, 3, 0x7ff812340123ULL) == 0x7ff812340123ULL && wh_spot(m, 3, 5) == 0,
+        "WHERE_SAI: an address in SAI is not even kept, one in Pen is");
+    CHECK(wh_exact("C:\\windows\\system32\\ntdll.dll", "ntdll.dll") && wh_exact("c:\\WINDOWS\\system32\\USER32.dll", "USER32.dll")
+        && wh_exact("Z:\\pen\\wintab32.dll", "WinTab32.dll") && wh_exact("Z:\\pen\\saistart.dll", "saistart.dll"), "WHERE_SAI: exact in Wine and in Pen");
+    CHECK(!wh_exact("C:\\SAI2\\sai2.exe", "sai2.exe") && !wh_exact("D:\\windows\\sai2.exe", "sai2.exe") && !wh_exact("C:\\windows2\\a.dll", "a.dll")
+        && !wh_exact("", "") && !wh_exact("C:\\SAI2\\wintab32.dll.exe", "wintab32.dll.exe") && !wh_exact("C:\\SAI2\\other.dll", "other.dll"),
+        "WHERE_SAI: and nowhere else");
     CHECK(wh_place(m, 3, 0x7ff812340000ULL, t, sizeof(t)) && strcmp(t, "wintab32.dll+0x0") == 0, "WHERE_SAI: a DLL's first byte, far up in memory");
     CHECK(wh_place(m, 3, 0x1000f, t, sizeof(t)) && strcmp(t, "small.dll+0xf") == 0, "WHERE_SAI: its last byte");
     CHECK(!wh_place(m, 3, 0x10010, t, sizeof(t)) && strcmp(t, "?") == 0, "WHERE_SAI: one past it is in no program");
-    CHECK(!wh_place(m, 3, 0, t, sizeof(t)) && !wh_place(m, 0, 0x1402f41a0ULL, t, sizeof(t)), "WHERE_SAI: nowhere, and no programs known");
+    CHECK(!wh_place(m, 3, 0, t, sizeof(t)) && !wh_place(m, 0, 0x140123456ULL, t, sizeof(t)), "WHERE_SAI: nowhere, and no programs known");
 
     struct wh_spots s = { 0 };
     CHECK(wh_spots_text(&s, m, 3, 6, t, sizeof(t)) == 0 && t[0] == 0, "WHERE_SAI: nothing seen, nothing said");
-    for (int i = 0; i < 20; i++) wh_seen(&s, i % 4 == 0 ? 0x140000010ULL : i == 5 ? 5 : 0x1402f41a0ULL);
-    CHECK(wh_spots_text(&s, m, 3, 6, t, sizeof(t)) == 3
-        && strcmp(t, "sai2.exe+0x2f41a0 (14 of 20 looks), sai2.exe+0x10 (5), ? (1)") == 0, "WHERE_SAI: the place it is at most often comes first");
-    CHECK(wh_spots_text(&s, m, 3, 1, t, sizeof(t)) == 1 && strcmp(t, "sai2.exe+0x2f41a0 (14 of 20 looks)") == 0, "WHERE_SAI: only as many as asked for");
-    char small[45];
-    CHECK(wh_spots_text(&s, m, 3, 6, small, sizeof(small)) == 1
-        && strcmp(small, "sai2.exe+0x2f41a0 (14 of 20 looks)") == 0, "WHERE_SAI: one that does not fit is left out whole");
+    for (int i = 0; i < 20; i++) wh_seen(&s, wh_spot(m, 4, i % 4 == 0 ? 0x7ff900000010ULL : i == 5 ? 5 : 0x140123400ULL + (unsigned)i));
+    CHECK(wh_spots_text(&s, m, 4, 6, t, sizeof(t)) == 3
+        && strcmp(t, "sai2.exe (14 of 20 looks), ntdll.dll+0x10 (5), ? (1)") == 0, "WHERE_SAI: the place it is at most often comes first, all of SAI as one");
+    CHECK(wh_spots_text(&s, m, 4, 1, t, sizeof(t)) == 1 && strcmp(t, "sai2.exe (14 of 20 looks)") == 0, "WHERE_SAI: only as many as asked for");
+    char small[36];
+    CHECK(wh_spots_text(&s, m, 4, 6, small, sizeof(small)) == 1
+        && strcmp(small, "sai2.exe (14 of 20 looks)") == 0, "WHERE_SAI: one that does not fit is left out whole");
     memset(&s, 0, sizeof(s));
     for (int i = 0; i < 3 * WH_SPOTS_MAX; i++) wh_seen(&s, 0x140000000ULL + (unsigned)i);
     wh_seen(&s, 0x140000000ULL);

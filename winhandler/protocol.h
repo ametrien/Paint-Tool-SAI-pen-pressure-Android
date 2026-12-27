@@ -51,7 +51,7 @@ enum {
      * (wh_gather_target). */
     WH_GATHER_SAI = 106,
     /* app -> us: SAI has not answered for half a minute, or Close SAI was
-     * chosen and it is about to be ended: where in its code it is (wh_spots below), for the
+     * chosen and it is about to be ended: whose code it is in (wh_spots below), for the
      * report. The answer is a small text file, WH_WHERE_FILE. */
     WH_WHERE_SAI = 107,
     /* app -> us: how is SAI's window now? us -> app: the same code and one
@@ -770,9 +770,10 @@ static inline int wh_main_fitted(const int32_t rect[4], const struct wh_layout *
 
 /*
  * SAI has frozen: one of its threads goes round without an end, and nothing
- * said in whose code: SAI's, Wine's, or our own DLL's inside SAI. A place is a
- * program or DLL and how far into it ("sai2.exe+0x2f41a0"): never what is
- * there, and nothing of SAI's memory but which places called which.
+ * said in whose code: SAI's, Wine's, or our own DLL's inside SAI. In Wine and in
+ * our DLLs a place is the DLL and how far into it ("ntdll.dll+0x58813"). SAI is
+ * only named, "sai2.exe": where in SAI's code is never kept or written down, and
+ * its code is never read. The same for every other program and DLL (wh_exact).
  */
 #define WH_MODULES_MAX 192
 #define WH_SPOTS_MAX 32
@@ -781,18 +782,47 @@ struct wh_module {
     uint64_t base;
     uint32_t size;
     char name[32];
+    int exact;                    /* wh_exact: may the place in it be told? */
 };
 
-/* "sai2.exe+0x2f41a0", or "?" for an address in none of them; 1 if found */
-static inline int wh_place(const struct wh_module *m, int n, uint64_t at, char *out, size_t size)
+/* `with` is in lower case */
+static inline int wh_begins(const char *s, const char *with)
+{
+    for (; *with; s++, with++)
+        if ((*s >= 'A' && *s <= 'Z' ? *s + 32 : *s) != *with) return 0;
+    return 1;
+}
+
+/* Only for Wine's own DLLs, which are in C:\windows, and Pen's two. Anything not
+ * known to be one of these counts as SAI's. */
+static inline int wh_exact(const char *path, const char *name)
+{
+    return wh_begins(path, "c:\\windows\\")
+        || (wh_begins(name, "wintab32.dll") && !name[12]) || (wh_begins(name, "saistart.dll") && !name[12]);
+}
+
+static inline const struct wh_module *wh_module_at(const struct wh_module *m, int n, uint64_t at)
 {
     for (int i = 0; i < n; i++)
-        if (at >= m[i].base && at - m[i].base < m[i].size) {
-            snprintf(out, size, "%s+0x%llx", m[i].name, (unsigned long long)(at - m[i].base));
-            return 1;
-        }
-    snprintf(out, size, "?");
-    return 0;
+        if (at >= m[i].base && at - m[i].base < m[i].size) return &m[i];
+    return NULL;
+}
+
+/* What is kept of an address: all of it in Wine and in Pen, else only whose it is. */
+static inline uint64_t wh_spot(const struct wh_module *m, int n, uint64_t at)
+{
+    const struct wh_module *in = wh_module_at(m, n, at);
+    return !in ? 0 : in->exact ? at : in->base;
+}
+
+/* "ntdll.dll+0x58813", "sai2.exe", or "?" for an address in none of them; 1 if found */
+static inline int wh_place(const struct wh_module *m, int n, uint64_t at, char *out, size_t size)
+{
+    const struct wh_module *in = wh_module_at(m, n, at);
+    if (!in) snprintf(out, size, "?");
+    else if (!in->exact) snprintf(out, size, "%s", in->name);
+    else snprintf(out, size, "%s+0x%llx", in->name, (unsigned long long)(at - in->base));
+    return in != NULL;
 }
 
 /* the places a thread was seen at, and how often */
@@ -815,7 +845,7 @@ static inline void wh_seen(struct wh_spots *s, uint64_t at)
     s->times[s->n++] = 1;
 }
 
-/* "sai2.exe+0x2f41a0 (14 of 20 looks), sai2.exe+0x2f41c8 (5)": the `most`
+/* "sai2.exe (14 of 20 looks), ntdll.dll+0x58813 (5)": the `most`
  * places it was at most often. How many are named. */
 static inline int wh_spots_text(const struct wh_spots *s, const struct wh_module *m, int modules, int most,
                                 char *out, size_t size)

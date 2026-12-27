@@ -236,4 +236,48 @@ public class ZoomPacerTest {
         assertEquals(0, p.onContentUpdate(260, NONE));
         assertTrue(p.busy());
     }
+
+    @Test
+    public void withoutWaitingEveryStepGoesAndIsLoggedOnce() {
+        ZoomPacer p = new ZoomPacer();
+        p.pace(0);
+        assertEquals(1, p.request(1, 0, NONE));
+        assertFalse(p.takeFinished());
+        assertEquals(2, p.request(2, 5, NONE));
+        assertTrue("the first, let go for the second", p.takeFinished());
+        assertFalse(p.lastTimedOut());
+        /* the last one ends as SAI falls quiet */
+        p.onContentUpdate(50, NONE);
+        assertEquals(0, p.tick(50 + ZoomPacer.QUIET_MS, NONE));
+        assertTrue(p.takeFinished());
+        assertFalse(p.busy());
+    }
+
+    @Test
+    public void aSteadyPaceDoesNotCareWhatSaiDraws() {
+        ZoomPacer p = new ZoomPacer();
+        p.pace(120);
+        assertEquals(1, p.request(1, 0, NONE));
+        assertEquals(0, p.request(1, 10, NONE));
+        assertEquals(0, p.onContentUpdate(30, NONE));
+        assertEquals(0, p.tick(119, NONE));
+        assertEquals(1, p.tick(120, NONE));
+        assertEquals(0, p.tick(240, NONE));
+        assertFalse(p.busy());
+        p.pace(ZoomPacer.FOR_SAI);
+        assertEquals(1, p.request(1, 300, NONE));
+        assertEquals("it waits for SAI again", 0, p.tick(500, NONE));
+    }
+
+    @Test
+    public void noMoreAtOnceThanTheDllTakes() {
+        ZoomPacer p = new ZoomPacer();
+        assertEquals(8, p.request(16, 0, 1));
+        assertEquals(8, p.onContentUpdate(50, 2));
+        assertEquals(0, p.onContentUpdate(90, 3));
+        assertFalse(p.busy());
+        p.pace(0);
+        assertEquals(-8, p.request(-11, 100, NONE));
+        assertEquals(-3, p.tick(120, NONE));
+    }
 }

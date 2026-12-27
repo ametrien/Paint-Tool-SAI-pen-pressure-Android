@@ -119,6 +119,16 @@ cc -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all 
    -o "$SBIN" "$HERE/tests/test_saistart.c"
 "$SBIN" "$HERE/tests/fixtures/android-start-page.txt" | tail -1
 
+echo "== our DLLs change Wine's functions, never SAI (tests/test_wine_redirect.c) =="
+DBIN=$(mktemp -d)/test_wine_redirect
+cc -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all \
+   -o "$DBIN" "$HERE/tests/test_wine_redirect.c"
+"$DBIN"
+if /usr/bin/grep -nE 'VirtualProtect|IMAGE_IMPORT_DESCRIPTOR' "$HERE/saistart/saistart.c" "$HERE/winhandler/winhandler.c" \
+   || ! /usr/bin/grep -q 'if (!p || wine == GetModuleHandleW(NULL) || !wr_inside(wine, p)' "$HERE/saistart/wine_redirect.h"; then
+  echo "  FAIL something can write to SAI's memory"; exit 1
+fi
+
 echo "== our rule for Box64, loops that wait (tests/test_spin_wait.c) =="
 RBIN=$(mktemp -d)/test_spin_wait
 cc -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all \
@@ -196,7 +206,9 @@ x86_64-w64-mingw32-gcc -O2 -Wall -Wextra -Werror -municode -mwindows -static \
 x86_64-w64-mingw32-gcc -O2 -Wall -Wextra -Werror -shared -static -s \
   -o "$APP/main/assets/saipen/saistart.dll" "$HERE/saistart/saistart.c" -luser32 \
   || { echo "  FAIL saistart.dll did not build"; exit 1; }
-# SAI's code stays as it is. The fix against freezes is in box64/spin-wait.c
+# Nothing of SAI is written to: our DLLs redirect Wine's functions (wine_redirect.h), and
+# tests/wine/run.sh looks at every byte of a stand-in for SAI. The fix against freezes is in
+# box64/spin-wait.c
 for f in wintab32.dll winhandler.exe saistart.dll; do
   if LC_ALL=C /usr/bin/grep -aqE 'FlushInstructionCache|WriteProcessMemory' "$APP/main/assets/saipen/$f"; then
     echo "  FAIL $f can change SAI's code: an old one?"; exit 1

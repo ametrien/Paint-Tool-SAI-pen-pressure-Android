@@ -25,6 +25,10 @@ package com.winlator.saipen;
  * (QUIET_COUNTED_MS), as SAI draws its scroll bars well before the canvas. After a
  * step that ended like this it is QUIET_MS again, until the count goes up.
  *
+ * Two of the ways to choose from do not wait for SAI at all (pace): a step goes a
+ * fixed time after the last one, or at once. If the wait is what makes someone's zoom
+ * slow, it is quicker with these (TwoFingerWays).
+ *
  * It also keeps how long the last redraw took, for the log (adb logcat -s
  * SaiPen), to compare sharpness settings by numbers.
  *
@@ -43,7 +47,13 @@ public final class ZoomPacer {
     public static final long MAX_WAIT_MS = 600;
     /** `zoomed` when nobody counts SAI's zooms. */
     public static final int UNKNOWN = -1;
+    /** pace(): the next step waits for SAI. */
+    public static final long FOR_SAI = -1;
 
+    /** The most steps our DLL takes from one line (WTC_ZOOM_AT_ONCE); it would drop the rest. */
+    public static final int AT_ONCE = 8;
+
+    private long paceMs = FOR_SAI;
     private int pending;
     private boolean busy;
     private long sentAt, lastUpdate;
@@ -59,6 +69,12 @@ public final class ZoomPacer {
     private long lastStartMs = -1;
     private boolean lastTimedOut, lastCounted;
     private int lastUpdates;
+
+    /** How the steps wait from now on: FOR_SAI, or this long after the last one
+     *  whatever SAI does, or (0) not at all. */
+    public synchronized void pace(long ms) {
+        paceMs = ms;
+    }
 
     /** Steps the pinch wants now (+ in, - out). Returns the steps to send
      *  to SAI right away, 0 to wait. */
@@ -83,7 +99,10 @@ public final class ZoomPacer {
      *  now, 0 to wait. */
     public synchronized int tick(long now, int zoomed) {
         endIfCounted(now, zoomed);
-        if (busy) {
+        if (busy && paceMs > 0) {
+            if (now - sentAt >= paceMs) endUnwaited();
+        }
+        else if (busy) {
             long quiet = zoomedAtSend != UNKNOWN && countGoesUp ? QUIET_COUNTED_MS : QUIET_MS;
             if (drewSinceSent && now - lastUpdate >= quiet) end(lastUpdate - sentAt, false, false);
             else if (now - sentAt >= MAX_WAIT_MS) end(drewSinceSent ? lastUpdate - sentAt : -1, false, true);
@@ -144,10 +163,17 @@ public final class ZoomPacer {
         if (zoomedAtSend != UNKNOWN) countGoesUp = counted;
     }
 
+    /** A step nobody waited for: the next one goes, whether SAI has drawn it or not. */
+    private void endUnwaited() {
+        end(drewSinceSent ? lastUpdate - sentAt : -1, false, false);
+    }
+
     private int flushIfFree(long now, int zoomed) {
-        if (busy || pending == 0) return 0;
-        int steps = pending;
-        pending = 0;
+        if (pending == 0) return 0;
+        if (busy && paceMs == 0) endUnwaited();
+        if (busy) return 0;
+        int steps = Math.max(-AT_ONCE, Math.min(AT_ONCE, pending));
+        pending -= steps;
         busy = true;
         sentAt = now;
         zoomedAtSend = zoomed;

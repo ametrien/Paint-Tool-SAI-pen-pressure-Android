@@ -6,7 +6,9 @@ moment SAI has room (WTC_INK_NEWEST), and a pinch's steps go in one message to
 SAI (WTC_INK_ZOOM).
 
 The fix against freezes is in Box64 (box64/spin-wait.c), not in this DLL. The
-DLL's tests check that nothing here writes to SAI's code (tests/run-tests.sh).
+DLL writes nothing to SAI: not to its code, its import table or its data. Where it
+answers one of Windows' functions first, it changes Wine's (wine_redirect.h), and
+its tests check that (tests/run-tests.sh, tests/wine/run.sh).
 
 This version is not on GitHub as a branch: wintab-src/ goes into the source archive
 attached to each build.

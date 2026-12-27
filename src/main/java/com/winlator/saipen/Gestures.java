@@ -21,7 +21,7 @@ import java.util.Map;
  * The four-finger tap
  * (Winlator's menu) is not here: changed, it could lock a person out.
  * Two-finger drags (scroll, zoom, rotate) are not either: they are
- * continuous, not one action.
+ * continuous, not one action. How each of them goes is TwoFingerWays.
  *
  * A mouse's wheel is: one notch up or down, alone or with Ctrl, Shift or
  * Alt held (MouseWheel). Each goes to SAI as a wheel by default, as on
@@ -49,7 +49,8 @@ public final class Gestures {
      *  "reverse the wheel's zoom" option, which SAI applies to the pinch as
      *  well, since the pinch reaches SAI as wheel turns (the DLL's Z line). */
     public static final String PINCH_REVERSE_PREF = "saipen_pinch_reverse";
-    /** Two fingers move the canvas with SAI's hand, not in notches (TwoFingerGesture). */
+    /** Two fingers move the canvas with SAI's hand, not in notches: a switch from 0.7.3
+     *  to 0.7.5, now TwoFingerWays.Move.HAND, which reads it for who had it on. */
     public static final String TWO_FINGER_DRAG_PREF = "saipen_two_finger_drag";
 
     /** A pinch's zoom steps (+ in), turned round when the switch is on. */

@@ -5,7 +5,7 @@
     <string name="saipen_keys_add_reference">+ Реф: окно с референсом (показать или скрыть)</string>
     <string name="saipen_action_reference">Показать или скрыть референс</string>
     <string name="saipen_ref_title">Референс</string>
-    <string name="saipen_ref_empty">Скопируйте картинку и нажмите «Вставить» (или Ctrl+V), перетащите её сюда из другого приложения или нажмите «Открыть». Картинки из F:\\References (SAI Drawings/References) тоже видны здесь.</string>
+    <string name="saipen_ref_empty">Нажмите здесь или на +, чтобы добавить картинки из Загрузок, Галереи или любой папки. Ещё можно скопировать картинку и нажать «Вставить» или перетащить её сюда. Картинки из F:\\References (SAI Drawings/References) тоже показываются здесь.</string>
     <string name="saipen_ref_loading">Открываю картинку…</string>
     <string name="saipen_ref_paste">Вставить</string>
     <string name="saipen_ref_open">Открыть…</string>

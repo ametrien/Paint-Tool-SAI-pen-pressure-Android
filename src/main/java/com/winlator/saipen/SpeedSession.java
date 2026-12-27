@@ -213,7 +213,7 @@ public final class SpeedSession {
             s.freezes = new FreezeLog(activity.getFilesDir(), new FreezeProbe(new File("/proc"),
                 new File("/sys/devices/system/cpu/cpufreq"), comm, TICKS_PER_SECOND)::watch,
                 () -> AppSwitch.penWords() + "; " + TimelapseRecorder.words(SaiPenSetup.containerRoot));
-            /* SAI's build too: places in its code mean something only with it */
+            /* SAI's build too: a freeze may belong to one build only */
             String folder = androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity).getString("saipen_sai_dir", null);
             String build = folder == null ? null : BugReport.saiBuild(new File(folder).getName());
             s.version = "Pen " + version + " (" + SaiEndedNotice.versionCode(activity) + "), SAI " + (build == null ? "?" : build);

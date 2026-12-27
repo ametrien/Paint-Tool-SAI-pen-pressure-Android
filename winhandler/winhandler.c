@@ -47,7 +47,7 @@
  *                            int strip width, int mode: SAI Pen's own, a
  *                            second screen (sai_layout below)
  *     WHERE_SAI 107          -: SAI does not answer, or is about to be ended:
- *                            where it is in its code, into C:\saipen_stuck.txt
+ *                            whose code it is in, into C:\saipen_stuck.txt
  *                            (where_sai below)
  *     SAI_STATE 108          -                     -> SAI_STATE back
  *
@@ -1035,9 +1035,11 @@ static void sai_layout(const struct wh_layout *l)
  * SAI's threads' processor time twice, WH_WHERE_MS apart, names the busiest
  * one. It is looked at WH_WHERE_LOOKS times, the thread of SAI's window a few
  * times: SuspendThread, GetThreadContext, ResumeThread, the way every debugger
- * and profiler does it. Written down are places in programs, "sai2.exe+0x2f41a0"
- * (wh_place), and the last places that called on the way there, from the
- * thread's stack. Nothing in SAI is changed, and nothing else of it is kept.
+ * and profiler does it. Written down are places in Wine and in Pen's own DLLs,
+ * "ntdll.dll+0x58813", and SAI by its name alone, "sai2.exe" (wh_exact, wh_place);
+ * and the last places in Wine and Pen that called on the way there, from the
+ * thread's stack. Nothing in SAI is changed, its code is never read, and where in
+ * it a thread was is not kept.
  */
 #define WH_WHERE_MS 400
 #define WH_WHERE_LOOKS 20
@@ -1079,6 +1081,7 @@ static void where_modules(struct where *w, DWORD pid)
         m->base = (uint64_t)(uintptr_t)me.modBaseAddr;
         m->size = me.modBaseSize;
         lstrcpynA(m->name, me.szModule, sizeof(m->name));
+        m->exact = wh_exact(me.szExePath, me.szModule);
     }
     CloseHandle(snap);
 }
@@ -1111,7 +1114,7 @@ static int where_now(const struct where *w, HANDLE h, uint64_t *at, uint64_t *st
     return ok;
 }
 
-/* the first `most` places that called, nearest first: numbers on the stack that
+/* the first `most` places in Wine and Pen that called, nearest first: numbers on the stack that
  * point just behind a call (wh_after_call). A guess, as in any debugger without
  * the program's own notes: an old one left on the stack may be among them. */
 static void where_callers(struct where *w, uint64_t stack, const char *begin, int most)
@@ -1128,7 +1131,10 @@ static void where_callers(struct where *w, uint64_t stack, const char *begin, in
             char place[64];
             unsigned char before[7];
             SIZE_T n = 0;
-            if (!wh_place(w->m, w->modules, v, place, sizeof(place))) continue;
+            /* SAI's code is left out before anything there is read */
+            const struct wh_module *in = wh_module_at(w->m, w->modules, v);
+            if (!in || !in->exact || v - in->base < 7) continue;
+            wh_place(w->m, w->modules, v, place, sizeof(place));
             if (!ReadProcessMemory(w->process, (LPCVOID)(uintptr_t)(v - 7), before, 7, &n) || n != 7) continue;
             if (!wh_after_call(before)) continue;
             fprintf(w->f, "%s%s", named++ ? ", " : begin, place);
@@ -1170,7 +1176,7 @@ static void where_thread(struct where *w, const char *who, const struct where_th
     uint64_t at = 0, stack = 0;
     for (int i = 0; i < looks && GetTickCount64() < w->end; i++) {
         if (i) Sleep(10);
-        if (where_now(w, t->h, &at, &stack)) wh_seen(&spots, at);
+        if (where_now(w, t->h, &at, &stack)) wh_seen(&spots, wh_spot(w->m, w->modules, at));
     }
     if (!spots.looks) {
         fprintf(w->f, "it could not be looked at\n");
@@ -1198,6 +1204,7 @@ static void where_others(struct where *w, const struct where_thread *t, int n, i
         char began[64];
         int k = 0;
         if (i == busiest || i == ui || !where_now(w, t[i].h, &at, &stack)) continue;
+        at = wh_spot(w->m, w->modules, at);
         where_began(w, t[i].h, began, sizeof(began));
         while (k < kinds && (kind[k].at != at || strcmp(kind[k].began, began))) k++;
         if (k == WH_KINDS) continue;

@@ -9,7 +9,7 @@
         <item quantity="many">%d изменено</item>
         <item quantity="other">%d изменено</item>
     </plurals>
-    <string name="saipen_gestures_note">Выберите, что делает в SAI каждый жест пальцами и пером. Касание четырьмя пальцами всегда открывает меню, а двумя пальцами холст всегда прокручивается, масштабируется и поворачивается.</string>
+    <string name="saipen_gestures_note">Выберите, что делает в SAI каждый жест пальцами и пером. Касание четырьмя пальцами всегда открывает меню, а двумя пальцами холст прокручивается, масштабируется и поворачивается.</string>
     <string name="saipen_gestures_fingers">Пальцы</string>
     <string name="saipen_gestures_pen">Кнопки пера</string>
     <string name="saipen_gestures_wheel">Колесо мыши (экспериментально)</string>
@@ -19,8 +19,6 @@
     <string name="saipen_gestures_reset">Вернуть стандартные</string>
     <string name="saipen_gestures_reset_all">Вернуть стандартные для всех жестов</string>
     <string name="saipen_gestures_more_devices">Другие устройства</string>
-    <string name="saipen_gestures_two_drag">Два пальца двигают холст плавно (экспериментально)</string>
-    <string name="saipen_gestures_two_drag_note">Экспериментальная функция, по умолчанию выключена. Холст идёт за пальцами, как с инструментом «рука» в SAI, а не шагами. Начинайте обоими пальцами на холсте: на панели это сработает как нажатие. Пока она включена, сохраняйте рисунок почаще. Если SAI зависнет или холст станет двигаться хуже, выключите её и напишите мне.</string>
     <string name="saipen_gestures_pinch_reverse">Щипок масштабирует наоборот</string>
     <string name="saipen_gestures_pinch_reverse_note">Включите, если в SAI отмечено обратное направление масштаба колесом мыши: SAI переворачивает и щипок.</string>
     <string name="saipen_gestures_edge_note">Свайпы от края работают в середине каждой стороны: остальное Android оставляет для своего жеста «Назад».</string>
@@ -89,4 +87,32 @@
     <string name="saipen_gestures_cancel">Отмена</string>
     <string name="saipen_gestures_pen_tablet">Внешний перьевой планшет (перезапустите SAI 2)</string>
     <string name="saipen_gestures_pen_tablet_note">Включите для перьевого планшета, подключённого по USB, например Wacom Intuos или XP-Pen: Winlator перестанет захватывать указатель, и перо будет работать 1:1. Это та же настройка, что \"Capture pointer on external mouse\" в настройках Winlator, только наоборот. Начнёт действовать при следующем запуске SAI 2. Для мыши оставьте выключенным.</string>
+    <!-- how two fingers zoom, move and rotate (TwoFingerWays). A way's first line is its name,
+         the second says what it is or what it is for -->
+    <string name="saipen_two_title">Два пальца: масштаб, сдвиг, поворот</string>
+    <string name="saipen_two_note">Если масштаб, сдвиг или поворот двумя пальцами работает медленно или не работает совсем, попробуйте здесь другие варианты. Они действуют сразу, SAI можно не закрывать. «Вернуть стандартные» отменяет их все.\n\nВарианты с «рукой» SAI экспериментальные. Начинайте обоими пальцами на холсте: на панели это сработает как нажатие. Пока пользуетесь ими, сохраняйте рисунок почаще.\n\nПодозреваю, что с масштабом больше проблем на планшетах без процессора Snapdragon, но точно пока не знаю. Если какой-то вариант помог, напишите мне, какой именно и какой у вас планшет.</string>
+    <string name="saipen_two_zoom">Масштаб</string>
+    <string name="saipen_two_zoom_speed">Скорость масштаба</string>
+    <string name="saipen_two_move">Сдвиг холста</string>
+    <string name="saipen_two_move_speed">Скорость сдвига</string>
+    <string name="saipen_two_turn">Поворот холста</string>
+    <string name="saipen_two_off">Выключено</string>
+    <string name="saipen_two_speed_standard">%s (стандартная)</string>
+    <string name="saipen_two_zoom_new">Новый способ (стандартный)\nНачиная с Pen 0.7.5</string>
+    <string name="saipen_two_zoom_mixed">Между новым и старым\nОтправляет как новый, ждёт как старый</string>
+    <string name="saipen_two_zoom_old">Старый способ\nКак в Pen до 0.7.4 включительно</string>
+    <string name="saipen_two_zoom_at_once">Без ожидания\nКаждый шаг сразу уходит в SAI</string>
+    <string name="saipen_two_zoom_steady">Равномерно\nОколо восьми шагов в секунду</string>
+    <string name="saipen_two_zoom_wheel">Как колесо мыши\nПопробуйте, если масштаб не работает</string>
+    <string name="saipen_two_zoom_lift">Когда вы поднимете пальцы\nSAI меняет масштаб один раз: для медленных планшетов</string>
+    <string name="saipen_two_move_steps">Шагами (стандартный способ)</string>
+    <string name="saipen_two_move_fine">Мелкими шагами\nС той же скоростью, но плавнее</string>
+    <string name="saipen_two_move_keys">Клавишами со стрелками\nПопробуйте, если сдвиг не работает</string>
+    <string name="saipen_two_move_hand">Плавно, «рукой» SAI (экспериментально)\nХолст идёт за пальцами</string>
+    <string name="saipen_two_move_hops">«Рукой» SAI, скачками (экспериментально)\nSAI реже перерисовывает холст: для медленных планшетов</string>
+    <string name="saipen_two_move_lift">Когда вы поднимете пальцы (экспериментально)\n«Рука» SAI сдвигает холст один раз, в конце</string>
+    <string name="saipen_two_turn_follow">Следует за пальцами (стандартный способ)</string>
+    <string name="saipen_two_turn_clear">Только при явном повороте\nЧтобы щипок случайно не поворачивал холст</string>
+    <string name="saipen_two_turn_steps">Шагами примерно по %d°</string>
+    <string name="saipen_two_turn_lift">Когда вы поднимете пальцы\nSAI поворачивает холст один раз: для медленных планшетов</string>
 </resources>

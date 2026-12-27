@@ -44,9 +44,8 @@ why a loopback datagram from the app reaches the DLL inside SAI.
 ### Fingers (`TwoFingerGesture.java`, patched `TouchpadView`)
 
 - One finger: the cursor jumps under it; a tap clicks there.
-- Two fingers moving: the canvas scrolls in any direction. They go out as X wheel buttons
-  (4/5 vertical, 6/7 horizontal); the DLL turns every wheel inside SAI into SAI's own Scroll View
-  arrow keys.
+- Two fingers moving: the canvas scrolls in any direction. A control line `S <dx> <dy>` goes to
+  the DLL for every 100 px, and it presses SAI's own Scroll View keys, the arrows.
 - Two fingers spreading or pinching: SAI's own zoom, at the point where the pinch began, with the
   DLL's control line `Z <steps>` (the one the Mac trackpad's pinch uses). One step per SAI zoom
   step (x1.19). SAI redraws its whole canvas after every zoom message, emulated, so steps that
@@ -55,7 +54,11 @@ why a loopback datagram from the app reaches the DLL inside SAI.
   (`ZoomSignal.java`, `ZoomPacer.java`; "THE INK PAGE" in `wintab_core.h`). Scaling the picture on
   the tablet instead (0.3.0) scaled the whole window, panels too: only SAI knows where its canvas
   is.
-- A two-finger gesture is a scroll or a zoom, whichever starts first.
+- Two fingers turning: SAI's own rotation, Alt+Space and a drag.
+- A two-finger gesture is a scroll, a zoom or a turn, whichever starts first.
+- Each of the three can go another way, or be off (Gestures, "Two fingers"; `TwoFingerWays.java`):
+  for whom the standard way is slow or does nothing. The pinch log and Report a problem name the
+  ways in use.
 
 ### The wire to the DLL (`PenWire.java`, `PenSampleSender.java`)
 
@@ -127,10 +130,11 @@ Before every session (`SaiPenSetup`, launcher):
   processor could let one go on with an old value: it waited for good, and SAI was frozen (issues #12
   and #21; likely the cause, not proven). `box64/freeze-test/run.sh` shows it on a device with a small
   program of our own. On a Galaxy Tab S6 Lite, 4 threads: Winlator's Box64 freezes several times in
-  10 s, ours never. Nothing in Pen changes SAI's code (`build.sh` checks the three Windows programs).
-  What `wintab32.dll` and `saistart.dll` do change in the running SAI are addresses of Windows' functions,
-  so that SAI's calls
-  of them go through our DLLs first;
+  10 s, ours never. Nothing in Pen writes to SAI: not to its files, its code or its memory. Where `wintab32.dll` and
+  `saistart.dll` answer one of Windows' functions first, they change Wine's function, in memory
+  (`wine_redirect.h`); SAI calls the same address as before. `tests/wine/run.sh` compares every byte of
+  a stand-in for SAI before and after. If a Wine begins a function in a way our DLLs do not know, that
+  function is left alone and only that help is off;
   THE TRAP: Winlator unpacks Box64 only when its version number changes. So ours is noted as
   `0.4.4+spin-wait` (`FreezeFix`), and is unpacked beside the old one, which it replaces when it is whole;
 - Box64 keeps the ARM code it made of Wine's files in the container's `.cache/box64` (`CodeCache`).
@@ -204,7 +208,7 @@ new Winlator, look at "THE TRAP" in that file first.
 |---|---|---|
 | `C:\wt_status.txt` | the DLL, every second | its build, `open=1` once SAI opened the tablet, `recv=` samples received |
 | `C:\saipen_status.txt` | the app, every second | `sent=` samples sent, `failed=` and the last send error |
-| `C:\saipen_stuck.txt` | `winhandler.exe`, once a SAI does not answer, and again when "Close SAI" is chosen | where in whose code its busiest thread was (`sai2.exe+0x...`), and who called |
+| `C:\saipen_stuck.txt` | `winhandler.exe`, once a SAI does not answer, and again when "Close SAI" is chosen | in whose code its busiest thread was: SAI's (only its name, `sai2.exe`), or a place in Wine or in Pen's own DLLs, and which of those called |
 
 `sent` growing while `recv` stays 0 means the samples do not reach the DLL; `recv` growing
 without pressure in SAI means the problem is further on, in SAI.

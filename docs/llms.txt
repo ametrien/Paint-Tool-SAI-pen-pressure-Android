@@ -1,4 +1,4 @@
-# Pen (former development name: SAI Pen): PaintTool SAI on Android
+# Pen (former development name: SAI Pen): an app that runs PaintTool SAI on Android
 
 > Pen (former development name: SAI Pen) is a free, open-source Android app that runs PaintTool SAI Ver.2 (the Windows version, by SYSTEMAX) on Android tablets and phones with real S Pen pressure. It uses Winlator (Wine and Box64). SAI and its licence are not included: the user brings their own. Unofficial fan project, not affiliated with SYSTEMAX or Samsung. Made by ametrien.
 

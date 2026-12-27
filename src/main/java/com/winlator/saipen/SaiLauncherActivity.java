@@ -786,7 +786,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         r.item("Speed log", BugReport.onOff(prefs.getBoolean(SpeedSession.PREF_SPEED_LOG, FirstRun.SPEED_LOG)));
         r.item("On-screen keys", BugReport.onOff(prefs.getBoolean(FloatingKeys.PREF_ON, FloatingKeys.ON_BY_DEFAULT)));
         r.item("Gestures changed", String.valueOf(Gestures.changed(Gestures.actions(prefs.getAll()))));
-        r.item("Two fingers move the canvas", prefs.getBoolean(Gestures.TWO_FINGER_DRAG_PREF, false) ? "smoothly (experimental)" : "in steps (default)");
+        TwoFingerWays two = TwoFingerWays.read(prefs.getAll());
+        r.item("Two fingers", "zoom " + two.zoomWords() + "; move " + two.moveWords() + "; rotate " + two.turnWords());
         r.item("Start SAI right away", BugReport.onOff(prefs.getBoolean(PREF_AUTOSTART, FirstRun.AUTOSTART)));
 
         /* Winlator's settings and Box64: changed there, they change how SAI runs */

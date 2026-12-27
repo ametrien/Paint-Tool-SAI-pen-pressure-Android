@@ -78,9 +78,9 @@ public class FreezeLogTest {
             try { Thread.sleep(60_000); } catch (InterruptedException e) { return Collections.emptyList(); }
             return Collections.emptyList();
         }, () -> "", 5);
-        log.begun(1, "headline", () -> Collections.singletonList("in its code: it was at sai2.exe+0x2f41a0"), "SAI does not answer");
-        until("0x2f41a0");
-        assertEquals("headline\n  SAI does not answer\n  in its code: it was at sai2.exe+0x2f41a0", newest());
+        log.begun(1, "headline", () -> Collections.singletonList("in its code: it was at sai2.exe"), "SAI does not answer");
+        until("it was at sai2.exe");
+        assertEquals("headline\n  SAI does not answer\n  in its code: it was at sai2.exe", newest());
     }
 
     @Test
@@ -198,6 +198,23 @@ public class FreezeLogTest {
         assertTrue(FreezeLog.entries(dir).get(1).startsWith("yesterday\n"));
     }
 
+    /** Pen up to 0.7.5 noted places in SAI's program; an update must not go on showing them. */
+    @Test
+    public void placesInSaiThatAnOlderPenNotedAreDropped() throws Exception {
+        String old = CrashLog.entry("an old freeze", "in its code: it was at sai2.exe+0x1a2B3c (3 of 5 looks), ntdll.dll+0xe6f4 (2)",
+                "in its code: called from SAI2.EXE+0x10, sai2.exe+0x20");
+        File file = new File(dir, FreezeLog.FILE);
+        Files.write(file.toPath(), CrashLog.join(Collections.singletonList(old)).getBytes(StandardCharsets.UTF_8));
+        String shown = FreezeLog.entries(dir).get(0);
+        assertTrue(shown, shown.contains("it was at sai2.exe (3 of 5 looks), ntdll.dll+0xe6f4 (2)"));
+        assertTrue(shown, shown.contains("called from SAI2.EXE, sai2.exe"));
+        log.begun(1, "today");
+        until("99% of a core");
+        String kept = new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
+        assertTrue(kept, kept.contains("an old freeze"));
+        assertFalse("the file itself is cleaned too", kept.toLowerCase().contains(".exe+0x"));
+    }
+
     @Test
     public void anErrorInALookDoesNotEndTheRecord() throws InterruptedException {
         int[] n = {0};
@@ -229,13 +246,13 @@ public class FreezeLogTest {
         List<String> l = FreezeLog.where(answer, () -> {
             assertFalse("an old one is not taken for the new one", answer.exists());
             try {
-                Files.write(answer.toPath(), "SAI's window answers\n\nit was at sai2.exe+0x2f41a0 (20 of 20 looks)\n".getBytes(StandardCharsets.UTF_8));
+                Files.write(answer.toPath(), "SAI's window answers\n\nit was at sai2.exe (20 of 20 looks)\n".getBytes(StandardCharsets.UTF_8));
             }
             catch (IOException e) {
                 throw new AssertionError(e);
             }
         }, 1000);
-        assertEquals("[in its code: SAI's window answers, in its code: it was at sai2.exe+0x2f41a0 (20 of 20 looks)]", l.toString());
+        assertEquals("[in its code: SAI's window answers, in its code: it was at sai2.exe (20 of 20 looks)]", l.toString());
         assertEquals("[where in its code: no answer from winhandler.exe]", FreezeLog.where(answer, () -> {}, 50).toString());
     }
 

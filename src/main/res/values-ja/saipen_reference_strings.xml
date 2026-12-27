@@ -5,7 +5,7 @@
     <string name="saipen_keys_add_reference">+ 資料: 参考画像のウィンドウ（表示／非表示）</string>
     <string name="saipen_action_reference">参考画像を表示／非表示</string>
     <string name="saipen_ref_title">参考画像</string>
-    <string name="saipen_ref_empty">画像をコピーして「貼り付け」（または Ctrl+V）、ほかのアプリからここへドロップ、または「開く」をタップ。F:\\References（SAI Drawings/References）の画像もここに出ます。</string>
+    <string name="saipen_ref_empty">ここか「+」をタップすると、ダウンロード、ギャラリー、ほかのフォルダーの画像を追加できます。コピーして「貼り付け」、ここへのドロップもできます。F:\\References（SAI Drawings/References）の画像もここに出ます。</string>
     <string name="saipen_ref_loading">画像を開いています…</string>
     <string name="saipen_ref_paste">貼り付け</string>
     <string name="saipen_ref_open">開く…</string>

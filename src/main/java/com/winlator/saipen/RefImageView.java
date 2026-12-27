@@ -14,12 +14,20 @@ import android.view.MotionEvent;
 import android.view.ScaleGestureDetector;
 import android.view.View;
 
+import java.util.function.IntConsumer;
+
 /**
  * The reference picture in its window (ReferencePanel): fitted whole at
  * first; two fingers zoom, turn and move it, one finger (or the pen) moves
  * it, a double tap fits it again, straight. A turn close to straight (or a
  * quarter turn) snaps to it. Drawn only when something changes: nothing runs
  * while the artist draws in SAI.
+ *
+ * With the pipette on (setPipette), or after holding still on the picture,
+ * one finger or the pen takes a colour instead: a round sample shows it over
+ * the finger, and it is taken when the finger lifts. It is the colour of the
+ * picture itself, also while it is shown in black and white. Two fingers
+ * still move and zoom.
  */
 @SuppressLint("ViewConstructor")
 final class RefImageView extends View {
@@ -42,9 +50,23 @@ final class RefImageView extends View {
     private float lastX, lastY, lastAngle;
     private int lastPointers;
 
+    /* the pipette: the picture without its look, the touch it follows, the
+     * colour under it (0: none) and who is told when it is taken */
+    private static final long CHECK_MS = 700, WAIT_MS = 8000;
+    private final Paint samplePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final float dp;
+    private Bitmap original;
+    private boolean pipette, picking, byHold, checked;
+    private float sampleX, sampleY;
+    private int sample;
+    private IntConsumer onTaken;
+    private Runnable onEmptyTap;
+    private final Runnable forgetSample = this::dropSample;
+
     RefImageView(Context c) {
         super(c);
-        float dp = c.getResources().getDisplayMetrics().density;
+        dp = c.getResources().getDisplayMetrics().density;
+        samplePaint.setTextAlign(Paint.Align.CENTER);
         hintPaint.setColor(Color.argb(0xB0, 0xF5, 0xF4, 0xFD));
         hintPaint.setTextSize(14 * dp);
         scaler = new ScaleGestureDetector(c, new ScaleGestureDetector.SimpleOnScaleGestureListener() {
@@ -54,17 +76,132 @@ final class RefImageView extends View {
             }
         });
         taps = new GestureDetector(c, new GestureDetector.SimpleOnGestureListener() {
-            @Override public boolean onDoubleTap(MotionEvent e) {
-                fitAgain();
+            @Override public boolean onSingleTapUp(MotionEvent e) {
+                if (bitmap == null && onEmptyTap != null) onEmptyTap.run();
                 return true;
             }
+
+            @Override public boolean onDoubleTap(MotionEvent e) {
+                if (!picking) fitAgain();
+                return true;
+            }
+
+            /* held still: the pipette, as in other drawing apps */
+            @Override public void onLongPress(MotionEvent e) {
+                if (pipette || lastPointers != 1 || onTaken == null) return;
+                startPick(true);
+                sampleUnder(e.getX(), e.getY());
+            }
         });
+    }
+
+    /** A tap where no picture is yet. */
+    void setOnEmptyTap(Runnable r) {
+        onEmptyTap = r;
+    }
+
+    // ---- the pipette ----------------------------------------------------
+
+    /** The picture without blur, black and white or values: its colours are
+     *  the ones taken. */
+    void setOriginal(Bitmap b) {
+        original = b;
+    }
+
+    void setOnTaken(IntConsumer c) {
+        onTaken = c;
+    }
+
+    /** On: every touch with one finger or the pen takes a colour. */
+    void setPipette(boolean on) {
+        pipette = on;
+        if (!on) dropSample();
+    }
+
+    /** SAI has the colour (a tick in the sample, then it goes), or not. */
+    void taken(boolean ok) {
+        if (picking || sample == 0) return;
+        removeCallbacks(forgetSample);
+        if (!ok) {
+            dropSample();
+            return;
+        }
+        checked = true;
+        invalidate();
+        postDelayed(forgetSample, CHECK_MS);
+    }
+
+    private void startPick(boolean held) {
+        removeCallbacks(forgetSample);
+        checked = false;
+        sample = 0;
+        picking = bitmap != null && onTaken != null;
+        byHold = held;
+    }
+
+    private void dropSample() {
+        removeCallbacks(forgetSample);
+        picking = byHold = checked = false;
+        if (sample == 0) return;
+        sample = 0;
+        invalidate();
+    }
+
+    private void sampleUnder(float x, float y) {
+        sampleX = x;
+        sampleY = y;
+        sample = colorUnder(x, y);
+        invalidate();
+    }
+
+    /** The picture's own colour under a point of the view; 0 beside it. */
+    private int colorUnder(float x, float y) {
+        Bitmap shown = bitmap, b = original != null ? original : bitmap;
+        if (shown == null || b.isRecycled()) return 0;
+        float s = RefLook.fit(getWidth(), getHeight(), shown.getWidth(), shown.getHeight()) * zoom;
+        float[] at = RefPick.place(x, y, getWidth() / 2f + panX, getHeight() / 2f + panY, shownTurn(turn), s, flip,
+            shown.getWidth(), shown.getHeight());
+        if (at[0] < 0 || at[1] < 0 || at[0] >= 1 || at[1] >= 1) return 0;
+        int bw = b.getWidth(), bh = b.getHeight(), px = (int) (at[0] * bw), py = (int) (at[1] * bh);
+        int r = RefPick.reach(s * shown.getWidth() / bw);
+        int x0 = Math.max(0, px - r), y0 = Math.max(0, py - r);
+        int w = Math.min(bw - 1, px + r) - x0 + 1, h = Math.min(bh - 1, py + r) - y0 + 1;
+        int[] around = new int[w * h];
+        b.getPixels(around, 0, w, x0, y0, w, h);
+        return RefPick.mean(around, w * h);
+    }
+
+    /** The colour as a round sample over the finger, and a small ring at the
+     *  very point it is taken from; a tick once SAI has it. */
+    private void drawSample(Canvas c) {
+        float radius = 26 * dp, edge = 3 * dp;
+        float[] at = RefPick.sampleAt(sampleX, sampleY, getWidth(), getHeight(), radius + edge, 62 * dp);
+        samplePaint.setStyle(Paint.Style.FILL);
+        samplePaint.setColor(Color.argb(0xB0, 0, 0, 0));
+        c.drawCircle(at[0], at[1], radius + edge + dp, samplePaint);
+        samplePaint.setColor(Color.WHITE);
+        c.drawCircle(at[0], at[1], radius + edge, samplePaint);
+        samplePaint.setColor(sample);
+        c.drawCircle(at[0], at[1], radius, samplePaint);
+        if (checked) {
+            samplePaint.setColor(RefLook.lightness(sample) > 140 ? Color.BLACK : Color.WHITE);
+            samplePaint.setTextSize(26 * dp);
+            c.drawText("\u2713", at[0], at[1] + 9 * dp, samplePaint);
+        }
+        samplePaint.setStyle(Paint.Style.STROKE);
+        samplePaint.setStrokeWidth(3 * dp);
+        samplePaint.setColor(Color.argb(0xB0, 0, 0, 0));
+        c.drawCircle(sampleX, sampleY, 6 * dp, samplePaint);
+        samplePaint.setStrokeWidth(1.5f * dp);
+        samplePaint.setColor(Color.WHITE);
+        c.drawCircle(sampleX, sampleY, 6 * dp, samplePaint);
     }
 
     /** The picture to show, or null for the hint; the zoom kept when only
      *  its look changed (`sameAspect`). */
     void setBitmap(Bitmap b, boolean keepZoom) {
         if (!keepZoom) { zoom = 1f; panX = 0; panY = 0; turn = 0; }
+        if (b == null || !keepZoom) dropSample();
         bitmap = b;
         invalidate();
     }
@@ -147,6 +284,7 @@ final class RefImageView extends View {
         c.scale(flip ? -s : s, s);
         c.drawBitmap(bitmap, -bitmap.getWidth() / 2f, -bitmap.getHeight() / 2f, paint);
         c.restore();
+        if (sample != 0) drawSample(c);
     }
 
     @SuppressLint("ClickableViewAccessibility")
@@ -154,8 +292,34 @@ final class RefImageView extends View {
     public boolean onTouchEvent(MotionEvent e) {
         /* the window's touches never reach the canvas under it */
         getParent().requestDisallowInterceptTouchEvent(true);
-        taps.onTouchEvent(e);
-        scaler.onTouchEvent(e);
+        int what = e.getActionMasked();
+        if (what == MotionEvent.ACTION_DOWN) {
+            if (pipette) startPick(false);
+            else dropSample();
+        }
+        /* a second finger: the picture is moved, no colour taken */
+        if (what == MotionEvent.ACTION_POINTER_DOWN || what == MotionEvent.ACTION_CANCEL) dropSample();
+        /* two colours taken quickly are no double tap */
+        if (!picking || byHold) {
+            taps.onTouchEvent(e);
+            scaler.onTouchEvent(e);
+        }
+        if (picking) {
+            sampleUnder(e.getX(), e.getY());
+            if (what == MotionEvent.ACTION_UP) {
+                picking = byHold = false;
+                if (sample != 0) {
+                    /* it stays until SAI has the colour */
+                    postDelayed(forgetSample, WAIT_MS);
+                    onTaken.accept(sample);
+                }
+            }
+            lastX = e.getX();
+            lastY = e.getY();
+            lastAngle = Float.NaN;
+            lastPointers = 1;
+            return true;
+        }
         int n = e.getPointerCount();
         float x = 0, y = 0;
         for (int i = 0; i < n; i++) {

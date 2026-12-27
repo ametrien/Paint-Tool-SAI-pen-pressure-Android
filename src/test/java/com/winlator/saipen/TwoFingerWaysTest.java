@@ -1,0 +1,108 @@
+package com.winlator.saipen;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
+import static org.junit.Assert.assertTrue;
+
+import org.junit.Test;
+
+import java.io.File;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class TwoFingerWaysTest {
+    @Test
+    public void nothingSavedOrNonsenseIsTheStandard() {
+        assertTrue(TwoFingerWays.read(null).isStandard());
+        assertTrue(TwoFingerWays.read(Collections.<String, Object>emptyMap()).isStandard());
+        Map<String, Object> m = new HashMap<>();
+        m.put(TwoFingerWays.PREF_ZOOM, "from a later Pen");
+        m.put(TwoFingerWays.PREF_TURN, 7);
+        assertTrue(TwoFingerWays.read(m).isStandard());
+    }
+
+    @Test
+    public void everyChoiceIsFoundAgain() {
+        Map<String, Object> m = new HashMap<>();
+        for (TwoFingerWays.Zoom z : TwoFingerWays.Zoom.values()) {
+            m.put(TwoFingerWays.PREF_ZOOM, z.id());
+            assertSame(z, TwoFingerWays.read(m).zoom);
+        }
+        for (TwoFingerWays.Move w : TwoFingerWays.Move.values()) {
+            m.put(TwoFingerWays.PREF_MOVE, w.id());
+            assertSame(w, TwoFingerWays.read(m).move);
+        }
+        for (TwoFingerWays.Turn t : TwoFingerWays.Turn.values()) {
+            m.put(TwoFingerWays.PREF_TURN, t.id());
+            assertSame(t, TwoFingerWays.read(m).turn);
+        }
+        for (TwoFingerWays.Speed s : TwoFingerWays.Speed.values()) {
+            m.put(TwoFingerWays.PREF_ZOOM_SPEED, s.id());
+            m.put(TwoFingerWays.PREF_MOVE_SPEED, s.id());
+            assertSame(s, TwoFingerWays.read(m).zoomSpeed);
+            assertSame(s, TwoFingerWays.read(m).moveSpeed);
+        }
+    }
+
+    @Test
+    public void whoHadTheOldSwitchOnKeepsSaisHand() {
+        Map<String, Object> m = new HashMap<>();
+        m.put(Gestures.TWO_FINGER_DRAG_PREF, true);
+        assertSame(TwoFingerWays.Move.HAND, TwoFingerWays.read(m).move);
+        assertFalse(TwoFingerWays.read(m).isStandard());
+        m.put(TwoFingerWays.PREF_MOVE, "fine");
+        assertSame("a choice made here counts more", TwoFingerWays.Move.FINE, TwoFingerWays.read(m).move);
+    }
+
+    @Test
+    public void theReportNamesThem() {
+        assertEquals("new (standard)", TwoFingerWays.STANDARD.zoomWords());
+        TwoFingerWays w = new TwoFingerWays(TwoFingerWays.Zoom.WHEEL, TwoFingerWays.Speed.X15,
+            TwoFingerWays.Move.OFF, TwoFingerWays.Speed.X1, TwoFingerWays.Turn.STEPS_15);
+        assertEquals("wheel, speed 1.5x", w.zoomWords());
+        assertEquals("off", w.moveWords());
+        assertEquals("steps_15", w.turnWords());
+    }
+
+    /** Every text of the page in every language, with the same places for numbers. */
+    @Test
+    public void everyLanguageHasEveryText() throws Exception {
+        File res = null;
+        for (String p : new String[] {"src/main/res", "app/src/main/res"}) if (new File(p).isDirectory()) res = new File(p);
+        org.junit.Assume.assumeTrue(res != null);
+        Map<String, String> en = texts(res, "values");
+        assertTrue(en.size() > 20);
+        for (String v : new String[] {"values-ru", "values-ja", "values-zh-rCN"}) {
+            Map<String, String> other = texts(res, v);
+            assertEquals(v, en.keySet(), other.keySet());
+            for (String k : en.keySet()) {
+                assertEquals(v + " " + k, places(en.get(k)), places(other.get(k)));
+                assertEquals(v + " " + k, en.get(k).split("\\\\n", -1).length, other.get(k).split("\\\\n", -1).length);
+            }
+        }
+    }
+
+    private static Map<String, String> texts(File res, String folder) throws Exception {
+        String s = new String(Files.readAllBytes(new File(res, folder + "/saipen_gestures_strings.xml").toPath()), "UTF-8");
+        Map<String, String> out = new HashMap<>();
+        Matcher m = Pattern.compile("<string name=\"(saipen_two_[a-z_]+)\">(.*?)</string>", Pattern.DOTALL).matcher(s);
+        while (m.find()) out.put(m.group(1), m.group(2));
+        return out;
+    }
+
+    private static Set<String> places(String s) {
+        List<String> l = new ArrayList<>();
+        Matcher m = Pattern.compile("%[sd]").matcher(s);
+        while (m.find()) l.add(m.group());
+        return new HashSet<>(l);
+    }
+}

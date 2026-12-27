@@ -6,7 +6,7 @@
     <plurals name="saipen_gestures_value_changed">
         <item quantity="other">%d 件変更</item>
     </plurals>
-    <string name="saipen_gestures_note">指とペンのジェスチャーで SAI に何をさせるか選べます。4本指タップは常にメニューを開き、2本指は常にキャンバスのスクロール・拡大縮小・回転です。</string>
+    <string name="saipen_gestures_note">指とペンのジェスチャーで SAI に何をさせるか選べます。4本指タップは常にメニューを開き、2本指はキャンバスのスクロール・拡大縮小・回転です。</string>
     <string name="saipen_gestures_fingers">指</string>
     <string name="saipen_gestures_pen">ペンのボタン</string>
     <string name="saipen_gestures_wheel">マウスホイール（試験的）</string>
@@ -16,8 +16,6 @@
     <string name="saipen_gestures_reset">標準に戻す</string>
     <string name="saipen_gestures_reset_all">すべてのジェスチャーを標準に戻す</string>
     <string name="saipen_gestures_more_devices">その他のデバイス</string>
-    <string name="saipen_gestures_two_drag">2本指でキャンバスをなめらかに動かす（試験的）</string>
-    <string name="saipen_gestures_two_drag_note">試験的な機能で、最初はオフです。キャンバスは段階的ではなく、SAI の手のひらツールのように指に合わせて動きます。2本の指をキャンバスの上に置いて始めてください。パネルの上では、そこを押したことになります。オンの間は、絵をこまめに保存してください。SAI が固まったり、動きが悪くなったりしたら、オフにして教えてください。</string>
     <string name="saipen_gestures_pinch_reverse">ピンチの拡大縮小を逆にする</string>
     <string name="saipen_gestures_pinch_reverse_note">SAI で「マウスホイールでのビューの拡大と縮小の向きを逆にする」をオンにしている場合はオンにしてください。SAI はピンチも逆にしてしまいます。</string>
     <string name="saipen_gestures_edge_note">端からのスワイプは各辺の中央部分で使えます。それ以外は Android の「戻る」ジェスチャー用です。</string>
@@ -88,4 +86,32 @@
     <string name="saipen_gestures_hold_note">描いている途中でも、4本指を少しのあいだ動かさずに置くと、SAI の上でこれらを変更できます。</string>
     <string name="saipen_gestures_pen_tablet">外部ペンタブレット（SAI 2 の再起動が必要）</string>
     <string name="saipen_gestures_pen_tablet_note">Wacom Intuos や XP-Pen など、USB で接続したペンタブレットを使うときはオンにしてください。Winlator がポインターを捕まえなくなり、ペンが 1:1 で動きます。Winlator の設定の「Capture pointer on external mouse」と同じ設定で、オンとオフが逆になっています。次に SAI 2 を起動したときから有効になります。マウスの場合はオフのままにしてください。</string>
+    <!-- how two fingers zoom, move and rotate (TwoFingerWays). A way's first line is its name,
+         the second says what it is or what it is for -->
+    <string name="saipen_two_title">2本指：拡大縮小・移動・回転</string>
+    <string name="saipen_two_note">2本指での拡大縮小・移動・回転が遅いときや反応しないときは、ここで別の方法を試してください。SAI を開いたまま、すぐに切り替わります。「標準に戻す」ですべて元に戻ります。\n\nSAI の手のひらツールを使う方法は試験的です。2本の指をキャンバスの上に置いて始めてください。パネルの上では、そこを押したことになります。使っている間は、絵をこまめに保存してください。\n\nSnapdragon 以外のチップのタブレットでは拡大縮小の問題が起きやすいのではないかと思っていますが、まだはっきりとは分かっていません。効果のある方法があれば、どの方法か、どのタブレットかを教えてください。</string>
+    <string name="saipen_two_zoom">拡大縮小</string>
+    <string name="saipen_two_zoom_speed">拡大縮小の速さ</string>
+    <string name="saipen_two_move">キャンバスの移動</string>
+    <string name="saipen_two_move_speed">移動の速さ</string>
+    <string name="saipen_two_turn">キャンバスの回転</string>
+    <string name="saipen_two_off">オフ</string>
+    <string name="saipen_two_speed_standard">%s（標準）</string>
+    <string name="saipen_two_zoom_new">新しい方法（標準）\nPen 0.7.5 から</string>
+    <string name="saipen_two_zoom_mixed">新旧の中間\n送り方は新しい方法、待ち方は古い方法</string>
+    <string name="saipen_two_zoom_old">古い方法\nPen 0.7.4 までと同じ</string>
+    <string name="saipen_two_zoom_at_once">待たずに送る\n1段階ごとにすぐ SAI に届きます</string>
+    <string name="saipen_two_zoom_steady">一定のペース\n1秒に約8段階</string>
+    <string name="saipen_two_zoom_wheel">マウスホイールとして\n拡大縮小が反応しないときに</string>
+    <string name="saipen_two_zoom_lift">指を離したとき\nSAI は1回だけ拡大縮小します。遅いタブレット向け</string>
+    <string name="saipen_two_move_steps">段階的に（標準）</string>
+    <string name="saipen_two_move_fine">もっと小刻みに\n速さは同じで、動きが細かくなります</string>
+    <string name="saipen_two_move_keys">矢印キーで\n移動が反応しないときに</string>
+    <string name="saipen_two_move_hand">手のひらツールでなめらかに（試験的）\nキャンバスが指に合わせて動きます</string>
+    <string name="saipen_two_move_hops">手のひらツールで飛び飛びに（試験的）\nSAI の描き直しが減ります。遅いタブレット向け</string>
+    <string name="saipen_two_move_lift">指を離したとき（試験的）\n最後に手のひらツールで1回だけ動かします</string>
+    <string name="saipen_two_turn_follow">指に合わせて（標準）</string>
+    <string name="saipen_two_turn_clear">はっきり回したときだけ\nピンチでうっかり回転するのを防ぎます</string>
+    <string name="saipen_two_turn_steps">約%d°ずつ</string>
+    <string name="saipen_two_turn_lift">指を離したとき\nSAI は1回だけ回転します。遅いタブレット向け</string>
 </resources>

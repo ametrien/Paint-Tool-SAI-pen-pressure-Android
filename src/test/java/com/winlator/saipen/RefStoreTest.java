@@ -119,4 +119,57 @@ public class RefStoreTest {
         assertEquals(2_000_000, l.get(0).lastModified());
         assertFalse(old.exists());
     }
+
+    private static String names(RefStore s) {
+        StringBuilder b = new StringBuilder();
+        for (File f : s.pictures()) b.append(b.length() > 0 ? " " : "").append(f.getName());
+        return b.toString();
+    }
+
+    @Test
+    public void downloadsShowsItsFoldersTooButNotSaisOrHiddenOnes() throws Exception {
+        File dl = tmp.newFolder("Download");
+        put(dl, "old.jpg", 1_000_000);
+        put(new File(dl, "Telegram"), "new.png", 5_000_000);
+        put(dl, ".pending-1-half.jpg", 9_000_000);
+        put(new File(dl, ".thumbnails"), "t.jpg", 9_000_000);
+        put(new File(dl, "brushtex"), "canvas.bmp", 9_000_000);
+        put(new File(dl, "sai2/any"), "x.png", 9_000_000);
+        put(new File(dl, "sai2"), "SAI2.exe", 9_000_000);
+        assertEquals("new.png old.jpg", names(RefStore.downloads(dl)));
+        /* SAI unpacked straight into Downloads hides nothing else */
+        put(dl, "sai2.exe", 1_000_000);
+        assertEquals("new.png old.jpg", names(RefStore.downloads(dl)));
+    }
+
+    @Test
+    public void downloadsIsNeverChanged() throws Exception {
+        File dl = tmp.newFolder("Download");
+        File a = put(dl, "a.png", 1_000_000);
+        RefStore s = RefStore.downloads(dl);
+        assertFalse(s.mayRemove());
+        s.remove(a);
+        assertTrue(a.exists());
+        try {
+            s.newFile(1);
+            org.junit.Assert.fail();
+        }
+        catch (IllegalStateException expected) {
+            assertEquals(1, dl.list().length);
+        }
+    }
+
+    @Test
+    public void aNewDownloadIsShownElseTheLastOne() throws Exception {
+        File dl = tmp.newFolder("Download");
+        File a = put(dl, "a.png", 1_000_000), b = put(new File(dl, "in"), "a.png", 2_000_000);
+        RefStore s = RefStore.downloads(dl);
+        String newest = s.key(s.newest());
+        assertEquals("in" + File.separator + "a.png", newest);
+        assertEquals(b, s.shownOrNew(null, null));
+        assertEquals(a, s.shownOrNew("a.png", newest));
+        File c = put(dl, "c.png", 3_000_000);
+        s.lookAgain();
+        assertEquals(c, s.shownOrNew("a.png", newest));
+    }
 }

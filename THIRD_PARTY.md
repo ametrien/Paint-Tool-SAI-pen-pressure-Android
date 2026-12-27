@@ -18,7 +18,7 @@ licence certificate.
 | Eye icons of the settings (`src/main/res/drawable/ic_saipen_eye.xml`, `ic_saipen_eye_off.xml`) | ISC, "eye" and "eye-off" from [Lucide](https://lucide.dev), Copyright (c) 2026 Lucide Icons and Contributors; redrawn as Android vector drawables from their SVG paths | <https://github.com/lucide-icons/lucide> (`icons/eye.svg`, `icons/eye-off.svg`) |
 | `winhandler.exe` (`winhandler/`), in place of Winlator's | GNU GPL 3 with the same additional terms | this repository; written from the protocol in Winlator's `WinHandler.java`, built with MinGW-w64 by `build.sh` |
 | `saistart.dll` (`saistart/`), SAI's start made shorter | GNU GPL 3 with the same additional terms | this repository; built with MinGW-w64 by `build.sh` |
-| `wintab32.dll` (`third_party/wintab/`) | GNU GPL 3 with the same additional terms | [SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix), commit `c1c5e36`, `wintab-src/`; built with MinGW-w64, whose runtime is linked in (its notices are in `LICENSES.txt`) |
+| `wintab32.dll` (`third_party/wintab/`) | GNU GPL 3 with the same additional terms | [SAI Pen Pressure for macOS](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix), folder `wintab-src/`. The exact source of a release's DLL is in that release's `SAI-Pen-<version>-sources.tar`, under `wintab-src/`, and can be newer than the one in that repository. Built with MinGW-w64, whose runtime is linked in (its notices are in `LICENSES.txt`) |
 | 3D body of the reference window: three.js (`src/main/assets/saipen/pose3d/three/`: `three.module.min.js`, `OrbitControls.js`, `GLTFLoader.js`, `BufferGeometryUtils.js`) | MIT, Copyright © 2010-2023 three.js authors (`three/LICENSE`) | <https://github.com/mrdoob/three.js>, release r160 (npm `three@0.160.0`), files as published |
 | 3D body of the reference window: the two bodies (`src/main/assets/saipen/pose3d/woman.glb`, `man.glb`) | CC0 1.0 (public domain), by Quaternius; textures, eyebrows and a helper sphere taken out, exported again with Blender 4.5 | "Universal Base Characters", free Standard version: <https://quaternius.com/packs/universalbasecharacters.html> |
 | 3D body page (`src/main/assets/saipen/pose3d/index.html`) | GNU GPL 3 with the same additional terms | this repository |
@@ -35,17 +35,22 @@ Winlator 11.2 in November 2026; the changes to Winlator's own files are in
 
 ## Inside Winlator's archives (assets)
 
-Winlator ships these already built, in `.tzst` archives. `build.sh` changes them in three ways only:
+Winlator ships these already built, in `.tzst` archives. `build.sh` changes them in four ways only:
 it rewrites the data folder path `/data/data/com.winlator/` to `/data/data/sai.penpress/` inside
-them (`tools/rewrite_tar.py`), it leaves out files we may not pass on (see "Left out" below), and it
-adds one rule of ours to Box64 (since December 2026): in a loop that waits for another thread, every
-read keeps its place (`box64/spin-wait.c` has the code and says why, `tools/box64_spin_wait.py` puts
-it in).
+them (`tools/rewrite_tar.py`); it lets Wine's `ntdll.so` read the computer's serial number from a
+file of the app instead of `/sys/class/dmi/id/product_serial`, which Android does not have (the same
+tool; `DeviceSerial.java` writes the file, one number per device); it leaves out files we may not
+pass on (see "Left out" below); and it adds one rule of ours to Box64 (since December 2026): in a
+loop that waits for another thread, every read keeps its place (`box64/spin-wait.c` has the code and
+says why, `tools/box64_spin_wait.py` puts it in).
 On the device the app then changes four places in Wine's `ntdll.so` (since December 2026):
 `src/main/java/com/winlator/saipen/WineLookup.java` has the bytes and says what they change in
 Wine's `dlls/ntdll/unix/file.c`. For SAI it also changes six places in Wine's `win32u.so` (since
 December 2026): `src/main/java/com/winlator/saipen/WineWindows.java` has those bytes and says what
-they change in Wine's `dlls/win32u/window.c`.
+they change in Wine's `dlls/win32u/window.c`. The app also changes some of Wine's settings (fonts
+for Chinese, Japanese and Korean text, the time zone, parts of Wine that SAI does not need):
+`FontLink.java`, `WineTimeZone.java`, `WineParts.java` and `WineFonts.java` in the same folder say
+which.
 
 Built by Winlator's author, with the source in their own repositories. The commit given is the
 last one before Winlator 11.2 (14 November 2026); which commit each file was built from exactly

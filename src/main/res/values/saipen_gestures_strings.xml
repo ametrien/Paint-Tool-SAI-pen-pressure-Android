@@ -7,7 +7,7 @@
         <item quantity="one">%d changed</item>
         <item quantity="other">%d changed</item>
     </plurals>
-    <string name="saipen_gestures_note">Choose what each finger and pen gesture does in SAI. A four-finger tap always opens the menu, and two fingers always scroll, zoom and rotate the canvas.</string>
+    <string name="saipen_gestures_note">Choose what each finger and pen gesture does in SAI. A four-finger tap always opens the menu, and two fingers scroll, zoom and rotate the canvas.</string>
     <string name="saipen_gestures_fingers">Fingers</string>
     <string name="saipen_gestures_pen">Pen buttons</string>
     <string name="saipen_gestures_wheel">Mouse wheel (experimental)</string>
@@ -17,8 +17,6 @@
     <string name="saipen_gestures_reset">Back to standard</string>
     <string name="saipen_gestures_reset_all">All gestures back to standard</string>
     <string name="saipen_gestures_more_devices">Other devices</string>
-    <string name="saipen_gestures_two_drag">Two fingers move the canvas smoothly (experimental)</string>
-    <string name="saipen_gestures_two_drag_note">Experimental, off unless you turn it on. The canvas follows your fingers, as with SAI\'s hand tool, and does not move in steps. Start with both fingers on the canvas: on a panel it counts as a press there. Save your drawing often while it is on. If SAI freezes or the canvas moves worse, turn it off and please tell me.</string>
     <string name="saipen_gestures_pinch_reverse">Pinch zooms the other way</string>
     <string name="saipen_gestures_pinch_reverse_note">Turn this on if you ticked SAI\'s option to reverse the mouse wheel\'s zoom: SAI turns the pinch round as well.</string>
     <string name="saipen_gestures_edge_note">Swipes from the edge work in the middle of each side: Android keeps the rest for its Back gesture.</string>
@@ -89,4 +87,32 @@
     <string name="saipen_gestures_hold_note">While drawing, hold four fingers still for a moment to change them over SAI.</string>
     <string name="saipen_gestures_pen_tablet">External pen tablet (restart SAI 2)</string>
     <string name="saipen_gestures_pen_tablet_note">Turn this on for a pen tablet or drawing pad connected by USB, such as a Wacom Intuos or an XP-Pen: Winlator then lets go of the pointer and the pen works 1:1. It is the same setting as \"Capture pointer on external mouse\" in Winlator\'s settings, turned the other way round. It takes effect the next time SAI 2 starts. Leave it off for a mouse.</string>
+    <!-- how two fingers zoom, move and rotate (TwoFingerWays). A way's first line is its name,
+         the second says what it is or what it is for -->
+    <string name="saipen_two_title">Two fingers: zoom, move, rotate</string>
+    <string name="saipen_two_note">If zooming, moving or rotating with two fingers is slow or does nothing, try other choices here. They work right away, and SAI can stay open. “Back to standard” undoes them all.\n\nThe choices with SAI\'s hand are experimental. Start with both fingers on the canvas: on a panel it counts as a press there. Save your drawing often while you use one.\n\nI suspect that zoom has more trouble on tablets without a Snapdragon chip, but I don\'t know yet. If a choice helps, please tell me which one and which tablet you have.</string>
+    <string name="saipen_two_zoom">Zoom</string>
+    <string name="saipen_two_zoom_speed">Zoom speed</string>
+    <string name="saipen_two_move">Move the canvas</string>
+    <string name="saipen_two_move_speed">Move speed</string>
+    <string name="saipen_two_turn">Rotate the canvas</string>
+    <string name="saipen_two_off">Off</string>
+    <string name="saipen_two_speed_standard">%s (standard)</string>
+    <string name="saipen_two_zoom_new">New way (standard)\nSince Pen 0.7.5</string>
+    <string name="saipen_two_zoom_mixed">Between new and old\nSends like the new way, waits like the old one</string>
+    <string name="saipen_two_zoom_old">Old way\nAs up to Pen 0.7.4</string>
+    <string name="saipen_two_zoom_at_once">Without waiting\nEvery step goes to SAI at once</string>
+    <string name="saipen_two_zoom_steady">Steady\nAbout eight steps a second</string>
+    <string name="saipen_two_zoom_wheel">Like a mouse wheel\nWorth a try if zoom does nothing</string>
+    <string name="saipen_two_zoom_lift">When you lift your fingers\nSAI zooms only once: for slow tablets</string>
+    <string name="saipen_two_move_steps">In steps (standard)</string>
+    <string name="saipen_two_move_fine">In smaller steps\nJust as fast, but finer</string>
+    <string name="saipen_two_move_keys">With the arrow keys\nWorth a try if moving does nothing</string>
+    <string name="saipen_two_move_hand">Smoothly, with SAI\'s hand (experimental)\nThe canvas follows your fingers</string>
+    <string name="saipen_two_move_hops">With SAI\'s hand, in jumps (experimental)\nSAI draws less often: for slow tablets</string>
+    <string name="saipen_two_move_lift">When you lift your fingers (experimental)\nSAI\'s hand moves it once, at the end</string>
+    <string name="saipen_two_turn_follow">Follows your fingers (standard)</string>
+    <string name="saipen_two_turn_clear">Only after a clear turn\nSo a pinch doesn\'t rotate by accident</string>
+    <string name="saipen_two_turn_steps">In steps of about %d°</string>
+    <string name="saipen_two_turn_lift">When you lift your fingers\nSAI rotates only once: for slow tablets</string>
 </resources>

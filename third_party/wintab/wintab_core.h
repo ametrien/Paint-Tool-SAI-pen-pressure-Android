@@ -191,29 +191,6 @@ static int wtc_cursor_streak(int streak, int32_t ourX, int32_t ourY,
     return streak < 1000000 ? streak + 1 : streak;
 }
 
-/* GETTING SAI TO RE-READ ITS TABLET AREA AFTER A SCREEN CHANGE (#37).
- *
- * (More in MULTI-MONITOR-FINDINGS.md.) SAI copies the tablet area out of
- * WTGetW() into its own fields and maps every packet with those copies. It
- * calls WTGetW() at start-up and in exactly one other place: on WT_CTXOVERLAP
- * (base + 4) arriving at its WinTab control window, class
- * "sflWintabCtrlWindow". SAI only opens its context on that window in one of
- * its WinTab modes; in the other it hands WTOpenW() its main window
- * ("sflRootWindow"), where WT_CTXUPDATE and WT_INFOCHANGE are ignored and
- * WT_CTXOVERLAP merely clears a flag.
- *
- * So the extra message goes out only when the window SAI gave us is the
- * control window. THE TRAP: the message number and the class name are what
- * SAI goes by; "tidying" either (base + 3, a different
- * spelling, a case-insensitive guess at another class) silently brings back
- * "restart SAI for pressure there" with nothing failing at build time. */
-#define WTC_CTXOVERLAP_OFFSET 4
-#define WTC_SAI_WINTAB_WINDOW "sflWintabCtrlWindow"
-
-static int wtc_sai_rereads_on_overlap(const char *window_class) {
-    return window_class && strcmp(window_class, WTC_SAI_WINTAB_WINDOW) == 0;
-}
-
 /* How far (Windows pixels) our pen may sit from Wine's cursor, and for how
  * many consecutive hover samples, before the DLL stops trusting its own
  * position. Generous on purpose: the cursor trails the tablet by a frame or
@@ -591,13 +568,13 @@ static uint32_t wtc_recv_wait_ms(int pending, int have_activity, uint32_t now, u
  * GetPropW with a wineserver round trip: measured on a Galaxy Tab S6 Lite
  * (2026-11-26, WINEDEBUG=+server), 6.2 of the 16.4 requests SAI's UI thread
  * made per pen packet, for an answer that never changes while the window
- * lives. The DLL patches SAI's imports of GetPropW/SetPropW (wintab32.c) and
+ * lives. The DLL puts its own GetPropW/SetPropW before Wine's (wintab32.c) and
  * keeps the answers here.
  *
  * Rules, all of them about never handing SAI a stale pointer:
  *   - only that one property name is cached, nothing else;
  *   - a NULL answer is never cached (the window may not have set it yet);
- *   - SetPropW for that name, through SAI's imports, replaces or drops the
+ *   - SetPropW for that name replaces or drops the
  *     entry (SAI imports no RemovePropW);
  *   - wintab32.c checks IsWindow() on every hit (in-process in Wine for a
  *     window of this process) and drops the entry of a window that is gone;
@@ -646,11 +623,11 @@ static int wtc_is_wininfo_name(const uint16_t *name) {
  * every message SAI's UI thread takes off its queue. As a WH_GETMESSAGE hook
  * that cost three wineserver round trips per message (start_hook_chain,
  * get_hook_info, finish_hook_chain): 4.6 per pen packet on the Tab S6 Lite.
- * Run from SAI's own GetMessageW/PeekMessageW imports instead it costs none.
- * The hook stays as the fallback: when the imports could not be patched, or
+ * Run from the DLL's own version of Wine's GetMessageW/PeekMessageW it costs none.
+ * The hook stays as the fallback: when Wine's could not be redirected, or
  * when WT_MSG_HOOK=1 asks for it. */
-static int wtc_msg_filter_by_imports(int imports_patched, int force_hook) {
-    return imports_patched && !force_hook;
+static int wtc_msg_filter_direct(int redirected, int force_hook) {
+    return redirected && !force_hook;
 }
 
 /* PeekMessage's flags to the hook's wParam: PM_REMOVE (1) or PM_NOREMOVE (0).
