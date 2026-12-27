@@ -196,6 +196,8 @@ public final class StartupCover {
                 Guard.run("the reference window", () -> ReferencePanel.attach(activity, root));
                 /* four fingers held still: the gestures' settings over SAI */
                 Guard.run("the gestures' settings over SAI", () -> GesturesOverlay.attach(activity));
+                /* did SAI open WinTab: for Report a problem */
+                Guard.run("the WinTab check", () -> WinTabCheck.attach(activity, xServer));
             }
         }, 150);
     }

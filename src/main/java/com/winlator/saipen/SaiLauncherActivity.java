@@ -755,6 +755,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
         else r.item("Found", "no");
         if (container != null) r.item("Licence added", SaiLocator.installedLicences(saiV2Dir()).isEmpty() ? "no" : "yes");
+        r.item("SAI uses WinTab", WinTabCheck.report(prefs, saiDir));
         r.item("Settings from a PC or brush packs", BrushImport.hasSaiSettings(SaiPenSetup.settingsFolder()) ? "yes" : "no");
 
         /* SAI Pen's own settings */

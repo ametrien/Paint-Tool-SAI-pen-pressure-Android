@@ -95,6 +95,7 @@ public final class SaiPenSetup {
         FileUtils.writeString(new File(driveC, "wt_pmax.txt"), String.valueOf(PenWire.PMAX));
         /* the app's side of the count, next to the DLL's C:\wt_status.txt */
         PenSampleSender.statusFile = new File(driveC, "saipen_status.txt");
+        WinTabCheck.forget(driveC);    /* the DLL's status of the session before */
         /* the page our DLL maps when SAI starts; without it the DLL does what it always did */
         try {
             FasterInk.page = InkPage.create(new File(driveC, InkPage.FILE));
