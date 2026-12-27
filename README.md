@@ -857,6 +857,8 @@ until SAI is open:
 | Galaxy S24 Ultra | Snapdragon 8 Gen 3 | Cortex-X4, 3.4 GHz | about 5 s |
 | Galaxy Tab S6 Lite (2022) | Snapdragon 720G | Cortex-A76, 2.3 GHz (2 fast + 6 slow cores) | about 21 s |
 
+Both were measured with Pen 0.5.5. Since 0.7.5 the Galaxy Tab S6 Lite needs about 8 s.
+
 Why it takes so long (our best understanding, not measured step by step yet):
 
 - **Almost all of the start runs on one core at a time.** Wine (the layer that runs Windows
@@ -875,6 +877,26 @@ about 4 times less, close to 5 s vs 21 s. A processor with half the S24 Ultra's 
 will likely start SAI in about 10 s. Only a rough guide: storage, RAM and what else is running
 change it a bit. The same single-core speed also decides how smoothly you draw: see
 [Which device should I use](#which-device-should-i-use-so-that-sai-doesnt-lag).
+
+</details>
+
+<details>
+<summary><a id="why-is-sai-slow-after-a-restart"></a><b>Why is SAI so slow to start right after I restart my tablet?</b></summary>
+
+Because Android is still busy starting up itself. In the first minute or so after a restart it opens many
+programs of its own in the background, and SAI has to share the processor, the memory and the storage
+with them. That is most likely the reason; what we measured is how long it takes, on a Galaxy Tab S6 Lite (2022):
+
+| When SAI is opened | SAI starts in |
+|---|---|
+| about 1 minute after a restart | 36 to 39 s |
+| 2 to 3½ minutes after a restart | about 10 s |
+| any other time | about 8 s |
+
+**What to do:** after a restart, wait 2 to 3 minutes before you open SAI. Pen's **Start SAI2** button can
+also take longer to appear in that first minute. Nothing is broken, and the next starts are fast again.
+
+These are one or two tries each on one tablet: a faster device will need less time, a slower one more.
 
 </details>
 
