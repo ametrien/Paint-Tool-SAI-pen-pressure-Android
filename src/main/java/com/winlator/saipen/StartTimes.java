@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
  *
  * THE TRAP: a new SAI's first start takes longer, so does the first one of a new
  * Pen (it fills Box64's cache, CodeCache, the next ones read it), and so does one
- * the old way (StartHelp): all stay out of the average and are said beside it.
+ * the old way (StartHelp), and the first after the device was restarted (DeviceStart): all stay out of the average and are said beside it.
  *
  * Versions and numbers only: nothing private. No Android types: the JVM
  * tests feed it numbers.
@@ -32,18 +32,18 @@ public final class StartTimes {
     /** The newest starts kept of one version, and the newest versions kept. */
     static final int PER_VERSION = 30, VERSIONS = 12;
 
-    private static final Pattern LINE = Pattern.compile("(\\S+) (\\d+) (-?\\d+) (first|update|old|usual)");
+    private static final Pattern LINE = Pattern.compile("(\\S+) (\\d+) (-?\\d+) (first|update|old|restart|usual)");
     private static final Pattern LOG_VERSION = Pattern.compile("^(?:SAI )?Pen (\\S+) speed log", Pattern.MULTILINE);
     private static final Pattern LOG_LIFTED = Pattern.compile("^\\s*(\\d+)\\.(\\d)s  start-up cover lifted", Pattern.MULTILINE);
 
     private StartTimes() {}
 
     /** SAI came up: totalMs until it could be used, windowMs until its window (-1: not known). */
-    public static synchronized void add(File dir, String version, long totalMs, long windowMs, boolean first, boolean oldWay) {
+    public static synchronized void add(File dir, String version, long totalMs, long windowMs, boolean first, boolean oldWay, boolean restarted) {
         String v = version == null || version.trim().isEmpty() ? "?" : version.trim().replaceAll("\\s+", "-");
         if (totalMs <= 0) return;
         List<String> lines = read(new File(dir, FILE));
-        lines.add(v + " " + totalMs + " " + windowMs + " " + kind(lines, v, first, oldWay));
+        lines.add(v + " " + totalMs + " " + windowMs + " " + kind(lines, v, first, oldWay, restarted));
         try {
             Files.write(new File(dir, FILE).toPath(),
                 (String.join("\n", trimmed(lines)) + "\n").getBytes(StandardCharsets.UTF_8));
@@ -59,13 +59,13 @@ public final class StartTimes {
      * newest starts of the same kind, or of the versions before while it has none. 0: nothing to go by
      * (a SAI's first start and one the old way take much longer than a usual one, so those never mix).
      */
-    public static synchronized long expected(File dir, String version, boolean first, boolean oldWay) {
+    public static synchronized long expected(File dir, String version, boolean first, boolean oldWay, boolean restarted) {
         String v = version == null ? "" : version.trim().replaceAll("\\s+", "-");
         List<String> lines = read(new File(dir, FILE));
-        String kind = kind(lines, v, first, oldWay);
+        String kind = kind(lines, v, first, oldWay, restarted);
         long ms = newest(lines, v, kind);
-        /* no update before this one was timed: nearly as long as a usual start */
-        return ms == 0 && kind.equals("update") ? newest(lines, v, "usual") : ms;
+        /* no update, or no start after a restart, before this one was timed: a usual start is all there is to go by */
+        return ms == 0 && (kind.equals("update") || kind.equals("restart")) ? newest(lines, v, "usual") : ms;
     }
 
     private static long newest(List<String> lines, String v, String kind) {
@@ -79,9 +79,10 @@ public final class StartTimes {
         return !own.isEmpty() ? average(own) : others.isEmpty() ? 0 : average(others);
     }
 
-    private static String kind(List<String> lines, String version, boolean first, boolean oldWay) {
+    private static String kind(List<String> lines, String version, boolean first, boolean oldWay, boolean restarted) {
         if (oldWay) return "old";
         if (first) return "first";
+        if (restarted) return "restart";
         /* one the old way does not fill the cache, so it is not this version's first */
         for (String l : lines) if (l.startsWith(version + " ") && !l.endsWith(" old")) return "usual";
         return "update";
@@ -128,14 +129,14 @@ public final class StartTimes {
     }
 
     static List<String> report(List<String> lines, List<String> logs) {
-        Map<String, List<long[]>> usual = new LinkedHashMap<>(), first = new LinkedHashMap<>(), update = new LinkedHashMap<>(), old = new LinkedHashMap<>();
+        Map<String, List<long[]>> usual = new LinkedHashMap<>(), first = new LinkedHashMap<>(), update = new LinkedHashMap<>(), old = new LinkedHashMap<>(), restart = new LinkedHashMap<>();
         Map<String, List<Long>> fromLogs = new LinkedHashMap<>();
         for (String l : lines) {
             Matcher m = LINE.matcher(l);
             if (!m.matches()) continue;
             String v = m.group(1), kind = m.group(4);
-            for (Map<String, List<long[]>> k : Arrays.asList(usual, first, update, old)) k.computeIfAbsent(v, x -> new ArrayList<>());
-            (kind.equals("old") ? old : kind.equals("first") ? first : kind.equals("update") ? update : usual).get(v)
+            for (Map<String, List<long[]>> k : Arrays.asList(usual, first, update, old, restart)) k.computeIfAbsent(v, x -> new ArrayList<>());
+            (kind.equals("old") ? old : kind.equals("first") ? first : kind.equals("update") ? update : kind.equals("restart") ? restart : usual).get(v)
                 .add(new long[] {Long.parseLong(m.group(2)), Long.parseLong(m.group(3))});
         }
         for (String log : logs) {
@@ -158,6 +159,7 @@ public final class StartTimes {
             if (!window.isEmpty()) s += ", SAI's window after " + sec(average(window));
             if (!first.get(v).isEmpty()) s += "; a SAI's first start " + times(totals(first.get(v)));
             if (!update.get(v).isEmpty()) s += "; the first start of this version " + times(totals(update.get(v)));
+            if (!restart.get(v).isEmpty()) s += "; the first start after the device was restarted " + times(totals(restart.get(v)));
             if (!old.get(v).isEmpty()) s += "; the old way " + times(totals(old.get(v)));
             out.add(s);
         }

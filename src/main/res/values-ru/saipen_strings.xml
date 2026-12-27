@@ -3,6 +3,7 @@
     <string name="saipen_installing">Устанавливаю Wine. Это один раз, займёт пару минут.</string>
     <string name="saipen_preparing">Готовлю</string>
     <string name="saipen_searching">Ищу SAI</string>
+    <string name="saipen_opening">Открываю ваш SAI</string>
     <string name="saipen_ready">SAI готова</string>
     <string name="saipen_incomplete">Нашёлся sai2.exe, но без файлов рядом (sai2.ini и папки init). Положи на устройство всю папку SAI.</string>
     <string name="saipen_not_found">SAI не найдена. Скачай её с сайта SAI и положи папку в «Загрузки».</string>

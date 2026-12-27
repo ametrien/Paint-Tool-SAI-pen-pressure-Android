@@ -3,6 +3,7 @@
     <string name="saipen_installing">正在设置 Wine。只需一次，约需几分钟。</string>
     <string name="saipen_preparing">正在准备</string>
     <string name="saipen_searching">正在查找 SAI</string>
+    <string name="saipen_opening">正在打开您的 SAI</string>
     <string name="saipen_ready">SAI 已就绪</string>
     <string name="saipen_incomplete">找到了 sai2.exe，但没有找到它旁边的文件（sai2.ini 和 init 文件夹）。请把整个 SAI 文件夹放到设备上。</string>
     <string name="saipen_not_found">没有找到 SAI。请从 SAI 官网下载，并把文件夹放在“下载”中。</string>

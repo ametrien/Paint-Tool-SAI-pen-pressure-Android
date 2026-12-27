@@ -80,13 +80,14 @@ public final class StartupCover {
     public static void show(Activity activity, FrameLayout root, XServer xServer, String exeName) {
         final SharedPreferences startPrefs = PreferenceManager.getDefaultSharedPreferences(activity);
         final String thisSai = saiIdentity;
+        final boolean restarted = DeviceStart.isNew(activity, startPrefs);
         final boolean firstStart = thisSai.isEmpty() || !thisSai.equals(startPrefs.getString(PREF_STARTED_SAI, ""));
         Guard.run("starting the speed log", () -> SpeedSession.start(activity, xServer, exeName));
         final SaiStartup startup = new SaiStartup(SystemClock.uptimeMillis());
         /* the bar keeps to the time this version's starts take */
         final String penVersion = version(activity);
         final java.io.File files = activity.getFilesDir();
-        kindKnown = () -> startup.expect(StartTimes.expected(files, penVersion, firstStart, StartHelp.oldWay()));
+        kindKnown = () -> startup.expect(StartTimes.expected(files, penVersion, firstStart, StartHelp.oldWay(), restarted));
         final View cover = build(activity);
         final TextView stageText = cover.findViewWithTag("stage");
         final ProgressBar bar = cover.findViewWithTag("bar");
@@ -175,9 +176,12 @@ public final class StartupCover {
                     if (startup.cameUp() && startup.saiWindowAfterMs() >= 0) {
                         String version = version(activity);
                         boolean oldWay = StartHelp.oldWay();
-                        inBackground(() -> StartTimes.add(activity.getFilesDir(), version, took, startup.saiWindowAfterMs(), firstStart, oldWay));
+                        inBackground(() -> StartTimes.add(activity.getFilesDir(), version, took, startup.saiWindowAfterMs(), firstStart, oldWay, restarted));
                     }
-                    if (startup.cameUp()) StartHelp.saiCameUp(startPrefs);
+                    if (startup.cameUp()) {
+                        StartHelp.saiCameUp(startPrefs);
+                        DeviceStart.saiCameUp(activity, startPrefs);
+                    }
                     if (firstStart && !thisSai.isEmpty()) startPrefs.edit().putString(PREF_STARTED_SAI, thisSai).apply();
                     if (startPrefs.getBoolean(PREF_FADE, FADE_BY_DEFAULT)) fadeAway(root, cover);
                     else root.removeView(cover);

@@ -11,6 +11,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.provider.DocumentsContract;
 import android.provider.OpenableColumns;
 import android.text.Html;
@@ -1586,8 +1587,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         showVideoButton();
         autoMakeVideo();
         prefs.edit().putInt(PREF_CONTAINER_ID, c.id).apply();
-        showRecoverySize();
         locate();
+        showRecoverySize();
     }
 
     private String wineScreenSize() {
@@ -2415,11 +2416,43 @@ public class SaiLauncherActivity extends AppCompatActivity {
         /* No SAI yet: ask before every search, never search by itself. A
          * search nobody asked for felt creepy (the owner, 2026-11-19), and an
          * earlier "yes" is not a yes for the next time (2026-11-23). */
-        if (rememberedSaiDir() == null) {
+        final String path = prefs.getString(PREF_SAI_DIR, null);
+        if (path == null) {
             askHowToFind();
             return;
         }
-        scanDevice();
+        /* no search: SAI's folder is known. Reading it can take a while, and right after the
+         * device was started its shared storage may not be there yet: then Pen thought SAI was
+         * gone and asked where it is. So it waits for the storage first. */
+        busy(R.string.saipen_opening);
+        /* THE TRAP: not one of the `others`. They run one after the other, and the size of SAI's
+         * recovery data came first: after a restart of the device the Start button waited for it,
+         * 13 s on a Tab S6 Lite (2026-12-27). */
+        final long from = SystemClock.elapsedRealtime();
+        new Thread(Guard.wrap("opening SAI's folder", () -> {
+            File dir = rememberedSaiDir();
+            while (dir == null && storageMayCome(SystemClock.elapsedRealtime())) {
+                SystemClock.sleep(500);
+                dir = rememberedSaiDir();
+            }
+            final File found = dir;
+            ui.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                Log.i(TAG, "SAI's folder " + (found != null ? "there" : "not there") + " after " + (SystemClock.elapsedRealtime() - from) + " ms");
+                if (found != null) show(found, null, new ArrayList<>());
+                else {
+                    idle(getString(R.string.saipen_not_found));
+                    askHowToFind();
+                }
+            });
+        }), "saipen-open-sai").start();
+    }
+
+    /** So long after the device's start its shared storage may still be on its way. */
+    static final long STORAGE_COMES_MS = 90_000;
+
+    static boolean storageMayCome(long sinceBootMs) {
+        return sinceBootMs < STORAGE_COMES_MS;
     }
 
     /** The remembered SAI, or with none every SAI on the device, four
@@ -3030,6 +3063,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
      *  scatter shapes in SAI (by file time), with Browse's samples; a tap
      *  opens Browse. `settings` null: SAI's folder is not there, no row. */
     private void showNewestBrushes(File settings) {
+        if (isDestroyed()) return;    /* SAI was started meanwhile: `others` takes nothing any more */
         android.widget.HorizontalScrollView scroll = findViewById(R.id.SaiPenNewestBrushesScroll);
         LinearLayout row = findViewById(R.id.SaiPenNewestBrushes);
         if (settings == null) {

@@ -3,6 +3,7 @@
     <string name="saipen_installing">Setting up Wine. This happens once and takes a couple of minutes.</string>
     <string name="saipen_preparing">Getting ready</string>
     <string name="saipen_searching">Looking for SAI</string>
+    <string name="saipen_opening">Opening your SAI</string>
     <string name="saipen_ready">SAI is ready</string>
     <string name="saipen_incomplete">Found sai2.exe, but not the files next to it (sai2.ini and the init folder). Put the whole SAI folder on the device.</string>
     <string name="saipen_not_found">SAI was not found. Download it from the SAI site and put the folder in Downloads.</string>
