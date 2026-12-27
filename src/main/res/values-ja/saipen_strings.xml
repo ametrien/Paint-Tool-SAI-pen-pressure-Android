@@ -659,7 +659,7 @@
     <string name="saipen_autostart_short">次回からすぐに SAI を開く</string>
     <string name="saipen_page_brushes_title">ブラシと PC の設定</string>
     <string name="saipen_ready_colors_title">色の意味</string>
-    <string name="saipen_ready_colors">バーの各部分が1つのチェックです：メモリ、バッテリー、バックグラウンドでの動作、温度、ストレージ、画面の精細さ、最近のセッション。\n\n青：良好。\nグレー：改善の余地あり、SAI は動きます。カードをタップすると何が役立つか見られます。\n赤：SAI が重くなるかもしれません。\n暗い色：まだ不明。</string>
+    <string name="saipen_ready_colors">バーの各部分が1つのチェックです：SAI のペン設定、メモリ、バッテリー、バックグラウンドでの動作、温度、ストレージ、画面の精細さ、最近のセッション。\n\n青：良好。\nグレー：改善の余地あり、SAI は動きます。カードをタップすると何が役立つか見られます。\n赤：SAI が重くなったり、正しく動かなかったりするかもしれません。カードをタップすると理由が見られます。\n暗い色：まだ不明。</string>
     <string name="saipen_buy_licence">SAI ライセンスを購入</string>
     <string name="saipen_buy_licence_sub">SAI の開発元、SYSTEMAX のサイトで</string>
     <string name="saipen_tl_unnamed">無題の絵</string>

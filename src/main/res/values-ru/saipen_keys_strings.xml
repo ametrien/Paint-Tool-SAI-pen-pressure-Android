@@ -76,6 +76,16 @@
     <string name="saipen_ready_title_ok">Можно рисовать</string>
     <string name="saipen_ready_title_better">Можно рисовать</string>
     <string name="saipen_ready_title_lag">SAI может тормозить</string>
+    <string name="saipen_ready_title_wintab">Проверьте настройку пера в SAI</string>
+    <string name="saipen_ready_wintab_name">Настройка пера в SAI</string>
+    <string name="saipen_ready_wintab_ok">WinTab, как и нужно</string>
+    <string name="saipen_ready_wintab_off">Не WinTab</string>
+    <string name="saipen_ready_wintab_unknown">Станет известно после запуска SAI</string>
+    <string name="saipen_ready_wintab_help">В последний раз SAI работала без WinTab. Масштаб, перо или нажим могут не работать. Нажмите, чтобы увидеть, как исправить.</string>
+    <string name="saipen_wintab_last_ok">В последний раз (%1$s) SAI использовала WinTab. Всё хорошо.</string>
+    <string name="saipen_wintab_last_off">В последний раз (%1$s) SAI работала без WinTab.</string>
+    <string name="saipen_wintab_last_unknown">Pen пока не знает, использует ли SAI WinTab. Это видно, только пока SAI работает.</string>
+    <string name="saipen_wintab_info">Это важно: Pen рассчитан на Use WinTab API. Именно так Pen передаёт SAI перо и его нажим. С другим вариантом многое может работать неправильно, например масштаб двумя пальцами, перо или нажим.\n\nКак настроить:\n1. В SAI откройте Other > Options > Pen Tablet.\n2. Выберите Use WinTab API, самый первый вариант, а не тот, где Ver.1 Compatible Method. Различить эти два Pen не может.\n3. Нажмите OK и перезапустите SAI.\n\nОсторожно с настройками с компьютера: они могут изменить и это. Проверьте ещё раз после переноса.\n\nЗдесь показано то, что было при последнем запуске SAI. После изменения запустите SAI и дайте ей поработать полминуты. Тогда статус обновится.</string>
     <string name="saipen_ready_sub_ok">Всё в порядке</string>
     <plurals name="saipen_ready_sub_better">
         <item quantity="one">%d пункт можно улучшить</item>

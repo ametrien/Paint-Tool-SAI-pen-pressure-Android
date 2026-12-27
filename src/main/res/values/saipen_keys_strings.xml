@@ -91,6 +91,16 @@
     <string name="saipen_ready_title_ok">Ready to draw</string>
     <string name="saipen_ready_title_better">Good to draw</string>
     <string name="saipen_ready_title_lag">SAI may lag</string>
+    <string name="saipen_ready_title_wintab">Check SAI\'s pen setting</string>
+    <string name="saipen_ready_wintab_name">Pen setting in SAI</string>
+    <string name="saipen_ready_wintab_ok">WinTab, as it should be</string>
+    <string name="saipen_ready_wintab_off">Not WinTab</string>
+    <string name="saipen_ready_wintab_unknown">Known after SAI\'s next start</string>
+    <string name="saipen_ready_wintab_help">SAI did not use WinTab the last time it ran. Zoom, the pen or its pressure may not work. Tap to see how to fix it.</string>
+    <string name="saipen_wintab_last_ok">The last time SAI ran (%1$s) it used WinTab. All good.</string>
+    <string name="saipen_wintab_last_off">The last time SAI ran (%1$s) it did not use WinTab.</string>
+    <string name="saipen_wintab_last_unknown">Pen does not know yet whether SAI uses WinTab. It sees that while SAI is running.</string>
+    <string name="saipen_wintab_info">This is important: Pen is built for Use WinTab API. It is how Pen passes your pen and its pressure on to SAI. With another choice many things can go wrong, for example two-finger zoom, the pen or its pressure.\n\nHow to set it:\n1. In SAI open Other > Options > Pen Tablet.\n2. Choose Use WinTab API, the first one, not the one with Ver.1 Compatible Method. Pen cannot tell these two apart.\n3. Tap OK and restart SAI.\n\nCareful with settings from a PC: they may change this too. Check it again after you bring them in.\n\nWhat you see here is from the last time SAI was open. After a change, start SAI once and let it run for half a minute. Then this is up to date.</string>
     <string name="saipen_ready_sub_ok">Everything looks good</string>
     <plurals name="saipen_ready_sub_better">
         <item quantity="one">%d thing could be better</item>

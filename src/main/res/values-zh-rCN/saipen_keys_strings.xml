@@ -91,6 +91,16 @@
     <string name="saipen_ready_title_ok">可以开始画了</string>
     <string name="saipen_ready_title_better">可以画画</string>
     <string name="saipen_ready_title_lag">SAI 可能会卡顿</string>
+    <string name="saipen_ready_title_wintab">请检查 SAI 的笔设置</string>
+    <string name="saipen_ready_wintab_name">SAI 的笔设置</string>
+    <string name="saipen_ready_wintab_ok">WinTab，设置正确</string>
+    <string name="saipen_ready_wintab_off">不是 WinTab</string>
+    <string name="saipen_ready_wintab_unknown">下次启动 SAI 后可知</string>
+    <string name="saipen_ready_wintab_help">上次运行时 SAI 没有使用 WinTab。缩放、笔或压感可能无法正常工作。点按查看解决方法。</string>
+    <string name="saipen_wintab_last_ok">上次运行时（%1$s）SAI 使用了 WinTab，一切正常。</string>
+    <string name="saipen_wintab_last_off">上次运行时（%1$s）SAI 没有使用 WinTab。</string>
+    <string name="saipen_wintab_last_unknown">Pen 还不知道 SAI 是否使用 WinTab。只有在 SAI 运行时才能看到。</string>
+    <string name="saipen_wintab_info">这项设置很重要：Pen 是为 Use WinTab API 设计的，Pen 就是通过它把笔和压感传给 SAI。选择其他选项时，很多功能都可能出问题，例如双指缩放、笔或压感。\n\n设置方法：\n1. 在 SAI 中打开 Other > Options > Pen Tablet。\n2. 选择第一项 Use WinTab API，不要选带 Ver.1 Compatible Method 的那一项。Pen 无法区分这两项。\n3. 点 OK 并重启 SAI。\n\n从电脑导入设置时请注意：这项设置可能也会跟着改变。导入后请再检查一次。\n\n这里显示的是上次打开 SAI 时的状态。更改后，请启动 SAI 并让它运行半分钟，状态就会更新。</string>
     <string name="saipen_ready_sub_ok">一切正常</string>
     <plurals name="saipen_ready_sub_better">
         <item quantity="other">有 %d 项可以更好</item>

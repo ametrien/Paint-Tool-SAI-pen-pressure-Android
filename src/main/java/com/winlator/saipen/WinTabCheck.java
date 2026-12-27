@@ -83,6 +83,17 @@ public final class WinTabCheck {
         return s.name() + " " + when;
     }
 
+    /** What was seen the last time SAI ran. */
+    static State seen(String stored) {
+        if (stored != null) for (State s : State.values()) if (stored.startsWith(s.name() + " ")) return s;
+        return State.UNKNOWN;
+    }
+
+    /** When that was, "" if not known. */
+    static String when(String stored) {
+        return seen(stored) == State.UNKNOWN ? "" : stored.substring(stored.indexOf(' ') + 1);
+    }
+
     /** For the report. */
     static String words(String stored) {
         if (stored != null) {

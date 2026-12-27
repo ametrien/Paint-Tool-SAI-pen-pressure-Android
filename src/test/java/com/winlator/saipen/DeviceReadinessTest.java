@@ -21,6 +21,7 @@ public class DeviceReadinessTest {
         in.freeDiskMb = 50_000;
         in.sharpness = 1200;
         in.pastMs = 30;
+        in.winTab = WinTabCheck.State.OPEN;
         return in;
     }
 
@@ -39,7 +40,31 @@ public class DeviceReadinessTest {
     @Test
     public void aReadyDeviceIsAllGreen() {
         List<Check> c = DeviceReadiness.checks(fine());
-        assertEquals("[MEMORY OK, BATTERY OK, BACKGROUND OK, TEMPERATURE OK, STORAGE OK, SHARPNESS OK, PAST OK]", c.toString());
+        assertEquals("[WINTAB OK, MEMORY OK, BATTERY OK, BACKGROUND OK, TEMPERATURE OK, STORAGE OK, SHARPNESS OK, PAST OK]", c.toString());
+        assertEquals(Level.OK, DeviceReadiness.overall(c));
+        assertEquals(0, DeviceReadiness.toImprove(c));
+    }
+
+    @Test
+    public void saiWithoutWinTabIsRedButNoLag() {
+        DeviceReadiness.Input in = fine();
+        in.winTab = WinTabCheck.State.NOT_OPEN;
+        List<Check> c = DeviceReadiness.checks(in);
+        assertEquals(Level.LAG, level(in, Kind.WINTAB));
+        assertEquals(Level.LAG, DeviceReadiness.overall(c));
+        assertEquals(1, DeviceReadiness.toImprove(c));
+        assertEquals("the card's own title", true, DeviceReadiness.winTabOff(c));
+        in = fine();
+        in.lowMemory = true;
+        assertEquals("a real lag keeps its title", false, DeviceReadiness.winTabOff(DeviceReadiness.checks(in)));
+    }
+
+    @Test
+    public void winTabNotKnownYetIsNoWarning() {
+        DeviceReadiness.Input in = fine();
+        in.winTab = WinTabCheck.State.UNKNOWN;
+        List<Check> c = DeviceReadiness.checks(in);
+        assertEquals(Level.UNKNOWN, level(in, Kind.WINTAB));
         assertEquals(Level.OK, DeviceReadiness.overall(c));
         assertEquals(0, DeviceReadiness.toImprove(c));
     }

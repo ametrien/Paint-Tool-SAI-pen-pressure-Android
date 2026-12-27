@@ -497,6 +497,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             return;
         }
         DeviceReadiness.Input in = new DeviceReadiness.Input();
+        in.winTab = WinTabCheck.seen(prefs.getString(WinTabCheck.PREF, null));
         android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
         if (am != null) {
             android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
@@ -524,7 +525,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         TextView title = findViewById(R.id.SaiPenReadyTitle), sub = findViewById(R.id.SaiPenReadySub);
         switch (overall) {
             case LAG:
-                title.setText(R.string.saipen_ready_title_lag);
+                title.setText(DeviceReadiness.winTabOff(checks) ? R.string.saipen_ready_title_wintab : R.string.saipen_ready_title_lag);
                 sub.setText(getResources().getQuantityString(R.plurals.saipen_ready_sub_lag, n, n));
                 break;
             case BETTER:
@@ -583,6 +584,12 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private View readyRow(DeviceReadiness.Check c, DeviceReadiness.Input in, java.util.Locale loc, float dp) {
         String name, value, help = null;
         switch (c.kind) {
+            case WINTAB:
+                name = getString(R.string.saipen_ready_wintab_name);
+                value = getString(c.level == DeviceReadiness.Level.OK ? R.string.saipen_ready_wintab_ok
+                    : c.level == DeviceReadiness.Level.LAG ? R.string.saipen_ready_wintab_off : R.string.saipen_ready_wintab_unknown);
+                help = getString(R.string.saipen_ready_wintab_help);
+                break;
             case MEMORY:
                 name = getString(R.string.saipen_ready_memory_name);
                 value = c.level == DeviceReadiness.Level.UNKNOWN ? getString(R.string.saipen_ready_unknown)
@@ -650,6 +657,14 @@ public class SaiLauncherActivity extends AppCompatActivity {
         valueView.setTextSize(13);
         valueView.setTextColor(0xB3FFFFFF);
         row.addView(valueView);
+        if (c.kind == DeviceReadiness.Kind.WINTAB) {
+            android.widget.ImageView info = new android.widget.ImageView(this);
+            info.setImageResource(R.drawable.ic_saipen_info);
+            LinearLayout.LayoutParams il = new LinearLayout.LayoutParams((int) (20 * dp), (int) (20 * dp));
+            il.setMarginStart((int) (8 * dp));
+            row.addView(info, il);
+            box.setOnClickListener(v -> winTabInfo());
+        }
         box.addView(row);
         if (showHelp && help != null) {
             TextView helpView = new TextView(this);
@@ -669,6 +684,19 @@ public class SaiLauncherActivity extends AppCompatActivity {
             box.addView(helpView);
         }
         return box;
+    }
+
+    /** Which pen setting SAI needs, why, and where it is. */
+    private void winTabInfo() {
+        String stored = prefs.getString(WinTabCheck.PREF, null), when = WinTabCheck.when(stored);
+        String last;
+        switch (WinTabCheck.seen(stored)) {
+            case OPEN: last = getString(R.string.saipen_wintab_last_ok, when); break;
+            case NOT_OPEN: last = getString(R.string.saipen_wintab_last_off, when); break;
+            default: last = getString(R.string.saipen_wintab_last_unknown);
+        }
+        messageWithPicture(getString(R.string.saipen_ready_wintab_name),
+            last + "\n\n" + getString(R.string.saipen_wintab_info), R.drawable.saipen_wintab_api);
     }
 
     private void openBatterySaverSettings() {
@@ -4163,7 +4191,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         ui.post(() -> {
             wait.dismiss();
             if (picture == 0) message(text);
-            else messageWithPicture(text, picture);
+            else messageWithPicture(null, text, picture);
             refreshBrushes();
         });
     }
@@ -4206,7 +4234,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     }
 
     /** Text and picture scroll together: on a phone held sideways both do not fit. */
-    private void messageWithPicture(String text, int picture) {
+    private void messageWithPicture(String title, String text, int picture) {
         AlertDialog.Builder b = new AlertDialog.Builder(this, DIALOG_THEME);
         int pad = (int) (24 * getResources().getDisplayMetrics().density);
         LinearLayout body = new LinearLayout(b.getContext());
@@ -4223,7 +4251,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         body.addView(image, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         android.widget.ScrollView scroll = new android.widget.ScrollView(b.getContext());
         scroll.addView(body);
-        b.setView(scroll).setPositiveButton(android.R.string.ok, null).show();
+        b.setTitle(title).setView(scroll).setPositiveButton(android.R.string.ok, null).show();
     }
 
     /** For a certificate kept anywhere else: the system's file picker. */

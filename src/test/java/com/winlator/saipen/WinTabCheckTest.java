@@ -70,4 +70,16 @@ public class WinTabCheckTest {
         WinTabCheck.forget(tmp.getRoot());
         assertFalse(f.exists());
     }
+
+    @Test
+    public void theCardReadsWhatWasKept() {
+        String no = WinTabCheck.stored(WinTabCheck.State.NOT_OPEN, "2026-12-28 10:15");
+        assertEquals(WinTabCheck.State.NOT_OPEN, WinTabCheck.seen(no));
+        assertEquals("2026-12-28 10:15", WinTabCheck.when(no));
+        assertEquals(WinTabCheck.State.OPEN, WinTabCheck.seen(WinTabCheck.stored(WinTabCheck.State.OPEN, "x")));
+        for (String bad : new String[] {null, "", "OPEN", "what 2026"}) {
+            assertEquals(WinTabCheck.State.UNKNOWN, WinTabCheck.seen(bad));
+            assertEquals("", WinTabCheck.when(bad));
+        }
+    }
 }

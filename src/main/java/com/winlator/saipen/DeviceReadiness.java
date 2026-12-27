@@ -9,7 +9,8 @@ import java.util.Map;
  * summary line with a bar (one piece per check: green, yellow, red, gray)
  * and, folded under it, every check with its number and what helps.
  *
- * The checks: free memory, battery saver (Android slows the processor down
+ * The checks: did SAI use WinTab the last time it ran (WinTabCheck; Pen's
+ * pressure and zoom steps go through it), free memory, battery saver (Android slows the processor down
  * on purpose), battery optimization (Android may end SAI when you switch
  * apps, and SAI's unsaved work and settings go with it: issue #3), heat (the processor slows itself down), free storage, the
  * screen sharpness, and how fast SAI drew in the last sessions here.
@@ -27,7 +28,7 @@ import java.util.Map;
  * PowerManager, StatFs, the speed logs) and the JVM tests check the rules.
  */
 public final class DeviceReadiness {
-    public enum Kind { MEMORY, BATTERY, BACKGROUND, TEMPERATURE, STORAGE, SHARPNESS, PAST }
+    public enum Kind { WINTAB, MEMORY, BATTERY, BACKGROUND, TEMPERATURE, STORAGE, SHARPNESS, PAST }
 
     /** OK: green; BETTER: could be better, yellow; LAG: will lag, red; UNKNOWN: gray. */
     public enum Level { OK, BETTER, LAG, UNKNOWN }
@@ -49,6 +50,8 @@ public final class DeviceReadiness {
 
     /** What the launcher measured; -1 for a number it couldn't read. */
     public static final class Input {
+        /** SAI and WinTab, the last time SAI ran */
+        WinTabCheck.State winTab = WinTabCheck.State.UNKNOWN;
         public long availMb = -1, totalMb = -1, freeDiskMb = -1;
         public boolean lowMemory, powerSave;
         /** SAI Pen is under battery optimization (not Battery: Unrestricted) */
@@ -91,6 +94,8 @@ public final class DeviceReadiness {
     /** Every check, in the order shown. */
     public static List<Check> checks(Input in) {
         List<Check> out = new ArrayList<>();
+        out.add(new Check(Kind.WINTAB, in.winTab == WinTabCheck.State.OPEN ? Level.OK
+            : in.winTab == WinTabCheck.State.NOT_OPEN ? Level.LAG : Level.UNKNOWN));
         Level memory = in.availMb < 0 && !in.lowMemory ? Level.UNKNOWN
             : in.lowMemory || in.availMb < VERY_LOW_MEMORY_MB ? Level.LAG
             : in.availMb < LOW_MEMORY_MB ? Level.BETTER : Level.OK;
@@ -147,6 +152,12 @@ public final class DeviceReadiness {
             if (c.level == Level.BETTER) worst = Level.BETTER;
         }
         return worst;
+    }
+
+    /** SAI does not use WinTab: that is no lag, so the card says something else. */
+    public static boolean winTabOff(List<Check> checks) {
+        for (Check c : checks) if (c.kind == Kind.WINTAB) return c.level == Level.LAG;
+        return false;
     }
 
     /** How many checks are BETTER or LAG. */
