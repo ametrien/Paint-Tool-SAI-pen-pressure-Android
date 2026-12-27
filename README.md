@@ -1006,7 +1006,31 @@ If something doesn't work with your controller, please tell me which controller 
 <details>
 <summary><b>Zooming with two fingers works badly or not at all</b></summary>
 
-Check [palm rejection](#palm-rejection) under **Palm** on Pen's screen: turn off **Ignore fingers
+**If zooming lags**, try these from top to bottom, and stop as soon as it feels good. Steps 3 and 5
+need Pen 0.7.6 or newer. If one helps, please [tell me](https://www.ametrien.dev/bug-report) which one
+and which tablet you have.
+
+1. **Update Pen to 0.7.6.** Zoom is about twice as fast since 0.7.5, measured on a Galaxy Tab S6 Lite.
+2. **Turn battery saver off** (Samsung calls it *Power saving*). With it on, Android slows the processor
+   down.
+3. **Gestures > Two fingers > Zoom: Without waiting.** Every step goes to SAI at once. To change it while
+   you draw, hold four fingers still over SAI.
+4. **Speed > Screen sharpness: 1200**, or **900** if 1200 is your display's own. SAI has fewer pixels to
+   draw, but the picture gets slightly softer. Then start SAI again.
+5. **Gestures > Two fingers > Zoom: When you lift your fingers.** For slow tablets: SAI zooms only once,
+   when you let go.
+
+Other zoom trouble:
+
+- **Zoom does nothing:** *Gestures > Two fingers > Zoom*, **Like a mouse wheel**.
+- **Zoom needs a long pinch:** *Gestures > Two fingers*, **Zoom speed** 1.5× or 2×.
+- **Zoom flickers or leaves bits behind:** *Speed > Screen drawing*, **Front buffer while drawing**, then
+  start SAI again.
+
+Still laggy? Zoom in and out for a few seconds, then open **Help > Slow or laggy** on Pen's start screen
+and send me the report. It shows how fast SAI drew.
+
+**If a pinch does nothing right after a stroke**, check [palm rejection](#palm-rejection) under **Palm** on Pen's screen: turn off **Ignore fingers
 while the pen is near, and 0.5 s after**. While the pen hovers over the glass, and for 0.5 s after a stroke,
 it ignores every finger, so a pinch right after drawing, with the pen still in your hand, often
 doesn't zoom at all.
@@ -1409,7 +1433,8 @@ in from the left or right edge. Only the four-finger tap stays as it is.
 **If zooming, moving or rotating with two fingers is slow or does nothing** (since 0.7.6): under
 **Gestures**, *Two fingers: zoom, move, rotate* has other ways to do each of them, and a speed. They
 work right away, with SAI open. The ones with SAI's hand are experimental: save often. If one helps,
-please [tell me](https://www.ametrien.dev/bug-report) which one and which tablet you have.
+please [tell me](https://www.ametrien.dev/bug-report) which one and which tablet you have. What to try
+first if zooming lags: see the [FAQ](#faq), *Zooming with two fingers works badly or not at all*.
 
 A **Bluetooth keyboard** works for all of SAI's shortcuts (see the [FAQ](#faq)).
 
