@@ -116,6 +116,9 @@ SAI で描くまでの5つのステップ：
    次に、設定を1つ確認します：SAI で **Other > Options > Pen Tablet** を開きます。**Use WinTab API** が選ばれている
    必要があります。Pen はこの方法で SAI に筆圧を渡します。変更した場合は、**OK** をタップして SAI を再起動してください。
 
+   **PC から設定を持ってきたときは、** そのあとでもう一度確認してください。この設定も一緒に変わることがあります。
+   変わっていたら、**Use WinTab API** に戻してください。
+
    <img src="docs/images/readme/sai-wintab-api.png" width="600" alt="SAI の Options ウィンドウの Pen Tablet ページ、Pen Tablet Control API：Use WinTab API が選ばれて強調されている。その下に Use WinTab API with Ver.1 Compatible Method と Use Windows API">
 
 4. **この端末用のライセンス証明書を作成してください。** 端末上の SAI には独自の System ID があるため、
@@ -1589,6 +1592,8 @@ SAI と同じ名前のフォルダ（`brushtex`、`papertex`、`scatter`、`blot
    `settings.zip` が見つかります。自分で選んでもかまいません。SAI の今の設定と置き換わります。
    デバイスの古い設定は、その隣に `settings-before-` と日付の名前で残ります。
 4. SAI を起動します。PC のウィンドウサイズも一緒に来ていますが、全画面で開きます。
+5. SAI で **Other > Options > Pen Tablet** を開き、**Use WinTab API** が選ばれたままか確認します。PC の設定で
+   変わっていることがあります。変わっていたら元に戻し、**OK** をタップして SAI を再起動してください。
 
 <details>
 <summary>その他：手作業でのやり方と、テストした内容</summary>

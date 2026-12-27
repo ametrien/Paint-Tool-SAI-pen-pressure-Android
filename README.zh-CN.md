@@ -99,6 +99,9 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
    接着检查一项设置：在 SAI 中打开 **Other > Options > Pen Tablet**，必须选中 **Use WinTab API**：
    Pen 就是通过它把笔的压感传给 SAI 的。如果您改动了这项设置，请点 **OK** 并重启 SAI。
 
+   **从电脑导入了设置？** 导入后请再检查一次：这项设置可能也会跟着改变。
+   如果变了，请改回 **Use WinTab API**。
+
    <img src="docs/images/readme/sai-wintab-api.png" width="600" alt="SAI 的 Options 窗口，Pen Tablet 页，Pen Tablet Control API：已选中并高亮 Use WinTab API，下面是 Use WinTab API with Ver.1 Compatible Method 和 Use Windows API">
 
 4. **为这台设备生成授权证书。** 电脑上的 `.slc` 文件在这里不能用，因为设备上的 SAI 有自己的 System ID。
@@ -1513,6 +1516,8 @@ Pen 会先告诉您是哪些工具。
    `settings.zip`，您也可以自己选择。它会替换 SAI 现有的设置。
    设备上原来的设置会保留在旁边，名称为 `settings-before-` 加日期。
 4. 启动 SAI。即使电脑上的窗口大小也一起导入了，它仍会全屏打开。
+5. 在 SAI 中打开 **Other > Options > Pen Tablet**，检查是否仍然选中 **Use WinTab API**：电脑上的设置可能改变了它。
+   如果变了，请改回来，点 **OK** 并重启 SAI。
 
 <details>
 <summary>更多：手动操作，以及测试情况</summary>

@@ -134,6 +134,9 @@ Five steps to draw in SAI:
    chosen: that is how Pen hands SAI the pen's pressure. If you had to change it, tap **OK** and
    restart SAI.
 
+   **Brought your settings from a PC?** Check it again afterwards: they may change this setting too.
+   Then set it back to **Use WinTab API**.
+
    <img src="docs/images/readme/sai-wintab-api.png" width="600" alt="SAI's Options window, page Pen Tablet, Pen Tablet Control API: Use WinTab API is chosen and highlighted, above Use WinTab API with Ver.1 Compatible Method and Use Windows API">
 
 4. **Make a licence certificate for this device.** Your PC's `.slc` file does not work here,
@@ -1674,6 +1677,8 @@ them in.
    `settings.zip`, or choose it yourself. It replaces what SAI has.
    The device's old settings are kept beside it as `settings-before-` and the date.
 4. Start SAI. It opens full screen, even though the PC's window size came along.
+5. In SAI open **Other > Options > Pen Tablet** and check that **Use WinTab API** is still chosen: the PC's
+   settings may have changed it. If so, set it back, tap **OK** and restart SAI.
 
 <details>
 <summary>More: by hand, and what was tested</summary>
