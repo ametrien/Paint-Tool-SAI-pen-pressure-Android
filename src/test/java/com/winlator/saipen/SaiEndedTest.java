@@ -61,7 +61,9 @@ public class SaiEndedTest {
         /* SAI Pen ends itself after a swipe: Android says EXIT_SELF */
         assertEquals(Why.SWIPED, SaiEnded.why(m, V, BOOT, SaiEnded.REASON_EXIT_SELF, null));
         assertEquals(Why.SWIPED, SaiEnded.why(m, V, BOOT, -1, null));
-        assertEquals("an update still says updated", Why.UPDATED, SaiEnded.why(m, V + 1, BOOT, -1, null));
+        assertEquals("updated later: still the swipe", Why.SWIPED, SaiEnded.why(m, V + 1, BOOT, -1, null));
+        assertEquals("the update stopped what was left of Pen", Why.SWIPED,
+            SaiEnded.why(m, V + 1, BOOT, SaiEnded.REASON_PACKAGE_UPDATED, null));
     }
 
     @Test
@@ -193,6 +195,26 @@ public class SaiEndedTest {
     @Test
     public void aNewVersionMeansAnUpdate() {
         assertEquals(Why.UPDATED, SaiEnded.why(open(), V + 1, BOOT, SaiEnded.REASON_SIGNALED, null));
+        assertEquals("before Android 11", Why.UPDATED, SaiEnded.why(open(), V + 1, BOOT, -1, null));
+        assertEquals("before Android 14", Why.UPDATED, SaiEnded.why(open(), V + 1, BOOT, SaiEnded.REASON_USER_REQUESTED, null));
+        assertEquals(Why.UPDATED, SaiEnded.why(open(), V + 1, BOOT, SaiEnded.REASON_PACKAGE_UPDATED, null));
+    }
+
+    @Test
+    public void whatEndedSaiBeforeTheUpdateIsWhatItSays() throws Exception {
+        assertEquals(Why.LOW_MEMORY, SaiEnded.why(open(), V + 1, BOOT, SaiEnded.REASON_LOW_MEMORY, null));
+        assertEquals(Why.CRASHED, SaiEnded.why(open(), V + 1, BOOT, SaiEnded.REASON_ANR, null));
+        assertEquals(Why.SWIPED, SaiEnded.why(open(), V + 1, BOOT, 13, "remove task"));
+        File dir = tmp.newFolder();
+        SaiEnded.started(dir, V, STARTED);
+        SaiEnded.goneInBackground(dir);
+        assertEquals(Why.IN_BACKGROUND, SaiEnded.why(SaiEnded.left(dir), V + 1, BOOT, -1, null));
+        SaiEnded.started(dir, V, STARTED);
+        SaiEnded.saiError(dir, 0xC0000005L);
+        assertEquals(Why.SAI_CRASHED, SaiEnded.why(SaiEnded.left(dir), V + 1, BOOT, -1, null));
+        SaiEnded.started(dir, V, STARTED);
+        SaiEnded.appError(dir, new IllegalStateException("x"));
+        assertEquals(Why.CRASHED, SaiEnded.why(SaiEnded.left(dir), V + 1, BOOT, -1, null));
     }
 
     @Test

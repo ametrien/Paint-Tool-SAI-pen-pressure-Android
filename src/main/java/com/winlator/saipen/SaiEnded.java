@@ -267,11 +267,15 @@ public final class SaiEnded {
      * @param description Android's words with it, or null
      */
     public static Why why(Marker m, long versionNow, long bootMs, int reason, String description) {
-        if (m.versionCode != versionNow || reason == REASON_PACKAGE_UPDATED) return Why.UPDATED;
+        /* What Pen saw itself comes first. THE TRAP: another version now only says that Pen was
+         * updated since, not that the update ended SAI: Pen swiped away and updated an hour
+         * later said "a new Pen was installed while SAI was open" (Tab S6 Lite, 2026-12-27). */
         if (REMOVED.equals(m.state)) return Why.SWIPED;
         if (SAI_ERROR.equals(m.state)) return Why.SAI_CRASHED;
         if (APP_ERROR.equals(m.state)) return Why.CRASHED;
         if (IN_BACKGROUND.equals(m.state)) return Why.IN_BACKGROUND;
+        boolean otherVersion = m.versionCode != versionNow;
+        if (reason == REASON_PACKAGE_UPDATED) return Why.UPDATED;
         switch (reason) {
             case REASON_LOW_MEMORY:
                 return Why.LOW_MEMORY;
@@ -281,12 +285,14 @@ public final class SaiEnded {
                 return Why.CRASHED;
             case REASON_USER_REQUESTED:
             case REASON_USER_STOPPED:
-                return Why.SWIPED;
+                /* before Android 14 an update comes as this too */
+                return otherVersion ? Why.UPDATED : Why.SWIPED;
             default:
                 break;
         }
         /* a swipe in the recent apps comes as REASON_OTHER, "remove task" */
         if (description != null && description.toLowerCase(java.util.Locale.ROOT).contains("remove task")) return Why.SWIPED;
+        if (otherVersion) return Why.UPDATED;
         if (bootMs > 0 && m.startedMs < bootMs) return Why.RESTARTED;
         if (reason == REASON_EXCESSIVE_RESOURCE_USAGE) return Why.IN_BACKGROUND;
         return Why.UNKNOWN;
