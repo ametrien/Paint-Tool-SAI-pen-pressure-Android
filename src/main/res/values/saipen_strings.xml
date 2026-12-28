@@ -686,7 +686,7 @@
     <string name="saipen_add_pack_sub">Adds, nothing is replaced</string>
     <string name="saipen_export_settings">Save all my settings as a zip</string>
     <string name="saipen_export_settings_sub">Tools, brushes and textures; nothing is changed</string>
-    <string name="saipen_export_settings_short">Everything SAI2 has here: tools, presets, brush and paper textures, brush and scatter shapes, swatches, in one zip. Nothing here is changed.\n\nKeep it as a backup, or bring it to another device with \"Bring my settings from a PC\". On a PC: close SAI2 and unzip it into Documents > SYSTEMAX Software Development > SAIv2, in place of the settings folder there (keep a copy of that one first).</string>
+    <string name="saipen_export_settings_short">Everything SAI2 has here: tools, presets, brush and paper textures, brush and scatter shapes, swatches, in one zip. Ones you hid in Pen are in it too, and stay hidden. Nothing here is changed.\n\nKeep it as a backup, or bring it to another device with \"Bring my settings from a PC\". On a PC: close SAI2 and unzip it into Documents > SYSTEMAX Software Development > SAIv2, in place of the settings folder there (keep a copy of that one first).</string>
     <string name="saipen_export_saving">Saving: %1$d of %2$d</string>
     <string name="saipen_export_done">Settings saved: %1$d files</string>
     <string name="saipen_export_failed">Could not save the settings: %1$s</string>

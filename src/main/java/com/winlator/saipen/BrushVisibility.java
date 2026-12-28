@@ -64,6 +64,19 @@ public final class BrushVisibility {
         return move(hiddenFolder(settings), settings.getAbsoluteFile(), pictures);
     }
 
+    /**
+     * Pictures that were hidden where a settings zip was made (SettingsExport),
+     * unpacked into `from`: hidden here too. One that is hidden here already
+     * stays as it is.
+     */
+    static Result bringIn(File from, File settings) {
+        List<File> pictures = new ArrayList<>();
+        for (String path : SettingsExport.files(from)) {
+            if (BrushImport.isPicture(path)) pictures.add(new File(from.getAbsoluteFile(), path));
+        }
+        return move(from.getAbsoluteFile(), hiddenFolder(settings), pictures);
+    }
+
     private static Result move(File fromRoot, File toRoot, List<File> pictures) {
         Result r = new Result();
         for (File p : pictures) {

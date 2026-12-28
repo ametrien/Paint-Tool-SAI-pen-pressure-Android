@@ -99,7 +99,7 @@ public final class BrushImport {
         for (String path : paths) {
             String[] seg = segments(path);
             if (plan.isWholeSettings()) {
-                if (under(seg, plan.settingsRoot) != null) plan.files++;
+                if (under(seg, plan.settingsRoot) != null || hiddenPath(seg, plan.settingsRoot) != null) plan.files++;
                 continue;
             }
             int folder = folderOf(seg);
@@ -151,6 +151,9 @@ public final class BrushImport {
         /** Whole settings: files put in, and where the old folder went. */
         public int files;
         public File backup;
+        /** Whole settings: pictures hidden where the zip was made, now hidden
+         *  here, and those that could not be put there. */
+        public int hidden, hiddenFailed;
 
         public int addedPictures() {
             int n = 0;
@@ -207,21 +210,27 @@ public final class BrushImport {
      * THE TRAP: `settings` is where the link inside Wine points, so the new
      * folder must end up under exactly that name, and SAI's old settings are
      * never deleted, only renamed.
+     *
+     * The pictures a zip from Pen has beside it, hidden from SAI, are hidden
+     * here too (BrushVisibility.bringIn), last of all: the settings are in
+     * place by then whatever happens to those.
      */
     public static Result replace(Source source, String root, File settings, String backupName,
                                  int total, Progress progress) throws IOException {
         File parent = settings.getAbsoluteFile().getParentFile();
         if (!parent.isDirectory() && !parent.mkdirs()) throw new IOException("cannot create " + parent);
         File importing = new File(parent, settings.getName() + ".importing");
+        File hiding = new File(parent, BrushVisibility.HIDDEN + ".importing");
         PrefixLinks.deleteTree(importing.toPath());
+        PrefixLinks.deleteTree(hiding.toPath());
         final Result result = new Result();
         try {
             source.visit((path, in) -> {
                 String[] seg = segments(path);
                 if (seg == null || isJunk(seg)) return;
-                String rel = under(seg, root);
-                if (rel == null) return;
-                write(in, new File(importing, rel));
+                String rel = under(seg, root), away = hiddenPath(seg, root);
+                if (rel == null && away == null) return;
+                write(in, rel != null ? new File(importing, rel) : new File(hiding, away));
                 result.files++;
                 if (progress != null) progress.at(result.files, total);
             });
@@ -229,6 +238,7 @@ public final class BrushImport {
         }
         catch (IOException | RuntimeException e) {
             PrefixLinks.deleteTree(importing.toPath());
+            PrefixLinks.deleteTree(hiding.toPath());
             throw e;
         }
         if (settings.exists()) {
@@ -242,7 +252,19 @@ public final class BrushImport {
             if (result.backup != null) Files.move(result.backup.toPath(), settings.toPath());
             throw e;
         }
+        BrushVisibility.Result hidden = BrushVisibility.bringIn(hiding, settings);
+        result.hidden = hidden.moved;
+        result.hiddenFailed = hidden.failed.size();
+        try { PrefixLinks.deleteTree(hiding.toPath()); }
+        catch (IOException left) { /* everything is in place; the next import clears it */ }
         return result;
+    }
+
+    /** The path inside the folder of hidden pictures (BrushVisibility) that lies
+     *  beside the settings folder at `root`, or null for anything else. */
+    private static String hiddenPath(String[] seg, String root) {
+        if (root.isEmpty() || !isTaken(seg[seg.length - 1])) return null;
+        return under(seg, root.substring(0, root.lastIndexOf('/') + 1) + BrushVisibility.HIDDEN);
     }
 
     /* ---- sources ---- */
@@ -322,7 +344,7 @@ public final class BrushImport {
         return false;
     }
 
-    private static boolean isPicture(String name) {
+    static boolean isPicture(String name) {
         return name.toLowerCase(Locale.ROOT).endsWith(".bmp");
     }
 

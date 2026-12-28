@@ -4343,6 +4343,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 text = getString(R.string.saipen_brushes_failed, String.valueOf(e.getMessage()));
             }
             finished(wait, text);
+                        Log.i(TAG, "settings brought in: " + r.files + " files; hidden pictures: " + r.hidden
+                            + " hidden here too, " + r.hiddenFailed + " failed");
         });
     }
 

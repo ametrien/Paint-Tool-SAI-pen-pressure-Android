@@ -597,7 +597,7 @@
     <string name="saipen_add_pack_sub">Добавляет, ничего не заменяет</string>
     <string name="saipen_export_settings">Сохранить все мои настройки в zip</string>
     <string name="saipen_export_settings_sub">Инструменты, кисти и текстуры; ничего не меняется</string>
-    <string name="saipen_export_settings_short">Всё, что есть в SAI2 здесь: инструменты, пресеты, текстуры кистей и бумаги, формы кистей и scatter, палитры, в одном zip. Здесь ничего не меняется.\n\nХраните его как резервную копию или перенесите на другое устройство через «Перенести мои настройки с компьютера». На компьютере: закройте SAI2 и распакуйте его в Документы > SYSTEMAX Software Development > SAIv2 вместо папки settings (сначала сохраните её копию).</string>
+    <string name="saipen_export_settings_short">Всё, что есть в SAI2 здесь: инструменты, пресеты, текстуры кистей и бумаги, формы кистей и scatter, палитры, в одном zip. Скрытые вами в Pen тоже попадут туда и останутся скрытыми. Здесь ничего не меняется.\n\nХраните его как резервную копию или перенесите на другое устройство через «Перенести мои настройки с компьютера». На компьютере: закройте SAI2 и распакуйте его в Документы > SYSTEMAX Software Development > SAIv2 вместо папки settings (сначала сохраните её копию).</string>
     <string name="saipen_export_saving">Сохраняю: %1$d из %2$d</string>
     <string name="saipen_export_done">Настройки сохранены, файлов: %1$d</string>
     <string name="saipen_export_failed">Не удалось сохранить настройки: %1$s</string>

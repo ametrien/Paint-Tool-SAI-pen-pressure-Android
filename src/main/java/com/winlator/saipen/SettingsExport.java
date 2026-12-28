@@ -22,6 +22,10 @@ import java.util.zip.ZipOutputStream;
  * with "Bring my settings from a PC", here or on another device, and onto a PC
  * it unzips into Documents > SYSTEMAX Software Development > SAIv2.
  *
+ * Pictures hidden from SAI (BrushVisibility) go in too, in a folder of their
+ * own beside "settings", as on the device: SAI doesn't look there, on a PC
+ * either, and the import puts them back where they were, still hidden.
+ *
  * Left out, as the import leaves them out (BrushImport.isJunk): SAI's own bak
  * folder, a SAI tool's backups, a Mac's extra files. A link is not followed.
  * Nothing in the settings folder is changed.
@@ -40,10 +44,11 @@ public final class SettingsExport {
         Result(int files, long bytes) { this.files = files; this.bytes = bytes; }
     }
 
-    /** The files that go in, as paths inside `settings`, in a fixed order. */
-    static List<String> files(File settings) {
+    /** The files that go in, as paths inside `folder` (settings, or the one with
+     *  the hidden pictures), in a fixed order. */
+    static List<String> files(File folder) {
         List<String> out = new ArrayList<>();
-        collect(settings, "", out);
+        collect(folder, "", out);
         Collections.sort(out);
         return out;
     }
@@ -66,17 +71,20 @@ public final class SettingsExport {
      * default.
      */
     public static Result write(File settings, OutputStream out, BrushImport.Progress progress) throws IOException {
-        List<String> files = files(settings);
-        int total = files.size();
+        File hidden = BrushVisibility.hiddenFolder(settings);
+        List<String> files = files(settings), away = files(hidden);
+        int total = files.size() + away.size();
         if (progress != null) progress.at(0, total);
         ZipOutputStream zip = new ZipOutputStream(new BufferedOutputStream(out, 1 << 16));
         zip.setLevel(Deflater.BEST_SPEED);
         byte[] buf = new byte[1 << 16];
         long bytes = 0;
         int done = 0;
-        for (String path : files) {
-            File f = new File(settings, path);
-            ZipEntry e = new ZipEntry(TOP + "/" + path);
+        for (int i = 0; i < total; i++) {
+            boolean seen = i < files.size();
+            String path = seen ? files.get(i) : away.get(i - files.size());
+            File f = new File(seen ? settings : hidden, path);
+            ZipEntry e = new ZipEntry((seen ? TOP : BrushVisibility.HIDDEN) + "/" + path);
             e.setTime(f.lastModified());
             zip.putNextEntry(e);
             try (InputStream in = new FileInputStream(f)) {
