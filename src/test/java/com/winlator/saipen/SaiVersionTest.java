@@ -10,7 +10,7 @@ public class SaiVersionTest {
     @Test
     public void theTestedOnesFromTheReadme() {
         /* README, "SAI versions": the rows that say "works" */
-        for (int day : new int[] {20261216, 20261206, 20261201, 20261120, 20261019, 20260702}) {
+        for (int day : new int[] {20261228, 20261216, 20261206, 20261201, 20261120, 20261019, 20260702}) {
             assertEquals(String.valueOf(day), State.TESTED, SaiVersion.state(day));
         }
         /* and those that draw without pressure */

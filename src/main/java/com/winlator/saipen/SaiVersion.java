@@ -24,7 +24,7 @@ public final class SaiVersion {
 
     /** The README's "SAI versions" table, the ones that work. A new row there
      *  goes in here and into SaiVersionTest too. */
-    static final int[] TESTED = {20260702, 20261019, 20261120, 20261201, 20261206, 20261216};
+    static final int[] TESTED = {20260702, 20261019, 20261120, 20261201, 20261206, 20261216, 20261228};
 
     private SaiVersion() {}
 
