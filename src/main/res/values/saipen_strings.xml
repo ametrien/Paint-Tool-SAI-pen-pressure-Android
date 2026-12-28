@@ -662,9 +662,10 @@
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>Is zooming, moving or rotating with two fingers slow on your tablet? Under Gestures you can now choose other ways to do each of them, and how fast. If one helps, please tell me which one and which tablet you have.</item>
-        <item>Pick a colour from your reference picture: tap the pipette in the reference window, then the colour, and SAI2 gets it.</item>
-        <item>Reference pictures are easier to add: several at once, from Downloads, or with Share in another app.</item>
+        <item>The check on the start screen now also looks at your SAI2 version and its pen setting, and says how to fix them if something is wrong.</item>
+        <item>Downloaded a newer SAI2? Pen tells you and changes to it with one tap. It offers to save your settings as a zip first, now with the brushes you hid in Pen too.</item>
+        <item>One hand can rest on the screen while two fingers of the other zoom, move or rotate. More about it under Gestures, “Resting hand and taps”.</item>
+        <item>Pen finds SAI2 faster, above all right after the tablet was restarted.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->

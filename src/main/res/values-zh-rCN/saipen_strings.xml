@@ -628,9 +628,10 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>双指缩放、移动或旋转很慢？现在可以在“手势”中为每一项选择其他方式和速度。如果某种方式有帮助，请告诉我是哪一种，以及您用的是哪款平板。</item>
-        <item>从参考图取色：点一下参考图窗口里的吸管，再点颜色，SAI2 就会用上它。</item>
-        <item>添加参考图更方便：一次多张、从“下载”中选取，或在其他应用中通过“分享”添加。</item>
+        <item>开始屏幕上的检查现在也会查看 SAI2 的版本和笔设置，如有问题会告诉您怎么解决。</item>
+        <item>下载了更新的 SAI2？Pen 会提醒您，点一下即可切换。切换前可以先把设置保存为 zip，现在也包括您在 Pen 中隐藏的笔刷。</item>
+        <item>一只手可以放在屏幕上，同时用另一只手的两根手指缩放、移动或旋转。详见“手势”。</item>
+        <item>Pen 能更快找到 SAI2，平板刚重启后尤其明显。</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">笔刷</string>
