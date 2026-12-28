@@ -160,7 +160,7 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
      它会妨碍落笔后马上缩放。详见[防误触](#防误触)。
    - **Keys**（按键）：屏幕按键，即 SAI 上方的一个小 **Ctrl** 按钮，点开后有 Ctrl+Z、Ctrl+Y、Ctrl+T 等，
      不用键盘也能画画。可以开关它们、放入您常用的快捷键、分成不同的按钮组，添加打开 Pen 自带键盘的
-     **⌨** 和红色的 **Exit SAI**（退出 SAI）按钮。多试试，留下需要的：见[屏幕按键](#屏幕按键ctrlctrlzctrlt)。
+     **⌨** 和红色的 **Exit SAI2**（退出 SAI）按钮。多试试，留下需要的：见[屏幕按键](#屏幕按键ctrlctrlzctrlt)。
    - **Gestures**（手势）：标准手势见上文；每个手势的功能都可以修改。
    - **Pen**（笔）：设置笔的手感。**Softness**（柔软度）会弯曲压感曲线（曲线就画在一块试笔小区域旁边），
      **More: presets and fine tuning**（更多：预设与微调）中有现成的手感（**Normal**、**Light hand**、
@@ -170,7 +170,7 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
      <img src="docs/images/readme/start-pen-curve.png" width="420" alt="Pen 的笔压设置：Softness 滑块、试笔区域旁的压感曲线、预设 Normal、Light hand、Inking、Painting 和 Heavy hand，以及滑块 Shape、Light grazes 和 Full line at">
 
    - **Speed**（速度），如果感觉慢。最有用的是两项设置：
-     - **Cores SAI sees**（SAI 可见的核心）：选择标有 **(recommended)**（推荐）的那项，即本设备的高速核心。
+     - **Cores SAI2 sees**（SAI 可见的核心）：选择标有 **(recommended)**（推荐）的那项，即本设备的高速核心。
      - **Screen drawing**（屏幕绘制）：**Front buffer**（前台缓冲）是一种取舍。笔迹出现得快得多：
        在下面的测试里，从笔到笔迹大约 30 毫秒，而不是大约 110 毫秒。但别的地方画面可能会卡顿、出错：
        拖动东西、移动窗口或滚动列表时，画面的一些小块会停留片刻。明显程度取决于设备：有的几乎看不出来，
@@ -194,7 +194,7 @@ Pen 解决了最主要的问题：**在 Android 上的 SAI 里使用笔压**，�
 
    - **More > Start screen > Show a drawing before opening it**（更多 > 开始界面 > 打开前先显示作品）：
      默认关闭，点一下作品就会直接在 SAI 中打开。打开它，就会先看到作品页面，包括统计、
-     延时视频（如果有）和 **Open in SAI**（在 SAI 中打开）按钮。
+     延时视频（如果有）和 **Open in SAI2**（在 SAI 中打开）按钮。
 
    这些页面上还有更多设置（画面清晰度、高速核心……），但第一次启动时检查这几项就够了。
 5. **延时视频：** **Timelapse** 页面上的 **Record a timelapse**（录制延时视频）默认开启。保存帧会占用设备的一部分性能，
@@ -215,7 +215,7 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 
 1. **访问文件。** Android 只问一次。Pen 需要它来读取 SAI 的文件夹，并把作品保存到“文档”中。
 2. **解压 Wine**，在应用内部进行（几分钟，仅一次）。
-3. **SAI 在哪里？** 选择 **Find it for me**（帮我找）：Pen 会在设备存储中最多向下查找四层文件夹
+3. **SAI2 在哪里？** 选择 **Find it for me**（帮我找）：Pen 会在设备存储中最多向下查找四层文件夹
    （以及 `Android/media`，WhatsApp、Telegram 等聊天应用把收到的文件放在这里），寻找含有 `sai2.exe`、
    `sai2.ini` 和 `init` 的文件夹（或者可以解压的 SAI zip）。或者选择 **Choose the folder**（选择文件夹）自己指定。
    SAI 需要整个文件夹，而不仅仅是 `sai2.exe`。
@@ -223,11 +223,11 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
    可以切换到另一个 SAI（比如更新的版本）：见[常见问题](#i-downloaded-a-newer-sai-but-sai-pen-still-opens-the-old-one)。
 5. **授权，单独询问。** **Look for it**（查找）：Pen 会在“下载”和 SAI 文件夹中查找 `sai*.slc` 文件，
    显示找到的文件，只有您同意才会使用。**Choose the file**（选择文件）：自己选择。**Without a licence**（不用授权）：
-   先试用 SAI，以后再用 **Add a SAI licence**（添加 SAI 授权）加上。
+   先试用 SAI，以后再用 **Add a SAI2 licence**（添加 SAI 授权）加上。
 
 所有内容都不会离开设备。Pen 从不把文件或授权发送到任何地方。
 
-**Open SAI right away next time**（下次直接打开 SAI，Start SAI2 下方的开关，默认关闭）：打开后会跳过应用界面，
+**Open SAI2 right away next time**（下次直接打开 SAI，Start SAI2 下方的开关，默认关闭）：打开后会跳过应用界面，
 点图标直接启动 SAI。关闭时，图标总是打开带有设置的应用界面。
 
 <img src="docs/images/sai-pen-screen.png" width="450" alt="Pen 的界面：SAI 已就绪，显示 SAI 所在的文件夹、Start SAI、Look for other SAIs、Choose the SAI folder，以及直接启动 SAI 的开关">
@@ -307,7 +307,7 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 > 🌱 **一个人（我！）的业余项目。** 问题与反馈：[反馈问题](#报告问题)。
 >
 > <details>
-> <summary>更新内容，0.4.19 至 0.7.6</summary>
+> <summary>更新内容，0.4.19 至 0.7.7</summary>
 >
 > 利用业余时间制作，与 [macOS 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)一起。
 > 在 Reddit 上首次发布之后，这些改进都来自大家的评论和反馈。谢谢各位！
@@ -420,6 +420,10 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 >   关闭），双指缩放更流畅。针对 SAI 卡死的修复现在内置于 Box64。
 > - **0.7.6：** 如果标准方式在您的平板上卡顿，可以在“手势”中选择双指缩放、移动和旋转画布的方式及速度。
 >   参考图窗口新增吸管，可以把图片里的颜色交给 SAI；添加图片也更方便：一次多张、从“下载”中选取，或通过“分享”。
+> - **0.7.7：** SAI2 版本太旧、笔设置不对，或者您下载了更新的 SAI2 时，Pen 会提醒您。点一下即可切换，切换前可以先把设置
+>   保存为 zip（现在也包括在 Pen 中隐藏的笔刷）。一只手放在屏幕上时，也可以用另一只手的两根手指缩放、移动和旋转。
+>   Pen 能更快找到 SAI2，平板重启后尤其明显。已停用 Winlator 下载附加组件（Box64、Turnip、DXVK、VKD3D、WineD3D、
+>   手柄配置）的功能。
 >
 > </details>
 
@@ -566,7 +570,7 @@ VirusTotal 还会检查 APK 里的每个文件。在 0.7.1 的检查中，只有
 Pen 告诉它做什么，它会：
 
 - 启动 SAI，并告诉 Pen Wine 已就绪；
-- 像 SAI 的红色 ✕ 那样关闭 SAI，所以 SAI 仍会询问是否保存（Pen 里红色的 **Exit SAI**）；
+- 像 SAI 的红色 ✕ 那样关闭 SAI，所以 SAI 仍会询问是否保存（Pen 里红色的 **Exit SAI2**）；
 - 在 SAI 的窗口被最小化或移出屏幕时把它找回来（**Bring SAI back**）；
 - 把您在 Android 键盘上输入的文字打进 SAI，包括中文、日文等；
 - 把您在 Android 上复制的文字放进 SAI 的剪贴板；
@@ -623,7 +627,9 @@ Alpha.2026.10.19*。
 <details>
 <summary><a id="i-downloaded-a-newer-sai-but-sai-pen-still-opens-the-old-one"></a><b>我下载了更新的 SAI，但 Pen 还是打开旧的</b></summary>
 
-Pen 会记住它最先找到的 SAI，不会自己再去设备上重新查找。
+从 0.7.7 起，如果正在使用的 SAI2 旁边有更新的版本（还没解压的 zip 也算），Pen 会在开始屏幕上提醒您，点一下即可切换。
+除此之外，Pen 会继续使用它最先找到的 SAI。手动更换的方法：
+
 解压新的 SAI（整个文件夹），然后在 Pen 的界面上点 **Change SAI2…**（更换 SAI）：它会列出
 设备上的所有 SAI，最新的在前，并标出当前正在使用的那个。点您想用的那个，或者点列表末尾的
 **Choose the folder myself…**（自己选择文件夹）。您的笔刷、设置和授权都会保留。
@@ -1496,9 +1502,9 @@ Windows 上的位置相同。卸载 Pen 后它们也会保留。Pen 界面的 **
    **Brush shapes**（笔刷形状）或 **Scatter shapes**（散布形状）。浏览器会打开该类别。
 2. 点按 **Select**（选择，或长按一张图片），然后点按要收起的图片。**All**（全部）会选中当前显示的所有图片，
    所以可以先搜索，比如选中所有粉笔类；**None**（无）会清除选择。
-3. 点按 **Hide from SAI**（在 SAI 中隐藏）。重新启动 SAI，它们就不会再出现在列表中。
+3. 点按 **Hide from SAI2**（在 SAI 中隐藏）。重新启动 SAI，它们就不会再出现在列表中。
 
-**In SAI**（SAI 中）旁边的 **Hidden**（已隐藏）列出隐藏的图片：选中它们并点按 **Show in SAI**（在 SAI 中显示）即可
+**In SAI2**（SAI 中）旁边的 **Hidden**（已隐藏）列出隐藏的图片：选中它们并点按 **Show in SAI2**（在 SAI 中显示）即可
 恢复。每张图片自己的页面上也有同样的按钮。如果您的某个工具用到了要隐藏的纹理或形状，
 Pen 会先告诉您是哪些工具。
 
@@ -1559,7 +1565,7 @@ Pen 会先告诉您是哪些工具。
    **密码**。
 3. 在 <https://www.systemax.jp/en/license.html> 输入授权号码、密码和
    设备的 System ID，然后下载证书（`sai-....slc`）。
-4. 把它放进设备上的 **Downloads**（下载）文件夹，在 Pen 界面点按 **Licence**（授权）和 **Add a SAI licence**（添加 SAI 授权），然后点按
+4. 把它放进设备上的 **Downloads**（下载）文件夹，在 Pen 界面点按 **Licence**（授权）和 **Add a SAI2 licence**（添加 SAI 授权），然后点按
    **Look for it**（帮我找），或者用 **Choose the file**（选择文件）从任意位置选择。
 
 <details>

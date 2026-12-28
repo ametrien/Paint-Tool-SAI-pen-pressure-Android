@@ -245,7 +245,7 @@ Five steps to draw in SAI:
 
    - **More > Start screen > Show a drawing before opening it:** off at first, so a tap on a drawing
      opens it in SAI at once. Turn it on to see the drawing's page first, with its statistics,
-     its timelapse if there is one, and **Open in SAI**.
+     its timelapse if there is one, and **Open in SAI2**.
 
    There is more on these pages (screen sharpness, fast cores…), but these are the ones to check
    on the first start.
@@ -271,7 +271,7 @@ Pen asks before it looks at anything, and asks about SAI and about the licence s
 1. **Access to files.** Android asks once. Pen needs it to read SAI's folder and to save
    your drawings in Documents.
 2. **Wine is unpacked** inside the app (a couple of minutes, once).
-3. **Where is SAI?** Either **Find it for me**: Pen looks through the device storage, up
+3. **Where is SAI2?** Either **Find it for me**: Pen looks through the device storage, up
    to four folders deep (and `Android/media`, where messaging apps such as WhatsApp or Telegram
    keep received files), for a folder with `sai2.exe`, `sai2.ini` and `init` (or for a SAI zip
    to unpack). Or **Choose the folder** yourself. SAI needs its whole folder, not only `sai2.exe`.
@@ -281,11 +281,11 @@ Pen asks before it looks at anything, and asks about SAI and about the licence s
 5. **The licence, a question of its own.** **Look for it**: Pen looks for a `sai*.slc` file
    in Downloads and in SAI's folder, shows the one it found, and uses it only if you say so.
    **Choose the file**: pick it yourself. **Without a licence**: try SAI first, add the licence
-   later with **Add a SAI licence**.
+   later with **Add a SAI2 licence**.
 
 Nothing leaves the device. Pen never sends files or the licence anywhere.
 
-**Open SAI right away next time** (a switch under Start SAI2, off at first): turn it on to skip the app's
+**Open SAI2 right away next time** (a switch under Start SAI2, off at first): turn it on to skip the app's
 screen and start SAI straight from the icon. While it is off, the icon always opens the app's
 screen with the settings.
 
@@ -370,7 +370,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.7.6</summary>
+> <summary>What's new, 0.4.19 to 0.7.7</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -530,6 +530,11 @@ is Winlator (Wine and Box64), which runs SAI.
 > - **0.7.6:** choose how two fingers zoom, move and rotate the canvas, and how fast (*Gestures*), if
 >   the standard way lags on your tablet. A pipette in the reference window gives SAI a colour from
 >   your picture, and pictures are easier to add: several at once, from Downloads, or with *Share*.
+> - **0.7.7:** Pen says when your SAI2 is too old or its pen setting is wrong, and when you downloaded a
+>   newer SAI2: one tap changes to it, and your settings can be saved as a zip first, now with the
+>   brushes you hid in Pen. Zoom, move and rotate with two fingers while your other hand rests on the
+>   screen. Pen finds SAI2 faster, above all after a restart of the tablet. Winlator's option to
+>   download add-ons (Box64, Turnip, DXVK, VKD3D, WineD3D, controller profiles) is disabled.
 >
 > </details>
 
@@ -687,7 +692,7 @@ start SAI, find its windows or press a key in it. `winhandler.exe` is that helpe
 to do, and it:
 
 - starts SAI, and tells Pen when Wine is ready;
-- closes SAI the way its red ✕ does, so SAI still asks to save (the red **Exit SAI** in Pen);
+- closes SAI the way its red ✕ does, so SAI still asks to save (the red **Exit SAI2** in Pen);
 - brings SAI's window back when it was minimized or slid off the screen (**Bring SAI back**);
 - types what you write on Android's keyboard into SAI, including Japanese and other languages;
 - passes text you copied on Android to SAI's clipboard;
@@ -753,7 +758,10 @@ See [SAI versions](#sai-versions).
 <details>
 <summary><a id="i-downloaded-a-newer-sai-but-sai-pen-still-opens-the-old-one"></a><b>I downloaded a newer SAI, but Pen still opens the old one</b></summary>
 
-Pen remembers the SAI it found first and doesn't look through the device again by itself.
+Since 0.7.7 Pen tells you on its start screen when a newer SAI2 lies beside the one in use, also
+one still in its zip: one tap changes to it. Otherwise Pen stays with the SAI it found first.
+To change by hand:
+
 Unzip the new SAI (the whole folder), then on Pen's screen tap **Change SAI2…**: it lists
 every SAI on the device, newest first, with the one in use marked. Tap the one you want, or
 **Choose the folder myself…** at the end of the list. Your brushes, settings and licence stay.
@@ -1656,9 +1664,9 @@ the ones you use:
    **Brush shapes** or **Scatter shapes**. The browser opens on that kind.
 2. Tap **Select** (or hold a picture), then tap the ones to put away. **All** picks every one shown,
    so search first to pick, say, all the chalks; **None** clears the picks.
-3. Tap **Hide from SAI**. Start SAI again and they are gone from its lists.
+3. Tap **Hide from SAI2**. Start SAI again and they are gone from its lists.
 
-**Hidden** next to **In SAI** lists the hidden ones: select them and tap **Show in SAI** to bring
+**Hidden** next to **In SAI2** lists the hidden ones: select them and tap **Show in SAI2** to bring
 them back. A picture's own page has the same button. If one of your tools uses a texture or shape
 you hide, Pen says which tools first.
 
@@ -1720,7 +1728,7 @@ A new certificate for the device's System ID is all it takes, with the licence y
    **password**.
 3. On <https://www.systemax.jp/en/license.html> enter the licence number, the password and the
    device's System ID, and download the certificate (`sai-....slc`).
-4. Put it in **Downloads** on the device, tap **Licence** and **Add a SAI licence** on Pen's screen, then
+4. Put it in **Downloads** on the device, tap **Licence** and **Add a SAI2 licence** on Pen's screen, then
    **Look for it**, or **Choose the file** wherever it is.
 
 <details>
