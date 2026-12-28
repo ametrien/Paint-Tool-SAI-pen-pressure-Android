@@ -242,6 +242,15 @@ if LC_ALL=C /usr/bin/grep -rn "$OLD" "$APP/main/java" "$APP/main/cpp" "$APP/main
 fi
 echo "  ok   none"
 
+# Pen's own code never goes online: links open in the browser, and Winlator's two
+# downloads (components, controller profiles) are taken out by the patch. The INTERNET
+# permission stays: Android wants it for the pen's datagrams to 127.0.0.1 too.
+echo "== nothing in the app's code downloads anything =="
+if LC_ALL=C /usr/bin/grep -rnE 'URLConnection|\.openStream\(|\.openConnection\(|DownloadManager|okhttp|SSLSocket|java\.net\.http' "$APP/main/java"; then
+  echo "  FAIL these can go online"; exit 1
+fi
+echo "  ok   none"
+
 echo "== archives: $OLD -> $NEW =="
 # Winlator's rootfs is compiled for its own data folder: the path sits in
 # ~170 binaries (loader, libc, Wine, Box64) and in the Wine prefix's z:

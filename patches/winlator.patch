@@ -271,6 +271,122 @@ index 8b8cd46..59d76c8 100644
  
          view.findViewById(R.id.BTConfirm).setOnClickListener((v) -> {
              try {
+diff --git a/app/src/main/java/com/winlator/InputControlsFragment.java b/app/src/main/java/com/winlator/InputControlsFragment.java
+index c0e1365..2d1c4ec 100644
+--- a/app/src/main/java/com/winlator/InputControlsFragment.java
++++ b/app/src/main/java/com/winlator/InputControlsFragment.java
+@@ -5,7 +5,6 @@ import android.content.Context;
+ import android.content.Intent;
+ import android.content.SharedPreferences;
+ import android.content.res.ColorStateList;
+-import android.os.Build;
+ import android.os.Bundle;
+ import android.os.Environment;
+ import android.view.LayoutInflater;
+@@ -17,7 +16,6 @@ import android.widget.CheckBox;
+ import android.widget.ImageButton;
+ import android.widget.ImageView;
+ import android.widget.LinearLayout;
+-import android.widget.PopupMenu;
+ import android.widget.Spinner;
+ import android.widget.TextView;
+ 
+@@ -32,23 +30,19 @@ import com.winlator.contentdialog.ContentDialog;
+ import com.winlator.core.AppUtils;
+ import com.winlator.core.Callback;
+ import com.winlator.core.FileUtils;
+-import com.winlator.core.HttpUtils;
+ import com.winlator.inputcontrols.ControlsProfile;
+ import com.winlator.inputcontrols.ExternalController;
+ import com.winlator.inputcontrols.InputControlsManager;
+ import com.winlator.widget.InputControlsView;
+ import com.winlator.widget.SeekBar;
+ 
+-import org.json.JSONException;
+ import org.json.JSONObject;
+ 
+ import java.io.File;
+ import java.util.ArrayList;
+ import java.util.Locale;
+-import java.util.concurrent.atomic.AtomicInteger;
+ 
+ public class InputControlsFragment extends Fragment {
+-    private static final String INPUT_CONTROLS_URL = "https://raw.githubusercontent.com/brunodev85/winlator/main/input_controls/%s";
+     private InputControlsManager manager;
+     private ControlsProfile currentProfile;
+     private Runnable updateLayout;
+@@ -182,22 +176,8 @@ public class InputControlsFragment extends Fragment {
+             else AppUtils.showToast(context, R.string.no_profile_selected);
+         });
+ 
+-        view.findViewById(R.id.BTImportProfile).setOnClickListener((v) -> {
+-            PopupMenu popupMenu = new PopupMenu(context, v);
+-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) popupMenu.setForceShowIcon(true);
+-            popupMenu.inflate(R.menu.open_file_popup_menu);
+-            popupMenu.setOnMenuItemClickListener((menuItem) -> {
+-                int itemId = menuItem.getItemId();
+-                if (itemId == R.id.menu_item_open_file) {
+-                    openProfileFile(sProfile);
+-                }
+-                else if (itemId == R.id.menu_item_download_file) {
+-                    downloadProfileList(sProfile);
+-                }
+-                return true;
+-            });
+-            popupMenu.show();
+-        });
++        /* SAI Pen: from a file only, Winlator could also download profiles */
++        view.findViewById(R.id.BTImportProfile).setOnClickListener((v) -> openProfileFile(sProfile));
+ 
+         view.findViewById(R.id.BTExportProfile).setOnClickListener((v) -> {
+             if (currentProfile != null) {
+@@ -234,46 +214,6 @@ public class InputControlsFragment extends Fragment {
+         getActivity().startActivityFromFragment(this, intent, MainActivity.OPEN_FILE_REQUEST_CODE);
+     }
+ 
+-    private void downloadSelectedProfiles(final Spinner sProfile, String[] items, final ArrayList<Integer> positions) {
+-        final MainActivity activity = (MainActivity)getActivity();
+-        activity.preloaderDialog.show(R.string.downloading_file);
+-        currentProfile = null;
+-        final AtomicInteger processedItemCount = new AtomicInteger();
+-
+-        for (int position : positions) {
+-            HttpUtils.download(String.format(INPUT_CONTROLS_URL, items[position]), (content) -> {
+-                try {
+-                    if (content != null) manager.importProfile(new JSONObject(content));
+-                }
+-                catch (JSONException e) {}
+-                if (processedItemCount.incrementAndGet() == positions.size()) {
+-                    activity.runOnUiThread(() -> {
+-                        activity.preloaderDialog.close();
+-                        loadProfileSpinner(sProfile);
+-                        updateLayout.run();
+-                    });
+-                }
+-            });
+-        }
+-    }
+-
+-    private void downloadProfileList(final Spinner sProfile) {
+-        final MainActivity activity = (MainActivity)getActivity();
+-        activity.preloaderDialog.show(R.string.loading);
+-        HttpUtils.download(String.format(INPUT_CONTROLS_URL, "index.txt"), (content) -> activity.runOnUiThread(() -> {
+-            activity.preloaderDialog.close();
+-            if (content != null) {
+-                final String[] items = content.split("\n");
+-                ContentDialog.showSelectionList(activity, R.string.import_profile, items, true, (positions) -> {
+-                    if (!positions.isEmpty()) {
+-                        ContentDialog.confirm(activity, R.string.do_you_want_to_download_the_selected_profiles, () -> downloadSelectedProfiles(sProfile, items, positions));
+-                    }
+-                });
+-            }
+-            else AppUtils.showToast(activity, R.string.a_network_error_occurred);
+-        }));
+-    }
+-
+     @Override
+     public void onStart() {
+         super.onStart();
 diff --git a/app/src/main/java/com/winlator/SettingsFragment.java b/app/src/main/java/com/winlator/SettingsFragment.java
 index 3bb2d01..02d6a4f 100644
 --- a/app/src/main/java/com/winlator/SettingsFragment.java
@@ -805,6 +921,264 @@ index b503fc0..8700402 100644
              intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
          }
          else intent = new Intent(Intent.ACTION_VIEW, Uri.parse(path));
+diff --git a/app/src/main/java/com/winlator/core/GeneralComponents.java b/app/src/main/java/com/winlator/core/GeneralComponents.java
+index a035d2c..6c82dbb 100644
+--- a/app/src/main/java/com/winlator/core/GeneralComponents.java
++++ b/app/src/main/java/com/winlator/core/GeneralComponents.java
+@@ -3,10 +3,8 @@ package com.winlator.core;
+ import android.app.Activity;
+ import android.content.Context;
+ import android.content.Intent;
+-import android.os.Build;
+ import android.view.View;
+ import android.widget.ArrayAdapter;
+-import android.widget.PopupMenu;
+ import android.widget.Spinner;
+ 
+ import com.winlator.MainActivity;
+@@ -24,9 +22,6 @@ import java.util.Arrays;
+ import java.util.Locale;
+ 
+ public abstract class GeneralComponents {
+-    public enum InstallMode {DOWNLOAD, FILE, BOTH}
+-    private static final String INSTALLABLE_COMPONENTS_URL = "https://raw.githubusercontent.com/brunodev85/winlator/main/installable_components/%s";
+-
+     public enum Type {
+         BOX64, TURNIP, DXVK, VKD3D, WINED3D, SOUNDFONT, ADRENOTOOLS_DRIVER;
+ 
+@@ -34,27 +29,6 @@ public abstract class GeneralComponents {
+             return name().toLowerCase(Locale.ENGLISH);
+         }
+ 
+-        private String title() {
+-            switch (this) {
+-                case BOX64:
+-                    return "Box64";
+-                case TURNIP:
+-                    return "Turnip";
+-                case DXVK:
+-                    return "DXVK";
+-                case VKD3D:
+-                    return "VKD3D";
+-                case WINED3D:
+-                    return "WineD3D";
+-                case SOUNDFONT:
+-                    return "SoundFont";
+-                case ADRENOTOOLS_DRIVER:
+-                    return "Adrenotools Driver";
+-            }
+-
+-            return "";
+-        }
+-
+         private String assetFolder() {
+             switch (this) {
+                 case BOX64:
+@@ -100,16 +74,11 @@ public abstract class GeneralComponents {
+             }
+         }
+ 
+-        private InstallMode getInstallMode() {
+-            InstallMode installMode;
+-            if (this == Type.SOUNDFONT || this == ADRENOTOOLS_DRIVER) {
+-                installMode = InstallMode.FILE;
+-            }
+-            else if (this == Type.WINED3D || this == Type.DXVK || this == Type.VKD3D) {
+-                installMode = InstallMode.BOTH;
+-            }
+-            else installMode = InstallMode.DOWNLOAD;
+-            return installMode;
++        /** SAI Pen: Winlator could also download components. Pen goes nowhere on the
++         *  internet by itself, so what is left is a file already on the device; Box64
++         *  and Turnip could only be downloaded, so they have no install button. */
++        private boolean installsFromFile() {
++            return this != BOX64 && this != TURNIP;
+         }
+ 
+         private boolean isVersioned() {
+@@ -228,18 +197,6 @@ public abstract class GeneralComponents {
+         return filename.replace(type.lowerName()+"-", "").replace(".tzst", "").replace(".sf2", "");
+     }
+ 
+-    private static void downloadComponentFile(final Type type, final String filename, final Spinner spinner, final String defaultItem) {
+-        final Activity activity = (Activity)spinner.getContext();
+-        File destination = new File(getComponentDir(type, activity), filename);
+-        if (destination.isFile()) destination.delete();
+-        HttpUtils.download(activity, String.format(INSTALLABLE_COMPONENTS_URL, type.lowerName()+"/"+filename), destination, (success) -> {
+-            if (success) {
+-                loadSpinner(type, spinner, parseDisplayText(type, filename), defaultItem);
+-            }
+-            else AppUtils.showToast(activity, R.string.a_network_error_occurred);
+-        });
+-    }
+-
+     private static void installFromPackagedFile(Context context, TarCompressorUtils.Type compressedType, final Type type, File originFile, String identifier, JSONArray filesJSONArray) throws JSONException {
+         File componentDir = getComponentDir(type, context);
+         File tempDir = new File(componentDir, type.lowerName()+"-"+identifier);
+@@ -327,60 +284,13 @@ public abstract class GeneralComponents {
+         activity.startActivityForResult(intent, MainActivity.OPEN_FILE_REQUEST_CODE);
+     }
+ 
+-    private static void showDownloadableListDialog(Type type, final Spinner spinner, final String defaultItem) {
+-        final Activity activity = (Activity)spinner.getContext();
+-        final PreloaderDialog preloaderDialog = new PreloaderDialog(activity);
+-        preloaderDialog.show(R.string.loading);
+-        HttpUtils.download(String.format(INSTALLABLE_COMPONENTS_URL, type.lowerName()+"/index.txt"), (content) -> activity.runOnUiThread(() -> {
+-            preloaderDialog.close();
+-            if (content != null) {
+-                if (content.isEmpty()) {
+-                    AppUtils.showToast(activity, R.string.there_are_no_items_to_download);
+-                    return;
+-                }
+-                final String[] filenames = content.split("\n");
+-                final String[] items = filenames.clone();
+-                for (int i = 0; i < items.length; i++) {
+-                    items[i] = type.title()+" "+parseDisplayText(type, items[i]);
+-                }
+-
+-                ContentDialog.showSelectionList(activity, R.string.install_component, items, false, (positions) -> {
+-                    if (!positions.isEmpty()) downloadComponentFile(type, filenames[positions.get(0)], spinner, defaultItem);
+-                });
+-            }
+-            else AppUtils.showToast(activity, R.string.a_network_error_occurred);
+-        }));
+-    }
+-
+     public static void initViews(final Type type, View toolbox, final Spinner spinner, final String selectedItem, final String defaultItem) {
+         final Context context = spinner.getContext();
+-        toolbox.findViewWithTag("install").setOnClickListener((v) -> {
+-            InstallMode installMode = type.getInstallMode();
+-            switch (installMode) {
+-                case DOWNLOAD:
+-                    showDownloadableListDialog(type, spinner, defaultItem);
+-                    break;
+-                case FILE:
+-                    openFileForInstall((MainActivity)context, type, spinner, defaultItem);
+-                    break;
+-                case BOTH:
+-                    PopupMenu popupMenu = new PopupMenu(context, v);
+-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) popupMenu.setForceShowIcon(true);
+-                    popupMenu.inflate(R.menu.open_file_popup_menu);
+-                    popupMenu.setOnMenuItemClickListener((menuItem) -> {
+-                        int itemId = menuItem.getItemId();
+-                        if (itemId == R.id.menu_item_open_file) {
+-                            openFileForInstall((MainActivity)context, type, spinner, defaultItem);
+-                        }
+-                        else if (itemId == R.id.menu_item_download_file) {
+-                            showDownloadableListDialog(type, spinner, defaultItem);
+-                        }
+-                        return true;
+-                    });
+-                    popupMenu.show();
+-                    break;
+-            }
+-        });
++        View installButton = toolbox.findViewWithTag("install");
++        if (type.installsFromFile()) {
++            installButton.setOnClickListener((v) -> openFileForInstall((MainActivity)context, type, spinner, defaultItem));
++        }
++        else installButton.setVisibility(View.GONE);
+ 
+         toolbox.findViewWithTag("remove").setOnClickListener((v) -> {
+             String identifier = spinner.getSelectedItem().toString();
+diff --git a/app/src/main/java/com/winlator/core/HttpUtils.java b/app/src/main/java/com/winlator/core/HttpUtils.java
+deleted file mode 100644
+index c41fbd3..0000000
+--- a/app/src/main/java/com/winlator/core/HttpUtils.java
++++ /dev/null
+@@ -1,92 +0,0 @@
+-package com.winlator.core;
+-
+-import android.app.Activity;
+-
+-import java.io.BufferedInputStream;
+-import java.io.File;
+-import java.io.FileOutputStream;
+-import java.io.InputStream;
+-import java.io.OutputStream;
+-import java.net.HttpURLConnection;
+-import java.net.URL;
+-import java.nio.charset.StandardCharsets;
+-import java.util.concurrent.Executors;
+-import java.util.concurrent.atomic.AtomicBoolean;
+-
+-public abstract class HttpUtils {
+-    private static void downloadAsync(String url, Callback<String> onDownloadComplete) {
+-        try {
+-            HttpURLConnection connection = (HttpURLConnection)(new URL(url)).openConnection();
+-            if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+-                onDownloadComplete.call(null);
+-                return;
+-            }
+-
+-            byte[] bytes;
+-            try (InputStream inStream = connection.getInputStream()) {
+-                bytes = StreamUtils.copyToByteArray(inStream);
+-            }
+-            onDownloadComplete.call(new String(bytes, StandardCharsets.UTF_8));
+-        }
+-        catch (Exception e) {
+-            onDownloadComplete.call(null);
+-        }
+-    }
+-
+-    public static void download(final String url, final Callback<String> onDownloadComplete) {
+-        Executors.newSingleThreadExecutor().execute(() -> downloadAsync(url, onDownloadComplete));
+-    }
+-
+-    private static void downloadAsync(String url, File destination, AtomicBoolean interruptRef, Callback<Integer> onPublishProgress, Callback<Boolean> onDownloadComplete) {
+-        try {
+-            interruptRef.set(false);
+-            HttpURLConnection connection = (HttpURLConnection)(new URL(url)).openConnection();
+-            if (connection.getResponseCode() != HttpURLConnection.HTTP_OK) {
+-                onDownloadComplete.call(false);
+-                return;
+-            }
+-
+-            int contentLength = connection.getContentLength();
+-            try (InputStream inStream = new BufferedInputStream(connection.getInputStream(), StreamUtils.BUFFER_SIZE);
+-                 OutputStream outStream = new FileOutputStream(destination)) {
+-
+-                byte[] buffer = new byte[1024];
+-                int totalSize = 0;
+-                int bytesRead;
+-                while ((bytesRead = inStream.read(buffer)) != -1 && !interruptRef.get()) {
+-                    totalSize += bytesRead;
+-                    if (onPublishProgress != null) {
+-                        int progress = (int)(((float)totalSize / contentLength) * 100);
+-                        onPublishProgress.call(progress);
+-                    }
+-                    outStream.write(buffer, 0, bytesRead);
+-                }
+-
+-            }
+-
+-            onDownloadComplete.call(!interruptRef.get());
+-        }
+-        catch (Exception e) {
+-            onDownloadComplete.call(false);
+-        }
+-    }
+-
+-    public static void download(final Activity activity, final String url, final File destination, final Callback<Boolean> onDownloadComplete) {
+-        final DownloadProgressDialog dialog = new DownloadProgressDialog(activity);
+-        final AtomicBoolean interruptRef = new AtomicBoolean();
+-        dialog.show(() -> interruptRef.set(true));
+-        Executors.newSingleThreadExecutor().execute(() -> {
+-            downloadAsync(url, destination, interruptRef, (progress) -> {
+-                activity.runOnUiThread(() -> {
+-                    dialog.setProgress(progress);
+-                });
+-            }, (success) -> {
+-                if (!success && destination.isFile()) destination.delete();
+-                activity.runOnUiThread(() -> {
+-                    dialog.close();
+-                    onDownloadComplete.call(success);
+-                });
+-            });
+-        });
+-    }
+-}
 diff --git a/app/src/main/java/com/winlator/core/LocaleHelper.java b/app/src/main/java/com/winlator/core/LocaleHelper.java
 index 014c54c..68f0bf4 100644
 --- a/app/src/main/java/com/winlator/core/LocaleHelper.java
@@ -3235,6 +3609,17 @@ index 94c140b..9d8da14 100644
              <com.google.android.material.tabs.TabItem
                  android:layout_width="match_parent"
                  android:layout_height="wrap_content"
+diff --git a/app/src/main/res/menu/open_file_popup_menu.xml b/app/src/main/res/menu/open_file_popup_menu.xml
+deleted file mode 100644
+index e669838..0000000
+--- a/app/src/main/res/menu/open_file_popup_menu.xml
++++ /dev/null
+@@ -1,5 +0,0 @@
+-<?xml version="1.0" encoding="utf-8"?>
+-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+-    <item android:id="@+id/menu_item_open_file" android:title="@string/open_file" android:icon="@drawable/icon_popup_menu_folder_open" android:iconTint="?attr/colorAccent" />
+-    <item android:id="@+id/menu_item_download_file" android:title="@string/download_file" android:icon="@drawable/icon_popup_menu_download" android:iconTint="?attr/colorAccent" />
+-</menu>
 diff --git a/app/src/main/res/menu/xserver_menu.xml b/app/src/main/res/menu/xserver_menu.xml
 index 81fd492..4ffa457 100644
 --- a/app/src/main/res/menu/xserver_menu.xml
