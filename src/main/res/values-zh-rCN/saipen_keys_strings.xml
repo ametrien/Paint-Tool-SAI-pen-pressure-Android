@@ -131,7 +131,7 @@
     <string name="saipen_version_info_unknown">Pen 无法读取这个 SAI2 的版本。SAI2 的标题栏会显示它。</string>
     <string name="saipen_version_info">Pen 适用于 2026 年及更新的 64 位 SAI Ver.2。可以从 SAI2 的开发商 SYSTEMAX 的网站下载。解压后点按“更换 SAI2…”</string>
     <!-- the README's table of SAI versions, in this language -->
-    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI2-pen-pressure-Android/blob/main/README.zh-CN.md#sai-%E7%89%88%E6%9C%AC</string>
+    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.zh-CN.md#sai-%E7%89%88%E6%9C%AC</string>
     <string name="saipen_ready_title_wintab">请检查 SAI2 的笔设置</string>
     <string name="saipen_ready_wintab_name">SAI2 的笔设置</string>
     <string name="saipen_ready_wintab_ok">WinTab，设置正确</string>

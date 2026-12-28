@@ -116,7 +116,7 @@
     <string name="saipen_version_info_unknown">Pen не смог узнать, какая это SAI2. Версия видна в заголовке окна SAI2.</string>
     <string name="saipen_version_info">Pen рассчитан на 64bit SAI Ver.2 2026 года и новее. Её можно скачать с сайта SYSTEMAX, создателей SAI2. Распакуйте её и нажмите «Сменить SAI2…»</string>
     <!-- the README's table of SAI versions, in this language -->
-    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI2-pen-pressure-Android/blob/main/README.ru.md#%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8-sai</string>
+    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.ru.md#%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8-sai</string>
     <string name="saipen_ready_title_wintab">Проверьте настройку пера в SAI2</string>
     <string name="saipen_ready_wintab_name">Настройка пера в SAI2</string>
     <string name="saipen_ready_wintab_ok">WinTab, как и нужно</string>
