@@ -209,7 +209,8 @@ public final class BrushImport {
      *
      * THE TRAP: `settings` is where the link inside Wine points, so the new
      * folder must end up under exactly that name, and SAI's old settings are
-     * never deleted, only renamed.
+     * never deleted, only renamed. If Pen is closed between the two renames
+     * there is no settings folder at all: finishReplace puts that right.
      *
      * The pictures a zip from Pen has beside it, hidden from SAI, are hidden
      * here too (BrushVisibility.bringIn), last of all: the settings are in
@@ -221,6 +222,7 @@ public final class BrushImport {
         if (!parent.isDirectory() && !parent.mkdirs()) throw new IOException("cannot create " + parent);
         File importing = new File(parent, settings.getName() + ".importing");
         File hiding = new File(parent, BrushVisibility.HIDDEN + ".importing");
+        finishReplace(settings);
         PrefixLinks.deleteTree(importing.toPath());
         PrefixLinks.deleteTree(hiding.toPath());
         final Result result = new Result();
@@ -241,23 +243,69 @@ public final class BrushImport {
             PrefixLinks.deleteTree(hiding.toPath());
             throw e;
         }
-        if (settings.exists()) {
-            result.backup = PrefixLinks.freeName(new File(parent, backupName));
-            Files.move(settings.toPath(), result.backup.toPath());
+        synchronized (SWAP) {
+            File ready = ready(settings);
+            Files.move(importing.toPath(), ready.toPath());
+            try {
+                if (settings.exists()) {
+                    File backup = PrefixLinks.freeName(new File(parent, backupName));
+                    Files.move(settings.toPath(), backup.toPath());
+                    result.backup = backup;
+                }
+                Files.move(ready.toPath(), settings.toPath());
+            }
+            catch (IOException e) {
+                if (result.backup != null) Files.move(result.backup.toPath(), settings.toPath());
+                Files.move(ready.toPath(), importing.toPath());
+                throw e;
+            }
+            BrushVisibility.Result hidden = bringHidden(hiding, settings);
+            result.hidden = hidden.moved;
+            result.hiddenFailed = hidden.failed.size();
         }
-        try {
-            Files.move(importing.toPath(), settings.toPath());
-        }
-        catch (IOException e) {
-            if (result.backup != null) Files.move(result.backup.toPath(), settings.toPath());
-            throw e;
-        }
+        return result;
+    }
+
+    /** One swap of the settings folder at a time, and no finishReplace in the middle of one. */
+    private static final Object SWAP = new Object();
+
+    /** Where the new settings lie from the moment they are whole until they are in place. */
+    private static File ready(File settings) {
+        return new File(settings.getAbsoluteFile().getParentFile(), settings.getName() + ".ready");
+    }
+
+    private static BrushVisibility.Result bringHidden(File hiding, File settings) {
         BrushVisibility.Result hidden = BrushVisibility.bringIn(hiding, settings);
-        result.hidden = hidden.moved;
-        result.hiddenFailed = hidden.failed.size();
         try { PrefixLinks.deleteTree(hiding.toPath()); }
         catch (IOException left) { /* everything is in place; the next import clears it */ }
-        return result;
+        return hidden;
+    }
+
+    /**
+     * Finishes a replace that was cut off after SAI's old settings were put
+     * aside and before the new ones were in place. Only settings.ready is
+     * used, which is whole; settings.importing may be half a copy. SAI's
+     * settings folder is never touched if there is anything in it: then the
+     * cut came earlier, nothing was replaced, and the copy goes back to
+     * settings.importing, which the next import clears.
+     *
+     * True when it put the new settings in place.
+     */
+    public static boolean finishReplace(File settings) throws IOException {
+        synchronized (SWAP) {
+            File ready = ready(settings), parent = ready.getParentFile();
+            if (!ready.isDirectory()) return false;
+            if (!PrefixLinks.isEmptyOrMissing(settings)) {
+                File importing = new File(parent, settings.getName() + ".importing");
+                PrefixLinks.deleteTree(importing.toPath());
+                Files.move(ready.toPath(), importing.toPath());
+                return false;
+            }
+            if (settings.exists()) Files.delete(settings.toPath());     /* empty, checked above */
+            Files.move(ready.toPath(), settings.toPath());
+            bringHidden(new File(parent, BrushVisibility.HIDDEN + ".importing"), settings);
+            return true;
+        }
     }
 
     /** The path inside the folder of hidden pictures (BrushVisibility) that lies

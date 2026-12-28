@@ -456,6 +456,15 @@ public final class SaiPenSetup {
     public static boolean linkSettings(File containerRoot) {
         File settings = new File(containerRoot, ".wine/drive_c/users/xuser/Documents/" + SETTINGS_PATH);
         try {
+            /* first: an empty folder made here would hide that they are missing */
+            if (BrushImport.finishReplace(settingsFolder())) {
+                android.util.Log.i("SaiPen", "an import of settings was cut off; finished now");
+            }
+        }
+        catch (Exception e) {
+            Guard.caught("finishing an import of settings", e);
+        }
+        try {
             return PrefixLinks.moveIntoAndLink(settings, settingsFolder(),
                 new File(settings.getParentFile(), "settings-inside-the-app"));
         }

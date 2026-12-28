@@ -272,4 +272,71 @@ public class BrushImportTest {
         BrushImport.Plan plan = BrushImport.scan(source(zip("notes.txt", "hi", "photo.jpg", "x")));
         assertTrue(plan.isEmpty());
     }
+
+    /* ---- an import that was cut off (seen on a Tab S6 Lite, 2026-12-28) ---- */
+
+    private File beside(File settings, String name, String... pathsAndTexts) throws IOException {
+        File dir = new File(settings.getParentFile(), name);
+        for (int i = 0; i < pathsAndTexts.length; i += 2) {
+            File f = new File(dir, pathsAndTexts[i]);
+            f.getParentFile().mkdirs();
+            Files.write(f.toPath(), pathsAndTexts[i + 1].getBytes(StandardCharsets.UTF_8));
+        }
+        return dir;
+    }
+
+    @Test
+    public void cutBetweenTheTwoRenamesIsFinished() throws Exception {
+        File settings = settingsWith();
+        assertTrue(settings.delete());
+        File old = beside(settings, "settings-before-2026-12-28-1150", "settings2.ssd", "tablet prefs");
+        File ready = beside(settings, "settings.ready", "settings2.ssd", "pc prefs");
+        File hiding = beside(settings, "hidden-from-sai.importing", "brushtex/a.bmp", "picture");
+        assertTrue(BrushImport.finishReplace(settings));
+        assertEquals("pc prefs", read(settings, "settings2.ssd"));
+        assertEquals("tablet prefs", read(old, "settings2.ssd"));
+        assertEquals("picture", read(settings.getParentFile(), "hidden-from-sai/brushtex/a.bmp"));
+        assertFalse(ready.exists());
+        assertFalse(hiding.exists());
+        assertFalse("nothing more to do", BrushImport.finishReplace(settings));
+    }
+
+    @Test
+    public void anEmptySettingsFolderCountsAsMissing() throws Exception {
+        File settings = settingsWith();
+        beside(settings, "settings.ready", "settings2.ssd", "pc prefs");
+        assertTrue(BrushImport.finishReplace(settings));
+        assertEquals("pc prefs", read(settings, "settings2.ssd"));
+    }
+
+    @Test
+    public void settingsThatAreThereAreNeverTouched() throws Exception {
+        File settings = settingsWith("settings2.ssd", "tablet prefs");
+        File ready = beside(settings, "settings.ready", "settings2.ssd", "pc prefs");
+        assertFalse(BrushImport.finishReplace(settings));
+        assertEquals("tablet prefs", read(settings, "settings2.ssd"));
+        assertFalse("must not come back once the folder is gone", ready.exists());
+        assertEquals("pc prefs", read(settings.getParentFile(), "settings.importing/settings2.ssd"));
+    }
+
+    @Test
+    public void halfACopyIsNeverPutInPlace() throws Exception {
+        File settings = settingsWith();
+        assertTrue(settings.delete());
+        beside(settings, "settings.importing", "settings2.ssd", "pc prefs");
+        assertFalse(BrushImport.finishReplace(settings));
+        assertFalse(settings.exists());
+    }
+
+    @Test
+    public void aNewImportFinishesTheOldOneFirst() throws Exception {
+        File settings = settingsWith();
+        assertTrue(settings.delete());
+        beside(settings, "settings.ready", "settings2.ssd", "cut off");
+        BrushImport.Result r = BrushImport.replace(source(pcSettingsZip()), "settings", settings, "kept", 4, null);
+        assertEquals("pc prefs", read(settings, "settings2.ssd"));
+        assertEquals("cut off", read(r.backup, "settings2.ssd"));
+        assertFalse(new File(settings.getParentFile(), "settings.ready").exists());
+        assertFalse(new File(settings.getParentFile(), "settings.importing").exists());
+    }
 }

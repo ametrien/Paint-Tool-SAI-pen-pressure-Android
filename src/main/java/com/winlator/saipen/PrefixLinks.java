@@ -105,7 +105,7 @@ public final class PrefixLinks {
         return false;
     }
 
-    private static boolean isEmptyOrMissing(File dir) {
+    static boolean isEmptyOrMissing(File dir) {
         if (!dir.exists()) return true;
         String[] list = dir.list();
         return dir.isDirectory() && list != null && list.length == 0;
