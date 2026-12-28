@@ -370,7 +370,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.7.7</summary>
+> <summary>What's new, 0.4.19 to 0.7.8</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -535,6 +535,8 @@ is Winlator (Wine and Box64), which runs SAI.
 >   brushes you hid in Pen. Zoom, move and rotate with two fingers while your other hand rests on the
 >   screen. Pen finds SAI2 faster, above all after a restart of the tablet. Winlator's option to
 >   download add-ons (Box64, Turnip, DXVK, VKD3D, WineD3D, controller profiles) is disabled.
+> - **0.7.8:** fixed: a tap with a finger, or a hand that brushes the screen, left a dot on the canvas.
+>   Fingers still press SAI2's buttons and menus.
 >
 > </details>
 
@@ -1462,7 +1464,7 @@ That is the same folder you see in Android's file manager at **Documents/SAI Dra
 | Gesture | Does |
 |---|---|
 | S Pen on the glass | draws, with pressure; the side button gives a right click |
-| One finger | puts the cursor under itself; a tap presses SAI's buttons and menus, and does nothing on the canvas (after 0.7.7; before, it left a dot) |
+| One finger | puts the cursor under itself; a tap presses SAI's buttons and menus, and does nothing on the canvas (since 0.7.8; before, it left a dot) |
 | Two-finger tap | right click |
 | Two fingers, moving | scroll the canvas in any direction |
 | Two fingers, pinch | zoom |
