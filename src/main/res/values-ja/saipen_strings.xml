@@ -37,7 +37,7 @@
     <string name="saipen_menu_hint">メニュー：4本指でタップ、または戻るジェスチャー。</string>
     <string name="saipen_menu_hint_keyboard">キーボード：%1$s。</string>
     <string name="saipen_gestures">ジェスチャー</string>
-    <string name="saipen_gestures_text">これは標準のジェスチャーです。この画面の「ジェスチャー」（ペンのボタンは「ペン」）で変更するか、SAI2 の上で4本指を長押ししてください。今の設定のすべてのジェスチャーは、この画面の「その他」→「Pen について」で見られます。\n\nペン：筆圧付きで描きます。ペンのサイドボタンを押しながら触れる：右クリック。\n\n1本指：指の下にカーソルを置きます。短いタップでクリック。\n\n2本指：動かすとキャンバスをスクロール、広げる／つまむで拡大縮小、回すとキャンバスを回転。短いタップ：右クリック。\n\n3本指の短いタップ：ファイル名を入力するためのキーボード。少しのあいだ動かさずに置く：画面上のキーを表示／非表示。\n\n4本指の短いタップ、または画面の端からの戻るジェスチャー：キーボード、「Pen：ライセンスと設定」、終了のあるメニュー。少しのあいだ動かさずに置く：SAI2 の上でジェスチャーの設定。\n\nSAI2 を×で閉じると、この画面に戻ります。</string>
+    <string name="saipen_gestures_text">これは標準のジェスチャーです。この画面の「ジェスチャー」（ペンのボタンは「ペン」）で変更するか、SAI2 の上で4本指を長押ししてください。今の設定のすべてのジェスチャーは、この画面の「その他」→「Pen について」で見られます。\n\nペン：筆圧付きで描きます。ペンのサイドボタンを押しながら触れる：右クリック。\n\n1本指：指の下にカーソルを置きます。短いタップで SAI2 のボタンやメニューを押します。キャンバスでは何もしません。\n\n2本指：動かすとキャンバスをスクロール、広げる／つまむで拡大縮小、回すとキャンバスを回転。短いタップ：右クリック。\n\n3本指の短いタップ：ファイル名を入力するためのキーボード。少しのあいだ動かさずに置く：画面上のキーを表示／非表示。\n\n4本指の短いタップ、または画面の端からの戻るジェスチャー：キーボード、「Pen：ライセンスと設定」、終了のあるメニュー。少しのあいだ動かさずに置く：SAI2 の上でジェスチャーの設定。\n\nSAI2 を×で閉じると、この画面に戻ります。</string>
     <string name="saipen_closing">SAI2 を閉じました。Pen に戻ります</string>
     <string name="saipen_licence_q_title">SAI2 ライセンス</string>
     <string name="saipen_licence_q_text">ライセンスがないと SAI2 は体験版として動き、ファイルの保存も読み込みもできません。\n\nPen は「ダウンロード」と SAI2 のフォルダでライセンスファイル（sai….slc という名前）を探せます。読むのはそのファイルだけで、このアプリ内の SAI2 のフォルダにコピーします。どこにも送信しません。自分でファイルを選ぶこともできます。</string>
@@ -323,7 +323,7 @@
     <string name="saipen_cheat_pen">ペン</string>
     <string name="saipen_cheat_pen_does">筆圧付きで描く</string>
     <string name="saipen_cheat_one">1本指</string>
-    <string name="saipen_cheat_one_does">指の下にカーソルを置く。短いタップでクリック</string>
+    <string name="saipen_cheat_one_does">指の下にカーソルを置く。短いタップで SAI2 のボタンを押す（キャンバスでは何もしない）</string>
     <string name="saipen_cheat_two">2本指</string>
     <string name="saipen_cheat_two_does">動かす：スクロール。広げる／つまむ：拡大縮小。回す：回転</string>
     <string name="saipen_cheat_four_tap">4本指タップ</string>

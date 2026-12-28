@@ -118,6 +118,8 @@
     <string name="saipen_two_change">If a move turns into a pinch</string>
     <string name="saipen_two_change_stay">Keeps moving (standard)</string>
     <string name="saipen_two_change_zoom">Changes to zoom\nWorth a try if a pinch moves the canvas instead</string>
+    <string name="saipen_touch_canvas">Finger taps click on the canvas</string>
+    <string name="saipen_touch_canvas_note">Off: a finger\'s tap presses SAI2\'s buttons, menus and panels, but does nothing on the canvas, so a hand that brushes the screen leaves no dots. On: it clicks on the canvas too, as up to Pen 0.7.7.</string>
     <string name="saipen_touch_title">Resting hand and taps</string>
     <string name="saipen_touch_note">With “Ignored”, a hand may rest on the glass while two fingers of the other hand zoom, move or rotate. “Counts as a finger” is how it was up to Pen 0.7.6.\n\nChoose easier taps if your finger taps often do nothing. The hand you rest on the glass may then click by accident more often.\n\nBoth work from the next touch on, and SAI2 can stay open.</string>
     <string name="saipen_touch_hand">Hand resting on the glass</string>

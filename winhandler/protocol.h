@@ -14,6 +14,7 @@
 #include <stddef.h>
 #include <string.h>
 #include <stdio.h>
+#include <wchar.h>
 
 #define WH_CLIENT_PORT 7946   /* we listen here (WinHandler.CLIENT_PORT) */
 #define WH_SERVER_PORT 7947   /* the app listens here (WinHandler.SERVER_PORT) */
@@ -61,7 +62,11 @@ enum {
     /* us -> app: SAI is not the active window though nothing of its own is
      * open over it (wh_lost_step, wh_pack_lost). The app makes it active
      * again (saipen/SaiWake). */
-    WH_SAI_LOST = 109
+    WH_SAI_LOST = 109,
+    /* app -> us: is this point on one of SAI's canvases? us -> app: the same
+     * code, the question's number and a byte (wh_pack_canvas_at). A finger's tap
+     * presses SAI's buttons, but on the canvas it was a dot (saipen/CanvasTap). */
+    WH_CANVAS_AT = 110
 };
 
 /* WHERE_SAI's answer, whole or not there at all; SaiPenRequests.WHERE_FILE */
@@ -604,6 +609,50 @@ enum { WH_SAI_NO_WINDOW = 0, WH_SAI_FREE = 1, WH_SAI_ASKS = 2 };
 static inline int wh_sai_state_answer(int found, int enabled)
 {
     return !found ? WH_SAI_NO_WINDOW : enabled ? WH_SAI_FREE : WH_SAI_ASKS;
+}
+
+/* ---- CANVAS_AT: is a point on one of SAI's canvases? ---------------------- */
+/*
+ * Every canvas of SAI's is a window of its own, in SAI's main window or floating,
+ * and its title is the drawing's name and its zoom: "NewCanvas1 (*) (25%)"
+ * (seen in the list Windows gives of SAI's windows, Galaxy Tab S6 Lite,
+ * 2026-11-22). We only ask Windows about windows: which one is at the point, its
+ * title, its inside. The title stays here: it has the drawing's name in it.
+ */
+#define WH_CANVAS_AT_SIZE (1 + 4 + 1)
+
+/* CANVAS_AT: int the question's number, int x, int y (pixels of the screen) */
+static inline int wh_read_canvas_at(struct wh_reader *r, int32_t *id, int32_t *x, int32_t *y)
+{
+    *id = wh_read_i32(r);
+    *x = wh_read_i32(r);
+    *y = wh_read_i32(r);
+    return r->pos <= r->len;
+}
+
+/* the answer: byte 110, int the question's number, byte 1 a canvas, 0 not */
+static inline void wh_pack_canvas_at(unsigned char out[WH_CANVAS_AT_SIZE], int32_t id, int canvas)
+{
+    out[0] = WH_CANVAS_AT;
+    wh_put_i32(out + 1, id);
+    out[5] = canvas ? 1 : 0;
+}
+
+/* A canvas's title: anything, then " (", a number, maybe with a decimal point,
+ * and "%)". SAI's main window has the drawing's name last in its title, and a
+ * drawing may be called "sketch (50%)": top-level and starting as SAI's main
+ * window does, it is that one, not a canvas. */
+static inline int wh_is_canvas_title(const wchar_t *t, int top_level)
+{
+    size_t n = wcslen(t);
+    if (top_level && wcsncmp(t, L"PaintTool SAI", 13) == 0) return 0;
+    if (n < 5 || t[n - 1] != L')' || t[n - 2] != L'%') return 0;
+    size_t end = n - 2, start = end;                 /* the number is t[start..end) */
+    int dots = 0;
+    while (start > 0 && ((t[start - 1] >= L'0' && t[start - 1] <= L'9') || t[start - 1] == L'.'))
+        dots += t[--start] == L'.';
+    return start < end && dots <= 1 && t[start] != L'.' && t[end - 1] != L'.'
+        && start >= 2 && t[start - 1] == L'(' && t[start - 2] == L' ';
 }
 
 /* ---- SAI_LAYOUT: SAI's floating view on a second screen ------------------- */

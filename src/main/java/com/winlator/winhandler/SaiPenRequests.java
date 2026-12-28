@@ -23,6 +23,8 @@ public final class SaiPenRequests {
     static final byte WHERE_SAI = 107;
     /** protocol.h WH_SAI_STATE */
     static final byte SAI_STATE = 108;
+    /** protocol.h WH_CANVAS_AT */
+    static final byte CANVAS_AT = 110;
     /** protocol.h WH_WHERE_FILE: the answer to whereSai(), on Wine's C: drive. */
     public static final String WHERE_FILE = "saipen_stuck.txt";
     /** WinHandler.CLIENT_PORT: winhandler.exe listens here */
@@ -137,6 +139,25 @@ public final class SaiPenRequests {
             h.sendData.putInt(mode);
             h.sendPacket(CLIENT_PORT);
         });
+    }
+
+    /**
+     * Is this point of the X screen on one of SAI's canvases? The answer, with
+     * the same number, goes to saipen.CanvasTap.answer. False: nobody is there
+     * to ask.
+     */
+    public static boolean canvasAt(int id, int x, int y) {
+        WinHandler h = current.get();
+        if (h == null || !h.initReceived) return false;
+        h.addAction(() -> {
+            h.sendData.rewind();
+            h.sendData.put(CANVAS_AT);
+            h.sendData.putInt(id);
+            h.sendData.putInt(x);
+            h.sendData.putInt(y);
+            h.sendPacket(CLIENT_PORT);
+        });
+        return true;
     }
 
     /** This SAI session's: set when the session starts (SaiSession). */

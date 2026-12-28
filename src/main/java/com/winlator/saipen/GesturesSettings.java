@@ -212,6 +212,8 @@ public final class GesturesSettings {
         body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_touch_tap, TwoFingerWays.PREF_TAP,
             TwoFingerWays.Tap.values(), now.tap, standard.tap, w -> a.getString(w == TwoFingerWays.Tap.EASY
                 ? R.string.saipen_touch_tap_easy : R.string.saipen_touch_tap_short), changed));
+        addSwitch(a, dp, textColor, body, prefs, Gestures.CANVAS_TAP_PREF,
+            R.string.saipen_touch_canvas, R.string.saipen_touch_canvas_note);
         if (!now.isTouchStandard()) addWaysReset(a, dp, body, prefs, TwoFingerWays.TOUCH_PREFS, changed);
     }
 

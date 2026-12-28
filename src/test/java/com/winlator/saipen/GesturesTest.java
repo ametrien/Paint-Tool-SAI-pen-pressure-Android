@@ -50,6 +50,13 @@ public class GesturesTest {
         assertEquals(Gestures.Type.PAD_KEYBOARD, Gestures.actions(saved)[Gestures.Input.THREE_HOLD.ordinal()].type);
     }
 
+    /** The switch for taps on the canvas is no gesture's, and Cancel over SAI takes it back. */
+    @Test
+    public void theCanvasTapSwitch() {
+        for (Gestures.Input in : Gestures.Input.values()) assertFalse(in.id, Gestures.CANVAS_TAP_PREF.equals(in.pref()));
+        assertTrue(SettingsUndo.covers(Gestures.CANVAS_TAP_PREF));
+    }
+
     @Test
     public void theHoldClicksNothing() {
         assertFalse(Gestures.choices(Gestures.Input.THREE_HOLD).contains(Gestures.Type.LEFT_CLICK));

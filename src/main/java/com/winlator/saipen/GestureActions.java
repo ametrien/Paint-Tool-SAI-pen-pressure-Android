@@ -48,6 +48,15 @@ public final class GestureActions {
         return Gestures.pinchSteps(steps, g != null && g.pinchReverse);
     }
 
+    /* one finger's tap clicks on the canvas too (Gestures.CANVAS_TAP_PREF) */
+    private volatile boolean canvasTaps;
+
+    /** For CanvasTap (TouchpadView). */
+    public static boolean canvasTaps() {
+        GestureActions g = current;
+        return g != null && g.canvasTaps;
+    }
+
     /* how two fingers zoom, move and turn the canvas */
     private volatile TwoFingerWays twoFingers;
 
@@ -62,6 +71,7 @@ public final class GestureActions {
         this.xServer = xServer;
         this.actions = Gestures.actions(prefs.getAll());
         this.pinchReverse = prefs.getBoolean(Gestures.PINCH_REVERSE_PREF, false);
+        this.canvasTaps = prefs.getBoolean(Gestures.CANVAS_TAP_PREF, false);
         this.twoFingers = TwoFingerWays.read(prefs.getAll());
         this.keyboard = keyboard;
         this.menu = menu;
@@ -71,6 +81,10 @@ public final class GestureActions {
                 pinchReverse = p.getBoolean(key, false);
                 return;
             }
+            if (Gestures.CANVAS_TAP_PREF.equals(key)) {
+                canvasTaps = p.getBoolean(key, false);
+                return;
+            }
             if (key != null && TwoFingerWays.covers(key)) {
                 twoFingers = TwoFingerWays.read(p.getAll());
                 return;
@@ -78,6 +92,7 @@ public final class GestureActions {
             if (key != null && !key.startsWith(Gestures.PREF_PREFIX)) return;
             twoFingers = TwoFingerWays.read(p.getAll());
             pinchReverse = p.getBoolean(Gestures.PINCH_REVERSE_PREF, false);
+            canvasTaps = p.getBoolean(Gestures.CANVAS_TAP_PREF, false);
             actions = Gestures.actions(p.getAll());
             if (onChanged != null) onChanged.run();
         };

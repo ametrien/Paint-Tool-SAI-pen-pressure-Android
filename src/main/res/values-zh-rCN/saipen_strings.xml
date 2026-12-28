@@ -37,7 +37,7 @@
     <string name="saipen_menu_hint">菜单：四指轻点，或使用返回手势。</string>
     <string name="saipen_menu_hint_keyboard">键盘：%1$s。</string>
     <string name="saipen_gestures">手势</string>
-    <string name="saipen_gestures_text">以下是默认手势；可以在本屏幕的“手势”中更改（笔的按钮在“笔”中），也可以在 SAI2 上四指按住不动。当前设置的全部手势：本屏幕上的“更多”>“关于 Pen”。\n\n笔：绘画，带压感。按住笔的侧键再触碰屏幕：右键单击。\n\n单指：把光标移到手指下方；轻点一下即单击。\n\n双指：移动可滚动画布，张开或捏合可缩放，转动可旋转画布。轻点一下：右键单击。\n\n三指轻点：打开键盘，用于输入文件名。按住不动片刻：显示或隐藏屏幕按键。\n\n四指轻点，或从屏幕边缘使用返回手势：打开菜单，其中有键盘、“Pen：授权和设置”和退出。按住不动片刻：直接在 SAI2 上打开手势设置。\n\n用 SAI2 的关闭按钮（×）关闭 SAI2 后，会回到本屏幕。</string>
+    <string name="saipen_gestures_text">以下是默认手势；可以在本屏幕的“手势”中更改（笔的按钮在“笔”中），也可以在 SAI2 上四指按住不动。当前设置的全部手势：本屏幕上的“更多”>“关于 Pen”。\n\n笔：绘画，带压感。按住笔的侧键再触碰屏幕：右键单击。\n\n单指：把光标移到手指下方；轻点一下可按下 SAI2 的按钮和菜单，在画布上不起作用。\n\n双指：移动可滚动画布，张开或捏合可缩放，转动可旋转画布。轻点一下：右键单击。\n\n三指轻点：打开键盘，用于输入文件名。按住不动片刻：显示或隐藏屏幕按键。\n\n四指轻点，或从屏幕边缘使用返回手势：打开菜单，其中有键盘、“Pen：授权和设置”和退出。按住不动片刻：直接在 SAI2 上打开手势设置。\n\n用 SAI2 的关闭按钮（×）关闭 SAI2 后，会回到本屏幕。</string>
     <string name="saipen_closing">SAI2 已关闭。正在返回 Pen</string>
     <string name="saipen_licence_q_title">SAI2 授权</string>
     <string name="saipen_licence_q_text">没有授权时，SAI2 以试用版运行：无法保存或打开文件。\n\nPen 可以在“下载”和 SAI2 文件夹中查找授权文件（名为 sai….slc）。它只读取这个文件，并把它复制到本应用内 SAI2 自己的文件夹中；不会发送到任何地方。您也可以自己选择文件。</string>
@@ -323,7 +323,7 @@
     <string name="saipen_cheat_pen">笔</string>
     <string name="saipen_cheat_pen_does">绘画，带压感</string>
     <string name="saipen_cheat_one">单指</string>
-    <string name="saipen_cheat_one_does">把光标移到手指下方；轻点即单击</string>
+    <string name="saipen_cheat_one_does">把光标移到手指下方；轻点可按下 SAI2 的按钮，对画布不起作用</string>
     <string name="saipen_cheat_two">双指</string>
     <string name="saipen_cheat_two_does">移动：滚动。张开或捏合：缩放。转动：旋转</string>
     <string name="saipen_cheat_four_tap">四指轻点</string>

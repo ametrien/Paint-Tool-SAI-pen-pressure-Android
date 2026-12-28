@@ -49,6 +49,10 @@ public final class Gestures {
      *  "reverse the wheel's zoom" option, which SAI applies to the pinch as
      *  well, since the pinch reaches SAI as wheel turns (the DLL's Z line). */
     public static final String PINCH_REVERSE_PREF = "saipen_pinch_reverse";
+    /** One finger's tap clicks on SAI's canvas too, as up to 0.7.7: off, it only
+     *  presses SAI's buttons, menus and panels (CanvasTap; the owner, 2026-12-28).
+     *  Under PREF_PREFIX: Cancel in the window over SAI covers it (SettingsUndo). */
+    public static final String CANVAS_TAP_PREF = PREF_PREFIX + "touch_canvas";
     /** Two fingers move the canvas with SAI's hand, not in notches: a switch from 0.7.3
      *  to 0.7.5, now TwoFingerWays.Move.HAND, which reads it for who had it on. */
     public static final String TWO_FINGER_DRAG_PREF = "saipen_two_finger_drag";

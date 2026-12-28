@@ -693,6 +693,37 @@ static void test_where_sai(void)
         "WHERE_SAI: a call that ends elsewhere does not count");
 }
 
+static void test_canvas_at(void)
+{
+    /* SaiPenRequests.canvasAt: byte 110, int number, int x, int y */
+    struct req q; r_start(&q, WH_CANVAS_AT);
+    CHECK(q.d[0] == 110, "CANVAS_AT: byte 0 is 110, as SaiPenRequests.CANVAS_AT");
+    wh_put_i32(q.d + 1, 70000);
+    wh_put_i32(q.d + 5, 1310);
+    wh_put_i32(q.d + 9, -6);
+    int32_t id = 0, x = 0, y = 0;
+    struct wh_reader r = { q.d, WH_REQUEST_MAX, 1 };
+    CHECK(wh_read_canvas_at(&r, &id, &x, &y) && id == 70000 && x == 1310 && y == -6, "CANVAS_AT: number and point");
+    struct wh_reader cut = { q.d, 12, 1 };
+    CHECK(!wh_read_canvas_at(&cut, &id, &x, &y), "CANVAS_AT: one cut short is no question");
+    unsigned char out[WH_CANVAS_AT_SIZE];
+    wh_pack_canvas_at(out, 70000, 1);
+    CHECK(memcmp(out, "\x6e\x70\x11\x01\x00\x01", 6) == 0, "CANVAS_AT: the answer, a canvas");
+    wh_pack_canvas_at(out, -1, 0);
+    CHECK(memcmp(out, "\x6e\xff\xff\xff\xff\x00", 6) == 0, "CANVAS_AT: the answer, not one");
+
+    CHECK(wh_is_canvas_title(L"NewCanvas1 (25%)", 0) && wh_is_canvas_title(L"NewCanvas1 (*) (25%)", 0), "a canvas, saved or not");
+    CHECK(wh_is_canvas_title(L"NewCanvas1 (*) (25%)", 1), "a floating view");
+    CHECK(wh_is_canvas_title(L"\x7d75 (33.3%)", 0) && wh_is_canvas_title(L"a (b) (1600%)", 0), "any name, any zoom");
+    CHECK(!wh_is_canvas_title(L"", 0) && !wh_is_canvas_title(L"25%", 0) && !wh_is_canvas_title(L"0.0\x00b0", 0), "no title, the zoom box, the angle box");
+    CHECK(!wh_is_canvas_title(L"New Canvas", 1) && !wh_is_canvas_title(L"Undo the operation.", 1), "a dialog, a tooltip");
+    CHECK(!wh_is_canvas_title(L"a (%)", 0) && !wh_is_canvas_title(L"a (.5%)", 0) && !wh_is_canvas_title(L"a (5.%)", 0)
+        && !wh_is_canvas_title(L"a (1.2.3%)", 0) && !wh_is_canvas_title(L"a(25%)", 0) && !wh_is_canvas_title(L"(25%)", 0)
+        && !wh_is_canvas_title(L"a (x25%)", 0) && !wh_is_canvas_title(L"a (25%) ", 0), "not quite a zoom");
+    CHECK(!wh_is_canvas_title(L"PaintTool SAI Ver.2 (64bit) - sketch (50%)", 1), "SAI's main window, a drawing called \"sketch (50%)\"");
+    CHECK(wh_is_canvas_title(L"PaintTool SAI test (50%)", 0), "a drawing called \"PaintTool SAI test\"");
+}
+
 int main(void)
 {
     test_layout();
@@ -715,6 +746,7 @@ int main(void)
     test_program_exit();
     test_type_text();
     test_where_sai();
+    test_canvas_at();
     printf("%d winhandler protocol case(s), %d failure(s)\n", cases, failures);
     return failures ? 1 : 0;
 }

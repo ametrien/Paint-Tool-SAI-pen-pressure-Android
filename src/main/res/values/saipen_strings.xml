@@ -39,7 +39,7 @@
     <string name="saipen_menu_hint">Menu: tap with four fingers, or the back gesture.</string>
     <string name="saipen_menu_hint_keyboard">Keyboard: %1$s.</string>
     <string name="saipen_gestures">Gestures</string>
-    <string name="saipen_gestures_text">These are the standard gestures; change them under Gestures (the pen\'s buttons under Pen) on this screen, or hold four fingers still over SAI2. Every gesture as it is set now: More, About Pen, on this screen.\n\nPen: draws, with pressure. The pen\'s side button held while touching: right click.\n\nOne finger: puts the cursor under it; a short tap clicks.\n\nTwo fingers: move them to scroll the canvas, spread or pinch them to zoom, turn them to rotate the canvas. A short tap: right click.\n\nThree fingers, a short tap: the keyboard, to type a file name. Held still for a moment: show or hide the on-screen keys.\n\nFour fingers, a short tap, or the back gesture from the screen edge: the menu, with the keyboard, \"Pen: licence and settings\" and Exit. Held still for a moment: the gesture settings, right over SAI2.\n\nClosing SAI2 with its cross brings you back to this screen.</string>
+    <string name="saipen_gestures_text">These are the standard gestures; change them under Gestures (the pen\'s buttons under Pen) on this screen, or hold four fingers still over SAI2. Every gesture as it is set now: More, About Pen, on this screen.\n\nPen: draws, with pressure. The pen\'s side button held while touching: right click.\n\nOne finger: puts the cursor under it; a short tap presses SAI2\'s buttons and menus. On the canvas it does nothing.\n\nTwo fingers: move them to scroll the canvas, spread or pinch them to zoom, turn them to rotate the canvas. A short tap: right click.\n\nThree fingers, a short tap: the keyboard, to type a file name. Held still for a moment: show or hide the on-screen keys.\n\nFour fingers, a short tap, or the back gesture from the screen edge: the menu, with the keyboard, \"Pen: licence and settings\" and Exit. Held still for a moment: the gesture settings, right over SAI2.\n\nClosing SAI2 with its cross brings you back to this screen.</string>
     <string name="saipen_closing">SAI2 closed. Back to Pen</string>
     <string name="saipen_licence_q_title">SAI2 licence</string>
     <string name="saipen_licence_q_text">Without a licence SAI2 works as a trial: it does not save or open files.\n\nPen can look for the licence file (named sai….slc) in Downloads and in SAI2\'s folder. It reads only that file and copies it into SAI2\'s own folder inside this app; nothing is sent anywhere. Or choose the file yourself.</string>
@@ -339,7 +339,7 @@
     <string name="saipen_cheat_pen">Pen</string>
     <string name="saipen_cheat_pen_does">Draws, with pressure</string>
     <string name="saipen_cheat_one">One finger</string>
-    <string name="saipen_cheat_one_does">Puts the cursor under it; a short tap clicks</string>
+    <string name="saipen_cheat_one_does">Puts the cursor under it; a short tap presses SAI2\'s buttons, not the canvas</string>
     <string name="saipen_cheat_two">Two fingers</string>
     <string name="saipen_cheat_two_does">Move: scroll. Spread or pinch: zoom. Turn: rotate</string>
     <string name="saipen_cheat_four_tap">Four-finger tap</string>

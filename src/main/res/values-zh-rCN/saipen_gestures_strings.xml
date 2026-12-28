@@ -117,6 +117,8 @@
     <string name="saipen_two_change">移动变成双指缩放时</string>
     <string name="saipen_two_change_stay">继续移动（标准）</string>
     <string name="saipen_two_change_zoom">改为缩放\n双指缩放却移动了画布时可以试试</string>
+    <string name="saipen_touch_canvas">手指轻点在画布上也有效</string>
+    <string name="saipen_touch_canvas_note">关闭：手指轻点可以按下 SAI2 的按钮、菜单和面板，但在画布上不起作用，因此手碰到屏幕也不会留下圆点。打开：在画布上也会单击，与 Pen 0.7.7 及更早版本相同。</string>
     <string name="saipen_touch_title">放在屏幕上的手和点按</string>
     <string name="saipen_touch_note">选择“忽略”时，一只手可以放在屏幕上，同时用另一只手的两根手指缩放、移动或旋转。“算作一根手指”是 Pen 0.7.6 及更早版本的方式。\n\n如果手指点按经常没有反应，请选择更容易的点按。不过，放在屏幕上的手可能会更常误点。\n\n两项都从下一次触摸起生效，不用关闭 SAI2。</string>
     <string name="saipen_touch_hand">放在屏幕上的手</string>

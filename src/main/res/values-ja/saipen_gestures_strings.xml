@@ -117,6 +117,8 @@
     <string name="saipen_two_change">移動がピンチに変わったとき</string>
     <string name="saipen_two_change_stay">移動を続ける（標準）</string>
     <string name="saipen_two_change_zoom">拡大縮小に切り替える\nピンチしてもキャンバスが移動してしまうときに</string>
+    <string name="saipen_touch_canvas">指のタップをキャンバスでも有効にする</string>
+    <string name="saipen_touch_canvas_note">オフ：指のタップは SAI2 のボタン、メニュー、パネルを押しますが、キャンバスでは何もしないので、手が画面に触れても点は付きません。オン：Pen 0.7.7 までのように、キャンバスでもクリックになります。</string>
     <string name="saipen_touch_title">画面に置いた手とタップ</string>
     <string name="saipen_touch_note">「無視する」なら、片手を画面に置いたまま、もう片方の手の2本指で拡大縮小・移動・回転ができます。「指として数える」は Pen 0.7.6 までの動作です。\n\n指でタップしても反応しないことが多いときは、タップしやすい設定を選んでください。ただし、画面に置いた手が誤ってクリックすることが増えるかもしれません。\n\nどちらも次に触れたときから有効です。SAI2 は開いたままで構いません。</string>
     <string name="saipen_touch_hand">画面に置いた手</string>

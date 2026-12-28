@@ -50,6 +50,7 @@
  *                            whose code it is in, into C:\saipen_stuck.txt
  *                            (where_sai below)
  *     SAI_STATE 108          -                     -> SAI_STATE back
+ *     CANVAS_AT 110          int number, int x, int y -> CANVAS_AT back
  *
  *   us -> app
  *     INIT 1                 nothing more; until it comes the app sends nothing
@@ -61,6 +62,7 @@
  *     SAI_STATE 108          byte: SAI has no window 0, takes input 1, waits for an answer 2
  *     SAI_LOST 109           byte: 0 nobody has the focus, 1 somebody else; 40 bytes program
  *                            (0-terminated): SAI is not the active window (wh_lost_step)
+ *     CANVAS_AT 110          int number, byte: 1 the point is on a canvas of SAI's
  *
  * Left out, as SAI Pen does not use them: the gamepad and MIDI requests
  * (Wine's own drivers talk to the app for those) and PRE_EXEC (sent by
@@ -342,6 +344,7 @@ static DWORD WINAPI watch_program(LPVOID process)
 
 static void close_sai(void);
 static void send_sai_state(void);
+static void send_canvas_at(int32_t id, int32_t x, int32_t y);
 static void restore_sai(void);
 static void bring_back_sai(void);
 static void gather_sai(void);
@@ -458,6 +461,11 @@ static void handle(const unsigned char *d, int n)
     case WH_SAI_STATE:
         send_sai_state();
         break;
+    case WH_CANVAS_AT: {
+        int32_t id, x, y;
+        if (wh_read_canvas_at(&r, &id, &x, &y)) send_canvas_at(id, x, y);
+        break;
+    }
     case WH_RESTORE_SAI:
         restore_sai();
         break;
@@ -783,6 +791,28 @@ static void close_sai(void)
         show_question(m.w, m.pid, 1);
         break;
     }
+}
+
+/* CANVAS_AT (protocol.h): the window at the point, or one it is in, is a canvas
+ * and the point is inside it, not on its scroll bars or its frame. From another
+ * program than SAI, as here, WindowFromPoint and GetWindowText ask Wine only: a
+ * SAI that is busy does not keep the finger waiting. */
+static void send_canvas_at(int32_t id, int32_t x, int32_t y)
+{
+    static wchar_t title[1024];
+    POINT pt = { x, y };
+    HWND desktop = GetDesktopWindow();
+    int canvas = 0;
+    for (HWND w = WindowFromPoint(pt); w && w != desktop; w = GetAncestor(w, GA_PARENT)) {
+        POINT in = pt;
+        RECT inside;
+        if (GetWindowTextW(w, title, 1024) <= 0 || !wh_is_canvas_title(title, GetAncestor(w, GA_ROOT) == w)) continue;
+        canvas = ScreenToClient(w, &in) && GetClientRect(w, &inside) && PtInRect(&inside, in);
+        break;
+    }
+    unsigned char out[WH_CANVAS_AT_SIZE];
+    wh_pack_canvas_at(out, id, canvas);
+    send_to_app(out, sizeof(out));
 }
 
 /* SAI_STATE (wh_sai_state_answer, protocol.h). Nothing is asked of SAI

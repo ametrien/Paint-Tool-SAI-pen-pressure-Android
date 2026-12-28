@@ -1462,7 +1462,7 @@ That is the same folder you see in Android's file manager at **Documents/SAI Dra
 | Gesture | Does |
 |---|---|
 | S Pen on the glass | draws, with pressure; the side button gives a right click |
-| One finger | puts the cursor under itself and clicks |
+| One finger | puts the cursor under itself; a tap presses SAI's buttons and menus, and does nothing on the canvas (after 0.7.7; before, it left a dot) |
 | Two-finger tap | right click |
 | Two fingers, moving | scroll the canvas in any direction |
 | Two fingers, pinch | zoom |
@@ -1476,6 +1476,8 @@ That is the same folder you see in Android's file manager at **Documents/SAI Dra
 eraser end can each be a click, the keyboard, the on-screen keys, the menu or a key such as Ctrl+Z.
 A few more are free to set: two- and three-finger double taps, one finger held still, and a swipe
 in from the left or right edge. Only the four-finger tap stays as it is.
+To let a finger's tap click on the canvas as well, as up to 0.7.7, turn on *Finger taps click on the
+canvas* there, under *Resting hand and taps*.
 
 **If zooming, moving or rotating with two fingers is slow or does nothing** (since 0.7.6): under
 **Gestures**, *Two fingers: zoom, move, rotate* has other ways to do each of them, and a speed. They
