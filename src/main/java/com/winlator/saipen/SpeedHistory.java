@@ -35,8 +35,15 @@ public final class SpeedHistory {
     /** median pen to screen in the last RECENT sessions with strokes, -1 if too few */
     public final int recentMs;
 
-    private SpeedHistory(int recentMs) {
+    /** how many sessions that is, RECENT at most */
+    public final int recentSessions;
+    /** when the newest of them began, "2026-11-23 20-56-25"; "" for none (fromFolder) */
+    public String newest = "";
+    private int newestLog = -1;
+
+    private SpeedHistory(int recentMs, int recentSessions) {
         this.recentMs = recentMs;
+        this.recentSessions = recentSessions;
     }
 
     static int sharpnessOf(String log) {
@@ -46,12 +53,22 @@ public final class SpeedHistory {
 
     /** logs: oldest first. */
     public static SpeedHistory fromTexts(List<String> logs) {
+        return fromTexts(logs, 0);
+    }
+
+    /** from: the first log that counts for the last sessions, after "Start counting again". */
+    static SpeedHistory fromTexts(List<String> logs, int from) {
+        int newestLog = -1, at = -1;
         List<List<Integer>> sessions = new ArrayList<>();
         Map<Integer, CoresCompare.Result> by = new TreeMap<>();
         for (String log : logs) {
+            at++;
             List<Integer> s = CoresCompare.strokes(log);
             if (s.isEmpty()) continue;
-            sessions.add(s);
+            if (at >= from) {
+                sessions.add(s);
+                newestLog = at;
+            }
             int h = sharpnessOf(log);
             if (h <= 0 || CoresCompare.slowedByOldSwitch(log)) continue;
             CoresCompare.Result r = by.computeIfAbsent(h, k -> new CoresCompare.Result());
@@ -60,26 +77,42 @@ public final class SpeedHistory {
         }
         CoresCompare.Result recent = new CoresCompare.Result();
         for (int i = Math.max(0, sessions.size() - RECENT); i < sessions.size(); i++) recent.toScreen.addAll(sessions.get(i));
-        SpeedHistory h = new SpeedHistory(recent.median());
+        SpeedHistory h = new SpeedHistory(recent.median(), Math.min(RECENT, sessions.size()));
+        h.newestLog = newestLog;
         h.bySharpness.putAll(by);
         return h;
     }
 
     /** The speed logs in `dir`, oldest first by their names ("speed yyyy-MM-dd HH-mm-ss ..."). */
     public static SpeedHistory fromFolder(File dir) {
-        List<String> texts = new ArrayList<>();
+        return fromFolder(dir, "");
+    }
+
+    /** When a session began, as its log's name says it. */
+    static String began(String name) {
+        return name.length() < 25 ? "" : name.substring(6, 25);
+    }
+
+    /** since: "yyyy-MM-dd HH-mm-ss"; sessions that began before it are not among the last ones ("" for all). */
+    public static SpeedHistory fromFolder(File dir, String since) {
+        List<String> texts = new ArrayList<>(), began = new ArrayList<>();
+        int from = 0;
         File[] logs = dir.listFiles((d, n) -> n.startsWith("speed ") && n.endsWith(".txt"));
         if (logs != null) {
             Arrays.sort(logs, (a, b) -> a.getName().compareTo(b.getName()));
             for (File f : logs) {
                 try {
                     texts.add(new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8));
+                    began.add(began(f.getName()));
+                    if (began(f.getName()).compareTo(since) < 0) from = texts.size();
                 }
                 catch (IOException ignored) {
                     /* unreadable: left out */
                 }
             }
         }
-        return fromTexts(Collections.unmodifiableList(texts));
+        SpeedHistory h = fromTexts(Collections.unmodifiableList(texts), from);
+        if (h.newestLog >= 0) h.newest = began.get(h.newestLog);
+        return h;
     }
 }

@@ -530,8 +530,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             in.freeDiskMb = new android.os.StatFs(Environment.getExternalStorageDirectory().getPath()).getAvailableBytes() >> 20;
         } catch (RuntimeException ignored) {}
         in.sharpness = screenHeight();
-        SpeedHistory history = SpeedHistory.fromFolder(new File(
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), SpeedSession.FOLDER));
+        SpeedHistory history = speedHistory();
         in.bySharpness = history.bySharpness;
         in.pastMs = history.recentMs;
         List<DeviceReadiness.Check> checks = DeviceReadiness.checks(in);
@@ -616,8 +615,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 break;
             case WINTAB:
                 name = getString(R.string.saipen_ready_wintab_name);
-                    : in.winTab == WinTabCheck.State.VER1 ? R.string.saipen_ready_wintab_ver1
                 value = getString(c.level == DeviceReadiness.Level.OK ? R.string.saipen_ready_wintab_ok
+                    : in.winTab == WinTabCheck.State.VER1 ? R.string.saipen_ready_wintab_ver1
                     : c.level == DeviceReadiness.Level.LAG ? R.string.saipen_ready_wintab_off : R.string.saipen_ready_wintab_unknown);
                 help = getString(in.winTab == WinTabCheck.State.VER1 ? R.string.saipen_ready_wintab_ver1_help
                     : R.string.saipen_ready_wintab_help);
@@ -689,13 +688,14 @@ public class SaiLauncherActivity extends AppCompatActivity {
         valueView.setTextSize(13);
         valueView.setTextColor(0xB3FFFFFF);
         row.addView(valueView);
-        if (c.kind == DeviceReadiness.Kind.WINTAB || c.kind == DeviceReadiness.Kind.VERSION) {
+        if (c.kind == DeviceReadiness.Kind.WINTAB || c.kind == DeviceReadiness.Kind.VERSION || c.kind == DeviceReadiness.Kind.PAST) {
             android.widget.ImageView info = new android.widget.ImageView(this);
             info.setImageResource(R.drawable.ic_saipen_info);
             LinearLayout.LayoutParams il = new LinearLayout.LayoutParams((int) (20 * dp), (int) (20 * dp));
             il.setMarginStart((int) (8 * dp));
             row.addView(info, il);
-            box.setOnClickListener(c.kind == DeviceReadiness.Kind.WINTAB ? v -> winTabInfo() : v -> versionInfo(in.saiDay));
+            box.setOnClickListener(c.kind == DeviceReadiness.Kind.WINTAB ? v -> winTabInfo()
+                : c.kind == DeviceReadiness.Kind.PAST ? v -> pastInfo() : v -> versionInfo(in.saiDay));
         }
         box.addView(row);
         if (showHelp && help != null) {
@@ -750,6 +750,35 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
     }
 
+    /** When the last sessions were counted anew, as in the logs' names; none: all count. */
+    private static final String PREF_SPEED_SINCE = "saipen_speed_since";
+
+    private SpeedHistory speedHistory() {
+        return SpeedHistory.fromFolder(new File(
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), SpeedSession.FOLDER),
+            prefs.getString(PREF_SPEED_SINCE, ""));
+    }
+
+    /** What "Last sessions" counts, and "Start counting again". The logs stay; without speed logs
+     *  nothing new would ever be counted, so it switches them on, and says so. */
+    private void pastInfo() {
+        SpeedHistory h = speedHistory();
+        boolean logs = prefs.getBoolean(SpeedSession.PREF_SPEED_LOG, FirstRun.SPEED_LOG);
+        String text = getString(R.string.saipen_past_info, SpeedHistory.RECENT);
+        if (!h.newest.isEmpty()) text += "\n\n" + getString(R.string.saipen_past_counted, h.recentSessions, h.newest.substring(0, 10));
+        if (!logs) text += "\n\n" + getString(R.string.saipen_past_logs_off);
+        text += "\n\n" + getString(R.string.saipen_past_again_info);
+        new AlertDialog.Builder(this, DIALOG_THEME).setTitle(R.string.saipen_ready_past_name).setMessage(text)
+            .setPositiveButton(R.string.saipen_past_again, (d, w) -> {
+                prefs.edit().putString(PREF_SPEED_SINCE, new java.text.SimpleDateFormat("yyyy-MM-dd HH-mm-ss", java.util.Locale.ROOT)
+                    .format(new java.util.Date())).putBoolean(SpeedSession.PREF_SPEED_LOG, true).apply();
+                android.widget.CompoundButton box = findViewById(R.id.SaiPenSpeedLog);
+                if (box != null) box.setChecked(true);
+                showReadiness();
+            })
+            .setNegativeButton(android.R.string.cancel, null).show();
+    }
+
     /** Which pen setting SAI needs, why, and where it is. */
     private void winTabInfo() {
         String stored = prefs.getString(WinTabCheck.PREF, null), when = WinTabCheck.when(stored);
@@ -757,6 +786,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         switch (WinTabCheck.seen(stored)) {
             case OPEN: last = getString(R.string.saipen_wintab_last_ok, when); break;
             case NOT_OPEN: last = getString(R.string.saipen_wintab_last_off, when); break;
+            case VER1: last = getString(R.string.saipen_wintab_last_ver1, when); break;
             default: last = getString(R.string.saipen_wintab_last_unknown);
         }
         messageWithPicture(getString(R.string.saipen_ready_wintab_name),
@@ -786,7 +816,6 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private static final int REPORT_CPU_LINES = 30;
 
     private String bugReportText() {
-            case VER1: last = getString(R.string.saipen_wintab_last_ver1, when); break;
         String versionName = "?";
         try {
             versionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
@@ -941,8 +970,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
 
         /* how fast SAI drew here */
         r.heading("Speed (this device's speed logs)");
-        SpeedHistory history = SpeedHistory.fromFolder(new File(
-            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), SpeedSession.FOLDER));
+        SpeedHistory history = speedHistory();
         r.item("Last sessions", history.recentMs >= 0 ? history.recentMs + " ms from pen to screen (median)" : "not enough strokes yet");
         for (java.util.Map.Entry<Integer, CoresCompare.Result> e : history.bySharpness.entrySet()) {
             int ms = e.getValue().median();
@@ -4315,6 +4343,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
                                                                    progressTo(wait));
                         text = getString(R.string.saipen_brushes_replaced, r.files,
                                          r.backup != null ? r.backup.getName() : "-");
+                        Log.i(TAG, "settings brought in: " + r.files + " files; hidden pictures: " + r.hidden
+                            + " hidden here too, " + r.hiddenFailed + " failed");
                         replaced = true;
                     }
                     catch (IOException | RuntimeException e) {
@@ -4346,8 +4376,6 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 text = getString(R.string.saipen_brushes_failed, String.valueOf(e.getMessage()));
             }
             finished(wait, text);
-                        Log.i(TAG, "settings brought in: " + r.files + " files; hidden pictures: " + r.hidden
-                            + " hidden here too, " + r.hiddenFailed + " failed");
         });
     }
 

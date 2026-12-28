@@ -180,6 +180,11 @@
     <string name="saipen_ready_storage_help">Saving and the timelapse may fail. Free up some space.</string>
     <string name="saipen_ready_sharp_help">On this device %1$d drew faster: %2$d ms against %3$d ms. It is under Screen, Screen sharpness.</string>
     <string name="saipen_ready_past_help">These may help: Speed (screen drawing, fast processor cores) and Screen (sharpness).</string>
+    <string name="saipen_past_info">How long it takes from your pen to the line on the screen: the middle value of your strokes in the last %1$d drawing sessions with a speed log. The first 10 strokes of a session do not count.</string>
+    <string name="saipen_past_counted">Counted now: %1$d, the newest from %2$s.</string>
+    <string name="saipen_past_logs_off">Speed logs are off, so this number does not change. Starting again switches them on (Speed &gt; Keep speed logs).</string>
+    <string name="saipen_past_again_info">After starting again, only new sessions count. The number comes back once you have drawn enough strokes. Your old logs are not deleted.</string>
+    <string name="saipen_past_again">Start counting again</string>
     <string name="saipen_power_saver_on">Battery saver came on: SAI2 may draw slower. You can turn it off in the quick settings.</string>
     <string name="saipen_power_hot">The device is hot: SAI2 may draw slower. A break or taking off the case helps.</string>
     <string name="saipen_ready_background_name">In the background</string>

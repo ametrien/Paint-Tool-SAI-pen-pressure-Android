@@ -170,6 +170,11 @@
     <string name="saipen_ready_storage_help">保存やタイムラプスが失敗するかもしれません。空き容量を増やしてください。</string>
     <string name="saipen_ready_sharp_help">このデバイスでは %1$d のほうが速く描けました（%2$d ms 対 %3$d ms）。「画面」→「画面の精細さ」にあります。</string>
     <string name="saipen_ready_past_help">役立つかもしれないもの：「速度」（画面への描画、高速コア）と「画面」（精細さ）。</string>
+    <string name="saipen_past_info">ペンの動きが画面の線になるまでの時間です。速度ログのある最近 %1$d 回までのセッションで描いた線の中央値です。各セッションの最初の 10 本は数えません。</string>
+    <string name="saipen_past_counted">現在の対象：%1$d 回、いちばん新しいものは %2$s。</string>
+    <string name="saipen_past_logs_off">速度ログがオフなので、この数字は変わりません。数え直すとオンになります（「速度」の速度ログ）。</string>
+    <string name="saipen_past_again_info">数え直すと、新しいセッションだけが対象になります。十分な数の線を描くと、数字がまた表示されます。古いログは削除されません。</string>
+    <string name="saipen_past_again">数え直す</string>
     <string name="saipen_power_saver_on">省電力モードがオンになりました。SAI2 の描画が遅くなるかもしれません。クイック設定でオフにできます。</string>
     <string name="saipen_power_hot">デバイスが熱くなっています。SAI2 の描画が遅くなるかもしれません。休憩するかケースを外すと改善します。</string>
     <string name="saipen_ready_background_name">バックグラウンド</string>

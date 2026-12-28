@@ -178,6 +178,11 @@
     <string name="saipen_ready_storage_help">保存和延时视频可能会失败。请腾出一些空间。</string>
     <string name="saipen_ready_sharp_help">在这台设备上，%1$d 画得更快：%2$d 毫秒，对比 %3$d 毫秒。设置位于“屏幕”>“屏幕清晰度”。</string>
     <string name="saipen_ready_past_help">以下设置可能有帮助：“速度”（屏幕绘制、高速处理器核心）和“屏幕”（清晰度）。</string>
+    <string name="saipen_past_info">从落笔到线条出现在屏幕上所需的时间：取最近最多 %1$d 次有速度日志的绘画中所有笔画的中位数。每次的前 10 笔不计入。</string>
+    <string name="saipen_past_counted">当前计入：%1$d 次，最新一次是 %2$s。</string>
+    <string name="saipen_past_logs_off">速度日志已关闭，所以这个数字不会变化。重新开始计算会打开它（“速度”中的速度日志）。</string>
+    <string name="saipen_past_again_info">重新开始后，只计入新的绘画。画够笔画后，数字会再次显示。旧日志不会被删除。</string>
+    <string name="saipen_past_again">重新开始计算</string>
     <string name="saipen_power_saver_on">省电模式已开启：SAI2 可能会画得更慢。可以在快捷设置中关闭它。</string>
     <string name="saipen_power_hot">设备过热：SAI2 可能会画得更慢。休息一下或取下保护壳会有帮助。</string>
     <string name="saipen_ready_background_name">后台</string>

@@ -58,4 +58,27 @@ public class SpeedHistoryTest {
         assertNull(h.bySharpness.get(900));
         assertEquals("the last sessions are what the person had, with it or without", 70, h.recentMs);
     }
+
+    /** "Start counting again": old logs stay, and still say which sharpness is faster. */
+    @Test
+    public void onlySessionsSinceThenAreTheLastOnes() throws Exception {
+        java.io.File dir = java.nio.file.Files.createTempDirectory("logs").toFile();
+        String[] names = {"speed 2026-11-23 20-54-59 2000x1200.txt", "speed 2026-11-23 20-56-25 2000x1200.txt", "speed 2026-12-28 12-00-00 2000x1200.txt"};
+        int[] ms = {90, 90, 30};
+        for (int i = 0; i < 2; i++) java.nio.file.Files.write(new java.io.File(dir, names[i]).toPath(), log(1200, 20, ms[i]).getBytes("UTF-8"));
+        SpeedHistory all = SpeedHistory.fromFolder(dir, "");
+        assertEquals(90, all.recentMs);
+        assertEquals(2, all.recentSessions);
+        assertEquals("2026-11-23 20-56-25", all.newest);
+        SpeedHistory none = SpeedHistory.fromFolder(dir, "2026-12-28 11-50-00");
+        assertEquals(-1, none.recentMs);
+        assertEquals(0, none.recentSessions);
+        assertEquals("", none.newest);
+        assertEquals(2, none.bySharpness.get(1200).sessions);
+        java.nio.file.Files.write(new java.io.File(dir, names[2]).toPath(), log(1200, 20, ms[2]).getBytes("UTF-8"));
+        SpeedHistory again = SpeedHistory.fromFolder(dir, "2026-12-28 11-50-00");
+        assertEquals(30, again.recentMs);
+        assertEquals(1, again.recentSessions);
+        assertEquals("2026-12-28 12-00-00", again.newest);
+    }
 }
