@@ -486,6 +486,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
     /** Is the device ready to draw (DeviceReadiness): a summary line and a
      *  bar above Start SAI, every check folded under it. */
     private boolean readyListOpen = false;
+    /** Opened or closed by hand: from then on it stays as the person left it. */
+    private boolean readyListTouched = false;
 
     private void showReadiness() {
         View card = findViewById(R.id.SaiPenReadyCard);
@@ -497,6 +499,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
             return;
         }
         DeviceReadiness.Input in = new DeviceReadiness.Input();
+        in.saiDay = SaiLocator.buildDay(new File(saiDir, SaiLocator.EXE));
         in.winTab = WinTabCheck.seen(prefs.getString(WinTabCheck.PREF, null));
         android.app.ActivityManager am = (android.app.ActivityManager) getSystemService(ACTIVITY_SERVICE);
         if (am != null) {
@@ -525,7 +528,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         TextView title = findViewById(R.id.SaiPenReadyTitle), sub = findViewById(R.id.SaiPenReadySub);
         switch (overall) {
             case LAG:
-                title.setText(DeviceReadiness.winTabOff(checks) ? R.string.saipen_ready_title_wintab : R.string.saipen_ready_title_lag);
+                title.setText(DeviceReadiness.saiTooOld(checks) ? R.string.saipen_ready_title_version
+                    : DeviceReadiness.winTabOff(checks) ? R.string.saipen_ready_title_wintab : R.string.saipen_ready_title_lag);
                 sub.setText(getResources().getQuantityString(R.plurals.saipen_ready_sub_lag, n, n));
                 break;
             case BETTER:
@@ -553,10 +557,13 @@ public class SaiLauncherActivity extends AppCompatActivity {
         list.removeAllViews();
         java.util.Locale loc = java.util.Locale.getDefault();
         for (DeviceReadiness.Check c : checks) list.addView(readyRow(c, in, loc, dp));
+        /* a SAI that will most likely not work: say why without a tap */
+        if (!readyListTouched) readyListOpen = DeviceReadiness.saiTooOld(checks);
         list.setVisibility(readyListOpen ? View.VISIBLE : View.GONE);
         TextView arrow = findViewById(R.id.SaiPenReadyArrow);
         arrow.setRotation(readyListOpen ? 90 : 0);
         findViewById(R.id.SaiPenReadyHead).setOnClickListener(v -> {
+            readyListTouched = true;
             readyListOpen = !readyListOpen;
             list.setVisibility(readyListOpen ? View.VISIBLE : View.GONE);
             arrow.animate().rotation(readyListOpen ? 90 : 0).setDuration(150).start();
@@ -584,6 +591,16 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private View readyRow(DeviceReadiness.Check c, DeviceReadiness.Input in, java.util.Locale loc, float dp) {
         String name, value, help = null;
         switch (c.kind) {
+            case VERSION:
+                name = getString(R.string.saipen_ready_version_name);
+                String built = SaiVersion.words(in.saiDay);
+                value = c.level == DeviceReadiness.Level.UNKNOWN ? getString(R.string.saipen_ready_unknown)
+                    : getString(c.level == DeviceReadiness.Level.OK ? R.string.saipen_ready_version_ok
+                        : c.level == DeviceReadiness.Level.LAG ? R.string.saipen_ready_version_old
+                        : R.string.saipen_ready_version_new, built);
+                help = getString(c.level == DeviceReadiness.Level.LAG ? R.string.saipen_ready_version_old_help
+                    : R.string.saipen_ready_version_new_help);
+                break;
             case WINTAB:
                 name = getString(R.string.saipen_ready_wintab_name);
                 value = getString(c.level == DeviceReadiness.Level.OK ? R.string.saipen_ready_wintab_ok
@@ -657,13 +674,13 @@ public class SaiLauncherActivity extends AppCompatActivity {
         valueView.setTextSize(13);
         valueView.setTextColor(0xB3FFFFFF);
         row.addView(valueView);
-        if (c.kind == DeviceReadiness.Kind.WINTAB) {
+        if (c.kind == DeviceReadiness.Kind.WINTAB || c.kind == DeviceReadiness.Kind.VERSION) {
             android.widget.ImageView info = new android.widget.ImageView(this);
             info.setImageResource(R.drawable.ic_saipen_info);
             LinearLayout.LayoutParams il = new LinearLayout.LayoutParams((int) (20 * dp), (int) (20 * dp));
             il.setMarginStart((int) (8 * dp));
             row.addView(info, il);
-            box.setOnClickListener(v -> winTabInfo());
+            box.setOnClickListener(c.kind == DeviceReadiness.Kind.WINTAB ? v -> winTabInfo() : v -> versionInfo(in.saiDay));
         }
         box.addView(row);
         if (showHelp && help != null) {
@@ -672,6 +689,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 /* the app may not turn it off, but it can open the page where you do */
                 helpView.setText(help + " " + getString(R.string.saipen_ready_battery_open));
                 helpView.setOnClickListener(v -> openBatterySaverSettings());
+            }
+            else if (c.kind == DeviceReadiness.Kind.VERSION) {
+                helpView.setText(help + " " + getString(R.string.saipen_ready_version_open));
+                helpView.setOnClickListener(v -> openPage(getString(R.string.saipen_versions_url)));
             }
             else if (c.kind == DeviceReadiness.Kind.BACKGROUND) {
                 helpView.setText(help + " " + getString(R.string.saipen_ready_background_open));
@@ -684,6 +705,34 @@ public class SaiLauncherActivity extends AppCompatActivity {
             box.addView(helpView);
         }
         return box;
+    }
+
+    /** Which SAIs work here: the README's table, and where to get one. */
+    private void versionInfo(int saiDay) {
+        String now, day = SaiVersion.words(saiDay);
+        switch (SaiVersion.state(saiDay)) {
+            case TESTED: now = getString(R.string.saipen_version_info_ok, day); break;
+            case NOT_TESTED: now = getString(R.string.saipen_version_info_new, day); break;
+            case OLD: now = getString(R.string.saipen_version_info_old, day); break;
+            default: now = getString(R.string.saipen_version_info_unknown);
+        }
+        new AlertDialog.Builder(this, DIALOG_THEME)
+            .setTitle(R.string.saipen_ready_version_name)
+            .setMessage(now + "\n\n" + getString(R.string.saipen_version_info))
+            .setPositiveButton(R.string.saipen_version_works, (d, w) -> openPage(getString(R.string.saipen_versions_url)))
+            .setNeutralButton(R.string.saipen_version_get, (d, w) -> openPage(SAI_SITE))
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
+    /** A web page; a device without a browser gets the address to read. */
+    private void openPage(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        }
+        catch (android.content.ActivityNotFoundException e) {
+            message(url);
+        }
     }
 
     /** Which pen setting SAI needs, why, and where it is. */
@@ -778,8 +827,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
         /* SAI */
         r.heading("SAI");
         if (saiDir != null) {
-            String build = BugReport.saiBuild(saiDir.getName());
-            r.item("Build", build != null ? build : "not in the folder's name (SAI's title bar shows it)");
+            String build = BugReport.saiBuild(saiDir.getName(), SaiLocator.buildDay(new File(saiDir, SaiLocator.EXE)));
+            r.item("Build", build != null ? build : "not known (SAI's title bar shows it)");
             r.item("Bits", String.valueOf(SaiLocator.exeBits(new File(saiDir, "sai2.exe"))));
         }
         else r.item("Found", "no");
@@ -2579,7 +2628,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
             items[i] = f.dir.getName() + "  (" + df.format(new java.util.Date(f.modified)) + ")"
                 + (saiDir != null && f.dir.getAbsolutePath().equals(saiDir.getAbsolutePath())
                    ? "  " + getString(R.string.saipen_in_use) : "")
-                + (f.is32Bit() ? "  " + getString(R.string.saipen_32bit_short) : "")
+                + (f.is32Bit() ? "  " + getString(R.string.saipen_32bit_short)
+                   : f.isOld() ? "  " + getString(R.string.saipen_version_old_short) : "")
                 + "\n" + getString(R.string.saipen_in_folder, parent);
         }
         items[list.size()] = getString(R.string.saipen_pick_folder);

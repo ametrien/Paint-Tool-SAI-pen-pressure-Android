@@ -91,6 +91,25 @@
     <string name="saipen_ready_title_ok">Ready to draw</string>
     <string name="saipen_ready_title_better">Good to draw</string>
     <string name="saipen_ready_title_lag">SAI may lag</string>
+    <!-- SaiVersion: is this SAI one that works here -->
+    <string name="saipen_ready_title_version">This SAI is too old</string>
+    <string name="saipen_ready_version_name">SAI version</string>
+    <string name="saipen_ready_version_ok">%1$s, tested</string>
+    <string name="saipen_ready_version_old">%1$s, too old</string>
+    <string name="saipen_ready_version_new">%1$s, not tested yet</string>
+    <string name="saipen_ready_version_old_help">Pen is for SAI from 2026 or newer. You can start this one, but it will most likely not work properly: the pen draws without pressure.</string>
+    <string name="saipen_ready_version_new_help">Nobody has tried this SAI with Pen yet. It will probably work.</string>
+    <string name="saipen_ready_version_open">See which versions work ›</string>
+    <string name="saipen_version_works">Versions that work</string>
+    <string name="saipen_version_get">Download SAI</string>
+    <string name="saipen_version_old_short">(too old)</string>
+    <string name="saipen_version_info_ok">Your SAI is from %1$s. Pen was tested with it and it works.</string>
+    <string name="saipen_version_info_new">Your SAI is from %1$s. Pen has not been tested with it yet. The ones from 2026 that were tried all work, so this one probably does too.</string>
+    <string name="saipen_version_info_old">Your SAI is from %1$s. That is too old for Pen. It may start, but it will most likely not work properly: the pen draws without pressure.</string>
+    <string name="saipen_version_info_unknown">Pen could not read which SAI this is. SAI\'s title bar shows it.</string>
+    <string name="saipen_version_info">Pen is for the 64bit SAI Ver.2 from 2026 or newer. You can download it from SYSTEMAX, the makers of SAI. Unzip it, then tap Change SAI…</string>
+    <!-- the README's table of SAI versions, in this language -->
+    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.md#sai-versions</string>
     <string name="saipen_ready_title_wintab">Check SAI\'s pen setting</string>
     <string name="saipen_ready_wintab_name">Pen setting in SAI</string>
     <string name="saipen_ready_wintab_ok">WinTab, as it should be</string>

@@ -22,6 +22,7 @@ public class DeviceReadinessTest {
         in.sharpness = 1200;
         in.pastMs = 30;
         in.winTab = WinTabCheck.State.OPEN;
+        in.saiDay = 20261216;
         return in;
     }
 
@@ -40,9 +41,33 @@ public class DeviceReadinessTest {
     @Test
     public void aReadyDeviceIsAllGreen() {
         List<Check> c = DeviceReadiness.checks(fine());
-        assertEquals("[WINTAB OK, MEMORY OK, BATTERY OK, BACKGROUND OK, TEMPERATURE OK, STORAGE OK, SHARPNESS OK, PAST OK]", c.toString());
+        assertEquals("[VERSION OK, WINTAB OK, MEMORY OK, BATTERY OK, BACKGROUND OK, TEMPERATURE OK, STORAGE OK, SHARPNESS OK, PAST OK]", c.toString());
         assertEquals(Level.OK, DeviceReadiness.overall(c));
         assertEquals(0, DeviceReadiness.toImprove(c));
+    }
+
+    @Test
+    public void aSaiFromBefore2026IsRed() {
+        DeviceReadiness.Input in = fine();
+        in.saiDay = 20200512;
+        List<Check> c = DeviceReadiness.checks(in);
+        assertEquals(Level.LAG, level(in, Kind.VERSION));
+        assertEquals(Level.LAG, DeviceReadiness.overall(c));
+        assertEquals("the card's own title", true, DeviceReadiness.saiTooOld(c));
+        in = fine();
+        in.winTab = WinTabCheck.State.NOT_OPEN;
+        assertEquals("red for another reason", false, DeviceReadiness.saiTooOld(DeviceReadiness.checks(in)));
+    }
+
+    @Test
+    public void aNewSaiNobodyTriedYetIsNoAlarm() {
+        DeviceReadiness.Input in = fine();
+        in.saiDay = 20270115;
+        assertEquals(Level.BETTER, level(in, Kind.VERSION));
+        assertEquals(false, DeviceReadiness.saiTooOld(DeviceReadiness.checks(in)));
+        in.saiDay = 0;
+        assertEquals("the file doesn't say: no warning", Level.UNKNOWN, level(in, Kind.VERSION));
+        assertEquals(Level.OK, DeviceReadiness.overall(DeviceReadiness.checks(in)));
     }
 
     @Test

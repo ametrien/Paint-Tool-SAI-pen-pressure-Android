@@ -659,7 +659,7 @@
     <string name="saipen_autostart_short">下次直接打开 SAI</string>
     <string name="saipen_page_brushes_title">笔刷和电脑设置</string>
     <string name="saipen_ready_colors_title">颜色的含义</string>
-    <string name="saipen_ready_colors">条上的每一段代表一项检查：SAI 的笔设置、内存、电池、后台运行、温度、存储、屏幕清晰度和最近的会话。\n\n蓝色：良好。\n灰色：还可以更好，SAI 仍能正常工作。点按卡片查看改进方法。\n红色：SAI 可能会卡顿或无法正常工作。点按卡片查看原因。\n深色：尚不清楚。</string>
+    <string name="saipen_ready_colors">条上的每一段代表一项检查：SAI 的版本、SAI 的笔设置、内存、电池、后台运行、温度、存储、屏幕清晰度和最近的会话。\n\n蓝色：良好。\n灰色：还可以更好，SAI 仍能正常工作。点按卡片查看改进方法。\n红色：SAI 可能会卡顿或无法正常工作。点按卡片查看原因。\n深色：尚不清楚。</string>
     <string name="saipen_buy_licence">购买 SAI 授权</string>
     <string name="saipen_buy_licence_sub">在 SAI 的开发商 SYSTEMAX 的官网</string>
     <string name="saipen_tl_unnamed">未命名作品</string>

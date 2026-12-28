@@ -215,7 +215,8 @@ public final class SpeedSession {
                 () -> AppSwitch.penWords() + "; " + TimelapseRecorder.words(SaiPenSetup.containerRoot));
             /* SAI's build too: a freeze may belong to one build only */
             String folder = androidx.preference.PreferenceManager.getDefaultSharedPreferences(activity).getString("saipen_sai_dir", null);
-            String build = folder == null ? null : BugReport.saiBuild(new File(folder).getName());
+            String build = folder == null ? null : BugReport.saiBuild(new File(folder).getName(),
+                SaiLocator.buildDay(new File(folder, SaiLocator.EXE)));
             s.version = "Pen " + version + " (" + SaiEndedNotice.versionCode(activity) + "), SAI " + (build == null ? "?" : build);
             s.silentWords = activity.getString(com.winlator.R.string.saipen_silent);
             s.stuckWords = seconds -> activity.getString(com.winlator.R.string.saipen_one_core, seconds);

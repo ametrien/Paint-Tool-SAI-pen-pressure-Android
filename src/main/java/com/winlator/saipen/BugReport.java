@@ -111,6 +111,19 @@ public final class BugReport {
         return kind + "." + m.group(2) + "." + m.group(3) + "." + m.group(4) + (m.group(5) != null ? m.group(5).toLowerCase(Locale.ROOT) : "");
     }
 
+    /**
+     * SAI's build for the report, from its folder's name and from the day the
+     * file itself was built (SaiLocator.buildDay). A folder can be renamed or
+     * hold another SAI than its name says: then the file's day counts. Null if
+     * neither says.
+     */
+    public static String saiBuild(String folderName, int day) {
+        String name = saiBuild(folderName), file = SaiVersion.words(day);
+        if (file.isEmpty()) return name;
+        if (name == null) return file + " (from the file)";
+        return name.contains(file) ? name : file + " (from the file; the folder's name says " + name + ")";
+    }
+
     /** PowerManager's thermal status in words. */
     public static String thermal(int status) {
         switch (status) {

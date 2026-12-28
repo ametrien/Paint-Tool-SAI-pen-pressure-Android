@@ -76,6 +76,25 @@
     <string name="saipen_ready_title_ok">Можно рисовать</string>
     <string name="saipen_ready_title_better">Можно рисовать</string>
     <string name="saipen_ready_title_lag">SAI может тормозить</string>
+    <!-- SaiVersion: is this SAI one that works here -->
+    <string name="saipen_ready_title_version">Эта SAI слишком старая</string>
+    <string name="saipen_ready_version_name">Версия SAI</string>
+    <string name="saipen_ready_version_ok">%1$s, проверена</string>
+    <string name="saipen_ready_version_old">%1$s, слишком старая</string>
+    <string name="saipen_ready_version_new">%1$s, ещё не проверена</string>
+    <string name="saipen_ready_version_old_help">Pen рассчитан на SAI 2026 года и новее. Эту можно запустить, но, скорее всего, она не будет нормально работать: перо рисует без нажима.</string>
+    <string name="saipen_ready_version_new_help">Эту SAI с Pen ещё никто не пробовал. Скорее всего, она заработает.</string>
+    <string name="saipen_ready_version_open">Какие версии работают ›</string>
+    <string name="saipen_version_works">Рабочие версии</string>
+    <string name="saipen_version_get">Скачать SAI</string>
+    <string name="saipen_version_old_short">(слишком старая)</string>
+    <string name="saipen_version_info_ok">Ваша SAI от %1$s. С ней Pen проверен, она работает.</string>
+    <string name="saipen_version_info_new">Ваша SAI от %1$s. С ней Pen ещё не проверяли. Все версии 2026 года, которые пробовали, работают, так что и эта, скорее всего, заработает.</string>
+    <string name="saipen_version_info_old">Ваша SAI от %1$s. Для Pen она слишком старая. Она может запуститься, но, скорее всего, не будет нормально работать: перо рисует без нажима.</string>
+    <string name="saipen_version_info_unknown">Pen не смог узнать, какая это SAI. Версия видна в заголовке окна SAI.</string>
+    <string name="saipen_version_info">Pen рассчитан на 64bit SAI Ver.2 2026 года и новее. Её можно скачать с сайта SYSTEMAX, создателей SAI. Распакуйте её и нажмите «Сменить SAI…»</string>
+    <!-- the README's table of SAI versions, in this language -->
+    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.ru.md#%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8-sai</string>
     <string name="saipen_ready_title_wintab">Проверьте настройку пера в SAI</string>
     <string name="saipen_ready_wintab_name">Настройка пера в SAI</string>
     <string name="saipen_ready_wintab_ok">WinTab, как и нужно</string>

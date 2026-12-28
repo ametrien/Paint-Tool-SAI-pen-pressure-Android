@@ -55,6 +55,11 @@ public final class SaiLocator {
         public boolean is32Bit() {
             return exeBits(exe()) == 32;
         }
+
+        /** A SAI from before 2026: it starts, but draws without pressure. */
+        public boolean isOld() {
+            return SaiVersion.state(buildDay(exe())) == SaiVersion.State.OLD;
+        }
     }
 
     /**
@@ -66,17 +71,47 @@ public final class SaiLocator {
      * folder inside can be renamed, so the exe itself is asked.
      */
     public static int exeBits(File exe) {
+        java.nio.ByteBuffer pe = peHeader(exe);
+        if (pe == null) return 0;
+        int machine = Short.toUnsignedInt(pe.getShort(4));
+        return machine == 0x8664 ? 64 : machine == 0x14C ? 32 : 0;
+    }
+
+    /**
+     * The day a Windows program was built, 20261019, from its own header (the
+     * PE "TimeDateStamp" field); 0 if it can't be read or can't be true.
+     *
+     * In Japan's time: SAI's builds are named after the day there. The day was
+     * the same as the newest entry of the history.txt next to it in all seven
+     * builds compared (2026-07-02 to 2026-12-06, on the Mac, 2026-12-28).
+     * No SAI from before 2026 was at hand to compare.
+     */
+    public static int buildDay(File exe) {
+        java.nio.ByteBuffer pe = peHeader(exe);
+        if (pe == null) return 0;
+        java.util.Calendar c = new java.util.GregorianCalendar(java.util.TimeZone.getTimeZone("GMT+9"), Locale.ROOT);
+        c.setTimeInMillis(Integer.toUnsignedLong(pe.getInt(8)) * 1000);
+        int year = c.get(java.util.Calendar.YEAR);
+        /* no SAI Ver.2 is older: a field left empty (1970) says nothing */
+        if (year < 2008) return 0;
+        return year * 10000 + (c.get(java.util.Calendar.MONTH) + 1) * 100 + c.get(java.util.Calendar.DAY_OF_MONTH);
+    }
+
+    /** The first 12 bytes of a Windows program's PE header: "PE\0\0", the
+     *  machine at 4, the build date at 8. Null if it is no such program. */
+    private static java.nio.ByteBuffer peHeader(File exe) {
         try (java.io.RandomAccessFile f = new java.io.RandomAccessFile(exe, "r")) {
-            if (f.length() < 0x40 || f.read() != 'M' || f.read() != 'Z') return 0;
+            if (f.length() < 0x40 || f.read() != 'M' || f.read() != 'Z') return null;
             f.seek(0x3C);
             long pe = Integer.toUnsignedLong(Integer.reverseBytes(f.readInt()));
-            if (pe + 6 > f.length()) return 0;
+            byte[] head = new byte[12];
+            if (pe + head.length > f.length()) return null;
             f.seek(pe);
-            if (f.readInt() != 0x50450000) return 0;   /* "PE\0\0" */
-            int machine = Short.toUnsignedInt(Short.reverseBytes(f.readShort()));
-            return machine == 0x8664 ? 64 : machine == 0x14C ? 32 : 0;
+            f.readFully(head);
+            java.nio.ByteBuffer b = java.nio.ByteBuffer.wrap(head).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+            return b.getInt(0) == 0x4550 ? b : null;   /* "PE\0\0" */
         } catch (IOException e) {
-            return 0;
+            return null;
         }
     }
 
@@ -129,19 +164,16 @@ public final class SaiLocator {
         return ini != null && ini.isFile() && init != null && init.isDirectory();
     }
 
-    /** Complete folders first, then not 32-bit; among those the newest
-     *  sai2.exe. Null if none. */
+    /** Complete folders first, then not 32-bit, then not from before 2026;
+     *  among those the newest sai2.exe. Null if none. */
     public static Found best(List<Found> found) {
         Found best = null;
-        boolean best32 = false;
+        int bestRank = -1;
         for (Found f : found) {
-            boolean f32 = f.is32Bit();
-            if (best == null
-                || (f.complete && !best.complete)
-                || (f.complete == best.complete && best32 && !f32)
-                || (f.complete == best.complete && f32 == best32 && f.modified > best.modified)) {
+            int rank = (f.complete ? 4 : 0) + (f.is32Bit() ? 0 : 2) + (f.isOld() ? 0 : 1);
+            if (rank > bestRank || (rank == bestRank && f.modified > best.modified)) {
                 best = f;
-                best32 = f32;
+                bestRank = rank;
             }
         }
         return best;

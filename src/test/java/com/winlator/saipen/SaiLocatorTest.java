@@ -68,6 +68,44 @@ public class SaiLocatorTest {
         assertEquals("no file", 0, SaiLocator.exeBits(new File(d, "none.exe")));
     }
 
+    /** pe(0x8664) built at that second (seconds since 1970, UTC). */
+    private static byte[] built(long seconds) {
+        byte[] b = pe(0x8664);
+        for (int i = 0; i < 4; i++) b[0x88 + i] = (byte) (seconds >> (8 * i));
+        return b;
+    }
+
+    @Test
+    public void theDaySaiWasBuiltIsJapans() throws IOException {
+        File exe = new File(tmp.getRoot(), "sai2.exe");
+        Files.write(exe.toPath(), built(java.time.Instant.parse("2026-10-18T16:00:00Z").getEpochSecond()));
+        assertEquals("01:00 on the 19th in Japan", 20261019, SaiLocator.buildDay(exe));
+        Files.write(exe.toPath(), built(java.time.Instant.parse("2020-05-12T03:00:00Z").getEpochSecond()));
+        assertEquals(20200512, SaiLocator.buildDay(exe));
+        Files.write(exe.toPath(), built(0));
+        assertEquals("no date in it", 0, SaiLocator.buildDay(exe));
+        Files.write(exe.toPath(), new byte[] {1, 2, 3});
+        assertEquals("not a program", 0, SaiLocator.buildDay(exe));
+        assertEquals("no file", 0, SaiLocator.buildDay(new File(tmp.getRoot(), "none.exe")));
+    }
+
+    @Test
+    public void aSaiFrom2026WinsOverAnOldOneCopiedLater() throws IOException {
+        File root = tmp.getRoot();
+        File good = sai(root, "Download/sai2-new"), old = sai(root, "Download/sai2-old");
+        Files.write(new File(good, "sai2.exe").toPath(), built(java.time.Instant.parse("2026-12-06T03:00:00Z").getEpochSecond()));
+        Files.write(new File(old, "sai2.exe").toPath(), built(java.time.Instant.parse("2020-05-12T03:00:00Z").getEpochSecond()));
+        new File(good, "sai2.exe").setLastModified(1_000_000_000L);
+        new File(old, "sai2.exe").setLastModified(2_000_000_000L);   /* came later */
+        SaiLocator.Found best = SaiLocator.best(SaiLocator.scan(root, 4));
+        assertEquals(good, best.dir);
+        assertFalse(best.isOld());
+        /* the old one alone is still used, only marked */
+        SaiLocator.Found only = SaiLocator.best(SaiLocator.scan(old, 0));
+        assertEquals(old, only.dir);
+        assertTrue(only.isOld());
+    }
+
     @Test
     public void the64BitSaiWinsOverANewer32BitOne() throws IOException {
         File root = tmp.getRoot();

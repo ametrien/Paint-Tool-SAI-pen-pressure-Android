@@ -86,6 +86,20 @@ public class BugReportTest {
     }
 
     @Test
+    public void saiBuildFromTheFileWhenTheFolderDoesNotSay() {
+        assertEquals("Alpha.2026.10.19", BugReport.saiBuild("sai2-Alpha-20261019-64bit-en", 20261019));
+        assertEquals("Preview.2026.07.02b", BugReport.saiBuild("sai2-Preview-20260702b-64bit-en", 20260702));
+        assertEquals("the stable one's folder has no Alpha or Preview in it",
+            "2026.07.02 (from the file)", BugReport.saiBuild("sai2-20260702b-64bit-en", 20260702));
+        assertEquals("2020.05.12 (from the file)", BugReport.saiBuild("My SAI", 20200512));
+        assertEquals("another sai2.exe put into the folder",
+            "2020.05.12 (from the file; the folder's name says Alpha.2026.10.19)",
+            BugReport.saiBuild("sai2-Alpha-20261019-64bit-en", 20200512));
+        assertEquals("the file can't be read", "Alpha.2026.10.19", BugReport.saiBuild("sai2-Alpha-20261019-64bit-en", 0));
+        assertNull(BugReport.saiBuild("My SAI", 0));
+    }
+
+    @Test
     public void cores() {
         assertEquals("8: 2 fast (100%, 100%), 6 slower (41%)",
             BugReport.cores(new int[]{41, 41, 41, 41, 41, 41, 100, 100}, 2, "%"));

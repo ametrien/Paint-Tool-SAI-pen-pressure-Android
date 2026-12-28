@@ -91,6 +91,25 @@
     <string name="saipen_ready_title_ok">可以开始画了</string>
     <string name="saipen_ready_title_better">可以画画</string>
     <string name="saipen_ready_title_lag">SAI 可能会卡顿</string>
+    <!-- SaiVersion: is this SAI one that works here -->
+    <string name="saipen_ready_title_version">这个 SAI 太旧了</string>
+    <string name="saipen_ready_version_name">SAI 版本</string>
+    <string name="saipen_ready_version_ok">%1$s，已测试</string>
+    <string name="saipen_ready_version_old">%1$s，太旧</string>
+    <string name="saipen_ready_version_new">%1$s，尚未测试</string>
+    <string name="saipen_ready_version_old_help">Pen 适用于 2026 年及更新的 SAI。这个版本可以启动，但很可能无法正常工作：笔没有压感。</string>
+    <string name="saipen_ready_version_new_help">还没有人在 Pen 上试过这个 SAI。它很可能可以用。</string>
+    <string name="saipen_ready_version_open">查看可用的版本 ›</string>
+    <string name="saipen_version_works">可用的版本</string>
+    <string name="saipen_version_get">下载 SAI</string>
+    <string name="saipen_version_old_short">（太旧）</string>
+    <string name="saipen_version_info_ok">您的 SAI 是 %1$s 的版本。Pen 已用它测试过，可以正常使用。</string>
+    <string name="saipen_version_info_new">您的 SAI 是 %1$s 的版本。Pen 还没有用它测试过。试过的 2026 年版本都能用，所以这个很可能也能用。</string>
+    <string name="saipen_version_info_old">您的 SAI 是 %1$s 的版本，对 Pen 来说太旧了。它也许能启动，但很可能无法正常工作：笔没有压感。</string>
+    <string name="saipen_version_info_unknown">Pen 无法读取这个 SAI 的版本。SAI 的标题栏会显示它。</string>
+    <string name="saipen_version_info">Pen 适用于 2026 年及更新的 64 位 SAI Ver.2。可以从 SAI 的开发商 SYSTEMAX 的网站下载。解压后点按“更换 SAI…”</string>
+    <!-- the README's table of SAI versions, in this language -->
+    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.zh-CN.md#sai-%E7%89%88%E6%9C%AC</string>
     <string name="saipen_ready_title_wintab">请检查 SAI 的笔设置</string>
     <string name="saipen_ready_wintab_name">SAI 的笔设置</string>
     <string name="saipen_ready_wintab_ok">WinTab，设置正确</string>
