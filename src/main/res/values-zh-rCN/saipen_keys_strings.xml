@@ -87,6 +87,28 @@
     <string name="saipen_change_text">Pen 可以在设备中向下查找四层文件夹，列出找到的每一个 SAI。也可以自己选择文件夹：SAI 本身所在的文件夹，或包含多个 SAI 的文件夹。</string>
     <string name="saipen_change_search">搜索设备</string>
     <string name="saipen_change_folder">选择文件夹</string>
+    <!-- NewerSai: a newer SAI next to the one in use -->
+    <string name="saipen_newer_title">您有更新的 SAI2</string>
+    <string name="saipen_newer_folder">SAI2 %1$s 与您正在使用的 SAI2（%2$s）在同一个文件夹中。在您更换之前，Pen 会一直打开旧的。</string>
+    <string name="saipen_newer_zip">SAI2 %1$s 与您正在使用的 SAI2（%2$s）在同一个文件夹中，但还没有解压。Pen 可以帮您解压。</string>
+    <string name="saipen_newer_stay">您的笔刷、设置和授权都会保留。</string>
+    <string name="saipen_newer_use">使用新的</string>
+    <string name="saipen_newer_unpack">解压并使用</string>
+    <string name="saipen_hint_not_now">以后再说</string>
+    <string name="saipen_zipped_short">（尚未解压）</string>
+    <!-- BackupReminder -->
+    <string name="saipen_backup_title">要保存一份 SAI2 设置的副本吗？</string>
+    <string name="saipen_backup_last">您上次把它们保存为 zip 是在 %1$s。之后您的工具和笔刷可能有了变化。</string>
+    <string name="saipen_backup_none">Pen 没有您的工具、笔刷和纹理的副本记录。有了副本，出现问题时就可以恢复。</string>
+    <string name="saipen_backup_save">保存为 zip</string>
+    <string name="saipen_backup_change_title">先保存 SAI2 的设置吗？</string>
+    <!-- 1: the other SAI, 2026.12.28; 2: saipen_tile_brushes; 3: saipen_pc_settings -->
+    <string name="saipen_backup_change">这台设备上的所有 SAI2 使用相同的工具和笔刷。如果 SAI2 %1$s 改动了什么，可以用副本恢复：点按“%2$s”，然后点按“%3$s”。</string>
+    <string name="saipen_backup_change_save">保存后更换</string>
+    <string name="saipen_backup_change_skip">不保存，直接更换</string>
+    <!-- SaiLocator.ver1: only SAI Ver.1 was found -->
+    <string name="saipen_sai1_title">这是 SAI Ver.1，Pen 需要 SAI Ver.2</string>
+    <string name="saipen_sai1">请在 SYSTEMAX 页面的下方查找“SAI Ver.2 64bit”。文件名以 sai2 开头，以 64bit-en.zip 结尾。Ver.1 的授权也可用于 Ver.2。</string>
     <!-- DeviceReadiness -->
     <string name="saipen_ready_title_ok">可以开始画了</string>
     <string name="saipen_ready_title_better">可以画画</string>

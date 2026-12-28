@@ -72,6 +72,28 @@
     <string name="saipen_change_text">Pen может поискать по устройству, на четыре папки вглубь, и показать все найденные SAI. Или выберите папку сами: папку самой SAI или папку, в которой лежат несколько SAI.</string>
     <string name="saipen_change_search">Искать на устройстве</string>
     <string name="saipen_change_folder">Выбрать папку</string>
+    <!-- NewerSai: a newer SAI next to the one in use -->
+    <string name="saipen_newer_title">У вас есть SAI2 новее</string>
+    <string name="saipen_newer_folder">SAI2 %1$s лежит в той же папке, что и нынешняя (%2$s). Pen будет открывать старую, пока вы её не смените.</string>
+    <string name="saipen_newer_zip">SAI2 %1$s лежит в той же папке, что и нынешняя (%2$s), но ещё в zip. Pen может распаковать её за вас.</string>
+    <string name="saipen_newer_stay">Кисти, настройки и лицензия останутся.</string>
+    <string name="saipen_newer_use">Перейти на новую</string>
+    <string name="saipen_newer_unpack">Распаковать и перейти</string>
+    <string name="saipen_hint_not_now">Не сейчас</string>
+    <string name="saipen_zipped_short">(ещё не распакована)</string>
+    <!-- BackupReminder -->
+    <string name="saipen_backup_title">Сохранить копию настроек SAI2?</string>
+    <string name="saipen_backup_last">В последний раз вы сохраняли их в zip %1$s. С тех пор инструменты и кисти могли измениться.</string>
+    <string name="saipen_backup_none">Pen не знает ни об одной копии ваших инструментов, кистей и текстур. С копией их можно вернуть, если что-то пойдёт не так.</string>
+    <string name="saipen_backup_save">Сохранить в zip</string>
+    <string name="saipen_backup_change_title">Сначала сохранить настройки SAI2?</string>
+    <!-- 1: the other SAI, 2026.12.28; 2: saipen_tile_brushes; 3: saipen_pc_settings -->
+    <string name="saipen_backup_change">Все SAI2 на этом устройстве используют одни и те же инструменты и кисти. Если SAI2 %1$s что-то изменит, копия поможет их вернуть: «%2$s», затем «%3$s».</string>
+    <string name="saipen_backup_change_save">Сохранить и сменить</string>
+    <string name="saipen_backup_change_skip">Сменить без сохранения</string>
+    <!-- SaiLocator.ver1: only SAI Ver.1 was found -->
+    <string name="saipen_sai1_title">Это SAI Ver.1, а Pen нужна SAI Ver.2</string>
+    <string name="saipen_sai1">На странице SYSTEMAX найдите ниже «SAI Ver.2 64bit». Имя файла начинается на sai2 и кончается на 64bit-en.zip. Лицензия на Ver.1 подходит и для Ver.2.</string>
     <!-- DeviceReadiness -->
     <string name="saipen_ready_title_ok">Можно рисовать</string>
     <string name="saipen_ready_title_better">Можно рисовать</string>

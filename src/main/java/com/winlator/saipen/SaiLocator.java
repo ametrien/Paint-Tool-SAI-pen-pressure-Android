@@ -71,7 +71,10 @@ public final class SaiLocator {
      * folder inside can be renamed, so the exe itself is asked.
      */
     public static int exeBits(File exe) {
-        java.nio.ByteBuffer pe = peHeader(exe);
+        return bits(peHeader(exe));
+    }
+
+    private static int bits(java.nio.ByteBuffer pe) {
         if (pe == null) return 0;
         int machine = Short.toUnsignedInt(pe.getShort(4));
         return machine == 0x8664 ? 64 : machine == 0x14C ? 32 : 0;
@@ -87,7 +90,10 @@ public final class SaiLocator {
      * No SAI from before 2026 was at hand to compare.
      */
     public static int buildDay(File exe) {
-        java.nio.ByteBuffer pe = peHeader(exe);
+        return day(peHeader(exe));
+    }
+
+    private static int day(java.nio.ByteBuffer pe) {
         if (pe == null) return 0;
         java.util.Calendar c = new java.util.GregorianCalendar(java.util.TimeZone.getTimeZone("GMT+9"), Locale.ROOT);
         c.setTimeInMillis(Integer.toUnsignedLong(pe.getInt(8)) * 1000);
@@ -115,6 +121,104 @@ public final class SaiLocator {
         }
     }
 
+    /** A SAI that is still in its zip. */
+    public static final class Zipped {
+        public final File zip;
+        /** the day it was built (buildDay), 0 if not known */
+        public final int day;
+        /** 64, 32, or 0 if not known (exeBits) */
+        public final int bits;
+
+        Zipped(File zip, int day, int bits) {
+            this.zip = zip;
+            this.day = day;
+            this.bits = bits;
+        }
+    }
+
+    /**
+     * Which SAI is in this zip, asked of the sai2.exe inside it: a zip can be
+     * renamed like a folder. Null if there is no whole SAI in it (sai2.exe
+     * with sai2.ini and init next to it, at the top or in one folder), or if
+     * it can't be read, as with a download that isn't finished. Only reads.
+     */
+    public static Zipped inZip(File zip) {
+        try (java.util.zip.ZipFile z = new java.util.zip.ZipFile(zip)) {
+            for (ZipEntry e : java.util.Collections.list(z.entries())) {
+                String name = e.getName().toLowerCase(Locale.ROOT);
+                String folder = name.substring(0, name.lastIndexOf('/') + 1);
+                if (!name.equals(folder + EXE) || folder.indexOf('/') != folder.length() - 1) continue;
+                boolean ini = false, init = false;
+                for (ZipEntry o : java.util.Collections.list(z.entries())) {
+                    String n = o.getName().toLowerCase(Locale.ROOT);
+                    if (n.equals(folder + "sai2.ini")) ini = true;
+                    if (n.startsWith(folder + "init/")) init = true;
+                }
+                if (!ini || !init) continue;
+                java.nio.ByteBuffer pe;
+                try (InputStream in = z.getInputStream(e)) {
+                    pe = peHeader(in);
+                }
+                return new Zipped(zip, day(pe), bits(pe));
+            }
+        }
+        catch (IOException | RuntimeException e) {
+            return null;   /* no zip, or a broken one */
+        }
+        return null;
+    }
+
+    /** peHeader() from a stream, which can't jump: the header is near the
+     *  start of a program, so its first 4 KB are enough. */
+    private static java.nio.ByteBuffer peHeader(InputStream in) throws IOException {
+        byte[] b = new byte[4096];
+        int n = 0, r;
+        while (n < b.length && (r = in.read(b, n, b.length - n)) > 0) n += r;
+        if (n < 0x40 || b[0] != 'M' || b[1] != 'Z') return null;
+        java.nio.ByteBuffer all = java.nio.ByteBuffer.wrap(b, 0, n).order(java.nio.ByteOrder.LITTLE_ENDIAN);
+        int pe = all.getInt(0x3C);
+        if (pe < 0 || pe > n - 12 || all.getInt(pe) != 0x4550) return null;
+        all.position(pe);
+        return all.slice().order(java.nio.ByteOrder.LITTLE_ENDIAN);
+    }
+
+    /**
+     * The zips with a SAI in them that is not unpacked yet: none built the
+     * same day is among `folders`. Each SAI once, newest first.
+     */
+    public static List<Zipped> notUnpacked(List<File> zips, List<Found> folders) {
+        java.util.Set<Integer> days = new java.util.HashSet<>();
+        for (Found f : folders) days.add(buildDay(f.exe()) * 100 + exeBits(f.exe()));
+        List<Zipped> out = new ArrayList<>();
+        for (File f : zips) {
+            Zipped z = inZip(f);
+            if (z != null && z.day != 0 && days.add(z.day * 100 + z.bits)) out.add(z);
+        }
+        out.sort((a, b) -> Integer.compare(b.day, a.day));
+        return out;
+    }
+
+    /**
+     * SAI Ver.1 under root: its program sai.exe, or its installer as SYSTEMAX
+     * names it (sai-1.2.6-Beta.3-ful-en.exe). Null if there is none. Their
+     * page lists Ver.1 first, so it is easily taken by mistake, and Pen only
+     * opens Ver.2.
+     */
+    public static File ver1(File root, int maxDepth) {
+        File[] first = {null};
+        walk(root, maxDepth, (dir, files) -> {
+            if (first[0] != null) return;
+            for (File f : files) {
+                String n = f.getName().toLowerCase(Locale.ROOT);
+                if ((n.equals("sai.exe") || n.matches("sai-1\\.\\d.*\\.exe")) && f.isFile()) {
+                    first[0] = f;
+                    return;
+                }
+            }
+        });
+        return first[0];
+    }
+
     /** Folder names never worth walking into: photo folders with thousands
      *  of entries. Android/data and Android/obb (other apps' private files,
      *  unreadable) are skipped too, but not Android/media: newer Telegram
@@ -128,24 +232,32 @@ public final class SaiLocator {
      */
     public static List<Found> scan(File root, int maxDepth) {
         List<Found> out = new ArrayList<>();
-        walk(root, maxDepth, dir -> {
-            File exe = child(dir, EXE);
-            if (exe != null && exe.isFile()) out.add(new Found(dir, isComplete(dir), exe.lastModified()));
-        });
+        search(root, maxDepth, out, null);
         return out;
+    }
+
+    /**
+     * scan() and zips() in one go: adds to `found` and `zips` (either may be
+     * null). Going through the device twice took 25 s on a Tab S6 Lite with
+     * 29,000 files (2026-12-28).
+     */
+    public static void search(File root, int maxDepth, List<Found> found, List<File> zips) {
+        walk(root, maxDepth, (dir, files) -> {
+            File exe = found == null ? null : child(files, EXE);
+            if (exe != null && exe.isFile()) found.add(new Found(dir, isComplete(dir), exe.lastModified()));
+            if (zips == null) return;
+            for (File f : files) {
+                String n = f.getName().toLowerCase(Locale.ROOT);
+                /* the name first: isFile() asks the storage, for every file */
+                if (n.startsWith("sai2") && n.endsWith(".zip") && f.isFile()) zips.add(f);
+            }
+        });
     }
 
     /** sai2*.zip archives under root (SAI as downloaded from its site). */
     public static List<File> zips(File root, int maxDepth) {
         List<File> out = new ArrayList<>();
-        walk(root, maxDepth, dir -> {
-            File[] files = dir.listFiles();
-            if (files == null) return;
-            for (File f : files) {
-                String n = f.getName().toLowerCase(Locale.ROOT);
-                if (f.isFile() && n.startsWith("sai2") && n.endsWith(".zip")) out.add(f);
-            }
-        });
+        search(root, maxDepth, null, out);
         /* SYSTEMAX offers both side by side (sai2-...-32bit-en.zip and
          * -64bit-en.zip): the 64bit one first, the 32bit one last */
         out.sort(java.util.Comparator.comparingInt(SaiLocator::zipRank));
@@ -239,11 +351,9 @@ public final class SaiLocator {
         File best = null;
         for (File root : roots) {
             List<File> found = new ArrayList<>();
-            walk(root, maxDepth, dir -> {
-                File[] files = dir.listFiles();
-                if (files == null) return;
+            walk(root, maxDepth, (dir, files) -> {
                 for (File f : files) {
-                    if (f.isFile() && isAutoLicenceName(f.getName())) found.add(f);
+                    if (isAutoLicenceName(f.getName()) && f.isFile()) found.add(f);
                 }
             });
             for (File f : found) {
@@ -555,7 +665,17 @@ public final class SaiLocator {
 
     /* ---- helpers ---- */
 
-    interface DirVisitor { void visit(File dir); }
+    /** `files`: what is in dir, listed once for everyone; never null. */
+    interface DirVisitor { void visit(File dir, File[] files); }
+
+    /** Pictures, videos and sounds: never a folder to walk into. Asking the
+     *  storage about each of thousands is what made a search slow. */
+    private static final java.util.Set<String> MEDIA = new java.util.HashSet<>(java.util.Arrays.asList(
+        "jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "mp4", "webm", "mov", "mkv", "mp3", "m4a", "ogg", "opus", "wav"));
+
+    private static boolean isMedia(String lowerName) {
+        return MEDIA.contains(lowerName.substring(lowerName.lastIndexOf('.') + 1)) && lowerName.indexOf('.') > 0;
+    }
 
     static void walk(File root, int maxDepth, DirVisitor v) {
         if (root == null || !root.isDirectory()) return;
@@ -566,15 +686,15 @@ public final class SaiLocator {
         while (!queue.isEmpty()) {
             File dir = queue.poll();
             int depth = depths.poll();
-            v.visit(dir);
-            if (depth >= maxDepth) continue;
             File[] kids = dir.listFiles();
             if (kids == null) continue;
+            v.visit(dir, kids);
+            if (depth >= maxDepth) continue;
             for (File k : kids) {
-                if (!k.isDirectory()) continue;
                 String n = k.getName().toLowerCase(Locale.ROOT);
-                if (n.startsWith(".") || isSkipped(n)) continue;
+                if (n.startsWith(".") || isSkipped(n) || isMedia(n)) continue;
                 if ((n.equals("data") || n.equals("obb")) && dir.getName().equalsIgnoreCase("android")) continue;
+                if (!k.isDirectory()) continue;
                 queue.add(k);
                 depths.add(depth + 1);
             }
@@ -593,7 +713,10 @@ public final class SaiLocator {
      * run) does not, and new File(dir, "sai2.exe").exists() would hide that.
      */
     static File child(File dir, String name) {
-        File[] kids = dir.listFiles();
+        return child(dir.listFiles(), name);
+    }
+
+    private static File child(File[] kids, String name) {
         if (kids == null) return null;
         for (File k : kids) if (k.getName().equals(name)) return k;
         for (File k : kids) if (k.getName().equalsIgnoreCase(name)) return k;

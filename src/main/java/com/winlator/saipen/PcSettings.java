@@ -49,14 +49,12 @@ public final class PcSettings {
     public static List<Found> find(File root, int maxDepth, File skip) {
         String skipPath = canonical(skip);
         List<Found> out = new ArrayList<>();
-        SaiLocator.walk(root, maxDepth, dir -> {
+        SaiLocator.walk(root, maxDepth, (dir, files) -> {
             if (isUnder(dir, skipPath)) return;
             File ssd = SaiLocator.child(dir, BrushImport.SETTINGS_FILE);
             if (ssd != null && ssd.isFile()) out.add(new Found(dir, false, ssd.lastModified()));
-            File[] files = dir.listFiles();
-            if (files == null) return;
             for (File f : files) {
-                if (!f.isFile() || !f.getName().toLowerCase(Locale.ROOT).endsWith(".zip")) continue;
+                if (!f.getName().toLowerCase(Locale.ROOT).endsWith(".zip") || !f.isFile()) continue;
                 if (hasSettings(f)) out.add(new Found(f, true, f.lastModified()));
             }
         });

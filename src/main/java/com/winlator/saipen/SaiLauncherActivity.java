@@ -84,6 +84,13 @@ public class SaiLauncherActivity extends AppCompatActivity {
                                               R.id.SaiPenKind3Count, R.id.SaiPenKind4Count};
     private static final String PREF_SAI_DIR = "saipen_sai_dir";
     private static final String PREF_CONTAINER_ID = "saipen_container_id";
+    /** The newest SAI that got a "Not now", by its day, 20261228 (NewerSai). */
+    private static final String PREF_NEWER_DECLINED = "saipen_newer_declined";
+    /** SAI's settings: when the last copy was made, and since when the month
+     *  until the next reminder counts (BackupReminder). */
+    private static final String PREF_BACKUP_SAVED = "saipen_backup_saved";
+    private static final String PREF_BACKUP_SINCE = "saipen_backup_since";
+    private static final String STATE_CHANGE_TO = "saipen_change_to";
     /** Wine's screen height chosen on the screen (Sharpness); width follows
      *  the display's shape. */
     private static final String PREF_SCREEN_HEIGHT = "saipen_screen_height";
@@ -174,6 +181,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private Container container;
     private File saiDir;          /* a complete SAI folder, or null */
     private File zip;             /* a SAI zip to offer unpacking, or null */
+    private File changeTo;        /* the SAI to change to once the settings are saved, or null */
     private boolean autoLaunch;
     private AlertDialog licenceDialog;
     private TextView tvBrushes;
@@ -394,6 +402,9 @@ public class SaiLauncherActivity extends AppCompatActivity {
         pages.onClose = p -> pose3dPage.hide();
         pages.arrange();
         pages.restore(savedInstanceState);
+        if (savedInstanceState != null && savedInstanceState.getString(STATE_CHANGE_TO) != null) {
+            changeTo = new File(savedInstanceState.getString(STATE_CHANGE_TO));
+        }
 
         /* the cheat sheet by itself the first time this screen opens (not
          * when SAI starts right away: then the screen is not seen) */
@@ -440,12 +451,14 @@ public class SaiLauncherActivity extends AppCompatActivity {
         super.onSaveInstanceState(out);
         /* a turn of the tablet makes the screen again: keep the open page */
         if (pages != null) pages.save(out);
+        if (changeTo != null) out.putString(STATE_CHANGE_TO, changeTo.getPath());
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         SaiPenSetup.scanDrawings(this);
+        showHint();   /* back from the browser or the file manager: a new SAI may be there */
         showVideoButton();
         autoMakeVideo();
         showStats();
@@ -2547,7 +2560,127 @@ public class SaiLauncherActivity extends AppCompatActivity {
             SaiLocator.Found best = SaiLocator.best(found);
             List<File> zips = remembered == null && (best == null || !best.complete)
                 ? SaiLocator.zips(storage, 4) : new ArrayList<>();
-            ui.post(() -> show(remembered, best, zips));
+            File sai1 = remembered == null && best == null && zips.isEmpty() ? SaiLocator.ver1(storage, 4) : null;
+            ui.post(() -> show(remembered, best, zips, sai1));
+        });
+    }
+
+    /**
+     * Change to this SAI, but first offer to save SAI's settings: every SAI on
+     * the device uses the same ones. No question for another copy of the same
+     * SAI, with a fresh copy saved, or with nothing to save yet.
+     */
+    private void changeTo(File dir) {
+        int day = SaiLocator.buildDay(new File(dir, SaiLocator.EXE));
+        boolean same = saiDir == null || day != 0 && day == SaiLocator.buildDay(new File(saiDir, SaiLocator.EXE));
+        if (same || !BackupReminder.beforeChange(System.currentTimeMillis(), prefs.getLong(PREF_BACKUP_SAVED, 0))
+            || !BrushImport.hasSaiSettings(SaiPenSetup.settingsFolder())) {
+            useSai(dir);
+            return;
+        }
+        new AlertDialog.Builder(this, DIALOG_THEME)
+            .setTitle(R.string.saipen_backup_change_title)
+            .setMessage(getString(R.string.saipen_backup_change, day != 0 ? SaiVersion.words(day) : dir.getName(),
+                                  getString(R.string.saipen_tile_brushes), getString(R.string.saipen_pc_settings)))
+            .setPositiveButton(R.string.saipen_backup_change_save, (d, w) -> {
+                changeTo = dir;
+                exportSettings();
+            })
+            .setNeutralButton(R.string.saipen_backup_change_skip, (d, w) -> useSai(dir))
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
+    /**
+     * The card above Start SAI2, when there is something to say: a newer SAI
+     * next to the one in use (NewerSai), or that SAI's settings were not saved
+     * for a while (BackupReminder). One at a time, and gone with "Not now".
+     */
+    private void showHint() {
+        final File dir = saiDir;
+        if (dir == null || SaiLocator.exeBits(new File(dir, SaiLocator.EXE)) == 32) {
+            findViewById(R.id.SaiPenHint).setVisibility(View.GONE);
+            return;
+        }
+        others.execute(() -> {
+            NewerSai newer = NewerSai.find(dir, prefs.getInt(PREF_NEWER_DECLINED, 0));
+            boolean settings = BrushImport.hasSaiSettings(SaiPenSetup.settingsFolder());
+            int day = SaiLocator.buildDay(new File(dir, SaiLocator.EXE));
+            ui.post(() -> {
+                if (isFinishing() || isDestroyed() || !dir.equals(saiDir)) return;
+                if (newer != null) hintNewer(newer, day);
+                else if (settings && backupDue()) hintBackup();
+                else findViewById(R.id.SaiPenHint).setVisibility(View.GONE);
+            });
+        });
+    }
+
+    private void hintNewer(NewerSai newer, int inUse) {
+        String text = getString(newer.zipped ? R.string.saipen_newer_zip : R.string.saipen_newer_folder,
+                                SaiVersion.words(newer.day), SaiVersion.words(inUse))
+            + "\n" + getString(R.string.saipen_newer_stay);
+        if (SaiVersion.state(newer.day) == SaiVersion.State.NOT_TESTED) text += "\n" + getString(R.string.saipen_ready_version_new_help);
+        hint(getString(R.string.saipen_newer_title), text, newer.zipped ? R.string.saipen_newer_unpack : R.string.saipen_newer_use,
+            () -> {
+                if (newer.zipped) unpackAndChange(newer.file);
+                else changeTo(newer.file);
+            },
+            () -> prefs.edit().putInt(PREF_NEWER_DECLINED, newer.day).apply());
+    }
+
+    /** Is it time for the reminder? The month starts when Pen first sees the settings. */
+    private boolean backupDue() {
+        long now = System.currentTimeMillis(), noted = prefs.getLong(PREF_BACKUP_SINCE, 0);
+        long since = BackupReminder.since(now, noted);
+        if (since != noted) prefs.edit().putLong(PREF_BACKUP_SINCE, since).apply();
+        return BackupReminder.due(now, since);
+    }
+
+    private void hintBackup() {
+        long saved = prefs.getLong(PREF_BACKUP_SAVED, 0);
+        hint(getString(R.string.saipen_backup_title),
+            saved > 0 ? getString(R.string.saipen_backup_last, java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM).format(new java.util.Date(saved)))
+                : getString(R.string.saipen_backup_none),
+            R.string.saipen_backup_save, this::exportSettings,
+            () -> prefs.edit().putLong(PREF_BACKUP_SINCE, System.currentTimeMillis()).apply());
+    }
+
+    private void hint(String title, String text, int yes, Runnable onYes, Runnable onNotNow) {
+        View card = findViewById(R.id.SaiPenHint);
+        ((TextView) findViewById(R.id.SaiPenHintTitle)).setText(title);
+        ((TextView) findViewById(R.id.SaiPenHintText)).setText(text);
+        Button go = findViewById(R.id.SaiPenHintYes);
+        go.setText(yes);
+        go.setOnClickListener(v -> onYes.run());
+        findViewById(R.id.SaiPenHintNo).setOnClickListener(v -> {
+            onNotNow.run();
+            card.setVisibility(View.GONE);
+        });
+        card.setVisibility(View.VISIBLE);
+    }
+
+    /** Unpack this zip next to itself and change to the SAI in it. The SAI in
+     *  use stays as it is if that fails. */
+    private void unpackAndChange(File z) {
+        busy(R.string.saipen_unzipping);
+        others.execute(() -> {
+            String error = null;
+            SaiLocator.Found found = null;
+            try {
+                found = SaiLocator.best(SaiLocator.scan(SaiLocator.unzipNextToIt(z), 1));
+            }
+            catch (IOException | RuntimeException e) {
+                Guard.caught("unpacking a newer SAI", e);
+                error = String.valueOf(e.getMessage());
+            }
+            final File dir = found != null && found.complete ? found.dir : null;
+            final String why = error;
+            ui.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                show(rememberedSaiDir(), null, new ArrayList<>());
+                if (dir != null) changeTo(dir);
+                else message(getString(R.string.saipen_unzip_failed) + (why != null ? "\n" + why : ""));
+            });
         });
     }
 
@@ -2568,7 +2701,8 @@ public class SaiLauncherActivity extends AppCompatActivity {
      * newer SAI downloaded later is never even looked at (a user on Reddit,
      * 2026-11-23, kept getting the 2026.07.02b next to the newer Alpha).
      * Only on this button, never by itself: the owner wants no search
-     * nobody asked for.
+     * nobody asked for. By itself Pen looks only into the folder that holds
+     * SAI's folder (NewerSai).
      */
     private void changeSai() {
         /* ask first: a search nobody expected looked scary to the owner
@@ -2588,24 +2722,30 @@ public class SaiLauncherActivity extends AppCompatActivity {
         busy(R.string.saipen_searching);
         others.execute(() -> {
             File storage = Environment.getExternalStorageDirectory();
-            List<SaiLocator.Found> found = new ArrayList<>(SaiLocator.scan(storage, 4));
-            found.addAll(SaiLocator.scan(new File(storage, "Android/media"), 4));
+            List<SaiLocator.Found> found = new ArrayList<>();
+            List<File> zips = new ArrayList<>();
+            long from = SystemClock.elapsedRealtime();
+            SaiLocator.search(storage, 4, found, zips);
+            SaiLocator.search(new File(storage, "Android/media"), 4, found, zips);
             List<SaiLocator.Found> complete = SaiLocator.completeNewestFirst(found);
+            List<SaiLocator.Zipped> zipped = SaiLocator.notUnpacked(zips, complete);
+            Log.i(TAG, "looked for SAIs: " + complete.size() + " and " + zipped.size() + " still zipped, "
+                + (SystemClock.elapsedRealtime() - from) + " ms");
             ui.post(() -> {
                 show(rememberedSaiDir(), null, new ArrayList<>());
-                pickOne(complete);
+                pickOne(complete, zipped);
             });
         });
     }
 
     /**
      * Which SAI to use: the ones found, newest first, the one in use marked,
-     * and last "choose the folder myself". With nothing but the one in use,
-     * says so and why a newer one may be missing (still zipped).
+     * then those still in their zip, and last "choose the folder myself". With
+     * nothing but the one in use, says so and why a newer one may be missing.
      */
-    private void pickOne(List<SaiLocator.Found> list) {
-        boolean onlyCurrent = list.isEmpty() || (list.size() == 1 && saiDir != null
-            && list.get(0).dir.getAbsolutePath().equals(saiDir.getAbsolutePath()));
+    private void pickOne(List<SaiLocator.Found> list, List<SaiLocator.Zipped> zipped) {
+        boolean onlyCurrent = zipped.isEmpty() && (list.isEmpty() || (list.size() == 1 && saiDir != null
+            && list.get(0).dir.getAbsolutePath().equals(saiDir.getAbsolutePath())));
         AlertDialog.Builder dialog = new AlertDialog.Builder(this, DIALOG_THEME)
             .setTitle(R.string.saipen_pick_title)
             .setNegativeButton(android.R.string.cancel, null);
@@ -2616,27 +2756,38 @@ public class SaiLauncherActivity extends AppCompatActivity {
             return;
         }
         java.text.DateFormat df = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM);
-        String root = Environment.getExternalStorageDirectory().getAbsolutePath();
-        String[] items = new String[list.size() + 1];
+        String[] items = new String[list.size() + zipped.size() + 1];
         for (int i = 0; i < list.size(); i++) {
             SaiLocator.Found f = list.get(i);
-            /* the folder it is in too: two copies of one build (Telegram's
-             * and Download's) look the same by name alone */
-            String parent = f.dir.getAbsoluteFile().getParent();
-            if (parent != null && parent.startsWith(root)) parent = parent.substring(root.length());
-            if (parent == null || parent.isEmpty()) parent = "/";
             items[i] = f.dir.getName() + "  (" + df.format(new java.util.Date(f.modified)) + ")"
                 + (saiDir != null && f.dir.getAbsolutePath().equals(saiDir.getAbsolutePath())
                    ? "  " + getString(R.string.saipen_in_use) : "")
                 + (f.is32Bit() ? "  " + getString(R.string.saipen_32bit_short)
                    : f.isOld() ? "  " + getString(R.string.saipen_version_old_short) : "")
-                + "\n" + getString(R.string.saipen_in_folder, parent);
+                + inFolder(f.dir);
         }
-        items[list.size()] = getString(R.string.saipen_pick_folder);
+        for (int i = 0; i < zipped.size(); i++) {
+            SaiLocator.Zipped z = zipped.get(i);
+            items[list.size() + i] = z.zip.getName() + "  " + getString(R.string.saipen_zipped_short)
+                + (z.bits == 32 ? "  " + getString(R.string.saipen_32bit_short)
+                   : SaiVersion.state(z.day) == SaiVersion.State.OLD ? "  " + getString(R.string.saipen_version_old_short) : "")
+                + inFolder(z.zip);
+        }
+        items[items.length - 1] = getString(R.string.saipen_pick_folder);
         dialog.setItems(items, (d, which) -> {
-            if (which == list.size()) chooseFolder();
-            else useSai(list.get(which).dir);
+            if (which == items.length - 1) chooseFolder();
+            else if (which >= list.size()) unpackAndChange(zipped.get(which - list.size()).zip);
+            else changeTo(list.get(which).dir);
         }).show();
+    }
+
+    /** The folder it is in, on a line of its own: two copies of one build
+     *  (Telegram's and Download's) look the same by name alone. */
+    private String inFolder(File f) {
+        String root = Environment.getExternalStorageDirectory().getAbsolutePath(), parent = f.getAbsoluteFile().getParent();
+        if (parent != null && parent.startsWith(root)) parent = parent.substring(root.length());
+        if (parent == null || parent.isEmpty()) parent = "/";
+        return "\n" + getString(R.string.saipen_in_folder, parent);
     }
 
     private File rememberedSaiDir() {
@@ -2647,6 +2798,11 @@ public class SaiLauncherActivity extends AppCompatActivity {
     }
 
     private void show(File remembered, SaiLocator.Found best, List<File> zips) {
+        show(remembered, best, zips, null);
+    }
+
+    /** `sai1`: a SAI Ver.1 found where there is no Ver.2 (SaiLocator.ver1), or null. */
+    private void show(File remembered, SaiLocator.Found best, List<File> zips, File sai1) {
         saiDir = remembered != null ? remembered : (best != null && best.complete ? best.dir : null);
         zip = saiDir == null && !zips.isEmpty() ? zips.get(0) : null;
         if (saiDir != null) prefs.edit().putString(PREF_SAI_DIR, saiDir.getPath()).apply();
@@ -2668,6 +2824,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         btnChoose.setText(saiDir != null ? R.string.saipen_change_sai : R.string.saipen_choose);
         btnChoose.setVisibility(is32 ? View.GONE : View.VISIBLE);
         btnChoose.setEnabled(true);
+        showHint();
 
         if (is32) {
             tvStatus.setText(R.string.saipen_32bit_title);
@@ -2686,6 +2843,10 @@ public class SaiLauncherActivity extends AppCompatActivity {
         else if (best != null) {
             tvStatus.setText(R.string.saipen_incomplete);
             tvSaiPath.setText(best.dir.getPath());
+        }
+        else if (sai1 != null) {
+            tvStatus.setText(R.string.saipen_sai1_title);
+            tvSaiPath.setText(getString(R.string.saipen_sai1) + "\n" + sai1.getPath());
         }
         else {
             tvStatus.setText(R.string.saipen_not_found);
@@ -2908,6 +3069,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         }
         if (requestCode == REQUEST_SETTINGS_EXPORT) {
             if (resultCode == RESULT_OK && data != null && data.getData() != null) writeSettingsZip(data.getData());
+            else changeTo = null;   /* nothing saved, so SAI stays the one it was */
             return;
         }
         if (requestCode == REQUEST_STATS_EXPORT) {
@@ -2939,15 +3101,22 @@ public class SaiLauncherActivity extends AppCompatActivity {
             SaiLocator.Found best = SaiLocator.best(all);
             List<SaiLocator.Found> complete = SaiLocator.completeNewestFirst(all);
             List<File> zips = best == null ? SaiLocator.zips(picked, 3) : new ArrayList<>();
+            File sai1 = best == null && zips.isEmpty() ? SaiLocator.ver1(picked, 3) : null;
             ui.post(() -> {
+                File inUse = rememberedSaiDir();
                 if (complete.size() > 1) {
-                    show(rememberedSaiDir(), null, new ArrayList<>());
-                    pickOne(complete);
+                    show(inUse, null, new ArrayList<>());
+                    pickOne(complete, new ArrayList<>());
+                    return;
+                }
+                if (inUse != null && best != null && best.complete) {
+                    show(inUse, null, new ArrayList<>());
+                    changeTo(best.dir);
                     return;
                 }
                 if (best != null && best.complete) prefs.edit().putString(PREF_SAI_DIR, best.dir.getPath()).apply();
-                show(best != null && best.complete ? best.dir : null, best, zips);
-                if (best == null && zips.isEmpty()) tvStatus.setText(R.string.saipen_not_here);
+                show(best != null && best.complete ? best.dir : null, best, zips, sai1);
+                if (best == null && zips.isEmpty() && sai1 == null) tvStatus.setText(R.string.saipen_not_here);
             });
         });
     }
@@ -4183,6 +4352,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private void exportSettings() {
         if (!BrushImport.hasSaiSettings(SaiPenSetup.settingsFolder())) {
             message(getString(R.string.saipen_export_nothing));
+            changeTo = null;
             return;
         }
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
@@ -4204,12 +4374,21 @@ public class SaiLauncherActivity extends AppCompatActivity {
                     progressTo(wait, R.string.saipen_export_saving));
                 Log.i(TAG, "settings saved as a zip: " + r.files + " files, " + (r.bytes >> 20) + " MB");
                 text = getString(R.string.saipen_export_done, r.files);
+                long now = System.currentTimeMillis();
+                prefs.edit().putLong(PREF_BACKUP_SAVED, now).putLong(PREF_BACKUP_SINCE, now).apply();
+                ui.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if (changeTo != null) useSai(changeTo);
+                    else showHint();
+                    changeTo = null;
+                });
             }
             catch (IOException | RuntimeException e) {
                 Guard.caught("saving the settings as a zip", e);
                 try { DocumentsContract.deleteDocument(getContentResolver(), uri); }
                 catch (Exception ignored) { /* the provider may not delete: the half zip stays */ }
                 text = getString(R.string.saipen_export_failed, String.valueOf(e.getMessage()));
+                ui.post(() -> changeTo = null);
             }
             finished(wait, text);
         });
@@ -4371,6 +4550,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
         btnSite.setVisibility(View.GONE);
         btnSearch.setEnabled(false);
         btnChoose.setEnabled(false);
+        findViewById(R.id.SaiPenHint).setVisibility(View.GONE);
     }
 
     private void idle(String text) {

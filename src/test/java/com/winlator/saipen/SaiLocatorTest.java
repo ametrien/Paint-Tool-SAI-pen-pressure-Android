@@ -609,4 +609,93 @@ public class SaiLocatorTest {
         old.setLastModified(installed + 120_000);   /* the old one touched later is taken again */
         assertEquals(old, SaiLocator.newestLicence(roots, 2, installed));
     }
+
+    /** A zip with a SAI in it, built that day; "" or "folder/" before each name. */
+    private File saiZip(String rel, String folder, int machine, String day, boolean whole) throws IOException {
+        File f = new File(tmp.getRoot(), rel);
+        f.getParentFile().mkdirs();
+        byte[] exe = built(java.time.Instant.parse(day + "T03:00:00Z").getEpochSecond());
+        exe[0x84] = (byte) machine; exe[0x85] = (byte) (machine >> 8);
+        try (ZipOutputStream z = new ZipOutputStream(new FileOutputStream(f))) {
+            for (String n : whole ? new String[] {"history.txt", "init/papertex/a.bmp", "sai2.ini", "sai2.exe"} : new String[] {"sai2.exe"}) {
+                z.putNextEntry(new ZipEntry(folder + n));
+                z.write(n.equals("sai2.exe") ? exe : new byte[] {1});
+                z.closeEntry();
+            }
+        }
+        return f;
+    }
+
+    @Test
+    public void readsWhichSaiIsInAZip() throws IOException {
+        SaiLocator.Zipped z = SaiLocator.inZip(saiZip("sai2-a.zip", "", 0x8664, "2026-12-28", true));
+        assertEquals(20261228, z.day);
+        assertEquals(64, z.bits);
+        z = SaiLocator.inZip(saiZip("sai2-b.zip", "SAI new/", 0x14C, "2026-12-01", true));
+        assertEquals("in a folder of its own", 20261201, z.day);
+        assertEquals(32, z.bits);
+        assertNull("only the exe", SaiLocator.inZip(saiZip("sai2-c.zip", "", 0x8664, "2026-12-28", false)));
+        assertNull("too deep", SaiLocator.inZip(saiZip("sai2-d.zip", "a/b/", 0x8664, "2026-12-28", true)));
+        File whole = saiZip("sai2-e.zip", "", 0x8664, "2026-12-28", true), half = new File(tmp.getRoot(), "sai2-half.zip");
+        byte[] all = Files.readAllBytes(whole.toPath());
+        Files.write(half.toPath(), java.util.Arrays.copyOf(all, all.length / 2));
+        assertNull("a download that isn't finished", SaiLocator.inZip(half));
+        assertNull("no file", SaiLocator.inZip(new File(tmp.getRoot(), "none.zip")));
+    }
+
+    @Test
+    public void listsTheZipsThatAreNotUnpackedYet() throws IOException {
+        File dir = sai(tmp.getRoot(), "Download/mine");
+        Files.write(new File(dir, "sai2.exe").toPath(), built(java.time.Instant.parse("2026-12-01T03:00:00Z").getEpochSecond()));
+        List<File> zips = java.util.Arrays.asList(
+            saiZip("Download/sai2-0601.zip", "", 0x8664, "2026-12-01", true),
+            saiZip("Download/sai2-0616.zip", "", 0x8664, "2026-12-16", true),
+            saiZip("Download/sai2-0628.zip", "", 0x8664, "2026-12-28", true),
+            saiZip("Telegram/sai2-0628.zip", "", 0x8664, "2026-12-28", true));
+        List<SaiLocator.Zipped> l = SaiLocator.notUnpacked(zips, SaiLocator.scan(tmp.getRoot(), 3));
+        assertEquals("not the unpacked one, and each once", 2, l.size());
+        assertEquals("newest first", 20261228, l.get(0).day);
+        assertEquals(20261216, l.get(1).day);
+    }
+
+    @Test
+    public void knowsSaiVer1() throws IOException {
+        File root = tmp.getRoot();
+        touch(root, "Download/sai2-notes.exe");
+        touch(root, "Download/sai-2.exe");
+        mkdirs(root, "Download/sai.exe");
+        assertNull("nothing of Ver.1, a folder is no program", SaiLocator.ver1(root, 3));
+        File setup = touch(root, "Download/sai-1.2.6-Beta.3-ful-en.exe");
+        assertEquals(setup, SaiLocator.ver1(root, 3));
+        assertTrue(setup.delete());
+        File exe = touch(root, "Documents/PaintToolSAI/SAI.exe");
+        assertEquals("the program itself, any case", exe, SaiLocator.ver1(root, 3));
+    }
+
+    @Test
+    public void oneSearchFindsFoldersAndZips() throws IOException {
+        File root = tmp.getRoot();
+        File dir = sai(root, "Download/mine");
+        File zip = saiZip("Download/Telegram/sai2-new.zip", "", 0x8664, "2026-12-28", true);
+        touch(root, "Download/sai2-picture.png");
+        mkdirs(root, "Download/sai2-folder.zip");
+        List<SaiLocator.Found> found = new java.util.ArrayList<>();
+        List<File> zips = new java.util.ArrayList<>();
+        SaiLocator.search(root, 3, found, zips);
+        assertEquals(1, found.size());
+        assertEquals(dir, found.get(0).dir);
+        assertEquals("a folder is no zip", java.util.Collections.singletonList(zip), zips);
+    }
+
+    @Test
+    public void picturesAreNotAskedWhetherTheyAreFolders() throws IOException {
+        File root = tmp.getRoot();
+        sai(root, "Pictures/holiday.jpg");
+        sai(root, "Pictures/my.sai2.folder");
+        sai(root, "Pictures/png");
+        List<String> names = new java.util.ArrayList<>();
+        for (SaiLocator.Found f : SaiLocator.scan(root, 3)) names.add(f.dir.getName());
+        java.util.Collections.sort(names);
+        assertEquals("dots in a folder's name are fine", java.util.Arrays.asList("my.sai2.folder", "png"), names);
+    }
 }

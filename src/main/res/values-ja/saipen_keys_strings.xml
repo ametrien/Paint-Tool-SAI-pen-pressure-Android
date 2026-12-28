@@ -79,6 +79,28 @@
     <string name="saipen_change_text">Pen がデバイス内を4階層まで探して、見つかった SAI をすべて一覧にできます。または自分でフォルダを選んでください：SAI のフォルダか、複数の SAI が入ったフォルダです。</string>
     <string name="saipen_change_search">デバイスを検索</string>
     <string name="saipen_change_folder">フォルダを選ぶ</string>
+    <!-- NewerSai: a newer SAI next to the one in use -->
+    <string name="saipen_newer_title">新しい SAI2 があります</string>
+    <string name="saipen_newer_folder">SAI2 %1$s が、いま使っている SAI2（%2$s）と同じフォルダにあります。変更するまで、Pen は古いほうを開きます。</string>
+    <string name="saipen_newer_zip">SAI2 %1$s が、いま使っている SAI2（%2$s）と同じフォルダに zip のまま入っています。Pen で展開できます。</string>
+    <string name="saipen_newer_stay">ブラシ、設定、ライセンスはそのまま残ります。</string>
+    <string name="saipen_newer_use">新しいほうを使う</string>
+    <string name="saipen_newer_unpack">展開して使う</string>
+    <string name="saipen_hint_not_now">今はしない</string>
+    <string name="saipen_zipped_short">（未展開）</string>
+    <!-- BackupReminder -->
+    <string name="saipen_backup_title">SAI2 の設定のコピーを保存しますか？</string>
+    <string name="saipen_backup_last">最後に zip で保存したのは %1$s です。その後、ツールやブラシが変わっているかもしれません。</string>
+    <string name="saipen_backup_none">ツール、ブラシ、テクスチャのコピーを保存した記録が Pen にありません。コピーがあれば、問題が起きても元に戻せます。</string>
+    <string name="saipen_backup_save">zip で保存</string>
+    <string name="saipen_backup_change_title">先に SAI2 の設定を保存しますか？</string>
+    <!-- 1: the other SAI, 2026.12.28; 2: saipen_tile_brushes; 3: saipen_pc_settings -->
+    <string name="saipen_backup_change">この端末の SAI2 は、どれも同じツールとブラシを使います。SAI2 %1$s で何かが変わっても、コピーがあれば「%2$s」の「%3$s」で元に戻せます。</string>
+    <string name="saipen_backup_change_save">保存して変更</string>
+    <string name="saipen_backup_change_skip">保存せずに変更</string>
+    <!-- SaiLocator.ver1: only SAI Ver.1 was found -->
+    <string name="saipen_sai1_title">これは SAI Ver.1 です。Pen には SAI Ver.2 が必要です</string>
+    <string name="saipen_sai1">SYSTEMAX のページの下のほうにある「SAI Ver.2 64bit」を探してください。ファイル名は sai2 で始まり、64bit-en.zip で終わります。Ver.1 のライセンスは Ver.2 でも使えます。</string>
     <!-- DeviceReadiness -->
     <string name="saipen_ready_title_ok">描く準備ができました</string>
     <string name="saipen_ready_title_better">描けます</string>

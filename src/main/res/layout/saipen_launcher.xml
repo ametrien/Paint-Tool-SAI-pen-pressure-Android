@@ -85,6 +85,45 @@
             android:id="@+id/SaiPenPath"
             style="@style/SaiPenNote" />
 
+        <!-- something to point out: a newer SAI is there (NewerSai), or
+             SAI's settings were not saved for a while (BackupReminder) -->
+        <LinearLayout
+            android:id="@+id/SaiPenHint"
+            style="@style/SaiPenCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/SaiPenHintTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="?attr/colorPrimaryText"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/SaiPenHintText"
+                style="@style/SaiPenNote" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/SaiPenHintYes"
+                    style="@style/SaiPenButton" />
+
+                <Button
+                    android:id="@+id/SaiPenHintNo"
+                    style="@style/SaiPenButton"
+                    android:text="@string/saipen_hint_not_now" />
+            </LinearLayout>
+        </LinearLayout>
+
         <!-- Start beside the drawings when the tablet lies sideways, above
              them when it stands (SaiPenPages.arrange) -->
         <LinearLayout

@@ -87,6 +87,28 @@
     <string name="saipen_change_text">Pen can look through the device, four folders deep, and list every SAI it finds. Or choose a folder yourself: SAI\'s own folder, or a folder with several SAIs inside.</string>
     <string name="saipen_change_search">Search the device</string>
     <string name="saipen_change_folder">Choose a folder</string>
+    <!-- NewerSai: a newer SAI next to the one in use -->
+    <string name="saipen_newer_title">You have a newer SAI2</string>
+    <string name="saipen_newer_folder">SAI2 %1$s is in the same folder as the one you use now (%2$s). Pen keeps opening the old one until you change it.</string>
+    <string name="saipen_newer_zip">SAI2 %1$s is in the same folder as the one you use now (%2$s), but still in its zip. Pen can unpack it for you.</string>
+    <string name="saipen_newer_stay">Your brushes, settings and licence stay.</string>
+    <string name="saipen_newer_use">Use the new one</string>
+    <string name="saipen_newer_unpack">Unpack and use it</string>
+    <string name="saipen_hint_not_now">Not now</string>
+    <string name="saipen_zipped_short">(not unpacked yet)</string>
+    <!-- BackupReminder -->
+    <string name="saipen_backup_title">Save a copy of SAI2\'s settings?</string>
+    <string name="saipen_backup_last">You last saved them as a zip on %1$s. Your tools and brushes may have changed since.</string>
+    <string name="saipen_backup_none">Pen doesn\'t know of any copy of your tools, brushes and textures. With one you can bring them back if something goes wrong.</string>
+    <string name="saipen_backup_save">Save as a zip</string>
+    <string name="saipen_backup_change_title">Save SAI2\'s settings first?</string>
+    <!-- 1: the other SAI, 2026.12.28; 2: saipen_tile_brushes; 3: saipen_pc_settings -->
+    <string name="saipen_backup_change">Every SAI2 on this device uses the same tools and brushes. If SAI2 %1$s changes something, a copy brings them back: %2$s, then \"%3$s\".</string>
+    <string name="saipen_backup_change_save">Save, then change</string>
+    <string name="saipen_backup_change_skip">Change without saving</string>
+    <!-- SaiLocator.ver1: only SAI Ver.1 was found -->
+    <string name="saipen_sai1_title">This is SAI Ver.1. Pen needs SAI Ver.2</string>
+    <string name="saipen_sai1">On SYSTEMAX\'s page, look further down for \"SAI Ver.2 64bit\". Its file name starts with sai2 and ends in 64bit-en.zip. A licence for Ver.1 is good for Ver.2 too.</string>
     <!-- DeviceReadiness -->
     <string name="saipen_ready_title_ok">Ready to draw</string>
     <string name="saipen_ready_title_better">Good to draw</string>
