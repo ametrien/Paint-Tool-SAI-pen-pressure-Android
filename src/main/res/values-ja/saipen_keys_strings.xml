@@ -99,7 +99,7 @@
     <string name="saipen_version_info_new">お使いの SAI は %1$s 版です。Pen ではまだ確認していません。これまでに試した 2026 年の版はすべて動いているので、おそらくこの版も動きます。</string>
     <string name="saipen_version_info_old">お使いの SAI は %1$s 版です。Pen には古すぎます。起動することはありますが、おそらく正しく動きません。ペンの筆圧が効きません。</string>
     <string name="saipen_version_info_unknown">この SAI のバージョンを読み取れませんでした。SAI のタイトルバーで確認できます。</string>
-    <string name="saipen_version_info">Pen は 2026 年以降の 64bit 版 SAI Ver.2 向けです。SAI の開発元 SYSTEMAX のサイトからダウンロードできます。展開してから「SAI を変更…」をタップしてください。</string>
+    <string name="saipen_version_info">Pen は 2026 年以降の 64bit 版 SAI Ver.2 向けです。SAI の開発元 SYSTEMAX のサイトからダウンロードできます。展開してから「SAI2 を変更…」をタップしてください。</string>
     <!-- the README's table of SAI versions, in this language -->
     <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.ja.md#sai-%E3%81%AE%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3</string>
     <string name="saipen_ready_title_wintab">SAI のペン設定を確認してください</string>
