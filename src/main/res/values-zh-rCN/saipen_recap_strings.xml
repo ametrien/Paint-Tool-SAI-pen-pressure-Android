@@ -10,10 +10,10 @@
 
     <!-- titles -->
     <string name="saipen_recap_title_month">您的%1$s</string>
-    <string name="saipen_recap_title_year">%1$d 年的 SAI</string>
+    <string name="saipen_recap_title_year">%1$d 年的 SAI2</string>
     <string name="saipen_recap_title_range">%1$s 至 %2$s</string>
     <string name="saipen_recap_title_all">全部，截至 %1$s</string>
-    <string name="saipen_recap_subtitle">您在 SAI 中的绘画</string>
+    <string name="saipen_recap_subtitle">您在 SAI2 中的绘画</string>
 
     <!-- the cards -->
     <string name="saipen_recap_drew_for">您画了</string>

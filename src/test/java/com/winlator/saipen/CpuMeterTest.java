@@ -7,9 +7,9 @@ import org.junit.Test;
 public class CpuMeterTest {
     @Test
     public void labelSaysHowMuchOfWhatSaiCanUse() {
-        assertEquals("SAI 70% of 200%", CpuMeter.label(70, 2, false));
-        assertEquals("SAI 199% of 200% · every core", CpuMeter.label(199, 2, true));
-        assertEquals("SAI ?", CpuMeter.label(-1, 2, false));
+        assertEquals("SAI2 70% of 200%", CpuMeter.label(70, 2, false));
+        assertEquals("SAI2 199% of 200% · every core", CpuMeter.label(199, 2, true));
+        assertEquals("SAI2 ?", CpuMeter.label(-1, 2, false));
     }
 
     @Test

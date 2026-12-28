@@ -8,9 +8,9 @@
     <string name="saipen_pen_tab">Перо</string>
     <string name="saipen_pen_tab_note">Изменения действуют сразу: попробуйте на поле ниже или нажмите «Готово» и рисуйте на холсте.</string>
     <string name="saipen_pen_float">Поверх холста, рядом с рисунком</string>
-    <string name="saipen_cpu_meter">Показывать, насколько заняты ядра SAI и сколько памяти он берёт (можно перетащить)</string>
-    <string name="saipen_cpu_meter_note">Отметка на полоске - предел: %1$d%% из %2$d%%, которые может занять SAI. Если SAI держится на нём %3$d секунд, Pen отдаёт ему остальные ядра устройства, если может, и сообщает об этом. Если не может или SAI и тогда забит, сохраните рисунок и закройте SAI сами: он может скоро перестать отвечать. Жест клавиш прячет и показывает индикатор вместе с ними.</string>
-    <string name="saipen_keys_switch">Показывать всё при запуске SAI</string>
+    <string name="saipen_cpu_meter">Показывать, насколько заняты ядра SAI2 и сколько памяти он берёт (можно перетащить)</string>
+    <string name="saipen_cpu_meter_note">Отметка на полоске - предел: %1$d%% из %2$d%%, которые может занять SAI2. Если SAI2 держится на нём %3$d секунд, Pen отдаёт ему остальные ядра устройства, если может, и сообщает об этом. Если не может или SAI2 и тогда забит, сохраните рисунок и закройте SAI2 сами: он может скоро перестать отвечать. Жест клавиш прячет и показывает индикатор вместе с ними.</string>
+    <string name="saipen_keys_switch">Показывать всё при запуске SAI2</string>
     <string name="saipen_keys_gesture">Подержать три пальца на экране, чтобы показать или скрыть их</string>
     <string name="saipen_keys_none">Кнопок нет.</string>
     <string name="saipen_keys_add">+ Добавить кнопку</string>
@@ -23,12 +23,12 @@
     <string name="saipen_keys_remove">Убрать</string>
     <string name="saipen_keys_add_title">Новая кнопка</string>
     <string name="saipen_keys_add_ok">Добавить</string>
-    <string name="saipen_keys_opacity_note">Непрозрачность (кнопки и красный Exit SAI):</string>
+    <string name="saipen_keys_opacity_note">Непрозрачность (кнопки и красный Exit SAI2):</string>
     <string name="saipen_keys_exit_dark">Темнее:</string>
     <string name="saipen_keys_exit_same_opacity">Прозрачность как у кнопок</string>
     <string name="saipen_keys_color_note">Цвет:</string>
     <string name="saipen_keys_dot">Клавиши</string>
-    <string name="saipen_keys_hidden">Клавиши скрыты до следующего запуска SAI.</string>
+    <string name="saipen_keys_hidden">Клавиши скрыты до следующего запуска SAI2.</string>
     <string name="saipen_keys_hidden_gesture">Клавиши скрыты. Подержи три пальца на экране, чтобы вернуть их.</string>
     <string name="saipen_keys_buttons_note">Кнопки, до %d:</string>
     <string name="saipen_keys_kind_once">Один раз</string>
@@ -38,12 +38,12 @@
     <!-- кнопка Exit SAI (Shortcut.EXIT_SAI, ExitTaps) -->
     <string name="saipen_keys_exit">Выйти</string>
     <string name="saipen_keys_exit_ask">Выйти?</string>
-    <string name="saipen_keys_add_exit">+ Выход из SAI (два тапа)</string>
+    <string name="saipen_keys_add_exit">+ Выход из SAI2 (два тапа)</string>
     <string name="saipen_keys_groups_title">Отдельные группы кнопок</string>
     <string name="saipen_keys_group_name">Группа %1$d</string>
     <string name="saipen_keys_group_delete">Удалить группу</string>
-    <string name="saipen_keys_eye_show">Скрыто над SAI: нажмите, чтобы показать</string>
-    <string name="saipen_keys_eye_hide">Видно над SAI: нажмите, чтобы скрыть</string>
+    <string name="saipen_keys_eye_show">Скрыто над SAI2: нажмите, чтобы показать</string>
+    <string name="saipen_keys_eye_hide">Видно над SAI2: нажмите, чтобы скрыть</string>
     <string name="saipen_keys_group_new">+ Новая группа</string>
     <string name="saipen_keys_group_empty">Пока без кнопок: добавьте ниже</string>
     <string name="saipen_keys_group_add">+ Кнопка…</string>
@@ -56,20 +56,20 @@
     <string name="saipen_keys_main_eye">Точка и её кнопки</string>
     <string name="saipen_keys_set_own">⚙ Кнопка настроек</string>
     <string name="saipen_keys_kbd_own">⌨ Кнопка клавиатуры</string>
-    <string name="saipen_keys_exit_own">Красная кнопка «Выйти из SAI»</string>
+    <string name="saipen_keys_exit_own">Красная кнопка «Выйти из SAI2»</string>
     <string name="saipen_keys_exit_small">Маленькая</string>
     <string name="saipen_keys_exit_medium">Средняя</string>
     <string name="saipen_keys_exit_large">Большая</string>
     <string name="saipen_keys_no_key">нет, только Ctrl / Alt / Shift</string>
     <string name="saipen_keys_key_label">Клавиша (нажмите, чтобы выбрать; Tab тоже здесь):</string>
-    <string name="saipen_keys_add_tab">+ Tab (прячет и показывает все панели SAI)</string>
+    <string name="saipen_keys_add_tab">+ Tab (прячет и показывает все панели SAI2)</string>
     <!-- SaiLocator.exeBits: a 32-bit sai2.exe -->
-    <string name="saipen_32bit">Pen нужна 64bit SAI. Скачайте её с сайта SYSTEMAX (имя файла кончается на 64bit-en.zip), распакуйте и нажмите «Сменить SAI…»</string>
-    <string name="saipen_32bit_title">Это 32-битная SAI, она не заработает</string>
+    <string name="saipen_32bit">Pen нужна 64bit SAI2. Скачайте её с сайта SYSTEMAX (имя файла кончается на 64bit-en.zip), распакуйте и нажмите «Сменить SAI2…»</string>
+    <string name="saipen_32bit_title">Это 32-битная SAI2, она не заработает</string>
     <string name="saipen_32bit_short">(32 бита, не заработает)</string>
     <!-- Change SAI: ask before searching -->
-    <string name="saipen_change_title">Сменить SAI</string>
-    <string name="saipen_change_text">Pen может поискать по устройству, на четыре папки вглубь, и показать все найденные SAI. Или выберите папку сами: папку самой SAI или папку, в которой лежат несколько SAI.</string>
+    <string name="saipen_change_title">Сменить SAI2</string>
+    <string name="saipen_change_text">Pen может поискать по устройству, на четыре папки вглубь, и показать все найденные SAI2. Или выберите папку сами: папку самой SAI2 или папку, в которой лежат несколько SAI2.</string>
     <string name="saipen_change_search">Искать на устройстве</string>
     <string name="saipen_change_folder">Выбрать папку</string>
     <!-- NewerSai: a newer SAI next to the one in use -->
@@ -97,36 +97,36 @@
     <!-- DeviceReadiness -->
     <string name="saipen_ready_title_ok">Можно рисовать</string>
     <string name="saipen_ready_title_better">Можно рисовать</string>
-    <string name="saipen_ready_title_lag">SAI может тормозить</string>
+    <string name="saipen_ready_title_lag">SAI2 может тормозить</string>
     <!-- SaiVersion: is this SAI one that works here -->
-    <string name="saipen_ready_title_version">Эта SAI слишком старая</string>
-    <string name="saipen_ready_version_name">Версия SAI</string>
+    <string name="saipen_ready_title_version">Эта SAI2 слишком старая</string>
+    <string name="saipen_ready_version_name">Версия SAI2</string>
     <string name="saipen_ready_version_ok">%1$s, проверена</string>
     <string name="saipen_ready_version_old">%1$s, слишком старая</string>
     <string name="saipen_ready_version_new">%1$s, ещё не проверена</string>
-    <string name="saipen_ready_version_old_help">Pen рассчитан на SAI 2026 года и новее. Эту можно запустить, но, скорее всего, она не будет нормально работать: перо рисует без нажима.</string>
-    <string name="saipen_ready_version_new_help">Эту SAI с Pen ещё никто не пробовал. Скорее всего, она заработает.</string>
+    <string name="saipen_ready_version_old_help">Pen рассчитан на SAI2 2026 года и новее. Эту можно запустить, но, скорее всего, она не будет нормально работать: перо рисует без нажима.</string>
+    <string name="saipen_ready_version_new_help">Эту SAI2 с Pen ещё никто не пробовал. Скорее всего, она заработает.</string>
     <string name="saipen_ready_version_open">Какие версии работают ›</string>
     <string name="saipen_version_works">Рабочие версии</string>
-    <string name="saipen_version_get">Скачать SAI</string>
+    <string name="saipen_version_get">Скачать SAI2</string>
     <string name="saipen_version_old_short">(слишком старая)</string>
-    <string name="saipen_version_info_ok">Ваша SAI от %1$s. С ней Pen проверен, она работает.</string>
-    <string name="saipen_version_info_new">Ваша SAI от %1$s. С ней Pen ещё не проверяли. Все версии 2026 года, которые пробовали, работают, так что и эта, скорее всего, заработает.</string>
-    <string name="saipen_version_info_old">Ваша SAI от %1$s. Для Pen она слишком старая. Она может запуститься, но, скорее всего, не будет нормально работать: перо рисует без нажима.</string>
-    <string name="saipen_version_info_unknown">Pen не смог узнать, какая это SAI. Версия видна в заголовке окна SAI.</string>
-    <string name="saipen_version_info">Pen рассчитан на 64bit SAI Ver.2 2026 года и новее. Её можно скачать с сайта SYSTEMAX, создателей SAI. Распакуйте её и нажмите «Сменить SAI2…»</string>
+    <string name="saipen_version_info_ok">Ваша SAI2 от %1$s. С ней Pen проверен, она работает.</string>
+    <string name="saipen_version_info_new">Ваша SAI2 от %1$s. С ней Pen ещё не проверяли. Все версии 2026 года, которые пробовали, работают, так что и эта, скорее всего, заработает.</string>
+    <string name="saipen_version_info_old">Ваша SAI2 от %1$s. Для Pen она слишком старая. Она может запуститься, но, скорее всего, не будет нормально работать: перо рисует без нажима.</string>
+    <string name="saipen_version_info_unknown">Pen не смог узнать, какая это SAI2. Версия видна в заголовке окна SAI2.</string>
+    <string name="saipen_version_info">Pen рассчитан на 64bit SAI Ver.2 2026 года и новее. Её можно скачать с сайта SYSTEMAX, создателей SAI2. Распакуйте её и нажмите «Сменить SAI2…»</string>
     <!-- the README's table of SAI versions, in this language -->
-    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.ru.md#%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8-sai</string>
-    <string name="saipen_ready_title_wintab">Проверьте настройку пера в SAI</string>
-    <string name="saipen_ready_wintab_name">Настройка пера в SAI</string>
+    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI2-pen-pressure-Android/blob/main/README.ru.md#%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D0%B8-sai</string>
+    <string name="saipen_ready_title_wintab">Проверьте настройку пера в SAI2</string>
+    <string name="saipen_ready_wintab_name">Настройка пера в SAI2</string>
     <string name="saipen_ready_wintab_ok">WinTab, как и нужно</string>
     <string name="saipen_ready_wintab_off">Не WinTab</string>
-    <string name="saipen_ready_wintab_unknown">Станет известно после запуска SAI</string>
-    <string name="saipen_ready_wintab_help">В последний раз SAI работала без WinTab. Масштаб, перо или нажим могут не работать. Нажмите, чтобы увидеть, как исправить.</string>
-    <string name="saipen_wintab_last_ok">В последний раз (%1$s) SAI использовала WinTab. Всё хорошо.</string>
-    <string name="saipen_wintab_last_off">В последний раз (%1$s) SAI работала без WinTab.</string>
-    <string name="saipen_wintab_last_unknown">Pen пока не знает, использует ли SAI WinTab. Это видно, только пока SAI работает.</string>
-    <string name="saipen_wintab_info">Это важно: Pen рассчитан на Use WinTab API. Именно так Pen передаёт SAI перо и его нажим. С другим вариантом многое может работать неправильно, например масштаб двумя пальцами, перо или нажим.\n\nКак настроить:\n1. В SAI откройте Other > Options > Pen Tablet.\n2. Выберите Use WinTab API, самый первый вариант, а не тот, где Ver.1 Compatible Method. Различить эти два Pen не может.\n3. Нажмите OK и перезапустите SAI.\n\nОсторожно с настройками с компьютера: они могут изменить и это. Проверьте ещё раз после переноса.\n\nЗдесь показано то, что было при последнем запуске SAI. После изменения запустите SAI и дайте ей поработать полминуты. Тогда статус обновится.</string>
+    <string name="saipen_ready_wintab_unknown">Станет известно после запуска SAI2</string>
+    <string name="saipen_ready_wintab_help">В последний раз SAI2 работала без WinTab. Масштаб, перо или нажим могут не работать. Нажмите, чтобы увидеть, как исправить.</string>
+    <string name="saipen_wintab_last_ok">В последний раз (%1$s) SAI2 использовала WinTab. Всё хорошо.</string>
+    <string name="saipen_wintab_last_off">В последний раз (%1$s) SAI2 работала без WinTab.</string>
+    <string name="saipen_wintab_last_unknown">Pen пока не знает, использует ли SAI2 WinTab. Это видно, только пока SAI2 работает.</string>
+    <string name="saipen_wintab_info">Это важно: Pen рассчитан на Use WinTab API. Именно так Pen передаёт SAI2 перо и его нажим. С другим вариантом многое может работать неправильно, например масштаб двумя пальцами, перо или нажим.\n\nКак настроить:\n1. В SAI2 откройте Other > Options > Pen Tablet.\n2. Выберите Use WinTab API, самый первый вариант, а не тот, где Ver.1 Compatible Method. Различить эти два Pen не может.\n3. Нажмите OK и перезапустите SAI2.\n\nОсторожно с настройками с компьютера: они могут изменить и это. Проверьте ещё раз после переноса.\n\nЗдесь показано то, что было при последнем запуске SAI2. После изменения запустите SAI2 и дайте ей поработать полминуты. Тогда статус обновится.</string>
     <string name="saipen_ready_sub_ok">Всё в порядке</string>
     <plurals name="saipen_ready_sub_better">
         <item quantity="one">%d пункт можно улучшить</item>
@@ -159,24 +159,24 @@
     <string name="saipen_ready_sharp_ms">%1$d, %2$d мс</string>
     <string name="saipen_ready_past_value">%1$d мс от пера до экрана</string>
     <string name="saipen_ready_past_none">После нескольких сеансов рисования</string>
-    <string name="saipen_ready_memory_help">Закройте другие приложения, чтобы SAI хватало места.</string>
+    <string name="saipen_ready_memory_help">Закройте другие приложения, чтобы SAI2 хватало места.</string>
     <string name="saipen_ready_battery_help">Android замедляет процессор. Выключите энергосбережение, пока рисуете.</string>
     <string name="saipen_ready_battery_open">Открыть настройки батареи ›</string>
     <string name="saipen_ready_heat_help">Дайте устройству остыть или снимите чехол.</string>
     <string name="saipen_ready_storage_help">Сохранение и таймлапс могут не сработать. Освободите немного места.</string>
     <string name="saipen_ready_sharp_help">На этом устройстве с чёткостью %1$d рисовалось быстрее: %2$d мс против %3$d мс. Это в «Экран», «Чёткость экрана».</string>
     <string name="saipen_ready_past_help">Могут помочь: «Скорость» (вывод на экран, быстрые ядра) и «Экран» (чёткость).</string>
-    <string name="saipen_power_saver_on">Включилось энергосбережение: SAI может рисовать медленнее. Его можно выключить в быстрых настройках.</string>
-    <string name="saipen_power_hot">Устройство нагрелось: SAI может рисовать медленнее. Поможет перерыв или снятый чехол.</string>
-    <string name="saipen_keys_switch_info">Всё в этой части висит над SAI: точка и её кнопки, ⌨, ⚙, красная «Выйти из SAI» и группы.\n\nВключено: они на месте, когда SAI запускается. Выключено: скрыты, пока жест их не покажет.\n\nГлаза ниже скрывают что-то одно, сразу.\n\nКакой жест их показывает и скрывает, выбирается в «Жестах»: задержите четыре пальца над SAI или откройте «Жесты» на экране Pen.</string>
+    <string name="saipen_power_saver_on">Включилось энергосбережение: SAI2 может рисовать медленнее. Его можно выключить в быстрых настройках.</string>
+    <string name="saipen_power_hot">Устройство нагрелось: SAI2 может рисовать медленнее. Поможет перерыв или снятый чехол.</string>
+    <string name="saipen_keys_switch_info">Всё в этой части висит над SAI2: точка и её кнопки, ⌨, ⚙, красная «Выйти из SAI2» и группы.\n\nВключено: они на месте, когда SAI2 запускается. Выключено: скрыты, пока жест их не покажет.\n\nГлаза ниже скрывают что-то одно, сразу.\n\nКакой жест их показывает и скрывает, выбирается в «Жестах»: задержите четыре пальца над SAI2 или откройте «Жесты» на экране Pen.</string>
     <string name="saipen_keys_by_gesture">%s: показывает или скрывает их все.</string>
     <string name="saipen_keys_by_no_gesture">Сейчас их не показывает ни один жест: выберите его в «Жестах».</string>
-    <string name="saipen_keys_main_info">Точка поверх SAI: касание открывает кнопки, ⋮ двигает их, × закрывает. Долгое нажатие на точку её скрывает.\n\nГлаз скрывает точку и её кнопки, а кнопки ниже сохраняются. ⌨, ⚙, красная «Выйти из SAI» и группы остаются.</string>
+    <string name="saipen_keys_main_info">Точка поверх SAI2: касание открывает кнопки, ⋮ двигает их, × закрывает. Долгое нажатие на точку её скрывает.\n\nГлаз скрывает точку и её кнопки, а кнопки ниже сохраняются. ⌨, ⚙, красная «Выйти из SAI2» и группы остаются.</string>
     <string name="saipen_keys_kbd_info">Клавиатура Pen отдельной кнопкой: одно касание открывает или закрывает клавиатуру, кнопку можно перетащить. Её ширина - чуть ниже.</string>
-    <string name="saipen_keys_set_info">Эти настройки отдельной кнопкой: одно касание открывает их над SAI, кнопку можно перетащить.\n\nЧетыре пальца, удержанные над SAI, тоже их открывают, а в «Жестах» это можно поручить и другому жесту.</string>
-    <string name="saipen_keys_exit_info">Выход из SAI отдельной красной кнопкой, сначала справа сверху. Два касания закрывают SAI; кнопку можно перетащить.</string>
-    <string name="saipen_keys_groups_info">Каждая группа висит над SAI сама по себе, её можно перетащить за ⋮: одна кнопка, пара вроде Ctrl+Z и Ctrl+Y или больше (до 6). Они прячутся и показываются вместе с клавишами. Глазик временно скрывает группу, её кнопки и место сохраняются. ⇅ Столбцом ставит кнопки одну под другой, полоской у края экрана.</string>
-    <string name="saipen_keys_add_bring_back">+ ⤢ Вернуть SAI на весь экран</string>
+    <string name="saipen_keys_set_info">Эти настройки отдельной кнопкой: одно касание открывает их над SAI2, кнопку можно перетащить.\n\nЧетыре пальца, удержанные над SAI2, тоже их открывают, а в «Жестах» это можно поручить и другому жесту.</string>
+    <string name="saipen_keys_exit_info">Выход из SAI2 отдельной красной кнопкой, сначала справа сверху. Два касания закрывают SAI2; кнопку можно перетащить.</string>
+    <string name="saipen_keys_groups_info">Каждая группа висит над SAI2 сама по себе, её можно перетащить за ⋮: одна кнопка, пара вроде Ctrl+Z и Ctrl+Y или больше (до 6). Они прячутся и показываются вместе с клавишами. Глазик временно скрывает группу, её кнопки и место сохраняются. ⇅ Столбцом ставит кнопки одну под другой, полоской у края экрана.</string>
+    <string name="saipen_keys_add_bring_back">+ ⤢ Вернуть SAI2 на весь экран</string>
     <string name="saipen_keys_info">Подробнее</string>
     <string name="saipen_pad_input">Клавиатура планшета, для любого языка; удерживайте для списка клавиатур</string>
 
@@ -184,17 +184,17 @@
     <string name="saipen_keys_by_gesture_or">%1$s или %2$s</string>
     <string name="saipen_keys_keyboard_long">⌨ Клавиатура Pen</string>
     <string name="saipen_keys_add_keyboard">+ ⌨ Клавиатура Pen (показывает или скрывает её)</string>
-    <string name="saipen_keys_bring_back_long">⤢ Вернуть SAI</string>
+    <string name="saipen_keys_bring_back_long">⤢ Вернуть SAI2</string>
     <string name="saipen_keys_settings_over_sai">Настройки экранных клавиш</string>
     <string name="saipen_keys_hidden_by">Клавиши скрыты. Чтобы вернуть их: %s.</string>
     <string name="saipen_ready_background_name">В фоне</string>
     <string name="saipen_ready_background_ok">Без ограничений</string>
     <string name="saipen_ready_background_restricted">Ограничено</string>
-    <string name="saipen_ready_background_help">Android может закрыть SAI, когда вы переключаетесь на другое приложение, и всё несохранённое пропадёт. В настройках Pen выберите «Батарея: Без ограничений».</string>
+    <string name="saipen_ready_background_help">Android может закрыть SAI2, когда вы переключаетесь на другое приложение, и всё несохранённое пропадёт. В настройках Pen выберите «Батарея: Без ограничений».</string>
     <string name="saipen_ready_background_open">Открыть настройки Pen ›</string>
     <string name="saipen_keys_labels_note">На кнопках:</string>
     <string name="saipen_keys_labels_both">Оба</string>
-    <string name="saipen_keys_labels_info">Что написано на кнопках над SAI: клавиши (Ctrl+Z), название (Отменить) или название, а под ним клавиши. Aa на открытых кнопках над SAI переключает на следующий вариант.\n\nВ списке все сочетания с ваших кнопок и групп. ✎ задаёт, для чего оно (нажатие на кнопку выше тоже); название будет на всех кнопках с этими клавишами, во всех группах, и в новых тоже. Серым: название SAI. Если оставить название пустым, вернётся название SAI или сами клавиши. ⌨ всегда остаётся ⌨.</string>
+    <string name="saipen_keys_labels_info">Что написано на кнопках над SAI2: клавиши (Ctrl+Z), название (Отменить) или название, а под ним клавиши. Aa на открытых кнопках над SAI2 переключает на следующий вариант.\n\nВ списке все сочетания с ваших кнопок и групп. ✎ задаёт, для чего оно (нажатие на кнопку выше тоже); название будет на всех кнопках с этими клавишами, во всех группах, и в новых тоже. Серым: название SAI2. Если оставить название пустым, вернётся название SAI2 или сами клавиши. ⌨ всегда остаётся ⌨.</string>
     <string name="saipen_keys_rename">✎</string>
     <string name="saipen_keys_rename_long">Переименовать</string>
     <string name="saipen_keys_rename_title">Название для %s</string>
@@ -222,8 +222,8 @@
     <string name="saipen_keys_group_to_row">⇄ Строкой</string>
     <!-- the Windows tab over SAI (WindowsTab) -->
     <string name="saipen_windows_tab">Окна</string>
-    <string name="saipen_windows_intro">Если окно SAI ушло туда, где его не достать, или SAI не реагирует на нажатия:</string>
-    <string name="saipen_windows_gather">Собрать окна SAI</string>
-    <string name="saipen_windows_gather_note">Все окна SAI снова на экране, ни одно не больше него. Вопрос, которого ждёт SAI, выходит вперёд.</string>
-    <string name="saipen_windows_back_note">Окно SAI снова на весь экран и впереди.</string>
+    <string name="saipen_windows_intro">Если окно SAI2 ушло туда, где его не достать, или SAI2 не реагирует на нажатия:</string>
+    <string name="saipen_windows_gather">Собрать окна SAI2</string>
+    <string name="saipen_windows_gather_note">Все окна SAI2 снова на экране, ни одно не больше него. Вопрос, которого ждёт SAI2, выходит вперёд.</string>
+    <string name="saipen_windows_back_note">Окно SAI2 снова на весь экран и впереди.</string>
 </resources>

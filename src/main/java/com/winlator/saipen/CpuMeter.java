@@ -22,7 +22,7 @@ import java.util.Locale;
 
 /**
  * A small meter over SAI: how much of what it can use SAI uses now
- * ("SAI 70% of 200%") with a bar, green, yellow near the top, red when
+ * ("SAI2 70% of 200%") with a bar, green, yellow near the top, red when
  * full, so an artist sees SAI getting busy before it stops answering
  * (BusySai). Off by default; switched on with the on-screen keys'
  * settings (FloatingKeysSettings: on SAI Pen's screen and over SAI), on or
@@ -67,10 +67,10 @@ public final class CpuMeter {
         return level == 2 ? RED : level == 1 ? YELLOW : GREEN;
     }
 
-    /** "SAI 70% of 200%", "SAI ?" before the first second; " · every core" while BusySai opened them. */
+    /** "SAI2 70% of 200%", "SAI2 ?" before the first second; " · every core" while BusySai opened them. */
     static String label(int saiPercent, int cores, boolean everyCore) {
-        if (saiPercent < 0) return "SAI ?";
-        return String.format(Locale.ROOT, "SAI %d%% of %d%%", saiPercent, 100 * Math.max(1, cores))
+        if (saiPercent < 0) return "SAI2 ?";
+        return String.format(Locale.ROOT, "SAI2 %d%% of %d%%", saiPercent, 100 * Math.max(1, cores))
                + (everyCore ? " · every core" : "");
     }
 
@@ -126,10 +126,10 @@ public final class CpuMeter {
         });
     }
 
-    /** The memory line: "RAM: SAI 820 MB · 1.3 GB free"; null when neither is known. */
+    /** The memory line: "RAM: SAI2 820 MB · 1.3 GB free"; null when neither is known. */
     static String memoryLabel(int saiMb, int freeMb) {
         if (saiMb < 0 && freeMb < 0) return null;
-        String sai = saiMb < 0 ? "SAI ?" : "SAI " + mb(saiMb);
+        String sai = saiMb < 0 ? "SAI2 ?" : "SAI2 " + mb(saiMb);
         return "RAM: " + sai + (freeMb < 0 ? "" : " · " + mb(freeMb) + " free");
     }
 

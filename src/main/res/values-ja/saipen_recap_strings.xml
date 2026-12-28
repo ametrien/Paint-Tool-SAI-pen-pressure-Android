@@ -6,10 +6,10 @@
     <string name="saipen_recap_card_sub">タップして見る</string>
 
     <string name="saipen_recap_title_month">%1$sのまとめ</string>
-    <string name="saipen_recap_title_year">%1$d年の SAI</string>
+    <string name="saipen_recap_title_year">%1$d年の SAI2</string>
     <string name="saipen_recap_title_range">%1$s〜%2$s</string>
     <string name="saipen_recap_title_all">これまでのすべて（%1$sまで）</string>
-    <string name="saipen_recap_subtitle">SAI で描いた記録</string>
+    <string name="saipen_recap_subtitle">SAI2 で描いた記録</string>
 
     <string name="saipen_recap_drew_for">描いた時間</string>
     <plurals name="saipen_recap_on_days">

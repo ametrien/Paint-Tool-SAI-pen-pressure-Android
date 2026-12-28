@@ -131,10 +131,10 @@ public class DeviceTestTest {
 
     @Test
     public void touchRoutes() {
-        assertEquals("pen (draws in SAI)", DeviceTest.touchRoute(DeviceTest.TOOL_STYLUS, false, DeviceTest.ACTION_DOWN));
+        assertEquals("pen (draws in SAI2)", DeviceTest.touchRoute(DeviceTest.TOOL_STYLUS, false, DeviceTest.ACTION_DOWN));
         assertTrue(DeviceTest.touchRoute(DeviceTest.TOOL_ERASER, false, DeviceTest.ACTION_DOWN).contains("eraser"));
         /* a stylus from a source that is also a mouse is still the pen */
-        assertEquals("pen (draws in SAI)", DeviceTest.touchRoute(DeviceTest.TOOL_STYLUS, true, DeviceTest.ACTION_DOWN));
+        assertEquals("pen (draws in SAI2)", DeviceTest.touchRoute(DeviceTest.TOOL_STYLUS, true, DeviceTest.ACTION_DOWN));
         /* #17's suspect: a pen Android calls a mouse, from the touchscreen: the finger path */
         assertTrue(DeviceTest.touchRoute(DeviceTest.TOOL_MOUSE, false, DeviceTest.ACTION_DOWN).startsWith("finger"));
         /* ...and from a mouse source: no click at all */
@@ -156,14 +156,14 @@ public class DeviceTestTest {
             DeviceTest.motionRoute(DeviceTest.TOOL_MOUSE, true, false, DeviceTest.ACTION_BUTTON_PRESS, DeviceTest.BUTTON_PRIMARY));
         assertEquals("mouse: right button",
             DeviceTest.motionRoute(DeviceTest.TOOL_MOUSE, true, false, DeviceTest.ACTION_BUTTON_RELEASE, DeviceTest.BUTTON_SECONDARY));
-        assertEquals("mouse: this button does nothing in SAI",
+        assertEquals("mouse: this button does nothing in SAI2",
             DeviceTest.motionRoute(DeviceTest.TOOL_MOUSE, true, false, DeviceTest.ACTION_BUTTON_PRESS, DeviceTest.BUTTON_TERTIARY));
         assertEquals("mouse: moves the cursor",
             DeviceTest.motionRoute(DeviceTest.TOOL_MOUSE, true, false, DeviceTest.ACTION_HOVER_MOVE, 0));
         assertEquals("mouse wheel: as set under Gestures",
             DeviceTest.motionRoute(DeviceTest.TOOL_MOUSE, true, false, DeviceTest.ACTION_SCROLL, 0));
         assertTrue(DeviceTest.motionRoute(DeviceTest.TOOL_UNKNOWN, false, true, DeviceTest.ACTION_MOVE, 0).startsWith("controller"));
-        assertEquals("nothing in SAI", DeviceTest.motionRoute(DeviceTest.TOOL_FINGER, false, false, DeviceTest.ACTION_HOVER_MOVE, 0));
+        assertEquals("nothing in SAI2", DeviceTest.motionRoute(DeviceTest.TOOL_FINGER, false, false, DeviceTest.ACTION_HOVER_MOVE, 0));
     }
 
     private static final int ALPHA = KeyboardKeys.KEYBOARD_TYPE_ALPHABETIC;
@@ -173,16 +173,16 @@ public class DeviceTestTest {
     @Test
     public void keyRoutes() {
         /* the S10 FE+ keyboard report: Space and Z do go to SAI */
-        assertEquals("key to SAI", DeviceTest.keyRoute(ALPHA, SPACE, false, true));
-        assertEquals("key to SAI", DeviceTest.keyRoute(ALPHA, Z, false, true));
+        assertEquals("key to SAI2", DeviceTest.keyRoute(ALPHA, SPACE, false, true));
+        assertEquals("key to SAI2", DeviceTest.keyRoute(ALPHA, Z, false, true));
         /* a key Winlator has no X key for */
-        assertEquals("not a key SAI gets (stays with Android)", DeviceTest.keyRoute(ALPHA, 300, false, false));
+        assertEquals("not a key SAI2 gets (stays with Android)", DeviceTest.keyRoute(ALPHA, 300, false, false));
         /* a typing keyboard Android also calls a gamepad (issue #5): still to SAI */
-        assertEquals("key to SAI", DeviceTest.keyRoute(ALPHA, Z, true, true));
+        assertEquals("key to SAI2", DeviceTest.keyRoute(ALPHA, Z, true, true));
         /* a controller's button with a Gestures row, and one without */
         assertEquals("controller button: does what its Gestures row says", DeviceTest.keyRoute(NON_ALPHA, BUTTON_L1, true, false));
         assertEquals("controller button: does what its Gestures row says", DeviceTest.keyRoute(ALPHA, BUTTON_A, true, false));
-        assertEquals("controller button without a Gestures row: nothing in SAI", DeviceTest.keyRoute(NON_ALPHA, BUTTON_C, true, false));
+        assertEquals("controller button without a Gestures row: nothing in SAI2", DeviceTest.keyRoute(NON_ALPHA, BUTTON_C, true, false));
         /* a D-pad on a controller */
         assertTrue(DeviceTest.keyRoute(NON_ALPHA, DPAD_UP, true, true).startsWith("D-pad"));
         /* Back stays Android's */
@@ -195,7 +195,7 @@ public class DeviceTestTest {
         for (int code = 0; code < 320; code++) {
             if (code == DeviceTest.KEYCODE_BACK || ControllerKeys.isDpad(code)) continue;
             String r = DeviceTest.keyRoute(ALPHA, code, true, true);
-            assertEquals("code " + code, KeyboardKeys.toSai(ALPHA, code), r.equals("key to SAI"));
+            assertEquals("code " + code, KeyboardKeys.toSai(ALPHA, code), r.equals("key to SAI2"));
         }
     }
 
@@ -226,7 +226,7 @@ public class DeviceTestTest {
         assertEquals(3, l.size());
         assertTrue(l.get(0), l.get(0).contains("touch down, tool stylus") && l.get(0).contains("pressure 0.10"));
         assertTrue(l.get(1), l.get(1).contains("touch move, tool stylus") && l.get(1).contains(" x3")
-            && l.get(1).contains("pressure 0.20 to 0.80") && l.get(1).endsWith("-> pen (draws in SAI)"));
+            && l.get(1).contains("pressure 0.20 to 0.80") && l.get(1).endsWith("-> pen (draws in SAI2)"));
         assertTrue(l.get(2), l.get(2).contains("touch up") && !l.get(2).contains("pressure"));
     }
 
@@ -269,7 +269,7 @@ public class DeviceTestTest {
         t.key(k);
         List<String> l = t.lines();
         assertEquals(2, l.size());
-        assertTrue(l.get(0), l.get(0).contains("Itbit Keyboard: key SPACE down (code 62, scan 57), typing keyboard  -> key to SAI"));
+        assertTrue(l.get(0), l.get(0).contains("Itbit Keyboard: key SPACE down (code 62, scan 57), typing keyboard  -> key to SAI2"));
         assertTrue(l.get(1), l.get(1).contains("key SPACE up"));
     }
 
@@ -485,7 +485,7 @@ public class DeviceTestTest {
         assertTrue(s.toString(), s.contains("step 1 (draw a line with the pen): 3 pen touches, pressure 0.10 to 0.60"));
         assertTrue(s.toString(), s.contains("step 3 (press the pen's buttons, in the air and while touching): "
             + "1 pen touches with a button held, pressure 0.30 to 0.30, 1 pen in the air"));
-        assertTrue(s.toString(), s.contains("step 6 (press each key or button, one at a time): 1 keys to SAI, 1 NOTHING showed up"));
+        assertTrue(s.toString(), s.contains("step 6 (press each key or button, one at a time): 1 keys to SAI2, 1 NOTHING showed up"));
         assertTrue(s.toString(), s.get(s.size() - 1).startsWith("not done: 2 hold"));
         assertFalse(s.toString(), s.toString().contains("No pen in the air"));
     }
@@ -528,7 +528,7 @@ public class DeviceTestTest {
         String all = String.join("\n", t.lines());
         assertTrue(all.contains("-> " + DeviceTest.grabbedRoute(true)));
         assertTrue(all.contains("-> " + DeviceTest.grabbedRoute(false)));
-        assertTrue(DeviceTest.grabbedRoute(true).contains("NOTHING in SAI"));
+        assertTrue(DeviceTest.grabbedRoute(true).contains("NOTHING in SAI2"));
         assertTrue(String.join("\n", t.summary()).contains("pen + mouse"));
     }
 
@@ -537,7 +537,7 @@ public class DeviceTestTest {
         DeviceTest t = new DeviceTest();
         t.setCaptureOn(false);
         t.motion(grabbedPen(0, DeviceTest.ACTION_DOWN, true));
-        assertTrue(String.join("\n", t.lines()).contains("-> pen (draws in SAI)"));
+        assertTrue(String.join("\n", t.lines()).contains("-> pen (draws in SAI2)"));
         assertFalse(String.join("\n", t.summary()).contains("pen + mouse"));
     }
 
@@ -546,6 +546,6 @@ public class DeviceTestTest {
         DeviceTest t = new DeviceTest();
         t.setCaptureOn(true);
         t.motion(touch(0, 1, DeviceTest.TOOL_STYLUS, DeviceTest.ACTION_DOWN, 0.3f));
-        assertTrue(String.join("\n", t.lines()).contains("-> pen (draws in SAI)"));
+        assertTrue(String.join("\n", t.lines()).contains("-> pen (draws in SAI2)"));
     }
 }

@@ -6,10 +6,10 @@
     <string name="saipen_recap_card_sub">Нажмите, чтобы посмотреть</string>
 
     <string name="saipen_recap_title_month">Ваш %1$s</string>
-    <string name="saipen_recap_title_year">%1$d в SAI</string>
+    <string name="saipen_recap_title_year">%1$d в SAI2</string>
     <string name="saipen_recap_title_range">С %1$s по %2$s</string>
     <string name="saipen_recap_title_all">Всё, по %1$s</string>
-    <string name="saipen_recap_subtitle">Ваше рисование в SAI</string>
+    <string name="saipen_recap_subtitle">Ваше рисование в SAI2</string>
 
     <string name="saipen_recap_drew_for">Вы рисовали</string>
     <plurals name="saipen_recap_on_days">

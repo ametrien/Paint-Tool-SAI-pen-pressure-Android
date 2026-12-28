@@ -193,7 +193,7 @@ public final class DeviceTest {
      */
     public static String touchRoute(int toolType, boolean fromMouse, int action) {
         if (PenInput.isPenTool(toolType)) {
-            return PenInput.isEraserTool(toolType) ? "pen, eraser end (draws, or its Gestures row)" : "pen (draws in SAI)";
+            return PenInput.isEraserTool(toolType) ? "pen, eraser end (draws, or its Gestures row)" : "pen (draws in SAI2)";
         }
         if (fromMouse) {
             if (action == ACTION_DOWN || action == ACTION_POINTER_DOWN) return "mouse touch-down: dropped, no click";
@@ -215,7 +215,7 @@ public final class DeviceTest {
      */
     public static String grabbedRoute(boolean touch) {
         return (touch ? "pen" : "pen in the air")
-            + ", but Capture pointer on external mouse takes it: NOTHING in SAI (untick it)";
+            + ", but Capture pointer on external mouse takes it: NOTHING in SAI2 (untick it)";
     }
 
     public static String motionRoute(int toolType, boolean fromMouse, boolean fromJoystick, int action, int actionButton) {
@@ -227,13 +227,13 @@ public final class DeviceTest {
                 case ACTION_BUTTON_RELEASE:
                     if (actionButton == BUTTON_PRIMARY) return "mouse: left button";
                     if (actionButton == BUTTON_SECONDARY) return "mouse: right button";
-                    return "mouse: this button does nothing in SAI";
+                    return "mouse: this button does nothing in SAI2";
                 case ACTION_HOVER_MOVE: return "mouse: moves the cursor";
                 case ACTION_SCROLL: return "mouse wheel: as set under Gestures";
                 default: return "mouse: nothing";
             }
         }
-        return "nothing in SAI";
+        return "nothing in SAI2";
     }
 
     /**
@@ -245,15 +245,15 @@ public final class DeviceTest {
      */
     public static String keyRoute(int keyboardType, int keyCode, boolean gamepad, boolean mappedToX) {
         if (keyCode == KEYCODE_BACK) return "Android's Back: closes this screen";
-        if (gamepad && ControllerKeys.isDpad(keyCode)) return "D-pad: its Gestures row if set, else an arrow key to SAI";
+        if (gamepad && ControllerKeys.isDpad(keyCode)) return "D-pad: its Gestures row if set, else an arrow key to SAI2";
         if (KeyboardKeys.toSai(keyboardType, keyCode)) {
-            return mappedToX ? "key to SAI" : "not a key SAI gets (stays with Android)";
+            return mappedToX ? "key to SAI2" : "not a key SAI2 gets (stays with Android)";
         }
         if (gamepad) {
             return ControllerKeys.input(keyCode) != null ? "controller button: does what its Gestures row says"
-                : "controller button without a Gestures row: nothing in SAI";
+                : "controller button without a Gestures row: nothing in SAI2";
         }
-        return mappedToX ? "key to SAI" : "not a key SAI gets (stays with Android)";
+        return mappedToX ? "key to SAI2" : "not a key SAI2 gets (stays with Android)";
     }
 
     // ------------------------------------------- what a device is, in words
@@ -516,7 +516,7 @@ public final class DeviceTest {
         if (k.repeat > 0) return;   /* a held key: its first press is enough */
         if (k.action == KEY_DOWN) {
             String route = keyRoute(k.keyboardType, k.keyCode, k.gamepad, k.mappedToX);
-            if (route.equals("key to SAI")) tally().keysToSai++;
+            if (route.equals("key to SAI2")) tally().keysToSai++;
             else if (k.gamepad) tally().controller++;
             else tally().keysOther++;
         }
@@ -570,7 +570,7 @@ public final class DeviceTest {
         }
         if (penTouches == 0) {
             out.add(fingerTouches > 0
-                ? "! No touch came as a pen (stylus or eraser) in any step: every touch was a finger or something else, so SAI cannot get pressure."
+                ? "! No touch came as a pen (stylus or eraser) in any step: every touch was a finger or something else, so SAI2 cannot get pressure."
                 : "! No touch came as a pen (stylus or eraser) in any step.");
         } else if (maxP - minP < 0.01f) {
             out.add(String.format(Locale.ROOT, "! The pen came as a pen, but its pressure never changed (always %.2f).", maxP));
@@ -578,7 +578,7 @@ public final class DeviceTest {
             out.add(String.format(Locale.ROOT, "The pen came as a pen, pressure %.2f to %.2f.", minP, maxP));
         }
         if (grabbed > 0) {
-            out.add("! The pen comes as pen + mouse, like a pen tablet plugged in by USB: with Capture pointer on external mouse on, it does nothing in SAI. Untick it (Pen offers this before SAI starts).");
+            out.add("! The pen comes as pen + mouse, like a pen tablet plugged in by USB: with Capture pointer on external mouse on, it does nothing in SAI2. Untick it (Pen offers this before SAI2 starts).");
         }
         if (penAir == 0) out.add("! No pen in the air (hover) in any step.");
         if (nothing > 0) out.add("! \"Nothing showed up\" was pressed " + nothing + (nothing == 1 ? " time." : " times."));
@@ -606,8 +606,8 @@ public final class DeviceTest {
         part(parts, t.finger, "finger touches");
         part(parts, t.mouse, "mouse touches");
         part(parts, t.mouseAir, "mouse moves/buttons");
-        part(parts, t.keysToSai, "keys to SAI");
-        part(parts, t.keysOther, "keys SAI does not get");
+        part(parts, t.keysToSai, "keys to SAI2");
+        part(parts, t.keysOther, "keys SAI2 does not get");
         part(parts, t.controller, "controller input");
         part(parts, t.other, "other");
         part(parts, t.nothing, "NOTHING showed up");
@@ -675,7 +675,7 @@ public final class DeviceTest {
         b.append("\nInput devices:\n");
         if (devices.isEmpty()) b.append("- none\n");
         for (String d : devices) b.append("- ").append(d).append('\n');
-        b.append("\nWhat happened (seconds since the screen opened; -> where Pen sends it in SAI):\n");
+        b.append("\nWhat happened (seconds since the screen opened; -> where Pen sends it in SAI2):\n");
         for (String l : lines()) b.append(l).append('\n');
         return b.toString();
     }

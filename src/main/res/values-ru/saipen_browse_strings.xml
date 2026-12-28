@@ -6,28 +6,28 @@
     <string name="saipen_try_small">Мелкая</string>
     <string name="saipen_try_medium">Средняя</string>
     <string name="saipen_try_large">Крупная</string>
-    <string name="saipen_try_brush_texture">Рисуйте пером: круглая кисть, проходящая через эту текстуру. Как в SAI, текстура стоит на месте на бумаге, а штрихи поверх друг друга понемногу её заполняют. Нажим меняет размер. Близко к SAI, но не точно.</string>
-    <string name="saipen_try_paper_texture">Рисуйте пером: краска на слое с этой текстурой бумаги, масштаб 100%. Как в SAI, зерно видно только в краске, а не на пустой бумаге, и если закрашивать поверх, оно не заполняется. Пятно слева нарисовано для начала. Близко к SAI, но не точно.</string>
-    <string name="saipen_try_brshape">Рисуйте пером: эта форма отпечатывается вдоль штриха с её начальными значениями (шаг, разброс размера и угла, рассеивание, плотность). Нажим меняет размер. Движок кистей SAI смешивает отпечатки по-своему: близко, но не точно.</string>
-    <string name="saipen_try_bristle">Рисуйте пером: эта щетина тянется вдоль штриха и поворачивается вместе с ним. Нажим меняет размер. В SAI щетина входит в инструмент-кисть и смешивается с его другими настройками: близко, но не точно.</string>
-    <string name="saipen_try_blotmap">Рисуйте пером: круглый кончик с этими пятнами внутри, поворачивается вместе со штрихом. Нажим меняет размер. В SAI пятна входят в инструмент-кисть и смешиваются с его другими настройками: близко, но не точно.</string>
-    <string name="saipen_try_scatter">Рисуйте пером: эти фигурки рассыпаются вдоль штриха с их начальными значениями (шаг, рассеивание, количество, разброс размера, угла и цвета). «Направление пера» здесь идёт по штриху, потому что наклон пера не читается. Близко к SAI, но не точно.</string>
-    <string name="saipen_sample_paper_texture">Зерно бумаги на целом листе. В SAI оно видно в краске на слое с этой текстурой: попробуйте ниже.</string>
+    <string name="saipen_try_brush_texture">Рисуйте пером: круглая кисть, проходящая через эту текстуру. Как в SAI2, текстура стоит на месте на бумаге, а штрихи поверх друг друга понемногу её заполняют. Нажим меняет размер. Близко к SAI2, но не точно.</string>
+    <string name="saipen_try_paper_texture">Рисуйте пером: краска на слое с этой текстурой бумаги, масштаб 100%. Как в SAI2, зерно видно только в краске, а не на пустой бумаге, и если закрашивать поверх, оно не заполняется. Пятно слева нарисовано для начала. Близко к SAI2, но не точно.</string>
+    <string name="saipen_try_brshape">Рисуйте пером: эта форма отпечатывается вдоль штриха с её начальными значениями (шаг, разброс размера и угла, рассеивание, плотность). Нажим меняет размер. Движок кистей SAI2 смешивает отпечатки по-своему: близко, но не точно.</string>
+    <string name="saipen_try_bristle">Рисуйте пером: эта щетина тянется вдоль штриха и поворачивается вместе с ним. Нажим меняет размер. В SAI2 щетина входит в инструмент-кисть и смешивается с его другими настройками: близко, но не точно.</string>
+    <string name="saipen_try_blotmap">Рисуйте пером: круглый кончик с этими пятнами внутри, поворачивается вместе со штрихом. Нажим меняет размер. В SAI2 пятна входят в инструмент-кисть и смешиваются с его другими настройками: близко, но не точно.</string>
+    <string name="saipen_try_scatter">Рисуйте пером: эти фигурки рассыпаются вдоль штриха с их начальными значениями (шаг, рассеивание, количество, разброс размера, угла и цвета). «Направление пера» здесь идёт по штриху, потому что наклон пера не читается. Близко к SAI2, но не точно.</string>
+    <string name="saipen_sample_paper_texture">Зерно бумаги на целом листе. В SAI2 оно видно в краске на слое с этой текстурой: попробуйте ниже.</string>
 
-    <string name="saipen_colours_intro">Это собственные файлы цветов SAI из папки настроек SAI. SAI сама записывает их, пока вы рисуете, и читает при запуске. Pen их только показывает: ничего с этой страницы не попадает в SAI, и ничего здесь их не меняет.</string>
-    <string name="saipen_colours_recent_about">Цвета, которыми вы рисовали последними, новые первыми: полоска истории в панели цвета SAI. SAI пополняет её сама (файл colhis.saichis).</string>
-    <string name="saipen_colours_swatches_about">Цвета, которые вы храните в панели палитры SAI (Swatches, папка swatch). Вы сохраняете их в SAI, и они переезжают вместе с настройками с компьютера.</string>
-    <string name="saipen_colours_swatch_empty">%1$s · пусто: SAI создала этот набор, но в нём пока не сохранено ни одного цвета.</string>
+    <string name="saipen_colours_intro">Это собственные файлы цветов SAI2 из папки настроек SAI2. SAI2 сама записывает их, пока вы рисуете, и читает при запуске. Pen их только показывает: ничего с этой страницы не попадает в SAI2, и ничего здесь их не меняет.</string>
+    <string name="saipen_colours_recent_about">Цвета, которыми вы рисовали последними, новые первыми: полоска истории в панели цвета SAI2. SAI2 пополняет её сама (файл colhis.saichis).</string>
+    <string name="saipen_colours_swatches_about">Цвета, которые вы храните в панели палитры SAI2 (Swatches, папка swatch). Вы сохраняете их в SAI2, и они переезжают вместе с настройками с компьютера.</string>
+    <string name="saipen_colours_swatch_empty">%1$s · пусто: SAI2 создала этот набор, но в нём пока не сохранено ни одного цвета.</string>
     <string name="saipen_colours_swatch_n">%1$s · цветов: %2$d</string>
-    <string name="saipen_colours_no_edit">Создавать или менять палитру здесь пока нельзя. До сих пор попадались только пустые наборы, поэтому неизвестно, как SAI записывает сохранённый цвет, а файл наугад может испортить панель палитры в SAI. Сохраните несколько цветов в панели палитры SAI, и эта страница их покажет.</string>
-    <string name="saipen_colours_swatch_guess">Как читаются цвета набора, пока догадка (полный набор ещё не попадался). Если они выглядят не так, права панель самой SAI.</string>
+    <string name="saipen_colours_no_edit">Создавать или менять палитру здесь пока нельзя. До сих пор попадались только пустые наборы, поэтому неизвестно, как SAI2 записывает сохранённый цвет, а файл наугад может испортить панель палитры в SAI2. Сохраните несколько цветов в панели палитры SAI2, и эта страница их покажет.</string>
+    <string name="saipen_colours_swatch_guess">Как читаются цвета набора, пока догадка (полный набор ещё не попадался). Если они выглядят не так, права панель самой SAI2.</string>
 
     <string name="saipen_scratch_title">Черновик</string>
-    <string name="saipen_scratch_about">Черновик SAI: маленький лист в панели Scratch Pad в SAI, чтобы пробовать цвета и кисти рядом с рисунком. То, что вы там чиркаете, хранится в этом файле, и после закрытия SAI тоже. Нажмите, чтобы увидеть, что из него можно показать.</string>
-    <string name="saipen_scratch_none">Пока нет: SAI создаёт его при первом запуске.</string>
-    <string name="saipen_scratch_empty">На нём пока ничего нет. Когда вы порисуете на черновике в SAI, это сохранится здесь.</string>
-    <string name="saipen_scratch_drawn">На нём что-то нарисовано, но показать это здесь нельзя. В отличие от ваших рисунков, у черновика нет маленькой картинки внутри, а его слой хранится в собственном формате SAI, который неизвестен. Откройте SAI, чтобы его увидеть.</string>
-    <string name="saipen_scratch_unreadable">Этот файл устроен не так, как знает Pen, поэтому показать из него ничего нельзя. Сама SAI его по-прежнему читает.</string>
+    <string name="saipen_scratch_about">Черновик SAI2: маленький лист в панели Scratch Pad в SAI2, чтобы пробовать цвета и кисти рядом с рисунком. То, что вы там чиркаете, хранится в этом файле, и после закрытия SAI2 тоже. Нажмите, чтобы увидеть, что из него можно показать.</string>
+    <string name="saipen_scratch_none">Пока нет: SAI2 создаёт его при первом запуске.</string>
+    <string name="saipen_scratch_empty">На нём пока ничего нет. Когда вы порисуете на черновике в SAI2, это сохранится здесь.</string>
+    <string name="saipen_scratch_drawn">На нём что-то нарисовано, но показать это здесь нельзя. В отличие от ваших рисунков, у черновика нет маленькой картинки внутри, а его слой хранится в собственном формате SAI2, который неизвестен. Откройте SAI2, чтобы его увидеть.</string>
+    <string name="saipen_scratch_unreadable">Этот файл устроен не так, как знает Pen, поэтому показать из него ничего нельзя. Сама SAI2 его по-прежнему читает.</string>
     <string name="saipen_scratch_layers">Слои</string>
     <string name="saipen_scratch_file">Файл</string>
     <string name="saipen_scratch_changed">Изменён</string>
@@ -38,7 +38,7 @@
 
     <!-- обзор кистей и текстур (BrowseDialog) -->
     <string name="saipen_bd_title">Кисти и текстуры</string>
-    <string name="saipen_bd_reading">Читаю папку настроек SAI…</string>
+    <string name="saipen_bd_reading">Читаю папку настроек SAI2…</string>
     <string name="saipen_bd_chip_all">Всё</string>
     <string name="saipen_bd_chip_tools">Инструменты</string>
     <string name="saipen_bd_chip_brush_textures">Текстуры кистей</string>
@@ -64,7 +64,7 @@
     <string name="saipen_bd_tool_size">размер %1$s</string>
     <string name="saipen_bd_no_recent_colours">Недавних цветов пока нет.</string>
     <string name="saipen_bd_settings_row">Наборы инструментов, параметры, копии</string>
-    <string name="saipen_bd_settings_row_sub">И каждый файл в папке настроек SAI</string>
+    <string name="saipen_bd_settings_row_sub">И каждый файл в папке настроек SAI2</string>
     <string name="saipen_bd_see_all">Все ›</string>
     <string name="saipen_bd_no_tools">Инструментов пока нет: они приходят вместе с настройками с ПК.</string>
     <plurals name="saipen_bd_tools_n">
@@ -73,35 +73,35 @@
         <item quantity="many">%d инструментов</item>
         <item quantity="other">%d инструмента</item>
     </plurals>
-    <string name="saipen_bd_tools_note">Образцы близки к тому, как рисует SAI, но не точны. Инструменты создаются и меняются в самом SAI.</string>
-    <string name="saipen_bd_nothing_hidden">Скрытых нет. Нажмите «Выбрать», чтобы отметить те, которые SAI не должен показывать.</string>
-    <string name="saipen_bd_in_sai_n">В SAI · %,d</string>
+    <string name="saipen_bd_tools_note">Образцы близки к тому, как рисует SAI2, но не точны. Инструменты создаются и меняются в самом SAI2.</string>
+    <string name="saipen_bd_nothing_hidden">Скрытых нет. Нажмите «Выбрать», чтобы отметить те, которые SAI2 не должен показывать.</string>
+    <string name="saipen_bd_in_sai_n">В SAI2 · %,d</string>
     <string name="saipen_bd_hidden_n">Скрытые · %,d</string>
     <string name="saipen_bd_select">Выбрать</string>
     <string name="saipen_bd_done">Готово</string>
     <string name="saipen_bd_none">Нет</string>
-    <string name="saipen_bd_hide">Скрыть от SAI</string>
-    <string name="saipen_bd_show">Вернуть в SAI</string>
+    <string name="saipen_bd_hide">Скрыть от SAI2</string>
+    <string name="saipen_bd_show">Вернуть в SAI2</string>
     <string name="saipen_bd_tap_to_pick">Нажмите, чтобы выбрать</string>
     <string name="saipen_bd_picked">Выбрано: %,d</string>
     <string name="saipen_bd_used_title">Ваши инструменты используют некоторые из них</string>
     <plurals name="saipen_bd_used_text">
-        <item quantity="one">%1$d инструмент использует выбранное: %2$s.\n\nСкрытые SAI не найдёт, и эти инструменты могут рисовать без них, пока вы их не вернёте.</item>
-        <item quantity="few">%1$d инструмента используют выбранное: %2$s.\n\nСкрытые SAI не найдёт, и эти инструменты могут рисовать без них, пока вы их не вернёте.</item>
-        <item quantity="many">%1$d инструментов используют выбранное: %2$s.\n\nСкрытые SAI не найдёт, и эти инструменты могут рисовать без них, пока вы их не вернёте.</item>
-        <item quantity="other">%1$d инструмента используют выбранное: %2$s.\n\nСкрытые SAI не найдёт, и эти инструменты могут рисовать без них, пока вы их не вернёте.</item>
+        <item quantity="one">%1$d инструмент использует выбранное: %2$s.\n\nСкрытые SAI2 не найдёт, и эти инструменты могут рисовать без них, пока вы их не вернёте.</item>
+        <item quantity="few">%1$d инструмента используют выбранное: %2$s.\n\nСкрытые SAI2 не найдёт, и эти инструменты могут рисовать без них, пока вы их не вернёте.</item>
+        <item quantity="many">%1$d инструментов используют выбранное: %2$s.\n\nСкрытые SAI2 не найдёт, и эти инструменты могут рисовать без них, пока вы их не вернёте.</item>
+        <item quantity="other">%1$d инструмента используют выбранное: %2$s.\n\nСкрытые SAI2 не найдёт, и эти инструменты могут рисовать без них, пока вы их не вернёте.</item>
     </plurals>
     <string name="saipen_bd_hide_anyway">Всё равно скрыть</string>
     <string name="saipen_bd_hiding">Скрываю…</string>
     <string name="saipen_bd_showing">Возвращаю…</string>
-    <string name="saipen_bd_hidden_done">Скрыто от SAI: %,d. Списки SAI изменятся при следующем запуске.</string>
-    <string name="saipen_bd_shown_done">Снова в SAI: %,d. Они появятся при следующем запуске SAI.</string>
-    <string name="saipen_bd_stayed_in">Остались в SAI, потому что скрытые с таким же именем уже есть: %1$s</string>
-    <string name="saipen_bd_stayed_hidden">Остались скрытыми, потому что в SAI теперь есть такие же по имени: %1$s</string>
+    <string name="saipen_bd_hidden_done">Скрыто от SAI2: %,d. Списки SAI2 изменятся при следующем запуске.</string>
+    <string name="saipen_bd_shown_done">Снова в SAI2: %,d. Они появятся при следующем запуске SAI2.</string>
+    <string name="saipen_bd_stayed_in">Остались в SAI2, потому что скрытые с таким же именем уже есть: %1$s</string>
+    <string name="saipen_bd_stayed_hidden">Остались скрытыми, потому что в SAI2 теперь есть такие же по имени: %1$s</string>
     <string name="saipen_bd_not_moved">Не удалось переместить: %1$s</string>
     <string name="saipen_bd_recent_colours">Недавние цвета</string>
     <string name="saipen_bd_swatches">Образцы цветов</string>
-    <string name="saipen_bd_settings_intro">Всё, что лежит в папке настроек SAI на этом устройстве: Документы/%1$s. Всё это переносится, когда вы переносите настройки с ПК.</string>
+    <string name="saipen_bd_settings_intro">Всё, что лежит в папке настроек SAI2 на этом устройстве: Документы/%1$s. Всё это переносится, когда вы переносите настройки с ПК.</string>
     <string name="saipen_bd_your_tools">Ваши инструменты</string>
     <string name="saipen_bd_none_yet_short">Пока нет</string>
     <plurals name="saipen_bd_more_sets">
@@ -126,21 +126,21 @@
         <item quantity="other">%d цвета</item>
     </plurals>
     <string name="saipen_bd_empty">пусто</string>
-    <string name="saipen_bd_how_sai">Как SAI работает и выглядит</string>
-    <string name="saipen_bd_prefs">Параметры SAI</string>
-    <string name="saipen_bd_prefs_sub">Горячие клавиши, размеры холстов и опции. SAI хранит их в зашифрованном виде (settings2.ssd), поэтому здесь их не показать</string>
-    <string name="saipen_bd_prefs_sub_changed">Горячие клавиши, размеры холстов и опции. SAI хранит их в зашифрованном виде (settings2.ssd), поэтому здесь их не показать. Изменены %1$s</string>
+    <string name="saipen_bd_how_sai">Как SAI2 работает и выглядит</string>
+    <string name="saipen_bd_prefs">Параметры SAI2</string>
+    <string name="saipen_bd_prefs_sub">Горячие клавиши, размеры холстов и опции. SAI2 хранит их в зашифрованном виде (settings2.ssd), поэтому здесь их не показать</string>
+    <string name="saipen_bd_prefs_sub_changed">Горячие клавиши, размеры холстов и опции. SAI2 хранит их в зашифрованном виде (settings2.ssd), поэтому здесь их не показать. Изменены %1$s</string>
     <string name="saipen_bd_window_colours">Цвета окна</string>
-    <string name="saipen_bd_window_colours_sub">Светлый или тёмный вид SAI. Меняется в SAI: Window > Window Color Scheme</string>
+    <string name="saipen_bd_window_colours_sub">Светлый или тёмный вид SAI2. Меняется в SAI2: Window > Window Color Scheme</string>
     <string name="saipen_bd_safety">Запасные копии</string>
-    <string name="saipen_bd_sai_backups">Копии самого SAI</string>
+    <string name="saipen_bd_sai_backups">Копии самого SAI2</string>
     <plurals name="saipen_bd_sai_backups_sub">
-        <item quantity="one">Старые копии, которые SAI держит в папках bak · %d место</item>
-        <item quantity="few">Старые копии, которые SAI держит в папках bak · %d места</item>
-        <item quantity="many">Старые копии, которые SAI держит в папках bak · %d мест</item>
-        <item quantity="other">Старые копии, которые SAI держит в папках bak · %d места</item>
+        <item quantity="one">Старые копии, которые SAI2 держит в папках bak · %d место</item>
+        <item quantity="few">Старые копии, которые SAI2 держит в папках bak · %d места</item>
+        <item quantity="many">Старые копии, которые SAI2 держит в папках bak · %d мест</item>
+        <item quantity="other">Старые копии, которые SAI2 держит в папках bak · %d места</item>
     </plurals>
-    <string name="saipen_bd_sai_backups_about">SAI оставляет здесь старую копию, когда сохраняет список.</string>
+    <string name="saipen_bd_sai_backups_about">SAI2 оставляет здесь старую копию, когда сохраняет список.</string>
     <string name="saipen_bd_before_imports">До ваших переносов</string>
     <string name="saipen_bd_before_imports_none">Пока нет: появляются, когда вы переносите настройки с ПК</string>
     <string name="saipen_bd_before_imports_sub">Хранит Pen в SAIv2 · %1$d</string>
@@ -165,7 +165,7 @@
     <string name="saipen_bd_where">%1$,d из %2$,d · листайте к следующему</string>
     <string name="saipen_bd_tool_kind">Инструмент · %1$s</string>
     <string name="saipen_bd_tool_kind_linked">Инструмент · %1$s (тот же, что %2$s)</string>
-    <string name="saipen_bd_sample_stroke">Образец штриха, от лёгкого к сильному и обратно: близко к тому, как рисует SAI, но не точно.</string>
+    <string name="saipen_bd_sample_stroke">Образец штриха, от лёгкого к сильному и обратно: близко к тому, как рисует SAI2, но не точно.</string>
     <string name="saipen_bd_fact_size">Размер</string>
     <string name="saipen_bd_fact_density">Плотность</string>
     <string name="saipen_bd_fact_hardness">Жёсткость</string>
@@ -173,12 +173,12 @@
     <string name="saipen_bd_fact_kind">Вид</string>
     <string name="saipen_bd_plain">Обычная</string>
     <string name="saipen_bd_not_brush">Не кисть (%1$s): образец нарисовать нельзя.</string>
-    <string name="saipen_bd_kind_hidden">%1$s · скрыта от SAI</string>
-    <string name="saipen_bd_sample_brush_texture">Штрих через эту текстуру: близко к SAI, но не точно.</string>
-    <string name="saipen_bd_sample_stamped">Отпечатано вдоль штриха с начальными значениями: близко к SAI, но не точно.</string>
+    <string name="saipen_bd_kind_hidden">%1$s · скрыта от SAI2</string>
+    <string name="saipen_bd_sample_brush_texture">Штрих через эту текстуру: близко к SAI2, но не точно.</string>
+    <string name="saipen_bd_sample_stamped">Отпечатано вдоль штриха с начальными значениями: близко к SAI2, но не точно.</string>
     <string name="saipen_bd_picture_itself">Сама картинка</string>
-    <string name="saipen_bd_starting_none">Нет: SAI берёт свои значения по умолчанию, когда вы её выбираете.</string>
-    <string name="saipen_bd_try_tool">Рисуйте пером: нажим работает как в настройках этого инструмента, с его размером. Близко к SAI, но не точно.</string>
+    <string name="saipen_bd_starting_none">Нет: SAI2 берёт свои значения по умолчанию, когда вы её выбираете.</string>
+    <string name="saipen_bd_try_tool">Рисуйте пером: нажим работает как в настройках этого инструмента, с его размером. Близко к SAI2, но не точно.</string>
     <string name="saipen_bd_it_uses">Использует</string>
     <string name="saipen_bd_used_by">Используется в</string>
     <string name="saipen_bd_shape_line">Линия</string>
@@ -187,8 +187,8 @@
 
     <!-- окно статистики (StatisticsDialog) -->
     <string name="saipen_st_title">Статистика</string>
-    <string name="saipen_st_intro">Считается, пока SAI на экране, с записью или без.</string>
-    <string name="saipen_st_intro_drawing">Только этот рисунок: считается, пока SAI его показывал, начиная с Pen 0.5.0.</string>
+    <string name="saipen_st_intro">Считается, пока SAI2 на экране, с записью или без.</string>
+    <string name="saipen_st_intro_drawing">Только этот рисунок: считается, пока SAI2 его показывал, начиная с Pen 0.5.0.</string>
     <string name="saipen_st_week">Неделя</string>
     <string name="saipen_st_month">Месяц</string>
     <string name="saipen_st_year">Год</string>
@@ -225,7 +225,7 @@
         <item quantity="other">%d дня назад</item>
     </plurals>
     <string name="saipen_st_earlier_suffix"> · %1$s до того, как начали считаться дни</string>
-    <string name="saipen_st_nothing">Пока ничего не посчитано. Рисуйте в SAI, и это появится здесь.</string>
+    <string name="saipen_st_nothing">Пока ничего не посчитано. Рисуйте в SAI2, и это появится здесь.</string>
     <string name="saipen_st_earlier">Раньше: %1$s, до того, как начали считаться дни.</string>
     <string name="saipen_st_all_footer">За всё время: %1$s · %2$s · с %3$s%4$s</string>
     <plurals name="saipen_st_strokes">

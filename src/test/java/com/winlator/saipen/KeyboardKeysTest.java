@@ -62,7 +62,7 @@ public class KeyboardKeysTest {
     /** Tab, Enter, Escape, Backspace and Delete keep X's own keysym; letters and symbols tell their character. */
     @Test
     public void controlCharactersAreNotKeysyms() {
-        assertEquals("Tab: was lost in SAI before", 0, KeyboardKeys.typedChar('\t'));
+        assertEquals("Tab: was lost in SAI2 before", 0, KeyboardKeys.typedChar('\t'));
         assertEquals("Enter", 0, KeyboardKeys.typedChar('\n'));
         assertEquals("Enter as CR", 0, KeyboardKeys.typedChar('\r'));
         assertEquals("Escape", 0, KeyboardKeys.typedChar(0x1b));

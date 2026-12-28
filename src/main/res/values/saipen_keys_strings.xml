@@ -9,9 +9,9 @@
     <string name="saipen_pen_tab">Pen</string>
     <string name="saipen_pen_tab_note">Changes are used at once: try them on the pad below, or tap Done and draw on the canvas.</string>
     <string name="saipen_pen_float">Float over the canvas</string>
-    <string name="saipen_cpu_meter">Show how busy SAI\'s cores are and how much memory it takes (drag it anywhere)</string>
-    <string name="saipen_cpu_meter_note">The bar\'s mark is the limit, %1$d%% of the %2$d%% SAI can use. When SAI stays at it for %3$d seconds, Pen lets it onto the device\'s other cores, if it can, and says so. If it can\'t, or SAI stays full even then, save your drawing and close SAI yourself: it may stop answering soon. The keys\' gesture hides and shows the meter with them.</string>
-    <string name="saipen_keys_switch">Show them all when SAI starts</string>
+    <string name="saipen_cpu_meter">Show how busy SAI2\'s cores are and how much memory it takes (drag it anywhere)</string>
+    <string name="saipen_cpu_meter_note">The bar\'s mark is the limit, %1$d%% of the %2$d%% SAI2 can use. When SAI2 stays at it for %3$d seconds, Pen lets it onto the device\'s other cores, if it can, and says so. If it can\'t, or SAI2 stays full even then, save your drawing and close SAI2 yourself: it may stop answering soon. The keys\' gesture hides and shows the meter with them.</string>
+    <string name="saipen_keys_switch">Show them all when SAI2 starts</string>
     <!-- the gestures set to the keys (Gestures), named: "Three fingers held still" -->
     <string name="saipen_keys_by_gesture">%s: shows or hides them all.</string>
     <!-- two or more gestures: "Two-finger tap, Three-finger tap or Three fingers held still" -->
@@ -20,9 +20,9 @@
     <string name="saipen_keys_keyboard">⌨</string>
     <string name="saipen_keys_keyboard_long">⌨ Pen\'s keyboard</string>
     <string name="saipen_keys_add_keyboard">+ ⌨ Pen\'s keyboard (shows or hides it)</string>
-    <string name="saipen_keys_bring_back">⤢ SAI</string>
-    <string name="saipen_keys_bring_back_long">⤢ Bring SAI back</string>
-    <string name="saipen_keys_add_bring_back">+ ⤢ Bring SAI back to the whole screen</string>
+    <string name="saipen_keys_bring_back">⤢ SAI2</string>
+    <string name="saipen_keys_bring_back_long">⤢ Bring SAI2 back</string>
+    <string name="saipen_keys_add_bring_back">+ ⤢ Bring SAI2 back to the whole screen</string>
     <string name="saipen_keys_settings_over_sai">The on-screen keys\' settings</string>
     <string name="saipen_keys_none">No buttons.</string>
     <string name="saipen_keys_add">+ Add a button</string>
@@ -35,14 +35,14 @@
     <string name="saipen_keys_remove">Remove</string>
     <string name="saipen_keys_add_title">A new button</string>
     <string name="saipen_keys_add_ok">Add</string>
-    <string name="saipen_keys_opacity_note">Opacity (the keys and the red Exit SAI):</string>
+    <string name="saipen_keys_opacity_note">Opacity (the keys and the red Exit SAI2):</string>
     <string name="saipen_keys_exit_dark">Darker:</string>
     <string name="saipen_keys_exit_same_opacity">Same opacity as the keys</string>
     <string name="saipen_keys_color_note">Colour:</string>
     <!-- the dot's label when Ctrl is not among the keys -->
     <string name="saipen_keys_dot">Keys</string>
     <!-- a long press on the dot hides it -->
-    <string name="saipen_keys_hidden">The keys are hidden until SAI starts again.</string>
+    <string name="saipen_keys_hidden">The keys are hidden until SAI2 starts again.</string>
     <!-- "The keys are hidden. To bring them back: Three fingers held still." -->
     <string name="saipen_keys_hidden_by">The keys are hidden. To bring them back: %s.</string>
     <string name="saipen_keys_buttons_note">Buttons, up to %d:</string>
@@ -51,14 +51,14 @@
     <string name="saipen_keys_kind_once_long">A tap presses it once, holding it repeats (like Ctrl+Z)</string>
     <string name="saipen_keys_kind_held_long">A tap keeps it down until the next tap (like Ctrl for a perspective ruler)</string>
     <!-- the Exit SAI button (Shortcut.EXIT_SAI, ExitTaps) -->
-    <string name="saipen_keys_exit">Exit SAI</string>
+    <string name="saipen_keys_exit">Exit SAI2</string>
     <string name="saipen_keys_exit_ask">Exit?</string>
-    <string name="saipen_keys_add_exit">+ Exit SAI (two taps)</string>
+    <string name="saipen_keys_add_exit">+ Exit SAI2 (two taps)</string>
     <string name="saipen_keys_groups_title">Separate groups of buttons</string>
     <string name="saipen_keys_group_name">Group %1$d</string>
     <string name="saipen_keys_group_delete">Delete group</string>
-    <string name="saipen_keys_eye_show">Hidden over SAI: tap to show</string>
-    <string name="saipen_keys_eye_hide">Shown over SAI: tap to hide</string>
+    <string name="saipen_keys_eye_show">Hidden over SAI2: tap to show</string>
+    <string name="saipen_keys_eye_hide">Shown over SAI2: tap to hide</string>
     <string name="saipen_keys_group_new">+ New group</string>
     <string name="saipen_keys_group_empty">No buttons yet: add some below</string>
     <string name="saipen_keys_group_add">+ Button…</string>
@@ -71,20 +71,20 @@
     <string name="saipen_keys_kbd_own">⌨ Keyboard button</string>
     <string name="saipen_keys_main_eye">The dot and its buttons</string>
     <string name="saipen_keys_set_own">⚙ Settings button</string>
-    <string name="saipen_keys_exit_own">Red Exit SAI button</string>
+    <string name="saipen_keys_exit_own">Red Exit SAI2 button</string>
     <string name="saipen_keys_exit_small">Small</string>
     <string name="saipen_keys_exit_medium">Medium</string>
     <string name="saipen_keys_exit_large">Large</string>
     <string name="saipen_keys_no_key">none, only Ctrl / Alt / Shift</string>
     <string name="saipen_keys_key_label">Key (tap to choose, Tab is here too):</string>
-    <string name="saipen_keys_add_tab">+ Tab (shows or hides all of SAI\'s panels)</string>
+    <string name="saipen_keys_add_tab">+ Tab (shows or hides all of SAI2\'s panels)</string>
     <!-- SaiLocator.exeBits: a 32-bit sai2.exe -->
-    <string name="saipen_32bit">Pen needs the 64bit SAI. Download it from SYSTEMAX (its file name ends in 64bit-en.zip), unzip it, then tap Change SAI…</string>
-    <string name="saipen_32bit_title">This SAI is 32-bit and won\'t work</string>
+    <string name="saipen_32bit">Pen needs the 64bit SAI2. Download it from SYSTEMAX (its file name ends in 64bit-en.zip), unzip it, then tap Change SAI2…</string>
+    <string name="saipen_32bit_title">This SAI2 is 32-bit and won\'t work</string>
     <string name="saipen_32bit_short">(32-bit, won\'t work)</string>
     <!-- Change SAI: ask before searching -->
-    <string name="saipen_change_title">Change SAI</string>
-    <string name="saipen_change_text">Pen can look through the device, four folders deep, and list every SAI it finds. Or choose a folder yourself: SAI\'s own folder, or a folder with several SAIs inside.</string>
+    <string name="saipen_change_title">Change SAI2</string>
+    <string name="saipen_change_text">Pen can look through the device, four folders deep, and list every SAI2 it finds. Or choose a folder yourself: SAI2\'s own folder, or a folder with several copies of SAI2 inside.</string>
     <string name="saipen_change_search">Search the device</string>
     <string name="saipen_change_folder">Choose a folder</string>
     <!-- NewerSai: a newer SAI next to the one in use -->
@@ -112,36 +112,36 @@
     <!-- DeviceReadiness -->
     <string name="saipen_ready_title_ok">Ready to draw</string>
     <string name="saipen_ready_title_better">Good to draw</string>
-    <string name="saipen_ready_title_lag">SAI may lag</string>
+    <string name="saipen_ready_title_lag">SAI2 may lag</string>
     <!-- SaiVersion: is this SAI one that works here -->
-    <string name="saipen_ready_title_version">This SAI is too old</string>
-    <string name="saipen_ready_version_name">SAI version</string>
+    <string name="saipen_ready_title_version">This SAI2 is too old</string>
+    <string name="saipen_ready_version_name">SAI2 version</string>
     <string name="saipen_ready_version_ok">%1$s, tested</string>
     <string name="saipen_ready_version_old">%1$s, too old</string>
     <string name="saipen_ready_version_new">%1$s, not tested yet</string>
-    <string name="saipen_ready_version_old_help">Pen is for SAI from 2026 or newer. You can start this one, but it will most likely not work properly: the pen draws without pressure.</string>
-    <string name="saipen_ready_version_new_help">Nobody has tried this SAI with Pen yet. It will probably work.</string>
+    <string name="saipen_ready_version_old_help">Pen is for SAI2 from 2026 or newer. You can start this one, but it will most likely not work properly: the pen draws without pressure.</string>
+    <string name="saipen_ready_version_new_help">Nobody has tried this SAI2 with Pen yet. It will probably work.</string>
     <string name="saipen_ready_version_open">See which versions work ›</string>
     <string name="saipen_version_works">Versions that work</string>
-    <string name="saipen_version_get">Download SAI</string>
+    <string name="saipen_version_get">Download SAI2</string>
     <string name="saipen_version_old_short">(too old)</string>
-    <string name="saipen_version_info_ok">Your SAI is from %1$s. Pen was tested with it and it works.</string>
-    <string name="saipen_version_info_new">Your SAI is from %1$s. Pen has not been tested with it yet. The ones from 2026 that were tried all work, so this one probably does too.</string>
-    <string name="saipen_version_info_old">Your SAI is from %1$s. That is too old for Pen. It may start, but it will most likely not work properly: the pen draws without pressure.</string>
-    <string name="saipen_version_info_unknown">Pen could not read which SAI this is. SAI\'s title bar shows it.</string>
-    <string name="saipen_version_info">Pen is for the 64bit SAI Ver.2 from 2026 or newer. You can download it from SYSTEMAX, the makers of SAI. Unzip it, then tap Change SAI2…</string>
+    <string name="saipen_version_info_ok">Your SAI2 is from %1$s. Pen was tested with it and it works.</string>
+    <string name="saipen_version_info_new">Your SAI2 is from %1$s. Pen has not been tested with it yet. The ones from 2026 that were tried all work, so this one probably does too.</string>
+    <string name="saipen_version_info_old">Your SAI2 is from %1$s. That is too old for Pen. It may start, but it will most likely not work properly: the pen draws without pressure.</string>
+    <string name="saipen_version_info_unknown">Pen could not read which SAI2 this is. SAI2\'s title bar shows it.</string>
+    <string name="saipen_version_info">Pen is for the 64bit SAI Ver.2 from 2026 or newer. You can download it from SYSTEMAX, the makers of SAI2. Unzip it, then tap Change SAI2…</string>
     <!-- the README's table of SAI versions, in this language -->
-    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/blob/main/README.md#sai-versions</string>
-    <string name="saipen_ready_title_wintab">Check SAI\'s pen setting</string>
-    <string name="saipen_ready_wintab_name">Pen setting in SAI</string>
+    <string name="saipen_versions_url" formatted="false">https://github.com/ametrien/Paint-Tool-SAI2-pen-pressure-Android/blob/main/README.md#sai-versions</string>
+    <string name="saipen_ready_title_wintab">Check SAI2\'s pen setting</string>
+    <string name="saipen_ready_wintab_name">Pen setting in SAI2</string>
     <string name="saipen_ready_wintab_ok">WinTab, as it should be</string>
     <string name="saipen_ready_wintab_off">Not WinTab</string>
-    <string name="saipen_ready_wintab_unknown">Known after SAI\'s next start</string>
-    <string name="saipen_ready_wintab_help">SAI did not use WinTab the last time it ran. Zoom, the pen or its pressure may not work. Tap to see how to fix it.</string>
-    <string name="saipen_wintab_last_ok">The last time SAI ran (%1$s) it used WinTab. All good.</string>
-    <string name="saipen_wintab_last_off">The last time SAI ran (%1$s) it did not use WinTab.</string>
-    <string name="saipen_wintab_last_unknown">Pen does not know yet whether SAI uses WinTab. It sees that while SAI is running.</string>
-    <string name="saipen_wintab_info">This is important: Pen is built for Use WinTab API. It is how Pen passes your pen and its pressure on to SAI. With another choice many things can go wrong, for example two-finger zoom, the pen or its pressure.\n\nHow to set it:\n1. In SAI open Other > Options > Pen Tablet.\n2. Choose Use WinTab API, the first one, not the one with Ver.1 Compatible Method. Pen cannot tell these two apart.\n3. Tap OK and restart SAI.\n\nCareful with settings from a PC: they may change this too. Check it again after you bring them in.\n\nWhat you see here is from the last time SAI was open. After a change, start SAI once and let it run for half a minute. Then this is up to date.</string>
+    <string name="saipen_ready_wintab_unknown">Known after SAI2\'s next start</string>
+    <string name="saipen_ready_wintab_help">SAI2 did not use WinTab the last time it ran. Zoom, the pen or its pressure may not work. Tap to see how to fix it.</string>
+    <string name="saipen_wintab_last_ok">The last time SAI2 ran (%1$s) it used WinTab. All good.</string>
+    <string name="saipen_wintab_last_off">The last time SAI2 ran (%1$s) it did not use WinTab.</string>
+    <string name="saipen_wintab_last_unknown">Pen does not know yet whether SAI2 uses WinTab. It sees that while SAI2 is running.</string>
+    <string name="saipen_wintab_info">This is important: Pen is built for Use WinTab API. It is how Pen passes your pen and its pressure on to SAI2. With another choice many things can go wrong, for example two-finger zoom, the pen or its pressure.\n\nHow to set it:\n1. In SAI2 open Other > Options > Pen Tablet.\n2. Choose Use WinTab API, the first one, not the one with Ver.1 Compatible Method. Pen cannot tell these two apart.\n3. Tap OK and restart SAI2.\n\nCareful with settings from a PC: they may change this too. Check it again after you bring them in.\n\nWhat you see here is from the last time SAI2 was open. After a change, start SAI2 once and let it run for half a minute. Then this is up to date.</string>
     <string name="saipen_ready_sub_ok">Everything looks good</string>
     <plurals name="saipen_ready_sub_better">
         <item quantity="one">%d thing could be better</item>
@@ -170,32 +170,32 @@
     <string name="saipen_ready_sharp_ms">%1$d, %2$d ms</string>
     <string name="saipen_ready_past_value">%1$d ms from pen to screen</string>
     <string name="saipen_ready_past_none">After a few drawing sessions</string>
-    <string name="saipen_ready_memory_help">Close other apps so SAI has more room.</string>
+    <string name="saipen_ready_memory_help">Close other apps so SAI2 has more room.</string>
     <string name="saipen_ready_battery_help">Android slows the processor down. Turn battery saver off while you draw.</string>
     <string name="saipen_ready_battery_open">Open battery settings ›</string>
     <string name="saipen_ready_heat_help">Let the device cool down, or take it out of its case.</string>
     <string name="saipen_ready_storage_help">Saving and the timelapse may fail. Free up some space.</string>
     <string name="saipen_ready_sharp_help">On this device %1$d drew faster: %2$d ms against %3$d ms. It is under Screen, Screen sharpness.</string>
     <string name="saipen_ready_past_help">These may help: Speed (screen drawing, fast processor cores) and Screen (sharpness).</string>
-    <string name="saipen_power_saver_on">Battery saver came on: SAI may draw slower. You can turn it off in the quick settings.</string>
-    <string name="saipen_power_hot">The device is hot: SAI may draw slower. A break or taking off the case helps.</string>
+    <string name="saipen_power_saver_on">Battery saver came on: SAI2 may draw slower. You can turn it off in the quick settings.</string>
+    <string name="saipen_power_hot">The device is hot: SAI2 may draw slower. A break or taking off the case helps.</string>
     <string name="saipen_ready_background_name">In the background</string>
     <string name="saipen_ready_background_ok">Unrestricted</string>
     <string name="saipen_ready_background_restricted">Restricted</string>
-    <string name="saipen_ready_background_help">Android may close SAI when you switch apps, and what you hadn\'t saved is lost. In Pen\'s settings choose Battery: Unrestricted.</string>
+    <string name="saipen_ready_background_help">Android may close SAI2 when you switch apps, and what you hadn\'t saved is lost. In Pen\'s settings choose Battery: Unrestricted.</string>
     <string name="saipen_ready_background_open">Open Pen\'s settings ›</string>
-    <string name="saipen_keys_switch_info">Everything in this part floats over SAI: the dot and its buttons, the ⌨, the ⚙, the red Exit SAI and the groups.\n\nOn: they are there when SAI starts. Off: they stay hidden until a gesture shows them.\n\nThe eyes below hide one thing each, at once.\n\nWhich gesture shows or hides them is set under Gestures: hold four fingers still over SAI, or Gestures on Pen\'s screen.</string>
-    <string name="saipen_keys_main_info">A dot over SAI: tap it for your buttons, ⋮ drags them, × closes them. A long press on the dot hides it.\n\nThe eye hides the dot and its buttons and keeps the buttons below. The ⌨, the ⚙, the red Exit SAI and the groups still show.</string>
+    <string name="saipen_keys_switch_info">Everything in this part floats over SAI2: the dot and its buttons, the ⌨, the ⚙, the red Exit SAI2 and the groups.\n\nOn: they are there when SAI2 starts. Off: they stay hidden until a gesture shows them.\n\nThe eyes below hide one thing each, at once.\n\nWhich gesture shows or hides them is set under Gestures: hold four fingers still over SAI2, or Gestures on Pen\'s screen.</string>
+    <string name="saipen_keys_main_info">A dot over SAI2: tap it for your buttons, ⋮ drags them, × closes them. A long press on the dot hides it.\n\nThe eye hides the dot and its buttons and keeps the buttons below. The ⌨, the ⚙, the red Exit SAI2 and the groups still show.</string>
     <string name="saipen_keys_kbd_info">Pen\'s keyboard as a button of its own: one tap shows or hides the keyboard, a drag moves the button. Its width is just below.</string>
-    <string name="saipen_keys_set_info">These settings as a button of their own: one tap opens them over SAI, a drag moves the button.\n\nFour fingers held still over SAI opens them too, and under Gestures you can give another gesture this job.</string>
-    <string name="saipen_keys_exit_info">Exit SAI as a red button of its own, top right at first. Two taps close SAI; a drag moves the button.</string>
-    <string name="saipen_keys_groups_info">Each group floats over SAI on its own, dragged by its ⋮: one button, a pair such as Ctrl+Z and Ctrl+Y, or more (up to 6). They show and hide with the keys. The eye hides a group for now and keeps its buttons and its place. ⇅ Column puts its buttons one under another, a strip for the screen\'s edge.</string>
+    <string name="saipen_keys_set_info">These settings as a button of their own: one tap opens them over SAI2, a drag moves the button.\n\nFour fingers held still over SAI2 opens them too, and under Gestures you can give another gesture this job.</string>
+    <string name="saipen_keys_exit_info">Exit SAI2 as a red button of its own, top right at first. Two taps close SAI2; a drag moves the button.</string>
+    <string name="saipen_keys_groups_info">Each group floats over SAI2 on its own, dragged by its ⋮: one button, a pair such as Ctrl+Z and Ctrl+Y, or more (up to 6). They show and hide with the keys. The eye hides a group for now and keeps its buttons and its place. ⇅ Column puts its buttons one under another, a strip for the screen\'s edge.</string>
     <string name="saipen_keys_info">More about it</string>
     <string name="saipen_pad_input">The tablet\'s keyboard, for any language; hold for the keyboard list</string>
     <!-- what the on-screen keys show (KeyLabels): "On the buttons: (•) Ctrl+Z ( ) Undo ( ) Both" -->
     <string name="saipen_keys_labels_note">On the buttons:</string>
     <string name="saipen_keys_labels_both">Both</string>
-    <string name="saipen_keys_labels_info">What the buttons over SAI show: their keys (Ctrl+Z), their name (Undo), or the name with the keys under it. Aa on the open buttons over SAI switches to the next one.\n\nThe list has every shortcut on your buttons and groups. ✎ names what it is for (a tap on a button above does too); the name goes on every button with those keys, in every group, new ones too. Grey: SAI\'s own name. Leave a name empty and it goes back to SAI\'s name, or to the keys. The ⌨ always stays ⌨.</string>
+    <string name="saipen_keys_labels_info">What the buttons over SAI2 show: their keys (Ctrl+Z), their name (Undo), or the name with the keys under it. Aa on the open buttons over SAI2 switches to the next one.\n\nThe list has every shortcut on your buttons and groups. ✎ names what it is for (a tap on a button above does too); the name goes on every button with those keys, in every group, new ones too. Grey: SAI2\'s own name. Leave a name empty and it goes back to SAI2\'s name, or to the keys. The ⌨ always stays ⌨.</string>
     <string name="saipen_keys_rename">✎</string>
     <string name="saipen_keys_rename_long">Rename</string>
     <!-- the name dialog's title: "Name for Ctrl+Z" -->
@@ -229,8 +229,8 @@
     <string name="saipen_keys_group_to_row">⇄ Row</string>
     <!-- the Windows tab over SAI (WindowsTab) -->
     <string name="saipen_windows_tab">Windows</string>
-    <string name="saipen_windows_intro">When a SAI window went where you can\'t reach it, or SAI doesn\'t react to taps:</string>
-    <string name="saipen_windows_gather">Gather SAI\'s windows</string>
-    <string name="saipen_windows_gather_note">Every SAI window back on the screen, none bigger than it. A question SAI is waiting for comes to the front.</string>
-    <string name="saipen_windows_back_note">SAI\'s window to the whole screen, in front.</string>
+    <string name="saipen_windows_intro">When a SAI2 window went where you can\'t reach it, or SAI2 doesn\'t react to taps:</string>
+    <string name="saipen_windows_gather">Gather SAI2\'s windows</string>
+    <string name="saipen_windows_gather_note">Every SAI2 window back on the screen, none bigger than it. A question SAI2 is waiting for comes to the front.</string>
+    <string name="saipen_windows_back_note">SAI2\'s window to the whole screen, in front.</string>
 </resources>
