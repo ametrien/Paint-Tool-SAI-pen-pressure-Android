@@ -22,6 +22,33 @@ public class WinTabCheckTest {
         assertNull(c.look(60_000, true, null));
     }
 
+    /** What our DLL wrote on a Tab S6 Lite with SAI Alpha.2026.12.28, each choice of the option after a restart. */
+    @Test public void ver1CompatibleMethodIsToldApart() {
+        String ver1 = OPEN + "ctxopts=4\n", winTab = OPEN + "ctxopts=5\n";
+        assertEquals(State.VER1, new WinTabCheck().look(2000, true, ver1));
+        assertEquals(State.OPEN, new WinTabCheck().look(2000, true, winTab));
+        assertEquals("a DLL that does not say it", State.OPEN, new WinTabCheck().look(2000, true, OPEN));
+        assertEquals("half a line", State.OPEN, new WinTabCheck().look(2000, true, OPEN + "ctxopts="));
+        assertNull("not open yet", new WinTabCheck().look(2000, true, CLOSED + "ctxopts=4\n"));
+        WinTabCheck c = new WinTabCheck();
+        assertEquals(State.NOT_OPEN, c.look(WinTabCheck.WAIT_MS, true, null));
+        assertEquals("opened late", State.VER1, c.look(2000, true, ver1));
+        assertNull("said once", c.look(2000, true, ver1));
+        String kept = WinTabCheck.stored(State.VER1, "2026-12-28 11:36");
+        assertEquals(State.VER1, WinTabCheck.seen(kept));
+        assertEquals("yes, but with Ver.1 Compatible Method (seen 2026-12-28 11:36)", WinTabCheck.words(kept));
+    }
+
+    @Test public void saisOptionsMakeItUnknownUntilTheNextStart() {
+        for (State s : State.values()) {
+            assertEquals(s, WinTabCheck.kept(s, false));
+            assertEquals(State.UNKNOWN, WinTabCheck.kept(s, true));
+        }
+        String kept = WinTabCheck.stored(State.UNKNOWN, "2026-12-28 11:36");
+        assertEquals(State.UNKNOWN, WinTabCheck.seen(kept));
+        assertEquals("not known: SAI's Options have been open since it was seen (2026-12-28 11:36)", WinTabCheck.words(kept));
+    }
+
     @Test public void noOnlyAfterTheWait() {
         for (String status : new String[] {null, CLOSED}) {
             WinTabCheck c = new WinTabCheck();

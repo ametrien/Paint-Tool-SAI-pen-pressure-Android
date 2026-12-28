@@ -104,6 +104,7 @@ public final class StartupCover {
                 String title = window.getName();
                 startup.onWindowMapped(title, SystemClock.uptimeMillis());
                 if (!title.isEmpty()) Log.i(TAG, "window mapped: " + title);
+                WinTabCheck.windowShown(activity, title);
             }
 
             @Override

@@ -206,7 +206,7 @@ new Winlator, look at "THE TRAP" in that file first.
 
 | File (inside Wine) | Written by | Says |
 |---|---|---|
-| `C:\wt_status.txt` | the DLL, every second | its build, `open=1` once SAI opened the tablet, `recv=` samples received |
+| `C:\wt_status.txt` | the DLL, every second | its build, `open=1` once SAI opened the tablet, `recv=` samples received, `ctxopts=` how SAI asked for the tablet (4: its Ver.1 Compatible Method) |
 | `C:\saipen_status.txt` | the app, every second | `sent=` samples sent, `failed=` and the last send error |
 | `C:\saipen_stuck.txt` | `winhandler.exe`, once a SAI does not answer, and again when "Close SAI" is chosen | in whose code its busiest thread was: SAI's (only its name, `sai2.exe`), or a place in Wine or in Pen's own DLLs, and which of those called |
 

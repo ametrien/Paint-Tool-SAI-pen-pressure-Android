@@ -85,6 +85,14 @@ public class DeviceReadinessTest {
     }
 
     @Test
+    public void ver1CompatibleMethodIsRedToo() {
+        DeviceReadiness.Input in = fine();
+        in.winTab = WinTabCheck.State.VER1;
+        assertEquals(Level.LAG, level(in, Kind.WINTAB));
+        assertEquals(true, DeviceReadiness.winTabOff(DeviceReadiness.checks(in)));
+    }
+
+    @Test
     public void winTabNotKnownYetIsNoWarning() {
         DeviceReadiness.Input in = fine();
         in.winTab = WinTabCheck.State.UNKNOWN;

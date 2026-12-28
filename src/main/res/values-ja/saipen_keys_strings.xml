@@ -132,8 +132,11 @@
     <string name="saipen_ready_wintab_help">前回、SAI2 は WinTab を使っていませんでした。ズーム、ペン、筆圧が動かないことがあります。タップすると直し方が見られます。</string>
     <string name="saipen_wintab_last_ok">前回（%1$s）、SAI2 は WinTab を使っていました。問題ありません。</string>
     <string name="saipen_wintab_last_off">前回（%1$s）、SAI2 は WinTab を使っていませんでした。</string>
+    <string name="saipen_wintab_last_ver1">前回（%1$s）、SAI2 は WinTab の Ver.1 Compatible Method を使っていました。この設定では、ペンの1回のタップが何回ものクリックになり、SAI2 を閉じるのも難しいことがあります。ペンで変更しにくいときは、指でタップしてください。</string>
+    <string name="saipen_ready_wintab_ver1">Ver.1 Compatible Method</string>
+    <string name="saipen_ready_wintab_ver1_help">SAI2 は WinTab の Ver.1 Compatible Method になっています。ペンの1回のタップが何回ものクリックになることがあります。タップすると直し方が見られます。</string>
     <string name="saipen_wintab_last_unknown">SAI2 が WinTab を使っているかどうかは、まだわかりません。SAI2 の動作中に確認します。</string>
-    <string name="saipen_wintab_info">大切な設定です：Pen は Use WinTab API を使う前提で作られています。Pen はこの方法で、ペンの動きと筆圧を SAI2 に渡します。ほかの設定では、2本指のズーム、ペン、筆圧など、いろいろな問題が起きることがあります。\n\n設定のしかた：\n1. SAI2 で Other > Options > Pen Tablet を開きます。\n2. いちばん上の Use WinTab API を選びます。Ver.1 Compatible Method と書かれた方ではありません。Pen はこの2つを見分けられません。\n3. OK をタップして SAI2 を再起動します。\n\nPC の設定を持ってくるときは注意してください。この設定も変わることがあります。そのあとでもう一度確認してください。\n\nここに出ているのは、前回 SAI2 を開いたときの状態です。変更したら SAI2 を起動して30秒ほど動かしてください。表示が新しくなります。</string>
+    <string name="saipen_wintab_info">大切な設定です：Pen は Use WinTab API を使う前提で作られています。Pen はこの方法で、ペンの動きと筆圧を SAI2 に渡します。ほかの設定では、2本指のズーム、ペン、筆圧など、いろいろな問題が起きることがあります。\n\n設定のしかた：\n1. SAI2 で Other > Options > Pen Tablet を開きます。\n2. いちばん上の Use WinTab API を選びます。Ver.1 Compatible Method と書かれた方ではありません。\n3. OK をタップして SAI2 を再起動します。\n\nPC の設定を持ってくるときは注意してください。この設定も変わることがあります。そのあとでもう一度確認してください。\n\nここに出ているのは、前回 SAI2 を開いたときの状態です。変更したら SAI2 を起動して30秒ほど動かしてください。表示が新しくなります。</string>
     <string name="saipen_ready_sub_ok">すべて問題ありません</string>
     <plurals name="saipen_ready_sub_better">
         <item quantity="other">改善できる点が %d つ</item>

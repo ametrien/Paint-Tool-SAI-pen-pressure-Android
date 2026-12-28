@@ -616,9 +616,11 @@ public class SaiLauncherActivity extends AppCompatActivity {
                 break;
             case WINTAB:
                 name = getString(R.string.saipen_ready_wintab_name);
+                    : in.winTab == WinTabCheck.State.VER1 ? R.string.saipen_ready_wintab_ver1
                 value = getString(c.level == DeviceReadiness.Level.OK ? R.string.saipen_ready_wintab_ok
                     : c.level == DeviceReadiness.Level.LAG ? R.string.saipen_ready_wintab_off : R.string.saipen_ready_wintab_unknown);
-                help = getString(R.string.saipen_ready_wintab_help);
+                help = getString(in.winTab == WinTabCheck.State.VER1 ? R.string.saipen_ready_wintab_ver1_help
+                    : R.string.saipen_ready_wintab_help);
                 break;
             case MEMORY:
                 name = getString(R.string.saipen_ready_memory_name);
@@ -784,6 +786,7 @@ public class SaiLauncherActivity extends AppCompatActivity {
     private static final int REPORT_CPU_LINES = 30;
 
     private String bugReportText() {
+            case VER1: last = getString(R.string.saipen_wintab_last_ver1, when); break;
         String versionName = "?";
         try {
             versionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;

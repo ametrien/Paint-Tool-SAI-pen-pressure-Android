@@ -99,7 +99,7 @@ public final class DeviceReadiness {
         List<Check> out = new ArrayList<>();
         out.add(new Check(Kind.VERSION, version(in.saiDay)));
         out.add(new Check(Kind.WINTAB, in.winTab == WinTabCheck.State.OPEN ? Level.OK
-            : in.winTab == WinTabCheck.State.NOT_OPEN ? Level.LAG : Level.UNKNOWN));
+            : in.winTab == WinTabCheck.State.UNKNOWN ? Level.UNKNOWN : Level.LAG));
         Level memory = in.availMb < 0 && !in.lowMemory ? Level.UNKNOWN
             : in.lowMemory || in.availMb < VERY_LOW_MEMORY_MB ? Level.LAG
             : in.availMb < LOW_MEMORY_MB ? Level.BETTER : Level.OK;
@@ -176,7 +176,7 @@ public final class DeviceReadiness {
         return false;
     }
 
-    /** SAI does not use WinTab: that is no lag, so the card says something else. */
+    /** SAI does not use WinTab, or with Ver.1 Compatible Method: that is no lag, so the card says something else. */
     public static boolean winTabOff(List<Check> checks) {
         for (Check c : checks) if (c.kind == Kind.WINTAB) return c.level == Level.LAG;
         return false;

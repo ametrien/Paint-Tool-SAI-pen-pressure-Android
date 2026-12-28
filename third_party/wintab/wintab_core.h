@@ -342,6 +342,26 @@ static int wtc_format_screens(char *out, size_t cap, int newscreen, int mismatch
     return n;
 }
 
+/* How SAI asked for the tablet, one more status line: lcOptions of the context
+ * it gave WTOpen. That tells two of its "Pen Tablet Control API" choices apart
+ * (seen in this DLL's log, SAI Alpha.2026.12.28 in Pen on a Tab S6 Lite,
+ * 2026-12-28):
+ *
+ *   ctxopts=5   Use WinTab API. CXO_SYSTEM (1) and CXO_MESSAGES (4).
+ *               Use Windows API gives the same in Wine: SAI falls back to
+ *               WinTab there, and its Options show that one in bold.
+ *   ctxopts=4   Use WinTab API with Ver.1 Compatible Method: no CXO_SYSTEM.
+ *               One tap of the pen can count as several clicks then.
+ *
+ * Same contract: 0 and an empty string when the buffer is too small. */
+static int wtc_format_ctxopts(char *out, size_t cap, unsigned options) {
+    int n;
+    if (!out || cap == 0) return 0;
+    n = snprintf(out, cap, "ctxopts=%u\n", options);
+    if (n < 0 || (size_t)n >= cap) { out[0] = '\0'; return 0; }
+    return n;
+}
+
 /* ---------------------------------------------------------------------------
  * WHICH PROGRAM LOADED US? (SAI going inactive, 2026-11-11)
  * ---------------------------------------------------------------------------
