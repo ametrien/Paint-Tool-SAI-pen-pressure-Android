@@ -88,13 +88,14 @@ small or too big, change **SAI2's UI size** on Pen's screen. More in
 
 ## What it can do
 
-- **Draw:** pen pressure with a curve you can adjust, [palm rejection](GUIDE.md#palm-rejection), and
-  [gestures](GUIDE.md#gestures-and-keyboard) you can change.
-- **Work without a keyboard:** [on-screen keys](GUIDE.md#on-screen-keys-ctrl-ctrlz-ctrlt) for Ctrl+Z, Ctrl+T or
-  any shortcut, and a full keyboard over SAI.
-- **Use your own things:** [brushes, textures and settings](GUIDE.md#your-brushes-textures-and-presets) from your
-  PC, and a reference picture or a 3D body to pose beside your drawing.
-- **Look back:** a [timelapse](GUIDE.md#timelapse) of each drawing (experimental), and how long you drew.
+- **Pen pressure** you can adjust, and [palm rejection](GUIDE.md#palm-rejection)
+- **[Touch gestures](GUIDE.md#gestures-and-keyboard)** to zoom, move and rotate the canvas
+- **[Virtual keyboard](GUIDE.md#pens-keyboard)** and your own [shortcut buttons](GUIDE.md#on-screen-keys-ctrl-ctrlz-ctrlt) over SAI
+- **Bluetooth keyboard** support
+- **[Your own brushes, textures and settings](GUIDE.md#your-brushes-textures-and-presets)** from your PC
+- **Photo and 3D references** beside your drawing
+- **Detailed statistics,** overall and per drawing
+- **[Timelapse](GUIDE.md#timelapse)** of each drawing (experimental)
 
 <p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="Pen's start screen: Good to draw, and twelve buttons (Drawings, Brushes, Timelapse, Stats, Licence, Pen, Palm, Speed, Keys, Gestures, Language, More)"></p>
 
