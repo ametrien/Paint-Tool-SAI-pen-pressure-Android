@@ -54,8 +54,26 @@ why a loopback datagram from the app reaches the DLL inside SAI.
   (`ZoomSignal.java`, `ZoomPacer.java`; "THE INK PAGE" in `wintab_core.h`). Scaling the picture on
   the tablet instead (0.3.0) scaled the whole window, panels too: only SAI knows where its canvas
   is.
-- Two fingers turning: SAI's own rotation, Alt+Space and a drag.
-- A two-finger gesture is a scroll, a zoom or a turn, whichever starts first.
+- Two fingers turning: SAI's own rotation, Alt+Space and a drag. SAI turns the canvas around the
+  middle of its window, by as much as the cursor goes around that middle (seen with SAI under Wine
+  on a Mac, 2026-12-31), so the cursor goes on a circle around it. `winhandler.exe` says where that
+  window is (`CANVAS_AT`), asked as two fingers land. Up to 0.7.9-pretest1 the circle was around
+  the fingers, and away from the middle the canvas turned too little or the other way.
+- A two-finger gesture is a scroll, a zoom or a turn: what the fingers do most. No hand does only
+  one of them, so nothing is decided before they have gone 30 px, and up to 90 px if nothing is
+  clearly ahead. A turn counts both
+  fingertips, as a pinch does: up to 0.7.8 it counted one, and turning was hard to start. How much
+  each of the three counts, and how long the fingers are watched, can be set in percent (Gestures,
+  "How easily each one starts"). Both fingers are looked at together, once per touch event: one
+  after the other, a quick scroll was a pinch for a moment.
+- It can change to another of the three while the fingers are down (`lookAgain`). Either the first
+  was a wrong start: then what little it had done is taken back. Or it was meant: then it stays,
+  and the next goes on from there. SAI does one at a time and takes no zoom or key while a drag is
+  held, so the first is ended before the next begins, and that one waits until SAI is ready. After
+  a drag, zooms and moves go as a mouse's wheel and arrow keys: a line to the DLL would overtake
+  the drag's end. "If your fingers go on to do something else" can switch the changing off.
+- "Feel", "As up to 0.7.8" hands the whole gesture to the code of 0.7.8 (`TwoFingerGesture078.java`),
+  kept as it was for whoever likes that better.
 - Each of the three can go another way, or be off (Gestures, "Two fingers"; `TwoFingerWays.java`):
   for whom the standard way is slow or does nothing. The pinch log and Report a problem name the
   ways in use.

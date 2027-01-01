@@ -1,11 +1,14 @@
 package com.winlator.saipen;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -13,6 +16,8 @@ import org.junit.Test;
 public class TwoFingerGestureTest {
     private final List<String> log = new ArrayList<>();
     private TwoFingerGesture g;
+    /** the fingers' clock: 10 ms for every move of them */
+    private long now = 1000;
 
     @Before
     public void setUp() {
@@ -29,6 +34,7 @@ public class TwoFingerGestureTest {
             public void panDrag(int x, int y) { log.add("pandrag " + x + " " + y); }
             public void panEnd() { log.add("panend"); }
         });
+        g.setClock(() -> now);
     }
 
     private List<String> only(String prefix) {
@@ -45,16 +51,29 @@ public class TwoFingerGestureTest {
 
     /** two fingers 200 px apart, side by side, centred on (cx, cy) */
     private void pair(float cx, float cy) {
+        now += 10;
         g.move(cx - 100, cy, cx + 100, cy);
     }
 
     /** two fingers `spread` apart, centred on (cx, cy) */
     private void spread(float cx, float cy, float spread) {
+        now += 10;
         g.move(cx - spread / 2, cy, cx + spread / 2, cy);
     }
 
+    /** they lift, and SAI gets the rest */
     private void end() {
         g.end();
+        for (int i = 0; g.tick(); i++) {
+            now += 20;
+            assertTrue("it comes to an end", i < 100);
+        }
+    }
+
+    /** each of the tests below that says so is about a gesture that stays what it began as */
+    private void stays(TwoFingerWays.Zoom z, TwoFingerWays.Move m) {
+        g.setWays(() -> new TwoFingerWays(z, TwoFingerWays.Speed.X1, m, TwoFingerWays.Speed.X1, TwoFingerWays.Turn.FOLLOW,
+            TwoFingerWays.Change.STAY, TwoFingerWays.Hand.IGNORED, TwoFingerWays.Tap.SHORT));
     }
 
     private static TwoFingerWays ways(TwoFingerWays.Zoom z, TwoFingerWays.Move m, TwoFingerWays.Turn t) {
@@ -214,6 +233,7 @@ public class TwoFingerGestureTest {
 
     @Test
     public void aZoomDoesNotScroll() {
+        stays(TwoFingerWays.Zoom.NEW, TwoFingerWays.Move.STEPS);
         spread(500, 300, 200);
         spread(500, 300, 260);        /* a zoom first */
         spread(500, 500, 300);        /* then the fingers wander 200 px down */
@@ -252,6 +272,7 @@ public class TwoFingerGestureTest {
     private void turn(float cx, float cy, double deg) {
         double a = Math.toRadians(deg);
         float dx = (float) (100 * Math.cos(a)), dy = (float) (100 * Math.sin(a));
+        now += 10;
         g.move(cx - dx, cy - dy, cx + dx, cy + dy);
     }
 
@@ -267,8 +288,8 @@ public class TwoFingerGestureTest {
         for (int d = 0; d <= 45; d += 3) turn(500, 300, d);
         /* starts on the first finger's side: left of the centre, 180 deg */
         assertEquals("rotbegin 350 300", only("rotbegin").get(0));
-        assertEquals(-135, dragAngle(500, 300), 1.5);
         end();
+        assertEquals("as far as the fingers", -135, dragAngle(500, 300), 1.5);
         assertEquals(Arrays.asList("rotend"), only("rotend"));
         assertTrue(only("zoom").isEmpty());
         assertTrue(only("wheel").isEmpty());
@@ -332,9 +353,20 @@ public class TwoFingerGestureTest {
         assertTrue(log.isEmpty());
         pair(504, 340);
         pair(507, 351);
+        assertEquals("where the fingers began, so that the canvas does not jump", "panbegin 500 300", log.get(0));
+        for (int i = 0; i < 20; i++) pair(507, 351);
+        assertEquals("and soon it is with the fingers", "pandrag 507 351", log.get(log.size() - 1));
+        int said = log.size();
         pair(507, 351);               /* resting fingers say nothing new */
+        assertEquals(said, log.size());
         end();
-        assertEquals(Arrays.asList("panbegin 500 300", "pandrag 504 340", "pandrag 507 351", "panend"), log);
+        assertEquals("panend", log.get(log.size() - 1));
+        int last = 300;
+        for (String s : only("pandrag")) {
+            int y = Integer.parseInt(s.split(" ")[2]);
+            assertTrue("steadily, never back: " + log, y >= last && y - last <= 15);
+            last = y;
+        }
         end();
         assertEquals("let go once", 1, only("panend").size());
     }
@@ -434,15 +466,12 @@ public class TwoFingerGestureTest {
     public void theSecondRotationStartsItsOwnDrag() {
         for (int d = 0; d <= 45; d += 3) turn(500, 300, d);
         end();
-        List<String> d1 = only("rotdrag");
-        String lastOfFirst = d1.get(d1.size() - 1);
         log.clear();
-        /* from 27 deg the turn is decided at 45 deg (18 deg of a 100 px
-         * radius = 30 px of arc): the new drag's first point is exactly
-         * where the last drag ended, and must still go out */
+        /* it begins where the fingers are now, and not where the last drag ended */
         for (int d = 27; d <= 60; d += 3) turn(500, 300, d);
         end();
-        assertEquals(lastOfFirst, only("rotdrag").get(0));
+        assertEquals(1, only("rotbegin").size());
+        assertEquals("33 degrees on from 27", 60 - 180, dragAngle(500, 300), 1.5);
     }
 
     @Test
@@ -630,17 +659,18 @@ public class TwoFingerGestureTest {
             TwoFingerWays.Turn.FOLLOW, c, TwoFingerWays.Hand.IGNORED, TwoFingerWays.Tap.SHORT));
     }
 
-    /** taken for a move by a hair, then clearly a pinch */
+    /** a move that has moved the canvas, then clearly a pinch */
     private void moveThenPinch() {
         spread(500, 300, 200);
-        spread(500, 331, 225);
-        spread(500, 335, 300);
-        spread(500, 335, 400);
+        spread(500, 410, 210);
+        spread(500, 415, 330);
+        spread(500, 415, 400);
         end();
     }
 
     @Test
-    public void aMoveStaysAMoveUnlessChosen() {
+    public void aMoveStaysAMoveIfChosen() {
+        change(TwoFingerWays.Move.STEPS, TwoFingerWays.Change.STAY);
         moveThenPinch();
         assertEquals(0, zoomTotal());
     }
@@ -650,7 +680,7 @@ public class TwoFingerGestureTest {
         change(TwoFingerWays.Move.STEPS, TwoFingerWays.Change.TO_ZOOM);
         moveThenPinch();
         assertEquals("all of the pinch, 200 to 400 px", 4, zoomTotal());
-        assertEquals("where the fingers are", Arrays.asList("cursor 500 335"), only("cursor"));
+        assertEquals("where the fingers are", Arrays.asList("cursor 500 410", "cursor 500 415"), only("cursor"));
     }
 
     @Test
@@ -669,5 +699,254 @@ public class TwoFingerGestureTest {
         for (int i = 1; i <= 10; i++) spread(500, 300 + 30 * i, 200 + 8 * i);
         end();
         assertEquals(0, zoomTotal());
+    }
+
+    /* ---- what the fingers do most (decide) ---- */
+
+    private static TwoFingerWays starts(int zoom, int move, int turn, int wait) {
+        return new TwoFingerWays(TwoFingerWays.Zoom.NEW, TwoFingerWays.Speed.X1, TwoFingerWays.Move.STEPS, TwoFingerWays.Speed.X1,
+            TwoFingerWays.Turn.FOLLOW, TwoFingerWays.Change.STAY, TwoFingerWays.Hand.IGNORED, TwoFingerWays.Tap.SHORT, zoom, move, turn, wait, TwoFingerWays.Feel.NEW);
+    }
+
+    private static TwoFingerGesture.Mode decide(TwoFingerWays w, float spread, float travel, float arc) {
+        return TwoFingerGesture.decide(new TwoFingerGesture.Shares().of(w, spread, travel, arc, 1), w, false);
+    }
+
+    private static final TwoFingerWays STANDARD = TwoFingerWays.STANDARD;
+    private static final TwoFingerGesture.Mode NONE = TwoFingerGesture.Mode.NONE, SCROLL = TwoFingerGesture.Mode.SCROLL,
+        ZOOM = TwoFingerGesture.Mode.ZOOM, ROTATE = TwoFingerGesture.Mode.ROTATE;
+
+    /** two fingers `spread` apart around (cx, cy), the line between them at `deg` */
+    private void hand(double cx, double cy, double spread, double deg) {
+        double a = Math.toRadians(deg), dx = spread / 2 * Math.cos(a), dy = spread / 2 * Math.sin(a);
+        now += 10;
+        g.move((float) (cx - dx), (float) (cy - dy), (float) (cx + dx), (float) (cy + dy));
+    }
+
+    @Test
+    public void theGesturesOfTheReportsAreWhatTheyWere() {
+        /* spread, travel and arc when these were decided, from the pinch logs in issues #15, #16
+         * and #18 (three tablets): three pinches and a move, as untidy as real hands are */
+        for (float[] p : new float[][] {{32, 22, 14}, {30, 24, 11}, {31, 27, 0}})
+            assertSame(Arrays.toString(p), ZOOM, decide(STANDARD, p[0], p[1], p[2]));
+        assertSame(SCROLL, decide(STANDARD, 18, 31, 2));
+    }
+
+    @Test
+    public void anUntidyTurnIsATurn() {
+        /* the hand opens while it turns: 2 px apart for every degree. Up to 0.7.8 that was a zoom,
+         * as the fingers were 30 px further apart before one of them had gone 30 px around */
+        for (int d = 0; d <= 30; d++) hand(500, 300, 200 + 2 * d, d);
+        end();
+        assertTrue(only("zoom").isEmpty());
+        assertEquals(1, only("rotbegin").size());
+        assertEquals("as far as the fingers", 30, dragged(), 1.5);
+    }
+
+    @Test
+    public void aTurnFromTheWristIsATurn() {
+        /* around a point beyond the thumb: the middle goes further than a fingertip turns, which
+         * up to 0.7.8 was a move, however far they turned */
+        for (int d = 0; d <= 30; d++) hand(380 + 120 * Math.cos(Math.toRadians(d)), 300 + 120 * Math.sin(Math.toRadians(d)), 200, d);
+        end();
+        assertTrue(only("wheel").isEmpty());
+        assertEquals("as far as the fingers", 30, dragged(), 1.5);
+    }
+
+    @Test
+    public void thePercentagesShiftWhatStarts() {
+        /* 30 px apart and 22 around: too close to tell in the standard */
+        assertSame(NONE, decide(STANDARD, 30, 5, 22));
+        assertSame(ROTATE, decide(starts(100, 100, 130, 100), 30, 5, 22));
+        assertSame(ROTATE, decide(starts(70, 100, 100, 100), 30, 5, 22));
+        assertSame(ZOOM, decide(starts(100, 100, 70, 100), 30, 5, 22));
+        assertSame(ZOOM, decide(starts(150, 100, 100, 100), 30, 5, 22));
+        /* 28 px apart and 34 along */
+        assertSame(NONE, decide(STANDARD, 28, 34, 0));
+        assertSame(SCROLL, decide(starts(100, 130, 100, 100), 28, 34, 0));
+        assertSame(ZOOM, decide(starts(100, 70, 100, 100), 28, 34, 0));
+    }
+
+    @Test
+    public void onlyTheDifferencesCount() {
+        Random r = new Random(1);
+        for (int i = 0; i < 2000; i++) {
+            float spread = r.nextFloat() * 120, travel = r.nextFloat() * 120, arc = r.nextFloat() * 80;
+            for (int p : new int[] {TwoFingerWays.EASE_MIN, 50, 200, TwoFingerWays.EASE_MAX})
+                assertSame(spread + " " + travel + " " + arc + " at " + p,
+                    decide(STANDARD, spread, travel, arc), decide(starts(p, p, p, 100), spread, travel, arc));
+        }
+    }
+
+    @Test
+    public void aHighPercentageStartsNothingAsTheFingersLand() {
+        TwoFingerWays most = starts(TwoFingerWays.EASE_MAX, TwoFingerWays.EASE_MAX, TwoFingerWays.EASE_MAX, 100);
+        assertSame(NONE, decide(most, 20, 10, 10));
+        assertSame(NONE, decide(starts(100, 100, TwoFingerWays.EASE_MAX, 100), 5, 5, 19));
+    }
+
+    @Test
+    public void howLongItIsWatched() {
+        assertSame(NONE, decide(starts(100, 100, 100, 200), 59, 0, 0));
+        assertSame(ZOOM, decide(starts(100, 100, 100, 200), 61, 0, 0));
+        /* not clear: up to three times as far */
+        assertSame(NONE, decide(STANDARD, 89, 89, 0));
+        assertSame(ZOOM, decide(STANDARD, 91, 91, 0));
+        assertSame(NONE, decide(starts(100, 100, 100, 200), 179, 179, 0));
+        assertSame(ZOOM, decide(starts(100, 100, 100, 200), 181, 181, 0));
+        /* the shortest still lets two fingers tap: each may go as far as Tap.SHORT, apart or along */
+        TwoFingerWays shortest = starts(100, 100, 100, TwoFingerWays.WAIT_MIN);
+        float tap = TwoFingerWays.Tap.SHORT.maxTravel(1);
+        assertSame(NONE, decide(shortest, 2 * tap, 0, 0));
+        assertSame(NONE, decide(shortest, 0, tap, 0));
+        assertSame(NONE, decide(shortest, 0, 0, tap));
+        assertSame(ZOOM, decide(shortest, 22, 0, 0));
+    }
+
+    @Test
+    public void aWrongStartIsPutRightBeforeAnyoneSeesIt() {
+        /* the hand opens first, 32 px of 400: a zoom, but no step of it yet. Then it turns */
+        hand(500, 300, 400, 0);
+        hand(500, 300, 432, 0);
+        for (int d = 1; d <= 30; d++) hand(500, 300, 432, d);
+        end();
+        assertTrue(only("zoom").isEmpty());
+        assertEquals("as far as the fingers", 30, dragged(), 1.5);
+        log.clear();
+        /* the hand sinks first, 31 px: a move, but no notch of it yet. Then it pinches */
+        spread(500, 300, 200);
+        spread(500, 331, 210);
+        spread(500, 335, 300);
+        spread(500, 335, 400);
+        end();
+        assertTrue(only("wheel").isEmpty());
+        assertEquals(4, zoomTotal());
+    }
+
+    @Test
+    public void whatSaiWasToldStaysIfChosen() {
+        stays(TwoFingerWays.Zoom.NEW, TwoFingerWays.Move.STEPS);
+        /* it has zoomed: fingers that turn after that do not turn the canvas */
+        hand(500, 300, 200, 0);
+        hand(500, 300, 240, 0);
+        for (int d = 1; d <= 60; d++) hand(500, 300, 240, d);
+        end();
+        assertEquals(1, zoomTotal());
+        assertTrue(only("rot").isEmpty());
+        log.clear();
+        /* SAI's hand holds the canvas from the start: it is not let go for a turn */
+        stays(TwoFingerWays.Zoom.NEW, TwoFingerWays.Move.HAND);
+        hand(500, 300, 200, 0);
+        hand(500, 331, 200, 0);
+        for (int d = 1; d <= 60; d++) hand(500, 331, 200, d);
+        end();
+        assertEquals(1, only("panbegin").size());
+        assertTrue(only("rot").isEmpty());
+        log.clear();
+        /* and a turn stays a turn */
+        for (int d = 0; d <= 20; d++) hand(500, 300, 200, d);
+        for (int sp = 200; sp <= 400; sp += 10) hand(500, 300, sp, 20);
+        end();
+        assertEquals(1, only("rotbegin").size());
+        assertTrue(only("zoom").isEmpty());
+    }
+
+    @Test
+    public void aZoomThatWaitsForTheLiftStaysOne() {
+        stays(TwoFingerWays.Zoom.LIFT, TwoFingerWays.Move.STEPS);
+        spread(500, 300, 200);
+        spread(500, 300, 260);        /* 1.6 steps, for when the fingers lift */
+        spread(500, 600, 260);        /* and then the hand wanders */
+        end();
+        assertTrue(only("wheel").isEmpty());
+        assertEquals(2, zoomTotal());
+    }
+
+    /** Fingers that wander at random, every way and percentage: SAI is told one of the three in
+     *  a gesture and never a second one, and whatever was pressed is let go. */
+    @Test
+    public void oneGestureIsOneThingWhateverTheFingersDo() {
+        Random r = new Random(5);
+        int[] seen = new int[3];
+        for (int i = 0; i < 6000; i++) {
+            TwoFingerWays w = new TwoFingerWays(any(r, TwoFingerWays.Zoom.values()), any(r, TwoFingerWays.Speed.values()),
+                any(r, TwoFingerWays.Move.values()), any(r, TwoFingerWays.Speed.values()), any(r, TwoFingerWays.Turn.values()),
+                TwoFingerWays.Change.STAY, TwoFingerWays.Hand.IGNORED, TwoFingerWays.Tap.SHORT,
+                20 + 10 * r.nextInt(29), 20 + 10 * r.nextInt(29), 20 + 10 * r.nextInt(29), 70 + 10 * r.nextInt(24), TwoFingerWays.Feel.NEW);
+            g.setWays(() -> w);
+            log.clear();
+            double x = 500, y = 300, apart = 100 + r.nextInt(700), deg = r.nextInt(360);
+            double vx = 0, vy = 0, va = 0, vd = 0;
+            for (int e = 0; e < 40; e++) {
+                if (e % 8 == 0) {
+                    vx = 8 * r.nextGaussian() * r.nextInt(2);
+                    vy = 8 * r.nextGaussian() * r.nextInt(2);
+                    va = 12 * r.nextGaussian() * r.nextInt(2);
+                    vd = 2.5 * r.nextGaussian() * r.nextInt(2);
+                }
+                hand(x += vx, y += vy, apart = Math.max(20, apart + va), deg += vd);
+            }
+            if (r.nextInt(4) == 0) g.cancel();
+            else end();
+            String said = w.zoomWords() + " | " + w.moveWords() + " | " + w.turnWords() + " | " + log;
+            boolean zoomed = !only("zoom").isEmpty(), turned = !only("rot").isEmpty();
+            boolean moved = !only("pan").isEmpty() || !only("wheel").isEmpty() || !only("finer").isEmpty() || !only("arrow").isEmpty();
+            assertTrue(said, (zoomed ? 1 : 0) + (turned ? 1 : 0) + (moved ? 1 : 0) <= 1);
+            assertEquals(said, only("rotbegin").size(), only("rotend").size());
+            assertEquals(said, only("panbegin").size(), only("panend").size());
+            assertTrue(said, only("rotbegin").size() <= 1 && only("panbegin").size() <= 1);
+            if (turned || !only("pan").isEmpty()) assertTrue(said, log.get(log.size() - 1).endsWith("end"));
+            assertFalse(said, zoomed && w.zoom == TwoFingerWays.Zoom.OFF || moved && w.move == TwoFingerWays.Move.OFF
+                || turned && w.turn == TwoFingerWays.Turn.OFF);
+            if (zoomed) seen[0]++;
+            if (moved) seen[1]++;
+            if (turned) seen[2]++;
+        }
+        for (int n : seen) assertTrue("each of the three came up often: " + Arrays.toString(seen), n > 300);
+    }
+
+    private static <T> T any(Random r, T[] all) {
+        return all[r.nextInt(all.length)];
+    }
+
+    @Test
+    public void aGestureIsUnderWayBeforeItIsClearWhich() {
+        /* for the other hand that comes to rest on the glass meanwhile (RestingHand) */
+        spread(500, 300, 200);
+        spread(500, 320, 220);
+        assertFalse("they hardly moved", g.isUnderWay());
+        spread(500, 342, 242);
+        assertTrue(log.isEmpty());
+        assertTrue(g.isUnderWay());
+        end();
+        assertFalse(g.isUnderWay());
+        spread(500, 300, 200);
+        assertFalse("the next one begins", g.isUnderWay());
+    }
+
+    @Test
+    public void whatIsNotClearIsSettledWhenTheFingersLift() {
+        spread(500, 300, 200);
+        spread(500, 342, 242);        /* as far down as apart */
+        assertTrue("watched a little longer", log.isEmpty());
+        end();
+        assertEquals("then it is what was ahead", Arrays.asList("cursor 500 300", "zoom 1"), log);
+        log.clear();
+        spread(500, 300, 200);
+        spread(500, 342, 242);
+        g.cancel();
+        assertTrue("not for a palm", log.isEmpty());
+        spread(500, 300, 200);
+        spread(500, 320, 220);
+        end();
+        assertTrue("nor for fingers that hardly moved", log.isEmpty());
+    }
+
+    @Test
+    public void theZoomSpeedInPercent() {
+        int[] want = {39, 25, 18, 12, 9, 6};
+        TwoFingerWays.Speed[] all = TwoFingerWays.Speed.values();
+        assertEquals(want.length, all.length);
+        for (int i = 0; i < want.length; i++) assertEquals(all[i].id(), want[i], TwoFingerGesture.percentPerStep(all[i]));
     }
 }

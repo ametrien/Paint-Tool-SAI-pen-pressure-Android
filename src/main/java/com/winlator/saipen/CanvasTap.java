@@ -15,10 +15,16 @@ import java.nio.ByteBuffer;
  * is waited for, WAIT_MS at most: then the tap clicks, so SAI's buttons work
  * whatever happens.
  *
+ * Two fingers ask too, with a number of their own: with the answer comes where the inside of
+ * the canvas's window is, and SAI turns the canvas around the middle of that (TwoFingerGesture).
+ *
  * No Android types: the JVM tests drive it. Main thread only, but for answer().
  */
 public final class CanvasTap {
     public static final long WAIT_MS = 150;
+
+    /** The number two fingers ask with (TwoFingerGesture.view); a tap's are over 0. */
+    public static final int FOR_TWO_FINGERS = -1;
 
     /** What to do with the tap. */
     public enum Do { NOTHING, WAIT, CLICK, CANVAS }
@@ -74,7 +80,8 @@ public final class CanvasTap {
 
     /** Gets winhandler.exe's answers, on its thread (TouchpadView). */
     public interface Listener {
-        void canvasAt(int id, boolean canvas);
+        /** left, top, width, height: the inside of the canvas's window on the X screen; 0 where there is none */
+        void canvasAt(int id, boolean canvas, int left, int top, int width, int height);
     }
 
     private static volatile Listener listener;
@@ -88,11 +95,12 @@ public final class CanvasTap {
         if (listener == l) listener = null;
     }
 
-    /** The answer after its code: int number, byte 1 a canvas (WinHandler). */
+    /** The answer after its code: int number, byte 1 a canvas, int left, top, width, height (WinHandler). */
     public static void answer(ByteBuffer data) {
         int id = data.getInt();
         boolean canvas = data.get() == 1;
+        int left = data.getInt(), top = data.getInt(), width = data.getInt(), height = data.getInt();
         Listener l = listener;
-        if (l != null) l.canvasAt(id, canvas);
+        if (l != null) l.canvasAt(id, canvas, left, top, width, height);
     }
 }

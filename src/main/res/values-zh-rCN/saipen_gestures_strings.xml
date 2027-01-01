@@ -90,6 +90,9 @@
          the second says what it is or what it is for -->
     <string name="saipen_two_title">双指：缩放、移动、旋转</string>
     <string name="saipen_two_note">如果双指缩放、移动或旋转很慢或没有反应，请在这里试试其他方式。选择后立即生效，不用关闭 SAI2。“恢复标准”可以全部还原。\n\n使用 SAI2 抓手工具的方式是实验性的。请将两根手指都放在画布上开始：如果放在面板上，会被当作点按面板。使用期间请经常保存画作。\n\n我怀疑没有骁龙（Snapdragon）芯片的平板更容易出现缩放问题，但目前还不确定。如果某种方式有帮助，请告诉我是哪一种，以及您用的是哪款平板。</string>
+    <string name="saipen_two_feel">手感</string>
+    <string name="saipen_two_feel_new">新手感（标准）\n旋转更容易触发，手指转多少，画布就转多少</string>
+    <string name="saipen_two_feel_078">与 0.7.8 及之前相同\n和以前完全一样：手势开始时是什么，就一直是什么</string>
     <string name="saipen_two_zoom">缩放</string>
     <string name="saipen_two_zoom_speed">缩放速度</string>
     <string name="saipen_two_move">移动画布</string>
@@ -114,9 +117,15 @@
     <string name="saipen_two_turn_clear">只在明显转动时\n避免双指缩放时误旋转</string>
     <string name="saipen_two_turn_steps">每次约 %d°</string>
     <string name="saipen_two_turn_lift">抬起手指时\nSAI2 只旋转一次，适合较慢的平板</string>
-    <string name="saipen_two_change">移动变成双指缩放时</string>
-    <string name="saipen_two_change_stay">继续移动（标准）</string>
-    <string name="saipen_two_change_zoom">改为缩放\n双指缩放却移动了画布时可以试试</string>
+    <string name="saipen_two_change">手指中途改做别的动作时</string>
+    <string name="saipen_two_change_any">画布跟着切换（标准）\n不用抬起手指，就能在缩放、移动、旋转之间切换</string>
+    <string name="saipen_two_change_stay">保持开始时的动作</string>
+    <string name="saipen_two_change_zoom">只有移动可以变为缩放</string>
+    <string name="saipen_two_zoom_per_step">手指间距每变化 %d%% 缩放一级</string>
+    <string name="saipen_two_start">各手势的触发难易</string>
+    <string name="saipen_two_start_note" formatted="false">两根手指的动作从来不会完全标准。Pen 会比较它们主要是在张开或捏合、一起移动，还是在转动。明显占优的动作会开始。如果发现其实是别的动作，Pen 会在您抬起手指之前切换过去。\n\n高于 100% 更容易触发，低于 100% 更难触发。只有三者之间的差别才有意义：三个都设为 200%，与三个都是 100% 一样。\n\n如果想旋转画布时却缩放或移动了，请调高“旋转画布”，例如 130%。如果缩放时画布跟着旋转，请调低它，或调高“缩放”。\n\n“判断前等待多久”：调高后误判会少一些，调低后画布会更快跟上手指。</string>
+    <string name="saipen_two_wait">判断前等待多久</string>
+    <string name="saipen_two_percent_standard">%s（标准）</string>
     <string name="saipen_touch_canvas">手指轻点在画布上也有效</string>
     <string name="saipen_touch_canvas_note">关闭：手指轻点可以按下 SAI2 的按钮、菜单和面板，但在画布上不起作用，因此手碰到屏幕也不会留下圆点。打开：在画布上也会单击，与 Pen 0.7.7 及更早版本相同。</string>
     <string name="saipen_touch_title">放在屏幕上的手和点按</string>

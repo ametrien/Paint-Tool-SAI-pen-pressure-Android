@@ -307,7 +307,7 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 > 🌱 **一个人（我！）的业余项目。** 问题与反馈：[反馈问题](#报告问题)。
 >
 > <details>
-> <summary>更新内容，0.4.19 至 0.7.8</summary>
+> <summary>更新内容，0.4.19 至 0.7.9</summary>
 >
 > 利用业余时间制作，与 [macOS 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)一起。
 > 在 Reddit 上首次发布之后，这些改进都来自大家的评论和反馈。谢谢各位！
@@ -425,6 +425,8 @@ Pen 在查看任何东西之前都会先询问，并且把 SAI 和授权分开�
 >   Pen 能更快找到 SAI2，平板重启后尤其明显。已停用 Winlator 下载附加组件（Box64、Turnip、DXVK、VKD3D、WineD3D、
 >   手柄配置）的功能。
 > - **0.7.8：** 已修复：手指轻点或手碰到屏幕时，画布上会留下圆点。SAI2 的按钮和菜单仍然可以用手指点按。
+> - **0.7.9：** 双指旋转画布更容易触发，手指转多少，画布就转多少。不用抬起手指，就能在缩放、移动和旋转之间切换。
+>   各手势的触发难易可以在“手势”中调整；“手感”中的“与 0.7.8 及之前相同”可以恢复以前的手感。
 >
 > </details>
 
@@ -1684,7 +1686,7 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 | Samsung Galaxy Tab S10 FE+ |  |  | 运行很好。用 Itbit 键盘时空格键完全没反应，Ctrl+Z / Ctrl+Y 有时要按几次，或者把笔从屏幕上方移开才生效 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u3p2z9eh5hh/) |
 | Samsung Galaxy Tab S10+ |  | Alpha.2026.12.06 | 能用：用户在 SAI 2 里重画了自己 2011 年最早的数字绘画作品之一，线稿和上色分了很多图层（反馈里有截图）。第二位用户（Tab S10+ 5G，Wacom One 笔）：用 3 到 4 小时完成了一幅带纹理背景的画，没有遇到问题；笔刷和设置从电脑导入 | 用户 1：[1](https://x.com/Kogameh/status/2130440476646080646), [2](https://x.com/Kogameh/status/2130723014442623126); 用户 2：[1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19uzfiuodx2it/) |
 | Samsung Galaxy Tab S11, S Pen |  |  | 非常好用，感觉就像在电脑上用 SAI（用了最初 15 分钟之后）。 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tao3vw01ssg/) |
-| Samsung Galaxy Tab S11 Ultra |  |  | 能用。在 0.7.8 中，用双指旋转画布时常常变成缩放或移动；测试版 0.7.9-pretest1 中好了很多。该用户的手势设置：缩放和旋转 100%，移动 130% | [1](https://x.com/noempess/status/2138525704598044752), [2](https://x.com/noempess/status/2138768228696600650) |
+| Samsung Galaxy Tab S11 Ultra |  |  | 能用。在 0.7.8 中，用双指旋转画布时常常变成缩放或移动；0.7.9 中好了很多（该用户试用的是它的第一个测试版）。该用户的手势设置：缩放和旋转 100%，移动 130% | [1](https://x.com/noempess/status/2138525704598044752), [2](https://x.com/noempess/status/2138768228696600650) |
 | Samsung Galaxy Note 10+, S Pen |  |  | 运行很好，支持笔压 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19uo1vshs0npg/) |
 | Ugee UT2 |  | Alpha.2026.10.19 | 笔能带笔压绘画；这支笔没有悬停功能。0.4.20 之前，大多数笔画开头会有一个笔刷最大尺寸的圆点；0.4.20 已修复，用户在 Ugee 上确认 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sw7m7yipvy9/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swb9t3uq5fm/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sz9ycgcwwed/) |
 | Ugee Triopad UT3 |  |  | 能用 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t38feshcxz5/) |

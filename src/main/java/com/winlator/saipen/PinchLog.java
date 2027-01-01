@@ -28,6 +28,9 @@ import java.util.Locale;
  * zoom steps they asked for (or FINISH_AFTER_MS later at the latest), so its
  * last numbers are in. Gestures never decided (a two-finger tap) are left out.
  *
+ * A gesture can change from one of the three to another (TwoFingerGesture): the line is about
+ * the last one, and "first" at its end says what came before it.
+ *
  * Numbers and times only: no file names, nothing private.
  *
  * No Android types: the JVM tests drive it with plain times (milliseconds
@@ -51,6 +54,8 @@ public final class PinchLog {
 
     private boolean open, fingersDown, cancelled;
     private String mode;
+    /** What the gesture was before `mode`, in order. */
+    private final List<String> before = new ArrayList<>();
     private long beganAt, endedAt;
     private int moves, history;
     private final List<Long> lateMs = new ArrayList<>(), handledUs = new ArrayList<>();
@@ -105,6 +110,7 @@ public final class PinchLog {
         fingersDown = true;
         cancelled = false;
         mode = null;
+        before.clear();
         beganAt = now;
         endedAt = -1;
         moves = history = 0;
@@ -153,6 +159,14 @@ public final class PinchLog {
         if (!open) return;
         this.mode = mode;
         decidedBy = String.format(Locale.ROOT, "spread %.0f, travel %.0f, arc %.0f px", spread, travel, arc);
+    }
+
+    /** It is something else from here on (decided says what); takenBack: what it had done so far is undone. */
+    public synchronized void changed(boolean takenBack) {
+        if (!open || mode == null) return;
+        String done = "zoom".equals(mode) ? signed(wanted) + " steps" : "scroll".equals(mode) ? wheels + (wheels == 1 ? " notch" : " notches")
+            : rotates + " drag points";
+        before.add(mode + " " + done + (takenBack ? ", taken back" : ""));
     }
 
     /** How this pinch's steps go to SAI (ZoomSignal.words). */
@@ -412,6 +426,7 @@ public final class PinchLog {
         }
         if (!tickLateMs.isEmpty()) b.append("; ticks ").append(spread(tickLateMs)).append(" late");
         if (decidedBy != null) b.append("; decided by ").append(decidedBy);
+        if (!before.isEmpty()) b.append("; first ").append(String.join("; then ", before));
         if (way != null) b.append("; ").append(way);
         if (palmsBefore > 0 || palmsDuring > 0) b.append("; palms dropped: ").append(palmsBefore).append(" in the 5 s before, ").append(palmsDuring).append(" during");
         if (contacts > 2) b.append("; up to ").append(contacts).append(" contacts on the glass");

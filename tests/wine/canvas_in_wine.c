@@ -1,6 +1,6 @@
 /*
  * In a real Wine: does winhandler.exe tell a canvas from the rest of SAI (CANVAS_AT,
- * winhandler/protocol.h)? This program stands in for SAI's windows and for the app:
+ * winhandler/protocol.h), and where the inside of its window is? This program stands in for SAI's windows and for the app:
  * a main window with a panel and a canvas with scroll bars, a floating view, a dialog
  * over the canvas. No SAI is needed. It never looks into its message queue while it
  * waits for an answer: winhandler.exe must not need a SAI that has time.
@@ -32,7 +32,8 @@ static void pump(DWORD ms)
         while (PeekMessageW(&m, NULL, 0, 0, PM_REMOVE)) DispatchMessageW(&m);
 }
 
-/* 1 a canvas, 0 not, -1 no answer */
+/* 1 a canvas, 0 not, -1 no answer; where the answer says the canvas is */
+static int32_t view[4];
 static int ask(POINT p)
 {
     static int32_t id = 70000;
@@ -53,17 +54,25 @@ static int ask(POINT p)
         QueryPerformanceCounter(&t1);
         double ms = 1000.0 * (double)(t1.QuadPart - t0.QuadPart) / (double)f.QuadPart;
         if (ms > slowest) slowest = ms;
+        r.pos = 6;
+        for (int i = 0; i < 4; i++) view[i] = wh_read_i32(&r);
         return a[5];
     }
 }
 
-static void check(HWND w, int x, int y, int want, const char *what)
+/* inside: the window whose inside has to come with the answer, NULL for none */
+static void check(HWND w, int x, int y, int want, HWND inside, const char *what)
 {
-    POINT p = { x, y };
+    POINT p = { x, y }, at = { 0, 0 };
+    RECT size = { 0, 0, 0, 0 };
     ClientToScreen(w, &p);
-    int got = ask(p);
-    printf("  %s %s\n", got == want ? "ok  " : "FAIL", what);
-    if (got != want) { printf("       asked at %ld,%ld: %d\n", p.x, p.y, got); bad++; }
+    if (inside) { GetClientRect(inside, &size); ClientToScreen(inside, &at); }
+    int got = ask(p), there = view[0] == at.x && view[1] == at.y && view[2] == size.right && view[3] == size.bottom;
+    printf("  %s %s\n", got == want && there ? "ok  " : "FAIL", what);
+    if (got == want && there) return;
+    printf("       asked at %ld,%ld: %d, %dx%d at %d,%d and not %ldx%ld at %ld,%ld\n", p.x, p.y, got,
+        (int)view[2], (int)view[3], (int)view[0], (int)view[1], size.right, size.bottom, at.x, at.y);
+    bad++;
 }
 
 int main(void)
@@ -98,27 +107,27 @@ int main(void)
 
     RECT in;
     GetClientRect(canvas, &in);
-    check(canvas, in.right / 2, in.bottom / 2, 1, "the canvas is one");
-    check(canvas, in.right + 5, in.bottom / 2, 0, "its scroll bar is not");
-    check(button, 5, 5, 0, "a button in a panel is not");
-    check(panel, 100, 200, 0, "nor the panel, though the main window's title ends like a canvas's");
-    check(main_w, 200, -10, 0, "nor the main window's title bar");
+    check(canvas, in.right / 2, in.bottom / 2, 1, canvas, "the canvas is one, and where its inside is");
+    check(canvas, in.right + 5, in.bottom / 2, 0, canvas, "its scroll bar is not, but it is known where the canvas is");
+    check(button, 5, 5, 0, NULL, "a button in a panel is not");
+    check(panel, 100, 200, 0, NULL, "nor the panel, though the main window's title ends like a canvas's");
+    check(main_w, 200, -10, 0, NULL, "nor the main window's title bar");
     HWND floating = make(L"sketch (50%) (100%)", WS_OVERLAPPEDWINDOW, main_w, 200, 100, 300, 200);
     pump(300);
-    check(floating, 100, 80, 1, "a floating view is one");
+    check(floating, 100, 80, 1, floating, "a floating view is one");
     /* a Mac's Wine says the window under a title bar is the one below it (any program's,
      * seen 2026-12-28): then there is nothing to test here */
     POINT bar = { 100, -10 };
     ClientToScreen(floating, &bar);
-    if (WindowFromPoint(bar) == floating) check(floating, 100, -10, 0, "its title bar is not");
+    if (WindowFromPoint(bar) == floating) check(floating, 100, -10, 0, floating, "its title bar is not");
     else printf("  skip its title bar: this Wine does not see it\n");
     DestroyWindow(floating);
     HWND dialog = make(L"New Canvas", WS_OVERLAPPEDWINDOW, main_w, 200, 100, 300, 200);
     pump(300);
-    check(dialog, 100, 80, 0, "a dialog over the canvas is not");
+    check(dialog, 100, 80, 0, NULL, "a dialog over the canvas is not");
     DestroyWindow(dialog);
     pump(300);
-    check(canvas, in.right / 2, in.bottom / 2, 1, "and with it gone, the canvas is one again");
+    check(canvas, in.right / 2, in.bottom / 2, 1, canvas, "and with it gone, the canvas is one again");
     printf("  slowest answer: %.1f ms\n", slowest);
     TerminateProcess(pi.hProcess, 0);
     return bad ? 1 : 0;

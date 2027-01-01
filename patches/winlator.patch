@@ -1,5 +1,5 @@
 diff --git a/app/build.gradle b/app/build.gradle
-index 5a2f248..86dcb0d 100644
+index 5a2f248..6358477 100644
 --- a/app/build.gradle
 +++ b/app/build.gradle
 @@ -5,14 +5,45 @@ android {
@@ -15,8 +15,8 @@ index 5a2f248..86dcb0d 100644
          targetSdkVersion 28
 -        versionCode 33
 -        versionName "11.2"
-+        versionCode 143
-+        versionName "0.7.8"
++        versionCode 146
++        versionName "0.7.9"
 +    }
 +
 +    /* SAI Pen: the release key lives outside the repository (build.sh says
@@ -1829,7 +1829,7 @@ index 0940581..7abd37b 100644
          sessionActive.set(false);
          isSessionInBackground = false;
 diff --git a/app/src/main/java/com/winlator/widget/TouchpadView.java b/app/src/main/java/com/winlator/widget/TouchpadView.java
-index 89dd3fe..51d5c85 100644
+index 89dd3fe..12722ca 100644
 --- a/app/src/main/java/com/winlator/widget/TouchpadView.java
 +++ b/app/src/main/java/com/winlator/widget/TouchpadView.java
 @@ -2,8 +2,12 @@ package com.winlator.widget;
@@ -1884,7 +1884,7 @@ index 89dd3fe..51d5c85 100644
      private Finger mouseMoveFinger = null;
      private boolean pointerButtonLeftEnabled = true;
      private boolean pointerButtonRightEnabled = true;
-@@ -39,18 +65,340 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -39,18 +65,368 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private boolean scrolling = false;
      private final XServer xServer;
      private Runnable fourFingersTapCallback;
@@ -1919,7 +1919,7 @@ index 89dd3fe..51d5c85 100644
 +    private Finger canvasTapFinger;   /* lifted, waiting for the answer */
 +    private final Runnable canvasTapTimeUp = () -> finishCanvasTap(canvasTap.timeUp());
 +    private final com.winlator.saipen.CanvasTap.Listener canvasTapAnswer =
-+        (id, canvas) -> post(() -> finishCanvasTap(canvasTap.answered(id, canvas)));
++        (id, canvas, left, top, width, height) -> post(() -> canvasIsAt(id, canvas, left, top, width, height));
 +    private final Runnable longPressCheck = new Runnable() {
 +        @Override
 +        public void run() {
@@ -1945,6 +1945,8 @@ index 89dd3fe..51d5c85 100644
 +    private final com.winlator.saipen.RestingHand restingHand = new com.winlator.saipen.RestingHand();
 +    /* as this touch began: is it looked for, and what is a tap (TwoFingerWays) */
 +    private boolean ignoreHand = false;
++    /** SAI Pen: the feel of 0.7.8: two fingers are looked at after each of them (TwoFingerWays.Feel) */
++    private boolean eachFinger = false;
 +    private com.winlator.saipen.TwoFingerWays.Tap tapWay = com.winlator.saipen.TwoFingerWays.Tap.SHORT;
 +    private float tapTravel = MAX_TAP_TRAVEL_DISTANCE;
 +    /* SAI Pen: zoom steps go to SAI as fast as it redraws them. Used under its own
@@ -1963,7 +1965,9 @@ index 89dd3fe..51d5c85 100644
 +                zoomNext(now, zoomPacer.tick(now, com.winlator.saipen.ZoomSignal.zoomed()));
 +            }
 +            pinchLog.tick(now);
-+            if (zoomPacer.busy() || pinchLog.isOpen()) {
++            boolean[] more = {false};
++            Guard.run("two fingers", () -> more[0] = twoFingers.tick());
++            if (more[0] || zoomPacer.busy() || pinchLog.isOpen()) {
 +                zoomTickDue = SystemClock.uptimeMillis() + 20;
 +                postDelayed(this, 20);
 +            }
@@ -2178,6 +2182,23 @@ index 89dd3fe..51d5c85 100644
 +                xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
 +                xServer.injectKeyRelease(XKeycode.KEY_SPACE);
 +            }
++
++            @Override
++            public void shift(int dx, int dy) {
++                penSender.sendControl(PenWire.scrollLine(dx, dy));
++                pinchLog.wheel(SystemClock.uptimeMillis());
++            }
++
++            @Override
++            public boolean zooming() {
++                return zoomPacer.busy();
++            }
++
++            @Override
++            public boolean askView(int x, int y) {
++                com.winlator.saipen.CanvasTap.listen(canvasTapAnswer);
++                return com.winlator.winhandler.SaiPenRequests.canvasAt(com.winlator.saipen.CanvasTap.FOR_TWO_FINGERS, x, y);
++            }
 +        });
 +        twoFingers.setWays(com.winlator.saipen.GestureActions::twoFingers);
 +
@@ -2208,11 +2229,18 @@ index 89dd3fe..51d5c85 100644
 +                pinchLog.decided(mode, spread, travel, arc);
 +                com.winlator.saipen.TwoFingerWays ways = twoFingers.ways();
 +                if ("zoom".equals(mode)) {
-+                    com.winlator.saipen.ZoomSignal.pinch(ways.zoom);
++                    com.winlator.saipen.TwoFingerWays.Zoom by = twoFingers.zoomBy();
++                    com.winlator.saipen.ZoomSignal.pinch(by);
 +                    zoomPacer.pace(ways.zoom.paceMs);
-+                    pinchLog.way(com.winlator.saipen.ZoomSignal.words() + "; zoom " + ways.zoomWords());
++                    pinchLog.way((by == ways.zoom ? com.winlator.saipen.ZoomSignal.words() : "after a drag: as a mouse's wheel, then quiet")
++                        + "; zoom " + ways.zoomWords());
 +                }
 +                else pinchLog.way("rotate".equals(mode) ? "rotate " + ways.turnWords() : "move " + ways.moveWords());
++            }
++
++            @Override
++            public void changed(boolean takenBack) {
++                pinchLog.changed(takenBack);
 +            }
 +
 +            @Override
@@ -2225,7 +2253,7 @@ index 89dd3fe..51d5c85 100644
          if (capturePointerOnExternalMouse) {
              setOnCapturedPointerListener(this);
              setOnClickListener(view -> {
-@@ -73,6 +421,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -73,6 +449,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      protected void onSizeChanged(int w, int h, int oldw, int oldh) {
          super.onSizeChanged(w, h, oldw, oldh);
          updateXform(w, h, xServer.screenInfo.width, xServer.screenInfo.height);
@@ -2233,7 +2261,7 @@ index 89dd3fe..51d5c85 100644
      }
  
      private void updateXform(int outerWidth, int outerHeight, int innerWidth, int innerHeight) {
-@@ -87,6 +436,14 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -87,6 +464,14 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          else XForm.makeScale(xform, invAspect, invAspect);
      }
  
@@ -2248,7 +2276,7 @@ index 89dd3fe..51d5c85 100644
      private class Finger {
          private int x;
          private int y;
-@@ -97,7 +454,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -97,7 +482,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          private final long touchTime;
  
          public Finger(float x, float y) {
@@ -2257,7 +2285,7 @@ index 89dd3fe..51d5c85 100644
              this.x = this.startX = this.lastX = (int)transformedPoint[0];
              this.y = this.startY = this.lastY = (int)transformedPoint[1];
              touchTime = System.currentTimeMillis();
-@@ -106,7 +463,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -106,7 +491,7 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          public void update(float x, float y) {
              lastX = this.x;
              lastY = this.y;
@@ -2266,7 +2294,7 @@ index 89dd3fe..51d5c85 100644
              this.x = (int)transformedPoint[0];
              this.y = (int)transformedPoint[1];
          }
-@@ -127,43 +484,296 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -127,43 +512,300 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
              return Mathf.roundPoint(dy);
          }
  
@@ -2339,7 +2367,7 @@ index 89dd3fe..51d5c85 100644
 +        removeCallbacks(longPressCheck);
 +        dropCanvasTap();
 +        com.winlator.saipen.CanvasTap.stop(canvasTapAnswer);
-+        twoFingers.end();
++        twoFingers.finish();
 +        penSender.close();
 +    }
 +
@@ -2428,7 +2456,7 @@ index 89dd3fe..51d5c85 100644
 +        lastPenY = event.getY(penIndex);
 +        /* a two-finger gesture under way ends first: a rotate drag holds
 +         * Alt+Space and the left button, and the pen would rotate, not draw */
-+        if (twoFingers.isActive()) twoFingers.end();
++        if (twoFingers.isActive()) twoFingers.finish();
 +        restingHand.clear();
 +        dropCanvasTap();
 +        /* nor is a finger under the pen a long press or an edge swipe */
@@ -2556,26 +2584,31 @@ index 89dd3fe..51d5c85 100644
                  }
                  else {
 +                    long moveStart = System.nanoTime();   /* SAI Pen: the pinch log */
++                    /* SAI Pen: two fingers are looked at together, once both are where the event
++                     * says. After each of them alone, a quick scroll was a pinch for a moment: one
++                     * finger had gone and the other not yet. Only the feel of 0.7.8 has it as it was */
++                    boolean two = numFingers == 2 && !eachFinger;
                      for (byte i = 0; i < MAX_FINGERS; i++) {
                          if (fingers[i] != null) {
                              int pointerIndex = event.findPointerIndex(i);
                              if (pointerIndex >= 0) {
                                  fingers[i].update(event.getX(pointerIndex), event.getY(pointerIndex));
 -                                handleFingerMove(fingers[i]);
-+                                if (!restingHand.hasPair()) handleFingerMove(fingers[i]);
++                                if (!two && !restingHand.hasPair()) handleFingerMove(fingers[i]);
                              }
                              else {
                                  handleFingerUp(fingers[i]);
-@@ -172,6 +782,8 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -172,6 +814,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                              }
                          }
                      }
++                    if (two && numFingers == 2 && !restingHand.hasPair()) handleFingerMove(findSecondFinger(null));
 +                    if (twoFingers.isActive()) pinchLog.move(SystemClock.uptimeMillis(), event.getEventTime(),
 +                                                             System.nanoTime() - moveStart, event.getHistorySize());
                  }
                  break;
              case MotionEvent.ACTION_UP:
-@@ -192,23 +804,385 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -192,23 +837,393 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return true;
      }
  
@@ -2583,6 +2616,7 @@ index 89dd3fe..51d5c85 100644
 +    private void readTouchWays() {
 +        com.winlator.saipen.TwoFingerWays ways = com.winlator.saipen.GestureActions.twoFingers();
 +        ignoreHand = ways.hand == com.winlator.saipen.TwoFingerWays.Hand.IGNORED;
++        eachFinger = ways.feel == com.winlator.saipen.TwoFingerWays.Feel.AS_0_7_8;
 +        tapWay = ways.tap;
 +        float toScreen = getWidth() > 0 ? xServer.screenInfo.width / (float)getWidth() : 1;
 +        tapTravel = tapWay.maxTravel(getResources().getDisplayMetrics().density * toScreen);
@@ -2598,7 +2632,7 @@ index 89dd3fe..51d5c85 100644
 +                /* and it is the first contact */
 +            case MotionEvent.ACTION_POINTER_DOWN: {
 +                float[] p = toScreen(event.getX(actionIndex), event.getY(actionIndex));
-+                return restingHand.down(pointerId, p[0], p[1], twoFingers.isDecided());
++                return restingHand.down(pointerId, p[0], p[1], twoFingers.isUnderWay());
 +            }
 +            case MotionEvent.ACTION_MOVE: {
 +                for (int i = 0; i < event.getPointerCount(); i++) {
@@ -2720,7 +2754,7 @@ index 89dd3fe..51d5c85 100644
 +     *  over to the pen). Kept, each new finger counted one too many: one
 +     *  finger was taken for a pinch, a pinch for three fingers. */
 +    private void forgetStaleFingers() {
-+        boolean any = numFingers != 0 || twoFingers.isActive();
++        boolean any = numFingers != 0 || twoFingers.isActive() && !twoFingers.isFinishing();
 +        for (byte i = 0; i < MAX_FINGERS; i++) {
 +            if (fingers[i] != null) {
 +                dropFinger(i);
@@ -2728,7 +2762,7 @@ index 89dd3fe..51d5c85 100644
 +            }
 +        }
 +        numFingers = 0;
-+        twoFingers.end();
++        twoFingers.finish();
 +        restingHand.clear();
 +        if (any) Log.i("SaiPen", "stale fingers forgotten at a new touch");
 +    }
@@ -2881,6 +2915,13 @@ index 89dd3fe..51d5c85 100644
 +            || !com.winlator.winhandler.SaiPenRequests.canvasAt(id, x, y)) canvasTap.nobody();
 +    }
 +
++    /** SAI Pen: winhandler.exe's answer to a tap or to two fingers (CanvasTap): is SAI's canvas
++     *  there, and where is the inside of its window? */
++    private void canvasIsAt(int id, boolean canvas, int left, int top, int width, int height) {
++        twoFingers.view(left, top, width, height, id == com.winlator.saipen.CanvasTap.FOR_TWO_FINGERS);
++        finishCanvasTap(canvasTap.answered(id, canvas));
++    }
++
 +    /** SAI Pen: one finger tapped, and it is known where. */
 +    private void finishCanvasTap(com.winlator.saipen.CanvasTap.Do what) {
 +        Finger finger = canvasTapFinger;
@@ -2966,7 +3007,7 @@ index 89dd3fe..51d5c85 100644
                      fourFingersTapCallback.run();
                  }
                  break;
-@@ -223,30 +1197,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -223,30 +1238,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          boolean skipPointerMove = false;
  
          Finger finger2 = numFingers == 2 ? findSecondFinger(finger1) : null;
@@ -3005,7 +3046,7 @@ index 89dd3fe..51d5c85 100644
          }
  
          if (!scrolling && numFingers <= 2 && !skipPointerMove) {
-@@ -295,19 +1254,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -295,19 +1295,32 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          if (isEnabled() && pointerButtonLeftEnabled && !xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_LEFT)) {
              xServer.injectPointerButtonPress(Pointer.Button.BUTTON_LEFT);
              fingerPointerButtonLeft = finger;
@@ -3038,7 +3079,7 @@ index 89dd3fe..51d5c85 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_LEFT);
                  fingerPointerButtonLeft = null;
              }, 30);
-@@ -317,6 +1289,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -317,6 +1330,9 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      private void releasePointerButtonRight(final Finger finger) {
          if (isEnabled() && pointerButtonRightEnabled && finger == fingerPointerButtonRight && xServer.pointer.isButtonPressed(Pointer.Button.BUTTON_RIGHT)) {
              postDelayed(() -> {
@@ -3048,7 +3089,7 @@ index 89dd3fe..51d5c85 100644
                  xServer.injectPointerButtonRelease(Pointer.Button.BUTTON_RIGHT);
                  fingerPointerButtonRight = null;
              }, 30);
-@@ -343,6 +1318,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -343,6 +1359,10 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          this.pointerButtonRightEnabled = pointerButtonRightEnabled;
      }
  
@@ -3059,7 +3100,7 @@ index 89dd3fe..51d5c85 100644
      public void setFourFingersTapCallback(Runnable fourFingersTapCallback) {
          this.fourFingersTapCallback = fourFingersTapCallback;
      }
-@@ -356,6 +1335,38 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -356,6 +1376,38 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
      }
  
      public boolean onExternalMouseEvent(MotionEvent event) {
@@ -3098,7 +3139,7 @@ index 89dd3fe..51d5c85 100644
          boolean handled = false;
          if (isEnabled() && event.isFromSource(InputDevice.SOURCE_MOUSE)) {
              int actionButton = event.getActionButton();
-@@ -379,20 +1390,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -379,20 +1431,15 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
                      handled = true;
                      break;
                  case MotionEvent.ACTION_HOVER_MOVE:
@@ -3123,7 +3164,7 @@ index 89dd3fe..51d5c85 100644
                      handled = true;
                      break;
              }
-@@ -416,8 +1422,27 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
+@@ -416,8 +1463,27 @@ public class TouchpadView extends View implements View.OnCapturedPointerListener
          return result;
      }
  

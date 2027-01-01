@@ -18,8 +18,8 @@ import java.util.Map;
  * wheel, arrow keys, or a drag while SAI's hand or its rotation is held. Nothing of
  * SAI's is changed, and no way that would may be added.
  *
- * Asked once as each gesture begins (TwoFingerGesture): a change is in use at once, but
- * never in the middle of a gesture.
+ * Asked once as each gesture begins (TwoFingerGesture): what is chosen here is in use at
+ * once, but not for a gesture already going on.
  *
  * No Android types: the JVM tests check what is read and saved.
  */
@@ -136,10 +136,31 @@ public final class TwoFingerWays {
         }
     }
 
-    /** Two fingers moving the canvas that spread clearly: a zoom from then on? */
+    /** How it is told what two fingers do, and how a turn follows them. */
+    public enum Feel implements Way {
+        NEW("new"),
+        /** just as up to 0.7.8 (TwoFingerGesture078). The percentages and Change.ANY are not for this one */
+        AS_0_7_8("0.7.8");
+
+        private final String id;
+
+        Feel(String id) {
+            this.id = id;
+        }
+
+        @Override
+        public String id() {
+            return id;
+        }
+    }
+
+    /** The fingers go on to do something else without lifting. */
     public enum Change implements Way {
-        /** what a gesture began as, it stays */
+        /** the gesture goes with them, from any of the three to any other, and a wrong start is taken back */
+        ANY("any"),
+        /** what a gesture began as, it stays; the standard up to 0.7.9-pretest1 */
         STAY("stay"),
+        /** only a move that spreads clearly becomes a zoom */
         TO_ZOOM("to_zoom");
 
         private final String id;
@@ -217,6 +238,18 @@ public final class TwoFingerWays {
         }
     }
 
+    /**
+     * How easily two fingers start each of the three, and how long they are watched
+     * before it is decided (TwoFingerGesture.decide), in percent. Hands differ, so
+     * whoever gets a zoom or a move instead of a turn can set it for their own.
+     */
+    public static final int PERCENT = 100, PERCENT_STEP = 10;
+    /** Less would be as good as off, which each of the three has of its own. */
+    public static final int EASE_MIN = 20, EASE_MAX = 300;
+    /** Less, and the canvas would move under a tap of two fingers: they may go 10 px each
+     *  (Tap.SHORT), so 20 px apart, and 70 % of TwoFingerGesture.DECIDE_PX is 21. */
+    public static final int WAIT_MIN = 70, WAIT_MAX = 300;
+
     /* under Gestures.PREF_PREFIX: Cancel in the window over SAI covers them (SettingsUndo) */
     public static final String PREF_ZOOM = Gestures.PREF_PREFIX + "two_zoom";
     public static final String PREF_ZOOM_SPEED = Gestures.PREF_PREFIX + "two_zoom_speed";
@@ -224,7 +257,12 @@ public final class TwoFingerWays {
     public static final String PREF_MOVE_SPEED = Gestures.PREF_PREFIX + "two_move_speed";
     public static final String PREF_TURN = Gestures.PREF_PREFIX + "two_turn";
 
+    public static final String PREF_FEEL = Gestures.PREF_PREFIX + "two_feel";
     public static final String PREF_CHANGE = Gestures.PREF_PREFIX + "two_change";
+    public static final String PREF_ZOOM_EASE = Gestures.PREF_PREFIX + "two_zoom_ease";
+    public static final String PREF_MOVE_EASE = Gestures.PREF_PREFIX + "two_move_ease";
+    public static final String PREF_TURN_EASE = Gestures.PREF_PREFIX + "two_turn_ease";
+    public static final String PREF_WAIT = Gestures.PREF_PREFIX + "two_wait";
     public static final String PREF_HAND = Gestures.PREF_PREFIX + "touch_hand";
     public static final String PREF_TAP = Gestures.PREF_PREFIX + "touch_tap";
 
@@ -233,14 +271,16 @@ public final class TwoFingerWays {
 
     /** The part "Two fingers", the old switch too: "Back to standard" removes these. */
     public static final List<String> PREFS = Collections.unmodifiableList(Arrays.asList(
-        PREF_ZOOM, PREF_ZOOM_SPEED, PREF_MOVE, PREF_MOVE_SPEED, PREF_TURN, PREF_CHANGE, Gestures.TWO_FINGER_DRAG_PREF));
+        PREF_FEEL, PREF_ZOOM, PREF_ZOOM_SPEED, PREF_MOVE, PREF_MOVE_SPEED, PREF_TURN, PREF_CHANGE,
+        PREF_ZOOM_EASE, PREF_MOVE_EASE, PREF_TURN_EASE, PREF_WAIT, Gestures.TWO_FINGER_DRAG_PREF));
 
     /** Is this preference one of either part? */
     public static boolean covers(String key) {
         return PREFS.contains(key) || TOUCH_PREFS.contains(key);
     }
 
-    /** What Pen does unless something else is chosen: as 0.7.5, but a resting hand is ignored. */
+    /** What Pen does unless something else is chosen: as 0.7.5, but a resting hand
+     *  is ignored, and a gesture can change while the fingers are down. */
     public static final TwoFingerWays STANDARD =
         new TwoFingerWays(Zoom.NEW, Speed.X1, Move.STEPS, Speed.X1, Turn.FOLLOW);
 
@@ -252,12 +292,22 @@ public final class TwoFingerWays {
     public final Change change;
     public final Hand hand;
     public final Tap tap;
+    /** In percent, PERCENT is the standard: more starts more easily. */
+    public final int zoomEase, moveEase, turnEase;
+    /** In percent: more watches the fingers longer. */
+    public final int wait;
+    public final Feel feel;
 
     public TwoFingerWays(Zoom zoom, Speed zoomSpeed, Move move, Speed moveSpeed, Turn turn) {
-        this(zoom, zoomSpeed, move, moveSpeed, turn, Change.STAY, Hand.IGNORED, Tap.SHORT);
+        this(zoom, zoomSpeed, move, moveSpeed, turn, Change.ANY, Hand.IGNORED, Tap.SHORT);
     }
 
     public TwoFingerWays(Zoom zoom, Speed zoomSpeed, Move move, Speed moveSpeed, Turn turn, Change change, Hand hand, Tap tap) {
+        this(zoom, zoomSpeed, move, moveSpeed, turn, change, hand, tap, PERCENT, PERCENT, PERCENT, PERCENT, Feel.NEW);
+    }
+
+    public TwoFingerWays(Zoom zoom, Speed zoomSpeed, Move move, Speed moveSpeed, Turn turn, Change change, Hand hand, Tap tap,
+                         int zoomEase, int moveEase, int turnEase, int wait, Feel feel) {
         this.zoom = zoom;
         this.zoomSpeed = zoomSpeed;
         this.move = move;
@@ -266,6 +316,11 @@ public final class TwoFingerWays {
         this.change = change;
         this.hand = hand;
         this.tap = tap;
+        this.zoomEase = zoomEase;
+        this.moveEase = moveEase;
+        this.turnEase = turnEase;
+        this.wait = wait;
+        this.feel = feel;
     }
 
     /** From the preferences (getAll()); nothing or nonsense saved is the standard way. */
@@ -281,7 +336,16 @@ public final class TwoFingerWays {
             of(Turn.values(), saved.get(PREF_TURN), STANDARD.turn),
             of(Change.values(), saved.get(PREF_CHANGE), STANDARD.change),
             of(Hand.values(), saved.get(PREF_HAND), STANDARD.hand),
-            of(Tap.values(), saved.get(PREF_TAP), STANDARD.tap));
+            of(Tap.values(), saved.get(PREF_TAP), STANDARD.tap),
+            percent(saved.get(PREF_ZOOM_EASE), EASE_MIN, EASE_MAX),
+            percent(saved.get(PREF_MOVE_EASE), EASE_MIN, EASE_MAX),
+            percent(saved.get(PREF_TURN_EASE), EASE_MIN, EASE_MAX),
+            percent(saved.get(PREF_WAIT), WAIT_MIN, WAIT_MAX),
+            of(Feel.values(), saved.get(PREF_FEEL), STANDARD.feel));
+    }
+
+    private static int percent(Object saved, int min, int max) {
+        return saved instanceof Integer && (Integer) saved >= min && (Integer) saved <= max ? (Integer) saved : PERCENT;
     }
 
     private static <W extends Way> W of(W[] all, Object id, W otherwise) {
@@ -292,7 +356,15 @@ public final class TwoFingerWays {
     /** The part "Two fingers". */
     public boolean isStandard() {
         return zoom == STANDARD.zoom && zoomSpeed == STANDARD.zoomSpeed && move == STANDARD.move
-            && moveSpeed == STANDARD.moveSpeed && turn == STANDARD.turn && change == STANDARD.change;
+            && moveSpeed == STANDARD.moveSpeed && turn == STANDARD.turn && change == STANDARD.change
+            && feel == STANDARD.feel && startsChanged() == 0;
+    }
+
+    /** How many of the percentages are not the standard, for "2 changed". */
+    public int startsChanged() {
+        int n = 0;
+        for (int p : new int[] {zoomEase, moveEase, turnEase, wait}) if (p != PERCENT) n++;
+        return n;
     }
 
     /** The part "Resting hand and taps". */
@@ -302,20 +374,24 @@ public final class TwoFingerWays {
 
     /** For Report a problem and the pinch log. */
     public String zoomWords() {
-        return words(zoom, STANDARD.zoom, zoomSpeed);
+        return words(zoom, STANDARD.zoom, zoomSpeed) + easeWords(zoomEase);
     }
 
     public String moveWords() {
-        return words(move, STANDARD.move, moveSpeed);
+        return words(move, STANDARD.move, moveSpeed) + easeWords(moveEase);
     }
 
     public String turnWords() {
-        return words(turn, STANDARD.turn, Speed.X1);
+        return words(turn, STANDARD.turn, Speed.X1) + easeWords(turnEase);
+    }
+
+    private static String easeWords(int ease) {
+        return ease == PERCENT ? "" : ", starts at " + ease + " %";
     }
 
     /** The rest, for Report a problem. */
     public String touchWords() {
-        return "a move may become a zoom: " + (change == Change.TO_ZOOM ? "yes" : "no") + " (standard: no)"
+        return "watched for " + wait + " %" + (wait == PERCENT ? " (standard)" : "") + "; feel " + words(feel, STANDARD.feel, Speed.X1) + "; change in the middle " + words(change, STANDARD.change, Speed.X1)
             + "; resting hand " + words(hand, STANDARD.hand, Speed.X1) + "; finger taps " + words(tap, STANDARD.tap, Speed.X1);
     }
 

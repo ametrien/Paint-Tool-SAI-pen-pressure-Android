@@ -706,11 +706,13 @@ static void test_canvas_at(void)
     CHECK(wh_read_canvas_at(&r, &id, &x, &y) && id == 70000 && x == 1310 && y == -6, "CANVAS_AT: number and point");
     struct wh_reader cut = { q.d, 12, 1 };
     CHECK(!wh_read_canvas_at(&cut, &id, &x, &y), "CANVAS_AT: one cut short is no question");
+    /* CanvasTapTest.theAnswerAsWinhandlerPacksIt has the same bytes */
     unsigned char out[WH_CANVAS_AT_SIZE];
-    wh_pack_canvas_at(out, 70000, 1);
-    CHECK(memcmp(out, "\x6e\x70\x11\x01\x00\x01", 6) == 0, "CANVAS_AT: the answer, a canvas");
-    wh_pack_canvas_at(out, -1, 0);
-    CHECK(memcmp(out, "\x6e\xff\xff\xff\xff\x00", 6) == 0, "CANVAS_AT: the answer, not one");
+    wh_pack_canvas_at(out, 70000, 1, (const int32_t[4]) { 404, -6, 595, 619 });
+    CHECK(sizeof out == 22 && memcmp(out, "\x6e\x70\x11\x01\x00\x01\x94\x01\x00\x00\xfa\xff\xff\xff\x53\x02\x00\x00\x6b\x02\x00\x00", 22) == 0,
+        "CANVAS_AT: the answer, a canvas and the inside of its window");
+    wh_pack_canvas_at(out, -1, 0, (const int32_t[4]) { 0, 0, 0, 0 });
+    CHECK(memcmp(out, "\x6e\xff\xff\xff\xff\x00\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0", 22) == 0, "CANVAS_AT: the answer, not one");
 
     CHECK(wh_is_canvas_title(L"NewCanvas1 (25%)", 0) && wh_is_canvas_title(L"NewCanvas1 (*) (25%)", 0), "a canvas, saved or not");
     CHECK(wh_is_canvas_title(L"NewCanvas1 (*) (25%)", 1), "a floating view");

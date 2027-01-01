@@ -339,7 +339,7 @@ SAI にはなかったいくつかの機能を加えます。
 > [問題の報告](#問題の報告)をご覧ください。
 >
 > <details>
-> <summary>新機能、0.4.19 から 0.7.8 まで</summary>
+> <summary>新機能、0.4.19 から 0.7.9 まで</summary>
 >
 > 空いた時間に、[macOS 版](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix)と一緒に作っています。
 > Reddit での最初の公開のあと、以下の改善は皆さんのコメントや報告のおかげで生まれました。本当にありがとうございます！
@@ -478,6 +478,9 @@ SAI にはなかったいくつかの機能を加えます。
 >   コントローラーのプロファイル）をダウンロードする機能は無効にしました。
 > - **0.7.8：** 修正：指でタップしたり、手が画面に軽く触れたりすると、キャンバスに点が付いていました。
 >   SAI2 のボタンやメニューは、これまでどおり指で押せます。
+> - **0.7.9：** 2本指でのキャンバスの回転が始まりやすくなり、指と同じ角度だけ回ります。指を離さずに、
+>   拡大縮小・移動・回転を切り替えられます。それぞれの始まりやすさは「ジェスチャー」で調整でき、
+>   「操作感」の「0.7.8 までと同じ」で以前の動きに戻せます。
 >
 > </details>
 
@@ -1762,7 +1765,7 @@ Pen は、純正の S Pen が付いた自分の端末2台、**Galaxy Tab S6 Lite
 | Samsung Galaxy Tab S10 FE+ |  |  | とてもよく動作します。Itbit のキーボードではスペースキーが効かず、Ctrl+Z / Ctrl+Y は何度か押すか、ペンを画面から離さないと効かないことがあります | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u3p2z9eh5hh/) |
 | Samsung Galaxy Tab S10+ |  | Alpha.2026.12.06 | 動作します。ユーザーさんが 2011 年に描いた初期のデジタル絵の一枚を SAI 2 で描き直しました。線画と色塗り、たくさんのレイヤー（報告にスクリーンショットがあります）。2 人目のユーザーさん（Tab S10+ 5G、Wacom One のペン）：テクスチャ付きの背景まで描いた絵を 3～4 時間で完成、問題なし。ブラシと設定は PC から取り込みました | ユーザー 1：[1](https://x.com/Kogameh/status/2130440476646080646), [2](https://x.com/Kogameh/status/2130723014442623126); ユーザー 2：[1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19uzfiuodx2it/) |
 | Samsung Galaxy Tab S11, S Pen |  |  | とてもよく動き、PC の SAI とまったく同じ感覚です（最初の 15 分を過ぎてから）。 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tao3vw01ssg/) |
-| Samsung Galaxy Tab S11 Ultra |  |  | 動作します。0.7.8 では 2 本指でキャンバスを回転しようとすると、拡大縮小や移動になることがよくありました。テスト版 0.7.9-pretest1 でかなり改善しました。ユーザーさんのジェスチャー設定：拡大縮小と回転は 100%、移動は 130% | [1](https://x.com/noempess/status/2138525704598044752), [2](https://x.com/noempess/status/2138768228696600650) |
+| Samsung Galaxy Tab S11 Ultra |  |  | 動作します。0.7.8 では 2 本指でキャンバスを回転しようとすると、拡大縮小や移動になることがよくありました。0.7.9 でかなり改善しました（ユーザーさんが試したのは最初のテスト版です）。ユーザーさんのジェスチャー設定：拡大縮小と回転は 100%、移動は 130% | [1](https://x.com/noempess/status/2138525704598044752), [2](https://x.com/noempess/status/2138768228696600650) |
 | Samsung Galaxy Note 10+, S Pen |  |  | とてもよく動作し、筆圧も使えます | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19uo1vshs0npg/) |
 | Ugee UT2 |  | Alpha.2026.10.19 | ペンは筆圧付きで描けます。ペンにホバーはありません。0.4.20 より前は、ほとんどのストロークがブラシの最大サイズの点から始まっていました。0.4.20 で修正し、ユーザーさんが Ugee で確認してくれました | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sw7m7yipvy9/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swb9t3uq5fm/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sz9ycgcwwed/) |
 | Ugee Triopad UT3 |  |  | 動作します | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t38feshcxz5/) |

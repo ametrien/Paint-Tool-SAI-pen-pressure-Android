@@ -628,10 +628,9 @@
     <string name="saipen_whats_new_title">Pen %1$s 的新功能</string>
     <string name="saipen_whats_new_cheat">所有手势及更多内容：本屏幕上的“更多”>“关于 Pen”。</string>
     <string-array name="saipen_whats_new">
-        <item>开始屏幕上的检查现在也会查看 SAI2 的版本和笔设置，如有问题会告诉您怎么解决。</item>
-        <item>下载了更新的 SAI2？Pen 会提醒您，点一下即可切换。切换前可以先把设置保存为 zip，现在也包括您在 Pen 中隐藏的笔刷。</item>
-        <item>一只手可以放在屏幕上，同时用另一只手的两根手指缩放、移动或旋转。详见“手势”。</item>
-        <item>Pen 能更快找到 SAI2，平板刚重启后尤其明显。</item>
+        <item>现在不用抬起手指，就能在缩放、移动和旋转之间切换。如果 Pen 一开始判断错了，会撤回并改做正确的动作。</item>
+        <item>旋转更容易触发；无论手指在画布的什么位置，手指转多少，画布就转多少。</item>
+        <item>更喜欢以前的手感？在“手势”>“双指：缩放、移动、旋转”>“手感”中，可以恢复到与 0.7.8 及之前完全一样。</item>
     </string-array>
     <!-- the start screen's twelve buttons and their pages -->
     <string name="saipen_tile_brushes">笔刷</string>

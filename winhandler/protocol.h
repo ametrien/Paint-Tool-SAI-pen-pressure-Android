@@ -619,7 +619,7 @@ static inline int wh_sai_state_answer(int found, int enabled)
  * 2026-11-22). We only ask Windows about windows: which one is at the point, its
  * title, its inside. The title stays here: it has the drawing's name in it.
  */
-#define WH_CANVAS_AT_SIZE (1 + 4 + 1)
+#define WH_CANVAS_AT_SIZE (1 + 4 + 1 + 4 * 4)
 
 /* CANVAS_AT: int the question's number, int x, int y (pixels of the screen) */
 static inline int wh_read_canvas_at(struct wh_reader *r, int32_t *id, int32_t *x, int32_t *y)
@@ -630,12 +630,17 @@ static inline int wh_read_canvas_at(struct wh_reader *r, int32_t *id, int32_t *x
     return r->pos <= r->len;
 }
 
-/* the answer: byte 110, int the question's number, byte 1 a canvas, 0 not */
-static inline void wh_pack_canvas_at(unsigned char out[WH_CANVAS_AT_SIZE], int32_t id, int canvas)
+/* the answer: byte 110, int the question's number, byte 1 a canvas, 0 not, then the
+ * inside of the canvas's window: int x, int y, int width, int height (pixels of the
+ * screen). All 0 if the point is on no canvas's window; on its scroll bars it is
+ * no canvas (a tap there is a click), but the window is known. The app turns the
+ * canvas around the middle of it (TwoFingerGesture). */
+static inline void wh_pack_canvas_at(unsigned char out[WH_CANVAS_AT_SIZE], int32_t id, int canvas, const int32_t inside[4])
 {
     out[0] = WH_CANVAS_AT;
     wh_put_i32(out + 1, id);
     out[5] = canvas ? 1 : 0;
+    for (int i = 0; i < 4; i++) wh_put_i32(out + 6 + 4 * i, inside[i]);
 }
 
 /* A canvas's title: anything, then " (", a number, maybe with a decimal point,

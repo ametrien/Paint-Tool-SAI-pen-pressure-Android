@@ -2,14 +2,15 @@ package com.winlator.saipen;
 
 /**
  * Two fingers on the canvas: drag them to scroll the canvas in any
- * direction, spread or pinch them to zoom at the point between them.
+ * direction, spread or pinch them to zoom at the point between them, turn
+ * them to turn it.
  *
  * Winlator's own two-finger handling only scrolled up and down (wheel
  * buttons 4 and 5), and read a pinch as "hold one finger, drag with the
- * other" = a left-button drag. Here a gesture is one of two kinds, decided
- * by what happens first:
+ * other" = a left-button drag. Here the canvas does one of three things at a
+ * time, the one the fingers do most (Shares):
  *
- * - SCROLL (the fingers moved together by SCROLL_START_PX first): one
+ * - SCROLL (the fingers move together): one
  *   wheel notch per SCROLL_PX_PER_CLICK, both axes, sent to our wintab32.dll
  *   as "S <dx> <dy>" lines (notchMove); the DLL presses SAI's own Scroll View
  *   arrow keys (issue #24 on the Mac). Up to 0.6.2 these were X wheel
@@ -20,18 +21,29 @@ package com.winlator.saipen;
  *   the fingers and not in notches. Not unless asked for: the drag starts
  *   with a left press under the fingers, so over a panel it is a press on
  *   that panel, which the notches never are.
- * - ZOOM (the spread changed by ZOOM_START_RATIO first): SAI's own zoom,
+ * - ZOOM (the spread changes): SAI's own zoom,
  *   through the DLL's "Z <steps>" line at the point where the pinch began.
  *   SAI zooms only its canvas, in fixed steps, and redraws after each.
- * - ROTATE (the fingers turned around each other first, measured as the arc
- *   a fingertip travelled): SAI's own free rotation, Alt+Space + left drag.
- *   The cursor is dragged around the point where the gesture began, as far
- *   as the fingers have turned, so SAI turns the view along with them.
+ * - ROTATE (the fingers turn around each other, measured as the arc
+ *   the fingertips travelled): SAI's own free rotation, Alt+Space + left drag.
+ *   The cursor goes around the middle of SAI's canvas window as far as the
+ *   fingers have turned, so SAI turns the view along with them (beginTurn).
  *   THE TRAP of the first try: SAI2's Rotate View CW/CCW have NO default
  *   keys, and Delete (taken for Rotate Left) is Erase Layer.
  *
- * Each of the three can go another way, or be off (TwoFingerWays, chosen under
- * Gestures): asked once, as a gesture begins, and kept until it ends.
+ * It changes to another of the three in the middle of a gesture (lookAgain):
+ * - what so far looked like one thing turns out to be another: what little the
+ *   first had done is taken back, and the canvas catches up with the fingers;
+ * - or the fingers did one thing and now do the next: the first stays as it is.
+ * Up to 0.7.9-pretest1 the first decision was final, so a turn that began a
+ * little like a pinch stayed a zoom until the fingers lifted.
+ * SAI does only one of them at a time, so the first is always ended before the
+ * next begins, and that one waits until SAI is ready for it (mayDrag, zoomBy).
+ *
+ * Each of the three can go another way, or be off, and the changing can be
+ * switched off (TwoFingerWays, chosen under Gestures): asked once, as a gesture
+ * begins, and kept until it ends. Whoever wants the feel of 0.7.8 back gets just
+ * that: TwoFingerGesture078 has the whole gesture then.
  *
  * How the zoom is paced, and why:
  * - one SAI step per 18 % of finger spread (SPREAD_PER_STEP), the first at
@@ -80,20 +92,89 @@ public final class TwoFingerGesture {
     public static final float SCROLL_PX_PER_CLICK = 100f;
 
     /**
-     * A gesture is decided once the fingers have travelled together, or
-     * their spread has changed, by this many X screen pixels: whichever of
-     * the two is bigger then. A pinch moves the fingers apart while the
-     * point between them stays; a scroll moves that point while the spread
-     * stays.
+     * Nothing is decided before the fingers have gone this far, X screen
+     * pixels: apart, together, or around each other (one fingertip's way).
+     * A pinch moves the fingers apart while the point between them stays; a
+     * scroll moves that point while the spread stays.
      *
-     * THE TRAP: deciding by "spread +10 % before 40 px of travel" (0.3.3)
+     * No hand does only one of the three, so they are compared (Shares), and
+     * if nothing is CLEARLY ahead the fingers are watched a little longer, up
+     * to LATEST_PX. And as long as nothing has come of it in SAI it is decided
+     * anew (look): a hand often grips or opens first and turns a moment later.
+     * Nobody sees that, as a zoom's first step comes at +10 % and a scroll's
+     * first notch after 100 px. Once SAI has done something: lookAgain.
+     *
+     * THE TRAPS: deciding by "spread +10 % before 40 px of travel" (0.3.3)
      * took scrolls for zooms: fingers drift apart a little while they move,
      * and +10 % of a 200 px spread is only 20 px.
+     * And up to 0.7.8 the first of the three to reach 30 px won, where a pinch
+     * counted both fingertips' way and a turn only one's: turning was hard to
+     * start (Galaxy Tab S11 Ultra, 2026-12-29), and always a scroll if the hand
+     * turned around a point outside the two fingers.
      */
-    public static final float DECIDE_PX = 30f;
+    static final float DECIDE_PX = 30f;
+
+    /** This far, and what is ahead is taken, clearly or not. */
+    static final float LATEST_PX = 90f;
+
+    /** Clearly ahead: this many times the next one. */
+    static final float CLEARLY = 1.25f;
+
+    /**
+     * What a turn and a move count for next to a pinch, and a turn next to a move: the
+     * standard, which the percentages under Gestures go on from (TwoFingerWays.turnEase and
+     * the others).
+     *
+     * A pinch is measured by both fingertips' way and a turn by one's, so a turn would
+     * count twice. It is less, as every pinch turns the line between the
+     * fingers a little: in the three pinches in the reports up to 0.7.1 (issues #15,
+     * #16, #18) the fingertips went up to 0.9 times as far around as apart. A move
+     * counts a little less, as a thumb that stays behind moves the middle in a pinch
+     * and in a turn alike. And whoever only moves the canvas hardly turns the fingers, but
+     * a hand that turns from the wrist takes their middle along: TURN_TO_MOVE lets that
+     * be a turn as long as it turns around a point less than 1.4 finger spreads away.
+     *
+     * This and the numbers below were chosen with made-up hands, as untidy as those three
+     * pinches, and with 31 real gestures of one person on a Galaxy Tab S6 Lite and variants
+     * of them (2026-12-31).
+     */
+    static final float TURN_COUNTS = 1.4f, MOVE_COUNTS = 0.85f, TURN_TO_MOVE = 2.8f;
+
+    /** Fingers this far apart (about 6 cm on a tablet) hardly open any further to zoom: the wider they
+     *  were at the start of the gesture, the less it counts that they open. */
+    static final float WIDE_PX = 560f;
+
+    /** Change.ANY: something else has to be ahead by this much since the gesture began, or it would go to
+     *  and fro where two are even. */
+    static final float SURE = 1.1f;
+
+    /** Change.ANY, one thing and then the next: each is this many times the others in its part of the gesture. */
+    static final float ONLY = 3.5f;
+
+    /** And the next one has gone on for so long that it is not just how the first one ends: fingers curl a
+     *  little at the end of a pinch, and the hand drifts. X screen pixels, and degrees for a turn. */
+    static final float NEXT_ZOOM_PX = 70f, NEXT_MOVE_PX = 230f, NEXT_TURN_PX = 45f, NEXT_DEGREES = 25f;
+
+    /** What the fingers did this far they meant to do, and it stays; less was a wrong start and is taken back. */
+    static final float MEANT_PX = 130f, MEANT_DEGREES = 10f;
+
+    /** A turn or SAI's hand that starts late makes up for it in this time, and one that is taken back goes
+     *  back in this time, ms: at once, the canvas would jump. */
+    static final long CATCH_MS = 150, BACK_MS = 100;
+
+    /** A drag waits this long for notches still on their way through our DLL, ms: SAI must have them first. */
+    static final long NOTCH_MS = 50;
+
+    /** A turn waits this long at most to hear where SAI's canvas is, ms (Sink.askView). */
+    static final long VIEW_MS = 150;
 
     /** One SAI zoom step per this change of the finger spread. */
     public static final double SPREAD_PER_STEP = 1.18;
+
+    /** The same in percent at this zoom speed, as shown under Gestures: 18 at 1. */
+    public static int percentPerStep(TwoFingerWays.Speed speed) {
+        return (int) Math.round((Math.pow(SPREAD_PER_STEP, 1 / speed.factor) - 1) * 100);
+    }
 
     /** How far past the last step the spread must go for the next one, in
      *  steps (while moving; at the end half a step is enough). */
@@ -102,9 +183,8 @@ public final class TwoFingerGesture {
     /** No more steps than this in one pinch, either way. */
     public static final int MAX_ZOOM_STEPS = 16;
 
-    /** The rotate drag's radius around the gesture's start point, at least
-     *  (X screen pixels): a small circle makes SAI's angle jumpy. */
-    public static final float MIN_ROTATE_RADIUS = 150f;
+    /** The rotate drag's circle, at least (X screen pixels): a small one makes SAI's angle jumpy. */
+    static final float MIN_ROTATE_RADIUS = 150f;
 
     /** Our DLL presses an arrow key for every 70 of a notch's 120 (PAN_UNIT_DEFAULT in
      *  wintab32.c). Move.FINE sends just that. THE TRAP: less, and slow fingers move
@@ -117,7 +197,8 @@ public final class TwoFingerGesture {
     /** Move.HOPS: SAI's hand moves on after this much travel, X screen pixels. */
     public static final float HOP_PX = 60f;
 
-    /** Turn.CLEAR: a turn has to be this many times the pinch or the move in it. */
+    /** Turn.CLEAR: a turn has to be this many times the pinch or the move in it, as up to
+     *  0.7.8: TURN_COUNTS and TURN_TO_MOVE are not for this one. */
     public static final float CLEAR_TURN = 2f;
 
     /** Turn.STEPS_...: how far past the last angle the fingers must turn for the
@@ -127,7 +208,7 @@ public final class TwoFingerGesture {
     /** Change.TO_ZOOM: a move becomes a zoom once the spread has changed by this much
      *  since the gesture began, X screen pixels, and by more than the fingers have
      *  travelled. Twice DECIDE_PX: fingers drift apart a little while they move. */
-    public static final float CHANGE_PX = 60f;
+    static final float CHANGE_PX = 60f;
 
     /** Fingers closer than this (X screen pixels) give no usable spread. */
     private static final float MIN_SPREAD = 8f;
@@ -155,6 +236,16 @@ public final class TwoFingerGesture {
         void panDrag(int x, int y);
         /** Let the canvas go (button up, Space up). */
         void panEnd();
+        /** Move the canvas by this much in one line, as our DLL counts (PenWire.scrollLine). */
+        default void shift(int dx, int dy) {}
+        /** Zoom steps are on their way to SAI, or it has not drawn them yet (ZoomPacer.busy). */
+        default boolean zooming() {
+            return false;
+        }
+        /** Where is SAI's canvas at this point? The answer comes to view(). False: nobody to ask. */
+        default boolean askView(int x, int y) {
+            return false;
+        }
     }
 
     /** Told how each gesture goes, for the pinch log (PinchLog). */
@@ -163,40 +254,179 @@ public final class TwoFingerGesture {
         /** "zoom", "scroll", "pan" (a scroll with SAI's hand) or "rotate", and what decided it: X screen
          *  pixels of spread change, midpoint travel and fingertip arc */
         void decided(String mode, float spread, float travel, float arc);
+        /** It is something else from here on, decided() says what. takenBack: what it had done until now is undone. */
+        default void changed(boolean takenBack) {}
         /** The fingers are done; cancelled: taken back as a palm. */
         void ended(boolean cancelled);
     }
 
-    private enum Mode { NONE, SCROLL, ZOOM, ROTATE }
+    enum Mode { NONE, ZOOM, SCROLL, ROTATE }
+
+    /** The two fingers at one moment. */
+    private static final class Place {
+        /** the point between them, and how far apart they are, X screen pixels */
+        float x, y, spread;
+        /** how far the line between them has turned since they came down */
+        double turned;
+
+        void set(Place p) {
+            x = p.x;
+            y = p.y;
+            spread = p.spread;
+            turned = p.turned;
+        }
+
+        float apart(Place from) {
+            return Math.abs(spread - from.spread);
+        }
+
+        float along(Place from) {
+            return (float) Math.hypot(x - from.x, y - from.y);
+        }
+
+        /** how far a fingertip moved along the circle around the point between them */
+        float around(Place from) {
+            return (float) Math.abs(turned - from.turned) * Math.max(from.spread, MIN_SPREAD) / 2f;
+        }
+    }
+
+    /** What the fingers did between two moments, and which of the three they did most. */
+    static final class Shares {
+        /** how far they went that way, X screen pixels; 0 for one that is switched off: it decides nothing */
+        float zoom, move, turn;
+        /** the one that is ahead, and how many times the nearer of the other two it counts for */
+        Mode most = Mode.NONE;
+        float lead;
+
+        /** whole: all of the gesture so far (WIDE_PX) */
+        Shares of(TwoFingerWays ways, Place from, Place to, boolean whole) {
+            boolean wide = whole && to.spread > from.spread && from.spread > WIDE_PX;
+            return of(ways, to.apart(from), to.along(from), to.around(from), wide ? WIDE_PX / from.spread : 1);
+        }
+
+        /**
+         * spread, travel, arc: how far they went apart, together and (one fingertip) around each
+         * other, X screen pixels. zoomCounts: what the spread counts for.
+         *
+         * Each way's percentage (Gestures, "How easily each one starts") makes it count for more or
+         * less against the others. When something is decided depends on how far the fingers went, not
+         * on the percentages, or a high one would start by itself as the fingers land.
+         */
+        Shares of(TwoFingerWays ways, float spread, float travel, float arc, float zoomCounts) {
+            boolean clear = ways.turn == TwoFingerWays.Turn.CLEAR;
+            zoom = ways.zoom == TwoFingerWays.Zoom.OFF ? 0 : spread;
+            move = ways.move == TwoFingerWays.Move.OFF ? 0 : travel;
+            turn = ways.turn == TwoFingerWays.Turn.OFF ? 0 : clear ? arc / CLEAR_TURN : arc;
+            float z = zoom * zoomCounts * ways.zoomEase, m = move * ways.moveEase, t = turn * ways.turnEase;
+            float mz = m * MOVE_COUNTS, tz = clear ? t : t * TURN_COUNTS, tm = clear ? t / MOVE_COUNTS : t * TURN_TO_MOVE;
+            float zooms = Math.min(times(z, tz), times(z, mz)), moves = Math.min(times(mz, z), times(m, tm)),
+                turns = Math.min(times(tz, z), times(tm, m));
+            lead = Math.max(turns, Math.max(moves, zooms));
+            most = lead == turns ? Mode.ROTATE : lead == moves ? Mode.SCROLL : Mode.ZOOM;
+            return this;
+        }
+
+        float px(Mode mode) {
+            return mode == Mode.ZOOM ? zoom : mode == Mode.SCROLL ? move : turn;
+        }
+
+        private static float times(float a, float b) {
+            return a == 0 ? 0 : b == 0 ? Float.MAX_VALUE : a / b;
+        }
+    }
+
+    /** One axis of the moves sent through our DLL, and what it makes of them: a press of an arrow key for
+     *  every KEY_UNITS, and what is left over counts for the next one if that comes within KEEP_MS. */
+    private static final class Keys {
+        private static final long KEEP_MS = 250;
+        private int pressed, left;
+        private long at;
+
+        void sent(int units, long now) {
+            if (now - at > KEEP_MS) left = 0;
+            at = now;
+            left += units;
+            pressed += left / KEY_UNITS;
+            left %= KEY_UNITS;
+        }
+
+        /** What makes it press as often the other way. */
+        int back() {
+            return pressed == 0 ? 0 : -(pressed * KEY_UNITS + left);
+        }
+
+        void clear() {
+            pressed = left = 0;
+        }
+    }
 
     private final Sink sink;
+    /** Feel.AS_0_7_8: it does it all */
+    private final TwoFingerGesture078 before;
     private Watch watch;
-    private boolean active = false;
-    private Mode mode = Mode.NONE;
-    private float startMidX, startMidY, lastMidX, lastMidY;
-    private double startLogSpread, logScale;
-    private float startSpread;
-    private float accumX, accumY;
-    private boolean cursorPlaced = false;
-    private int zoomSent;
-    private boolean rotating;
-    private int lastRotX, lastRotY;
-    private double startAngle, lastAngle, turned;
-    /* Turn.CLEAR: turned this far when it was decided. Turn.STEPS_...: the canvas is turned this far */
-    private double turnZero, turnedSteps;
+    private java.util.function.LongSupplier clock = () -> System.nanoTime() / 1_000_000;
     private java.util.function.Supplier<TwoFingerWays> chosen = () -> TwoFingerWays.STANDARD;
     /* how this gesture goes */
     private TwoFingerWays ways = TwoFingerWays.STANDARD;
-    /* this gesture scrolls with the hand, and the hand is down */
-    private boolean byDrag, panning;
-    private int lastPanX, lastPanY;
+
+    private boolean active;
+    /* the fingers have lifted, and SAI has to finish something before it gets the rest */
+    private boolean finishing;
+    private Mode mode = Mode.NONE;
+    /* the fingers now, and when what the gesture is began */
+    private final Place here = new Place(), start = new Place();
+    /* and the last of the places they were in since then, PAST_PX apart */
+    private final Place[] past = new Place[256];
+    private static final float PAST_PX = 3f;
+    private int pasts;
+    private final Shares whole = new Shares(), part = new Shares();
+    private double lastAngle;
+    /* gone far enough to be one of the three, though perhaps not clear yet which */
+    private boolean underWay;
+    /* it has done something in SAI, or will when the fingers lift */
+    private boolean settled;
+    /* it has been something else before */
+    private boolean changed;
+
+    private float aimX, aimY;
+    private boolean cursorPlaced;
+    private int zoomSent;
+    /* a zoom that took over: its first step went alone, and the others are due */
+    private boolean stepsDue;
+    /* moved by steps: how many, right and down positive */
+    private int stepsX, stepsY;
+    private final Keys keysX = new Keys(), keysY = new Keys();
+    private long notchAt = -KEEP_LONG;
+    private static final long KEEP_LONG = 1_000_000;
+
+    /* a drag is held: SAI's rotation or its hand. `returning`: it goes back to where it began */
+    private boolean rotating, panning, returning;
+    /* one was held in this gesture: what goes to SAI after it must not overtake its end */
+    private boolean dragged;
+    private int lastX, lastY;
+    private long dragAt, backAt, waitsSince = -1;
+    /* the turn: the circle the cursor goes around, where on it it began, and how far it is; the hand: where it went down */
+    private double centreX, centreY, radius, beganAt, shown;
+    private float handX, handY;
+    /* what the fingers had done before the drag began: made up for within CATCH_MS */
+    private double owedTurn, owedX, owedY, backFrom, backX, backY;
+    private double turnZero, turnedSteps;
+
+    /* where SAI's canvas is on the X screen, as last heard */
+    private int viewX, viewY, viewWidth, viewHeight;
+    private boolean asked;
+    private long askedAt;
 
     public TwoFingerGesture(Sink sink) {
         this.sink = sink;
+        before = new TwoFingerGesture078(sink);
+        before.setWays(() -> ways);
+        for (int i = 0; i < past.length; i++) past[i] = new Place();
     }
 
     public void setWatch(Watch watch) {
         this.watch = watch;
+        before.setWatch(watch);
     }
 
     /** Asked as each gesture begins: how it zooms, moves and turns. */
@@ -204,49 +434,80 @@ public final class TwoFingerGesture {
         this.chosen = chosen;
     }
 
+    /** Milliseconds that only go on, for the tests. */
+    void setClock(java.util.function.LongSupplier clock) {
+        this.clock = clock;
+    }
+
     /** How the gesture going on (or the last one) goes. */
     public TwoFingerWays ways() {
         return ways;
     }
 
-    public boolean isActive() {
-        return active;
+    /** How its zoom goes to SAI. After a turn or SAI's hand in the same gesture as a mouse's wheel, which
+     *  waits in line behind the end of that drag. THE TRAP: a line to our DLL overtakes it, and SAI
+     *  takes no zoom while a drag is held (seen with SAI under Wine on a Mac, 2026-12-31). */
+    public TwoFingerWays.Zoom zoomBy() {
+        return dragged && !before.isActive() ? TwoFingerWays.Zoom.WHEEL : ways.zoom;
     }
 
-    /** Zoom, move or turn: is it known which this is? */
-    public boolean isDecided() {
-        return active && mode != Mode.NONE;
+    public boolean isActive() {
+        return active || before.isActive();
+    }
+
+    /** The fingers have lifted, and SAI still gets the rest (tick). */
+    public boolean isFinishing() {
+        return finishing;
+    }
+
+    /** Two fingers are in the middle of a zoom, a move or a turn, known or not yet clear which. */
+    public boolean isUnderWay() {
+        return active && !finishing && underWay || before.isDecided();
+    }
+
+    /**
+     * Where SAI's canvas is on the X screen, the inside of its window: SAI turns it around the
+     * middle of that. answer: to Sink.askView, for this gesture; width 0: no canvas there, so the
+     * one last heard of stays.
+     */
+    public void view(int left, int top, int width, int height, boolean answer) {
+        if (width > 0 && height > 0) {
+            viewX = left;
+            viewY = top;
+            viewWidth = width;
+            viewHeight = height;
+        }
+        if (answer) asked = false;
     }
 
     /** Both fingers' current X screen points. */
     public void move(float x1, float y1, float x2, float y2) {
-        float midX = (x1 + x2) / 2f, midY = (y1 + y2) / 2f;
-        double logSpread = Math.log(Math.max(MIN_SPREAD, (float) Math.hypot(x2 - x1, y2 - y1)));
+        if (finishing) finish();
+        if (!active) {
+            if (!before.isActive()) ways = chosen.get();
+            if (ways.feel == TwoFingerWays.Feel.AS_0_7_8) {
+                before.move(x1, y1, x2, y2);
+                return;
+            }
+        }
+        here.x = (x1 + x2) / 2f;
+        here.y = (y1 + y2) / 2f;
+        here.spread = (float) Math.hypot(x2 - x1, y2 - y1);
+        double angle = Math.atan2(y2 - y1, x2 - x1);
         if (!active) {
             active = true;
             mode = Mode.NONE;
-            ways = chosen.get();
-            startMidX = lastMidX = midX;
-            startMidY = lastMidY = midY;
-            startLogSpread = logSpread;
-            startSpread = (float) Math.hypot(x2 - x1, y2 - y1);
-            logScale = 0;
-            accumX = accumY = 0;
-            cursorPlaced = false;
-            zoomSent = 0;
-            rotating = false;
-            startAngle = lastAngle = Math.atan2(y2 - y1, x2 - x1);
-            turned = turnZero = turnedSteps = 0;
+            underWay = settled = changed = dragged = false;
+            here.turned = 0;
+            lastAngle = angle;
+            start.set(here);
+            pasts = 0;
+            remember();
+            asked = sink.askView(Math.round(here.x), Math.round(here.y));
+            askedAt = clock.getAsLong();
             if (watch != null) watch.begun();
             return;
         }
-
-        logScale = logSpread - startLogSpread;
-        accumX += midX - lastMidX;
-        accumY += midY - lastMidY;
-        lastMidX = midX;
-        lastMidY = midY;
-        double angle = Math.atan2(y2 - y1, x2 - x1);
         double dA = angle - lastAngle;
         /* the line between the fingers has no direction: Android may hand the
          * two fingers over in swapped order, which flips the angle by 180 deg
@@ -254,88 +515,232 @@ public final class TwoFingerGesture {
          * scroll and pinch was taken for a turn). Wrap into +-90 deg. */
         while (dA > Math.PI / 2) dA -= Math.PI;
         while (dA < -Math.PI / 2) dA += Math.PI;
-        turned += dA;
+        here.turned += dA;
         lastAngle = angle;
+        remember();
 
-        if (mode == Mode.NONE) {
-            float spreadChange = Math.abs((float) Math.hypot(x2 - x1, y2 - y1) - startSpread);
-            float travel = (float) Math.hypot(midX - startMidX, midY - startMidY);
-            /* how far a fingertip moved along the circle around the midpoint */
-            float arc = (float) Math.abs(turned) * Math.max(startSpread, MIN_SPREAD) / 2f;
-            /* what is switched off decides nothing: the fingers still do the others */
-            float zoom = ways.zoom == TwoFingerWays.Zoom.OFF ? 0 : spreadChange;
-            float scroll = ways.move == TwoFingerWays.Move.OFF ? 0 : travel;
-            float turn = ways.turn == TwoFingerWays.Turn.OFF ? 0
-                : ways.turn == TwoFingerWays.Turn.CLEAR ? arc / CLEAR_TURN : arc;
-            float most = Math.max(turn, Math.max(zoom, scroll));
-            if (most >= DECIDE_PX) {
-                mode = most == turn ? Mode.ROTATE : zoom > scroll ? Mode.ZOOM : Mode.SCROLL;
-                byDrag = mode == Mode.SCROLL && ways.move.byHand();
-                /* a long way for the canvas to jump at once: it turns from here on */
-                if (ways.turn == TwoFingerWays.Turn.CLEAR) turnZero = turned;
-                if (watch != null)
-                    watch.decided(byDrag ? "pan" : mode.name().toLowerCase(java.util.Locale.ROOT), spreadChange, travel, arc);
+        /* as long as nothing has come of it, it costs nothing to think again */
+        if (!settled) look(false);
+        else if (ways.change == TwoFingerWays.Change.ANY) lookAgain();
+        else if (ways.change == TwoFingerWays.Change.TO_ZOOM && mode == Mode.SCROLL && ways.zoom != TwoFingerWays.Zoom.OFF
+            && here.apart(start) >= CHANGE_PX && here.apart(start) > here.along(start)) change(Mode.ZOOM, start);
+        follow();
+    }
+
+    private void remember() {
+        if (pasts > 0) {
+            Place last = past[(pasts - 1) % past.length];
+            if (here.apart(last) + here.along(last) + here.around(last) < PAST_PX) return;
+        }
+        past[pasts++ % past.length].set(here);
+    }
+
+    /**
+     * What the fingers are doing, from what they did since the gesture began;
+     * NONE: too early to say, or not clear yet.
+     * last: they lift now, so what is ahead is taken, clearly or not.
+     */
+    static Mode decide(Shares s, TwoFingerWays ways, boolean last) {
+        float gone = Math.max(s.turn, Math.max(s.zoom, s.move)), wait = ways.wait / 100f;
+        if (gone < DECIDE_PX * wait || !last && s.lead < CLEARLY && gone < LATEST_PX * wait) return Mode.NONE;
+        return s.most;
+    }
+
+    /** Is it known by now what this gesture is? What it was taken for so far stays, unless
+     *  something else is clearly ahead by now. */
+    private void look(boolean last) {
+        if (Math.max(here.around(start), Math.max(here.apart(start), here.along(start))) >= DECIDE_PX) underWay = true;
+        Mode now = decide(whole.of(ways, start, here, true), ways, last);
+        if (now != Mode.NONE && now != mode) begin(now, start.x, start.y);
+    }
+
+    /** Change.ANY: SAI has been told already. Was that wrong, or are the fingers doing something else by now? */
+    private void lookAgain() {
+        float wait = ways.wait / 100f;
+        /* all of it: something else is ahead of what it was taken for */
+        Shares all = whole.of(ways, start, here, !changed);
+        if (all.most != mode && all.px(all.most) >= DECIDE_PX * wait && all.lead >= SURE) {
+            change(all.most, whereItBegan(all.most, wait));
+            return;
+        }
+        /* lately: back to where they began to do something else, and next to nothing but that */
+        Place since = null;
+        Mode next = Mode.NONE;
+        for (int i = pasts - 1; i >= 0 && i >= pasts - past.length; i--) {
+            Place p = past[i % past.length];
+            if (since == null && here.apart(p) < NEXT_ZOOM_PX * wait && here.along(p) < NEXT_MOVE_PX * wait
+                && here.around(p) < NEXT_TURN_PX * wait) continue;
+            Shares s = part.of(ways, p, here, false);
+            if (s.most == mode || since != null && s.most != next || s.lead < ONLY) {
+                if (since != null) break;
+            }
+            else if (since != null || isEnough(s, p, wait)) {
+                since = p;
+                next = s.most;
             }
         }
+        if (since != null) change(next, isMeant(part.of(ways, start, since, !changed), since, wait) ? since : null);
+    }
 
-        if (mode == Mode.SCROLL && ways.change == TwoFingerWays.Change.TO_ZOOM && ways.zoom != TwoFingerWays.Zoom.OFF) {
-            float spreadChange = Math.abs((float) Math.hypot(x2 - x1, y2 - y1) - startSpread);
-            float travel = (float) Math.hypot(midX - startMidX, midY - startMidY);
-            if (spreadChange >= CHANGE_PX && spreadChange > travel) {
-                letGo();   /* SAI's hand, if it had the canvas */
-                mode = Mode.ZOOM;
-                /* zooms where the fingers are now, not where the move began */
-                startMidX = midX;
-                startMidY = midY;
-                cursorPlaced = false;
-                if (watch != null)
-                    watch.decided("zoom", spreadChange, travel, (float) Math.abs(turned) * Math.max(startSpread, MIN_SPREAD) / 2f);
-            }
+    /** They have done that much of the next thing since then. */
+    private boolean isEnough(Shares s, Place since, float wait) {
+        switch (s.most) {
+            case ZOOM: return s.zoom >= NEXT_ZOOM_PX * wait;
+            case SCROLL: return s.move >= NEXT_MOVE_PX * wait;
+            default: return s.turn >= NEXT_TURN_PX * wait && Math.abs(here.turned - since.turned) >= Math.toRadians(NEXT_DEGREES);
         }
+    }
 
+    /** They meant what it was taken for, up to there (MEANT_PX). */
+    private boolean isMeant(Shares s, Place until, float wait) {
+        return mode == Mode.ROTATE ? Math.abs(until.turned - start.turned) >= Math.toRadians(MEANT_DEGREES)
+            : s.px(mode) >= MEANT_PX * wait;
+    }
+
+    /** `next` is ahead in all of it. Where it began, if they first did what it was taken for, and meant it;
+     *  null: it was `next` from the start. */
+    private Place whereItBegan(Mode next, float wait) {
+        Place best = null;
+        float most = 0;
+        for (int i = pasts - 1; i >= 0 && i >= pasts - past.length; i--) {
+            Place p = past[i % past.length];
+            Shares s = part.of(ways, start, p, !changed);
+            float px = s.px(mode);
+            if (s.most != mode || s.lead < ONLY || px <= most || !isMeant(s, p, wait)) continue;
+            s = part.of(ways, p, here, false);
+            if (s.most != next || s.lead < ONLY) continue;
+            most = px;
+            best = p;
+        }
+        return best;
+    }
+
+    /** From here on it is `to`, since then. null: what it was until now never happened, and the
+     *  fingers did `to` all along. Else that stays as it is, and `to` goes on from there. */
+    private void change(Mode to, Place since) {
+        if (watch != null) watch.changed(since == null);
+        if (since == null) takeBack();
+        else {
+            /* as the fingers are now, not as they were then: `since` reaches back into the end of the first */
+            giveAll();
+            letGo();
+            if (since != start) start.set(since);
+        }
+        pasts = 0;
+        remember();
+        changed = true;
+        begin(to, here.x, here.y);
+    }
+
+    /** It is `now`, for what the fingers have done since `start`; a zoom goes to this point. */
+    private void begin(Mode now, float x, float y) {
+        mode = now;
+        aimX = x;
+        aimY = y;
+        cursorPlaced = stepsDue = false;
+        zoomSent = stepsX = stepsY = 0;
+        keysX.clear();
+        keysY.clear();
+        /* Turn.CLEAR: a long way for the canvas to jump at once, so it turns from here on */
+        turnZero = ways.turn == TwoFingerWays.Turn.CLEAR ? here.turned : start.turned;
+        turnedSteps = 0;
+        waitsSince = -1;
+        if (watch != null)
+            watch.decided(byHand() ? "pan" : mode.name().toLowerCase(java.util.Locale.ROOT), here.apart(start), here.along(start), here.around(start));
+    }
+
+    /** It moves the canvas with SAI's hand. */
+    private boolean byHand() {
+        return mode == Mode.SCROLL && ways.move.byHand();
+    }
+
+    /** What the fingers have done goes to SAI, as far as it is due. */
+    private void follow() {
+        if (mode == Mode.NONE) return;
         /* no pause for the timelapse while two fingers move the canvas: a slow
          * gesture gives SAI a step only now and then (2026-12-23) */
-        if (mode != Mode.NONE) TimelapseRecorder.given();
-
+        TimelapseRecorder.given();
+        if (returning && !comeBack(false)) return;
         if (mode == Mode.ZOOM) {
             double diff = stepsShown() - zoomSent;
+            if (Math.abs(diff) < ZOOM_HYSTERESIS) return;
+            settled = true;
             /* Zoom.LIFT: all of it in end() */
-            if (ways.zoom != TwoFingerWays.Zoom.LIFT && Math.abs(diff) >= ZOOM_HYSTERESIS) sendZoom((int) Math.round(diff));
+            if (ways.zoom == TwoFingerWays.Zoom.LIFT) return;
+            int steps = (int) Math.round(diff);
+            /* after a change several may be due: the first alone, and the others when SAI has drawn it (ZoomPacer) */
+            stepsDue = changed && zoomSent == 0 && Math.abs(steps) > 1;
+            sendZoom(stepsDue ? Integer.signum(steps) : steps);
         }
         else if (mode == Mode.ROTATE) {
-            rotateDrag(ways.turn == TwoFingerWays.Turn.LIFT);
+            settled = true;
+            if (!rotating && !beginTurn()) return;
+            if (ways.turn != TwoFingerWays.Turn.LIFT) turnTo(turnGoal() - owedTurn * catching());
         }
-        else if (mode == Mode.SCROLL) {
-            if (byDrag) pan(midX, midY);
-            else scroll(midX, midY);
+        else if (byHand()) {
+            settled = true;
+            if (!panning && !beginHand()) return;
+            if (ways.move == TwoFingerWays.Move.LIFT) return;
+            double left = catching();
+            handTo(handGoal(handX, here.x) - owedX * left, handGoal(handY, here.y) - owedY * left,
+                ways.move == TwoFingerWays.Move.HOPS ? HOP_PX : 0);
         }
+        else {
+            scroll();
+            if (cursorPlaced) settled = true;   /* a notch of it went */
+        }
+    }
+
+    /** Every 20 ms or so while a gesture goes on: what does not wait for the fingers to move. True: call again. */
+    public boolean tick() {
+        if (!active) return false;
+        if (finishing) endNow(false);
+        else if (returning || stepsDue || waitsSince >= 0 || (rotating || panning) && clock.getAsLong() - dragAt <= CATCH_MS + 40) follow();
+        return active;
     }
 
     /** The gesture is over (a finger went up, or a third came down): the
      *  steps the fingers still owe SAI go out now, and what a way that does
-     *  not follow every move has kept back. */
+     *  not follow every move has kept back. Not clear until now what it was:
+     *  then it is what was ahead. What SAI is not ready for yet follows in tick(). */
     public void end() {
-        if (active && mode == Mode.ZOOM) {
-            sendZoom((int) Math.round(stepsShown() - zoomSent));
-        }
+        if (before.isActive()) before.end();
+        if (!active || finishing) return;
+        if (mode == Mode.NONE) look(true);
+        endNow(false);
+    }
+
+    /** The pen or another finger is there: what still waits for SAI is dropped, and nothing stays held. */
+    public void finish() {
+        end();
+        if (finishing) endNow(true);
+    }
+
+    private void endNow(boolean drop) {
+        boolean all = false, failed = true;
         try {
-            if (rotating) rotateDrag(false);
-            if (panning) panTo(lastMidX, lastMidY);
+            all = giveAll();
+            failed = false;
         }
         finally {
-            letGo();
+            if (all || drop || failed) letGo();
         }
-        if (active && watch != null) watch.ended(false);
-        active = false;
-        mode = Mode.NONE;
+        if (all || drop) over(false);
+        else finishing = true;
     }
 
     /** The gesture is taken back (Android says a palm, PalmFilter): a
      *  drag lets go, but no zoom steps it still owed go out. */
     public void cancel() {
-        letGo();
-        if (active && watch != null) watch.ended(true);
-        active = false;
+        before.cancel();
+        if (returning) comeBack(true);
+        else letGo();
+        if (active) over(true);
+    }
+
+    private void over(boolean cancelled) {
+        if (watch != null) watch.ended(cancelled);
+        active = finishing = false;
         mode = Mode.NONE;
     }
 
@@ -343,111 +748,215 @@ public final class TwoFingerGesture {
      *  the sink must not make the next end() let go a second time. */
     private void letGo() {
         boolean r = rotating, p = panning;
-        rotating = panning = false;
+        rotating = panning = returning = false;
+        if (r || p) dragged = true;
         if (r) sink.rotateEnd();
         if (p) sink.panEnd();
     }
 
-    /** The hand goes down where the fingers began, so the canvas also makes
-     *  up for the travel that decided the gesture. */
-    private void pan(float midX, float midY) {
-        if (!panning) {
-            lastPanX = Math.round(startMidX);
-            lastPanY = Math.round(startMidY);
-            panning = true;
-            sink.panBegin(lastPanX, lastPanY);
+    /** All the fingers still owe SAI. False: it cannot have it yet. */
+    private boolean giveAll() {
+        if (mode == Mode.NONE) return true;
+        TimelapseRecorder.given();
+        if (returning) comeBack(true);
+        if (mode == Mode.ZOOM) sendZoom((int) Math.round(stepsShown() - zoomSent));
+        else if (mode == Mode.ROTATE) {
+            if (!rotating && (Math.abs(turnGoal()) < 1e-6 || !beginTurn())) return Math.abs(turnGoal()) < 1e-6;
+            turnTo(turnGoal());
         }
-        if (ways.move == TwoFingerWays.Move.LIFT) return;   /* in end() */
-        if (ways.move == TwoFingerWays.Move.HOPS
-            && Math.hypot(panned(startMidX, midX) - lastPanX, panned(startMidY, midY) - lastPanY) < HOP_PX) return;
-        panTo(midX, midY);
-    }
-
-    private void panTo(float midX, float midY) {
-        int x = panned(startMidX, midX), y = panned(startMidY, midY);
-        if (x == lastPanX && y == lastPanY) return;
-        sink.panDrag(x, y);
-        lastPanX = x;
-        lastPanY = y;
-    }
-
-    /** Where the hand is for fingers that went from `start` to `now`: with them, unless a speed is chosen. */
-    private int panned(float start, float now) {
-        double speed = ways.moveSpeed.factor;
-        return speed == 1 ? Math.round(now) : (int) Math.round(start + (now - start) * speed);
-    }
-
-    /** The spread so far in SAI steps, capped. */
-    private double stepsShown() {
-        double steps = logScale / Math.log(SPREAD_PER_STEP) * ways.zoomSpeed.factor;
-        return Math.max(-MAX_ZOOM_STEPS, Math.min(MAX_ZOOM_STEPS, steps));
-    }
-
-    /** The rotate drag's cursor to where it is for the turn so far: on a circle
-     *  around the start point, starting at the first finger's side.
-     *  onlyBegin: the drag begins, and the canvas waits for end(). */
-    private void rotateDrag(boolean onlyBegin) {
-        double r = Math.max(MIN_ROTATE_RADIUS, startSpread / 2f);
-        double a0 = startAngle + Math.PI;
-        if (!rotating) {
-            lastRotX = (int) Math.round(startMidX + r * Math.cos(a0));
-            lastRotY = (int) Math.round(startMidY + r * Math.sin(a0));
-            rotating = true;
-            sink.rotateBegin(lastRotX, lastRotY);
+        else if (byHand()) {
+            if (!panning && !beginHand()) return false;
+            handTo(handGoal(handX, here.x), handGoal(handY, here.y), 0);
         }
-        if (onlyBegin) return;
-        double a = a0 + turnShown();
-        int x = (int) Math.round(startMidX + r * Math.cos(a));
-        int y = (int) Math.round(startMidY + r * Math.sin(a));
-        if (x == lastRotX && y == lastRotY) return;
+        else if (mode == Mode.SCROLL) scroll();
+        return true;
+    }
+
+    /** It was a wrong start: SAI's canvas goes back to where it was. */
+    private void takeBack() {
+        if (mode == Mode.ZOOM) {
+            if (zoomSent != 0) sink.zoom(-zoomSent);
+        }
+        else if (rotating || panning) {
+            returning = true;
+            backAt = clock.getAsLong();
+            backFrom = shown;
+            backX = lastX;
+            backY = lastY;
+        }
+        else if (mode == Mode.SCROLL) {
+            if (dragged || ways.move == TwoFingerWays.Move.KEYS) {
+                for (int i = 0; i < Math.abs(stepsY); i++) sink.arrow(stepsY > 0 ? WHEEL_DOWN : WHEEL_UP);
+                for (int i = 0; i < Math.abs(stepsX); i++) sink.arrow(stepsX > 0 ? WHEEL_RIGHT : WHEEL_LEFT);
+            }
+            else if (keysX.back() != 0 || keysY.back() != 0) {
+                sink.shift(keysX.back(), keysY.back());
+                notchAt = clock.getAsLong();
+            }
+        }
+    }
+
+    /** The turn or the hand on its way back, and let go when it is there. True: it is. */
+    private boolean comeBack(boolean atOnce) {
+        double left = atOnce ? 0 : 1 - (clock.getAsLong() - backAt) / (double) BACK_MS;
+        if (rotating) turnTo(backFrom * Math.max(0, left));
+        if (panning) handTo(handX + (backX - handX) * Math.max(0, left), handY + (backY - handY) * Math.max(0, left), 0);
+        if (left > 0) return false;
+        letGo();
+        return true;
+    }
+
+    /** What the fingers had done before the drag began and SAI has not caught up with yet, 1 to 0. */
+    private double catching() {
+        return Math.max(0, 1 - (clock.getAsLong() - dragAt) / (double) CATCH_MS);
+    }
+
+    /** May a drag begin? Not before SAI has done what it was told before (see zoomBy). */
+    private boolean mayDrag() {
+        long now = clock.getAsLong();
+        if (waitsSince < 0) waitsSince = now;
+        if (now - waitsSince < ZoomPacer.MAX_WAIT_MS && sink.zooming() || now - notchAt < NOTCH_MS) return false;
+        waitsSince = -1;
+        dragAt = now;
+        return true;
+    }
+
+    /**
+     * SAI's rotation takes hold of the canvas: Alt+Space and the left button go down. False: not yet.
+     *
+     * SAI turns the canvas around the middle of its window, by as much as the cursor goes around
+     * that middle (seen with SAI under Wine on a Mac, 2026-12-31). So the cursor goes on a circle
+     * around it. THE TRAP up to 0.7.9-pretest1: a circle around the fingers. With the fingers away
+     * from the middle the canvas turned too little, or the other way.
+     */
+    private boolean beginTurn() {
+        if (asked && clock.getAsLong() - askedAt < VIEW_MS) {
+            if (waitsSince < 0) waitsSince = clock.getAsLong();
+            return false;
+        }
+        if (!mayDrag()) return false;
+        beganAt = lastAngle - (here.turned - start.turned) + Math.PI;
+        if (viewWidth > 0) {
+            /* down under the fingers, or as near as the circle allows: there the canvas is not covered */
+            float small = Math.min(viewWidth, viewHeight);
+            centreX = viewX + viewWidth / 2.0;
+            centreY = viewY + viewHeight / 2.0;
+            double dx = here.x - centreX, dy = here.y - centreY, away = Math.hypot(dx, dy);
+            if (away > 1) beganAt = Math.atan2(dy, dx);
+            radius = Math.min(0.45 * small, Math.max(Math.min(MIN_ROTATE_RADIUS, 0.3 * small), away));
+        }
+        else {
+            /* nobody has said where the canvas is */
+            centreX = start.x;
+            centreY = start.y;
+            radius = Math.max(MIN_ROTATE_RADIUS, start.spread / 2f);
+        }
+        shown = 0;
+        owedTurn = ways.turn.degrees == 0 ? turnGoal() : 0;
+        lastX = (int) Math.round(centreX + radius * Math.cos(beganAt));
+        lastY = (int) Math.round(centreY + radius * Math.sin(beganAt));
+        rotating = true;
+        sink.rotateBegin(lastX, lastY);
+        return true;
+    }
+
+    /** The canvas is turned this far since the drag began. */
+    private void turnTo(double angle) {
+        shown = angle;
+        int x = (int) Math.round(centreX + radius * Math.cos(beganAt + angle));
+        int y = (int) Math.round(centreY + radius * Math.sin(beganAt + angle));
+        if (x == lastX && y == lastY) return;
         sink.rotateDrag(x, y);
-        lastRotX = x;
-        lastRotY = y;
+        lastX = x;
+        lastY = y;
     }
 
     /** How far the canvas is to be turned now: as far as the fingers, or by whole steps. */
-    private double turnShown() {
-        double t = turned - turnZero;
+    private double turnGoal() {
+        double t = here.turned - turnZero;
         if (ways.turn.degrees == 0) return t;
         double step = Math.toRadians(ways.turn.degrees);
         if (Math.abs(t - turnedSteps) >= TURN_HYSTERESIS * step) turnedSteps = Math.round(t / step) * step;
         return turnedSteps;
     }
 
+    /** SAI's hand goes down where the fingers began, so the canvas also makes
+     *  up for the travel that decided the gesture. False: not yet. */
+    private boolean beginHand() {
+        if (!mayDrag()) return false;
+        handX = start.x;
+        handY = start.y;
+        owedX = ways.move == TwoFingerWays.Move.HAND ? handGoal(handX, here.x) - handX : 0;
+        owedY = ways.move == TwoFingerWays.Move.HAND ? handGoal(handY, here.y) - handY : 0;
+        lastX = Math.round(handX);
+        lastY = Math.round(handY);
+        panning = true;
+        sink.panBegin(lastX, lastY);
+        return true;
+    }
+
+    /** The hand goes there, if that is at least `hop` away. */
+    private void handTo(double toX, double toY, float hop) {
+        int x = (int) Math.round(toX), y = (int) Math.round(toY);
+        if (x == lastX && y == lastY || Math.hypot(x - lastX, y - lastY) < hop) return;
+        sink.panDrag(x, y);
+        lastX = x;
+        lastY = y;
+    }
+
+    /** Where the hand is for fingers that went from `from` to `now`: with them, unless a speed is chosen. */
+    private double handGoal(float from, float now) {
+        return from + (now - from) * ways.moveSpeed.factor;
+    }
+
+    /** The spread since `start` in SAI steps, capped. */
+    private double stepsShown() {
+        double steps = Math.log(Math.max(MIN_SPREAD, here.spread) / Math.max(MIN_SPREAD, start.spread))
+            / Math.log(SPREAD_PER_STEP) * ways.zoomSpeed.factor;
+        return Math.max(-MAX_ZOOM_STEPS, Math.min(MAX_ZOOM_STEPS, steps));
+    }
+
     private void sendZoom(int steps) {
         if (steps == 0) return;
         /* the DLL zooms at the cursor: where the pinch began */
         if (!cursorPlaced) {
-            sink.moveCursor(Math.round(startMidX), Math.round(startMidY));
+            sink.moveCursor(Math.round(aimX), Math.round(aimY));
             cursorPlaced = true;
         }
         sink.zoom(steps);
         zoomSent += steps;
     }
 
-    private void scroll(float midX, float midY) {
-        float px = ways.move == TwoFingerWays.Move.FINE || ways.move == TwoFingerWays.Move.KEYS
-            ? SCROLL_PX_PER_KEY : SCROLL_PX_PER_CLICK;
-        px /= (float) ways.moveSpeed.factor;
-        int clicksY = (int) (accumY / px);
-        int clicksX = (int) (accumX / px);
-        if (clicksX == 0 && clicksY == 0) return;
+    private void scroll() {
+        boolean byKey = dragged || ways.move == TwoFingerWays.Move.FINE || ways.move == TwoFingerWays.Move.KEYS;
+        float px = (byKey ? SCROLL_PX_PER_KEY : SCROLL_PX_PER_CLICK) / (float) ways.moveSpeed.factor;
+        /* fingers down (+y) pull the canvas down: the view scrolls up; fingers right (+x) pull it
+         * right: the view scrolls left */
+        int dy = (int) ((here.y - start.y - stepsY * px) / px), dx = (int) ((here.x - start.x - stepsX * px) / px);
+        if (dx == 0 && dy == 0) return;
         /* the wheel goes to the window under the cursor: between the fingers */
         if (!cursorPlaced) {
-            sink.moveCursor(Math.round(midX), Math.round(midY));
+            sink.moveCursor(Math.round(here.x), Math.round(here.y));
             cursorPlaced = true;
         }
-        accumY -= clicksY * px;
-        accumX -= clicksX * px;
-        /* fingers down (+y) pull the canvas down: the view scrolls up */
-        for (int i = 0; i < Math.abs(clicksY); i++) step(clicksY > 0 ? WHEEL_UP : WHEEL_DOWN);
-        /* fingers right (+x) pull the canvas right: the view scrolls left */
-        for (int i = 0; i < Math.abs(clicksX); i++) step(clicksX > 0 ? WHEEL_LEFT : WHEEL_RIGHT);
+        stepsX += dx;
+        stepsY += dy;
+        for (int i = 0; i < Math.abs(dy); i++) step(dy > 0 ? WHEEL_UP : WHEEL_DOWN);
+        for (int i = 0; i < Math.abs(dx); i++) step(dx > 0 ? WHEEL_LEFT : WHEEL_RIGHT);
     }
 
     private void step(int button) {
-        if (ways.move == TwoFingerWays.Move.FINE) sink.finer(button);
-        else if (ways.move == TwoFingerWays.Move.KEYS) sink.arrow(button);
+        /* after a drag as from a keyboard, which waits in line behind its end (zoomBy) */
+        if (dragged || ways.move == TwoFingerWays.Move.KEYS) {
+            sink.arrow(button);
+            return;
+        }
+        boolean fine = ways.move == TwoFingerWays.Move.FINE;
+        int[] units = fine ? keyMove(button) : notchMove(button);
+        notchAt = clock.getAsLong();
+        if (units[0] != 0) keysX.sent(units[0], notchAt);
+        if (units[1] != 0) keysY.sent(units[1], notchAt);
+        if (fine) sink.finer(button);
         else sink.wheel(button);
     }
 }

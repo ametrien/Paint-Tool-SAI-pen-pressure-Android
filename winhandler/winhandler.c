@@ -794,7 +794,8 @@ static void close_sai(void)
 }
 
 /* CANVAS_AT (protocol.h): the window at the point, or one it is in, is a canvas
- * and the point is inside it, not on its scroll bars or its frame. From another
+ * and the point is inside it, not on its scroll bars or its frame; and where the
+ * inside of that window is. From another
  * program than SAI, as here, WindowFromPoint and GetWindowText ask Wine only: a
  * SAI that is busy does not keep the finger waiting. */
 static void send_canvas_at(int32_t id, int32_t x, int32_t y)
@@ -803,15 +804,22 @@ static void send_canvas_at(int32_t id, int32_t x, int32_t y)
     POINT pt = { x, y };
     HWND desktop = GetDesktopWindow();
     int canvas = 0;
+    int32_t view[4] = { 0, 0, 0, 0 };
     for (HWND w = WindowFromPoint(pt); w && w != desktop; w = GetAncestor(w, GA_PARENT)) {
-        POINT in = pt;
+        POINT in = pt, corner = { 0, 0 };
         RECT inside;
         if (GetWindowTextW(w, title, 1024) <= 0 || !wh_is_canvas_title(title, GetAncestor(w, GA_ROOT) == w)) continue;
-        canvas = ScreenToClient(w, &in) && GetClientRect(w, &inside) && PtInRect(&inside, in);
+        if (ScreenToClient(w, &in) && GetClientRect(w, &inside) && ClientToScreen(w, &corner)) {
+            canvas = PtInRect(&inside, in);
+            view[0] = corner.x;
+            view[1] = corner.y;
+            view[2] = inside.right;
+            view[3] = inside.bottom;
+        }
         break;
     }
     unsigned char out[WH_CANVAS_AT_SIZE];
-    wh_pack_canvas_at(out, id, canvas);
+    wh_pack_canvas_at(out, id, canvas, view);
     send_to_app(out, sizeof(out));
 }
 

@@ -61,15 +61,32 @@ public class CanvasTapTest {
     public void theAnswerAsWinhandlerPacksIt() {
         int[] id = new int[1];
         boolean[] canvas = new boolean[1];
-        CanvasTap.Listener l = (i, c) -> { id[0] = i; canvas[0] = c; };
-        ByteBuffer b = ByteBuffer.wrap(new byte[]{0x6e, 0x70, 0x11, 1, 0, 1}).order(ByteOrder.LITTLE_ENDIAN);
+        int[] inside = new int[4];
+        CanvasTap.Listener l = (i, c, left, top, width, height) -> {
+            id[0] = i;
+            canvas[0] = c;
+            inside[0] = left;
+            inside[1] = top;
+            inside[2] = width;
+            inside[3] = height;
+        };
+        ByteBuffer b = ByteBuffer.wrap(new byte[]{0x6e, 0x70, 0x11, 1, 0, 1, (byte)0x94, 1, 0, 0,
+            (byte)0xfa, -1, -1, -1, 0x53, 2, 0, 0, 0x6b, 2, 0, 0}).order(ByteOrder.LITTLE_ENDIAN);
         b.get();
         CanvasTap.listen(l);
         CanvasTap.answer(b);
         CanvasTap.stop(l);
         assertEquals(70000, id[0]);
         assertEquals(true, canvas[0]);
+        assertEquals("[404, -6, 595, 619]", java.util.Arrays.toString(inside));
         b.position(1);
         CanvasTap.answer(b);   /* nobody listens: nothing happens */
+    }
+
+    @Test
+    public void theAnswerForTwoFingersIsNoTaps() {
+        t.down();
+        assertEquals(CanvasTap.Do.NOTHING, t.answered(CanvasTap.FOR_TWO_FINGERS, true));
+        assertEquals("the tap still waits for its own", CanvasTap.Do.WAIT, t.tapped());
     }
 }

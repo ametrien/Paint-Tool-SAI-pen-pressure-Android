@@ -662,10 +662,9 @@
     <string name="saipen_whats_new_title">What\'s new in Pen %1$s</string>
     <string name="saipen_whats_new_cheat">Every gesture and more: \u201cMore\u201d, \u201cAbout Pen\u201d on this screen.</string>
     <string-array name="saipen_whats_new">
-        <item>The check on the start screen now also looks at your SAI2 version and its pen setting, and says how to fix them if something is wrong.</item>
-        <item>Downloaded a newer SAI2? Pen tells you and changes to it with one tap. It offers to save your settings as a zip first, now with the brushes you hid in Pen too.</item>
-        <item>One hand can rest on the screen while two fingers of the other zoom, move or rotate. More about it under Gestures, “Resting hand and taps”.</item>
-        <item>Pen finds SAI2 faster, above all right after the tablet was restarted.</item>
+        <item>Two fingers can now change between zoom, move and rotate without lifting. If Pen starts the wrong one, it undoes it and does the right one.</item>
+        <item>Rotating starts more easily, and the canvas turns as far as your fingers do, wherever on it they are.</item>
+        <item>Did you like it better before? Under Gestures, “Two fingers: zoom, move, rotate”, “Feel” brings back exactly how it was up to 0.7.8.</item>
     </string-array>
     <array name="saipen_whats_new_pictures" />
     <!-- the start screen's twelve buttons and their pages -->

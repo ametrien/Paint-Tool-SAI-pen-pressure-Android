@@ -90,6 +90,9 @@
          the second says what it is or what it is for -->
     <string name="saipen_two_title">2本指：拡大縮小・移動・回転</string>
     <string name="saipen_two_note">2本指での拡大縮小・移動・回転が遅いときや反応しないときは、ここで別の方法を試してください。SAI2 を開いたまま、すぐに切り替わります。「標準に戻す」ですべて元に戻ります。\n\nSAI2 の手のひらツールを使う方法は試験的です。2本の指をキャンバスの上に置いて始めてください。パネルの上では、そこを押したことになります。使っている間は、絵をこまめに保存してください。\n\nSnapdragon 以外のチップのタブレットでは拡大縮小の問題が起きやすいのではないかと思っていますが、まだはっきりとは分かっていません。効果のある方法があれば、どの方法か、どのタブレットかを教えてください。</string>
+    <string name="saipen_two_feel">操作感</string>
+    <string name="saipen_two_feel_new">新しい操作感（標準）\n回転が始まりやすく、キャンバスは指と同じ角度だけ回ります</string>
+    <string name="saipen_two_feel_078">0.7.8 までと同じ\n以前とまったく同じ動きです。始まった動作は指を離すまで変わりません</string>
     <string name="saipen_two_zoom">拡大縮小</string>
     <string name="saipen_two_zoom_speed">拡大縮小の速さ</string>
     <string name="saipen_two_move">キャンバスの移動</string>
@@ -114,9 +117,15 @@
     <string name="saipen_two_turn_clear">はっきり回したときだけ\nピンチでうっかり回転するのを防ぎます</string>
     <string name="saipen_two_turn_steps">約%d°ずつ</string>
     <string name="saipen_two_turn_lift">指を離したとき\nSAI2 は1回だけ回転します。遅いタブレット向け</string>
-    <string name="saipen_two_change">移動がピンチに変わったとき</string>
-    <string name="saipen_two_change_stay">移動を続ける（標準）</string>
-    <string name="saipen_two_change_zoom">拡大縮小に切り替える\nピンチしてもキャンバスが移動してしまうときに</string>
+    <string name="saipen_two_change">途中で指の動きが変わったとき</string>
+    <string name="saipen_two_change_any">キャンバスも切り替わる（標準）\n指を離さずに、拡大縮小・移動・回転のどれにでも</string>
+    <string name="saipen_two_change_stay">最初の動作のまま続ける</string>
+    <string name="saipen_two_change_zoom">移動から拡大縮小にだけ切り替わる</string>
+    <string name="saipen_two_zoom_per_step">指の間隔が %d%% 変わるごとに1段階</string>
+    <string name="saipen_two_start">それぞれの始まりやすさ</string>
+    <string name="saipen_two_start_note" formatted="false">2本の指は、いつも思いどおりには動きません。そこで Pen は、指の間隔が変わっているのか、一緒に動いているのか、回っているのかを比べます。いちばんはっきりした動きが始まります。違う動きだとわかったときは、指を離さなくても Pen が切り替えます。\n\n100% より大きいと始まりやすく、小さいと始まりにくくなります。意味があるのは3つの差だけです。3つとも 200% にしても、3つとも 100% と同じです。\n\n回転させたいのに拡大縮小や移動になるときは、「キャンバスの回転」を大きくしてください（たとえば 130%）。拡大縮小しているのに回転してしまうときは、それを小さくするか、「拡大縮小」を大きくしてください。\n\n「判断するまで待つ長さ」は、大きくすると間違いが少し減り、小さくするとキャンバスが早く動き始めます。</string>
+    <string name="saipen_two_wait">判断するまで待つ長さ</string>
+    <string name="saipen_two_percent_standard">%s（標準）</string>
     <string name="saipen_touch_canvas">指のタップをキャンバスでも有効にする</string>
     <string name="saipen_touch_canvas_note">オフ：指のタップは SAI2 のボタン、メニュー、パネルを押しますが、キャンバスでは何もしないので、手が画面に触れても点は付きません。オン：Pen 0.7.7 までのように、キャンバスでもクリックになります。</string>
     <string name="saipen_touch_title">画面に置いた手とタップ</string>

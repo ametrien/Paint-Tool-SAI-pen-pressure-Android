@@ -91,6 +91,9 @@
          the second says what it is or what it is for -->
     <string name="saipen_two_title">Two fingers: zoom, move, rotate</string>
     <string name="saipen_two_note">If zooming, moving or rotating with two fingers is slow or does nothing, try other choices here. They work right away, and SAI2 can stay open. “Back to standard” undoes them all.\n\nThe choices with SAI2\'s hand are experimental. Start with both fingers on the canvas: on a panel it counts as a press there. Save your drawing often while you use one.\n\nI suspect that zoom has more trouble on tablets without a Snapdragon chip, but I don\'t know yet. If a choice helps, please tell me which one and which tablet you have.</string>
+    <string name="saipen_two_feel">Feel</string>
+    <string name="saipen_two_feel_new">New (standard)\nRotating starts more easily, and the canvas turns as far as your fingers do</string>
+    <string name="saipen_two_feel_078">As up to 0.7.8\nExactly how two fingers felt before. What a gesture starts as, it stays</string>
     <string name="saipen_two_zoom">Zoom</string>
     <string name="saipen_two_zoom_speed">Zoom speed</string>
     <string name="saipen_two_move">Move the canvas</string>
@@ -115,9 +118,15 @@
     <string name="saipen_two_turn_clear">Only after a clear turn\nSo a pinch doesn\'t rotate by accident</string>
     <string name="saipen_two_turn_steps">In steps of about %d°</string>
     <string name="saipen_two_turn_lift">When you lift your fingers\nSAI2 rotates only once: for slow tablets</string>
-    <string name="saipen_two_change">If a move turns into a pinch</string>
-    <string name="saipen_two_change_stay">Keeps moving (standard)</string>
-    <string name="saipen_two_change_zoom">Changes to zoom\nWorth a try if a pinch moves the canvas instead</string>
+    <string name="saipen_two_change">If your fingers go on to do something else</string>
+    <string name="saipen_two_change_any">The canvas goes along (standard)\nBetween zoom, move and rotate, without lifting your fingers</string>
+    <string name="saipen_two_change_stay">It stays what it began as</string>
+    <string name="saipen_two_change_zoom">Only a move can change, to zoom</string>
+    <string name="saipen_two_zoom_per_step">A zoom step for every %d%% the fingers spread</string>
+    <string name="saipen_two_start">How easily each one starts</string>
+    <string name="saipen_two_start_note" formatted="false">Two fingers never move perfectly. Pen compares whether they mostly spread, move together or turn. What is clearly ahead starts. If it turns out to be something else, Pen changes over while your fingers are still down.\n\nAbove 100% a gesture starts more easily, below 100% less easily. Only the differences count: all three at 200% is the same as all three at 100%.\n\nIf the canvas zooms or moves when you want to rotate it, raise “Rotate the canvas”, to 130% for example. If it rotates while you zoom, lower it, or raise “Zoom”.\n\n“How long Pen waits to be sure”: with more, Pen is wrong a little less often. With less, the canvas follows sooner.</string>
+    <string name="saipen_two_wait">How long Pen waits to be sure</string>
+    <string name="saipen_two_percent_standard">%s (standard)</string>
     <string name="saipen_touch_canvas">Finger taps click on the canvas</string>
     <string name="saipen_touch_canvas_note">Off: a finger\'s tap presses SAI2\'s buttons, menus and panels, but does nothing on the canvas, so a hand that brushes the screen leaves no dots. On: it clicks on the canvas too, as up to Pen 0.7.7.</string>
     <string name="saipen_touch_title">Resting hand and taps</string>

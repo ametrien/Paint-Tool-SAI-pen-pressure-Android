@@ -370,7 +370,7 @@ is Winlator (Wine and Box64), which runs SAI.
 > [Reporting a problem](#reporting-a-problem).
 >
 > <details>
-> <summary>What's new, 0.4.19 to 0.7.8</summary>
+> <summary>What's new, 0.4.19 to 0.7.9</summary>
 >
 > Made in my free time, together with the
 > [macOS version](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-macOS-fix). After the
@@ -537,6 +537,9 @@ is Winlator (Wine and Box64), which runs SAI.
 >   download add-ons (Box64, Turnip, DXVK, VKD3D, WineD3D, controller profiles) is disabled.
 > - **0.7.8:** fixed: a tap with a finger, or a hand that brushes the screen, left a dot on the canvas.
 >   Fingers still press SAI2's buttons and menus.
+> - **0.7.9:** rotating the canvas with two fingers starts more easily, and the canvas turns as far as
+>   your fingers do. You can go between zoom, move and rotate without lifting your fingers. How easily
+>   each one starts can be set (*Gestures*), and *Feel: As up to 0.7.8* brings back how it was before.
 >
 > </details>
 
@@ -1854,7 +1857,7 @@ And one I never meant it for: a Meta Quest 3 VR headset ([below](#not-made-for-i
 | Samsung Galaxy Tab S10 FE+ |  |  | works great. With an Itbit keyboard the space bar does nothing, and Ctrl+Z / Ctrl+Y sometimes take a few presses or only work once the pen is moved away from the screen | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u3p2z9eh5hh/) |
 | Samsung Galaxy Tab S10+ |  | Alpha.2026.12.06 | works: the user redrew one of their first digital drawings, from 2011, in SAI 2, with line art and colour on many layers (screenshots in the report). A second user (Tab S10+ 5G, Wacom One pen): a finished drawing with a textured background in 3 to 4 hours, no problems; brushes and settings imported from the PC | user 1: [1](https://x.com/Kogameh/status/2130440476646080646), [2](https://x.com/Kogameh/status/2130723014442623126); user 2: [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19uzfiuodx2it/) |
 | Samsung Galaxy Tab S11, S Pen |  |  | works great, feels just like SAI on a PC (after the first 15 minutes). A second user (Android 17, One UI 9.0): works, but zooming in on the canvas with two fingers lags a lot | user 1: [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tao3vw01ssg/); user 2: [1](https://www.youtube.com/watch?v=_JpLCZcVsYE&lc=UgwnOPE3K5qG5hewB0Z4AaABAg) |
-| Samsung Galaxy Tab S11 Ultra |  |  | works. In 0.7.8 turning the canvas with two fingers often zoomed or moved it instead; much better in the test build 0.7.9-pretest1. The user's gesture settings: 100% for zoom and rotation, 130% for moving | [1](https://x.com/noempess/status/2138525704598044752), [2](https://x.com/noempess/status/2138768228696600650) |
+| Samsung Galaxy Tab S11 Ultra |  |  | works. In 0.7.8 turning the canvas with two fingers often zoomed or moved it instead; much better in 0.7.9 (the user tried its first test build). The user's gesture settings: 100% for zoom and rotation, 130% for moving | [1](https://x.com/noempess/status/2138525704598044752), [2](https://x.com/noempess/status/2138768228696600650) |
 | Samsung Galaxy Note 10+, S Pen |  |  | works great, with pen pressure | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19uo1vshs0npg/) |
 | Ugee UT2 |  | Alpha.2026.10.19 | the pen draws with pressure; the pen has no hover. Before 0.4.20 most strokes started with a dot at the full brush size; fixed in 0.4.20, confirmed by the user on the Ugee | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sw7m7yipvy9/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swb9t3uq5fm/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sz9ycgcwwed/) |
 | Ugee Triopad UT3 |  |  | works | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t38feshcxz5/) |

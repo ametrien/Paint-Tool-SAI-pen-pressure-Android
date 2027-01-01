@@ -5,11 +5,13 @@ import android.app.AlertDialog;
 import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
 import android.graphics.Color;
+import android.os.Build;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.SeekBar;
 import android.widget.TextView;
 
 import com.winlator.R;
@@ -113,21 +115,33 @@ public final class GesturesSettings {
     private static void section(Activity a, float dp, int textColor, LinearLayout body, SharedPreferences prefs,
                                 int dialogTheme, String key, int icon, int title, int noteText,
                                 List<Gestures.Input> inputs, Runnable changed) {
-        boolean open = OPEN.contains(key);
         int n = Gestures.changed(Gestures.actions(prefs.getAll()), inputs);
+        if (!fold(a, dp, textColor, body, dialogTheme, key, icon, title, noteText, n, changed)) return;
+        for (Gestures.Input in : inputs) body.addView(row(a, dp, textColor, prefs, dialogTheme, in, changed));
+        if ("wheel".equals(key)) addPinchReverse(a, dp, textColor, body, prefs);
+        addReset(a, dp, body, prefs, inputs, changed);
+    }
+
+    /** A folded part's row: its picture (0: none), its name, "Standard" or how many of
+     *  its rows were changed, and its note behind an (i). True: it is open. */
+    private static boolean fold(Activity a, float dp, int textColor, LinearLayout body, int dialogTheme, String key,
+                                int icon, int title, int noteText, int n, Runnable changed) {
+        boolean open = OPEN.contains(key);
         LinearLayout line = new LinearLayout(a);
         line.setOrientation(LinearLayout.HORIZONTAL);
         line.setGravity(Gravity.CENTER_VERTICAL);
         line.setMinimumHeight((int) (56 * dp));
         line.setPadding(0, (int) (4 * dp), 0, (int) (4 * dp));
-        ImageView pic = new ImageView(a);
-        pic.setImageResource(icon);
-        pic.setBackgroundResource(R.drawable.saipen_tile_inner);
-        int pad = (int) (8 * dp);
-        pic.setPadding(pad, pad, pad, pad);
-        LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams((int) (40 * dp), (int) (40 * dp));
-        pp.setMarginEnd((int) (12 * dp));
-        line.addView(pic, pp);
+        if (icon != 0) {
+            ImageView pic = new ImageView(a);
+            pic.setImageResource(icon);
+            pic.setBackgroundResource(R.drawable.saipen_tile_inner);
+            int pad = (int) (8 * dp);
+            pic.setPadding(pad, pad, pad, pad);
+            LinearLayout.LayoutParams pp = new LinearLayout.LayoutParams((int) (40 * dp), (int) (40 * dp));
+            pp.setMarginEnd((int) (12 * dp));
+            line.addView(pic, pp);
+        }
         LinearLayout texts = new LinearLayout(a);
         texts.setOrientation(LinearLayout.VERTICAL);
         TextView name = new TextView(a);
@@ -168,10 +182,7 @@ public final class GesturesSettings {
             changed.run();
         });
         body.addView(line);
-        if (!open) return;
-        for (Gestures.Input in : inputs) body.addView(row(a, dp, textColor, prefs, dialogTheme, in, changed));
-        if ("wheel".equals(key)) addPinchReverse(a, dp, textColor, body, prefs);
-        addReset(a, dp, body, prefs, inputs, changed);
+        return open;
     }
 
     /**
@@ -184,20 +195,113 @@ public final class GesturesSettings {
         body.addView(headingWithInfo(a, dp, textColor, dialogTheme, R.string.saipen_two_title,
             () -> a.getString(R.string.saipen_two_note)));
         TwoFingerWays now = TwoFingerWays.read(prefs.getAll()), standard = TwoFingerWays.STANDARD;
+        boolean before = now.feel == TwoFingerWays.Feel.AS_0_7_8;
+        body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_feel, TwoFingerWays.PREF_FEEL,
+            TwoFingerWays.Feel.values(), now.feel, standard.feel, w -> a.getString(w == TwoFingerWays.Feel.AS_0_7_8
+                ? R.string.saipen_two_feel_078 : R.string.saipen_two_feel_new), changed));
         body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_zoom, TwoFingerWays.PREF_ZOOM,
             TwoFingerWays.Zoom.values(), now.zoom, standard.zoom, w -> a.getString(zoomText(w)), changed));
         body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_zoom_speed, TwoFingerWays.PREF_ZOOM_SPEED,
-            TwoFingerWays.Speed.values(), now.zoomSpeed, standard.zoomSpeed, w -> speedText(a, w), changed));
+            TwoFingerWays.Speed.values(), now.zoomSpeed, standard.zoomSpeed, w -> speedText(a, w) + "\n"
+                + a.getString(R.string.saipen_two_zoom_per_step, TwoFingerGesture.percentPerStep(w)), changed));
         body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_move, TwoFingerWays.PREF_MOVE,
             TwoFingerWays.Move.values(), now.move, standard.move, w -> a.getString(moveText(w)), changed));
         body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_move_speed, TwoFingerWays.PREF_MOVE_SPEED,
             TwoFingerWays.Speed.values(), now.moveSpeed, standard.moveSpeed, w -> speedText(a, w), changed));
         body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_turn, TwoFingerWays.PREF_TURN,
             TwoFingerWays.Turn.values(), now.turn, standard.turn, w -> turnText(a, w), changed));
+        /* the feel of 0.7.8 has the two choices it had then, and no percentages */
+        TwoFingerWays.Change stay = TwoFingerWays.Change.STAY, toZoom = TwoFingerWays.Change.TO_ZOOM;
         body.addView(wayRow(a, dp, textColor, prefs, dialogTheme, R.string.saipen_two_change, TwoFingerWays.PREF_CHANGE,
-            TwoFingerWays.Change.values(), now.change, standard.change, w -> a.getString(w == TwoFingerWays.Change.TO_ZOOM
-                ? R.string.saipen_two_change_zoom : R.string.saipen_two_change_stay), changed));
+            before ? new TwoFingerWays.Change[] {stay, toZoom} : TwoFingerWays.Change.values(),
+            !before || now.change == toZoom ? now.change : stay, before ? stay : standard.change, w -> a.getString(w == TwoFingerWays.Change.TO_ZOOM
+                ? R.string.saipen_two_change_zoom : w == TwoFingerWays.Change.STAY ? R.string.saipen_two_change_stay
+                : R.string.saipen_two_change_any), changed));
+        if (!before) addStarts(a, dp, textColor, body, prefs, dialogTheme, now, changed);
         if (!now.isStandard()) addWaysReset(a, dp, body, prefs, TwoFingerWays.PREFS, changed);
+    }
+
+    /**
+     * How easily two fingers start each of the three, in percent (TwoFingerGesture.decide):
+     * for whom the canvas zooms or moves when it should turn, or the other way round (the
+     * owner, 2026-12-31). Folded, as most people never need it. "Back to standard" is the
+     * whole part's, below.
+     */
+    private static void addStarts(Activity a, float dp, int textColor, LinearLayout body, SharedPreferences prefs,
+                                  int dialogTheme, TwoFingerWays now, Runnable changed) {
+        if (!fold(a, dp, textColor, body, dialogTheme, "starts", 0, R.string.saipen_two_start,
+            R.string.saipen_two_start_note, now.startsChanged(), changed)) return;
+        body.addView(percentRow(a, dp, R.string.saipen_two_zoom, prefs, TwoFingerWays.PREF_ZOOM_EASE,
+            now.zoomEase, TwoFingerWays.EASE_MIN, TwoFingerWays.EASE_MAX, changed));
+        body.addView(percentRow(a, dp, R.string.saipen_two_move, prefs, TwoFingerWays.PREF_MOVE_EASE,
+            now.moveEase, TwoFingerWays.EASE_MIN, TwoFingerWays.EASE_MAX, changed));
+        body.addView(percentRow(a, dp, R.string.saipen_two_turn, prefs, TwoFingerWays.PREF_TURN_EASE,
+            now.turnEase, TwoFingerWays.EASE_MIN, TwoFingerWays.EASE_MAX, changed));
+        body.addView(percentRow(a, dp, R.string.saipen_two_wait, prefs, TwoFingerWays.PREF_WAIT,
+            now.wait, TwoFingerWays.WAIT_MIN, TwoFingerWays.WAIT_MAX, changed));
+    }
+
+    /** A percentage: its name, the percent and a slider in steps of PERCENT_STEP. Saved when
+     *  the finger lets go, as the page is filled again then; from a keyboard or TalkBack at
+     *  once, and the page stays as it is, so the slider keeps the focus. */
+    private static LinearLayout percentRow(Activity a, float dp, int title, SharedPreferences prefs, String pref,
+                                           int now, int min, int max, Runnable changed) {
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout line = new LinearLayout(a);
+        line.setOrientation(LinearLayout.HORIZONTAL);
+        TextView name = new TextView(a, null, 0, R.style.SaiPenBody);
+        name.setText(title);
+        line.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        TextView value = new TextView(a, null, 0, R.style.SaiPenRowValue);
+        value.setText(percentText(a, now));
+        line.addView(value);
+        box.addView(line);
+        SeekBar bar = new SeekBar(a);
+        bar.setMax((max - min) / TwoFingerWays.PERCENT_STEP);
+        bar.setProgress((now - min) / TwoFingerWays.PERCENT_STEP);
+        bar.setContentDescription(a.getString(title));
+        describe(bar, percentText(a, now));
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            private boolean held;
+
+            @Override public void onProgressChanged(SeekBar s, int v, boolean user) {
+                value.setText(percentText(a, percent()));
+                describe(bar, percentText(a, percent()));
+                if (user && !held) save();
+            }
+
+            @Override public void onStartTrackingTouch(SeekBar s) {
+                held = true;
+            }
+
+            @Override public void onStopTrackingTouch(SeekBar s) {
+                held = false;
+                save();
+                changed.run();
+            }
+
+            private int percent() {
+                return min + bar.getProgress() * TwoFingerWays.PERCENT_STEP;
+            }
+
+            private void save() {
+                if (percent() == TwoFingerWays.PERCENT) prefs.edit().remove(pref).apply();
+                else prefs.edit().putInt(pref, percent()).apply();
+            }
+        });
+        box.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (int) (40 * dp)));
+        return box;
+    }
+
+    /** TalkBack would read how far along the slider is, "29 percent" where 100 is chosen. */
+    private static void describe(SeekBar bar, String value) {
+        if (Build.VERSION.SDK_INT >= 30) bar.setStateDescription(value);
+    }
+
+    private static String percentText(Activity a, int percent) {
+        String p = percent + "%";
+        return percent == TwoFingerWays.PERCENT ? a.getString(R.string.saipen_two_percent_standard, p) : p;
     }
 
     /** What a hand resting on the glass and a finger's short touch are taken for (TwoFingerWays.Hand, Tap). */
