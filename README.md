@@ -12,6 +12,20 @@ phones, with real S Pen pressure.** It's free, open source, and made by one pers
 
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Drawing in SAI on the tablet: strokes with pressure, then Pen's keyboard, Ctrl+U and the colour changed (3 times faster)"></p>
 
+> [!NOTE]
+> <details>
+> <summary><b>SYSTEMAX様へ、心からの敬意と感謝を込めて。</b></summary>
+>
+> 本プロジェクトは、約15年にわたりPaintTool SAIを愛用させていただいている一ファンが、SAIへの深い愛情から個人的に制作した、非公式のファンプロジェクトでございます。SAIをAndroidやmacOSでも使わせていただけたら、というのが長年の夢であり、本プロジェクトはその夢を形にしようとした、ささやかな試みにすぎません。
+>
+> 本プロジェクトは、ご利用の皆様がお持ちのWindows版PaintTool SAIを、AndroidやmacOS上で動かすための、ささやかな非公式アプリでございます。PaintTool SAI本体やそのファイル、ライセンスは一切含まれておりません。ご利用の皆様には、SAIをSYSTEMAX様の公式サイトから入手し、正規のライセンスをご購入いただくようお願いしております。
+>
+> このような素晴らしいソフトウェアを生み出し、長年にわたり大切に開発を続けてくださっているSYSTEMAX様に、心より御礼申し上げます。
+>
+> 万が一、本プロジェクトがご迷惑となる場合や、SYSTEMAX様より公開停止のご要望をいただいた場合には、直ちに公開を取り下げさせていただきます。何卒よろしくお願い申し上げます。
+>
+> </details>
+
 **[Quick start](#first-time-quick-start)** ·
 **[Will it work on my device?](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=en)** ·
 **[Guide](GUIDE.md)** ·
@@ -124,19 +138,6 @@ fix for the ones I don't have.
 Pen is a **fan project**, made out of love for PaintTool SAI, which I've used for around 15 years. It is
 **not affiliated with SYSTEMAX, Samsung or Winlator**. All my thanks go to SYSTEMAX for creating SAI. If
 SYSTEMAX ever asks, I'll gladly take this project down.
-
-<details>
-<summary><b>SYSTEMAX様へ、心からの敬意と感謝を込めて。</b></summary>
-
-本プロジェクトは、約15年にわたりPaintTool SAIを愛用させていただいている一ファンが、SAIへの深い愛情から個人的に制作した、非公式のファンプロジェクトでございます。SAIをAndroidやmacOSでも使わせていただけたら、というのが長年の夢であり、本プロジェクトはその夢を形にしようとした、ささやかな試みにすぎません。
-
-本プロジェクトは、ご利用の皆様がお持ちのWindows版PaintTool SAIを、AndroidやmacOS上で動かすための、ささやかな非公式アプリでございます。PaintTool SAI本体やそのファイル、ライセンスは一切含まれておりません。ご利用の皆様には、SAIをSYSTEMAX様の公式サイトから入手し、正規のライセンスをご購入いただくようお願いしております。
-
-このような素晴らしいソフトウェアを生み出し、長年にわたり大切に開発を続けてくださっているSYSTEMAX様に、心より御礼申し上げます。
-
-万が一、本プロジェクトがご迷惑となる場合や、SYSTEMAX様より公開停止のご要望をいただいた場合には、直ちに公開を取り下げさせていただきます。何卒よろしくお願い申し上げます。
-
-</details>
 
 Pen is built on [Winlator](https://github.com/brunodev85/winlator-app), Wine and Box64. Our code is under
 the **GPL 3** ([LICENSE](LICENSE)) with additional terms ([NOTICE](NOTICE)): if you share it or something
