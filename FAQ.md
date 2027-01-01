@@ -338,7 +338,10 @@ Both can be changed under **Gestures** on Pen's start screen.
 <details>
 <summary><b>A Wacom Intuos (or another pen tablet) plugged in by USB does nothing in SAI</b></summary>
 
-One setting in Winlator takes the pen away from SAI. Untick it:
+One setting in Winlator takes the pen away from SAI. **Since 0.7.2 Pen notices this by itself:** when you tap
+**Start SAI2**, touch the square with your pen, then tap **Fix it and start**.
+
+If that didn't come up, or your Pen is older, untick the setting yourself:
 
 1. Close SAI first (**File > Exit**).
 2. On Pen's screen tap **More**, then **Winlator settings**.

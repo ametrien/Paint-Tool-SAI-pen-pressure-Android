@@ -197,7 +197,7 @@ en: {
     ["slow", "Snapdragon 720G and slower, Exynos 9611, Helio, Unisoc"]
   ],
   usbVerdict: "Out of scope: it may work after one setting",
-  usbText: "Pen is developed for Samsung devices with an S Pen. Pen tablets plugged into them are out of scope, so use one at your own risk. Without this setting the pen does nothing in SAI. Tested on a Galaxy S26 Ultra and, by a user, an Infinix Note 40.",
+  usbText: "Pen is developed for Samsung devices with an S Pen. Pen tablets plugged into them are out of scope, so use one at your own risk. Without one setting the pen does nothing in SAI. Since 0.7.2 Pen notices this when you tap <b>Start SAI2</b> and offers to fix it. To change it yourself, follow the steps below. Tested on a Galaxy S26 Ultra and, by a user, an Infinix Note 40.",
   usbSteps: [
     "Close SAI first (<b>File &gt; Exit</b>).",
     "On Pen's screen tap <b>More</b>, then <b>Winlator settings</b>.",
@@ -307,7 +307,7 @@ ja: {
     ["slow", "Snapdragon 720G 以下、Exynos 9611、Helio、Unisoc"]
   ],
   usbVerdict: "対象外です：設定をひとつ変えると動くことがあります",
-  usbText: "Pen は S Pen 付きの Samsung 端末向けに開発しています。つないだペンタブレットは対象外なので、ご自身の責任でお使いください。この設定をしないと、SAI でペンが反応しません。Galaxy S26 Ultra と、ユーザーの Infinix Note 40 で確認しています。",
+  usbText: "Pen は S Pen 付きの Samsung 端末向けに開発しています。つないだペンタブレットは対象外なので、ご自身の責任でお使いください。ある設定を変えないと、SAI でペンが反応しません。0.7.2 からは、<b>SAI2 を起動</b>を押したときに Pen が気づいて、直すかどうか聞きます。自分で変える場合は下の手順のとおりです。Galaxy S26 Ultra と、ユーザーの Infinix Note 40 で確認しています。",
   usbSteps: [
     "まず SAI を閉じます（<b>ファイル &gt; 終了</b>）。",
     "Pen の画面で<b>「その他」</b>、次に<b>「Winlator の設定」</b>をタップします。",
@@ -417,7 +417,7 @@ ru: {
     ["slow", "Snapdragon 720G и медленнее, Exynos 9611, Helio, Unisoc"]
   ],
   usbVerdict: "Вне рамок проекта: может заработать после одной настройки",
-  usbText: "Pen разрабатывается для устройств Samsung с S Pen. Подключённые к ним графические планшеты - вне рамок проекта, так что используйте их на свой страх и риск. Без этой настройки перо в SAI ничего не делает. Проверено на Galaxy S26 Ultra и, пользователем, на Infinix Note 40.",
+  usbText: "Pen разрабатывается для устройств Samsung с S Pen. Подключённые к ним графические планшеты - вне рамок проекта, так что используйте их на свой страх и риск. Без одной настройки перо в SAI ничего не делает. Начиная с 0.7.2 Pen сам замечает это, когда вы нажимаете <b>Запустить SAI2</b>, и предлагает исправить. Если хотите поменять её сами, шаги ниже. Проверено на Galaxy S26 Ultra и, пользователем, на Infinix Note 40.",
   usbSteps: [
     "Сначала закройте SAI (<b>File &gt; Exit</b>).",
     "На экране Pen нажмите <b>Ещё</b>, затем <b>Настройки Winlator</b>.",
@@ -527,7 +527,7 @@ zh: {
     ["slow", "Snapdragon 720G 及更慢、Exynos 9611、Helio、Unisoc"]
   ],
   usbVerdict: "不在项目范围内：改一项设置后也许可以用",
-  usbText: "Pen 是为带 S Pen 的三星设备开发的，连接到设备上的数位板不在项目范围内，使用风险请自负。不改这项设置的话，笔在 SAI 中没有反应。已在 Galaxy S26 Ultra 上测试，另有用户在 Infinix Note 40 上测试。",
+  usbText: "Pen 是为带 S Pen 的三星设备开发的，连接到设备上的数位板不在项目范围内，使用风险请自负。有一项设置不改的话，笔在 SAI 中没有反应。从 0.7.2 起，点<b>启动 SAI2</b> 时 Pen 会自己发现并提出修复。想自己改的话，请按下面的步骤操作。已在 Galaxy S26 Ultra 上测试，另有用户在 Infinix Note 40 上测试。",
   usbSteps: [
     "先关闭 SAI（<b>File &gt; Exit</b>）。",
     "在 Pen 界面点按 <b>More</b>，然后点按 <b>Winlator settings</b>。",
@@ -617,10 +617,10 @@ var DEVICES = [
             "可以使用：一位用户在 SAI 2 里重画了一幅旧作，线稿和上色分了很多图层。第二位用户（5G 版，Wacom One 笔）：用 3 到 4 小时完成了一幅画，没有遇到问题。") },
   { b: "Samsung", n: "Galaxy Tab S10 Ultra", level: "great", note: SAME.untested },
   { b: "Samsung", n: "Galaxy Tab S11", ok: true, by: "users", level: "great",
-    note: N("Works great, feels just like SAI on a PC. A second user: works, but zooming in with two fingers lags a lot. A third: after the update to One UI 9 the pen hovers but doesn't click, not solved yet.",
-            "とても快適で、PC の SAI と同じ感覚です。もう一人の報告: 動作しますが、2 本指でのズームがかなり遅れます。3 人目: One UI 9 にアップデートした後、ペンを浮かせるとカーソルは動きますが、クリックできません（まだ解決していません）。",
-            "Работает отлично, как SAI на компьютере. Второй пользователь: работает, но приближение двумя пальцами сильно отстаёт. Третий: после обновления до One UI 9 перо двигает курсор, но не нажимает, пока не решено.",
-            "运行很好，感觉和电脑上的 SAI 一样。另一位用户：可以使用，但双指缩放画布时很卡。第三位：升级到 One UI 9 后，笔悬停时光标会动，但点不了，尚未解决。") },
+    note: N("Works great, feels just like SAI on a PC. A second user: works, but zooming in with two fingers lags a lot. A third: SAI ignored the pen's taps for a while, now it works again.",
+            "とても快適で、PC の SAI と同じ感覚です。もう一人の報告: 動作しますが、2 本指でのズームがかなり遅れます。3 人目: しばらく SAI がペンのタップに反応しませんでしたが、今はまた動いています。",
+            "Работает отлично, как SAI на компьютере. Второй пользователь: работает, но приближение двумя пальцами сильно отстаёт. Третий: какое-то время SAI не реагировал на нажатия пера, сейчас снова работает.",
+            "运行很好，感觉和电脑上的 SAI 一样。另一位用户：可以使用，但双指缩放画布时很卡。第三位：有一段时间 SAI 对笔的点击没有反应，现在又能用了。") },
   { b: "Samsung", n: "Galaxy Tab S11 Ultra", ok: true, by: "user", level: "great",
     note: N("Works. Turning the canvas with two fingers was hard in 0.7.8, much better in 0.7.9.",
             "動作します。0.7.8 では 2 本指でのキャンバスの回転が難しかったのですが、0.7.9 でかなり改善しました。",
