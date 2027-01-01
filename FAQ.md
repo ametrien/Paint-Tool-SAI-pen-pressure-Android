@@ -257,18 +257,18 @@ something Pen adds. The round brush, smudge, transform and lasso fill don't lag.
 <details>
 <summary><b>Why does SAI take so long to start?</b></summary>
 
-How long SAI takes to open depends mostly on the processor. Measured from tapping **Start SAI2**
+**Since Pen 0.7.5 it starts much faster,** so update Pen first if you have an older one. How long SAI takes to open
+depends mostly on the processor. Measured from tapping **Start SAI2**
 until SAI is open:
 
-| Device | Processor | Fastest core | SAI starts in |
-|---|---|---|---|
-| Galaxy S24 Ultra | Snapdragon 8 Gen 3 | Cortex-X4, 3.4 GHz | about 5 s |
-| Galaxy Tab S6 Lite (2022) | Snapdragon 720G | Cortex-A76, 2.3 GHz (2 fast + 6 slow cores) | about 21 s |
+| Device | Processor | Fastest core | Before (Pen 0.5.5) | Since 0.7.5 |
+|---|---|---|---|---|
+| Galaxy S24 Ultra | Snapdragon 8 Gen 3 | Cortex-X4, 3.4 GHz | about 5 s | not measured yet |
+| Galaxy Tab S6 Lite (2022) | Snapdragon 720G | Cortex-A76, 2.3 GHz (2 fast + 6 slow cores) | about 21 s | **about 8 s** |
 
-Both were measured with Pen 0.5.5. **Since 0.7.5 SAI starts much faster:** the Galaxy Tab S6 Lite needs about 8 s. The
-S24 Ultra hasn't been measured again.
+The first start after an update takes a little longer.
 
-Why it takes so long (our best understanding, not measured step by step yet):
+Why it takes time (our best understanding, not measured step by step yet):
 
 - **Almost all of the start runs on one core at a time.** Wine (the layer that runs Windows
   programs) starts its parts one after another, each waiting for the one before. That's why the
