@@ -54,6 +54,11 @@ is much slower, but still good for most things: I've drawn on it for about 60 ho
 definitely finish a whole illustration. Think of a B5 page at 300 dpi with a normal number of layers;
 big or textured brushes get slow. [More about speed](DEVICES.md#how-fast-is-fast-enough)
 
+I draw with the [front buffer](GUIDE.md#good-to-know-on-the-first-day) on (*Speed > Screen drawing*). The ink follows
+the pen much sooner, but moving windows or scrolling can leave [glitches like these](docs/images/readme/front-buffer-leftovers.webp)
+for a moment. That's fine with me. Overall I'm very, very pleased, and the only thing I wish for is a little more
+performance.
+
 ## First time? Quick start
 
 1. **Install Pen.** Download only the `.apk` from the

@@ -34,6 +34,8 @@
 
 **用起来怎么样？** 在 Galaxy S26 Ultra 和 S24 Ultra 上非常非常流畅。我的 Galaxy Tab S6 Lite (2022) 慢得多，但大多数情况下都够用：我在上面画了大约 60 个小时，完全可以画完一整幅插画。大致是 B5、300 dpi、图层数量正常；大笔刷或带纹理的笔刷会变慢。
 
+我画画时开着**前缓冲**（Front buffer，在“速度”页面）。线条跟笔快得多，但移动窗口或滚动列表时，可能会短暂留下[这样的残影](docs/images/readme/front-buffer-leftovers.webp)。我觉得没关系。总的来说我非常非常满意，只希望性能再好一点点。
+
 ## 第一次使用？快速上手
 
 1. **安装 Pen。** 从[最新发布](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/releases/latest)只下载 `.apk`（约 120 MB，需要 Android 8 或更高版本、64 位 ARM），不要下载 “Source code” 或 `sources.tar`。文件名沿用旧名：`SAI-Pen-<版本>.apk`。
