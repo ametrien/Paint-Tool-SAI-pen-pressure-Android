@@ -19,7 +19,7 @@ A few things that keep it pleasant for everyone:
 ## Reports that help most
 
 - **Other devices and pens.** SAI Pen is built and tested on Samsung devices with the S Pen
-  (see [Tested on](README.md#tested-on)). Your device model, its pen, your Android version,
+  (see [Tested on](DEVICES.md#tested-on)). Your device model, its pen, your Android version,
   and whether pressure, hover and palm rejection work: that is worth a lot, even when everything
   works.
 - **Bugs.** Please give as much detail as you can. I usually can't reproduce a bug on my own
@@ -38,7 +38,7 @@ A few things that keep it pleasant for everyone:
   - what you have already tried, and whether it helped
   - a screenshot or a short screen recording, if you can
 - **Pressure problems.** Do the one-minute check in
-  [Check a pen in a minute, without SAI](README.md#check-a-pen-in-a-minute-without-sai) and say
+  [Check a pen in a minute, without SAI](DEVICES.md#check-a-pen-in-a-minute-without-sai) and say
   whether `Prs` changes with how hard you press, whether it starts low on the first touch or
   jumps to 1.0, and whether the crosshair follows the pen above the screen. That tells whether
   the problem is the pen itself or SAI Pen.
@@ -49,9 +49,9 @@ Please don't post your SAI licence, its System ID or key files in an issue.
 ## Building it yourself
 
 The code is under the GNU GPL version 3, so you are free to build, change and run your own copy.
-If you share it, see [Licences](README.md#licences). Building needs macOS, JDK 17, the Android SDK
+If you share it, see [Licences](DEVELOPERS.md#licences). Building needs macOS, JDK 17, the Android SDK
 (NDK 24.0.8215888, cmake 3.22.1, platform 35) and `mingw-w64`. The details are in
-[Build from source (macOS)](README.md#build-from-source-macos).
+[Build from source (macOS)](DEVELOPERS.md#build-from-source-macos).
 
 ```bash
 # tests, then the APK into dist/
