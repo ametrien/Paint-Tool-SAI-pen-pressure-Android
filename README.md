@@ -104,8 +104,7 @@ small or too big, change **SAI2's UI size** on Pen's screen. More in
 - **Detailed statistics,** overall and per drawing
 - **[Timelapse](GUIDE.md#timelapse)** of each drawing (experimental)
 
-<p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="Pen's start screen: Good to draw, and twelve buttons (Drawings, Brushes, Timelapse, Stats, Licence, Pen, Palm, Speed, Keys, Gestures, Language, More), in an older version"><br>
-<sub>Newer versions also have Fonts, 3D poses and Help.</sub></p>
+<p align="center"><img src="docs/images/readme/start-menu.png" width="640" alt="Pen's start screen: Good to draw, and fifteen buttons (Drawings, Brushes, Fonts, 3D poses, Timelapse, Stats, Licence, Pen, Palm, Speed, Keys, Gestures, Language, Help, More)"></p>
 
 [See every screen](GUIDE.md#pen-screen-by-screen) · [What's new](GUIDE.md#whats-new)
 
