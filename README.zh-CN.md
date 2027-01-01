@@ -7,9 +7,6 @@
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/ametrien)
 
-**Pen 是一个非官方应用，用来在三星平板和手机上运行 Windows 版 PaintTool SAI Ver.2，支持 S Pen 的真实压感。**
-免费、开源，由一个人利用业余时间制作。
-
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="在平板上用 SAI 作画：带压感的笔触，然后是 Pen 的键盘、Ctrl+U 和更换颜色（3 倍速）"></p>
 
 **[快速上手](#第一次使用快速上手)** ·

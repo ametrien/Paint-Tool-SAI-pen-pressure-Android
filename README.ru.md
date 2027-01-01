@@ -7,9 +7,6 @@
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/ametrien)
 
-**Pen - неофициальное приложение, которое запускает Windows-версию PaintTool SAI Ver.2 на планшетах и
-телефонах Samsung, с настоящим нажимом S Pen.** Бесплатно, с открытым кодом, делает один человек в свободное время.
-
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Рисование в SAI на планшете: штрихи с нажимом, затем клавиатура Pen, Ctrl+U и смена цвета (в 3 раза быстрее)"></p>
 
 **[Быстрый старт](#впервые-здесь-быстрый-старт)** ·

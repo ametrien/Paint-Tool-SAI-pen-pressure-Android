@@ -7,9 +7,6 @@
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/ametrien)
 
-**Pen は、Windows 版の PaintTool SAI Ver.2 を Samsung のタブレットやスマホで動かす、非公式のアプリです。S Pen の本物の筆圧が使えます。**
-無料・オープンソースで、一人で空き時間に作っています。
-
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="タブレット上の SAI で描画：筆圧のあるストローク、Pen のキーボード、Ctrl+U と色の変更（3倍速）"></p>
 
 > [!NOTE]

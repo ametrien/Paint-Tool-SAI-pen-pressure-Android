@@ -7,9 +7,6 @@
 [![license](https://img.shields.io/badge/license-GPL--3.0%20with%20attribution%20terms-blue)](LICENSE)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/ametrien)
 
-**Pen is an unofficial port to run the Windows version of PaintTool SAI Ver.2 on Samsung tablets and
-phones, with real S Pen pressure.** It's free, open source, and made by one person in their free time.
-
 <p align="center"><img src="docs/images/readme/sai-drawing.webp" width="100%" alt="Drawing in SAI on the tablet: strokes with pressure, then Pen's keyboard, Ctrl+U and the colour changed (3 times faster)"></p>
 
 > [!NOTE]
