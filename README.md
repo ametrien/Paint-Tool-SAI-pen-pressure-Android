@@ -22,10 +22,10 @@ phones, with real S Pen pressure.** It's free, open source, and made by one pers
 
 ## Before you start
 
-- **Bring your own SAI.** Pen includes neither SAI nor a licence, and can't unlock SAI without one. Get
+- **Bring your own SAI.** Pen includes neither SAI nor a licence, and doesn't crack SAI or get around its licence. Get
   both only from SYSTEMAX: [download](https://www.systemax.jp/en/sai/devdept.html),
   [buy a licence](https://www.systemax.jp/en/sai/purchase/purchase.php). You buy it once: SYSTEMAX
-  [lets you use it](https://www.systemax.jp/en/sai/faq_license.html) on all your own PCs, as long as only
+  [lets you use it](https://www.systemax.jp/en/sai/purchase/purchase.php) on all your own PCs, as long as only
   you use it.
 - **It's made for Samsung devices with the S Pen,** the only ones I can test. Other Android devices may
   or may not work: see [what people have tried](DEVICES.md#tested-on). DeX, external screens, pen tablets and

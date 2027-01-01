@@ -2,7 +2,7 @@
 
 [← Pen](README.md) · [Guide](GUIDE.md) · [FAQ](FAQ.md) · [Devices](DEVICES.md) · [For developers](DEVELOPERS.md)
 
-<sub>[Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md): everything on one page</sub>
+<sub>[Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md): the most important parts</sub>
 
 Everything Pen can do and how to set it up. New here? Start with the [quick start](README.md#first-time-quick-start).
 
@@ -553,7 +553,7 @@ inside the app as a backup.
 Without a licence certificate SAI Ver.2 does not save or open files. A certificate is made for
 one System ID, and SAI on the device has its own, so the `.slc` from your PC does not work here.
 A new certificate for the device's System ID is all it takes, with the licence you already have.
-You don't buy SAI again: [SYSTEMAX's licence page](https://www.systemax.jp/en/sai/faq_license.html) says one
+You don't buy SAI again: [SYSTEMAX's terms](https://www.systemax.jp/en/sai/purchase/purchase.php) say one
 licence covers all of your own PCs, as long as only you use it, and each one needs its own certificate.
 (Seen in January 2027. Their page is what counts, if they change it.)
 

@@ -2,7 +2,7 @@
 
 [← Pen](README.md) · [Guide](GUIDE.md) · [FAQ](FAQ.md) · [Devices](DEVICES.md) · [For developers](DEVELOPERS.md)
 
-<sub>[Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md): everything on one page</sub>
+<sub>[Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md): the most important parts</sub>
 
 Questions people asked on Reddit, by topic. Tap a question to open it. **Please look here before
 you ask me:** if the answer is already here, I won't reply. Your browser's *Find in

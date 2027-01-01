@@ -2,7 +2,7 @@
 
 [← Pen](README.md) · [Guide](GUIDE.md) · [FAQ](FAQ.md) · [Devices](DEVICES.md) · [For developers](DEVELOPERS.md)
 
-<sub>[Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md): everything on one page</sub>
+<sub>[Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md): the most important parts</sub>
 
 Does it work on yours? [Pick your device and get an answer in a minute](https://ametrien.github.io/Paint-Tool-SAI-pen-pressure-Android/check/?lang=en).
 

@@ -2,7 +2,7 @@
 
 [← Pen](README.md) · [Guide](GUIDE.md) · [FAQ](FAQ.md) · [Devices](DEVICES.md) · [For developers](DEVELOPERS.md)
 
-<sub>[Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md): everything on one page</sub>
+<sub>[Русский](README.ru.md) · [中文](README.zh-CN.md) · [日本語](README.ja.md): the most important parts</sub>
 
 [How it works](#what-it-is-built-on) ·
 [Using this code?](#using-this-code-how-to-credit-it) ·
