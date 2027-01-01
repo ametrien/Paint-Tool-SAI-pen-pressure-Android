@@ -92,6 +92,7 @@ small or too big, change **SAI2's UI size** on Pen's screen. More in
 - **[Touch gestures](GUIDE.md#gestures-and-keyboard)** to zoom, move and rotate the canvas
 - **[Virtual keyboard](GUIDE.md#pens-keyboard)** and your own [shortcut buttons](GUIDE.md#on-screen-keys-ctrl-ctrlz-ctrlt) over SAI
 - **Bluetooth keyboard** support
+- **Left-hand device:** the [8BitDo Micro](FAQ.md#pen-fingers-and-keyboard) (experimental). Others, such as TourBox, are not supported
 - **[Your own brushes, textures and settings](GUIDE.md#your-brushes-textures-and-presets)** from your PC
 - **Photo and 3D references** beside your drawing
 - **Detailed statistics,** overall and per drawing
