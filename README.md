@@ -48,7 +48,7 @@
 
 **How does it feel?** Very, very smooth on a Galaxy S26 Ultra and S24 Ultra: subjectively, thanks to their strong
 hardware, 10 out of 10 from me. My Galaxy Tab S6 Lite (2022) gets between 7 and 8 out of 10, depending on what you use it for:
-for me it's an 8, for people who use textured brushes and big canvases maybe a 7 or a 6. It's much slower, but still good for most things: I've drawn on it for about 60 hours, and you can
+for me it's an 8, for people who use textured brushes and big canvases maybe a 7 or a 6. It's much slower, but still good for most things: by the end of 2026 I had drawn with Pen and SAI2 on this tablet for about 60 hours, and you can
 definitely finish a whole illustration. Think of a B5 page at 300 dpi with a normal number of layers;
 big or textured brushes get slow. [More about speed](DEVICES.md#how-fast-is-fast-enough)
 

@@ -159,7 +159,7 @@ devices myself. What I can tell from them:
 
 - **Galaxy S26 Ultra and S24 Ultra: 10 out of 10 from me.** SAI feels very, very smooth, thanks to their strong hardware.
 - **Galaxy Tab S6 Lite (2022): between 7 and 8 out of 10.** For me it's an 8, for people who use textured brushes and big
-  canvases maybe a 7 or a 6. I've drawn on this one for about 60 hours and I really like it. It
+  canvases maybe a 7 or a 6. By the end of 2026 I had drawn with Pen and SAI2 on this tablet for about 60 hours, and I really like it. It
   isn't fast, but it feels good for most things, and you can definitely finish a whole illustration
   on it. What it's comfortable with depends on how you work: about a B5 page at 300 dpi, a normal
   number of layers, brushes that aren't too big, and not too many with textures. Big or textured
