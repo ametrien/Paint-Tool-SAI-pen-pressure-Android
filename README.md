@@ -49,15 +49,16 @@ phones, with real S Pen pressure.** It's free, open source, and made by one pers
 - **It's a beta.** Expect some lag, bugs and rough edges, and save often. You use it at
   your own risk: I'm not responsible for lost work, purchases (such as a SAI licence) or other problems.
 
-**How does it feel?** Very, very smooth on a Galaxy S26 Ultra and S24 Ultra. My Galaxy Tab S6 Lite (2022)
-is much slower, but still good for most things: I've drawn on it for about 60 hours, and you can
+**How does it feel?** Very, very smooth on a Galaxy S26 Ultra and S24 Ultra: 10 out of 10. My Galaxy Tab S6 Lite
+(2022) gets 7.5 out of 10. It's much slower, but still good for most things: I've drawn on it for about 60 hours, and you can
 definitely finish a whole illustration. Think of a B5 page at 300 dpi with a normal number of layers;
 big or textured brushes get slow. [More about speed](DEVICES.md#how-fast-is-fast-enough)
 
 I draw with the [front buffer](GUIDE.md#good-to-know-on-the-first-day) on (*Speed > Screen drawing*). The ink follows
 the pen much sooner, but moving windows or scrolling can leave [glitches like these](docs/images/readme/front-buffer-leftovers.webp)
 for a moment. That's fine with me. Overall I'm very, very pleased, and the only thing I wish for is a little more
-performance.
+performance. People have asked me which tablet I'd pick: here is [what matters to me after all those hours](DEVICES.md#which-tablet-would-you-choose).
+Those are only my own thoughts, not advice to buy one.
 
 ## First time? Quick start
 

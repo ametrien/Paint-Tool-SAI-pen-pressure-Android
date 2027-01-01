@@ -152,13 +152,13 @@ you use, it needs a pen with pressure: [check a pen in a minute](#check-a-pen-in
 </details>
 
 <details>
-<summary><b>Which tablet would you choose?</b></summary>
+<summary><a id="which-tablet-would-you-choose"></a><b>Which tablet would you choose?</b></summary>
 
 People ask me this, and honestly I can't say which one is best: I've only drawn on Samsung
 devices myself. What I can tell from them:
 
-- **Galaxy S26 Ultra and S24 Ultra:** SAI feels very, very smooth.
-- **Galaxy Tab S6 Lite (2022):** I've drawn on this one for about 60 hours and I really like it. It
+- **Galaxy S26 Ultra and S24 Ultra: 10 out of 10.** SAI feels very, very smooth.
+- **Galaxy Tab S6 Lite (2022): 7.5 out of 10.** I've drawn on this one for about 60 hours and I really like it. It
   isn't fast, but it feels good for most things, and you can definitely finish a whole illustration
   on it. What it's comfortable with depends on how you work: about a B5 page at 300 dpi, a normal
   number of layers, brushes that aren't too big, and not too many with textures. Big or textured
@@ -176,10 +176,14 @@ slow. I think Pen is already about at that limit, give or take, in speed and in 
 the processor's cores, at least with everything I can think of.
 
 **I don't recommend buying a tablet for Pen at all:** what you buy is your own choice and at your
-own risk. Pen is best tried on a device you already have. But if I were picking a new tablet for
-myself, I'd want a Galaxy Tab S9 or newer (not FE), maybe a Plus or an Ultra. I haven't drawn on one,
-I only expect it to be very smooth. They also cost a lot more, and for me Pen alone doesn't justify
-the price. I'd look at:
+own risk. Pen is best tried on a device you already have. These are only my own thoughts, because
+people have asked me.
+
+If I were upgrading, I'd want a tablet with a processor close to the Galaxy S24 Ultra's (Snapdragon 8
+Gen 3). Going by published single-core scores, that is about a Galaxy Tab S10+ or S10 Ultra, or newer. The
+Galaxy Tab S9, S9+ and S9 Ultra (not FE) come close, and would be the least I'd go for. I haven't drawn on
+any of them, I only expect them to be very smooth. They also cost a lot more, and for me Pen alone doesn't
+justify the price. What matters to me, after all those hours of drawing:
 
 - **Several fast processor cores.** SAI runs in an emulator (Box64 translates its code while it
   runs), so it needs a lot from the processor, and SAI splits each stroke over the cores it sees.
