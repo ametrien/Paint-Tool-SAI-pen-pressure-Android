@@ -950,30 +950,48 @@ you use, it needs a pen with pressure: [check a pen in a minute](#check-a-pen-in
 <summary><b>Which tablet would you choose?</b></summary>
 
 People ask me this, and honestly I can't say which one is best: I've only drawn on Samsung
-devices myself. What I can tell from my own:
+devices myself, more than 60 hours in Pen so far. What I can tell from them:
 
-- **Galaxy Tab S6 Lite (2022):** a little slow, but fine when SAI sees only the fast cores, as Pen
-  sets it by default (*Speed > Cores SAI sees*). Careful: the 2020 model with the same name has an
-  older, slower processor (Exynos 9611), and SAI is slower on it ([Tested on](#tested-on)).
+- **Galaxy Tab S6 Lite (2022):** I really like drawing on this one. It's not the fastest, but it
+  feels good when SAI sees only the fast cores, as Pen sets it by default (*Speed > Cores SAI sees*).
 - **Galaxy S24 Ultra:** SAI flies.
+
+One I haven't tried myself is the **Galaxy Tab S6 Lite (2020)**. It has the same name as the 2022 one,
+but an older, slower processor (Exynos 9611), and a user says SAI is slow on it
+([Tested on](#tested-on)). From that and its specs, I imagine it feels about half as quick as the 2022
+model, or even worse. That's a guess, not a measurement. I wouldn't choose it for Pen, but if you
+already have one lying around, you can still try it and see how it feels.
 
 I keep making Pen faster wherever I can in the code, so that older devices work better too.
 But there is a limit to what the code can do: SAI runs in an emulator, and a slow processor stays
 slow. I think Pen is already about at that limit, give or take, in speed and in how well it uses
 the processor's cores, at least with everything I can think of.
 
-I'm not telling anyone to buy a tablet, or anything else: what you buy is your own choice and at
-your own risk. But if I were picking a new tablet for myself, I'd look at:
+**I don't recommend buying a tablet for Pen at all:** what you buy is your own choice and at your
+own risk. Pen is best tried on a device you already have. But if I were picking a new tablet for
+myself, I'd want a Galaxy Tab S9 or newer (not FE), maybe a Plus or an Ultra. I haven't drawn on one,
+I only expect it to be very smooth. They also cost a lot more, and for me Pen alone doesn't justify
+the price. I'd look at:
 
 - **Several fast processor cores.** SAI runs in an emulator (Box64 translates its code while it
   runs), so it needs a lot from the processor, and SAI splits each stroke over the cores it sees.
   The more fast cores, and the faster they are, the less lag. Search the web for the processor
   and "cores". The question above sorts devices by their processor.
+- **The delay from the pen to the screen.** Every device has some of its own, in any drawing app,
+  and Pen can't remove it. For example, it's shorter on my Galaxy S26 Ultra than on my Galaxy Tab
+  S6 Lite (2022).
+- **Whether the front buffer works on it** (*Speed > Screen drawing*). Few people talk about it, but
+  the ink comes much sooner with it. It can leave some glitches on the screen, and not every device
+  supports it (Pen then uses *Standard* by itself), but it's worth a try.
 - **A size that is comfortable for you** to draw on.
-- **The pen.** For me this decides it: I love Samsung's S Pen because it is very light. Apple's
-  pens feel quite heavy to me, and in long drawing sessions a light pen is much more comfortable,
-  for me at least. Other brands are fine too, as long as the pen gives pressure:
-  [check a pen in a minute](#check-a-pen-in-a-minute-without-sai).
+- **The pen.** For me this decides it. I like some of Samsung's products, but I'm not a Samsung fan
+  or an Apple fan in general. I do really like the S Pen: it is very light and fits my hand very
+  well. Apple's pens feel quite heavy to me, and in long drawing sessions a light pen is much more
+  comfortable, for me at least. The S Pen uses Wacom's EMR pen technology (the screen powers the
+  pen, so it needs no battery for drawing), so I'd also love to try one of Wacom's own Android
+  tablets with a screen, like the MovinkPad. I draw on Samsung simply because I already have a
+  Samsung phone and a small Samsung tablet. Other brands are fine too, as long as the pen gives
+  pressure: [check a pen in a minute](#check-a-pen-in-a-minute-without-sai).
 
 </details>
 
