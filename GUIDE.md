@@ -55,8 +55,8 @@ Everything Pen can do and how to set it up. New here? Start with the [quick star
    the left; held still for a moment, they open the gesture settings. All of them in
    [Gestures and keyboard](#gestures-and-keyboard).
 3. **Settings while you draw: hold four fingers still** over SAI for a moment. This window opens
-   on top of SAI, with **Gestures**, **On-screen keys** and **Cores**, and your drawing stays as it
-   is. Four fingers always do this. You can also give the job to another gesture under Gestures,
+   on top of SAI, with the tabs **Gestures**, **On-screen keys**, **Cores**, **Palm**, **Pen**, **Windows** and
+   **Faster ink** (the picture shows an older version with three), and your drawing stays as it is. Four fingers always do this. You can also give the job to another gesture under Gestures,
    or add a **⚙** button of its own under On-screen keys.
 
    <img src="docs/images/settings-over-sai.png" width="600" alt="SAI with Pen's settings open on top: the tabs Gestures, On-screen keys and Cores, and the gestures listed with what each one does, such as two-finger tap: right click, three-finger tap: the tablet's keyboard, three fingers held still: show or hide the on-screen keys">
@@ -70,8 +70,8 @@ Everything Pen can do and how to set it up. New here? Start with the [quick star
      strokes too, until a third tap lets it go. On the on-screen keys, a button set to **Held**
      (such as **+ hold Ctrl**) stays down after one tap, until the next tap.
 4. **Have a look at the buttons** on Pen's start screen, before you start SAI:
-   - **Language:** **Pen** itself in English, Japanese or Russian (it follows the device, since
-     0.6.2), and **SAI**'s menus in **English** or **Japanese**. SAI Ver.2 only comes in these two,
+   - **Language:** **Pen** itself in English, Japanese, Russian or Simplified Chinese (it
+     follows the device), and **SAI**'s menus in **English** or **Japanese**. SAI Ver.2 only comes in these two,
      on SYSTEMAX's site too.
    - **Palm:** turn on the first two, **Ignore touches Android marks as a palm** and
      **Ignore large touches, like the side of a hand**. Leave the third off unless those two are not
@@ -93,7 +93,7 @@ Everything Pen can do and how to set it up. New here? Start with the [quick star
      <img src="docs/images/readme/start-pen-curve.png" width="420" alt="The Pen pressure settings on Pen's start screen: the Softness slider, the pressure curve next to a pad to try the pen on, the presets Normal, Light hand, Inking, Painting and Heavy hand, and the sliders Shape, Light grazes and Full line at">
 
    - **Speed,** if it feels slow. Two settings help the most:
-     - **Cores SAI sees:** pick the one marked **(recommended)**, this device's fast cores.
+     - **Cores SAI2 sees:** pick the one marked **(recommended)**, this device's fast cores.
      - **Screen drawing:** **Front buffer** is a trade-off. The ink comes much sooner: in the
        test below, about 30 ms from pen to ink instead of about 110 ms. But the screen can lag
        and glitch elsewhere: bits of the picture stay for a moment when you drag something, move
@@ -106,7 +106,7 @@ Everything Pen can do and how to set it up. New here? Start with the [quick star
 
      Leave **Fast cores** as it is. Both changes take effect the next time SAI starts.
 
-     <img src="docs/images/readme/start-speed.png" width="100%" alt="Pen's settings Screen drawing, set to Front buffer, and Cores SAI sees, set to 2, this device's fast cores (recommended), with a bar for each of the device's 8 cores">
+     <img src="docs/images/readme/start-speed.png" width="100%" alt="Pen's settings Screen drawing, set to Front buffer, and Cores SAI2 sees, set to 2, this device's fast cores (recommended), with a bar for each of the device's 8 cores">
 
      <img src="docs/images/readme/front-buffer-latency.webp" width="100%" alt="A pen drawing a zigzag, filmed at 240 fps and slowed down 4 times. Left, Standard: the line follows the pen about 110 ms late. Right, Front buffer: about 30 ms late">
 
@@ -118,9 +118,9 @@ Everything Pen can do and how to set it up. New here? Start with the [quick star
      *The other side, with the front buffer: dragging SAI's Open window leaves bits of it behind
      for a moment. Drawing doesn't look like this.*
 
-   - **More > Start screen > Show a drawing before opening it:** off at first, so a tap on a drawing
-     opens it in SAI at once. Turn it on to see the drawing's page first, with its statistics,
-     its timelapse if there is one, and **Open in SAI2**.
+   - **More > Start screen > Show a drawing before opening it:** on at first, so a tap on a drawing
+     opens its page, with its statistics, its timelapse if there is one, and **Open in SAI2**.
+     Turn it off to open drawings in SAI at once.
 
    There is more on these pages (screen sharpness, fast cores…), but these are the ones to check
    on the first start.
@@ -222,10 +222,29 @@ recorded while you draw, one video per drawing.
 
 Counted while SAI is in front. For all your drawing together: by day, by hour, by weekday, and a
 calendar of the year. And for each drawing on its own: which days you worked on it, and how long.
-Both export to CSV.
+Both export to CSV. **Recaps**, under **Stats**, sum up a month, a year or any days you pick, and every
+1 January a recap of your year opens by itself. All of it stays on your device.
 
 <p align="center"><a href="docs/images/readme/"><img src="docs/images/readme/section-stats.png" width="100%" alt="Drawing time by day, by hour, by weekday, and a calendar of the year"></a><br>
 <sub>Full size: <a href="docs/images/readme/stats-month.png">month</a> · <a href="docs/images/readme/stats-hours.png">hours</a> · <a href="docs/images/readme/stats-weekdays.png">weekdays</a> · <a href="docs/images/readme/stats-calendar.png">calendar</a></sub></p>
+
+### References and 3D poses
+
+Tap **Ref** over SAI for a small window beside your drawing (since 0.7.2):
+
+- **A picture:** paste it, drop it from another app, pick it from Downloads, or use **Share > Pen: reference** in
+  another app. Pictures are kept in **Documents/SAI Drawings/References**. Blur it, make it black and white, show its
+  values, flip it or make it see-through.
+- **The pipette:** tap it, then a colour in the picture, and SAI gets that colour (since 0.7.6).
+- **A 3D body:** tap **3D** for a woman or a man. Drag a part with the pen, or start from a ready pose, and set the
+  view, lens and light. **3D poses** on Pen's start screen saves poses before you start SAI. Your own `.glb` models
+  can be turned and lit, but not posed.
+
+### Fonts and portrait
+
+- **Your own fonts** in SAI's Text tool: tap **Fonts** on Pen's start screen and add `.ttf` files, then start SAI again.
+- **SAI in portrait:** choose it under **Change SAI2…**. While SAI runs, hold four fingers still, open the **Windows**
+  tab and tap **Turn SAI2 to portrait**: SAI closes, asks to save first, and starts again turned.
 
 ### Settings to know
 
@@ -255,7 +274,7 @@ SAI runs inside the app with Wine, which gives it drive letters for folders on y
 
 - `.png` and `.jpg` pictures and your timelapse videos show up in the **Gallery** (albums *SAI
   Drawings* and *Timelapses*). `.sai2` and `.sai` files are in **My Files** (or **Files**) only.
-- **Open a drawing** from `F:\`, from SAI's **Recent** list, or tap one under **Drawings** on SAI
+- **Open a drawing** from `F:\`, from SAI's **Recent** list, or tap one under **Drawings** on
   Pen's screen (its **Open the folder** opens Documents/SAI Drawings in the Files app).
 
 <details>
@@ -303,11 +322,11 @@ That is the same folder you see in Android's file manager at **Documents/SAI Dra
 | Three-finger tap | opens the keyboard |
 | Three fingers held still for a moment | show or hide the [on-screen keys](#on-screen-keys-ctrl-ctrlz-ctrlt) (0.4.28) |
 | Four-finger tap | the menu (keyboard, close SAI, settings) |
-| Four fingers held still for a moment | the gesture settings, right over SAI (0.4.32) |
+| Four fingers held still for a moment | Pen's settings, right over SAI |
 
 **Change what a gesture does** (since 0.4.32): **Gestures** on Pen's start screen, or hold four fingers still over SAI. The taps above, the pen's side button (touching or in the air) and its
 eraser end can each be a click, the keyboard, the on-screen keys, the menu or a key such as Ctrl+Z.
-After 0.7.9 the eraser end erases by default: it holds E, the eraser's key in SAI, while it touches.
+The pen's eraser end draws like the tip until you set it: give *Pen's eraser end* the key E, the eraser's key in SAI.
 A few more are free to set: two- and three-finger double taps, one finger held still, and a swipe
 in from the left or right edge. Only the four-finger tap stays as it is.
 To let a finger's tap click on the canvas as well, as up to 0.7.7, turn on *Finger taps click on the
@@ -317,9 +336,9 @@ canvas* there, under *Resting hand and taps*.
 **Gestures**, *Two fingers: zoom, move, rotate* has other ways to do each of them, and a speed. They
 work right away, with SAI open. The ones with SAI's hand are experimental: save often. If one helps,
 please [tell me](https://www.ametrien.dev/bug-report) which one and which tablet you have. What to try
-first if zooming lags: see the [FAQ](README.md#faq), *Zooming with two fingers works badly or not at all*.
+first if zooming lags: see the [FAQ](FAQ.md#pen-fingers-and-keyboard), *Zooming with two fingers works badly or not at all*.
 
-A **Bluetooth keyboard** works for all of SAI's shortcuts (see the [FAQ](README.md#faq)).
+A **Bluetooth keyboard** works for all of SAI's shortcuts (see the [FAQ](FAQ.md#pen-fingers-and-keyboard)).
 
 ### Bluetooth S Pen: undo and redo from the air
 
@@ -378,6 +397,10 @@ anywhere, and tap it to open your keys:
 - **The eye** (0.5.5) at the end of each row in the keys' settings shows or hides that thing over
   SAI: the keys, the ⌨ of its own, the red Exit SAI of its own and each group. Blue: shown. Grey
   and crossed out: hidden, with its buttons and its place kept.
+- **Names** (0.7.0), under **Shortcut names**: call Ctrl+Z "Undo" once, and every button with those keys shows
+  it. **Aa** on the open keys switches between keys, names or both. The keys can be small, medium or large, and a
+  group can be a row or a column.
+- **Hold a button to repeat it** (0.7.0), such as Undo, or `[` and `]` for the brush size.
 - **Change their order** by holding a button's **≡** and dragging it up or down (0.5.3), or with
   **↑ ↓**. Both on Pen's screen and in the settings over SAI.
 
@@ -397,6 +420,7 @@ the bar on top, and hide it with **×**.
 - **A PC layout for SAI**: Esc, Tab, Ctrl, Alt, Shift, the arrows and Del. Ctrl, Alt and Shift: one
   tap for the next key, a second tap keeps it on, a third turns it off.
 - **⌫, Del and the arrows** repeat while you hold them.
+- **🌐** opens the tablet's own keyboard, for other languages. Hold it for the list of keyboards.
 
 ## Palm rejection
 
@@ -404,11 +428,11 @@ the bar on top, and hide it with **×**.
 draws, a palm or finger that lands is ignored.
 
 If your palm moves the cursor or clicks while the pen is **not** drawing, turn on the extra checks
-on Pen's screen under **Palm**, before starting SAI. Each works on its own:
+under **Palm**, on Pen's screen or over SAI (hold four fingers still). Each works on its own:
 
 - **Ignore touches Android marks as a palm.** Uses the device's own palm detection.
-- **Ignore fingers while the pen is near, and 0.5 s after.** Gestures still work once the pen is away,
-  but zooming right after a stroke gets harder: I keep this one off (see the [FAQ](README.md#faq)).
+- **Ignore fingers while the pen is near, and a moment after.** A slider sets how long, from 0.05 to 0.5 s. Gestures still work once the pen is away,
+  but zooming right after a stroke gets harder: I keep this one off (see the [FAQ](FAQ.md#pen-fingers-and-keyboard)).
 - **Ignore large touches, like the side of a hand.**
 
 <details>
@@ -457,7 +481,8 @@ Videos made before 0.4.31 stay in the folder.
 SAI keeps brushes, textures, tools and presets in
 **Documents/SYSTEMAX Software Development/SAIv2/settings** on the device, the same place as on
 Windows. They stay when you uninstall Pen. **Brushes** on Pen's screen shows what SAI has,
-with **Add textures and brush shapes**, **Bring my settings from a PC** and **Open the folder**.
+with **Add textures and brush shapes**, **Bring my settings from a PC**, **Save all my settings as a zip** (a
+backup, or to take them to another device) and **Open the folder**.
 
 ### Add a brush pack, step by step
 

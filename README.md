@@ -100,11 +100,12 @@ small or too big, change **SAI2's UI size** on Pen's screen. More in
 - **Bluetooth keyboard** support
 - **Left-hand device:** the [8BitDo Micro](FAQ.md#pen-fingers-and-keyboard) (experimental). Others, such as TourBox, are not supported
 - **[Your own brushes, textures and settings](GUIDE.md#your-brushes-textures-and-presets)** from your PC
-- **Photo and 3D references** beside your drawing
+- **[Photo and 3D references](GUIDE.md#references-and-3d-poses)** beside your drawing
 - **Detailed statistics,** overall and per drawing
 - **[Timelapse](GUIDE.md#timelapse)** of each drawing (experimental)
 
-<p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="Pen's start screen: Good to draw, and twelve buttons (Drawings, Brushes, Timelapse, Stats, Licence, Pen, Palm, Speed, Keys, Gestures, Language, More)"></p>
+<p align="center"><img src="docs/images/readme/start-menu.png" width="420" alt="Pen's start screen: Good to draw, and twelve buttons (Drawings, Brushes, Timelapse, Stats, Licence, Pen, Palm, Speed, Keys, Gestures, Language, More), in an older version"><br>
+<sub>Newer versions also have Fonts, 3D poses and Help.</sub></p>
 
 [See every screen](GUIDE.md#pen-screen-by-screen) · [What's new](GUIDE.md#whats-new)
 

@@ -131,7 +131,7 @@ SAI 的标题栏会显示您用的是哪个版本，例如 *PaintTool SAI Ver.2 
 
 <a id="报告问题"></a>
 
-**发现 bug？** 请先看 [FAQ](FAQ.md)（英文）：已经有答案的问题我不会回复。然后到 **[错误报告页面](https://ametrien.dev/bug-report)**（英文）告诉我，并附上 Pen 里 **更多 > 报告问题** 中的文字。
+**发现 bug？** 请先看 [FAQ](FAQ.md)（英文）：已经有答案的问题我不会回复。然后到 **[错误报告页面](https://ametrien.dev/bug-report)**（英文）告诉我，并附上 Pen 里 **帮助 > 报告问题** 中的文字。
 
 ## 致谢与许可证
 

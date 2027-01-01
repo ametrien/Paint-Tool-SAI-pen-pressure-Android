@@ -69,7 +69,7 @@ here is how you can check Pen without taking my word for it.
 **It's open source.** Everything in the APK is built from the code in this repository and the parts
 listed in [THIRD_PARTY.md](THIRD_PARTY.md), and every release has its source archive next to the APK.
 
-**VirusTotal** checks a file with about 60 antivirus scanners: [Pen 0.7.2 there](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection). 60 of 62
+**VirusTotal** checks a file with about 60 antivirus scanners. This is the check of an older version, [Pen 0.7.2](https://www.virustotal.com/gui/file/13699707ec3883494e337ed9150951eb9ebc97b3806f4ca5f9faba29bd749293/detection). 60 of 62
 found nothing, among them Microsoft, ESET, Malwarebytes, Symantec and Avast Mobile. Two warn, and both
 are false alarms that apps like this one usually get:
 
@@ -81,7 +81,7 @@ are false alarms that apps like this one usually get:
   (`.exe`, `.dll`). No other scanner agrees.
 
 VirusTotal also checks every file inside the APK. In the 0.7.1 check only one of them got warnings: our
-own `winhandler.exe` (3 of 69).
+own `winhandler.exe`, from 3 scanners.
 
 **Why is there a Windows `.exe` in an Android app?** SAI is a Windows program, running inside Wine.
 Pen itself is an Android app and can't reach into Windows: only a program running inside Wine can
@@ -179,7 +179,7 @@ faster processor and more RAM lag less.
 
 **How to reduce it.** Some things you can try:
 
-- **Since 0.4.35:** SAI sees only the device's fast cores (*Speed > Cores SAI sees*), set
+- **Since 0.4.35:** SAI sees only the device's fast cores (*Speed > Cores SAI2 sees*), set
   by itself. Keep it on the recommended number, and keep **Drawing** under *Fast cores*.
   Why: at the end of this answer.
 - **Since 0.4.29:** try **Screen drawing** under **Speed** on Pen's screen: **Front buffer** or **Front buffer
@@ -191,7 +191,7 @@ faster processor and more RAM lag less.
   Since 0.5.5 the front buffer copies only the changed piece of the screen, and far less of the
   circle is left behind there.
   It is a trade-off: much sooner ink, some lag and glitches when you drag or scroll. Two short
-  clips of both sides are in [First time? Quick start](README.md#first-time-quick-start). I use it
+  clips of both sides are in [the guide](GUIDE.md#good-to-know-on-the-first-day). I use it
   myself; if it bothers you, **Standard** is fine.
 - Open **Good to draw** on Pen's start screen: it shows what may slow SAI down right now (memory,
   battery saver, heat, storage) and what helps.
@@ -220,7 +220,7 @@ Lite, SAI needed about 30% less of the processor for the same strokes, and the s
 caught up with the pen sooner. On a Galaxy Tab S9 FE+, a user said the brushes that used to lag
 work much better since then. Nothing changes in how SAI looks or draws.
 
-You can change it under **Speed > Cores SAI sees** on Pen's screen, which shows the
+You can change it under **Speed > Cores SAI2 sees** on Pen's screen, which shows the
 device's cores (green fast, yellow slower): another number, or **All** for every core, as before.
 
 <details>
@@ -232,7 +232,7 @@ own setting on **A** (its default).
 
 With 0.4.34 or older, set it in SAI: choose **C**, set the number of **fast** cores your device
 has (at least 2; search the web for your processor and "cores", the Galaxy Tab S6 Lite (2022) has 2, the 2020 model 4),
-press **OK** and restart SAI. Keep **Drawing** under *Speed > Fast cores* on SAI
+press **OK** and restart SAI. Keep **Drawing** under *Speed > Fast cores* on
 Pen's screen.
 
 <img src="docs/images/sai-pen-fast-cores-drawing.png" width="450" alt="Pen's screen: Fast processor cores, with Drawing chosen out of Drawing, All of SAI and Off">
@@ -265,7 +265,8 @@ until SAI is open:
 | Galaxy S24 Ultra | Snapdragon 8 Gen 3 | Cortex-X4, 3.4 GHz | about 5 s |
 | Galaxy Tab S6 Lite (2022) | Snapdragon 720G | Cortex-A76, 2.3 GHz (2 fast + 6 slow cores) | about 21 s |
 
-Both were measured with Pen 0.5.5. Since 0.7.5 the Galaxy Tab S6 Lite needs about 8 s.
+Both were measured with Pen 0.5.5. **Since 0.7.5 SAI starts much faster:** the Galaxy Tab S6 Lite needs about 8 s. The
+S24 Ultra hasn't been measured again.
 
 Why it takes so long (our best understanding, not measured step by step yet):
 
@@ -280,10 +281,8 @@ Why it takes so long (our best understanding, not measured step by step yet):
   slower storage (eMMC instead of UFS) and less RAM, so this takes longer too.
 
 **To guess how fast SAI will start on your device**, look up its processor's single-core score,
-for example in Geekbench 6: the Snapdragon 8 Gen 3 scores about 2200, the Snapdragon 720G about 550,
-about 4 times less, close to 5 s vs 21 s. A processor with half the S24 Ultra's single-core score
-will likely start SAI in about 10 s. Only a rough guide: storage, RAM and what else is running
-change it a bit. The same single-core speed also decides how smoothly you draw: see
+for example in Geekbench 6, and compare it with the two in the table: the higher the score, the faster
+the start. Only a rough guide: storage, RAM and what else is running change it a bit. The same single-core speed also decides how smoothly you draw: see
 [Which device should I use](DEVICES.md#which-device-should-i-use-so-that-sai-doesnt-lag).
 
 </details>
@@ -341,7 +340,9 @@ Both can be changed under **Gestures** on Pen's start screen.
 One setting in Winlator takes the pen away from SAI. **Since 0.7.2 Pen notices this by itself:** when you tap
 **Start SAI2**, touch the square with your pen, then tap **Fix it and start**.
 
-If that didn't come up, or your Pen is older, untick the setting yourself:
+If that didn't come up, turn on **Pen > Other devices > External pen tablet** on Pen's screen, then start SAI again.
+
+In a Pen older than 0.7.2, untick the setting yourself:
 
 1. Close SAI first (**File > Exit**).
 2. On Pen's screen tap **More**, then **Winlator settings**.
@@ -395,7 +396,7 @@ If something doesn't work with your controller, please tell me which controller 
 need Pen 0.7.6 or newer. If one helps, please [tell me](https://www.ametrien.dev/bug-report) which one
 and which tablet you have.
 
-1. **Update Pen to 0.7.6.** Zoom is about twice as fast since 0.7.5, measured on a Galaxy Tab S6 Lite.
+1. **Update Pen to the newest version.** Zoom is about twice as fast since 0.7.5, measured on a Galaxy Tab S6 Lite.
 2. **Turn battery saver off** (Samsung calls it *Power saving*). With it on, Android slows the processor
    down.
 3. **Gestures > Two fingers > Zoom: Without waiting.** Every step goes to SAI at once. To change it while
@@ -420,7 +421,7 @@ Still laggy? Zoom in and out for a few seconds, then open **Help > Slow or laggy
 and send me the report. It shows how fast SAI drew.
 
 **If a pinch does nothing right after a stroke**, check [palm rejection](GUIDE.md#palm-rejection) under **Palm** on Pen's screen: turn off **Ignore fingers
-while the pen is near, and 0.5 s after**. While the pen hovers over the glass, and for 0.5 s after a stroke,
+while the pen is near, and a moment after**. While the pen hovers over the glass, and for up to 0.5 s after a stroke,
 it ignores every finger, so a pinch right after drawing, with the pen still in your hand, often
 doesn't zoom at all.
 
@@ -428,7 +429,7 @@ What works best for me is the other two on and this one off:
 
 - **Ignore touches Android marks as a palm**: on
 - **Ignore large touches, like the side of a hand**: on
-- **Ignore fingers while the pen is near, and 0.5 s after**: off
+- **Ignore fingers while the pen is near, and a moment after**: off
 
 I don't recommend that third one: it's an extra check that makes zooming, scrolling and turning
 the canvas harder. Turn it on only if your palm still clicks or moves the cursor with the other
@@ -519,8 +520,35 @@ over SAI (bottom right, drag it anywhere) turns yellow as SAI gets busy and red 
 mark on its bar: 180% when SAI uses 2 cores); the keys' gesture hides and shows it with them. If SAI
 stays at the limit even on every core, Pen says so: save and close SAI.
 
-If SAI still doesn't answer after a minute or two, it isn't coming back: swipe Pen away in the
-recent apps. What wasn't saved is lost, so save often.
+If SAI still doesn't answer after a minute or two, it isn't coming back. Since 0.7.3 Pen offers **Close SAI2** when it
+notices this; otherwise swipe Pen away in the recent apps. SAI may have kept its own copy of the drawing: start it
+again and look in **Aborted Works**. Don't rely on it, save often.
+
+0.7.3 also fixed a likely cause of SAI freezing, so please use the newest Pen.
+
+</details>
+
+<details>
+<summary><b>SAI opens, but ignores the pen and every tap</b></summary>
+
+The cursor may still move, but nothing clicks. Mostly it means that SAI isn't the active window, or that a question
+of SAI's is hidden behind it.
+
+1. **Update Pen.** Since 0.7.2 it makes SAI the active window and brings hidden questions to the front, and 0.7.3
+   improved that. Install it over your Pen, don't uninstall first.
+2. Hold four fingers still over SAI, open the **Windows** tab and tap **Gather SAI2's windows**.
+3. Tap **Tab** a few times on the on-screen keys, then tap the canvas.
+
+Still nothing? Send the report from **Help > SAI2 doesn't react to taps**. If only the pen does nothing and your
+fingers work, see [A Wacom Intuos (or another pen tablet)](#pen-fingers-and-keyboard).
+
+</details>
+
+<details>
+<summary><b>SAI lags after I add my licence</b></summary>
+
+Seen on a few devices and not fixed yet ([#19](https://github.com/ametrien/Paint-Tool-SAI-pen-pressure-Android/issues/19)).
+What helps for now: switch to another app and back to Pen.
 
 </details>
 
@@ -544,7 +572,7 @@ Android closes apps in the background when the device runs low on memory, and SA
 settings when it is closed properly. What helps:
 
 - **Background protection** keeps SAI open. It is on by default since 0.4.27. To check:
-  close SAI, scroll to the bottom of Pen's screen, tap **Winlator settings**, then ☰ >
+  close SAI, tap **More** on Pen's screen, then **Winlator settings**, then ☰ >
   **Settings** > **System** > **Enable Background Protection**, and tap the blue **✓** to save.
 - **Still closes now and then?** Right under it is **Enable wakelock when the device is locked**:
   try it on, then off, and see what works better on your device. When SAI starts, Android may ask
@@ -596,7 +624,7 @@ Drive **`G:\`** is your gallery (since 0.4.31): the device's `DCIM` (camera, scr
 folder. Or copy the picture into Documents/SAI Drawings and open it from `F:\`.
 
 If you have lots of photos and screenshots, don't be surprised if `G:\` and `E:\` open very
-slowly and the CPU works hard: SAI's Open window goes through every file in a big folder. SAI
+slowly and the CPU works hard: SAI's Open window goes through every file in a big folder.
 Pen is made for `F:\`, so copying the pictures you need there is the fastest way.
 
 </details>
@@ -661,7 +689,7 @@ To avoid it: update by installing the new APK over the old one. An update never 
 
 Pen's screen has **Language** (since 0.4.33), with three rows:
 
-- **Pen** (0.6.2): Pen's own screens and keys in English, Japanese or Russian. It follows
+- **Pen**: Pen's own screens and keys in English, Japanese, Russian or Simplified Chinese. It follows
   the device's language, or pick one here or in Android's settings for the app.
 - **SAI's menus:** in Japanese on a device set to Japanese, in English on any other, by default.
   You can pick **English** or **日本語** yourself. SAI's menus only come in these two languages.
@@ -678,7 +706,7 @@ Alpha.2026.11.20 SAI may also show "An exception error has occurred" in the bott
 once the Text tool is picked, and at every start while it stays picked. SAI keeps working
 (seen by the author on a Galaxy Tab S6 Lite).
 
-**Your own fonts for the Text tool:** put `.ttf` files in **Documents/SAI Drawings/Fonts**
+**Your own fonts for the Text tool:** tap **Fonts** on Pen's screen (since 0.7.2) and add them, or put `.ttf` files in **Documents/SAI Drawings/Fonts**
 (`F:\Fonts` in SAI; folders inside it work too, two deep), then start SAI again: the Text tool
 lists them. Only TrueType fonts: most `.otf` files are CFF fonts, which SAI can't always read,
 so Pen leaves them out. Take a file out of the folder and it's gone from SAI at the next start.
@@ -748,16 +776,16 @@ rejection, timelapse) are on Pen's screen, not here.
 ## Reporting a problem
 
 GitHub issues are closed for now. Please report bugs on the
-**[bug report page](https://ametrien.dev/bug-report)** instead, and check the [FAQ](README.md#faq) first. **If the answer is already in the FAQ or the guide, I won't
+**[bug report page](https://ametrien.dev/bug-report)** instead, and check this FAQ first. **If the answer is already in the FAQ or the guide, I won't
 reply,** so please search them before you ask (your browser's *Find in page*).
 
 **Please give as many details as you can.** I can only fix what I can reproduce, and a short
 "it doesn't work" usually isn't enough:
 
-**Since 0.5.2: Report a problem**, under **More** on Pen's screen, shows everything that
+**Report a problem**, under **Help** on Pen's screen, asks what's wrong and shows everything that
 helps in one text: the device, Android, its processor cores, SAI's build, Pen's and
 Winlator's settings (Box64 too), free memory and storage, battery and temperature, and how fast
-SAI drew on your device (from 0.5.4 also SAI's processor use a few times per session). Tap **Copy** and paste it into the Logs field. There is no licence, System
+SAI drew on your device. Tap **Copy and open the bug report page** and paste it into the Logs field. There is no licence, System
 ID or file name in it, and nothing is sent: it is only copied. Then add:
 
 - **SAI's version** (SAI's title bar), if the text says it isn't known;

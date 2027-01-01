@@ -51,9 +51,8 @@ It may well work for many people, but **please keep this in mind. It's very impo
   is never paired with the device). Android sees them as a finger, with no pressure.
 - **Out of scope, but a Wacom Intuos plugged in by USB may work after one setting.** Without it the pen does nothing in
   SAI. Since 0.7.2 Pen notices such a pen when you tap **Start SAI2**: touch the square with the pen, then tap **Fix it and
-  start**. To change it by hand, close SAI first (**File > Exit**), then on Pen's screen tap **More** > **Winlator
-  settings**, tap **☰** > **Settings**, untick **Capture pointer on external mouse** and tap the blue
-  **✓** to save. Close Pen completely (swipe it away from recent apps) and open it again. The
+  start**. To change it by hand, turn on **Pen > Other devices > External pen tablet** on Pen's screen and start SAI
+  again (in older versions: [the FAQ](FAQ.md#pen-fingers-and-keyboard)). The
   pen then draws with pressure (tested on a Galaxy S26 Ultra and, by a user, an Infinix Note 40).
   **The pad may not map 1 to 1 to the screen:** on the Infinix the whole pad covers the screen, but
   on the Galaxy S26 Ultra only part of it (a corner, about a fifth of it) does. This is Android on
@@ -163,7 +162,7 @@ devices myself. What I can tell from them:
   isn't fast, but it feels good for most things, and you can definitely finish a whole illustration
   on it. What it's comfortable with depends on how you work: about a B5 page at 300 dpi, a normal
   number of layers, brushes that aren't too big, and not too many with textures. Big or textured
-  brushes get slow. Keep SAI on the fast cores only, as Pen sets it by default (*Speed > Cores SAI sees*).
+  brushes get slow. Keep SAI on the fast cores only, as Pen sets it by default (*Speed > Cores SAI2 sees*).
 
 One I haven't tried myself is the **Galaxy Tab S6 Lite (2020)**. It has the same name as the 2022 one,
 but an older, slower processor (Exynos 9611), and a user says SAI is slow on it
