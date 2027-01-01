@@ -157,8 +157,9 @@ you use, it needs a pen with pressure: [check a pen in a minute](#check-a-pen-in
 People ask me this, and honestly I can't say which one is best: I've only drawn on Samsung
 devices myself. What I can tell from them:
 
-- **Galaxy S26 Ultra and S24 Ultra: 10 out of 10.** SAI feels very, very smooth.
-- **Galaxy Tab S6 Lite (2022): 7.5 out of 10.** I've drawn on this one for about 60 hours and I really like it. It
+- **Galaxy S26 Ultra and S24 Ultra: 10 out of 10 from me.** SAI feels very, very smooth, thanks to their strong hardware.
+- **Galaxy Tab S6 Lite (2022): between 7 and 8 out of 10.** For me it's an 8, for people who use textured brushes and big
+  canvases maybe a 7 or a 6. I've drawn on this one for about 60 hours and I really like it. It
   isn't fast, but it feels good for most things, and you can definitely finish a whole illustration
   on it. What it's comfortable with depends on how you work: about a B5 page at 300 dpi, a normal
   number of layers, brushes that aren't too big, and not too many with textures. Big or textured
