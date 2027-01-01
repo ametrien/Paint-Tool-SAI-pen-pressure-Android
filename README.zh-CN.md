@@ -788,7 +788,7 @@ Android 会挤压 SAI，它就会时不时卡一下。4 GB 能用但会卡顿，
 
 | 等级 | 处理器 | 设备举例 | 使用感受 |
 |---|---|---|---|
-| **很好** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 及更新，Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓，Galaxy S25 Ultra ✓ (?)，Galaxy Tab S9 / S9+ / S9 Ultra ✓（不是 FE），Galaxy Tab S10+ ✓ / S10 Ultra，Galaxy Tab S11 ✓，Lenovo Legion Tab Gen 3 ✓，OnePlus Pad 2 | S26 Ultra：一切都很快 |
+| **很好** | Snapdragon 8 Gen 2 / 8 Gen 3 / 8 Elite 及更新，Dimensity 9300 / 9400 | Galaxy S26 Ultra ✓，Galaxy S25 Ultra ✓ (?)，Galaxy Tab S9 / S9+ / S9 Ultra ✓（不是 FE），Galaxy Tab S10+ ✓ / S10 Ultra，Galaxy Tab S11 / S11 Ultra ✓，Lenovo Legion Tab Gen 3 ✓，OnePlus Pad 2 | S26 Ultra：一切都很快 |
 | **不错，重笔刷有一点延迟** | Snapdragon 8 Gen 1，8s Gen 3，870 | Galaxy Tab S8 / S8+ / S8 Ultra ✓，Xiaomi Pad 7 Pro ✓，Xiaomi Pad 6 ✓，Wacom MovinkPad 14 ✓ | 能用，有轻微延迟 |
 | **中等，重笔刷会卡** | Exynos 1380 / 1580，Snapdragon 7 系列 | Galaxy Tab S9 FE / FE+ ✓，Galaxy Tab S10 Lite ✓, Galaxy Tab S10 FE / FE+ ✓，Xiaomi Pad 7（不是 Pro），Huawei MatePad 11.5 PaperMatte ✓ | 圆形笔刷没问题，带形状的笔刷快速画线时会卡 |
 | **慢** | Snapdragon 720G 及更慢，Exynos 9611，Helio，Unisoc | Galaxy Tab S6 Lite (2022) ✓，Galaxy Tab S6 Lite (2020) ✓（Exynos 9611，比 2022 款更慢），Ugee UT2 ✓ (Helio G99)，Wacom MovinkPad 11 ✓ (Helio G99)，Galaxy Tab A 等入门平板 | 能用，但时不时会变慢，大画布和 4 GB 内存时更明显 |
@@ -1648,13 +1648,13 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 - **Huion:** Kamvas Pad 12, Kamvas Slate 11（慢速线条会抖动，原因是平板自带的笔，不是 SAI）
 - **Lenovo:** Legion Tab Gen 3, Yoga Tab (TB710FU), Yoga Tab Plus Gen 2
 - **NEC:** LAVIE Tab EX（还没有关于笔的反馈）
-- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 Lite, Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11
+- **Samsung:** Galaxy Tab S6 Lite (2022), Galaxy Tab S6 Lite (2020), Galaxy S26 Ultra, Galaxy S24 Ultra, Galaxy Tab S9 FE, Galaxy Tab S9 FE+, Galaxy Tab S9 Ultra, Galaxy Tab S8, Galaxy Tab S8 Ultra, Galaxy S25 Ultra (?), Galaxy Tab S10 Lite, Galaxy Tab S10 FE+, Galaxy Tab S10+, Galaxy Tab S11, Galaxy Tab S11 Ultra, Galaxy Note 10+
 - **Ugee:** UT2, Triopad UT3
 - **Wacom:** MovinkPad 14, MovinkPad 11
 - **Xiaomi:** Pad 7 Pro, Pad 6, Redmi Pad 2
 - **XP-Pen:** Magic Note Pad, Magic Drawing Pad（2024 年版，0.7.2 起可用）
 
-在这 31 个型号中（下表按厂商排序），SAI 能在 30 个上带笔压绘画，其中 XP-Pen Magic Drawing Pad 从 0.7.2 起可用（更早的版本需要改一项设置）。NEC LAVIE Tab EX 的反馈说 SAI 能运行，但还没有提到笔。
+在这 33 个型号中（下表按厂商排序），SAI 能在 31 个上带笔压绘画，其中 XP-Pen Magic Drawing Pad 从 0.7.2 起可用（更早的版本需要改一项设置）。NEC LAVIE Tab EX 和 Galaxy Tab S11 Ultra 的反馈说 SAI 能运行，但还没有提到笔压。
 
 **键盘：** Itbit（部分按键不灵：空格键没反应，Ctrl+Z / Ctrl+Y 有时要按几次才生效），搭配 Galaxy Tab S10 FE+。
 
@@ -1682,8 +1682,10 @@ Precision Pen、OnePlus Stylo、荣耀和华为的笔），以及在支持 USI 2
 | Samsung Galaxy S25 Ultra (?)（一部手机；很可能是 Ultra，即带 S Pen 的那款） |  | 2024 版，之后是最新版 | 能用。用 SAI 自己的 *save tool settings*（保存工具设置）按钮保存后，笔刷设置会保留。作品在 Documents/SAI Drawings 中找到。蓝牙键盘可用，快捷键也可以；透视工具需要 Ctrl，所以需要键盘。APK 无法直接在手机上安装，是通过电脑安装的 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sx40z5pvegy/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxoy0rei2o2/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxxynt6o4qr/) |
 | Samsung Galaxy Tab S10 Lite |  |  | 一开始很卡，改了几项设置（主要是设为高优先级）之后，运行得几乎完美 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u494mwx5e6d/) |
 | Samsung Galaxy Tab S10 FE+ |  |  | 运行很好。用 Itbit 键盘时空格键完全没反应，Ctrl+Z / Ctrl+Y 有时要按几次，或者把笔从屏幕上方移开才生效 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19u3p2z9eh5hh/) |
-| Samsung Galaxy Tab S10+ |  | Alpha.2026.12.06 | 能用：用户在 SAI 2 里重画了自己 2011 年最早的数字绘画作品之一，线稿和上色分了很多图层（反馈里有截图） | [1](https://x.com/Kogameh/status/2130440476646080646), [2](https://x.com/Kogameh/status/2130723014442623126) |
+| Samsung Galaxy Tab S10+ |  | Alpha.2026.12.06 | 能用：用户在 SAI 2 里重画了自己 2011 年最早的数字绘画作品之一，线稿和上色分了很多图层（反馈里有截图）。第二位用户（Tab S10+ 5G，Wacom One 笔）：用 3 到 4 小时完成了一幅带纹理背景的画，没有遇到问题；笔刷和设置从电脑导入 | 用户 1：[1](https://x.com/Kogameh/status/2130440476646080646), [2](https://x.com/Kogameh/status/2130723014442623126); 用户 2：[1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19uzfiuodx2it/) |
 | Samsung Galaxy Tab S11, S Pen |  |  | 非常好用，感觉就像在电脑上用 SAI（用了最初 15 分钟之后）。 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19tao3vw01ssg/) |
+| Samsung Galaxy Tab S11 Ultra |  |  | 能用。在 0.7.8 中，用双指旋转画布时常常变成缩放或移动；测试版 0.7.9-pretest1 中好了很多。该用户的手势设置：缩放和旋转 100%，移动 130% | [1](https://x.com/noempess/status/2138525704598044752), [2](https://x.com/noempess/status/2138768228696600650) |
+| Samsung Galaxy Note 10+, S Pen |  |  | 运行很好，支持笔压 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19uo1vshs0npg/) |
 | Ugee UT2 |  | Alpha.2026.10.19 | 笔能带笔压绘画；这支笔没有悬停功能。0.4.20 之前，大多数笔画开头会有一个笔刷最大尺寸的圆点；0.4.20 已修复，用户在 Ugee 上确认 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sw7m7yipvy9/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19swb9t3uq5fm/), [3](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sz9ycgcwwed/) |
 | Ugee Triopad UT3 |  |  | 能用 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19t38feshcxz5/) |
 | Wacom MovinkPad 14 |  |  | 非常好用。从 0.4.27 起 Tab 和 Shift+Tab 可用 | [1](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxp79n24g04/), [2](https://www.reddit.com/r/PaintToolSAI/comments/1y0k3bk/comment/19sxqydwuxeyt/) |
